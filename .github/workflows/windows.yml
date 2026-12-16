@@ -131,19 +131,32 @@ jobs:
           Get-ChildItem 'build\dist\TANGENTA' -Filter *.dll -File | Where-Object { $_.Name -notlike 'Qt6*' } |
             ForEach-Object { Copy-Item $_.FullName $env:VEK_BUILD -Force; $_.Name }
 
+      # Die Testprogramme sind Windows-Programme ohne Konsole: ctest zeigt ihre Ausgabe nicht. Darum direkt mit
+      # «-o Datei,txt» starten und Fehler und Summe ins Protokoll schreiben. Wie lokal: ohne Bildschirm (offscreen)
+      # und mit dem Schriftordner von Windows, sonst fehlen den Schrifttests die Schriften.
       - name: Tests (tst_core, ohne Bildschirm)
         run: |
           $env:PATH = "$env:VEK_QT_ROOT\Tools\mingw1310_64\bin;$env:VEK_QT_ROOT\$env:QT_VERSION\mingw_64\bin;$env:PATH"
-          ctest --test-dir $env:VEK_BUILD -R '^tst_core$' --output-on-failure --timeout 1800
-          if ($LASTEXITCODE -ne 0) { throw 'tst_core fehlgeschlagen' }
+          $env:QT_QPA_PLATFORM = 'offscreen'; $env:QT_QPA_FONTDIR = 'C:\Windows\Fonts'
+          $out = Join-Path $env:VEK_BUILD 'tst_core.txt'
+          $p = Start-Process -FilePath (Join-Path $env:VEK_BUILD 'tst_core.exe') -ArgumentList '-o', "$out,txt" -WorkingDirectory $env:VEK_BUILD -NoNewWindow -Wait -PassThru
+          if (Test-Path $out) { Select-String -Path $out -Pattern '^(FAIL!|XPASS|QFATAL)|^Totals|failure location' -Context 0,2 | ForEach-Object { $_.ToString() } }
+          if ($p.ExitCode -ne 0) { throw "tst_core fehlgeschlagen (Exitcode $($p.ExitCode))" }
 
       - name: Tests (übrige, nur Bericht)
         continue-on-error: true
         run: |
           $env:PATH = "$env:VEK_QT_ROOT\Tools\mingw1310_64\bin;$env:VEK_QT_ROOT\$env:QT_VERSION\mingw_64\bin;$env:PATH"
-          $pattern = if ('${{ inputs.tests }}' -eq 'all') { '^tst_(setup|render|tools|release)$' } else { '^tst_setup$' }
-          ctest --test-dir $env:VEK_BUILD -R $pattern --output-on-failure --timeout 3600
-          if ($LASTEXITCODE -ne 0) { throw 'Tests fehlgeschlagen' }
+          $env:QT_QPA_PLATFORM = 'offscreen'; $env:QT_QPA_FONTDIR = 'C:\Windows\Fonts'
+          $names = if ('${{ inputs.tests }}' -eq 'all') { @('tst_setup','tst_render','tst_tools','tst_release') } else { @('tst_setup') }
+          $failed = 0
+          foreach ($n in $names) {
+            $out = Join-Path $env:VEK_BUILD "$n.txt"
+            $p = Start-Process -FilePath (Join-Path $env:VEK_BUILD "$n.exe") -ArgumentList '-o', "$out,txt" -WorkingDirectory $env:VEK_BUILD -NoNewWindow -Wait -PassThru
+            if (Test-Path $out) { Select-String -Path $out -Pattern '^(FAIL!|QFATAL)|^Totals' -Context 0,2 | ForEach-Object { "${n}: $($_.ToString())" } }
+            if ($p.ExitCode -ne 0) { $failed++ }
+          }
+          if ($failed) { throw "$failed Testprogramm(e) fehlgeschlagen" }
 
       # --- Signieren, Stufe 1: eigene Programmdateien vor dem Einpacken ---------------------------------------
       - name: Eigene Programmdateien zum Signieren
