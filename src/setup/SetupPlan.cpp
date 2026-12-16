@@ -155,11 +155,15 @@ void SetupPlan::applyTypical()
         templateLangs.insert(lang);
     const QStringList cats = m_manifest.templateCategories();
     templateCats = QSet<QString>(cats.cbegin(), cats.cend());
+    directMl = directMlAvailable();
 }
 
 void SetupPlan::setInstalled(const InstalledState& state)
 {
     m_installed = state;
+    directMl = directMlAvailable();
+    if (state.updateCheck >= 0)
+        updateCheck = state.updateCheck == 1;
     if (!state.installed && state.legacyBundleKey.isEmpty()) {
         action = Action::Install;
         return;
@@ -171,6 +175,11 @@ void SetupPlan::setInstalled(const InstalledState& state)
     associate = state.associate;
     keepSetup = state.setupKept;
     reset();
+}
+
+bool SetupPlan::directMlAvailable() const
+{
+    return m_installed.gpu && !m_manifest.offline();
 }
 
 void SetupPlan::applyInteractiveDefaults()
@@ -364,6 +373,9 @@ QList<QPair<QString, QString>> SetupPlan::msiProperties() const
         }
         out.append({QStringLiteral("DESKTOPSHORTCUT"), desktopShortcut ? QStringLiteral("1") : QStringLiteral("0")});
         out.append({QStringLiteral("ASSOCIATE"), associate ? QStringLiteral("1") : QStringLiteral("0")});
+        out.append({QStringLiteral("UPDATECHECK"), updateCheck ? QStringLiteral("1") : QStringLiteral("0")});
+        // DirectML lädt das Setup selbst (SetupWorker), nicht die Custom Action des MSI
+        out.append({QStringLiteral("DIRECTML"), QStringLiteral("0")});
         out.append({QStringLiteral("FONTS"), fontsSpec()});
         out.append({QStringLiteral("TEMPLATELANG"), templateLangSpec()});
         out.append({QStringLiteral("TEMPLATECATS"), templateCatSpec()});
@@ -415,6 +427,10 @@ bool SetupPlan::applyCommandLine(const QStringList& args, QStringList* errors)
             desktopShortcut = isTrue(value);
         } else if (k == QLatin1String("ASSOCIATE")) {
             associate = isTrue(value);
+        } else if (k == QLatin1String("UPDATECHECK")) {
+            updateCheck = isTrue(value);
+        } else if (k == QLatin1String("DIRECTML")) {
+            directMl = isTrue(value);
         } else if (k == QLatin1String("FONTS")) {
             fontSpec = value;
             fontsGiven = true;

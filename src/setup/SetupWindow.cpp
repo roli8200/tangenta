@@ -1,6 +1,7 @@
 #include "SetupWindow.h"
 
 #include "BundledFontIndex.h"
+#include "DirectMlDownload.h"
 #include "SetupSystem.h"
 #include "SetupTexts.h"
 
@@ -753,6 +754,24 @@ QWidget* SetupWindow::buildModelsTab()
     m_modelTree->setColumnWidth(2, 90);
     m_modelTree->setColumnWidth(3, 72);
     l->addWidget(m_modelTree, 1);
+    // DirectML für die Grafikkarte (ROKA 16.12.2026): von Microsoft, nicht im Paket; angekündigt mit Herkunft, Grösse und
+    // Lizenz. Nur mit Grafikkarte und online (sonst rechnet TANGENTA mit WebGPU bzw. dem Prozessor)
+    const directml::Source dml = directml::source();
+    m_directMl = new QCheckBox(text("models.directml").arg(formatBytes(dml.packed)), tab);
+    m_directMl->setObjectName(QStringLiteral("directMl"));
+    m_directMl->setChecked(m_plan.directMl);
+    m_directMl->setVisible(m_plan.directMlAvailable());
+    m_directMl->setContentsMargins(12, 0, 12, 0);
+    l->addWidget(m_directMl);
+    auto* dmlNote = muted(text("models.directml.note"), tab);
+    dmlNote->setObjectName(QStringLiteral("directMlNote"));
+    dmlNote->setContentsMargins(36, 0, 12, 2);
+    dmlNote->setVisible(m_plan.directMlAvailable());
+    l->addWidget(dmlNote);
+    connect(m_directMl, &QCheckBox::toggled, this, [this](bool on) {
+        m_plan.directMl = on;
+        refreshSizes();
+    });
     auto* all = smallButton(text("all"), tab);
     auto* none = smallButton(text("none"), tab);
     auto* rec = smallButton(text("recommended"), tab);
@@ -951,6 +970,16 @@ QWidget* SetupWindow::buildFolderPage()
     kf.setPixelSize(12);
     keepNote->setFont(kf);
     l->addWidget(keepNote);
+    // Automatisch nach neuen Versionen suchen (ROKA 16.12.2026): sichtbar, Vorgabe ja; das Programm fragt dann nicht mehr
+    m_updateCheck = new QCheckBox(text("folder.updatecheck"), page);
+    m_updateCheck->setObjectName(QStringLiteral("updateCheck"));
+    m_updateCheck->setChecked(m_plan.updateCheck);
+    l->addWidget(m_updateCheck);
+    auto* updateNote = muted(text("folder.updatecheck.note"), page);
+    updateNote->setObjectName(QStringLiteral("updateCheckNote"));
+    updateNote->setContentsMargins(24, 0, 0, 0);
+    updateNote->setFont(kf);
+    l->addWidget(updateNote);
     l->addSpacing(14);
     // Pfade nicht umbrechen («C:» | «\ProgramData» sah auf der Test-VM schlecht aus): Wortverbinder (U+2060)
     // vor jedem Backslash, der Umbruch fällt dann auf die Leerzeichen davor
@@ -979,6 +1008,7 @@ QWidget* SetupWindow::buildFolderPage()
     });
     connect(m_desktop, &QCheckBox::toggled, this, [this](bool on) { m_plan.desktopShortcut = on; });
     connect(m_associate, &QCheckBox::toggled, this, [this](bool on) { m_plan.associate = on; });
+    connect(m_updateCheck, &QCheckBox::toggled, this, [this](bool on) { m_plan.updateCheck = on; });
     connect(m_keepSetup, &QCheckBox::toggled, this, [this](bool on) {
         m_plan.keepSetup = on;
         refreshSizes();
@@ -1091,6 +1121,10 @@ void SetupWindow::loadPreviewFonts()
 
 void SetupWindow::fillModels()
 {
+    if (m_directMl) {
+        const QSignalBlocker block(m_directMl);
+        m_directMl->setChecked(m_plan.directMl);
+    }
     m_filling = true;
     m_modelTree->clear();
     for (const ModelInfo& m : m_plan.manifest().models) {
@@ -1311,6 +1345,9 @@ void SetupWindow::refreshSizes()
     if (!typical.manifest().fonts.isEmpty())
         parts += row(text("part.fonts").arg(typical.manifest().fonts.size()), formatBytes(typical.fontBytes()));
     parts += row(text("part.templates").arg(langNames.join(QStringLiteral(", "))), formatBytes(typical.templateBytes()));
+    // DirectML (Microsoft) für die Grafikkarte: wird geladen, mit Herkunft und Lizenz angekündigt
+    if (m_plan.directMlAvailable())
+        parts += row(text("part.directml"), formatBytes(directml::source().packed), text("part.directml.note"));
     parts += QStringLiteral("<tr><td style='padding:4px 24px 0 0'><b>%1</b></td><td align='right' style='padding:4px 0 0 0'><b>%2</b></td></tr></table>")
                  .arg(text("part.total"), formatBytes(typical.totalBytes()));
     m_typicalParts->setText(parts);
@@ -1386,6 +1423,9 @@ QList<SetupWindow::Page> SetupWindow::flow() const
         pages << License;
         if (m_custom)
             pages << Custom;
+        // Noch nie nach der Suche nach neuen Versionen gefragt (bis 0.95): die Seite mit den Optionen einmal zeigen
+        if (s.updateCheck < 0)
+            pages << Folder;
         break;
     case Action::Modify:
         pages << Custom << Folder; // Optionen (Verknüpfung, Dateitypen, Setup-Kopie); der Ordner bleibt
@@ -1414,6 +1454,7 @@ void SetupWindow::goTo(Page page)
         m_browse->setVisible(movable);
         m_desktop->setChecked(m_plan.desktopShortcut);
         m_associate->setChecked(m_plan.associate);
+        m_updateCheck->setChecked(m_plan.updateCheck);
         m_keepSetup->setChecked(m_plan.keepSetup);
     }
     refreshSizes();

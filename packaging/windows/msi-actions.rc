@@ -1,0 +1,6 @@
+// Versionsangaben von tangenta-msi.dll (Custom Actions im MSI, tools/package-windows.ps1): Produktname und Version wie
+// tangenta.exe, jede über SignPath signierte Datei braucht sie
+#define VEK_RC_FILE "tangenta-msi.dll"
+#define VEK_RC_DESCRIPTION "TANGENTA Setup-Aktionen"
+#define VEK_RC_FILETYPE 0x2
+#include "setup-versioninfo.rc"

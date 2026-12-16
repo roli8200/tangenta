@@ -1,0 +1,120 @@
+{
+  "comment": [
+    "Fremddateien, die der Windows-Bau zur Bauzeit lädt (ROKA 16.12.2026): feste öffentliche Adresse, feste Version,",
+    "SHA-256 geprüft. Eine Liste für den lokalen Bau und für GitHub Actions (.github/workflows/windows.yml); gelesen von",
+    "tools/third-party.ps1 (Get-ThirdParty <id>). Pfade relativ zum Ablageordner: Variable VEK_DEPS_ROOT, sonst",
+    "%USERPROFILE% (dieselben Ordner wie bisher). archive = geladene Datei, extractTo = Ziel für 7-Zip, files = nur",
+    "diese Einträge entpacken (leer: alles), dir = Ordner für den Bau (Vorgabe extractTo), check = Datei in dir, die",
+    "nach dem Entpacken da sein muss. KI-Modelle stehen nicht hier: Adresse, Grösse und SHA-256 je Modell in",
+    "src/core/Matting.cpp (Programm, Setup und Paketbau lesen dieselben Angaben); AdaIN liegt in packaging/models.",
+    "proprietary = nicht quelloffen (SignPath: nur in Paketen, die nicht signiert werden)."
+  ],
+  "downloads": [
+    {
+      "id": "ghostscript",
+      "name": "Ghostscript (gsdll64.dll, EPS/PS-Import)",
+      "version": "10.08.0",
+      "license": "AGPL-3.0-or-later (Artifex bietet zusätzlich eine kommerzielle Lizenz an)",
+      "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/gs10080w64.exe",
+      "sha256": "52a91b8bf09298788d7a57b9206127026c23eacd75405f0a131e26dc381dce50",
+      "archive": "ghostscript/dl/gs10080w64.exe",
+      "extractTo": "ghostscript/10.08.0",
+      "files": ["bin/gsdll64.dll", "doc/COPYING"],
+      "check": "bin/gsdll64.dll"
+    },
+    {
+      "id": "onnxruntime-cpu",
+      "name": "ONNX Runtime (nur Prozessor; build-windows.ps1 -CpuOnlyAi)",
+      "version": "1.32.0",
+      "license": "MIT",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.32.0/microsoft.ml.onnxruntime.1.32.0.nupkg",
+      "sha256": "a9150bc2992cbbb6722070da9910e1ffa989a8bfc67bdd5bb8e745ca755641db",
+      "archive": "onnxruntime/dl/microsoft.ml.onnxruntime.1.32.0.nupkg",
+      "extractTo": "onnxruntime/1.32.0",
+      "files": ["runtimes/win-x64/native/onnxruntime.dll", "LICENSE"],
+      "check": "runtimes/win-x64/native/onnxruntime.dll"
+    },
+    {
+      "id": "onnxruntime-directml",
+      "name": "ONNX Runtime mit DirectML-Anbindung (Grafikkarte)",
+      "version": "1.24.4",
+      "license": "MIT",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.directml/1.24.4/microsoft.ml.onnxruntime.directml.1.24.4.nupkg",
+      "sha256": "57e9f11b73437bef7a309496135d4c1f96b1a8e9ddba60013fa27bfc1d788681",
+      "archive": "onnxruntime/dl/microsoft.ml.onnxruntime.directml.1.24.4.nupkg",
+      "extractTo": "onnxruntime/1.24.4-dml",
+      "files": ["runtimes/win-x64/native/onnxruntime.dll", "runtimes/win-x64/native/onnxruntime_providers_shared.dll",
+                "LICENSE", "ThirdPartyNotices.txt"],
+      "check": "runtimes/win-x64/native/onnxruntime.dll"
+    },
+    {
+      "id": "directml",
+      "name": "DirectML.dll (Microsoft.AI.DirectML)",
+      "version": "1.15.4",
+      "license": "Microsoft DirectML License (Weitergabe mit Anwendungen erlaubt, nicht quelloffen)",
+      "proprietary": true,
+      "comment": "Nicht in den signierten Paketen (ROKA 16.12.2026): Setup, MSI (DIRECTML=1) und Programm laden die DLL bei Bedarf von nuget.org, nur den Eintrag dllEntry per HTTP-Teilabruf, sonst das ganze Paket, und prüfen dllSha256. CMakeLists.txt erzeugt daraus generated/directml-source.h. Mitliefern nur mit build-windows.ps1 -BundleDirectML.",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ai.directml/1.15.4/microsoft.ai.directml.1.15.4.nupkg",
+      "sha256": "4e7cb7ddce8cf837a7a75dc029209b520ca0101470fcdf275c1f49736a3615b9",
+      "bytes": 202292617,
+      "dllEntry": "bin/x64-win/DirectML.dll",
+      "dllSha256": "9c9e6d822561c6c41b90e6994b3e8857cf1d66dbfb1e0c4c799c7c89b4e92da1",
+      "dllBytes": 18527776,
+      "dllPacked": 9332741,
+      "licenseEntry": "LICENSE.txt",
+      "licenseSha256": "a05138e3a085ff60a44881eedfa58dccb03ecc1d7b1f6ae888418e8c2fec4b8d",
+      "licenseBytes": 10439,
+      "licenseFile": "DirectML-LICENSE.txt",
+      "archive": "onnxruntime/dl/microsoft.ai.directml.1.15.4.nupkg",
+      "extractTo": "onnxruntime/directml-1.15.4",
+      "files": ["bin/x64-win/DirectML.dll", "LICENSE.txt"],
+      "check": "bin/x64-win/DirectML.dll"
+    },
+    {
+      "id": "onnxruntime-webgpu",
+      "name": "ONNX Runtime WebGPU-Erweiterung (onnxruntime_providers_webgpu.dll, dxcompiler.dll)",
+      "version": "0.6.0",
+      "license": "MIT (Dawn BSD-3-Clause, dxcompiler NCSA)",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.ep.webgpu/0.6.0/microsoft.ml.onnxruntime.ep.webgpu.0.6.0.nupkg",
+      "sha256": "ec1123d85edff3dd4aa6ed40adcf55df6d69c60319f4430732d930e3db5f83e7",
+      "archive": "onnxruntime/dl/microsoft.ml.onnxruntime.ep.webgpu.0.6.0.nupkg",
+      "extractTo": "onnxruntime/webgpu-0.6.0",
+      "files": ["runtimes/win-x64/native/onnxruntime_providers_webgpu.dll", "runtimes/win-x64/native/dxcompiler.dll",
+                "LICENSE", "ThirdPartyNotices.txt"],
+      "check": "runtimes/win-x64/native/onnxruntime_providers_webgpu.dll"
+    },
+    {
+      "id": "oidn",
+      "name": "Intel Open Image Denoise (Entrauscher der 3D-Bilder, mit oneTBB)",
+      "version": "2.5.1",
+      "license": "Apache-2.0 (oneTBB Apache-2.0, CUTLASS BSD-3-Clause)",
+      "url": "https://github.com/RenderKit/oidn/releases/download/v2.5.1/oidn-2.5.1.x64.windows.zip",
+      "sha256": "f11f91bc072a5e3a564515724cb72ab8fcfbc445c84a84c197ff9b16cc01396f",
+      "archive": "deps/dl/oidn-2.5.1.x64.windows.zip",
+      "extractTo": "deps",
+      "files": ["oidn-2.5.1.x64.windows/bin/OpenImageDenoise.dll", "oidn-2.5.1.x64.windows/bin/OpenImageDenoise_core.dll",
+                "oidn-2.5.1.x64.windows/bin/OpenImageDenoise_device_cpu.dll",
+                "oidn-2.5.1.x64.windows/bin/OpenImageDenoise_device_cuda.dll", "oidn-2.5.1.x64.windows/bin/tbb12.dll",
+                "oidn-2.5.1.x64.windows/doc/LICENSE.txt", "oidn-2.5.1.x64.windows/doc/third-party-programs.txt",
+                "oidn-2.5.1.x64.windows/doc/third-party-programs-oneTBB.txt"],
+      "dir": "deps/oidn-2.5.1.x64.windows",
+      "check": "bin/OpenImageDenoise.dll"
+    },
+    {
+      "id": "adain-weights",
+      "name": "pytorch-AdaIN: Gewichte (nur für tools/models/adain-export.py, nicht für den Bau)",
+      "version": "v0.0.0",
+      "license": "MIT (Encoder aus VGG-19, Oxford VGG, Creative Commons Attribution)",
+      "url": "https://github.com/naoto0804/pytorch-AdaIN/releases/download/v0.0.0/decoder.pth",
+      "sha256": "379ca41d59f3a37eed3599bbbc2560c19da5c458870a5ffd3a9dd41aa88f9472",
+      "archive": "deps/adain/decoder.pth",
+      "extra": [
+        {
+          "url": "https://github.com/naoto0804/pytorch-AdaIN/releases/download/v0.0.0/vgg_normalised.pth",
+          "sha256": "804ca2835ecf7539f0cd2a7ac3c18ce81e6f8468969ae7117ac0c148d286bb4a",
+          "archive": "deps/adain/vgg_normalised.pth"
+        }
+      ]
+    }
+  ]
+}

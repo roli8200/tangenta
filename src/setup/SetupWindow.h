@@ -155,6 +155,8 @@ private:
     QCheckBox* m_keepSetup = nullptr;
     QPushButton* m_browse = nullptr;
     QCheckBox* m_associate = nullptr;
+    QCheckBox* m_updateCheck = nullptr; // Automatisch nach neuen Versionen suchen (Seite Zielordner und Optionen)
+    QCheckBox* m_directMl = nullptr;    // DirectML von nuget.org laden (Register Modelle)
     // Fortschritt
     QLabel* m_progressTitle = nullptr;
     Slideshow* m_slides = nullptr;

@@ -27,7 +27,10 @@ from fontTools.ttLib import TTFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 APPROVED = os.path.join(ROOT, 'packaging', 'fonts', 'fonts-approved.json')
-CACHE = os.path.join(ROOT, 'build', 'fonts-cache')
+# Ziel: Variable VEK_FONT_CACHE, sonst build/fonts-cache. Der Stand für die Pakete liegt im Repository unter
+# packaging/fonts/bundled (ROKA 16.12.2026, Bau auf GitHub ohne Abruf bei Google): nachführen mit
+# VEK_FONT_CACHE=packaging/fonts/bundled python tools/fonts/fetch_fonts.py
+CACHE = os.path.abspath(os.environ.get('VEK_FONT_CACHE') or os.path.join(ROOT, 'build', 'fonts-cache'))
 UA = {'User-Agent': 'Python-urllib/3 (TANGENTA font fetch)'}  # einfache Kennung: Google liefert TTF
 NEEDED = 'ÄÖÜäöüß€«»'
 # Schnitte: ROKA «Barlow alle», DINish alle; sonst die üblichen Stärken und zwei Kursive

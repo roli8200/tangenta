@@ -61,9 +61,13 @@ QString trademarkNote();
 //   DefaultPerspective = Simple|Advanced|Illustrator|InDesign   Perspektive, solange der Benutzer noch keine
 //                                                               verwendet hat
 //   AskPerspective = 0|1                   Vorgabe von «Beim Anlegen und Öffnen nach der Perspektive fragen»
+//   UpdateCheck = 0|1                      Wahl beim Installieren «Automatisch nach neuen Versionen suchen» (Setup,
+//                                          MSI UPDATECHECK; ROKA 16.12.2026); fehlt sie, fragt TANGENTA einmal
+//                                          (UpdateCheck.h). In der ini-Datei oberste Ebene ([General]) oder [Perspective]
 struct MachinePolicy {
     std::optional<Perspective> perspective;
     std::optional<bool> ask;
+    std::optional<bool> updateCheck;
 };
 MachinePolicy machinePolicy();
 bool readSystemConfig(const QString& file, MachinePolicy* policy);

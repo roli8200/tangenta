@@ -1,5 +1,7 @@
 #include "SetupEngine.h"
 
+#include "DirectMlDownload.h"
+
 #include <QDir>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -83,6 +85,7 @@ Job Job::fromPlan(const SetupPlan& plan)
     job.keepSetup = plan.keepSetup;
     job.totalBytes = plan.totalBytes();
     job.setupUrl = plan.setupUrl;
+    job.directMl = plan.directMl && plan.action != Action::Uninstall;
     for (const QString& file : job.models)
         if (const ModelInfo* m = plan.manifest().model(file); m && !plan.installed().models.contains(file, Qt::CaseInsensitive))
             job.modelBytes += m->bytes;
@@ -110,7 +113,8 @@ QJsonObject Job::toJson() const
             {QStringLiteral("modelBytes"), double(modelBytes)},
             {QStringLiteral("totalBytes"), double(totalBytes)},
             {QStringLiteral("keepSetup"), keepSetup},
-            {QStringLiteral("setupUrl"), setupUrl}};
+            {QStringLiteral("setupUrl"), setupUrl},
+            {QStringLiteral("directMl"), directMl}};
 }
 
 Job Job::fromJson(const QJsonObject& o)
@@ -131,6 +135,7 @@ Job Job::fromJson(const QJsonObject& o)
     job.totalBytes = qint64(o.value(QStringLiteral("totalBytes")).toDouble());
     job.keepSetup = o.value(QStringLiteral("keepSetup")).toBool(true);
     job.setupUrl = o.value(QStringLiteral("setupUrl")).toString();
+    job.directMl = o.value(QStringLiteral("directMl")).toBool();
     return job;
 }
 
@@ -175,6 +180,9 @@ void DryRunEngine::start(const Job& job)
             m_steps << Step{m_manifest.offline() ? QStringLiteral("model") : QStringLiteral("download"), m ? m->name : file,
                             2 + double(bytes) / (40.0 * 1024 * 1024), bytes};
         }
+    // DirectML von nuget.org (wie SetupWorker::placeDirectMl)
+    if (!removing && job.directMl)
+        m_steps << Step{QStringLiteral("download"), QStringLiteral("DirectML"), 2, directml::source().packed};
     m_steps << Step{QStringLiteral("finish"), QString(), 2, 0};
     m_total = 0;
     for (const Step& s : std::as_const(m_steps))

@@ -487,8 +487,8 @@ void OptionsDialog::buildWorkspace()
     check(QStringLiteral("ws/general/newDocDialog"), tr("Dialogfeld 'Neue Dokumente' anzeigen"));
     check(QStringLiteral("ws/general/updateCheck"), tr("Beim Start nach neuen Versionen suchen"));
     if (auto* box = qobject_cast<QCheckBox*>(field(QStringLiteral("ws/general/updateCheck"))))
-        box->setToolTip(tr("Fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche "
-                           "Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version."));
+        box->setToolTip(tr("Fragt nach dem Start bei GitHub (api.github.com) die neueste Veröffentlichung ab und meldet "
+                           "eine neuere Version. Gesendet wird nur die Programmversion."));
     note(tr("«Begrüssungsbildschirm» und «Nichts» starten ohne Dokument mit der Startseite (Neu, Öffnen, zuletzt "
             "geöffnete Dateien)."));
     endGroup();

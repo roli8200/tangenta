@@ -1,4 +1,5 @@
 #include "BundledFonts.h"
+#include "DirectMlOffer.h"
 #include "FontBox.h"
 #include "FontInstallDialog.h"
 #include "Language.h"
@@ -125,11 +126,10 @@ int main(int argc, char* argv[])
         splash.setStatus(QObject::tr("Öffne %1 …").arg(QFileInfo(initialFile).fileName()));
     window.show();
     QTimer::singleShot(std::max<qint64>(0, 1200 - started.elapsed()), &splash, [&splash, &window] { splash.finish(&window); });
-    // Neue Version? Erst nach dem Start nachfragen, still und nur wenn eingeschaltet
-    QTimer::singleShot(6000, &window, [&window] {
-        if (vek::Options::instance().flag(QStringLiteral("ws/general/updateCheck")))
-            window.checkForUpdates(false);
-    });
+    // Neue Version? Erst nach dem Start: ohne Wahl beim Installieren einmal fragen, dann still und nur wenn eingeschaltet
+    QTimer::singleShot(6000, &window, [&window] { window.startupUpdateCheck(); });
+    // DirectML fehlt (nicht im Paket): beim ersten Rechnen mit der Grafikkarte einmal das Laden anbieten
+    vek::directml::installOffer(&window);
 #ifdef Q_OS_MACOS
     // Finder übergibt Dateien (Doppelklick, aufs Dock-Symbol ziehen) als Ereignis statt als Argument
     struct FileOpenFilter : QObject {

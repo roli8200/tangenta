@@ -1,6 +1,8 @@
 #include "UpdateCheck.h"
 
 #include "Language.h"
+#include "Options.h"
+#include "Perspective.h"
 
 #include <QApplication>
 #include <QDesktopServices>
@@ -45,6 +47,47 @@ QString downloadPage(const QString& language)
     if (lang == QLatin1String("fr") || lang == QLatin1String("it"))
         return QStringLiteral("https://tangenta.ch/%1/download.html").arg(lang);
     return QStringLiteral("https://tangenta.ch/en/download.html");
+}
+
+namespace {
+const QString kOption = QStringLiteral("ws/general/updateCheck");
+const QString kAsked = QStringLiteral("updates/asked");
+} // namespace
+
+bool questionNeeded()
+{
+    if (perspective::machinePolicy().updateCheck)
+        return false; // beim Installieren gewählt
+    const QSettings settings;
+    // schon gefragt, oder die Option selbst umgestellt (Optionen speichert nur Abweichungen)
+    return !settings.value(kAsked).toBool() && !settings.contains(QStringLiteral("options/") + kOption);
+}
+
+void storeAnswer(bool yes)
+{
+    QSettings().setValue(kAsked, true);
+    Options::instance().set(kOption, yes);
+    // gleich der Vorgabe: ausdrücklich ablegen, damit eine spätere Vorgabe des Rechners die Antwort nicht ändert
+    QSettings().setValue(QStringLiteral("options/") + kOption, yes);
+}
+
+bool askQuestion(QWidget* parent)
+{
+    QMessageBox box(QMessageBox::Question, UpdateChecker::tr("Nach neuen Versionen suchen"),
+                    UpdateChecker::tr("Automatisch nach neuen Versionen suchen?"), QMessageBox::Yes | QMessageBox::No, parent);
+    box.setObjectName(QStringLiteral("updateCheckQuestion"));
+    box.setInformativeText(UpdateChecker::tr("TANGENTA fragt dann nach dem Start bei GitHub (api.github.com), ob es eine neuere "
+                                             "Version gibt, und sendet dabei nur die Programmversion. Sie können das später unter "
+                                             "Extras > Optionen > Arbeitsbereich > Allgemein ändern."));
+    box.setDefaultButton(QMessageBox::Yes);
+    const bool yes = box.exec() == QMessageBox::Yes;
+    storeAnswer(yes);
+    return yes;
+}
+
+bool automaticCheck()
+{
+    return !questionNeeded() && Options::instance().flag(kOption);
 }
 
 } // namespace update

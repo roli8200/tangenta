@@ -86,6 +86,9 @@ public:
     bool isDocumentless() const { return m_documentless; }
     // Hilfe > Nach neuer Version suchen (manual) bzw. beim Start (still, nur bei neuer Version)
     void checkForUpdates(bool manual);
+    // Beim Start (main.cpp): ohne Wahl beim Installieren einmal fragen «Automatisch nach neuen Versionen suchen?»
+    // (nicht über einem anderen Dialog, sonst später), dann suchen, wenn eingeschaltet (UpdateCheck.h)
+    void startupUpdateCheck();
     // Hilfe (F1): Kennung der Stelle, die zum Fenster mit dem Fokus passt (Dialog, Andockfenster, Werkzeug)
     QString helpTopic() const;
     void showHelp(const QString& topic);

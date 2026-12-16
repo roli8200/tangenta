@@ -189,10 +189,14 @@ bool readSystemConfig(const QString& file, MachinePolicy* policy)
     };
     MachinePolicy p;
     p.perspective = fromKey(value(QStringLiteral("DefaultPerspective")).toString());
+    const auto yesNo = [](const QString& v) { return v != QLatin1String("0") && v.compare(QStringLiteral("false"), Qt::CaseInsensitive) != 0; };
     const QString ask = value(QStringLiteral("AskPerspective")).toString().trimmed();
     if (!ask.isEmpty())
-        p.ask = ask != QLatin1String("0") && ask.compare(QStringLiteral("false"), Qt::CaseInsensitive) != 0;
-    if (!p.perspective && !p.ask)
+        p.ask = yesNo(ask);
+    const QString update = value(QStringLiteral("UpdateCheck")).toString().trimmed();
+    if (!update.isEmpty())
+        p.updateCheck = yesNo(update);
+    if (!p.perspective && !p.ask && !p.updateCheck)
         return false;
     *policy = p;
     return true;
@@ -210,6 +214,9 @@ MachinePolicy machinePolicy()
     p.perspective = fromKey(hklm.value(QStringLiteral("DefaultPerspective")).toString());
     if (hklm.contains(QStringLiteral("AskPerspective")))
         p.ask = hklm.value(QStringLiteral("AskPerspective")).toInt() != 0;
+    // Wahl des Setups bzw. MSI (UPDATECHECK, als Zeichenkette «0»/«1»)
+    if (const QString update = hklm.value(QStringLiteral("UpdateCheck")).toString().trimmed(); !update.isEmpty())
+        p.updateCheck = update != QLatin1String("0");
 #else
     for (const QString& file : templates::systemConfigFiles())
         if (readSystemConfig(file, &p))

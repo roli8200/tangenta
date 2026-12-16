@@ -38,7 +38,7 @@ Stellen Sie unter **Ansicht > Oberflächengrösse** eine andere Stufe ein (70 % 
 
 ### Wie erfahre ich von neuen Versionen?
 
-**Hilfe > Nach neuer Version suchen …** fragt bei GitHub nach der neuesten Veröffentlichung. Ist die Option «Beim Start nach neuen Versionen suchen» unter **Extras > Optionen > Arbeitsbereich > Allgemein** eingeschaltet, prüft TANGENTA das bei jedem Start. Dabei wird nur die öffentliche Liste der Veröffentlichungen abgefragt, ohne Angaben zu Ihnen. Ihre installierte Version zeigt **Hilfe > Über TANGENTA …**.
+**Hilfe > Nach neuer Version suchen …** fragt bei GitHub (`api.github.com`) nach der neuesten Veröffentlichung. Ist die Option «Beim Start nach neuen Versionen suchen» unter **Extras > Optionen > Arbeitsbereich > Allgemein** eingeschaltet, prüft TANGENTA das bei jedem Start. Gesendet wird dabei nur die Programmversion; GitHub sieht wie bei jedem Abruf Ihre IP-Adresse. Ob TANGENTA von selbst sucht, wählen Sie im Setup; ohne diese Wahl fragt TANGENTA einmal nach dem ersten Start (siehe [Neue Versionen](01-erste-schritte.md#setup-updatecheck)). Ihre installierte Version zeigt **Hilfe > Über TANGENTA …**.
 
 ### Wie ändere ich später Schriften, Vorlagen oder KI-Modelle? (Windows)
 

@@ -137,12 +137,16 @@ Only for the **installation packages** (section 5):
 
 The Windows script downloads Ghostscript (for EPS/PS import) by itself the first time, version
 10.08.0 from https://github.com/ArtifexSoftware/ghostpdl-downloads, and ONNX Runtime for the local AI
-models from NuGet (checked against fixed SHA-256 sums): ONNX Runtime with DirectML 1.24.4
-(`Microsoft.ML.OnnxRuntime.DirectML`, the newest DirectML build), `DirectML.dll` 1.15.4
-(`Microsoft.AI.DirectML`) and the WebGPU plugin 0.6.0 (`Microsoft.ML.OnnxRuntime.EP.WebGpu`,
-`onnxruntime_providers_webgpu.dll` plus `dxcompiler.dll`), so that the models run on the graphics card
-(see "AI models on the graphics card" in 5.1). `build-windows.ps1 -CpuOnlyAi` (also
-`package-windows.ps1 -CpuOnlyAi`) takes ONNX Runtime 1.32.0 without graphics card support instead. On
+models from NuGet (checked against fixed SHA-256 sums; all addresses, versions and sums of these downloads are in
+`packaging/third-party-downloads.json`, read by `tools/third-party.ps1`; download folder: variable `VEK_DEPS_ROOT`,
+otherwise `%USERPROFILE%`): ONNX Runtime with DirectML 1.24.4
+(`Microsoft.ML.OnnxRuntime.DirectML`, the newest DirectML build) and the WebGPU plugin 0.6.0
+(`Microsoft.ML.OnnxRuntime.EP.WebGpu`, `onnxruntime_providers_webgpu.dll` plus `dxcompiler.dll`), so that the models
+run on the graphics card (see "AI models on the graphics card" in 5.1). `DirectML.dll` 1.15.4 itself
+(`Microsoft.AI.DirectML`, Microsoft license, not open source) is **not** in the packages (decision 16.12.2026, SignPath
+Foundation): the setup, the MSI (`DIRECTML=1`) and TANGENTA download it from nuget.org when needed (see "DirectML" in
+5.2). `build-windows.ps1 -BundleDirectML` still bundles it, for internal builds only. `build-windows.ps1 -CpuOnlyAi`
+(also `package-windows.ps1 -CpuOnlyAi`) takes ONNX Runtime 1.32.0 without graphics card support instead. On
 Linux, TANGENTA uses the system Ghostscript (`libgs10`); the Linux packages bring their own ONNX
 Runtime 1.32.0 and its WebGPU plugin.
 
@@ -520,13 +524,17 @@ Every installation package brings three extras: the templates, the bundled fonts
 templates are part of the source code: `packaging/templates/<language>/<category>/*.vte` in German,
 English, French and Italian (`de`, `en`, `fr`, `it`). Installed, they keep this structure under the global
 template folder; TANGENTA shows the folder of its user interface language, otherwise `en`, otherwise `de`.
-Fonts and models are not in the repository; prepare them once before you build packages.
+Everything else a package needs is in the repository too or is downloaded with a fixed address and SHA-256, so
+that GitHub can build the packages (`.github/workflows/windows.yml`): the fonts in `packaging/fonts/bundled`, the
+style transfer models in `packaging/models`, the other AI models from the addresses in `src/core/Matting.cpp`.
 
 **Fonts.** `packaging/fonts/fonts-approved.json` lists the bundled font families, all under free
-licenses. `tools/fonts/fetch_fonts.py` downloads them (Google Fonts as static TTF styles, the others from
-their sources on GitHub, GitLab or CTAN), adds the license file of each family, checks that umlauts, ß,
-€ and «» are present and writes everything to `build/fonts-cache`, together with the index
-`fonts-index.json`. On Windows:
+licenses. The files, their license texts and the index `fonts-index.json` are in `packaging/fonts/bundled`;
+`package-windows.ps1` takes them from there. To update them, `tools/fonts/fetch_fonts.py` downloads them
+(Google Fonts as static TTF styles, the others from their sources on GitHub, GitLab or CTAN), adds the license file
+of each family, checks that umlauts, ß, € and «» are present and writes everything to `build/fonts-cache` (another
+folder: variable `VEK_FONT_CACHE`; for the repository `VEK_FONT_CACHE=packaging/fonts/bundled`), together with the
+index `fonts-index.json`. On Windows:
 
 ```powershell
 python -m pip install --user fonttools brotli
@@ -556,20 +564,22 @@ enough, set the variable `GITHUB_TOKEN` to a personal access token.
 | `adain-encoder.onnx`, `adain-decoder.onnx` | style transfer, always part of the program | |
 
 The two style transfer models have no download address. They are the encoder and decoder of
-pytorch-AdaIN, converted to ONNX (source and license in `packaging/LICENSE-AdaIN.txt`). Provide them
-yourself.
+pytorch-AdaIN, converted to ONNX, and are in the repository: `packaging/models` (source and license in
+`packaging/LICENSE-AdaIN.txt`; `tools/models/adain-export.py` converts them again from the published weights and
+gives the same files byte for byte with torch 2.15.0).
 
 - **Windows:** the model cache is `%USERPROFILE%\deps\tangenta-models` (another folder: variable
   `VEK_MODEL_CACHE`). `package-windows.ps1` downloads the other models into it by itself and checks
-  them. If the style transfer models are missing, it stops with `Stiltransfer-Modell fehlt`.
+  them; the style transfer models come from `packaging/models`.
 - **Linux, Flatpak and macOS:** the scripts take fonts and models from `build/extras` (another folder:
   variable `TANGENTA_EXTRAS`). Download the models from the addresses in `Matting.cpp` (and compare
   the SHA-256) or copy them from a Windows model cache:
 
   ```sh
   mkdir -p build/extras/models
-  cp -R build/fonts-cache build/extras/fonts          # with fonts-index.json
-  cp <folder with the models>/*.onnx build/extras/models/   # all models, including adain-*.onnx
+  cp -R packaging/fonts/bundled build/extras/fonts    # with fonts-index.json
+  cp packaging/models/adain-*.onnx build/extras/models/
+  cp <folder with the models>/*.onnx build/extras/models/   # the downloaded models
   ```
 
   The .deb, .rpm and Flatpak scripts stop with `Fehlt: …` if `models/adain-encoder.onnx` or
@@ -582,7 +592,7 @@ fastest path first, each only if its library and driver are present, the process
 
 | System | Paths | Files next to ONNX Runtime |
 |---|---|---|
-| Windows | DirectML, then WebGPU over Direct3D 12 | `onnxruntime.dll` (DirectML build), `onnxruntime_providers_shared.dll`, `DirectML.dll`, `onnxruntime_providers_webgpu.dll`, `dxcompiler.dll` |
+| Windows | DirectML, then WebGPU over Direct3D 12 | `onnxruntime.dll` (DirectML build), `onnxruntime_providers_shared.dll`, `onnxruntime_providers_webgpu.dll`, `dxcompiler.dll`; `DirectML.dll` only if the setup or the MSI downloaded it (otherwise TANGENTA offers it once, see 5.2) |
 | Linux | WebGPU over Vulkan, then CUDA if the CUDA plugin is installed | `libonnxruntime.so`, `libonnxruntime_providers_webgpu.so`; CUDA: `libonnxruntime_providers_cuda.so` (not bundled, about 300 MB, needs CUDA 12.8+/13 and cuDNN 9 on the system) |
 | macOS | none yet (later WebGPU over Metal or CoreML) | |
 
@@ -593,13 +603,14 @@ once in the status bar. Variables for tests and measurements: `VEK_AI_DEVICE` (`
 key such as `10de:1cb6:0`), `VEK_NO_GPU` (do not look for cards), `VEK_ORT_WEBGPU` and `VEK_ORT_CUDA`
 (plugin files), `VEK_AI_SOFTWARE_GPU` (also accept software Vulkan such as lavapipe),
 `VEK_AI_IGNORE_NEEDS` (every model on every card), `VEK_AI_BENCH=1` (test `aiDeviceBenchmark`).
-For a build folder on Windows, copy the five DLLs above next to the test programs (the
-`onnxruntime.dll` in System32 is version 1.10 and too old; the `DirectML.dll` there is 1.8 and fails).
+For a build folder on Windows, copy the DLLs above (and `DirectML.dll` 1.15.4 from the NuGet package) next to the
+test programs (the `onnxruntime.dll` in System32 is version 1.10 and too old; the `DirectML.dll` there is 1.8 and
+fails, so TANGENTA never uses it).
 
-**Optional on Windows: denoiser.** If Open Image Denoise 2.5.1
-(https://github.com/RenderKit/oidn/releases) is unpacked to `%USERPROFILE%\deps\oidn-2.5.1.x64.windows`
-(another folder: variable `VEK_OIDN_DIR`), the Windows packages include it. Otherwise the script warns
-and the packages work without denoising.
+**On Windows: denoiser.** `package-windows.ps1` puts Open Image Denoise 2.5.1
+(https://github.com/RenderKit/oidn/releases) into the Windows packages. It downloads the release once (address and
+SHA-256 in `packaging/third-party-downloads.json`) and unpacks it to `%USERPROFILE%\deps\oidn-2.5.1.x64.windows`
+(another folder: variable `VEK_OIDN_DIR`).
 
 ### 5.2 Windows: MSI and Setup.exe
 
@@ -633,6 +644,7 @@ same without Make, with optional switches:
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\package-windows.ps1 [-SkipBuild] [-SkipTests] [-LegacyBundles]
     [-BuildDir <build folder>] [-Dist <program folder>] [-Out <target>] [-FontCache <folder>] [-Work <folder>]
+    [-QtRoot <aqtinstall folder>] [-Stage Binaries] [-SignedBinaries <folder>] [-AllowTestSignature]
 ```
 
 `-SkipBuild` packs the existing `build\dist\TANGENTA` without building again (the build folder, default
@@ -727,7 +739,36 @@ The groups and all models come from `src\core\Matting.cpp`, new models appear by
 models are always installed.
 
 **Other MSI properties:** `INSTALLFOLDER`, `DESKTOPSHORTCUT=1`, `ASSOCIATE=0` (do not associate `.vek`
-and `.vte`).
+and `.vte`), `UPDATECHECK=1|0` and `DIRECTML=1|0` (both below).
+
+**Update check (decision 16.12.2026).** TANGENTA looks for new versions only with consent. The setup shows
+«Check for new versions automatically» on its options page (default yes, with the note that only the program version
+goes to api.github.com); the MSI takes `UPDATECHECK=1|0` (default `1`, on an upgrade the previous choice). Both store
+it as `UpdateCheck` in `HKLM\Software\TANGENTA`, next to `DefaultPerspective`/`AskPerspective`; TANGENTA takes it as
+the default of `ws/general/updateCheck` and does not ask. Without that value (portable, macOS, Linux, or installed
+before 0.96) TANGENTA asks once after the start: «Automatically check for new versions? Yes / No»
+(`src/app/UpdateCheck.h`). On macOS and Linux an administrator can preset `UpdateCheck = 0|1` in the system
+configuration file (`/Library/Preferences/ch.tangenta.Tangenta.plist`, `/etc/tangenta/tangenta.ini`, as for the
+perspective).
+
+**DirectML (decision 16.12.2026).** `DirectML.dll` (Microsoft DirectML license, not open source, so not allowed in the
+packages signed by the SignPath Foundation; its license §3e does not allow offering it on its own from our server, and
+the inbox `DirectML.dll` of Windows 11, even 24H2/25H2, is 1.8 and too old) comes from the fixed nuget.org address of
+`Microsoft.AI.DirectML` 1.15.4. Address, entry name, sizes and SHA-256 of the DLL and of `LICENSE.txt` are in
+`packaging/third-party-downloads.json` (entry `directml`); CMake generates `<build>/generated/directml-source.h` from
+it for TANGENTA, the setup and `tangenta-msi.dll`. The download reads only the central directory and the DLL entry
+with HTTP range requests (about 9 MB instead of 202 MB, `src/core/ZipRange.h`), falls back to the whole package if the
+server ignores ranges, checks size and SHA-256 and puts `DirectML.dll` and `DirectML-LICENSE.txt` next to
+`onnxruntime.dll`. `onnxruntime.dll` loads `DirectML.dll` only on demand (delay load), so without it the models run
+with WebGPU or on the processor.
+
+| Where | When | How |
+|---|---|---|
+| Setup | graphics card present and online setup; announced in the summary and in the **Models** tab (can be switched off) | `SetupWorker::placeDirectMl` after the MSI; failures do not stop the installation; silently `DIRECTML=0` |
+| MSI | `DIRECTML=1` (default), only with a hardware graphics card | custom action `DownloadDirectML` in `tangenta-msi.dll` (WinHTTP, deferred, `Return="ignore"`); the setup passes `DIRECTML=0` and downloads itself |
+| TANGENTA | DLL missing (offline setup, MSI without network, portable) and «Graphics card for AI models» is not «Processor»: once, at the first model run on a card | asks with source, size and license, downloads into `%LOCALAPPDATA%\Tangenta\Tangenta\directml` (`VEK_DIRECTML_DIR`) and loads it before ONNX Runtime (`src/app/DirectMlOffer.h`) |
+
+Uninstalling removes the downloaded `DirectML.dll` and its license file (custom action `RemoveDownloadedModels`).
 
 The setup takes the same properties on its command line and passes any other `PROPERTY=value` on to
 the MSI:
@@ -741,6 +782,8 @@ the MSI:
 | `InstallFolder=…`, `DesktopShortcut=1` | as `INSTALLFOLDER`, `DESKTOPSHORTCUT` (silent default 0; with the user interface the desktop shortcut is preselected on a new installation) |
 | `InstallDrawingModels=0`, `InstallMattingModel=0`, `Install<Group>Models=0`, `MODELS=…` | leave out models |
 | `FONTS=…`, `TemplateLang=…`, `TEMPLATECATS=…`, `ASSOCIATE=0` | as for the MSI |
+| `UPDATECHECK=0` | TANGENTA does not check for new versions automatically (default `1`, on an upgrade the previous choice); passed to the MSI |
+| `DIRECTML=0` | do not download `DirectML.dll` from nuget.org (default `1` with a graphics card); the setup downloads it itself and passes `DIRECTML=0` to the MSI |
 | `KEEPSETUP=0` | do not keep the setup copy (default `1`); **Change** then asks for the setup or downloads it |
 | `SETUPURL=https://…` | where **Change** without a copy downloads the setup (default: GitHub release of the version) |
 
@@ -773,6 +816,7 @@ flowchart LR
 | MSI with target folder | `msiexec /i TANGENTA-0.95-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1` |
 | MSI without AI models | `msiexec /i TANGENTA-0.95-x64.msi /qn MODELS=None` |
 | MSI without fonts | `msiexec /i TANGENTA-0.95-x64.msi /qn FONTS=None` |
+| MSI without update check and without download from nuget.org | `msiexec /i TANGENTA-0.95-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
 | MSI with French and Italian templates | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=fr,it` |
 | MSI with log file | `msiexec /i TANGENTA-0.95-x64.msi /qn /l*v C:\Temp\tangenta.log` |
 | Remove MSI | `msiexec /x TANGENTA-0.95-x64.msi /qn` |
@@ -785,6 +829,16 @@ They create a start menu entry, associate `.vek` drawings and `.vte` templates w
 preview images of both in Explorer, as thumbnails and in the preview pane (`tangenta-thumbs.dll`),
 list TANGENTA under **Open with** for the vector formats it imports and register the link protocol
 `tangenta:`. A newer version replaces an older one.
+
+**On GitHub and code signing.** `.github/workflows/windows.yml` builds the same packages on a GitHub-hosted
+Windows runner (tags `v*`, branches `ci/**`, by hand), runs `tst_core` and uploads the artifact
+`TANGENTA-windows`. Qt and MinGW come from aqtinstall (`VEK_QT_ROOT`, also understood by `build-windows.ps1`
+and `package-windows.ps1` as `-QtRoot`). The workflow builds the graphics card version without `DirectML.dll`
+(variable or input `TANGENTA_AI` = `gpu`, default) or with `-CpuOnlyAi` (`cpu`); it never bundles `DirectML.dll`,
+because it is not open source (see "DirectML" above). Signing through the SignPath Foundation is off until the
+repository variable `SIGNPATH_ENABLED` is `true`; then `package-windows.ps1 -Stage Binaries` hands the own program
+files to a first signing request and `-SignedBinaries <folder>` builds MSI and setups with the signed files, which a
+second request signs. Details: `packaging/windows/signpath/README.md`.
 
 ### 5.3 Linux: .deb for Debian and Ubuntu
 

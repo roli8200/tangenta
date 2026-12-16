@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SignPath, zweite Signieranfrage (Artefakt-Konfiguration «packages»): die fertigen Windows-Pakete, gebaut mit den
+     signierten Programmdateien der ersten Anfrage. Inhalt des GitHub-Artefakts «unsigned-packages» (ZIP):
+     TANGENTA-<version>-x64.msi, TANGENTA-<version>-x64-setup.exe, TANGENTA-<version>-x64-setup-offline.exe.
+     Die Setups sind ein eigener Stub (packaging/windows/setup-stub.cpp) mit angehängten Daten; das Format lässt Platz
+     für die Authenticode-Signatur am Dateiende (packaging/windows/setup-payload.h). -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <msi-file path="TANGENTA-${version}-x64.msi">
+      <authenticode-sign hash-algorithm="sha256" description="TANGENTA" description-url="https://tangenta.ch" />
+    </msi-file>
+    <pe-file-set product-name="TANGENTA" product-version="${version}">
+      <include path="TANGENTA-${version}-x64-setup.exe" />
+      <include path="TANGENTA-${version}-x64-setup-offline.exe" />
+      <for-each>
+        <authenticode-sign hash-algorithm="sha256" description="TANGENTA Setup" description-url="https://tangenta.ch" />
+      </for-each>
+    </pe-file-set>
+  </zip-file>
+</artifact-configuration>

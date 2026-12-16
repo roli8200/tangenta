@@ -9,6 +9,7 @@
 #include <QString>
 
 #include <atomic>
+#include <functional>
 #include <vector>
 
 namespace vek::matting {
@@ -107,6 +108,23 @@ struct DeviceUse {
     bool discrete = false;
 };
 DeviceUse deviceFor(const Model& model);
+// --- DirectML (Windows, ROKA 16.12.2026) ---
+// DirectML.dll (Microsoft, nicht quelloffen) liegt nicht im Paket. Setup bzw. MSI legen sie neben onnxruntime.dll; fehlt
+// sie dort, lädt TANGENTA sie auf Wunsch nach directMlDirectory() (ohne Administratorrechte) und lädt sie vor ONNX
+// Runtime selbst (gleicher Modulname: ONNX Runtime nimmt dann diese). Ohne DirectML rechnen die Modelle mit WebGPU oder
+// auf dem Prozessor (ONNX Runtime lädt DirectML.dll erst bei Bedarf).
+QString directMlDirectory();
+// DirectML nutzbar (neben ONNX Runtime oder geladen); false ohne Windows
+bool directMlActive();
+// ONNX Runtime könnte DirectML nutzen und eine Grafikkarte ist da, aber DirectML.dll fehlt (nach der Suche der Karten)
+bool directMlMissing();
+// Wird einmal je Programmlauf aufgerufen, wenn die Suche der Karten directMlMissing() ergibt und die Einstellung nicht
+// «Prozessor» ist (aus dem Faden der Rechnung: der Empfänger reicht es an die Oberfläche weiter)
+void setDirectMlMissingHandler(std::function<void()> handler);
+// Nach dem Laden nach directMlDirectory(): DLL laden und die Karten neu suchen. false (mit Grund), wenn schon eine andere
+// DirectML.dll im Prozess ist; dann gilt sie ab dem nächsten Start.
+bool activateDirectMl(QString* error = nullptr);
+
 // Geladene Modelle freigeben (Tests; eine neue Einstellung tut es von selbst)
 void releaseSessions();
 // Geladene Modelle als «Datei@Rechenweg» (aidevice::attemptKey), für Prüfungen

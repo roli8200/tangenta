@@ -16,6 +16,7 @@
 #include <miniz.h> // nur für Testdateien (xlsx, ods)
 #endif
 #include "Matting.h"
+#include "ZipRange.h"
 #include "Cutout.h"
 #include "ImageCorrect.h"
 #include "Blend.h"
@@ -11585,6 +11586,78 @@ private slots:
         QJsonObject json;
         plain.writeProperties(json);
         QVERIFY(!json.contains(QStringLiteral("sampleText")));
+    }
+
+    // --- DirectML aus dem NuGet-Paket: einzelne ZIP-Einträge über Teilabrufe (ROKA 16.12.2026) ---
+    void zipRangeSingleEntries()
+    {
+        // Paket wie Microsoft.AI.DirectML: viele Einträge, die DLL gepackt, die Lizenz gespeichert, Kommentar am Ende
+        QByteArray dll(300000, Qt::Uninitialized);
+        quint32 x = 12345;
+        for (char& c : dll) {
+            x = x * 1103515245u + 12345u;
+            c = char((x >> 16) % 7); // gut packbar, aber nicht trivial
+        }
+        const QByteArray license = "MICROSOFT SOFTWARE LICENSE TERMS (Probe)\n";
+        mz_zip_archive zip{};
+        QVERIFY(mz_zip_writer_init_heap(&zip, 0, 0));
+        for (int i = 0; i < 60; ++i) { // Zentralverzeichnis grösser als ein kleines Ende
+            const QByteArray name = QByteArray("lib/net/padding-") + QByteArray::number(i) + QByteArray(80, 'x') + ".txt";
+            QVERIFY(mz_zip_writer_add_mem(&zip, name.constData(), "x", 1, MZ_BEST_COMPRESSION));
+        }
+        QVERIFY(mz_zip_writer_add_mem(&zip, "bin/x64-win/DirectML.dll", dll.constData(), size_t(dll.size()), MZ_BEST_COMPRESSION));
+        QVERIFY(mz_zip_writer_add_mem(&zip, "LICENSE.txt", license.constData(), size_t(license.size()), MZ_NO_COMPRESSION));
+        void* buffer = nullptr;
+        size_t size = 0;
+        QVERIFY(mz_zip_writer_finalize_heap_archive(&zip, &buffer, &size));
+        QByteArray file(static_cast<const char*>(buffer), qsizetype(size));
+        mz_zip_writer_end(&zip);
+        const auto bytes = [&file](qint64 from) { return reinterpret_cast<const uint8_t*>(file.constData()) + from; };
+
+        // Nur 2000 Bytes vom Ende: das Verzeichnis reicht weiter zurück, dann ab seinem Beginn
+        std::vector<ziprange::Entry> entries;
+        uint64_t needFrom = 0;
+        std::string error;
+        qint64 tailFrom = file.size() - 2000;
+        QCOMPARE(ziprange::readDirectory(bytes(tailFrom), 2000, uint64_t(tailFrom), uint64_t(file.size()), &entries, &needFrom, &error),
+                 ziprange::Status::NeedMore);
+        QVERIFY(qint64(needFrom) < tailFrom);
+        tailFrom = qint64(needFrom);
+        QCOMPARE(ziprange::readDirectory(bytes(tailFrom), size_t(file.size() - tailFrom), uint64_t(tailFrom), uint64_t(file.size()),
+                                         &entries, &needFrom, &error),
+                 ziprange::Status::Ok);
+        QCOMPARE(int(entries.size()), 62);
+        const ziprange::Entry* e = ziprange::find(entries, "bin/x64-win/DirectML.dll");
+        QVERIFY(e);
+        QCOMPARE(e->method, 8);
+        QVERIFY(e->compressedSize < e->size);
+        uint64_t first = 0, last = 0;
+        ziprange::span(*e, uint64_t(file.size()), &first, &last);
+        QCOMPARE(first, e->localOffset);
+        QVERIFY(last < uint64_t(file.size()));
+        std::vector<uint8_t> out;
+        QVERIFY2(ziprange::extract(bytes(qint64(first)), size_t(last - first + 1), *e, &out, &error), error.c_str());
+        QCOMPARE(QByteArray(reinterpret_cast<const char*>(out.data()), qsizetype(out.size())), dll);
+        // gespeichert (ohne Packen)
+        const ziprange::Entry* lic = ziprange::find(entries, "LICENSE.txt");
+        QVERIFY(lic);
+        QCOMPARE(lic->method, 0);
+        ziprange::span(*lic, uint64_t(file.size()), &first, &last);
+        QVERIFY(ziprange::extract(bytes(qint64(first)), size_t(last - first + 1), *lic, &out, &error));
+        QCOMPARE(QByteArray(reinterpret_cast<const char*>(out.data()), qsizetype(out.size())), license);
+        QVERIFY(!ziprange::find(entries, "bin/arm64-win/DirectML.dll"));
+
+        // Beschädigt: ein Byte in den gepackten Daten, abgeschnittene Daten, kein ZIP
+        ziprange::span(*e, uint64_t(file.size()), &first, &last);
+        QByteArray broken = file.mid(qint64(first), qint64(last - first + 1));
+        broken[broken.size() / 2] = char(broken[broken.size() / 2] ^ 0x55);
+        QVERIFY(!ziprange::extract(reinterpret_cast<const uint8_t*>(broken.constData()), size_t(broken.size()), *e, &out, &error));
+        QVERIFY(!ziprange::extract(bytes(qint64(first)), 100, *e, &out, &error));
+        const QByteArray junk(5000, 'j');
+        QCOMPARE(ziprange::readDirectory(reinterpret_cast<const uint8_t*>(junk.constData()), size_t(junk.size()), 0, uint64_t(junk.size()),
+                                         &entries, &needFrom, &error),
+                 ziprange::Status::Error);
+        mz_free(buffer);
     }
 };
 

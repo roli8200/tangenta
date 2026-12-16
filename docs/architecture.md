@@ -117,8 +117,9 @@ GPL-3.0-or-later. miniz is licensed under MIT and therefore compatible; TweetNaC
 packages, `third_party/tweetnacl`) is in the public domain. Loaded at run time, not
 linked: ONNX Runtime (MIT) with its WebGPU plugin (MIT), Intel Open Image Denoise (Apache 2.0),
 Ghostscript (AGPLv3, combinable under GPLv3 § 13). On Windows ONNX Runtime loads `DirectML.dll`
-(Microsoft DirectML licence, redistributable with Windows applications); TANGENTA does not call it
-itself, and it is a newer copy of a Windows system component (GPLv3 § 1, system libraries). Models: BiRefNet and Informative Drawings (MIT), Depth Anything V2 Small
+(Microsoft DirectML licence, not open source); it is not in the packages: the setup, the MSI (`DIRECTML=1`) or, on
+request, TANGENTA itself download it from nuget.org (`src/app/DirectMlDownload.h`), and TANGENTA does not call it
+itself. Models: BiRefNet and Informative Drawings (MIT), Depth Anything V2 Small
 (Apache 2.0), AdaIN weights (MIT), Real-ESRGAN x4plus and General x4v3 (BSD-3-Clause).
 
 ## Property bar and object-specific editing

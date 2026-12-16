@@ -4,14 +4,20 @@
 #   powershell -ExecutionPolicy Bypass -File tools\build-windows.ps1
 
 # -CpuOnlyAi: KI-Modelle nur auf dem Prozessor (ONNX Runtime 1.32.0 ohne Grafikkarte, wie bis 0.96); Vorgabe ist die
-#             Fassung mit DirectML und der WebGPU-Erweiterung (Grafikkarte, ROKA 14.12.2026)
-param([string]$Target = (Join-Path $env:USERPROFILE 'Tangenta'), [switch]$SkipTests, [switch]$CpuOnlyAi,
-      [string]$Build = (Join-Path $env:USERPROFILE 'build\tangenta-release'))
+#             Fassung für die Grafikkarte: ONNX Runtime mit DirectML-Anbindung und die WebGPU-Erweiterung (ROKA 14.12.2026),
+#             aber ohne DirectML.dll (ROKA 16.12.2026: nicht quelloffen; Setup, MSI DIRECTML=1 und TANGENTA laden sie)
+# -BundleDirectML: DirectML.dll doch mitliefern (interne Pakete; nicht für die über SignPath signierten)
+# -QtRoot:    Ordner von aqtinstall (Vorgabe Variable VEK_QT_ROOT, sonst %USERPROFILE%\Qt; GitHub Actions)
+# Fremddateien (Ghostscript, ONNX Runtime, DirectML) mit Adresse und SHA-256 in packaging\third-party-downloads.json
+param([string]$Target = (Join-Path $env:USERPROFILE 'Tangenta'), [switch]$SkipTests, [switch]$CpuOnlyAi, [switch]$BundleDirectML,
+      [string]$Build = (Join-Path $env:USERPROFILE 'build\tangenta-release'),
+      [string]$QtRoot = $(if ($env:VEK_QT_ROOT) { $env:VEK_QT_ROOT } else { Join-Path $env:USERPROFILE 'Qt' }))
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'third-party.ps1')
 
 $qtVersion = '6.10.3'
-$qtRoot    = Join-Path $env:USERPROFILE 'Qt'
+$qtRoot    = $QtRoot
 $qtDir     = Join-Path $qtRoot "$qtVersion\mingw_64"
 $mingwBin  = Join-Path $qtRoot 'Tools\mingw1310_64\bin'
 $source    = Split-Path -Parent $PSScriptRoot
@@ -68,19 +74,8 @@ $mockTarget = Join-Path $target 'mockups'
 New-Item -ItemType Directory -Force $mockTarget | Out-Null
 Copy-Item (Join-Path $source 'resources\mockups\mockups.tgm') $mockTarget -Force
 # Ghostscript (EPS/PS-Import) als Bibliothek im Programmordner, läuft im TANGENTA-Prozess.
-# Quelle: offizielles Windows-Paket, einmalig nach %USERPROFILE%\ghostscript entpackt (7-Zip).
-$gsVersion = '10.08.0'
-$gsTag     = 'gs10080'
-$gsDir     = Join-Path $env:USERPROFILE "ghostscript\$gsVersion"
-if (-not (Test-Path (Join-Path $gsDir 'bin\gsdll64.dll'))) {
-    $setup = Join-Path $env:USERPROFILE "ghostscript\dl\${gsTag}w64.exe"
-    New-Item -ItemType Directory -Force (Split-Path $setup) | Out-Null
-    if (-not (Test-Path $setup)) {
-        Invoke-WebRequest "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/$gsTag/${gsTag}w64.exe" -OutFile $setup
-    }
-    & 'C:\Program Files\7-Zip\7z.exe' x -y "-o$gsDir" $setup 'bin\gsdll64.dll' 'doc\COPYING' | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw 'Ghostscript entpacken fehlgeschlagen' }
-}
+# Quelle: offizielles Windows-Paket 10.08.0 (third-party-downloads.json, SHA-256 geprüft), mit 7-Zip entpackt.
+$gsDir = Get-ThirdParty 'ghostscript'
 Copy-Item (Join-Path $gsDir 'bin\gsdll64.dll') $target -Force
 $licTarget = Join-Path $target 'licenses'
 New-Item -ItemType Directory -Force $licTarget | Out-Null
@@ -100,24 +95,13 @@ foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
 # Paket Microsoft.AI.DirectML (die Fassung 1.8 in System32 ist zu alt: Resize scheitert) und die WebGPU-Erweiterung 0.6.0
 # (Direct3D 12; braucht dxcompiler.dll, nicht aber die D3D12-Vorschau aus dem Paket).
 # DirectML.dll steht unter der Microsoft-Lizenz für DirectML (Weitergabe mit Anwendungen für Windows erlaubt, Lizenztext
-# liegt bei); TANGENTA lädt sie nicht selbst, ONNX Runtime tut es.
-function Get-NuGetFiles([string]$id, [string]$version, [string]$sha256, [string]$dir, [string[]]$files) {
-    if (Test-Path (Join-Path $dir $files[0])) { return }
-    $pkg = Join-Path $env:USERPROFILE "onnxruntime\dl\$id.$version.nupkg"
-    New-Item -ItemType Directory -Force (Split-Path $pkg) | Out-Null
-    if (-not (Test-Path $pkg)) {
-        Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/$id/$version/$id.$version.nupkg" -OutFile $pkg
-    }
-    if ((Get-FileHash $pkg -Algorithm SHA256).Hash -ne $sha256) { Remove-Item $pkg; throw "Prüfsumme falsch: $pkg" }
-    & 'C:\Program Files\7-Zip\7z.exe' x -y "-o$dir" $pkg @files | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "$id entpacken fehlgeschlagen" }
-}
+# liegt bei); TANGENTA lädt sie nicht selbst, ONNX Runtime tut es (verzögert: ohne DirectML.dll läuft ONNX Runtime mit
+# WebGPU bzw. auf dem Prozessor). DirectML ist nicht quelloffen und darum nur mit -BundleDirectML im Paket; sonst lädt sie
+# das Setup bzw. das MSI (DIRECTML=1) von nuget.org, oder TANGENTA selbst auf Wunsch (ROKA 16.12.2026).
+# NuGet-Pakete, Fassungen und Prüfsummen: packaging\third-party-downloads.json
 $gpuFiles = 'DirectML.dll', 'onnxruntime_providers_shared.dll', 'onnxruntime_providers_webgpu.dll', 'dxcompiler.dll'
 if ($CpuOnlyAi) {
-    $ortVersion = '1.32.0'
-    $ortDir = Join-Path $env:USERPROFILE "onnxruntime\$ortVersion"
-    Get-NuGetFiles 'microsoft.ml.onnxruntime' $ortVersion 'A9150BC2992CBBB6722070DA9910E1FFA989A8BFC67BDD5BB8E745CA755641DB' $ortDir `
-        @('runtimes\win-x64\native\onnxruntime.dll', 'LICENSE')
+    $ortDir = Get-ThirdParty 'onnxruntime-cpu'
     Copy-Item (Join-Path $ortDir 'runtimes\win-x64\native\onnxruntime.dll') $target -Force
     Copy-Item (Join-Path $ortDir 'LICENSE') (Join-Path $licTarget 'ONNXRuntime-MIT.txt') -Force
     # Reste einer Fassung mit Grafikkarte entfernen
@@ -126,25 +110,24 @@ if ($CpuOnlyAi) {
         Remove-Item (Join-Path $licTarget $f) -ErrorAction SilentlyContinue
     }
 } else {
-    $ortDir = Join-Path $env:USERPROFILE 'onnxruntime\1.24.4-dml'
-    Get-NuGetFiles 'microsoft.ml.onnxruntime.directml' '1.24.4' '57E9F11B73437BEF7A309496135D4C1F96B1A8E9DDBA60013FA27BFC1D788681' $ortDir `
-        @('runtimes\win-x64\native\onnxruntime.dll', 'runtimes\win-x64\native\onnxruntime_providers_shared.dll', 'LICENSE', 'ThirdPartyNotices.txt')
-    $dmlDir = Join-Path $env:USERPROFILE 'onnxruntime\directml-1.15.4'
-    Get-NuGetFiles 'microsoft.ai.directml' '1.15.4' '4E7CB7DDCE8CF837A7A75DC029209B520CA0101470FCDF275C1F49736A3615B9' $dmlDir `
-        @('bin\x64-win\DirectML.dll', 'LICENSE.txt')
-    $webgpuDir = Join-Path $env:USERPROFILE 'onnxruntime\webgpu-0.6.0'
-    Get-NuGetFiles 'microsoft.ml.onnxruntime.ep.webgpu' '0.6.0' 'EC1123D85EDFF3DD4AA6ED40ADCF55DF6D69C60319F4430732D930E3DB5F83E7' $webgpuDir `
-        @('runtimes\win-x64\native\onnxruntime_providers_webgpu.dll', 'runtimes\win-x64\native\dxcompiler.dll', 'LICENSE', 'ThirdPartyNotices.txt')
+    $ortDir = Get-ThirdParty 'onnxruntime-directml'
+    $webgpuDir = Get-ThirdParty 'onnxruntime-webgpu'
     foreach ($f in 'onnxruntime.dll', 'onnxruntime_providers_shared.dll') {
         Copy-Item (Join-Path $ortDir "runtimes\win-x64\native\$f") $target -Force
     }
-    Copy-Item (Join-Path $dmlDir 'bin\x64-win\DirectML.dll') $target -Force
+    if ($BundleDirectML) {
+        $dmlDir = Get-ThirdParty 'directml'
+        Copy-Item (Join-Path $dmlDir 'bin\x64-win\DirectML.dll') $target -Force
+        Copy-Item (Join-Path $dmlDir 'LICENSE.txt') (Join-Path $licTarget 'DirectML-Lizenz.txt') -Force
+    } else {
+        # Rest einer Fassung mit mitgelieferter DirectML.dll
+        Remove-Item (Join-Path $target 'DirectML.dll'), (Join-Path $licTarget 'DirectML-Lizenz.txt') -ErrorAction SilentlyContinue
+    }
     foreach ($f in 'onnxruntime_providers_webgpu.dll', 'dxcompiler.dll') {
         Copy-Item (Join-Path $webgpuDir "runtimes\win-x64\native\$f") $target -Force
     }
     Copy-Item (Join-Path $ortDir 'LICENSE') (Join-Path $licTarget 'ONNXRuntime-MIT.txt') -Force
     Copy-Item (Join-Path $ortDir 'ThirdPartyNotices.txt') (Join-Path $licTarget 'ONNXRuntime-ThirdPartyNotices.txt') -Force
-    Copy-Item (Join-Path $dmlDir 'LICENSE.txt') (Join-Path $licTarget 'DirectML-Lizenz.txt') -Force
     Copy-Item (Join-Path $webgpuDir 'LICENSE') (Join-Path $licTarget 'ONNXRuntime-WebGPU-MIT.txt') -Force
     Copy-Item (Join-Path $webgpuDir 'ThirdPartyNotices.txt') (Join-Path $licTarget 'ONNXRuntime-WebGPU-ThirdPartyNotices.txt') -Force
 }

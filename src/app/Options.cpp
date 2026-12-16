@@ -387,7 +387,9 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("global/mcp/port"), 47811},
         {QStringLiteral("global/mcp/token"), QString()},
         {QStringLiteral("global/mcp/write"), true},
-        {QStringLiteral("ws/general/updateCheck"), true},
+        // Nach neuen Versionen suchen: nur mit Zustimmung (ROKA 16.12.2026, SignPath). Vorgabe ist die Wahl beim
+        // Installieren (UpdateCheck des Rechners); ohne sie aus, bis die einmalige Frage beantwortet ist (UpdateCheck.h)
+        {QStringLiteral("ws/general/updateCheck"), false},
         {QStringLiteral("global/ai/claudePath"), QString()},
         // Websuche der KI: 0 = SearXNG, 1 = Brave Search
         {QStringLiteral("global/web/provider"), 0},
@@ -467,6 +469,10 @@ QVariant Options::defaultValue(const QString& key) const
     if (key == QLatin1String("ws/general/askPerspective"))
         if (const std::optional<bool> ask = perspective::machinePolicy().ask)
             return *ask;
+    // Wahl beim Installieren «Automatisch nach neuen Versionen suchen» (Setup, MSI UPDATECHECK)
+    if (key == QLatin1String("ws/general/updateCheck"))
+        if (const std::optional<bool> update = perspective::machinePolicy().updateCheck)
+            return *update;
     return defaults().value(key);
 }
 

@@ -6670,6 +6670,20 @@ QString MainWindow::helpTopic() const
     return m_canvas ? tools.value(int(m_canvas->toolId())) : QString();
 }
 
+void MainWindow::startupUpdateCheck()
+{
+    if (update::questionNeeded()) {
+        if (QApplication::activeModalWidget()) {
+            QTimer::singleShot(5000, this, &MainWindow::startupUpdateCheck);
+            return;
+        }
+        if (!update::askQuestion(this))
+            return;
+    }
+    if (update::automaticCheck())
+        checkForUpdates(false);
+}
+
 void MainWindow::checkForUpdates(bool manual)
 {
     auto* checker = findChild<UpdateChecker*>();

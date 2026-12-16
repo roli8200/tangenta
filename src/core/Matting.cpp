@@ -1,8 +1,10 @@
 #include "Matting.h"
 
 #include "AiDevice.h"
+#include "directml-source.h"
 
 #include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -68,11 +70,14 @@ struct Runtime {
     QString error;
     QString version;
     QString directory; // Ordner der geladenen Bibliothek (leer = aus dem System)
+    QString directMl;  // DirectML.dll neben ONNX Runtime oder von TANGENTA geladen (leer = keine)
+    bool directMlMissing = false;
     // Grafikkarten (einmal gesucht) und je Versuch (attemptKey) das Gerät von ONNX Runtime
     bool scanned = false;
     QList<aidevice::Adapter> adapters;
     QHash<QString, const OrtEpDevice*> devices;
     QStringList notes;
+    QList<aidevice::Provider> registered; // angemeldete Erweiterungen (WebGPU, CUDA)
 };
 
 QMutex& mutex()
@@ -105,6 +110,37 @@ Info& info()
     return i;
 }
 
+#ifdef _WIN32
+// DirectML.dll mit Grösse und SHA-256 wie in directml-source.h (packaging/third-party-downloads.json)?
+bool validDirectMl(const QString& file)
+{
+    QFile f(file);
+    if (f.size() != VEK_DIRECTML_DLL_BYTES || !f.open(QIODevice::ReadOnly))
+        return false;
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    hash.addData(&f);
+    return hash.result().toHex() == QByteArrayLiteral(VEK_DIRECTML_DLL_SHA256);
+}
+
+// Die von TANGENTA geladene DirectML.dll vor ONNX Runtime laden: ONNX Runtime lädt «DirectML.dll» erst bei Bedarf
+// (verzögert) und nimmt dann das schon geladene Modul gleichen Namens. Leer, wenn keine da ist oder schon eine andere
+// (z.B. die zu alte aus System32) im Prozess steckt.
+QString preloadDirectMl()
+{
+    const QString file = directMlDirectory() + QStringLiteral("/DirectML.dll");
+    if (!QFileInfo::exists(file) || GetModuleHandleW(L"DirectML.dll") || !validDirectMl(file))
+        return {};
+    const std::wstring path = QDir::toNativeSeparators(file).toStdWString();
+    return LoadLibraryExW(path.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH) ? file : QString();
+}
+#endif
+
+std::function<void()>& directMlHandler()
+{
+    static std::function<void()> h;
+    return h;
+}
+
 Runtime& runtime()
 {
     static Runtime r;
@@ -125,6 +161,11 @@ Runtime& runtime()
     candidates << appDir + QStringLiteral("/libonnxruntime.so") << appDir + QStringLiteral("/../lib/libonnxruntime.so")
                << appDir + QStringLiteral("/../lib/tangenta/libonnxruntime.so")
                << QStringLiteral("libonnxruntime.so.1") << QStringLiteral("onnxruntime");
+#endif
+#ifdef _WIN32
+    // DirectML: liegt keine neben dem Programm, die von TANGENTA geladene vor ONNX Runtime laden
+    if (!QFileInfo::exists(appDir + QStringLiteral("/DirectML.dll")))
+        r.directMl = preloadDirectMl();
 #endif
     using GetApiBase = const OrtApiBase* (*)();
     for (const QString& c : candidates) {
@@ -159,6 +200,11 @@ Runtime& runtime()
         }
         if (const QFileInfo file(c); file.isAbsolute() && file.exists())
             r.directory = file.absolutePath();
+#ifdef _WIN32
+        // mitgeliefert bzw. vom Setup neben onnxruntime.dll gelegt
+        if (r.directMl.isEmpty() && !r.directory.isEmpty() && QFileInfo::exists(r.directory + QStringLiteral("/DirectML.dll")))
+            r.directMl = r.directory + QStringLiteral("/DirectML.dll");
+#endif
         r.error.clear();
         return r;
     }
@@ -356,11 +402,19 @@ void scanDevices(Runtime& r)
         return;
     r.scanned = true;
     scanDevicesOnce(r);
-    QMutexLocker lock(&infoMutex());
-    info().adapters = r.adapters;
-    info().notes = r.notes;
-    info().version = r.version;
-    info().scanned = true;
+    {
+        QMutexLocker lock(&infoMutex());
+        info().adapters = r.adapters;
+        info().notes = r.notes;
+        info().version = r.version;
+        info().scanned = true;
+    }
+    // DirectML fehlt: einmal je Programmlauf melden (das Programm bietet das Laden an), nicht bei «Prozessor»
+    static bool told = false;
+    if (r.directMlMissing && !told && directMlHandler() && aidevice::preference() != QLatin1String(aidevice::kCpu)) {
+        told = true;
+        directMlHandler()();
+    }
 }
 
 void scanDevicesOnce(Runtime& r)
@@ -372,8 +426,9 @@ void scanDevicesOnce(Runtime& r)
         if (p == aidevice::Provider::DirectML)
             continue; // eingebaut
         const QString file = pluginFile(r, p);
-        if (file.isEmpty())
+        if (file.isEmpty() || r.registered.contains(p))
             continue;
+        r.registered << p; // nach dem Laden von DirectML wird neu gesucht: Erweiterungen nur einmal anmelden
 #ifdef _WIN32
         const std::wstring path = QDir::toNativeSeparators(file).toStdWString();
 #else
@@ -384,13 +439,10 @@ void scanDevicesOnce(Runtime& r)
         if (failed(r.api->RegisterExecutionProviderLibrary(r.env, name.constData(), path.c_str()), &error))
             r.notes << QStringLiteral("%1: %2").arg(aidevice::providerName(p), error.section(QLatin1Char('\n'), 0, 0));
     }
-#ifdef _WIN32
     // DirectML aus System32 (Windows 10/11: Fassung 1.8) ist für ONNX Runtime 1.24 zu alt (Resize scheitert); nur mit der
-    // mitgelieferten DirectML.dll neben onnxruntime.dll
-    const bool directMl = !r.directory.isEmpty() && QFileInfo::exists(r.directory + QStringLiteral("/DirectML.dll"));
-#else
-    const bool directMl = false;
-#endif
+    // DirectML.dll neben onnxruntime.dll (Setup, MSI) bzw. der von TANGENTA geladenen (runtime())
+    const bool directMl = !r.directMl.isEmpty();
+    r.directMlMissing = false;
     const OrtEpDevice* const* list = nullptr;
     size_t count = 0;
     QString error;
@@ -411,11 +463,17 @@ void scanDevicesOnce(Runtime& r)
             provider = aidevice::Provider::Cuda;
         else
             continue;
-        if (!wanted.contains(provider) || (provider == aidevice::Provider::DirectML && !directMl))
+        if (!wanted.contains(provider))
             continue;
         const OrtHardwareDevice* hw = r.api->EpDevice_Device(list[i]);
         if (!hw || r.api->HardwareDevice_Type(hw) == OrtHardwareDeviceType_NPU)
             continue;
+        if (provider == aidevice::Provider::DirectML && !directMl) {
+            // ONNX Runtime kann DirectML und eine Grafikkarte ist da, nur die DLL fehlt (nicht im Paket)
+            if (r.api->HardwareDevice_Type(hw) == OrtHardwareDeviceType_GPU)
+                r.directMlMissing = true;
+            continue;
+        }
         const OrtKeyValuePairs* meta = r.api->HardwareDevice_Metadata(hw);
         aidevice::Adapter a;
         a.vendorId = r.api->HardwareDevice_VendorId(hw);
@@ -892,6 +950,71 @@ QStringList loadedModels()
         out << QFileInfo(it.key()).fileName() + QLatin1Char('@') + it->key;
     out.sort();
     return out;
+}
+
+QString directMlDirectory()
+{
+    if (const QString env = qEnvironmentVariable("VEK_DIRECTML_DIR"); !env.isEmpty())
+        return env;
+    return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + QStringLiteral("/directml");
+}
+
+bool directMlActive()
+{
+    QMutexLocker lock(&mutex());
+    return !runtime().directMl.isEmpty();
+}
+
+bool directMlMissing()
+{
+    QMutexLocker lock(&mutex());
+    return runtime().directMlMissing;
+}
+
+void setDirectMlMissingHandler(std::function<void()> handler)
+{
+    QMutexLocker lock(&mutex());
+    directMlHandler() = std::move(handler);
+}
+
+bool activateDirectMl(QString* error)
+{
+#ifdef _WIN32
+    QMutexLocker lock(&mutex());
+    Runtime& r = runtime();
+    if (!r.directMl.isEmpty())
+        return true;
+    if (GetModuleHandleW(L"DirectML.dll")) {
+        if (error)
+            *error = QCoreApplication::translate("vek::matting", "DirectML wird ab dem nächsten Start von TANGENTA verwendet.");
+        return false;
+    }
+    r.directMl = preloadDirectMl();
+    if (r.directMl.isEmpty()) {
+        if (error)
+            *error = QCoreApplication::translate("vek::matting", "DirectML.dll fehlt oder ist beschädigt.");
+        return false;
+    }
+    // Karten neu suchen (jetzt mit DirectML), geladene Modelle neu laden
+    if (r.api)
+        for (Loaded& l : sessions())
+            if (l.session)
+                r.api->ReleaseSession(l.session);
+    sessions().clear();
+    r.scanned = false;
+    r.directMlMissing = false;
+    r.adapters.clear();
+    r.devices.clear();
+    r.notes.clear();
+    QMutexLocker infoLock(&infoMutex());
+    info().scanned = false;
+    info().used.clear();
+    return true;
+#else
+    if (error)
+        *error = QStringLiteral("DirectML gibt es nur unter Windows");
+    return false;
+#endif
 }
 
 void releaseSessions()

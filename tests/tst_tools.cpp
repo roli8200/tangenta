@@ -103,6 +103,7 @@
 #include <QTreeWidget>
 #include <QTextBrowser>
 #include "UpdateCheck.h"
+#include "DirectMlOffer.h"
 #include <QMenuBar>
 #include <QStyleFactory>
 #include <QProxyStyle>
@@ -38789,6 +38790,160 @@ private slots:
         QVERIFY(loaded && loaded->findAs<TextObject>(target) && loaded->findAs<TextObject>(target)->isUnchangedSample());
         QVERIFY(!loaded->findAs<TextObject>(texts.first())->isUnchangedSample());
         ed.document().setClean();
+    }
+
+    // --- Automatisch nach neuen Versionen suchen: nur mit Zustimmung (ROKA 16.12.2026, SignPath) ---
+    void updateCheckAskedOnce()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest")); // sonst kein QSettings
+        QTemporaryDir dir;
+        const QString ini = dir.filePath(QStringLiteral("tangenta.ini")); // fehlt: keine Vorgabe des Rechners
+        qputenv("VEK_SYSTEM_CONFIG", QFile::encodeName(ini));
+        const auto reset = [] {
+            QSettings().remove(QStringLiteral("updates/asked"));
+            QSettings().remove(QStringLiteral("options/ws/general/updateCheck"));
+        };
+        reset();
+        const auto restore = qScopeGuard([reset] {
+            reset();
+            qunsetenv("VEK_SYSTEM_CONFIG");
+        });
+        // Frage beantworten, sobald sie erscheint
+        const auto answer = [](QMessageBox::StandardButton button, QString* seen) {
+            auto* timer = new QTimer;
+            QObject::connect(timer, &QTimer::timeout, timer, [timer, button, seen] {
+                auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+                if (!box)
+                    return;
+                if (seen)
+                    *seen = box->objectName() + QLatin1Char('|') + box->text() + QLatin1Char('|') + box->informativeText();
+                box->button(button)->click();
+                timer->deleteLater();
+            });
+            timer->start(20);
+        };
+        // Noch nie gefragt: nichts von selbst, Option aus
+        QVERIFY(update::questionNeeded());
+        QVERIFY(!update::automaticCheck());
+        QVERIFY(!Options::instance().flag(QStringLiteral("ws/general/updateCheck")));
+        QString seen;
+        answer(QMessageBox::No, &seen);
+        QVERIFY(!update::askQuestion(nullptr));
+        QVERIFY2(seen.startsWith(QStringLiteral("updateCheckQuestion|Automatisch nach neuen Versionen suchen?|")), qPrintable(seen));
+        QVERIFY(seen.contains(QStringLiteral("api.github.com")) && seen.contains(QStringLiteral("nur die Programmversion")));
+        QVERIFY(!update::questionNeeded()); // nur einmal
+        QVERIFY(!update::automaticCheck());
+        reset();
+        answer(QMessageBox::Yes, nullptr);
+        QVERIFY(update::askQuestion(nullptr));
+        QVERIFY(!update::questionNeeded());
+        QVERIFY(update::automaticCheck());
+        QVERIFY(Options::instance().flag(QStringLiteral("ws/general/updateCheck")));
+        // Die Option selbst umgestellt gilt als Antwort
+        reset();
+        Options::instance().set(QStringLiteral("ws/general/updateCheck"), true);
+        QVERIFY(!update::questionNeeded());
+        QVERIFY(update::automaticCheck());
+        // Wahl beim Installieren (Setup, MSI UPDATECHECK): keine Frage, Vorgabe der Option
+        reset();
+        {
+            QSettings s(ini, QSettings::IniFormat);
+            s.setValue(QStringLiteral("UpdateCheck"), 0);
+        }
+        perspective::MachinePolicy policy;
+        QVERIFY(perspective::readSystemConfig(ini, &policy));
+        QVERIFY(policy.updateCheck == false);
+        QVERIFY(!update::questionNeeded());
+        QVERIFY(!update::automaticCheck());
+        QVERIFY(!Options::instance().flag(QStringLiteral("ws/general/updateCheck")));
+        {
+            QSettings s(ini, QSettings::IniFormat);
+            s.setValue(QStringLiteral("UpdateCheck"), 1);
+        }
+        QVERIFY(!update::questionNeeded());
+        QVERIFY(update::automaticCheck());
+        // die eigene Wahl des Benutzers geht vor
+        Options::instance().set(QStringLiteral("ws/general/updateCheck"), false);
+        QVERIFY(!update::automaticCheck());
+        reset();
+        // Beim Start ohne Wahl: die Frage im Hauptfenster; «Nein» = keine Suche
+        QFile::remove(ini);
+        {
+            MainWindow window;
+            QString asked;
+            answer(QMessageBox::No, &asked);
+            window.startupUpdateCheck();
+            QVERIFY(asked.startsWith(QStringLiteral("updateCheckQuestion|")));
+            QVERIFY(!window.findChild<UpdateChecker*>());
+            // danach keine Frage mehr
+            window.startupUpdateCheck();
+            QVERIFY(!window.findChild<UpdateChecker*>());
+        }
+        // Tooltip der Option ohne die frühere, unzutreffende Aussage
+        {
+            MainWindow window;
+            OptionsDialog options(window.canvas()->editor(), &window, &window);
+            QVERIFY(options.selectPage(QStringLiteral("Arbeitsbereich/Allgemein")));
+            QWidget* box = options.field(QStringLiteral("ws/general/updateCheck"));
+            QVERIFY(box);
+            QVERIFY(box->toolTip().contains(QStringLiteral("nur die Programmversion")));
+            QVERIFY(!box->toolTip().contains(QStringLiteral("ohne Angaben zu Ihnen")));
+        }
+    }
+
+    // --- DirectML nachladen (ROKA 16.12.2026): Ablage, einmaliges Angebot ---
+    void directMlOfferOnce()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest")); // sonst kein QSettings
+        QTemporaryDir dir;
+        qputenv("VEK_DIRECTML_DIR", QFile::encodeName(dir.path()));
+        QSettings().remove(QStringLiteral("ai/directMlOffered"));
+        const auto restore = qScopeGuard([] {
+            qunsetenv("VEK_DIRECTML_DIR");
+            QSettings().remove(QStringLiteral("ai/directMlOffered"));
+        });
+        QCOMPARE(matting::directMlDirectory(), dir.path());
+        QString seen;
+        auto* timer = new QTimer;
+        QObject::connect(timer, &QTimer::timeout, timer, [timer, &seen] {
+            auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+            if (!box)
+                return;
+            seen = box->objectName() + QLatin1Char('|') + box->informativeText();
+            box->button(QMessageBox::No)->click();
+            timer->deleteLater();
+        });
+        timer->start(20);
+        QVERIFY(!directml::offer(nullptr));
+        QVERIFY2(seen.startsWith(QStringLiteral("directMlOffer|")), qPrintable(seen));
+        // sagt vorher, was woher kommt: Microsoft, nuget.org, Grösse, Lizenz, Ablage
+        for (const QString& part : {QStringLiteral("Microsoft"), QStringLiteral("nuget.org"), QStringLiteral(" MB"),
+                                    QStringLiteral("Lizenz"), QDir::toNativeSeparators(dir.path())})
+            QVERIFY2(seen.contains(part), qPrintable(part));
+        // nur einmal: kein zweites Fenster (erschiene es doch, schliesst es der Zeitgeber, damit nichts hängt)
+        seen.clear();
+        QTimer guard;
+        QObject::connect(&guard, &QTimer::timeout, &guard, [&seen] {
+            if (auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+                seen = box->objectName();
+                box->button(QMessageBox::No)->click();
+            }
+        });
+        guard.start(20);
+        QVERIFY(!directml::offer(nullptr));
+        guard.stop();
+        QVERIFY(seen.isEmpty());
+        QVERIFY(QSettings().value(QStringLiteral("ai/directMlOffered")).toBool());
+        // ohne geladene DLL: nichts zu aktivieren
+        QString why;
+#ifdef Q_OS_WIN
+        if (!matting::directMlActive()) {
+            QVERIFY(!matting::activateDirectMl(&why));
+            QVERIFY(!why.isEmpty());
+        }
+#else
+        QVERIFY(!matting::activateDirectMl(&why));
+#endif
     }
 };
 
