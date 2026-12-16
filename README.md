@@ -311,6 +311,28 @@ operates the program like a person would: with real mouse and keyboard events, w
 architecture is described in [docs/architecture.md](docs/architecture.md), the scripting API in
 [docs/scripting.md](docs/scripting.md).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+Signed Windows packages (`TANGENTA-<version>-x64-setup.exe`, `TANGENTA-<version>-x64-setup-offline.exe` and
+`TANGENTA-<version>-x64.msi`) are built from this repository by GitHub Actions on GitHub-hosted runners. Each release
+is signed only after a manual approval; Windows then shows "SignPath Foundation" as the publisher. Only TANGENTA's
+own files are signed; bundled open source libraries stay as their projects publish them. Version 0.94 is not signed
+yet.
+
+Team roles:
+
+- Committers and reviewers: [Roland Käser](https://github.com/roli8200)
+- Approvers: [Roland Käser](https://github.com/roli8200)
+
+**Privacy:** After each start, TANGENTA asks GitHub (api.github.com) for the latest version. GitHub receives the
+program version and, as with any connection, your IP address and your system language. To switch this off, clear
+*Check for new versions at startup* under *Tools > Options > Workspace > General*. Everything else TANGENTA transfers
+only when you ask for it; the [privacy policy](https://tangenta.ch/en/privacy.html) lists these features and the
+services involved.
+
 ## License
 
 TANGENTA is developed by Roland Käser and is free software under the

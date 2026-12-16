@@ -196,7 +196,19 @@ Pour GPO, Intune, SCCM ou vos propres scripts. Le setup et le MSI s’installent
 - Modifier des documents depuis ThurWiki, SharePoint ou WebDAV et les y réenregistrer, avec verrouillage
 - Aide en sept langues ; setup hors ligne, MSI avec modèles d’IA et polices au choix, paquet d’installation pour Mac, RPM pour Fedora, RHEL et openSUSE, Flatpak avec tous les modèles d’IA
 
-**07** / Code source
+**07** / Signature
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Les paquets Windows signés (setup, setup hors ligne et MSI) sont compilés à partir du code source public par GitHub Actions, sur des machines de GitHub. Chaque version n’est signée qu’après une validation manuelle ; Windows affiche alors « SignPath Foundation » comme éditeur. Seuls les fichiers propres à TANGENTA sont signés ; les bibliothèques open source fournies restent telles que leurs projets les publient. La version 0.94 n’est pas encore signée.
+
+Rôles : committers et reviewers : [Roland Käser](https://github.com/roli8200). Approvers (validation de chaque signature) : [Roland Käser](https://github.com/roli8200).
+
+**Confidentialité :** après chaque démarrage, TANGENTA demande à GitHub (api.github.com) la dernière version. GitHub reçoit alors le numéro de version du programme et, comme pour toute connexion, votre adresse IP et la langue de votre système. Pour désactiver cette recherche, décochez **Rechercher les nouvelles versions au démarrage** sous **Outils › Options › Espace de travail › Général**. Tout le reste, TANGENTA ne le transmet qu’à votre demande ; la [politique de confidentialité](https://tangenta.ch/fr/privacy.html) énumère ces fonctions et les services concernés.
+
+**08** / Code source
 
 ## Vous préférez compiler vous-même ?
 

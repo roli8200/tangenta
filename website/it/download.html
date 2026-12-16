@@ -224,8 +224,17 @@ sudo zypper install ./tangenta-0.94-1.suse.tw.x86_64.rpm ./tangenta-templates-0.
     <ul class="dots"><li>Documenti multilingue: versioni linguistiche per pagina, traduzione con l’IA, le modifiche all’originale vengono evidenziate, lingue affiancate</li><li>Vista libro: il documento come libretto appoggiato sul tavolo, si sfoglia con l’orecchia, fogli di stampa per la cucitura a punto metallico</li><li>Documenti lunghi: indice con puntini di riempimento, note a piè di pagina, riferimenti incrociati, testatine, griglia delle linee di base e nuova finestra di dialogo degli stili</li><li>156 modelli in 15 categorie con 226 famiglie di font libere e campi data; l’IT può impostare una cartella modelli condivisa</li><li>I tratti artistici osservano prima di disegnare; matita, carboncino e Impressionismo Monet con il trasferimento di stile, Disegna con l’IA</li><li>Estendi l’immagine con l’IA, immagini come maschera, finestra mobile Regolazioni, incollare celle da Excel o Calc</li><li>Modificare documenti da ThurWiki, SharePoint o WebDAV e salvarli di nuovo lì, con blocco</li><li>Guida in sette lingue; setup offline, MSI con modelli IA e font a scelta, pacchetto di installazione per Mac, RPM per Fedora, RHEL e openSUSE, Flatpak con tutti i modelli IA</li></ul>
   </section>
 
+  <section id="code-signing-policy" class="section narrow">
+    <p class="label"><b>07</b> / Firma</p>
+    <h2>Code signing policy</h2>
+    <p class="sub"><span lang="en">Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>.</span></p>
+    <p class="sub small">I pacchetti Windows firmati (setup, setup offline e MSI) vengono compilati dal codice sorgente pubblico con GitHub Actions su macchine di GitHub. Ogni versione viene firmata solo dopo un’approvazione manuale; Windows mostra allora «SignPath Foundation» come editore. Vengono firmati solo i file propri di TANGENTA; le librerie open source incluse restano come i loro progetti le pubblicano. La versione 0.94 non è ancora firmata.</p>
+    <p class="sub small">Ruoli: committer e reviewer: <a href="https://github.com/roli8200">Roland Käser</a>. Approver (approva ogni firma): <a href="https://github.com/roli8200">Roland Käser</a>.</p>
+    <p class="sub small"><b>Protezione dei dati:</b> dopo ogni avvio TANGENTA chiede a GitHub (api.github.com) l’ultima versione. GitHub riceve il numero di versione del programma e, come per ogni connessione, il suo indirizzo IP e la lingua del sistema. Per disattivare questa ricerca tolga la spunta da <b>Cerca nuove versioni all’avvio</b> in <b>Strumenti › Opzioni › Area di lavoro › Generale</b>. Tutto il resto TANGENTA lo trasmette solo su sua richiesta; l’<a href="../it/privacy.html">informativa sulla protezione dei dati</a> elenca queste funzioni e i servizi coinvolti.</p>
+  </section>
+
   <section class="section narrow">
-    <p class="label"><b>07</b> / Codice sorgente</p>
+    <p class="label"><b>08</b> / Codice sorgente</p>
     <h2>Preferisce compilare da sé?</h2>
     <p class="sub">La guida alla compilazione porta passo dopo passo da un computer vuoto alla propria build, su Windows e Linux. È scritta in tedesco.</p>
     <pre><code>git clone https://github.com/roli8200/tangenta.git
@@ -252,7 +261,7 @@ make test &amp;&amp; make run</code></pre>
     </div>
     <div><h4>Programma</h4><a href="../it/features.html">Funzioni</a><a href="../it/tutorials.html">Tutorial</a><a href="../it/ai.html">Assistente IA</a><a href="../it/help/00-index.html">Guida</a><a href="../it/download.html">Download</a></div>
     <div><h4>Progetto</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compilare da sé</a><a href="https://github.com/roli8200/tangenta/issues">Segnalare un errore</a></div>
-    <div><h4>Editore</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licenza GPLv3</a></div>
+    <div><h4>Editore</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licenza GPLv3</a><a href="../it/privacy.html">Protezione dei dati</a></div>
   </div>
   <p class="fine">© 2026 Roland Käser (InterSoft Networks) · TANGENTA è software libero sotto licenza GPLv3. Foto nella ricerca di immagini: Wikimedia Commons, licenze indicate su ogni riquadro.</p>
 </footer>

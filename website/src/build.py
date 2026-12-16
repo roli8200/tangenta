@@ -21,7 +21,7 @@ from tutorials import VIDEOS
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 LANGS = ['de', 'en', 'fr', 'it']
-PAGES = ['index', 'features', 'tutorials', 'ai', 'download']
+PAGES = ['index', 'features', 'tutorials', 'ai', 'download', 'privacy']
 DOMAIN = 'https://tangenta.ch'
 GITHUB = 'https://github.com/roli8200/tangenta'
 RELEASES = GITHUB + '/releases/latest'
@@ -39,7 +39,35 @@ EXTRAS = ['templates', 'fonts', 'models']
 PUBLISHER = {'@type': 'Organization', 'name': 'Roland Käser (InterSoft Networks)', 'url': 'https://intersoft-networks.ch'}
 # Vorschaubild je Seite (Open Graph, Twitter, JSON-LD)
 OG_IMAGE = {'index': '01-hauptfenster.png', 'features': '06-andockfenster.png', 'tutorials': '01-hauptfenster.png',
-            'ai': '02-ki-assistent.png', 'download': '01-hauptfenster.png'}
+            'ai': '02-ki-assistent.png', 'download': '01-hauptfenster.png', 'privacy': '01-hauptfenster.png'}
+# Code signing policy (Bedingung der SignPath Foundation: Begriff auf Start- und Downloadseite, beide Namen verlinkt,
+# Rollen, Datenschutz). Platzhalter in den Texten: {signpath}, {roka}, {privacy}, {download}
+SIGNPATH_IO = '<a href="https://about.signpath.io">SignPath.io</a>'
+SIGNPATH_ORG = '<a href="https://signpath.org">SignPath Foundation</a>'
+# Der Satz steht in allen Sprachen im englischen Wortlaut der SignPath-Bedingungen
+SIGNPATH_SENTENCE = f'Free code signing provided by {SIGNPATH_IO}, certificate by {SIGNPATH_ORG}.'
+DEVELOPER = '<a href="https://github.com/roli8200">Roland Käser</a>'
+# Datenschutzerklärungen der Dienste, die TANGENTA auf Wunsch anspricht (Seite privacy)
+PRIVACY_LINKS = [
+    ('GitHub', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'),
+    ('Hugging Face', 'https://huggingface.co/privacy'),
+    ('Anthropic (Claude)', 'https://www.anthropic.com/legal/privacy'),
+    ('OpenAI', 'https://openai.com/policies/privacy-policy/'),
+    ('Google (Gemini, YouTube)', 'https://policies.google.com/privacy'),
+    ('DeepSeek', 'https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html'),
+    ('Brave Search', 'https://search.brave.com/help/privacy-policy'),
+    ('Wikimedia Commons', 'https://foundation.wikimedia.org/wiki/Policy:Privacy_policy'),
+    ('Openverse', 'https://openverse.org/privacy'),
+    ('Icons8', 'https://icons8.com/privacy-policy'),
+    ('Pixabay', 'https://pixabay.com/service/privacy/'),
+    ('Unsplash', 'https://unsplash.com/privacy'),
+    ('Pexels', 'https://www.pexels.com/privacy-policy/'),
+    ('Adobe Stock', 'https://www.adobe.com/privacy/policy.html'),
+    ('Getty Images, iStock', 'https://www.gettyimages.com/company/privacy-policy'),
+    ('Magnific, Flaticon', 'https://www.magnific.com/legal/privacy'),
+    ('ambientCG', 'https://docs.ambientcg.com/legal/'),
+    ('Poly Haven', 'https://polyhaven.com/privacy'),
+]
 # Stand der Gestaltung im Link: Browser halten styles.css 7 Tage, eine Änderung soll sofort gelten
 CSS_VERSION = hashlib.sha256(open(os.path.join(SITE, 'styles.css'), 'rb').read()).hexdigest()[:10]
 SYSTEMS = ('Windows 10, Windows 11, macOS 13 or later, Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04, Fedora 43, '
@@ -82,26 +110,43 @@ def help_rel(lang, chapter='00-index'):
     return prefix(lang) + help_dir(help_lang(lang)) + '/' + chapter + '.html'
 
 
+# Dateiname je Sprache, wo er vom Seitennamen abweicht (deutsche Datenschutzseite, wie /hilfe/ bei der Hilfe)
+FILE_NAMES = {('de', 'privacy'): 'datenschutz'}
+
+
+def file_name(lang, page):
+    return FILE_NAMES.get((lang, page), page)
+
+
 def page_url(lang, page):
     folder = '' if lang == 'de' else lang + '/'
-    return DOMAIN + '/' + folder + ('' if page == 'index' else page + '.html')
+    return DOMAIN + '/' + folder + ('' if page == 'index' else file_name(lang, page) + '.html')
 
 
 def rel(lang, target_lang, page):
     """Relativer Link von einer Seite in lang auf page in target_lang."""
     up = prefix(lang)
     folder = '' if target_lang == 'de' else target_lang + '/'
-    return up + folder + page + '.html'
+    return up + folder + file_name(target_lang, page) + '.html'
 
 
 def esc(s):
     return html.escape(s, quote=True)
 
 
+def links(lang, s):
+    """Setzt die Links der Code signing policy in Texte ein."""
+    sentence = SIGNPATH_SENTENCE if lang == 'en' else f'<span lang="en">{SIGNPATH_SENTENCE}</span>'
+    for key, value in (('{signpath}', sentence), ('{roka}', DEVELOPER),
+                       ('{privacy}', rel(lang, lang, 'privacy')), ('{download}', rel(lang, lang, 'download'))):
+        s = s.replace(key, value)
+    return s
+
+
 def md_url(lang, page):
     """Markdown-Fassung einer Seite (llmstxt.org: gleiche Adresse mit angehängtem .md)."""
     folder = '' if lang == 'de' else lang + '/'
-    return DOMAIN + '/' + folder + page + '.html.md'
+    return DOMAIN + '/' + folder + file_name(lang, page) + '.html.md'
 
 
 def json_ld(t, lang, page, title, description):
@@ -206,7 +251,7 @@ def footer(t, lang):
     </div>
     <div><h4>{f['program']}</h4><a href="{r('features')}">{t['nav']['features']}</a><a href="{r('tutorials')}">{t['nav']['tutorials']}</a><a href="{r('ai')}">{t['nav']['ai']}</a><a href="{help_rel(lang)}">{t['nav']['help']}</a><a href="{r('download')}">{t['nav']['download']}</a></div>
     <div><h4>{f['project']}</h4><a href="{GITHUB}">GitHub</a><a href="{CHANNEL}">YouTube</a><a href="{GITHUB}/blob/main/BUILD.md">{f['build']}</a><a href="{GITHUB}/issues">{f['issues']}</a></div>
-    <div><h4>{f['publisher']}</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="{GITHUB}/blob/main/LICENSE">{f['license']}</a></div>
+    <div><h4>{f['publisher']}</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="{GITHUB}/blob/main/LICENSE">{f['license']}</a><a href="{r('privacy')}">{f['privacy']}</a></div>
   </div>
   <p class="fine">© 2026 Roland Käser (InterSoft Networks) · {f['fine']}</p>
 </footer>
@@ -477,6 +522,7 @@ def home(t, lang):
     <h2>{h['download_h2']}</h2>
     {downloads_cards(t, lang)}
     <p class="center"><a class="more" href="{r('download')}">{h['download_more']} →</a></p>
+    <p class="center">{links(lang, h['signing'])}</p>
   </section>
 
   <section id="faq" class="section narrow">
@@ -730,8 +776,14 @@ def download_page(t, lang):
     <ul class="dots">{notes}</ul>
   </section>
 
+  <section id="code-signing-policy" class="section narrow">
+    {label('07', d['signing']['label'])}
+    <h2>Code signing policy</h2>
+    {'\n    '.join(f'<p class="sub{" small" if i else ""}">{links(lang, v(s))}</p>' for i, s in enumerate(d['signing']['text']))}
+  </section>
+
   <section class="section narrow">
-    {label('07', d['source']['label'])}
+    {label('08', d['source']['label'])}
     <h2>{d['source']['h2']}</h2>
     <p class="sub">{d['source']['sub']}</p>
     <pre><code>git clone {GITHUB}.git
@@ -741,6 +793,43 @@ make test &amp;&amp; make run</code></pre>
   </section>
 
   {final(t, lang)}
+</main>
+'''
+
+
+def privacy_page(t, lang):
+    """Datenschutz: was das Programm überträgt, von selbst und auf Wunsch (Grundlage: Prüfung aller Netzzugriffe)."""
+    p = t['privacy']
+    th = ''.join(f'<th>{x}</th>' for x in p['request']['th'])
+    rows = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in p['request']['rows'])
+    services = ''.join(f'<li><a href="{url}">{esc(name)}</a></li>' for name, url in PRIVACY_LINKS)
+    section = lambda num, key: f'''<section class="section narrow">
+    {label(num, p[key]['label'])}
+    <h2>{p[key]['h2']}</h2>
+    {'\n    '.join(f'<p class="sub{" small" if i else ""}">{s}</p>' for i, s in enumerate(p[key]['text']))}
+  </section>'''
+    return f'''<main id="top">
+  {page_hero(p['hero'])}
+
+  {section('01', 'auto')}
+
+  <section class="section">
+    {label('02', p['request']['label'])}
+    <h2>{p['request']['h2']}</h2>
+    <div class="table-wrap"><table class="table"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>
+    <p class="sub small">{p['request']['note']}</p>
+  </section>
+
+  <section class="section narrow">
+    {label('03', p['services']['label'])}
+    <h2>{p['services']['h2']}</h2>
+    <p class="sub">{p['services']['sub']}</p>
+    <ul class="dots">{services}</ul>
+  </section>
+
+  {section('04', 'site')}
+
+  {section('05', 'contact')}
 </main>
 '''
 
@@ -924,7 +1013,7 @@ def sitemap():
         for p in PAGES:
             alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{a}" href="{page_url(a, p)}"/>' for a in LANGS)
             alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("de", p)}"/>'
-            prio = '1.0' if p == 'index' else '0.8'
+            prio = '1.0' if p == 'index' else '0.3' if p == 'privacy' else '0.8'
             entries.append(f'  <url>\n    <loc>{page_url(l, p)}</loc>{alts}\n    <changefreq>monthly</changefreq>\n'
                            f'    <priority>{prio}</priority>\n  </url>')
     for url in HELP_URLS:
@@ -1021,12 +1110,14 @@ def main():
         t = texts[l]
         out = SITE if l == 'de' else os.path.join(SITE, l)
         os.makedirs(out, exist_ok=True)
-        bodies = {'index': home, 'features': features, 'tutorials': tutorials_page, 'ai': ai_page, 'download': download_page}
+        bodies = {'index': home, 'features': features, 'tutorials': tutorials_page, 'ai': ai_page, 'download': download_page,
+                  'privacy': privacy_page}
         for page in PAGES:
             title, description = t['meta'][page]
             body = bodies[page](t, l)
-            write(os.path.join(out, page + '.html'), head(t, l, page, title, description) + nav(t, l, page) + '\n' + body + '\n' + footer(t, l))
-            write(os.path.join(out, page + '.html.md'), markdown(l, page, title, description, body))
+            name = file_name(l, page)
+            write(os.path.join(out, name + '.html'), head(t, l, page, title, description) + nav(t, l, page) + '\n' + body + '\n' + footer(t, l))
+            write(os.path.join(out, name + '.html.md'), markdown(l, page, title, description, body))
     help_count, help_urls = help_pages(texts)
     HELP_URLS[:] = help_urls
     write(os.path.join(SITE, 'llms.txt'), llms_txt(texts))

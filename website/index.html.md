@@ -304,6 +304,8 @@ sha256sum --ignore-missing -c SHA256SUMS-0.94.txt
 
 [Alle Pakete, Systemanforderungen und stille Installation →](https://tangenta.ch/download.html)
 
+**[Code signing policy](https://tangenta.ch/download.html#code-signing-policy):**  Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
 **11** / Fragen
 
 ## Gut zu wissen.

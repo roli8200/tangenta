@@ -196,7 +196,19 @@ Für GPO, Intune, SCCM oder eigene Skripte. Setup und MSI installieren nach `C:\
 - Dokumente aus ThurWiki, SharePoint oder WebDAV bearbeiten und zurückspeichern, mit Sperre
 - Hilfe in sieben Sprachen; Offline-Setup, MSI mit wählbaren KI-Modellen und Schriften, Installationspaket für den Mac, RPM für Fedora, RHEL und openSUSE, Flatpak mit allen KI-Modellen
 
-**07** / Quellcode
+**07** / Signierung
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Signierte Windows-Pakete (Setup, Offline-Setup und MSI) entstehen mit GitHub Actions auf Rechnern von GitHub aus dem öffentlichen Quellcode. Jede Version wird erst signiert, wenn sie von Hand freigegeben ist; Windows zeigt dann „SignPath Foundation“ als Herausgeber. Signiert werden nur die eigenen Dateien von TANGENTA, mitgelieferte quelloffene Bibliotheken bleiben so, wie ihre Projekte sie veröffentlichen. Version 0.94 ist noch nicht signiert.
+
+Rollen: Committer und Reviewer: [Roland Käser](https://github.com/roli8200). Approver (gibt jede Signierung frei): [Roland Käser](https://github.com/roli8200).
+
+**Datenschutz:** TANGENTA fragt nach jedem Start bei GitHub (api.github.com) nach einer neuen Version. GitHub erhält dabei die Versionsnummer des Programms und, wie bei jeder Verbindung, Ihre IP-Adresse und die Spracheinstellung Ihres Systems. Abschalten lässt sich das unter **Extras › Optionen › Arbeitsbereich › Allgemein**: Haken bei **Beim Start nach neuen Versionen suchen** entfernen. Alles andere überträgt TANGENTA nur, wenn Sie es verlangen. Welche Funktionen das sind und welche Dienste beteiligt sind, steht in der [Datenschutzerklärung](https://tangenta.ch/datenschutz.html).
+
+**08** / Quellcode
 
 ## Lieber selbst bauen?
 
