@@ -178,6 +178,62 @@ The reference is the **most recently selected object** (in the order in which yo
 
 The context menu always shows the matching one of the two items.
 
+## Links and alt text {#links}
+
+A **link** makes an object or a passage of text clickable in the PDF: a web page, an email address, a phone number or another page of the document. This way, an invitation leads straight to the registration, an offer to the shop. An **alt text** describes an image or a graphic in one sentence for people who cannot see what it shows; screen readers read it aloud.
+
+| Where | Link | Alt text |
+|---|---|---|
+| Menu | **Edit > Link …** | **Edit > Alt Text …** |
+| Context menu (right-click the object) | **Link …** | **Alt Text …** |
+| While typing (right-click in the text) | **Link …** for the selected passage | – |
+| Keyboard | `Ctrl+H` ("H" as in hyperlink), in both perspectives; while typing, for the selected passage | – |
+| [Object Properties](05-fuellung-kontur.md#docker-properties) docker | **Link:** field | **Alt text:** field |
+
+When you move the mouse over a linked object, the tooltip shows the address. While you type, linked passages are underlined with a fine blue dotted line; this line appears only on screen, not in print.
+
+### Inserting a link {#dlg-link}
+
+1. Select the object, or select the text while typing. Without a selection, TANGENTA takes the link under the cursor or the word at the cursor.
+2. Choose **Link …** (or `Ctrl+H`).
+3. Choose the type and enter the address, then click **OK**.
+
+| Type | Input | Saved as |
+|---|---|---|
+| **Website** | `www.example.com` or a complete address | `https://www.example.com` (if `https://` is missing, TANGENTA adds it) |
+| **Email** | `name@example.com` | `mailto:name@example.com` |
+| **Phone** | `+41 71 123 45 67` (spaces, `-`, `/` and parentheses allowed) | `tel:+41711234567` |
+| **Page in the Document** | the page from the list | jump to this page |
+
+Below the field, you see what will be saved or, in red, why the input is not valid; **OK** only works with a valid address. If you type an email address or a phone number under **Website**, TANGENTA recognizes the right type by itself. TANGENTA never accepts other kinds of addresses (such as `javascript:` or `file:`).
+
+For text, **Underline linked text** is preselected so that readers can see in the PDF where to click. If you keep typing at the end of a link, the new text no longer belongs to it.
+
+**Remove Link** appears when a link already exists; for text, its underline disappears as well. Every change is one step for **Undo**.
+
+With the [QuickCorrect](20-optionen.md#opt-text-quickcorrect) option **Hyperlink automatically**, web addresses (`www.…`, `https://…`) and email addresses become links as you type, as soon as a space or the end of a paragraph follows.
+
+### Alt text {#dlg-alt-text}
+
+1. Select the image or the graphic.
+2. Choose **Alt Text …**.
+3. Describe in one sentence what can be seen, and click **OK**.
+
+On the left of the dialog, you see a preview of the selection. The counter below it recommends at most about 150 characters; line breaks become spaces. Pure decoration (lines, backgrounds) needs no alt text. An alt text on a group or an image frame also applies to the image inside it.
+
+### What arrives in the output {#links-output}
+
+| Output | Links | Alt text |
+|---|---|---|
+| **Share as PDF**, **PDF for sending** | clickable areas over the object or, line by line, over the text passage, also rotated and on every page; can be turned off with **Include hyperlinks** | as the description of the link, if the object has a link |
+| **File > Export …** as PDF | clickable (also without Ghostscript) | as above |
+| **SVG** and **HTML** | `<a>` over the object; in HTML, page links jump to the section of the page | `<title>` and `aria-label` with the role "image" |
+| **PDF/X** and **PDF for the print shop** | dropped (the standard forbids clickable areas in the final format) | – |
+
+> **Limit:** TANGENTA does not yet create a fully tagged, accessible PDF (PDF/UA) with a reading order and alt text on every image; Qt and Ghostscript write no structure for the page content. In the PDF, the alt text is therefore only present for linked objects. For web pages and SVG, it is complete.
+
+On request, the [preflight](12-dateien.md#dlg-pdf) reports images without alt text: **Document** tab, **Report images without alt text**.
+
 ## Shaping: weld, trim, intersect
 
 With the shaping commands, you combine several objects into new outlines. They are available under **Arrange > Shaping**, as buttons in the property bar (as soon as at least two objects are selected), and in the **Shaping** docker.
@@ -316,3 +372,112 @@ Turn snapping on and off under **View > Snap To**:
 - The snap types: **Node**, **Intersection**, **Midpoint**, **Quadrant**, **Tangent**, **Perpendicular**, **Edge**, **Center**, **Text baseline**.
 
 **Dynamic Guides** show temporary lines through snap points while you draw (with an angle and distance screen tip). **Alignment Guides** show when edges or centers of the dragged object line up with other objects. Their settings are on the options pages of the same name. The chapter [Pages and Layers](11-seiten-ebenen.md#guides) describes guidelines, grid, and baseline grid.
+
+### Equal spacing and page center {#equal-spacing}
+
+When you move an object next to others, it snaps as soon as its distance to the neighbor is the same as the distance on the other side or as the distance between the next neighbors. Purple lines with the measurement in mm show the equal distances, horizontally in a row and vertically in a column. When moving, the object also snaps to the horizontal and vertical center of the page; a dashed line shows it. When you resize, TANGENTA also shows and snaps to equal distances.
+
+This way you distribute three or more objects evenly without measuring. This works in both perspectives. You can turn it off under **Tools > Options > Workspace > Alignment Guides** with **Show equal spacing** (see [Alignment Guides](20-optionen.md#opt-ws-alignment-guides)).
+
+## Charts {#charts}
+
+A chart shows numbers as columns, bars, a line, an area, a pie, a donut or a progress indicator. It is an object of its own: the numbers stay stored in the document, and the chart redraws itself with every change. It is vector graphics and stays sharp at any size; the text uses the document's default font.
+
+> **Workflow:** Step by step under [Creating a chart from an Excel or Calc table](18-ablaeufe.md#workflow-chart).
+
+| Type | Used for | Special features |
+|---|---|---|
+| **Column Chart** | comparing values, for example revenue per quarter | also stacked |
+| **Bar Chart** | like columns, but horizontal; good for long names | also stacked |
+| **Line Chart** | development over time | smoothed, with points |
+| **Area Chart** | development with a filled area | also stacked, smoothed |
+| **Pie Chart** | shares of a whole | first series only |
+| **Donut Chart** | like a pie, with a hole in the middle | first series only |
+| **Progress Indicator** | one value out of a maximum, as a ring or bar, with a large number | first value only |
+
+### Inserting
+
+- **Edit > Chart > Chart …** opens the [Chart data](#dlg-chart) dialog: choose the type, enter or paste the numbers, **Insert**.
+- **Edit > Chart > Column Chart** (and the other types) inserts the chart right away with sample data in the middle of the visible page.
+- In "Simple": **Elements** tab, **Charts** section with templates such as "100% Stacked Columns", "Half Donut" and "Gauge" (see [Charts in "Simple"](21-einfach.md#simple-elemente-charts)).
+
+A new chart takes the colors of the document: the brand colors if a CI package is linked, otherwise the document palette's own colors, otherwise the default colors. Inserting is one undo step.
+
+### Changing
+
+- **Double-click** the chart or choose **Edit Chart Data …** in the context menu (right-click) to open the [Chart data](#dlg-chart) dialog with all settings.
+- For a selected chart, the **property bar** shows position and size, **Chart type**, depending on the type **Stacked** (then also **100% (shares)**), **Smoothed**, **Show points** and **Semicircle** (pie, donut; for progress **Semicircle (gauge)**), the **Legend** (none, top, right, bottom), **Show values**, **Edit Chart Data …** and the colors (a click on the color swatch shows the color of each series to change it).
+- In "Simple", the context bar shows **Type**, **Edit Data …**, **Colors**, **Legend**, show values and stacked (see [The context bar](21-einfach.md#simple-context)).
+- Move, scale and rotate the chart like any other object. Set the font size of the labels in the dialog.
+
+Every change to the data or settings is one undo step.
+
+### Converting to shapes and text
+
+**Arrange > Convert to Curves** (`Ctrl+Q`) turns the chart into an ordinary group of shapes and text, in "Simple" **More … > Convert to Shapes and Text**. Afterwards you can design each column and each label individually, but you can no longer change the numbers. This is one undo step.
+
+### Output and limits
+
+- On screen, in print, in PDF, in images and in SVG and EPS, the chart appears as vector graphics; labels remain real, searchable text in the PDF.
+- Formats without a chart object of their own (for example CDR, AI and DXF) receive it as a group of curves and text.
+- A chart has at most 100 categories and 12 series.
+- Older versions of TANGENTA (up to 0.95) do not know charts and cannot open documents with charts. If someone has to open the document with an older version, convert the charts to shapes and text first.
+
+## Chart data {#dlg-chart}
+
+The dialog is called **Insert Chart** when inserting and **Edit Chart Data** when changing. At the top you choose the type, the data are on the left, the preview on the right and below it the **Appearance** and **Colors and Font** tabs. The preview shows every change immediately. **Insert** or **OK** applies everything in one undo step, **Cancel** discards it.
+
+### Type
+
+The buttons at the top show the seven types with a small picture in the chosen colors: **Column Chart**, **Bar Chart**, **Line Chart**, **Area Chart**, **Pie Chart**, **Donut Chart** and **Progress Indicator**. A click changes the type; the data are kept.
+
+### Data
+
+The table is organized like a spreadsheet:
+
+- The **first row** contains the names of the series, for example "2025" and "2026".
+- The **first column** contains the categories, for example "Q1" to "Q4" or the months.
+- The other cells contain the numbers. Write them as usual; in English with a period as the decimal separator (`12.5`).
+
+Below the table you see how many categories and series there are. Cells without a valid number are red and stay empty in the chart.
+
+| Button | Effect |
+|---|---|
+| **Add category (row)** | new row at the end |
+| **Remove selected rows** | deletes the selected categories |
+| **Add series (column)** | new column at the end |
+| **Remove selected series** | deletes the selected series |
+| **Take the table from the clipboard (Excel, LibreOffice Calc)** | replaces the data with the copied table |
+| **Import Table (CSV, Excel, Calc) …** | reads a file: `.csv`, `.tsv`, `.txt`, `.xlsx` or `.ods` |
+
+**Pasting from Excel or Calc:** In the spreadsheet, select the cells including the headings, copy them (`Ctrl+C`), click into the table of the dialog and press `Ctrl+V`. TANGENTA detects by itself whether the first row contains names and the first column categories. If the imported file contains no table or no number, the dialog reports it.
+
+### Appearance
+
+| Field | Effect | Applies to |
+|---|---|---|
+| **Title:** | heading above the chart; empty = no title | all |
+| **Legend:** | **None**, **Top**, **Right** or **Bottom** | all except progress |
+| **Show values** | writes the number on each column, each point or each slice | all except progress |
+| **Gridlines** | guide lines at the axis values, behind the columns and lines | columns, bars, line, area |
+| **Stacked** | series on top of each other instead of side by side | columns, bars, area |
+| **Smoothed** | round curves instead of corners | line, area |
+| **Show points** | points at the values | line |
+| **Unit:** | character after the numbers, for example %, CHF, € or kg; empty = none | all |
+| **Decimal places:** | **Automatic** or 0 to 4 | all |
+| **Starting angle:** | where the first slice begins (0 to 359 degrees) | pie, donut |
+| **Hole size:** | size of the hole in percent | donut, progress as a ring |
+| **Maximum:** | the value that corresponds to the full ring or bar (100 = percent) | progress |
+| **Style:** | **Ring** or **Bar** | progress |
+
+### Colors and Font
+
+| Field | Effect |
+|---|---|
+| **Color scheme:** | **Brand colors (CI “…”)** if a CI package is linked, **Document colors**, **Default**, **Blues**, **Warm**, **Greens**, **Grayscale** or **Custom colors**. The "Default" scheme is chosen so that neighboring colors remain distinguishable even with color vision deficiency. |
+| **Per series:** or **Per category:** | one color button per series, for pie and donut per category; a color of your own sets the color scheme to **Custom colors** |
+| **Text:** | color of the labels |
+| **Background:** | turn **Area behind the chart** on or off and choose its color |
+| **Font size:** | size of the labels in points |
+| **Column corners:** | rounded corners in mm (columns, bars) |
+| **Line weight:** | weight of the line in mm (line, area) |

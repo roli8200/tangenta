@@ -412,8 +412,154 @@
         <translation>Cross</translation>
     </message>
     <message>
+        <source>Balken</source>
+        <translation>Bar</translation>
+    </message>
+    <message>
         <source>Ring</source>
         <translation>Ring</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>Progress</translation>
+    </message>
+    <message>
+        <source>Mrd.</source>
+        <comment>Milliarden, Achsenbeschriftung</comment>
+        <translation>bn</translation>
+    </message>
+    <message>
+        <source>Säulen</source>
+        <comment>Diagramm</comment>
+        <translation>Column</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <comment>Diagramm</comment>
+        <translation>Bar</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <comment>Diagramm</comment>
+        <translation>Line</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <comment>Diagramm</comment>
+        <translation>Area</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <comment>Diagramm</comment>
+        <translation>Pie</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <comment>Diagramm</comment>
+        <translation>Donut</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <comment>Diagramm</comment>
+        <translation>Progress</translation>
+    </message>
+    <message>
+        <source>Mio.</source>
+        <comment>Millionen, Achsenbeschriftung</comment>
+        <translation>M</translation>
+    </message>
+    <message>
+        <source>Tsd.</source>
+        <comment>Tausend, Achsenbeschriftung</comment>
+        <translation>k</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>Series %1</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation>Online</translation>
+    </message>
+    <message>
+        <source>Laden</source>
+        <translation>Store</translation>
+    </message>
+    <message>
+        <source>Andere</source>
+        <translation>Other</translation>
+    </message>
+    <message>
+        <source>Anteil</source>
+        <translation>Share</translation>
+    </message>
+    <message>
+        <source>Ziel erreicht</source>
+        <translation>Goal reached</translation>
+    </message>
+    <message>
+        <source>Jan</source>
+        <translation>Jan</translation>
+    </message>
+    <message>
+        <source>Feb</source>
+        <translation>Feb</translation>
+    </message>
+    <message>
+        <source>Mär</source>
+        <translation>Mar</translation>
+    </message>
+    <message>
+        <source>Apr</source>
+        <translation>Apr</translation>
+    </message>
+    <message>
+        <source>Mai</source>
+        <translation>May</translation>
+    </message>
+    <message>
+        <source>Jun</source>
+        <translation>Jun</translation>
+    </message>
+    <message>
+        <source>2025</source>
+        <translation>2025</translation>
+    </message>
+    <message>
+        <source>2026</source>
+        <translation>2026</translation>
+    </message>
+    <message>
+        <source>Q1</source>
+        <translation>Q1</translation>
+    </message>
+    <message>
+        <source>Q2</source>
+        <translation>Q2</translation>
+    </message>
+    <message>
+        <source>Q3</source>
+        <translation>Q3</translation>
+    </message>
+    <message>
+        <source>Q4</source>
+        <translation>Q4</translation>
+    </message>
+    <message>
+        <source>Blautöne</source>
+        <translation>Blues</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Warm</translation>
+    </message>
+    <message>
+        <source>Grüntöne</source>
+        <translation>Greens</translation>
+    </message>
+    <message>
+        <source>Graustufen</source>
+        <translation>Grayscale</translation>
     </message>
     <message>
         <source>Zylinder</source>
@@ -1046,6 +1192,10 @@
         <source>Die niedrigste wirksame Auflösung ist %1 dpi; im Druck wirken solche Bilder unscharf.</source>
         <translation>The lowest effective resolution is %1 dpi; such images look blurry in print.</translation>
     </message>
+    <message>
+        <source>Abhilfe: Bild wählen und «Bitmaps › Auflösung mit KI erhöhen …» (auch für alle Bilder des Dokuments).</source>
+        <translation>Remedy: select the image and use “Bitmaps › Increase Resolution with AI …” (also for all images in the document).</translation>
+    </message>
     <message numerus="yes">
         <source>%n Haarlinie(n)</source>
         <translation>
@@ -1110,6 +1260,28 @@
         <translation>The source page is missing or the page shows itself; the object stays empty.</translation>
     </message>
     <message>
+        <source>Links entfallen bei PDF/X</source>
+        <translation>Links are dropped for PDF/X</translation>
+    </message>
+    <message numerus="yes">
+        <source>PDF/X erlaubt keine anklickbaren Flächen im Endformat; %n Link(s) werden weggelassen.</source>
+        <translation>
+            <numerusform>PDF/X does not allow clickable areas in the final format; %n link is left out.</numerusform>
+            <numerusform>PDF/X does not allow clickable areas in the final format; %n links are left out.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) ohne Alternativtext</source>
+        <translation>
+            <numerusform>%n image without alt text</numerusform>
+            <numerusform>%n images without alt text</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Bildschirmleser können diese Bilder nicht beschreiben. Abhilfe: Bild wählen und «Bearbeiten › Alternativtext …» (auch im Kontextmenü).</source>
+        <translation>Screen readers cannot describe these images. Remedy: select the image and choose “Edit › Alt Text …” (also in the context menu).</translation>
+    </message>
+    <message>
         <source>Schrift fehlt: %1</source>
         <translation>Font missing: %1</translation>
     </message>
@@ -1170,6 +1342,30 @@
         <translation>Edit Table</translation>
     </message>
     <message>
+        <source>Zahl (%1)</source>
+        <translation>Number (%1)</translation>
+    </message>
+    <message>
+        <source>Zahl mit Tausendertrennzeichen (%1)</source>
+        <translation>Number with thousands separator (%1)</translation>
+    </message>
+    <message>
+        <source>Prozent (%1)</source>
+        <translation>Percent (%1)</translation>
+    </message>
+    <message>
+        <source>Währung CHF (%1)</source>
+        <translation>Currency CHF (%1)</translation>
+    </message>
+    <message>
+        <source>Währung Euro (%1)</source>
+        <translation>Currency euro (%1)</translation>
+    </message>
+    <message>
+        <source>Währung Dollar (%1)</source>
+        <translation>Currency dollar (%1)</translation>
+    </message>
+    <message>
         <source>&amp;Fett</source>
         <translation>&amp;Bold</translation>
     </message>
@@ -1208,38 +1404,6 @@
     <message>
         <source>&amp;Zahlenformat</source>
         <translation>&amp;Number format</translation>
-    </message>
-    <message>
-        <source>Zahl (1234)</source>
-        <translation>Number (1234)</translation>
-    </message>
-    <message>
-        <source>Zahl (1234.50)</source>
-        <translation>Number (1234.50)</translation>
-    </message>
-    <message>
-        <source>Zahl mit Tausendertrennzeichen (1’234.50)</source>
-        <translation>Number with thousands separator (1’234.50)</translation>
-    </message>
-    <message>
-        <source>Prozent (15 %)</source>
-        <translation>Percent (15 %)</translation>
-    </message>
-    <message>
-        <source>Prozent (15.5 %)</source>
-        <translation>Percent (15.5 %)</translation>
-    </message>
-    <message>
-        <source>Währung CHF (CHF 1’234.50)</source>
-        <translation>Currency CHF (CHF 1’234.50)</translation>
-    </message>
-    <message>
-        <source>Währung Euro (1’234.50 €)</source>
-        <translation>Currency euro (1’234.50 €)</translation>
-    </message>
-    <message>
-        <source>Währung Dollar ($1’234.50)</source>
-        <translation>Currency dollar ($1’234.50)</translation>
     </message>
     <message>
         <source>Uhrzeit (8:45)</source>
@@ -1654,6 +1818,10 @@
         <translation>Stretch</translation>
     </message>
     <message>
+        <source>Textbreite</source>
+        <translation>Text Width</translation>
+    </message>
+    <message>
         <source>Drehen</source>
         <translation>Rotate</translation>
     </message>
@@ -1980,6 +2148,10 @@
     <message>
         <source>QR-Rechnung</source>
         <translation>QR-bill</translation>
+    </message>
+    <message>
+        <source>Diagramm</source>
+        <translation>Chart</translation>
     </message>
     <message>
         <source>SuperClip</source>
@@ -2622,16 +2794,24 @@
         <translation>Free of charge for Windows, Linux and macOS</translation>
     </message>
     <message>
-        <source>© Intersoft Networks · GPLv3</source>
-        <translation>© Intersoft Networks · GPLv3</translation>
+        <source>© Roland Käser (InterSoft Networks) · GPLv3</source>
+        <translation>© Roland Käser (InterSoft Networks) · GPLv3</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Vektorgrafik, Layout und Bildbearbeitung.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Freie Software unter der GNU General Public License, Version 3.&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Quellcode auf GitHub&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – vector graphics, layout and image editing.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Free software under the GNU General Public License, version 3.&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Source code on GitHub&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Grafiken: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, MIT-Lizenz, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; die Logos sind Marken ihrer Inhaber (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt beim Programm)&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Graphics: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, MIT License, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; the logos are trademarks of their owners (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt next to the program)&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Über TANGENTA</source>
         <translation>About TANGENTA</translation>
     </message>
     <message>
-        <source>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Vektorgrafik, Layout und Bildbearbeitung.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Freie Software unter der GNU General Public License, Version 3.&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Quellcode auf GitHub&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – vector graphics, layout and image editing.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Free software under the GNU General Public License, version 3.&lt;br&gt;© Intersoft Networks, Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Source code on GitHub&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Symbole: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, MIT-Lizenz, © Paweł Kuna (LICENSE-TablerIcons.txt beim Programm)&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Icons: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, MIT license, © Paweł Kuna (LICENSE-TablerIcons.txt included with the program)&lt;/p&gt;</translation>
     </message>
     <message>
         <source>%1 lässt sich nicht lesen.</source>
@@ -2708,6 +2888,10 @@
     <message>
         <source>Achtung, geringe Auflösung für den Druck:</source>
         <translation>Warning, low resolution for printing:</translation>
+    </message>
+    <message>
+        <source>Abhilfe in TANGENTA: «Bitmaps › Auflösung mit KI erhöhen …» rechnet die Bilder hoch.</source>
+        <translation>Remedy in TANGENTA: “Bitmaps › Increase Resolution with AI …” upscales the images.</translation>
     </message>
     <message>
         <source>Platzierte Seiten aus anderen Dokumenten (Ordner «%1»):</source>
@@ -3473,6 +3657,186 @@
         <source>Schlüssel %1</source>
         <translation>Key %1</translation>
     </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>Edit Chart Data …</translation>
+    </message>
+    <message>
+        <source>Diagrammart</source>
+        <translation>Chart type</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>Stacked</translation>
+    </message>
+    <message>
+        <source>100 % (Anteile)</source>
+        <translation>100% (shares)</translation>
+    </message>
+    <message>
+        <source>Geglättet</source>
+        <translation>Smoothed</translation>
+    </message>
+    <message>
+        <source>Punkte zeigen</source>
+        <translation>Show points</translation>
+    </message>
+    <message>
+        <source>Legende</source>
+        <translation>Legend</translation>
+    </message>
+    <message>
+        <source>Keine Legende</source>
+        <translation>No legend</translation>
+    </message>
+    <message>
+        <source>Legende oben</source>
+        <translation>Legend at top</translation>
+    </message>
+    <message>
+        <source>Legende rechts</source>
+        <translation>Legend at right</translation>
+    </message>
+    <message>
+        <source>Legende unten</source>
+        <translation>Legend at bottom</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>Show values</translation>
+    </message>
+    <message>
+        <source>Gitternetzlinien</source>
+        <translation>Gridlines</translation>
+    </message>
+    <message>
+        <source>Startwinkel</source>
+        <translation>Starting angle</translation>
+    </message>
+    <message>
+        <source>Halbkreis (Tacho)</source>
+        <translation>Semicircle (gauge)</translation>
+    </message>
+    <message>
+        <source>Halbkreis</source>
+        <translation>Semicircle</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>Appearance</translation>
+    </message>
+    <message>
+        <source>Lochgrösse in Prozent</source>
+        <translation>Hole size in percent</translation>
+    </message>
+    <message>
+        <source>Schriftgrösse in Punkt</source>
+        <translation>Font size in points</translation>
+    </message>
+    <message>
+        <source>Säulendiagramm</source>
+        <translation>Column Chart</translation>
+    </message>
+    <message>
+        <source>Balkendiagramm</source>
+        <translation>Bar Chart</translation>
+    </message>
+    <message>
+        <source>Liniendiagramm</source>
+        <translation>Line Chart</translation>
+    </message>
+    <message>
+        <source>Flächendiagramm</source>
+        <translation>Area Chart</translation>
+    </message>
+    <message>
+        <source>Kreisdiagramm</source>
+        <translation>Pie Chart</translation>
+    </message>
+    <message>
+        <source>Ringdiagramm</source>
+        <translation>Donut Chart</translation>
+    </message>
+    <message>
+        <source>Fortschrittsanzeige</source>
+        <translation>Progress Indicator</translation>
+    </message>
+    <message>
+        <source>Hausfarben (CI «%1»)</source>
+        <translation>Brand colors (CI “%1”)</translation>
+    </message>
+    <message>
+        <source>Dokumentfarben</source>
+        <translation>Document colors</translation>
+    </message>
+    <message>
+        <source>Umsatz nach Quartal</source>
+        <translation>Revenue by quarter</translation>
+    </message>
+    <message>
+        <source>Besucher pro Monat</source>
+        <translation>Visitors per month</translation>
+    </message>
+    <message>
+        <source>Verkauf nach Kanal</source>
+        <translation>Sales by channel</translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation>Left</translation>
+    </message>
+    <message>
+        <source>Zentriert</source>
+        <translation>Center</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>Right</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>Top</translation>
+    </message>
+    <message>
+        <source>Mitte</source>
+        <translation>Middle</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>Bottom</translation>
+    </message>
+    <message>
+        <source>Ganz nach vorne</source>
+        <translation>Bring to Front</translation>
+    </message>
+    <message>
+        <source>Nach vorne</source>
+        <translation>Bring Forward</translation>
+    </message>
+    <message>
+        <source>Nach hinten</source>
+        <translation>Send Backward</translation>
+    </message>
+    <message>
+        <source>Ganz nach hinten</source>
+        <translation>Send to Back</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst genau ein Objekt aus, dessen Format Sie übertragen möchten.</source>
+        <translation>First select exactly one object whose formatting you want to copy.</translation>
+    </message>
+    <message>
+        <source>Format übertragen.</source>
+        <translation>Formatting copied.</translation>
+    </message>
+    <message>
+        <source>Dieses Objekt hat das Format schon oder ist gesperrt.</source>
+        <translation>This object already has the formatting or is locked.</translation>
+    </message>
+    <message>
+        <source>Klicken Sie auf das Objekt, das dieses Format bekommen soll (Esc bricht ab).</source>
+        <translation>Click the object that should get this formatting (Esc cancels).</translation>
+    </message>
 </context>
 <context>
     <name>media</name>
@@ -3550,6 +3914,18 @@
     <message>
         <source>Punkt</source>
         <translation>Dot</translation>
+    </message>
+    <message>
+        <source>Dreieck offen</source>
+        <translation>Open Triangle</translation>
+    </message>
+    <message>
+        <source>Quadrat offen</source>
+        <translation>Open Square</translation>
+    </message>
+    <message>
+        <source>Raute offen</source>
+        <translation>Open Diamond</translation>
     </message>
 </context>
 <context>
@@ -4444,6 +4820,321 @@
     </message>
 </context>
 <context>
+    <name>vek::AiGenerateDialog</name>
+    <message>
+        <source>Foto</source>
+        <translation>Photo</translation>
+    </message>
+    <message>
+        <source>Illustration</source>
+        <translation>Illustration</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>Watercolor</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>Flat</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Zeichnung</source>
+        <translation>Drawing</translation>
+    </message>
+    <message>
+        <source>Ölgemälde</source>
+        <translation>Oil Painting</translation>
+    </message>
+    <message>
+        <source>Comic</source>
+        <translation>Comic</translation>
+    </message>
+    <message>
+        <source>A-Format hoch</source>
+        <translation>A format portrait</translation>
+    </message>
+    <message>
+        <source>A-Format quer</source>
+        <translation>A format landscape</translation>
+    </message>
+    <message>
+        <source>Wie der Rahmen (%1)</source>
+        <translation>Same as frame (%1)</translation>
+    </message>
+    <message>
+        <source>Wie das Bild (%1)</source>
+        <translation>Same as image (%1)</translation>
+    </message>
+    <message>
+        <source>Wie die Seite (%1)</source>
+        <translation>Same as page (%1)</translation>
+    </message>
+    <message>
+        <source>Quadratisch (1:1)</source>
+        <translation>Square (1:1)</translation>
+    </message>
+    <message>
+        <source>Querformat (3:2)</source>
+        <translation>Landscape (3:2)</translation>
+    </message>
+    <message>
+        <source>Hochformat (2:3)</source>
+        <translation>Portrait (2:3)</translation>
+    </message>
+    <message>
+        <source>Breitbild (16:9)</source>
+        <translation>Widescreen (16:9)</translation>
+    </message>
+    <message>
+        <source>KI-Bild (%1): %2</source>
+        <translation>AI image (%1): %2</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen</source>
+        <translation>Generate Image with AI</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Dokument anlegen oder öffnen.</source>
+        <translation>First create or open a document.</translation>
+    </message>
+    <message>
+        <source>Das Bild liess sich nicht einsetzen (Rahmen oder Bild gesperrt?).</source>
+        <translation>The image could not be inserted (frame or image locked?).</translation>
+    </message>
+    <message>
+        <source>KI-Bild eingesetzt: %1 × %2 Pixel, in dieser Grösse etwa %3 dpi.</source>
+        <translation>AI image inserted: %1 × %2 pixels, about %3 dpi at this size.</translation>
+    </message>
+    <message>
+        <source>«Bild mit KI erzeugen» gibt es nur im Hauptfenster.</source>
+        <translation>“Generate Image with AI” is only available in the main window.</translation>
+    </message>
+    <message>
+        <source>KI-Bilder</source>
+        <translation>AI Images</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen …</source>
+        <translation>Generate Image with AI …</translation>
+    </message>
+    <message>
+        <source>Beschreiben, was das Bild zeigen soll: die KI malt 2 bis 4 Varianten</source>
+        <translation>Describe what the image should show: the AI paints 2 to 4 variants</translation>
+    </message>
+    <message>
+        <source>Sonnenblumenfeld im Abendlicht, im Hintergrund Berge</source>
+        <translation>Sunflower field in evening light, mountains in the background</translation>
+    </message>
+    <message>
+        <source>Bergsee mit Alpenpanorama im Herbst</source>
+        <translation>Mountain lake with an Alpine panorama in autumn</translation>
+    </message>
+    <message>
+        <source>Mit diesem Beispiel beginnen</source>
+        <translation>Start with this example</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen: «%1»</source>
+        <translation>Generate Image with AI: “%1”</translation>
+    </message>
+    <message>
+        <source>Kein passendes Element? Die KI malt ein Bild nach Ihrer Beschreibung.</source>
+        <translation>No suitable element? The AI paints an image from your description.</translation>
+    </message>
+    <message>
+        <source>Beschreiben Sie, was das Bild zeigen soll. Die KI malt Varianten, Sie wählen eine aus.</source>
+        <translation>Describe what the image should show. The AI paints variants, and you choose one.</translation>
+    </message>
+    <message>
+        <source>Was soll das Bild zeigen?</source>
+        <translation>What should the image show?</translation>
+    </message>
+    <message>
+        <source>Zum Beispiel: Sonnenblumenfeld im Abendlicht, im Hintergrund Berge</source>
+        <translation>For example: sunflower field in evening light, mountains in the background</translation>
+    </message>
+    <message>
+        <source>Eingabe erzeugt die Bilder, Umschalt+Eingabe beginnt eine neue Zeile</source>
+        <translation>Enter generates the images, Shift+Enter starts a new line</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>Style</translation>
+    </message>
+    <message>
+        <source>Das Bild entsteht in diesem Seitenverhältnis; vorgewählt ist der gewählte Rahmen, das gewählte Bild oder die Seite</source>
+        <translation>The image is created in this aspect ratio; the selected frame, the selected image or the page is preselected</translation>
+    </message>
+    <message>
+        <source>Seitenverhältnis:</source>
+        <translation>Aspect ratio:</translation>
+    </message>
+    <message>
+        <source>%1 Varianten: die KI malt %1 Bilder, abgerechnet wird jedes</source>
+        <translation>%1 variants: the AI paints %1 images, and each one is billed</translation>
+    </message>
+    <message>
+        <source>Varianten:</source>
+        <translation>Variants:</translation>
+    </message>
+    <message>
+        <source>Bildmodell des Anbieters; eigene Namen lassen sich eintippen</source>
+        <translation>The provider&apos;s image model; custom model names can be typed in</translation>
+    </message>
+    <message>
+        <source>Hoch</source>
+        <translation>High</translation>
+    </message>
+    <message>
+        <source>Mittel</source>
+        <translation>Medium</translation>
+    </message>
+    <message>
+        <source>Niedrig</source>
+        <translation>Low</translation>
+    </message>
+    <message>
+        <source>Qualität bei OpenAI: höher ist genauer, dauert länger und kostet mehr</source>
+        <translation>Quality with OpenAI: higher is more accurate, takes longer and costs more</translation>
+    </message>
+    <message>
+        <source>KI-Zugang:</source>
+        <translation>AI access:</translation>
+    </message>
+    <message>
+        <source>Dafür braucht es einen KI-Zugang mit Bildmodell (OpenAI oder Google Gemini) und API-Schlüssel. Abgerechnet wird beim Anbieter.</source>
+        <translation>This needs AI access with an image model (OpenAI or Google Gemini) and an API key. Billing is done by the provider.</translation>
+    </message>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>Set Up AI …</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>Opens Tools › Options › Global › AI</translation>
+    </message>
+    <message>
+        <source>Bilder erzeugen</source>
+        <translation>Generate Images</translation>
+    </message>
+    <message>
+        <source>Danach die Auflösung für den Druck erhöhen</source>
+        <translation>Then increase the resolution for print</translation>
+    </message>
+    <message>
+        <source>Öffnet nach dem Einsetzen «Auflösung mit KI erhöhen»: mehr Pixel für 300 dpi, auf diesem Rechner und ohne Kosten</source>
+        <translation>After inserting, opens “Increase Resolution with AI”: more pixels for 300 dpi, on this computer and at no cost</translation>
+    </message>
+    <message>
+        <source>Varianten</source>
+        <translation>Variants</translation>
+    </message>
+    <message>
+        <source>Tipp: Nennen Sie Motiv, Umgebung, Licht und Stimmung, zum Beispiel «Hund am Strand, Morgenlicht, ruhige Stimmung».</source>
+        <translation>Tip: Name the subject, setting, light and mood, for example “dog on the beach, morning light, calm mood”.</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Als neues Bild einfügen</source>
+        <translation>Insert as New Image</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>Insert</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante kommt als neues Bild mitten auf die Seite</source>
+        <translation>The selected variant is placed as a new image in the middle of the page</translation>
+    </message>
+    <message>
+        <source>In den Rahmen setzen</source>
+        <translation>Place in Frame</translation>
+    </message>
+    <message>
+        <source>Bild ersetzen</source>
+        <translation>Replace Image</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante füllt den gewählten Fotorahmen</source>
+        <translation>The selected variant fills the selected photo frame</translation>
+    </message>
+    <message>
+        <source>Die gewählte Variante ersetzt das gewählte Bild; Lage und Grösse bleiben</source>
+        <translation>The selected variant replaces the selected image; position and size stay the same</translation>
+    </message>
+    <message>
+        <source>Die KI malt %1 Varianten</source>
+        <translation>The AI is painting %1 variants</translation>
+    </message>
+    <message>
+        <source>Neue Varianten von %1 (%2 s). Klicken Sie die gewünschte an.</source>
+        <translation>New variants from %1 (%2 s). Click the one you want.</translation>
+    </message>
+    <message>
+        <source>Die KI hat kein Bild geliefert.</source>
+        <translation>The AI did not return an image.</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>Canceled.</translation>
+    </message>
+    <message>
+        <source>Die Beschreibung geht an %1 (%2). Die KI malt; das dauert meist eine halbe bis zwei Minuten.</source>
+        <translation>The description goes to %1 (%2). The AI is painting; this usually takes half a minute to two minutes.</translation>
+    </message>
+    <message>
+        <source>Variante %1 · %2 × %3 Pixel</source>
+        <translation>Variant %1 · %2 × %3 pixels</translation>
+    </message>
+    <message>
+        <source>Die KI malt …</source>
+        <translation>The AI is painting …</translation>
+    </message>
+    <message>
+        <source>Weitere Varianten erzeugen</source>
+        <translation>Generate More Variants</translation>
+    </message>
+    <message>
+        <source>Zuerst beschreiben, was das Bild zeigen soll</source>
+        <translation>First describe what the image should show</translation>
+    </message>
+    <message>
+        <source>Schickt die Beschreibung an den gewählten KI-Anbieter</source>
+        <translation>Sends the description to the selected AI provider</translation>
+    </message>
+    <message>
+        <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.</source>
+        <translation>Your description is sent to &lt;b&gt;%1&lt;/b&gt; (model %2) and processed there. Each variant is a separate image; the provider bills by usage, here for %3 images.</translation>
+    </message>
+    <message>
+        <source>Vorgabe</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <source>In dieser Grösse hat das Bild etwa %1 dpi; das genügt für den Druck.</source>
+        <translation>At this size, the image has about %1 dpi; that is enough for print.</translation>
+    </message>
+    <message>
+        <source>In dieser Grösse hat das Bild nur etwa %1 dpi; für den Druck braucht es rund 300 dpi. Das Hochrechnen läuft auf diesem Rechner und kostet nichts.</source>
+        <translation>At this size, the image has only about %1 dpi; print needs about 300 dpi. Upscaling runs on this computer and costs nothing.</translation>
+    </message>
+    <message>
+        <source>Die KI malt %1 Varianten …</source>
+        <translation>The AI is painting %1 variants …</translation>
+    </message>
+    <message>
+        <source>Hier erscheinen die Varianten (%1).</source>
+        <translation>The variants will appear here (%1).</translation>
+    </message>
+</context>
+<context>
     <name>vek::AiImageDialog</name>
     <message>
         <source>Abgebrochen.</source>
@@ -4808,6 +5499,14 @@
         <source>Auftrag: %1</source>
         <translation>Task: %1</translation>
     </message>
+    <message numerus="yes">
+        <source>OpenAI · Modell %1 · %n Bild(er) %2 × %3 Pixel</source>
+        <translation><numerusform>OpenAI · model %1 · %n image %2 × %3 pixels</numerusform><numerusform>OpenAI · model %1 · %n images %2 × %3 pixels</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>Anfrage an OpenAI, Modell %1: %n Bild(er) mit %2 × %3 Pixel</source>
+        <translation><numerusform>Request to OpenAI, model %1: %n image with %2 × %3 pixels</numerusform><numerusform>Request to OpenAI, model %1: %n images with %2 × %3 pixels</numerusform></translation>
+    </message>
     <message>
         <source>Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück.</source>
         <translation>This model does not deliver intermediate images; trying again in one piece.</translation>
@@ -4816,9 +5515,21 @@
         <source>OpenAI hat kein Bild geliefert.</source>
         <translation>OpenAI returned no image.</translation>
     </message>
+    <message numerus="yes">
+        <source>%n Bild(er) erhalten (%1 × %2 Pixel).</source>
+        <translation><numerusform>%n image received (%1 × %2 pixels).</numerusform><numerusform>%n images received (%1 × %2 pixels).</numerusform></translation>
+    </message>
     <message>
         <source>Bild erhalten (%1 × %2 Pixel).</source>
         <translation>Image received (%1 × %2 pixels).</translation>
+    </message>
+    <message numerus="yes">
+        <source>Google Gemini · Modell %1 · %n Bild(er)</source>
+        <translation><numerusform>Google Gemini · model %1 · %n image</numerusform><numerusform>Google Gemini · model %1 · %n images</numerusform></translation>
+    </message>
+    <message>
+        <source>Bild %1 von %2 …</source>
+        <translation>Image %1 of %2 …</translation>
     </message>
     <message>
         <source>Google Gemini · Modell %1 · Bild %2 × %3 Pixel</source>
@@ -4831,6 +5542,10 @@
     <message>
         <source>Gemini hat kein Bild geliefert: %1</source>
         <translation>Gemini returned no image: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) erhalten.</source>
+        <translation><numerusform>%n image received.</numerusform><numerusform>%n images received.</numerusform></translation>
     </message>
 </context>
 <context>
@@ -5491,6 +6206,37 @@ The value of the last expression is returned (use JSON.stringify(...) for data).
     </message>
 </context>
 <context>
+    <name>vek::AltTextDialog</name>
+    <message>
+        <source>Alternativtext</source>
+        <translation>Alt Text</translation>
+    </message>
+    <message>
+        <source>Beschreiben Sie in einem Satz, was das Bild zeigt. Bildschirmleser lesen ihn vor; in SVG und HTML steht er beim Bild, im PDF als Beschreibung eines Links.</source>
+        <translation>Describe in one sentence what the image shows. Screen readers read it aloud; in SVG and HTML it is stored with the image, in the PDF as the description of a link.</translation>
+    </message>
+    <message>
+        <source>z. B. «Drei Kinder lachen auf einer Wiese vor dem Schulhaus»</source>
+        <translation>e.g. “Three children laughing on a meadow in front of the school”</translation>
+    </message>
+    <message>
+        <source>Reine Zierde (Linien, Hintergründe) braucht keinen Alternativtext.</source>
+        <translation>Pure decoration (lines, backgrounds) needs no alt text.</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>%1 von etwa %2 Zeichen</source>
+        <translation>%1 of about %2 characters</translation>
+    </message>
+    <message>
+        <source>kürzer ist besser</source>
+        <translation>shorter is better</translation>
+    </message>
+</context>
+<context>
     <name>vek::BitmapEffectsDocker</name>
     <message>
         <source>Häkchen (Auge): Effekt ein/aus; Doppelklick: Einstellungen</source>
@@ -5738,6 +6484,10 @@ The value of the last expression is returned (use JSON.stringify(...) for data).
         <translation>Turn back (Page Up)</translation>
     </message>
     <message>
+        <source>Link: %1</source>
+        <translation>Link: %1</translation>
+    </message>
+    <message>
         <source>Buchansicht</source>
         <translation>Book view</translation>
     </message>
@@ -5795,6 +6545,272 @@ The value of the last expression is returned (use JSON.stringify(...) for data).
     <message>
         <source>Zurücksetzen</source>
         <translation>Reset</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ChartDialog</name>
+    <message>
+        <source>Diagramm einfügen</source>
+        <translation>Insert Chart</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten</source>
+        <translation>Edit Chart Data</translation>
+    </message>
+    <message>
+        <source>Vorschau</source>
+        <translation>Preview</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>Appearance</translation>
+    </message>
+    <message>
+        <source>Farben und Schrift</source>
+        <translation>Colors and Font</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>Insert</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Daten</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Kategorie (Zeile) hinzufügen</source>
+        <translation>Add category (row)</translation>
+    </message>
+    <message>
+        <source>Markierte Zeilen entfernen</source>
+        <translation>Remove selected rows</translation>
+    </message>
+    <message>
+        <source>Reihe (Spalte) hinzufügen</source>
+        <translation>Add series (column)</translation>
+    </message>
+    <message>
+        <source>Markierte Reihen entfernen</source>
+        <translation>Remove selected series</translation>
+    </message>
+    <message>
+        <source>Tabelle aus der Zwischenablage übernehmen (Excel, LibreOffice Calc)</source>
+        <translation>Take the table from the clipboard (Excel, LibreOffice Calc)</translation>
+    </message>
+    <message>
+        <source>Tabelle importieren (CSV, Excel, Calc) …</source>
+        <translation>Import Table (CSV, Excel, Calc) …</translation>
+    </message>
+    <message>
+        <source>Tabelle importieren</source>
+        <translation>Import table</translation>
+    </message>
+    <message>
+        <source>Tabellen (*.csv *.tsv *.txt *.xlsx *.ods);;Alle Dateien (*)</source>
+        <translation>Tables (*.csv *.tsv *.txt *.xlsx *.ods);;All files (*)</translation>
+    </message>
+    <message>
+        <source>ohne Titel</source>
+        <translation>untitled</translation>
+    </message>
+    <message>
+        <source>Titel:</source>
+        <translation>Title:</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>None</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>Top</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>Right</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>Bottom</translation>
+    </message>
+    <message>
+        <source>Legende:</source>
+        <translation>Legend:</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>Show values</translation>
+    </message>
+    <message>
+        <source>Gitternetzlinien</source>
+        <translation>Gridlines</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>Stacked</translation>
+    </message>
+    <message>
+        <source>Geglättet</source>
+        <translation>Smoothed</translation>
+    </message>
+    <message>
+        <source>Punkte zeigen</source>
+        <translation>Show points</translation>
+    </message>
+    <message>
+        <source>Anzeigen:</source>
+        <translation>Show:</translation>
+    </message>
+    <message>
+        <source>keine</source>
+        <translation>none</translation>
+    </message>
+    <message>
+        <source>Einheit der Werte, z. B. %, CHF oder kg</source>
+        <translation>Unit of the values, e.g. %, CHF or kg</translation>
+    </message>
+    <message>
+        <source>Nachkommastellen:</source>
+        <translation>Decimal places:</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>Automatic</translation>
+    </message>
+    <message>
+        <source>Einheit:</source>
+        <translation>Unit:</translation>
+    </message>
+    <message>
+        <source>Startwinkel:</source>
+        <translation>Starting angle:</translation>
+    </message>
+    <message>
+        <source>Lochgrösse:</source>
+        <translation>Hole size:</translation>
+    </message>
+    <message>
+        <source>Der Wert in der Tabelle ist so viel von diesem Maximum (100 = Prozent)</source>
+        <translation>The value in the table is measured against this maximum (100 = percent)</translation>
+    </message>
+    <message>
+        <source>Maximum:</source>
+        <translation>Maximum:</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>Ring</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <translation>Bar</translation>
+    </message>
+    <message>
+        <source>Darstellung:</source>
+        <translation>Style:</translation>
+    </message>
+    <message>
+        <source>Eigene Farben</source>
+        <translation>Custom colors</translation>
+    </message>
+    <message>
+        <source>Farbreihe:</source>
+        <translation>Color scheme:</translation>
+    </message>
+    <message>
+        <source>Je Reihe:</source>
+        <translation>Per series:</translation>
+    </message>
+    <message>
+        <source>Schriftfarbe</source>
+        <translation>Text color</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>Text:</translation>
+    </message>
+    <message>
+        <source>Fläche hinter dem Diagramm</source>
+        <translation>Area behind the chart</translation>
+    </message>
+    <message>
+        <source>Hintergrund des Diagramms</source>
+        <translation>Chart background</translation>
+    </message>
+    <message>
+        <source>Hintergrund:</source>
+        <translation>Background:</translation>
+    </message>
+    <message>
+        <source>Schriftgrösse:</source>
+        <translation>Font size:</translation>
+    </message>
+    <message>
+        <source>Ecken der Säulen:</source>
+        <translation>Column corners:</translation>
+    </message>
+    <message>
+        <source>Linienstärke:</source>
+        <translation>Line weight:</translation>
+    </message>
+    <message>
+        <source>Erste Zeile: Namen der Reihen; erste Spalte: Kategorien</source>
+        <translation>First row: series names; first column: categories</translation>
+    </message>
+    <message>
+        <source>Kategorie</source>
+        <translation>Category</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>Series %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>%1 Kategorien, %2 Reihen</source>
+        <translation>%1 categories, %2 series</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Zelle(n) ohne Zahl (rot) bleiben leer</source>
+        <translation>
+            <numerusform>%n cell without a number (red) stays empty</numerusform>
+            <numerusform>%n cells without a number (red) stay empty</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Tabellen aus Excel oder LibreOffice Calc mit Strg+V einfügen</source>
+        <translation>Paste tables from Excel or LibreOffice Calc with Ctrl+V</translation>
+    </message>
+    <message>
+        <source>Neu %1</source>
+        <translation>New %1</translation>
+    </message>
+    <message>
+        <source>In «%1» steht keine Tabelle.</source>
+        <translation>“%1” contains no table.</translation>
+    </message>
+    <message>
+        <source>In «%1» stehen keine Zahlen.</source>
+        <translation>“%1” contains no numbers.</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1»</source>
+        <translation>Color of “%1”</translation>
+    </message>
+    <message>
+        <source>Je Kategorie:</source>
+        <translation>Per category:</translation>
     </message>
 </context>
 <context>
@@ -6718,6 +7734,61 @@ Left-click: fill, right-click: outline</translation>
     </message>
 </context>
 <context>
+    <name>vek::CommandSearchPopup</name>
+    <message>
+        <source>Befehlssuche</source>
+        <translation>Command Search</translation>
+    </message>
+    <message>
+        <source>Befehl oder Hilfe suchen, z. B. «Text an Pfad», «Seriendruck», «Anschnitt» …</source>
+        <translation>Search for a command or help, e.g. “text to path”, “print merge”, “bleed” …</translation>
+    </message>
+    <message>
+        <source>↑ ↓ auswählen · Eingabe ausführen · Esc schliessen</source>
+        <translation>↑ ↓ select · Enter run · Esc close</translation>
+    </message>
+    <message>
+        <source>Hilfe</source>
+        <translation>Help</translation>
+    </message>
+    <message>
+        <source>Hilfe › %1</source>
+        <translation>Help › %1</translation>
+    </message>
+    <message>
+        <source>Geht gerade nicht</source>
+        <translation>Not available right now</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>Recently Used</translation>
+    </message>
+    <message>
+        <source>Vorschläge</source>
+        <translation>Suggestions</translation>
+    </message>
+    <message>
+        <source>Befehle</source>
+        <translation>Commands</translation>
+    </message>
+    <message>
+        <source>Kein Befehl gefunden</source>
+        <translation>No command found</translation>
+    </message>
+    <message>
+        <source>In der ganzen Hilfe suchen: «%1»</source>
+        <translation>Search the entire help: “%1”</translation>
+    </message>
+    <message>
+        <source>Öffnet die Hilfe mit allen Seiten, die diese Wörter enthalten</source>
+        <translation>Opens the help with all pages that contain these words</translation>
+    </message>
+    <message>
+        <source>«%1» geht gerade nicht.</source>
+        <translation>“%1” is not available right now.</translation>
+    </message>
+</context>
+<context>
     <name>vek::CornersDocker</name>
     <message>
         <source>Abrunden</source>
@@ -7269,6 +8340,45 @@ Left-click: remove fill · Right-click: remove outline</translation>
     </message>
 </context>
 <context>
+    <name>vek::DownloadPanel</name>
+    <message>
+        <source>Herunterladen</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen …</source>
+        <translation>Check Before Printing …</translation>
+    </message>
+    <message>
+        <source>Ränder, Anschnitt, Bilder, Platzhalter und Schrift prüfen, mit «Gehe zu» und «Beheben». «Herunterladen» prüft das auch von selbst.</source>
+        <translation>Check margins, bleed, images, placeholders and text, with “Go to” and “Fix”. “Download” also checks this automatically.</translation>
+    </message>
+    <message>
+        <source>Seiten:</source>
+        <translation>Pages:</translation>
+    </message>
+    <message>
+        <source>Alle (%1)</source>
+        <translation>All (%1)</translation>
+    </message>
+    <message>
+        <source>Nur</source>
+        <translation>Only</translation>
+    </message>
+    <message>
+        <source>z. B. 1-3, 5</source>
+        <translation>e.g. 1-3, 5</translation>
+    </message>
+    <message>
+        <source>Seitennummern, z. B. 1-3, 5</source>
+        <translation>Page numbers, e.g. 1-3, 5</translation>
+    </message>
+    <message>
+        <source>Bitte Seiten angeben, z. B. 1-3</source>
+        <translation>Please enter pages, e.g. 1-3</translation>
+    </message>
+</context>
+<context>
     <name>vek::Editor</name>
     <message>
         <source>Ausrichten</source>
@@ -7735,6 +8845,10 @@ Left-click: remove fill · Right-click: remove outline</translation>
         <translation>Convert to Curves</translation>
     </message>
     <message>
+        <source>Diagramm</source>
+        <translation>Chart</translation>
+    </message>
+    <message>
         <source>Kontur</source>
         <translation>Outline</translation>
     </message>
@@ -8014,6 +9128,42 @@ Left-click: remove fill · Right-click: remove outline</translation>
         <source>CI-Verknüpfung lösen</source>
         <translation>Unlink CI</translation>
     </message>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>Resize</translation>
+    </message>
+    <message>
+        <source>Ausblenden</source>
+        <translation>Hide</translation>
+    </message>
+    <message>
+        <source>Einblenden</source>
+        <translation>Show</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>Background</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>Align to Page</translation>
+    </message>
+    <message>
+        <source>Format übertragen</source>
+        <translation>Format Painter</translation>
+    </message>
+    <message>
+        <source>Link entfernen</source>
+        <translation>Remove Link</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <source>Alternativtext</source>
+        <translation>Alt Text</translation>
+    </message>
 </context>
 <context>
     <name>vek::EffectDialog</name>
@@ -8028,6 +9178,17 @@ Left-click: remove fill · Right-click: remove outline</translation>
     <message>
         <source>Zeichenmodelle herunterladen</source>
         <translation>Download Drawing Models</translation>
+    </message>
+</context>
+<context>
+    <name>vek::EntryDelegate</name>
+    <message>
+        <source>ein</source>
+        <translation>on</translation>
+    </message>
+    <message>
+        <source>aus</source>
+        <translation>off</translation>
     </message>
 </context>
 <context>
@@ -8321,6 +9482,14 @@ Left-click: remove fill · Right-click: remove outline</translation>
         <translation>None</translation>
     </message>
     <message>
+        <source>Empfohlen</source>
+        <translation>Recommended</translation>
+    </message>
+    <message>
+        <source>Rund 30 beliebte Familien aus allen Kategorien</source>
+        <translation>About 30 popular families from all categories</translation>
+    </message>
+    <message>
         <source>Wie installiert</source>
         <translation>As installed</translation>
     </message>
@@ -8367,6 +9536,18 @@ Left-click: remove fill · Right-click: remove outline</translation>
     <message>
         <source>%1 · %2 · %3</source>
         <translation>%1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Die mitgelieferten Schriften installiert und entfernt das Setup von TANGENTA.
+
+Öffnen Sie Einstellungen › Apps › TANGENTA › Ändern und wählen Sie im Register «Fonts», welche Schriften Windows für alle Programme bereitstellt.</source>
+        <translation>The bundled fonts are installed and removed by the TANGENTA setup.
+
+Open Settings › Apps › TANGENTA › Modify and choose on the “Fonts” tab which fonts Windows provides for all programs.</translation>
+    </message>
+    <message>
+        <source>Setup öffnen</source>
+        <translation>Open Setup</translation>
     </message>
     <message>
         <source>wird installiert</source>
@@ -8936,6 +10117,10 @@ double-click adds one, Del deletes it</translation>
         <translation>Describe the subject, e.g. “server rack” or “monitor”</translation>
     </message>
     <message>
+        <source>Motiv, z.B. „See bei Nacht“</source>
+        <translation>Subject, e.g. “lake at night”</translation>
+    </message>
+    <message>
         <source>Fotos und Symbole</source>
         <translation>Photos and Icons</translation>
     </message>
@@ -8950,6 +10135,10 @@ double-click adds one, Del deletes it</translation>
     <message>
         <source>Suchen</source>
         <translation>Search</translation>
+    </message>
+    <message>
+        <source>Quellen und Lizenzen</source>
+        <translation>Sources and Licenses</translation>
     </message>
     <message>
         <source>Kein Schlüssel hinterlegt: Optionen &gt; Global &gt; Bildersuche.</source>
@@ -9307,10 +10496,6 @@ double-click adds one, Del deletes it</translation>
         <translation> – imposed.pdf</translation>
     </message>
     <message>
-        <source>PDF (*.pdf)</source>
-        <translation>PDF (*.pdf)</translation>
-    </message>
-    <message>
         <source>Als PDF speichern</source>
         <translation>Save as PDF</translation>
     </message>
@@ -9631,6 +10816,101 @@ double-click adds one, Del deletes it</translation>
     <message>
         <source>Füllung:</source>
         <translation>Fill:</translation>
+    </message>
+</context>
+<context>
+    <name>vek::LinkDialog</name>
+    <message>
+        <source>Webseite</source>
+        <translation>Website</translation>
+    </message>
+    <message>
+        <source>E-Mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Telefon</source>
+        <translation>Phone</translation>
+    </message>
+    <message>
+        <source>Seite im Dokument</source>
+        <translation>Page in the Document</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <source>Link einfügen</source>
+        <translation>Insert Link</translation>
+    </message>
+    <message>
+        <source>Link ändern</source>
+        <translation>Edit Link</translation>
+    </message>
+    <message>
+        <source>Das Dokument hat nur eine Seite.</source>
+        <translation>The document has only one page.</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Seite %1 – %2</source>
+        <translation>Page %1 – %2</translation>
+    </message>
+    <message>
+        <source>Adresse:</source>
+        <translation>Address:</translation>
+    </message>
+    <message>
+        <source>Verlinkten Text unterstreichen</source>
+        <translation>Underline linked text</translation>
+    </message>
+    <message>
+        <source>So sieht man im PDF, wo man klicken kann.</source>
+        <translation>This shows in the PDF where you can click.</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Link entfernen</source>
+        <translation>Remove Link</translation>
+    </message>
+    <message>
+        <source>name@beispiel.ch</source>
+        <translation>name@example.com</translation>
+    </message>
+    <message>
+        <source>+41 71 123 45 67</source>
+        <translation>+41 71 123 45 67</translation>
+    </message>
+    <message>
+        <source>www.beispiel.ch</source>
+        <translation>www.example.com</translation>
+    </message>
+    <message>
+        <source>Geben Sie eine Adresse ein; «https://» ergänzt TANGENTA selbst.</source>
+        <translation>Enter an address; TANGENTA adds “https://” itself.</translation>
+    </message>
+    <message>
+        <source>Keine gültige Mailadresse.</source>
+        <translation>Not a valid email address.</translation>
+    </message>
+    <message>
+        <source>Keine gültige Telefonnummer (Ziffern, Leerzeichen, + - / ( )).</source>
+        <translation>Not a valid phone number (digits, spaces, + - / ( )).</translation>
+    </message>
+    <message>
+        <source>Keine gültige Webadresse.</source>
+        <translation>Not a valid web address.</translation>
+    </message>
+    <message>
+        <source>Wird gespeichert als: %1</source>
+        <translation>Will be saved as: %1</translation>
     </message>
 </context>
 <context>
@@ -10226,6 +11506,29 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Saved back: %1</translation>
     </message>
     <message>
+        <source>Auflösung mit KI erhöhen</source>
+        <translation>Increase Resolution with AI</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht …</source>
+        <translation>Increasing resolution with AI …</translation>
+    </message>
+    <message>
+        <source>Abgebrochen; die Bilder bleiben, wie sie waren.</source>
+        <translation>Canceled; the images remain as they were.</translation>
+    </message>
+    <message>
+        <source>Das Hochrechnen ging nicht: %1</source>
+        <translation>Upscaling failed: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) mit KI hochgerechnet.</source>
+        <translation>
+            <numerusform>%n image upscaled with AI.</numerusform>
+            <numerusform>%n images upscaled with AI.</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Von Adresse öffnen</source>
         <translation>Open from address</translation>
     </message>
@@ -10424,8 +11727,32 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Insert a page of this or another document as a linked object</translation>
     </message>
     <message>
+        <source>Abhilfe: «Bitmaps › Auflösung mit KI erhöhen …» rechnet sie hoch.</source>
+        <translation>Remedy: “Bitmaps › Increase Resolution with AI …” upscales them.</translation>
+    </message>
+    <message>
         <source>Schweizer QR-&amp;Rechnung …</source>
         <translation>Swiss QR-&amp;bill …</translation>
+    </message>
+    <message>
+        <source>Dia&amp;gramm</source>
+        <translation>C&amp;hart</translation>
+    </message>
+    <message>
+        <source>&amp;Diagramm …</source>
+        <translation>&amp;Chart …</translation>
+    </message>
+    <message>
+        <source>Diagramm einfügen: Art wählen und Daten eingeben oder einfügen</source>
+        <translation>Insert chart: choose the type and enter or paste the data</translation>
+    </message>
+    <message>
+        <source>%1 mit Beispieldaten in die Mitte der Seite einfügen</source>
+        <translation>Insert %1 with sample data in the middle of the page</translation>
+    </message>
+    <message>
+        <source>Mock&amp;up …</source>
+        <translation>Mock&amp;up …</translation>
     </message>
     <message>
         <source>Auswahl auf&amp;heben</source>
@@ -10649,7 +11976,7 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>&amp;Kontur</source>
-        <translation>C&amp;ontour</translation>
+        <translation>&amp;Outline</translation>
     </message>
     <message>
         <source>Ä&amp;nderungen</source>
@@ -10800,6 +12127,118 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Optimize Image with AI</translation>
     </message>
     <message>
+        <source>Auflösung mit KI &amp;erhöhen …</source>
+        <translation>Increase &amp;Resolution with AI …</translation>
+    </message>
+    <message>
+        <source>Fotos mit zu wenig Auflösung für den Druck mit KI hochrechnen; die Grösse auf der Seite bleibt</source>
+        <translation>Upscale photos with too little resolution for print using AI; the size on the page stays the same</translation>
+    </message>
+    <message>
+        <source>Befehlssuche …</source>
+        <translation>Command Search …</translation>
+    </message>
+    <message>
+        <source>Jeden Befehl beider Perspektiven und die Hilfe durchsuchen und gleich ausführen</source>
+        <translation>Search every command of both perspectives and the help, and run it right away</translation>
+    </message>
+    <message>
+        <source>Befehlssuche</source>
+        <translation>Command Search</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen …</source>
+        <translation>Check Before Printing …</translation>
+    </message>
+    <message>
+        <source>Ränder, Anschnitt, Bildauflösung, Platzhalter, kleine Schrift und Kontrast prüfen, mit «Gehe zu» und «Beheben»</source>
+        <translation>Check margins, bleed, image resolution, placeholders, small text and contrast, with “Go to” and “Fix”</translation>
+    </message>
+    <message>
+        <source>Preflight Druckerei Druck Kontrolle Fehler Anschnitt dpi Auflösung</source>
+        <translation>preflight print shop printer printing check errors bleed dpi resolution</translation>
+    </message>
+    <message>
+        <source>Sicherheitsabstand anzeigen</source>
+        <translation>Show Safety Margin</translation>
+    </message>
+    <message>
+        <source>Gestrichelte Linie innen auf der Seite: Text und Wichtiges gehören innerhalb dieser Linie</source>
+        <translation>Dashed line inside the page: text and important content belong inside this line</translation>
+    </message>
+    <message>
+        <source>Rand Ränder Schnitt Druck Satzspiegel</source>
+        <translation>margin margins trim cut printing type area</translation>
+    </message>
+    <message>
+        <source>Spalten und Ränder …</source>
+        <translation>Columns and Margins …</translation>
+    </message>
+    <message>
+        <source>Hilfslinien für einen Rand rundum und gleich breite Spalten</source>
+        <translation>Guidelines for a margin all around and columns of equal width</translation>
+    </message>
+    <message>
+        <source>Hilfslinien Raster Spalte Satzspiegel Layout</source>
+        <translation>guidelines guides grid column columns type area layout</translation>
+    </message>
+    <message>
+        <source>Erst ein Dokument anlegen oder öffnen.</source>
+        <translation>First create or open a document.</translation>
+    </message>
+    <message>
+        <source>Es gibt nichts rückgängig zu machen.</source>
+        <translation>There is nothing to undo.</translation>
+    </message>
+    <message>
+        <source>Es gibt nichts wiederherzustellen.</source>
+        <translation>There is nothing to redo.</translation>
+    </message>
+    <message>
+        <source>In der Zwischenablage ist nichts zum Einfügen.</source>
+        <translation>There is nothing on the clipboard to paste.</translation>
+    </message>
+    <message>
+        <source>Das Bild ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>The image is locked. Unlock it first to edit it.</translation>
+    </message>
+    <message>
+        <source>Erst ein Bild auswählen.</source>
+        <translation>Select an image first.</translation>
+    </message>
+    <message>
+        <source>Erst ein Objekt auswählen.</source>
+        <translation>Select an object first.</translation>
+    </message>
+    <message>
+        <source>Die Auswahl ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>The selection is locked. Unlock it first to edit it.</translation>
+    </message>
+    <message>
+        <source>Zum Gruppieren mindestens zwei Objekte auswählen.</source>
+        <translation>Select at least two objects to group.</translation>
+    </message>
+    <message>
+        <source>In der Auswahl ist keine Gruppe.</source>
+        <translation>There is no group in the selection.</translation>
+    </message>
+    <message>
+        <source>Zum Kombinieren mindestens zwei Kurven oder Formen auswählen.</source>
+        <translation>Select at least two curves or shapes to combine.</translation>
+    </message>
+    <message>
+        <source>In der Auswahl ist nichts gesperrt.</source>
+        <translation>Nothing in the selection is locked.</translation>
+    </message>
+    <message>
+        <source>Passt nicht zur jetzigen Auswahl.</source>
+        <translation>Does not fit the current selection.</translation>
+    </message>
+    <message>
+        <source>Erst ein passendes Objekt auswählen.</source>
+        <translation>Select a suitable object first.</translation>
+    </message>
+    <message>
         <source>Bild mit KI &amp;erweitern …</source>
         <translation>&amp;Expand Image with AI …</translation>
     </message>
@@ -10875,6 +12314,11 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>LiveSketch</source>
         <translation>LiveSketch</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Umrisslinie</comment>
+        <translation>Outline</translation>
     </message>
     <message>
         <source>3D drehen</source>
@@ -10989,8 +12433,192 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>&amp;Set up baseline grid …</translation>
     </message>
     <message>
+        <source>Herunterladen …</source>
+        <translation>Download …</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
+        <translation>PDF for the print shop, PDF for sending, image or SVG</translation>
+    </message>
+    <message>
+        <source>Grösse ändern …</source>
+        <translation>Resize …</translation>
+    </message>
+    <message>
+        <source>Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst</source>
+        <translation>The same document in a different format; the content is fitted</translation>
+    </message>
+    <message>
+        <source>Alles zum Einfügen</source>
+        <translation>Everything to insert</translation>
+    </message>
+    <message>
+        <source>Hier finden Sie Vorlagen, Elemente, Text und Fotos: anklicken oder auf die Seite ziehen.</source>
+        <translation>Here you’ll find templates, elements, text and photos: click them or drag them onto the page.</translation>
+    </message>
+    <message>
+        <source>Ändern</source>
+        <translation>Edit</translation>
+    </message>
+    <message>
+        <source>Wählen Sie etwas auf der Seite aus – hier oben ändern Sie dann Farbe, Schrift und Grösse.</source>
+        <translation>Select something on the page – then change its color, font and size up here.</translation>
+    </message>
+    <message>
+        <source>Fertig?</source>
+        <translation>Done?</translation>
+    </message>
+    <message>
+        <source>Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
+        <translation>Save here as a PDF for the print shop or as an image for the web and social media.</translation>
+    </message>
+    <message>
+        <source>Hinweise wieder anzeigen</source>
+        <translation>Show Hints Again</translation>
+    </message>
+    <message>
+        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen</source>
+        <translation>Show the three hints about the sidebar, the context bar and “Download” once more</translation>
+    </message>
+    <message>
+        <source>Seite einrichten …</source>
+        <translation>Page Setup …</translation>
+    </message>
+    <message>
         <source>Dokument</source>
         <translation>Document</translation>
+    </message>
+    <message>
+        <source>/Seitengrösse</source>
+        <translation>/Page Size</translation>
+    </message>
+    <message>
+        <source>Hintergrund …</source>
+        <translation>Background …</translation>
+    </message>
+    <message>
+        <source>/Hintergrund</source>
+        <translation>/Background</translation>
+    </message>
+    <message>
+        <source>Seiten verwalten …</source>
+        <translation>Manage Pages …</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>Edit Chart Data …</translation>
+    </message>
+    <message>
+        <source>Format übertragen</source>
+        <translation>Format Painter</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>Align to Page</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>Layer</translation>
+    </message>
+    <message>
+        <source>Farben des Fotos übernehmen</source>
+        <translation>Use Photo Colors</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farben des Fotos: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>Photo colors: %n object recolored.</numerusform><numerusform>Photo colors: %n objects recolored.</numerusform></translation>
+    </message>
+    <message>
+        <source>Die Hauptfarben des Fotos als Farbpalette auf das ganze Dokument</source>
+        <translation>Apply the photo’s main colors to the whole document as a color palette</translation>
+    </message>
+    <message>
+        <source>Alle Befehle …</source>
+        <translation>All Commands …</translation>
+    </message>
+    <message>
+        <source>Das volle Kontextmenü wie in «Fortgeschritten»</source>
+        <translation>The full context menu as in “Advanced”</translation>
+    </message>
+    <message>
+        <source>In Formen und Texte umwandeln</source>
+        <translation>Convert to Shapes and Text</translation>
+    </message>
+    <message>
+        <source>Transformieren …</source>
+        <translation>Transform …</translation>
+    </message>
+    <message>
+        <source>Objekteigenschaften …</source>
+        <translation>Object Properties …</translation>
+    </message>
+    <message>
+        <source>Zeichen und Absatz …</source>
+        <translation>Character and Paragraph …</translation>
+    </message>
+    <message>
+        <source>Stile …</source>
+        <translation>Styles …</translation>
+    </message>
+    <message>
+        <source>Füllung …</source>
+        <translation>Fill …</translation>
+    </message>
+    <message>
+        <source>Farbverlauf …</source>
+        <translation>Fountain Fill …</translation>
+    </message>
+    <message>
+        <source>Konturstift …</source>
+        <translation>Outline Pen …</translation>
+    </message>
+    <message>
+        <source>Ecken …</source>
+        <translation>Corners …</translation>
+    </message>
+    <message>
+        <source>%1 – druckfertig.pdf</source>
+        <translation>%1 – print-ready.pdf</translation>
+    </message>
+    <message>
+        <source>Wird heruntergeladen: %1 …</source>
+        <translation>Downloading: %1 …</translation>
+    </message>
+    <message>
+        <source>Heruntergeladen: %1</source>
+        <translation>Downloaded: %1</translation>
+    </message>
+    <message>
+        <source>%1 Dateien heruntergeladen nach %2</source>
+        <translation>%1 files downloaded to %2</translation>
+    </message>
+    <message>
+        <source> (ohne Ghostscript fehlt: %1)</source>
+        <translation> (without Ghostscript, missing: %1)</translation>
+    </message>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>Resize</translation>
+    </message>
+    <message>
+        <source>Die Kopie liess sich nicht anlegen.
+
+%1</source>
+        <translation>The copy could not be created.
+
+%1</translation>
+    </message>
+    <message>
+        <source>Das Seitenformat ist durch das CI gesperrt.</source>
+        <translation>The page format is locked by the CI.</translation>
+    </message>
+    <message>
+        <source>Kopie im Format %1 angelegt; der Inhalt ist eingepasst und mittig.</source>
+        <translation>Copy created in the format %1; the content is fitted and centered.</translation>
+    </message>
+    <message>
+        <source>Format %1: der Inhalt ist eingepasst und mittig.</source>
+        <translation>Format %1: the content is fitted and centered.</translation>
     </message>
     <message>
         <source>/Gitter</source>
@@ -11167,6 +12795,14 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>QR-Code einfügen</source>
         <translation>Insert QR code</translation>
+    </message>
+    <message>
+        <source>Diagramm einfügen</source>
+        <translation>Insert Chart</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten</source>
+        <translation>Edit Chart Data</translation>
     </message>
     <message>
         <source>QR-Rechnung einfügen</source>
@@ -13054,6 +14690,14 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Hide Frame (&amp;Mask Only)</translation>
     </message>
     <message>
+        <source>Bild mit KI e&amp;rzeugen …</source>
+        <translation>Generate &amp;Image with AI …</translation>
+    </message>
+    <message>
+        <source>Ein Bild nach Ihrer Beschreibung von einer KI malen lassen, im Seitenverhältnis von Rahmen, Bild oder Seite</source>
+        <translation>Let an AI paint an image from your description, in the aspect ratio of the frame, image or page</translation>
+    </message>
+    <message>
         <source>Buchansicht (Buch, Broschüre)</source>
         <translation>Book view (book, booklet)</translation>
     </message>
@@ -13887,6 +15531,58 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <source>Export abgebrochen: Das gewählte Objekt verstösst gegen das CI. Nach dem Korrigieren erneut exportieren.</source>
         <translation>Export cancelled: the selected object violates the CI. Export again after correcting it.</translation>
     </message>
+    <message>
+        <source>&amp;Link …</source>
+        <translation>&amp;Link …</translation>
+    </message>
+    <message>
+        <source>Webadresse, Mail, Telefonnummer oder Seite an die Auswahl bzw. den markierten Text hängen; im PDF anklickbar</source>
+        <translation>Attach a web address, email, phone number or page to the selection or the highlighted text; clickable in the PDF</translation>
+    </message>
+    <message>
+        <source>&amp;Alternativtext …</source>
+        <translation>&amp;Alt Text …</translation>
+    </message>
+    <message>
+        <source>Kurze Beschreibung eines Bildes oder einer Grafik für Bildschirmleser (PDF, SVG, HTML)</source>
+        <translation>Short description of an image or graphic for screen readers (PDF, SVG, HTML)</translation>
+    </message>
+    <message>
+        <source>Markieren Sie zuerst den Text, der zum Link werden soll.</source>
+        <translation>First highlight the text that should become the link.</translation>
+    </message>
+    <message>
+        <source>Für den markierten Text «%1»</source>
+        <translation>For the highlighted text “%1”</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Objekt aus oder markieren Sie beim Schreiben Text.</source>
+        <translation>First select an object or highlight text while typing.</translation>
+    </message>
+    <message>
+        <source>Für «%1»</source>
+        <translation>For “%1”</translation>
+    </message>
+    <message>
+        <source>Für %1 markierte Objekte</source>
+        <translation>For %1 selected objects</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst ein Bild oder eine Grafik aus.</source>
+        <translation>First select an image or graphic.</translation>
+    </message>
+    <message>
+        <source>Zoom 100 %</source>
+        <translation>Zoom 100%</translation>
+    </message>
+    <message>
+        <source>Umriss ein/aus</source>
+        <translation>Wireframe On/Off</translation>
+    </message>
+    <message>
+        <source>Herunterladen abgebrochen: Das gewählte Objekt braucht noch Arbeit. Danach erneut «Herunterladen».</source>
+        <translation>Download canceled: the selected object still needs work. Then click “Download” again.</translation>
+    </message>
 </context>
 <context>
     <name>vek::MaterialBrowser</name>
@@ -14137,6 +15833,21 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Eigene Sprühliste</source>
         <translation>Custom spray list</translation>
+    </message>
+</context>
+<context>
+    <name>vek::MockupObject</name>
+    <message>
+        <source>Design in der Fläche</source>
+        <translation>Design Fit</translation>
+    </message>
+    <message>
+        <source>Füllen</source>
+        <translation>Fill</translation>
+    </message>
+    <message>
+        <source>Ganz zeigen</source>
+        <translation>Show Whole</translation>
     </message>
 </context>
 <context>
@@ -15137,6 +16848,38 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Locked</translation>
     </message>
     <message>
+        <source>keiner</source>
+        <translation>none</translation>
+    </message>
+    <message>
+        <source>Webadresse, Mailadresse oder Telefonnummer; im PDF anklickbar</source>
+        <translation>Web address, email address or phone number; clickable in the PDF</translation>
+    </message>
+    <message>
+        <source>Link:</source>
+        <translation>Link:</translation>
+    </message>
+    <message>
+        <source>Link bearbeiten …</source>
+        <translation>Edit Link …</translation>
+    </message>
+    <message>
+        <source>Kurze Beschreibung für Bildschirmleser</source>
+        <translation>Short description for screen readers</translation>
+    </message>
+    <message>
+        <source>Alternativtext:</source>
+        <translation>Alt text:</translation>
+    </message>
+    <message>
+        <source>Alternativtext bearbeiten …</source>
+        <translation>Edit Alt Text …</translation>
+    </message>
+    <message>
+        <source>Keine gültige Adresse</source>
+        <translation>Not a valid address</translation>
+    </message>
+    <message>
         <source>Füllung</source>
         <translation>Fill</translation>
     </message>
@@ -15297,6 +17040,38 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>«Begrüssungsbildschirm» und «Nichts» starten ohne Dokument mit der Startseite (Neu, Öffnen, zuletzt geöffnete Dateien).</source>
         <translation>“Welcome Screen” and “Nothing” start without a document, showing the start page (New, Open, recent files).</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspective</translation>
+    </message>
+    <message>
+        <source>Perspektive beim Start:</source>
+        <translation>Perspective at startup:</translation>
+    </message>
+    <message>
+        <source>Einfach</source>
+        <translation>Simple</translation>
+    </message>
+    <message>
+        <source>Fortgeschritten</source>
+        <translation>Advanced</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>Last used</translation>
+    </message>
+    <message>
+        <source>Beim Anlegen und Öffnen nach der Perspektive fragen</source>
+        <translation>Ask for the perspective when creating and opening</translation>
+    </message>
+    <message>
+        <source>«Einfach» zeigt Vorlagen, Formen, Text und Fotos mit wenigen Klicks, «Fortgeschritten» alle Werkzeuge, Menüs und Andockfenster. Wechseln: oben rechts neben den Menüs oder unter Fenster › Perspektive.</source>
+        <translation>“Simple” shows templates, shapes, text and photos with just a few clicks, “Advanced” all tools, menus and dockers. To switch: top right next to the menus or under Window › Perspective.</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger: «%1» und «%2» haben alle Befehle von «Fortgeschritten», ordnen Leisten und Andockfenster wie im Vorbild an und übernehmen dessen Tastenkürzel.</source>
+        <translation>For switchers: “%1” and “%2” have all the commands of “Advanced”, arrange bars and dockers as in the original and adopt its keyboard shortcuts.</translation>
     </message>
     <message>
         <source>Anzahl der Rückgängig-Schritte</source>
@@ -15685,6 +17460,14 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Ränder und Objekt</source>
         <translation>Margins and object</translation>
+    </message>
+    <message>
+        <source>Gleiche Abstände anzeigen</source>
+        <translation>Show equal spacing</translation>
+    </message>
+    <message>
+        <source>Beim Verschieben und beim Ändern der Grösse gleiche Abstände zu den Nachbarn mit ihrem Mass zeigen und daran einrasten; beim Verschieben auch an der Seitenmitte.</source>
+        <translation>When moving and resizing, show equal distances to neighboring objects with their measurement and snap to them; when moving, also to the page center.</translation>
     </message>
     <message>
         <source>/Warnungen</source>
@@ -16137,10 +17920,6 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Ersatztext:</source>
         <translation>Replacement text:</translation>
-    </message>
-    <message>
-        <source>Beispiel: &quot;zb=z. B.;mfg=Mit freundlichen Grüssen&quot; (Strichpunkt oder neue Zeile trennt die Einträge). Hyperlinks folgen, sobald Objekte Verknüpfungen tragen können.</source>
-        <translation>Example: &quot;eg=e.g.;br=Best regards&quot; (a semicolon or a new line separates the entries). Hyperlinks will follow as soon as objects can carry links.</translation>
     </message>
     <message>
         <source>Arbeitsbereich/Hilfsmittelpalette</source>
@@ -17626,6 +19405,22 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>TANGENTA can import all image formats supported by Qt (PNG, JPEG, 16-bit TIFF, WebP, GIF, BMP, …) and camera raw data (NEF, CR2, CR3, ARW, DNG, RAF, ORF, …).</translation>
     </message>
     <message>
+        <source>Grafikkarte für KI-Modelle:</source>
+        <translation>Graphics card for AI models:</translation>
+    </message>
+    <message>
+        <source>Aus (nur Prozessor)</source>
+        <translation>Off (processor only)</translation>
+    </message>
+    <message>
+        <source>Gilt für die KI-Modelle, die auf diesem Rechner rechnen: Bild freistellen, Zeichnen und Stiltransfer der künstlerischen Striche, Auflösung mit KI erhöhen. Auf der Grafikkarte rechnen sie um ein Vielfaches schneller. Automatisch nimmt die Grafikkarte mit dem meisten Speicher. Modelle, für die ihr Speicher nicht reicht oder an denen sie scheitert, rechnen auf dem Prozessor; TANGENTA merkt sich das und meldet es einmal in der Statusleiste. Eine neue Wahl hier versucht es wieder.</source>
+        <translation>Applies to the AI models that compute on this computer: image cutout, drawing and style transfer of the art strokes, increasing resolution with AI. On the graphics card they compute many times faster. Automatic picks the graphics card with the most memory. Models for which its memory is not enough or on which it fails compute on the processor; TANGENTA remembers this and reports it once in the status bar. A new choice here tries again.</translation>
+    </message>
+    <message>
+        <source>Keine geeignete Grafikkarte gefunden: die Modelle rechnen auf dem Prozessor.</source>
+        <translation>No suitable graphics card found: the models compute on the processor.</translation>
+    </message>
+    <message>
         <source>/QR-Rechnung</source>
         <translation>/QR-bill</translation>
     </message>
@@ -17876,6 +19671,10 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Neu …</source>
         <translation>New …</translation>
+    </message>
+    <message>
+        <source>Beispiel: &quot;zb=z. B.;mfg=Mit freundlichen Grüssen&quot; (Strichpunkt oder neue Zeile trennt die Einträge). «Automatisch Hyperlink setzen» macht Webadressen (www., https://) und Mailadressen beim Tippen zu Links.</source>
+        <translation>Example: &quot;eg=e.g.;br=Best regards&quot; (a semicolon or new line separates the entries). “Hyperlink automatically” turns web addresses (www., https://) and email addresses into links while typing.</translation>
     </message>
     <message>
         <source>Symbolleiste &apos;%1&apos;</source>
@@ -19300,8 +21099,8 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Include hyperlinks</translation>
     </message>
     <message>
-        <source>TANGENTA-Dokumente enthalten noch keine Verknüpfungen (Hyperlinks).</source>
-        <translation>TANGENTA documents do not contain links (hyperlinks) yet.</translation>
+        <source>Links an Objekten und Textstellen (Webadresse, Mail, Telefon, Seite) werden im PDF anklickbar. Bei PDF/X entfallen sie.</source>
+        <translation>Links on objects and text (web address, email, phone, page) become clickable in the PDF. They are dropped for PDF/X.</translation>
     </message>
     <message>
         <source>Lesezeichen erstellen</source>
@@ -19342,6 +21141,18 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Binär</source>
         <translation>Binary</translation>
+    </message>
+    <message>
+        <source>Barrierefreiheit</source>
+        <translation>Accessibility</translation>
+    </message>
+    <message>
+        <source>Bilder ohne Alternativtext melden</source>
+        <translation>Report images without alt text</translation>
+    </message>
+    <message>
+        <source>Die Vorabkontrolle nennt Bilder, denen eine Beschreibung für Bildschirmleser fehlt (Bearbeiten › Alternativtext …).</source>
+        <translation>The preflight lists images that lack a description for screen readers (Edit › Alt Text …).</translation>
     </message>
     <message>
         <source>Bitmap-Komprimierung</source>
@@ -19553,6 +21364,148 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Die Vorabkontrolle meldet Fehler. Trotzdem fortfahren?</source>
         <translation>Preflight reports errors. Continue anyway?</translation>
+    </message>
+</context>
+<context>
+    <name>vek::PerspectiveDialog</name>
+    <message>
+        <source>Perspektive wählen</source>
+        <translation>Choose Perspective</translation>
+    </message>
+    <message>
+        <source>Wie möchten Sie an «%1» arbeiten?</source>
+        <translation>How would you like to work on “%1”?</translation>
+    </message>
+    <message>
+        <source>Sie kommen von Adobe Illustrator oder InDesign? …</source>
+        <translation>Coming from Adobe Illustrator or InDesign? …</translation>
+    </message>
+    <message>
+        <source>Perspektiven mit Aussehen und Tastenkürzeln wie in %1 bzw. %2</source>
+        <translation>Perspectives with the look and keyboard shortcuts of %1 or %2</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger</source>
+        <translation>For Switchers</translation>
+    </message>
+    <message>
+        <source>Sie können jederzeit wechseln: oben rechts neben den Menüs oder unter Fenster › Perspektive. Das Dokument bleibt dabei, wie es ist.</source>
+        <translation>You can switch at any time: top right next to the menus or under Window › Perspective. The document stays as it is.</translation>
+    </message>
+    <message>
+        <source>Nicht mehr fragen</source>
+        <translation>Don’t ask again</translation>
+    </message>
+    <message>
+        <source>Wieder einschalten unter Extras › Optionen › Arbeitsbereich › Allgemein</source>
+        <translation>Turn it back on under Tools › Options › Workspace › General</translation>
+    </message>
+</context>
+<context>
+    <name>vek::PerspectiveManager</name>
+    <message>
+        <source>Einfach</source>
+        <translation>Simple</translation>
+    </message>
+    <message>
+        <source>Adobe® Illustrator®</source>
+        <translation>Adobe® Illustrator®</translation>
+    </message>
+    <message>
+        <source>Adobe® InDesign®</source>
+        <translation>Adobe® InDesign®</translation>
+    </message>
+    <message>
+        <source>Fortgeschritten</source>
+        <translation>Advanced</translation>
+    </message>
+    <message>
+        <source>Vorlagen, Formen, Text und Fotos mit wenigen Klicks, Herunterladen nach Zweck</source>
+        <translation>Templates, shapes, text and photos with a few clicks, download by purpose</translation>
+    </message>
+    <message>
+        <source>Aussehen und Tastenkürzel wie in Adobe® Illustrator®, damit Illustrator-Benutzer sofort mit TANGENTA loslegen können.</source>
+        <translation>Look and keyboard shortcuts as in Adobe® Illustrator®, so that Illustrator users can get started with TANGENTA right away.</translation>
+    </message>
+    <message>
+        <source>Aussehen und Tastenkürzel wie in Adobe® InDesign®, damit InDesign-Benutzer sofort mit TANGENTA loslegen können.</source>
+        <translation>Look and keyboard shortcuts as in Adobe® InDesign®, so that InDesign users can get started with TANGENTA right away.</translation>
+    </message>
+    <message>
+        <source>Alle Werkzeuge, Menüs und Andockfenster wie bisher</source>
+        <translation>All tools, menus and dockers as before</translation>
+    </message>
+    <message>
+        <source>Adobe, Illustrator und InDesign sind Marken von Adobe Inc. TANGENTA steht in keiner Verbindung zu Adobe.</source>
+        <translation>Adobe, Illustrator and InDesign are trademarks of Adobe Inc. TANGENTA is not affiliated with Adobe.</translation>
+    </message>
+    <message>
+        <source>&amp;Perspektive</source>
+        <translation>&amp;Perspective</translation>
+    </message>
+    <message>
+        <source>Alle Befehle: zu «Fortgeschritten» wechseln</source>
+        <translation>All commands: switch to “Advanced”</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspective</translation>
+    </message>
+    <message>
+        <source>Perspektive «%1»: %2</source>
+        <translation>Perspective “%1”: %2</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive «%1» auf Grundlage von «%2»</source>
+        <translation>Custom perspective “%1” based on “%2”</translation>
+    </message>
+    <message>
+        <source>Für Umsteiger</source>
+        <translation>For Switchers</translation>
+    </message>
+    <message>
+        <source>Perspektive &amp;speichern unter …</source>
+        <translation>&amp;Save Perspective As …</translation>
+    </message>
+    <message>
+        <source>Perspektive speichern unter</source>
+        <translation>Save Perspective As</translation>
+    </message>
+    <message>
+        <source>Name der Perspektive:</source>
+        <translation>Perspective name:</translation>
+    </message>
+    <message>
+        <source>«%1» ist eine eingebaute Perspektive. Bitte einen anderen Namen wählen.</source>
+        <translation>“%1” is a built-in perspective. Please choose another name.</translation>
+    </message>
+    <message>
+        <source>Die Perspektive «%1» gibt es schon. Ersetzen?</source>
+        <translation>The perspective “%1” already exists. Replace it?</translation>
+    </message>
+    <message>
+        <source>Perspektive &amp;zurücksetzen</source>
+        <translation>&amp;Reset Perspective</translation>
+    </message>
+    <message>
+        <source>Leisten und Andockfenster wie in der Vorgabe dieser Perspektive</source>
+        <translation>Toolbars and dockers as in the default of this perspective</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive &amp;löschen …</source>
+        <translation>&amp;Delete Custom Perspective …</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive löschen</source>
+        <translation>Delete Custom Perspective</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive:</source>
+        <translation>Custom perspective:</translation>
+    </message>
+    <message>
+        <source>Eigene Perspektive auf Grundlage von «%1»</source>
+        <translation>Custom perspective based on “%1”</translation>
     </message>
 </context>
 <context>
@@ -19836,6 +21789,105 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
             <numerusform>%n shape</numerusform>
             <numerusform>%n shapes</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>vek::PrintCheckDialog</name>
+    <message>
+        <source>Vor dem Druck prüfen</source>
+        <translation>Check Before Printing</translation>
+    </message>
+    <message>
+        <source>Sicherheitsabstand auf der Seite anzeigen (%1 mm vom Schnitt)</source>
+        <translation>Show safety margin on the page (%1 mm from the trim edge)</translation>
+    </message>
+    <message>
+        <source>Eine gestrichelte Linie innen auf der Seite: Text und Wichtiges gehören innerhalb dieser Linie</source>
+        <translation>A dashed line inside the page: text and important content belong inside this line</translation>
+    </message>
+    <message>
+        <source>Erneut prüfen</source>
+        <translation>Check again</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei herunterladen …</source>
+        <translation>Download PDF for the print shop …</translation>
+    </message>
+    <message>
+        <source>Vor dem Druck prüfen: PDF für die Druckerei</source>
+        <translation>Check Before Printing: PDF for the print shop</translation>
+    </message>
+    <message>
+        <source>Text und Wichtiges liegen im sicheren Bereich, randabfallende Objekte reichen in den Anschnitt, die Bilder haben genug Auflösung und es sind keine Platzhalter mehr da.</source>
+        <translation>Text and important content are within the safe area, full-bleed objects reach into the bleed, the images have enough resolution, and no placeholders are left.</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei.</source>
+        <translation>Everything is ready for the print shop.</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei. Ein Hinweis zum Nachlesen:</source>
+        <translation>Everything is ready for the print shop. One note to read:</translation>
+    </message>
+    <message>
+        <source>Alles bereit für die Druckerei. %1 Hinweise zum Nachlesen:</source>
+        <translation>Everything is ready for the print shop. %1 notes to read:</translation>
+    </message>
+    <message>
+        <source>1 Punkt vor dem Druck ansehen.</source>
+        <translation>1 item to check before printing.</translation>
+    </message>
+    <message>
+        <source>%1 Punkte vor dem Druck ansehen.</source>
+        <translation>%1 items to check before printing.</translation>
+    </message>
+    <message>
+        <source>«Gehe zu» zeigt die Stelle, «Beheben» korrigiert sie mit einem Klick; «Rückgängig» nimmt es zurück.</source>
+        <translation>“Go to” shows the spot, “Fix” corrects it with one click; “Undo” takes it back.</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Trotzdem herunterladen</source>
+        <translation>Download Anyway</translation>
+    </message>
+    <message>
+        <source>Herunterladen</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Fehler</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>Warnung</source>
+        <translation>Warning</translation>
+    </message>
+    <message>
+        <source>Hinweis</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Gehe zu</source>
+        <translation>Go to</translation>
+    </message>
+    <message>
+        <source>Seite zeigen und das Objekt auswählen</source>
+        <translation>Show the page and select the object</translation>
+    </message>
+    <message>
+        <source>Beheben</source>
+        <translation>Fix</translation>
     </message>
 </context>
 <context>
@@ -20887,12 +22939,124 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Rotation angle (counterclockwise)</translation>
     </message>
     <message>
+        <source>Durchgestrichen</source>
+        <translation>Strikethrough</translation>
+    </message>
+    <message>
+        <source>Gross- und Kleinschreibung</source>
+        <translation>Capitalization</translation>
+    </message>
+    <message>
+        <source>Wie geschrieben</source>
+        <translation>As Typed</translation>
+    </message>
+    <message>
+        <source>GROSSBUCHSTABEN</source>
+        <translation>UPPERCASE</translation>
+    </message>
+    <message>
+        <source>kleinbuchstaben</source>
+        <translation>lowercase</translation>
+    </message>
+    <message>
+        <source>Kapitälchen</source>
+        <translation>Small Caps</translation>
+    </message>
+    <message>
+        <source>Liste</source>
+        <translation>List</translation>
+    </message>
+    <message>
+        <source>Keine Liste</source>
+        <translation>No List</translation>
+    </message>
+    <message>
+        <source>Aufzählung</source>
+        <translation>Bullets</translation>
+    </message>
+    <message>
+        <source>Nummerierung</source>
+        <translation>Numbering</translation>
+    </message>
+    <message>
+        <source>Abstände</source>
+        <translation>Spacing</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand</source>
+        <translation>Letter spacing</translation>
+    </message>
+    <message>
+        <source>Zeilenabstand</source>
+        <translation>Line spacing</translation>
+    </message>
+    <message>
+        <source>Zeichenabstand in Tausendstel der Schriftgrösse, Zeilenabstand in Prozent</source>
+        <translation>Letter spacing in thousandths of the font size, line spacing in percent</translation>
+    </message>
+    <message>
+        <source>Strichart</source>
+        <translation>Dash Type</translation>
+    </message>
+    <message>
+        <source>Durchgehend</source>
+        <translation>Solid</translation>
+    </message>
+    <message>
+        <source>Linienstil %1</source>
+        <translation>Line style %1</translation>
+    </message>
+    <message>
+        <source>Ohne Pfeil</source>
+        <translation>No Arrow</translation>
+    </message>
+    <message>
+        <source>Pfeil am Ende</source>
+        <translation>Arrow at End</translation>
+    </message>
+    <message>
+        <source>Pfeil am Anfang</source>
+        <translation>Arrow at Start</translation>
+    </message>
+    <message>
+        <source>Pfeile an beiden Enden</source>
+        <translation>Arrows at Both Ends</translation>
+    </message>
+    <message>
+        <source>Spiegeln</source>
+        <translation>Mirror</translation>
+    </message>
+    <message>
+        <source>Waagrecht oder senkrecht spiegeln</source>
+        <translation>Mirror horizontally or vertically</translation>
+    </message>
+    <message>
         <source>Waagrecht spiegeln</source>
         <translation>Mirror Horizontally</translation>
     </message>
     <message>
         <source>Senkrecht spiegeln</source>
         <translation>Mirror Vertically</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <source>Ebene und an der Seite ausrichten</source>
+        <translation>Layer order and align to page</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>Layer</translation>
+    </message>
+    <message>
+        <source>An Seite ausrichten</source>
+        <translation>Align to Page</translation>
+    </message>
+    <message>
+        <source>Format übertragen: danach auf das Objekt klicken, das dieses Format bekommen soll</source>
+        <translation>Format Painter: then click the object that should get this formatting</translation>
     </message>
     <message>
         <source>Bitmap bearbeiten …</source>
@@ -21075,16 +23239,76 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Bands of a blur gradient when converting to curves</translation>
     </message>
     <message>
+        <source>Textfarbe</source>
+        <translation>Text color</translation>
+    </message>
+    <message>
+        <source>Seitenformat</source>
+        <translation>Page format</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse</source>
+        <translation>Custom size</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>Background</translation>
+    </message>
+    <message>
+        <source>Hintergrundfarbe der Seiten</source>
+        <translation>Background color of the pages</translation>
+    </message>
+    <message>
+        <source>Hintergrundfarbe</source>
+        <translation>Background color</translation>
+    </message>
+    <message>
+        <source>Anschnitt:</source>
+        <translation>Bleed:</translation>
+    </message>
+    <message>
+        <source>Anschnitt: so weit dürfen Hintergründe und Bilder über den Seitenrand ragen (Druckerei meist 3 mm)</source>
+        <translation>Bleed: how far backgrounds and images may extend beyond the page edge (print shops usually 3 mm)</translation>
+    </message>
+    <message>
+        <source>Anschnitt</source>
+        <translation>Bleed</translation>
+    </message>
+    <message>
+        <source>Mehr …</source>
+        <translation>More …</translation>
+    </message>
+    <message>
+        <source>Alle Einstellungen der Seite</source>
+        <translation>All page settings</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>Font</translation>
+    </message>
+    <message>
         <source>Schriftart</source>
         <translation>Font</translation>
+    </message>
+    <message>
+        <source>Kleiner</source>
+        <translation>Smaller</translation>
     </message>
     <message>
         <source>Schriftgrösse in Punkt</source>
         <translation>Font size in points</translation>
     </message>
     <message>
+        <source>Grösser</source>
+        <translation>Larger</translation>
+    </message>
+    <message>
         <source>Schriftgrösse</source>
         <translation>Font size</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>Color</translation>
     </message>
     <message>
         <source>Fett (Strg+B)</source>
@@ -21093,6 +23317,108 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Kursiv (Strg+I)</source>
         <translation>Italic (Ctrl+I)</translation>
+    </message>
+    <message>
+        <source>Ausrichtung</source>
+        <translation>Alignment</translation>
+    </message>
+    <message>
+        <source>Ausrichtung: %1</source>
+        <translation>Alignment: %1</translation>
+    </message>
+    <message>
+        <source>Farbe der Linie</source>
+        <translation>Line color</translation>
+    </message>
+    <message>
+        <source>KI-Bild …</source>
+        <translation>AI Image …</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen: die KI malt ein Bild im Seitenverhältnis dieses Rahmens</source>
+        <translation>Generate an image with AI: the AI paints an image in the aspect ratio of this frame</translation>
+    </message>
+    <message>
+        <source>Füllung</source>
+        <translation>Fill</translation>
+    </message>
+    <message>
+        <source>Rand</source>
+        <translation>Border</translation>
+    </message>
+    <message>
+        <source>Stärke</source>
+        <comment>Linienstärke</comment>
+        <translation>Width</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Umrisslinie</comment>
+        <translation>Outline</translation>
+    </message>
+    <message>
+        <source>Stärke der Linie</source>
+        <translation>Line weight</translation>
+    </message>
+    <message>
+        <source>Kontur: Stärke und Farbe</source>
+        <translation>Outline: weight and color</translation>
+    </message>
+    <message>
+        <source>Rand: Stärke und Farbe</source>
+        <translation>Border: width and color</translation>
+    </message>
+    <message>
+        <source>Keine Kontur</source>
+        <translation>No Outline</translation>
+    </message>
+    <message>
+        <source>Kein Rand</source>
+        <translation>No Border</translation>
+    </message>
+    <message>
+        <source>%1 pt</source>
+        <translation>%1 pt</translation>
+    </message>
+    <message>
+        <source>Konturfarbe …</source>
+        <translation>Outline Color …</translation>
+    </message>
+    <message>
+        <source>Randfarbe …</source>
+        <translation>Border Color …</translation>
+    </message>
+    <message>
+        <source>Randfarbe</source>
+        <translation>Border Color</translation>
+    </message>
+    <message>
+        <source>Ecken</source>
+        <translation>Corners</translation>
+    </message>
+    <message>
+        <source>Ecken abrunden</source>
+        <translation>Round corners</translation>
+    </message>
+    <message>
+        <source>Duplizieren (Strg+D)</source>
+        <translation>Duplicate (Ctrl+D)</translation>
+    </message>
+    <message>
+        <source>Löschen (Entf)</source>
+        <translation>Delete (Del)</translation>
+    </message>
+    <message>
+        <source>Sperren</source>
+        <translation>Lock</translation>
+    </message>
+    <message>
+        <source>Entsperren</source>
+        <translation>Unlock</translation>
+    </message>
+    <message>
+        <source>Die vollen Dialoge wie in «Fortgeschritten»</source>
+        <translation>The full dialogs as in “Advanced”</translation>
     </message>
     <message>
         <source>Unterstrichen (Strg+U)</source>
@@ -21249,6 +23575,246 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Pfeilspitze am Ende</source>
         <translation>Arrowhead at end</translation>
+    </message>
+    <message>
+        <source>Diagrammfarben</source>
+        <translation>Chart colors</translation>
+    </message>
+    <message>
+        <source>Reihe %1</source>
+        <translation>Series %1</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1» …</source>
+        <translation>Color of “%1” …</translation>
+    </message>
+    <message>
+        <source>Diagrammfarbe</source>
+        <translation>Chart color</translation>
+    </message>
+    <message>
+        <source>Farbe von «%1»</source>
+        <translation>Color of “%1”</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>Colors</translation>
+    </message>
+    <message>
+        <source>Farben des Diagramms</source>
+        <translation>Colors of the chart</translation>
+    </message>
+    <message>
+        <source>Typ</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Art des Diagramms</source>
+        <translation>Chart type</translation>
+    </message>
+    <message>
+        <source>Diagrammart</source>
+        <translation>Chart type</translation>
+    </message>
+    <message>
+        <source>Daten bearbeiten …</source>
+        <translation>Edit Data …</translation>
+    </message>
+    <message>
+        <source>Diagrammdaten bearbeiten …</source>
+        <translation>Edit Chart Data …</translation>
+    </message>
+    <message>
+        <source>Legende</source>
+        <translation>Legend</translation>
+    </message>
+    <message>
+        <source>Legende des Diagramms</source>
+        <translation>Chart legend</translation>
+    </message>
+    <message>
+        <source>Keine Legende</source>
+        <translation>No legend</translation>
+    </message>
+    <message>
+        <source>Oben</source>
+        <translation>Top</translation>
+    </message>
+    <message>
+        <source>Rechts</source>
+        <translation>Right</translation>
+    </message>
+    <message>
+        <source>Unten</source>
+        <translation>Bottom</translation>
+    </message>
+    <message>
+        <source>Werte anzeigen</source>
+        <translation>Show values</translation>
+    </message>
+    <message>
+        <source>Gestapelt</source>
+        <translation>Stacked</translation>
+    </message>
+    <message>
+        <source>Art des Diagramms: %1</source>
+        <translation>Chart type: %1</translation>
+    </message>
+    <message>
+        <source>Linienenden</source>
+        <translation>Line Ends</translation>
+    </message>
+    <message>
+        <source>Anfang</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Ende</source>
+        <translation>End</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>Page %1: %2</translation>
+    </message>
+    <message>
+        <source>Zeigt</source>
+        <translation>Shows</translation>
+    </message>
+    <message>
+        <source>Was das Mockup zeigt</source>
+        <translation>What the mockup shows</translation>
+    </message>
+    <message>
+        <source>Die beim Einfügen gewählten Objekte</source>
+        <translation>The objects selected when inserting</translation>
+    </message>
+    <message>
+        <source>Zeigt: Objekte</source>
+        <translation>Shows: objects</translation>
+    </message>
+    <message>
+        <source>Zeigt: Seite %1</source>
+        <translation>Shows: page %1</translation>
+    </message>
+    <message>
+        <source>Zeigt: –</source>
+        <translation>Shows: –</translation>
+    </message>
+    <message>
+        <source>Füllen</source>
+        <translation>Fill</translation>
+    </message>
+    <message>
+        <source>Wie das Design in der Fläche liegt</source>
+        <translation>How the design sits in the area</translation>
+    </message>
+    <message>
+        <source>Ganz zeigen</source>
+        <translation>Show Whole</translation>
+    </message>
+    <message>
+        <source>Einpassen</source>
+        <translation>Fit</translation>
+    </message>
+    <message>
+        <source>Zeigt:</source>
+        <translation>Shows:</translation>
+    </message>
+    <message>
+        <source>Fläche %1 des Mockups zeigt</source>
+        <translation>Area %1 of the mockup shows</translation>
+    </message>
+    <message>
+        <source>Das Mockup zeigt</source>
+        <translation>The mockup shows</translation>
+    </message>
+    <message>
+        <source>Gewählte Objekte</source>
+        <translation>Selected objects</translation>
+    </message>
+    <message>
+        <source>Foto wechseln</source>
+        <translation>Change Photo</translation>
+    </message>
+    <message>
+        <source>Anderes Foto für dieses Mockup</source>
+        <translation>Another photo for this mockup</translation>
+    </message>
+    <message>
+        <source>Foto wechseln …</source>
+        <translation>Change Photo …</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln</source>
+        <translation>Convert to Image</translation>
+    </message>
+    <message>
+        <source>Das Mockup wird ein Foto und ändert sich nicht mehr mit dem Design</source>
+        <translation>The mockup becomes a photo and no longer changes with the design</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln (ändert sich nicht mehr mit dem Design)</source>
+        <translation>Convert to Image (no longer changes with the design)</translation>
+    </message>
+    <message>
+        <source>Tabellenstil</source>
+        <translation>Table Style</translation>
+    </message>
+    <message>
+        <source>Titelzeile</source>
+        <translation>Title Row</translation>
+    </message>
+    <message>
+        <source>Kopfzeile</source>
+        <translation>Header Row</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <translation>Banded Rows</translation>
+    </message>
+    <message>
+        <source>Summenzeile</source>
+        <translation>Total Row</translation>
+    </message>
+    <message>
+        <source>Erste Spalte hervorheben</source>
+        <translation>Highlight First Column</translation>
+    </message>
+    <message>
+        <source>Akzentfarbe …</source>
+        <translation>Accent Color …</translation>
+    </message>
+    <message>
+        <source>Tabellenfarbe</source>
+        <translation>Table Color</translation>
+    </message>
+    <message>
+        <source>Farbe der Tabelle</source>
+        <translation>Table color</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>Style</translation>
+    </message>
+    <message>
+        <source>Tabellenstil: Kopf, Streifen, Linien und Farbe</source>
+        <translation>Table style: header, bands, lines and color</translation>
+    </message>
+    <message>
+        <source>Farbe der Tabelle (Kopf, Titel und Streifen)</source>
+        <translation>Table color (header, title and bands)</translation>
+    </message>
+    <message>
+        <source>Linien</source>
+        <translation>Lines</translation>
+    </message>
+    <message>
+        <source>Farbe der Linien</source>
+        <translation>Line color</translation>
     </message>
 </context>
 <context>
@@ -21824,6 +24390,73 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     </message>
 </context>
 <context>
+    <name>vek::ResizeDocumentDialog</name>
+    <message>
+        <source>Grösse ändern</source>
+        <translation>Resize</translation>
+    </message>
+    <message>
+        <source>Neues Format für «%1»</source>
+        <translation>New format for “%1”</translation>
+    </message>
+    <message>
+        <source>Jetzt: %1</source>
+        <translation>Current: %1</translation>
+    </message>
+    <message>
+        <source>Papier</source>
+        <translation>Paper</translation>
+    </message>
+    <message>
+        <source>Bildschirm und soziale Medien</source>
+        <translation>Screen and social media</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse …</source>
+        <translation>Custom Size …</translation>
+    </message>
+    <message>
+        <source>Ausrichtung:</source>
+        <translation>Orientation:</translation>
+    </message>
+    <message>
+        <source>Hochformat</source>
+        <translation>Portrait</translation>
+    </message>
+    <message>
+        <source>Querformat</source>
+        <translation>Landscape</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse:</source>
+        <translation>Custom size:</translation>
+    </message>
+    <message>
+        <source>mm</source>
+        <translation>mm</translation>
+    </message>
+    <message>
+        <source>px</source>
+        <translation>px</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument ändern (sonst entsteht eine Kopie im neuen Format)</source>
+        <translation>Change this document (otherwise a copy is created in the new format)</translation>
+    </message>
+    <message>
+        <source>Der Inhalt wird gleichmässig skaliert und mittig gesetzt. Passt das Seitenverhältnis nicht, bleibt am Rand Platz: «Bild mit KI erweitern» (Bitmaps) ergänzt fehlendes Bild an den Rändern.</source>
+        <translation>The content is scaled proportionally and centered. If the aspect ratio does not match, space remains at the edge: “Expand Image with AI” (Bitmaps) fills in the missing image at the edges.</translation>
+    </message>
+    <message>
+        <source>Neu: %1</source>
+        <translation>New: %1</translation>
+    </message>
+    <message>
+        <source>Kopie anlegen</source>
+        <translation>Create Copy</translation>
+    </message>
+</context>
+<context>
     <name>vek::Ruler</name>
     <message>
         <source>Ziehen für eine waagrechte Hilfslinie</source>
@@ -22072,6 +24705,7165 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     </message>
 </context>
 <context>
+    <name>vek::SimpleAiPage</name>
+    <message>
+        <source>Schickt das Bild an den eingerichteten KI-Anbieter; abgerechnet wird dort nach Verbrauch.</source>
+        <translation>Sends the image to the configured AI provider; billing there is based on usage.</translation>
+    </message>
+    <message>
+        <source>Die KI braucht meist eine halbe bis zwei Minuten. Jede Anfrage gibt eine Variante; «Anwenden» übernimmt die gezeigte.</source>
+        <translation>The AI usually needs half a minute to two minutes. Each request gives one variant; “Apply” takes the one shown.</translation>
+    </message>
+    <message>
+        <source>Dafür braucht es einen KI-Zugang mit Bildmodell (OpenAI oder Google Gemini) und API-Schlüssel. Abgerechnet wird beim Anbieter.</source>
+        <translation>This needs AI access with an image model (OpenAI or Google Gemini) and an API key. Billing is done by the provider.</translation>
+    </message>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>Set Up AI …</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>Opens Tools › Options › Global › AI</translation>
+    </message>
+    <message>
+        <source>Die KI arbeitet …</source>
+        <translation>The AI is working …</translation>
+    </message>
+    <message>
+        <source>Die Anfrage läuft; den Fortschritt zeigt das eigene Fenster, dort lässt sie sich auch abbrechen.</source>
+        <translation>The request is running; its own window shows the progress, and it can also be canceled there.</translation>
+    </message>
+    <message>
+        <source>Variante %1 ist da. «Anwenden» übernimmt sie, «Weitere Variante» fragt die KI noch einmal.</source>
+        <translation>Variant %1 is ready. “Apply” takes it, “Another Variant” asks the AI again.</translation>
+    </message>
+    <message>
+        <source>Weitere Variante</source>
+        <translation>Another Variant</translation>
+    </message>
+    <message>
+        <source>Keine neue Variante: abgebrochen oder fehlgeschlagen (Einzelheiten im Fortschrittsfenster).</source>
+        <translation>No new variant: canceled or failed (details in the progress window).</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleColorPopup</name>
+    <message>
+        <source>Hausfarben</source>
+        <translation>Brand colors</translation>
+    </message>
+    <message>
+        <source>Dokumentfarben</source>
+        <translation>Document colors</translation>
+    </message>
+    <message>
+        <source>Fotofarben</source>
+        <translation>Photo colors</translation>
+    </message>
+    <message>
+        <source>Grundfarben</source>
+        <translation>Basic colors</translation>
+    </message>
+    <message>
+        <source>Keine</source>
+        <translation>None</translation>
+    </message>
+    <message>
+        <source>Weitere Farben …</source>
+        <translation>More Colors …</translation>
+    </message>
+    <message>
+        <source>Überall ändern</source>
+        <translation>Change Everywhere</translation>
+    </message>
+    <message>
+        <source>Die gewählte Farbe ersetzt %1 überall im Dokument: alle Seiten, Flächen, Konturen, Verläufe und Text.</source>
+        <translation>The selected color replaces %1 everywhere in the document: all pages, fills, outlines, gradients and text.</translation>
+    </message>
+    <message>
+        <source>%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen</source>
+        <translation>Replace %1 with the selected color not just here but everywhere in the document</translation>
+    </message>
+    <message>
+        <source>%1 (Hausfarbe, %2)</source>
+        <translation>%1 (brand color, %2)</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleColumnsDialog</name>
+    <message>
+        <source>Spalten und Ränder</source>
+        <translation>Columns and Margins</translation>
+    </message>
+    <message>
+        <source>Hilfslinien für einen Rand rundum und gleich breite Spalten. Sie erscheinen nur am Bildschirm, nie im Druck, und helfen, Text und Bilder sauber auszurichten.</source>
+        <translation>Guidelines for a margin all around and columns of equal width. They appear only on screen, never in print, and help you align text and images neatly.</translation>
+    </message>
+    <message>
+        <source>Rand:</source>
+        <translation>Margin:</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>Columns:</translation>
+    </message>
+    <message>
+        <source>Abstand zwischen den Spalten:</source>
+        <translation>Gap between columns:</translation>
+    </message>
+    <message>
+        <source>Auf allen Seiten</source>
+        <translation>On all pages</translation>
+    </message>
+    <message>
+        <source>Spalten und Ränder entfernen</source>
+        <translation>Remove Columns and Margins</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Hilfslinien setzen</source>
+        <translation>Set Guidelines</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleEffectsPage</name>
+    <message>
+        <source>Wählen Sie links einen Effekt.</source>
+        <translation>Choose an effect on the left.</translation>
+    </message>
+    <message>
+        <source>Vorher und nachher vergleichen</source>
+        <translation>Compare before and after</translation>
+    </message>
+    <message>
+        <source>Stärke:</source>
+        <translation>Strength:</translation>
+    </message>
+    <message>
+        <source>Mit den Zeichenmodellen zeichnen Bleistift und Kohle noch mehr wie von Hand. «Mehr …» bietet sie zum einmaligen Herunterladen an.</source>
+        <translation>With the drawing models, Pencil and Charcoal draw even more like by hand. “More …” offers them for a one-time download.</translation>
+    </message>
+    <message>
+        <source>Wie stark der Effekt über dem Foto liegt</source>
+        <translation>How strongly the effect lies over the photo</translation>
+    </message>
+    <message>
+        <source>Wie stark der Effekt wirkt</source>
+        <translation>How strong the effect is</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleHints</name>
+    <message>
+        <source>Überspringen</source>
+        <translation>Skip</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 of %2</translation>
+    </message>
+    <message>
+        <source>Weiter</source>
+        <translation>Next</translation>
+    </message>
+    <message>
+        <source>Fertig</source>
+        <translation>Done</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageBar</name>
+    <message>
+        <source>Verbessern</source>
+        <translation>Enhance</translation>
+    </message>
+    <message>
+        <source>Bild mit KI optimieren: Farben, Licht und Schärfe</source>
+        <translation>Optimize image with AI: colors, light and sharpness</translation>
+    </message>
+    <message>
+        <source>Erweitern</source>
+        <translation>Expand</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erweitern, z.B. bis zum Seitenrand mit Anschnitt</source>
+        <translation>Expand image with AI, e.g. to the page edge with bleed</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>Cut Out</translation>
+    </message>
+    <message>
+        <source>Hintergrund mit einem Klick entfernen; das KI-Modell rechnet auf diesem Rechner, kein Bild wird hochgeladen</source>
+        <translation>Remove the background with one click; the AI model computes on this computer, no image is uploaded</translation>
+    </message>
+    <message>
+        <source>Freistellungs-Assistent …</source>
+        <translation>Cutout Assistant …</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>Effects</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche, Fotofilter, Kreativ und 3D mit Vorschaubildern</source>
+        <translation>Art strokes, photo filters, creative and 3D with previews</translation>
+    </message>
+    <message>
+        <source>Zuschneiden</source>
+        <translation>Crop</translation>
+    </message>
+    <message>
+        <source>Rahmen ums Bild ziehen und zuschneiden</source>
+        <translation>Drag a frame around the image and crop</translation>
+    </message>
+    <message>
+        <source>Geraderichten</source>
+        <translation>Straighten</translation>
+    </message>
+    <message>
+        <source>Schiefen Horizont mit einem Regler geraderichten</source>
+        <translation>Straighten a tilted horizon with a slider</translation>
+    </message>
+    <message>
+        <source>Nachzeichnen</source>
+        <translation>Trace</translation>
+    </message>
+    <message>
+        <source>In Vektoren umwandeln (SuperTrace): Logo, Foto detailliert oder Strichzeichnung</source>
+        <translation>Convert to vectors (SuperTrace): logo, detailed photo or line drawing</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>Increase Resolution</translation>
+    </message>
+    <message>
+        <source>Für den Druck schärfer: mehr Pixel mit KI, Grösse auf der Seite bleibt</source>
+        <translation>Sharper for print: more pixels with AI, size on the page stays the same</translation>
+    </message>
+    <message>
+        <source>Mehr …</source>
+        <translation>More …</translation>
+    </message>
+    <message>
+        <source>Alle Bildbefehle aus «Fortgeschritten» (Menü Bitmaps)</source>
+        <translation>All image commands from “Advanced” (Bitmaps menu)</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang mit Bildmodell: der Dialog zeigt, wie er eingerichtet wird.</source>
+        <translation>No AI access with an image model yet: the dialog shows how to set it up.</translation>
+    </message>
+    <message>
+        <source>Das KI-Modell ist auf diesem Rechner nicht verfügbar: öffnet den Freistellungs-Assistenten.</source>
+        <translation>The AI model is not available on this computer: opens the Cutout Assistant.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageDialog</name>
+    <message>
+        <source>Mehr …</source>
+        <translation>More …</translation>
+    </message>
+    <message>
+        <source>Öffnet den vollständigen Dialog aus «Fortgeschritten» mit allen Einstellungen</source>
+        <translation>Opens the full dialog from “Advanced” with all settings</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Anwenden</source>
+        <translation>Apply</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleImageTools</name>
+    <message>
+        <source>Bleistift</source>
+        <translation>Pencil</translation>
+    </message>
+    <message>
+        <source>Kohle</source>
+        <translation>Charcoal</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>Watercolor</translation>
+    </message>
+    <message>
+        <source>Ölfarbe</source>
+        <translation>Oil Paint</translation>
+    </message>
+    <message>
+        <source>Monet</source>
+        <translation>Monet</translation>
+    </message>
+    <message>
+        <source>Renoir</source>
+        <translation>Renoir</translation>
+    </message>
+    <message>
+        <source>Van Gogh</source>
+        <translation>Van Gogh</translation>
+    </message>
+    <message>
+        <source>Seurat</source>
+        <translation>Seurat</translation>
+    </message>
+    <message>
+        <source>Cézanne</source>
+        <translation>Cézanne</translation>
+    </message>
+    <message>
+        <source>Automatisch</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>Wärmer</source>
+        <translation>Warmer</translation>
+    </message>
+    <message>
+        <source>Kühler</source>
+        <translation>Cooler</translation>
+    </message>
+    <message>
+        <source>Heller</source>
+        <translation>Brighter</translation>
+    </message>
+    <message>
+        <source>Kräftiger</source>
+        <translation>More vivid</translation>
+    </message>
+    <message>
+        <source>Schwarzweiss</source>
+        <translation>Black and white</translation>
+    </message>
+    <message>
+        <source>Duoton</source>
+        <translation>Duotone</translation>
+    </message>
+    <message>
+        <source>Unschärfe</source>
+        <translation>Blur</translation>
+    </message>
+    <message>
+        <source>Schärfer</source>
+        <translation>Sharper</translation>
+    </message>
+    <message>
+        <source>Vignette</source>
+        <translation>Vignette</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>Frame</translation>
+    </message>
+    <message>
+        <source>Mosaik</source>
+        <translation>Mosaic</translation>
+    </message>
+    <message>
+        <source>Kristalle</source>
+        <translation>Crystals</translation>
+    </message>
+    <message>
+        <source>Glasblock</source>
+        <translation>Glass Block</translation>
+    </message>
+    <message>
+        <source>Farbraster</source>
+        <translation>Halftone</translation>
+    </message>
+    <message>
+        <source>Plakat</source>
+        <translation>Poster</translation>
+    </message>
+    <message>
+        <source>Solarisation</source>
+        <translation>Solarize</translation>
+    </message>
+    <message>
+        <source>Rauchglas</source>
+        <translation>Smoked Glass</translation>
+    </message>
+    <message>
+        <source>Relief</source>
+        <translation>Emboss</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>Sphere</translation>
+    </message>
+    <message>
+        <source>Ausbuchten</source>
+        <translation>Bulge</translation>
+    </message>
+    <message>
+        <source>Einbuchten</source>
+        <translation>Pinch</translation>
+    </message>
+    <message>
+        <source>Drehen</source>
+        <translation>Rotate</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspective</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>Cylinder</translation>
+    </message>
+    <message>
+        <source>Seite aufrollen</source>
+        <translation>Page Curl</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche</source>
+        <translation>Art Strokes</translation>
+    </message>
+    <message>
+        <source>Fotofilter</source>
+        <translation>Photo Filters</translation>
+    </message>
+    <message>
+        <source>Kreativ</source>
+        <translation>Creative</translation>
+    </message>
+    <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>Logo</translation>
+    </message>
+    <message>
+        <source>Wenige klare Farbflächen mit glatten Kanten</source>
+        <translation>Few clear color areas with smooth edges</translation>
+    </message>
+    <message>
+        <source>Foto detailliert</source>
+        <translation>Detailed photo</translation>
+    </message>
+    <message>
+        <source>Viele Farben und feine Einzelheiten</source>
+        <translation>Many colors and fine details</translation>
+    </message>
+    <message>
+        <source>Strichzeichnung</source>
+        <translation>Line drawing</translation>
+    </message>
+    <message>
+        <source>Dunkle Linien auf hellem Grund, z.B. eine Skizze</source>
+        <translation>Dark lines on a light background, e.g. a sketch</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Dokument anlegen oder öffnen.</source>
+        <translation>First create or open a document.</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Bild (Foto) auf der Seite auswählen.</source>
+        <translation>First select an image (photo) on the page.</translation>
+    </message>
+    <message>
+        <source>Das Bild ist gesperrt. Zum Bearbeiten erst entsperren.</source>
+        <translation>The image is locked. Unlock it first to edit it.</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang mit Bildmodell (OpenAI oder Google Gemini). Einrichten unter Extras › Optionen › Global › KI.</source>
+        <translation>No AI access with an image model yet (OpenAI or Google Gemini). Set it up under Tools › Options › Global › AI.</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang. Einrichten unter Extras › Optionen › Global › KI.</source>
+        <translation>No AI access yet. Set it up under Tools › Options › Global › AI.</translation>
+    </message>
+    <message>
+        <source>Die Übersetzung läuft gerade.</source>
+        <translation>A translation is already running.</translation>
+    </message>
+    <message>
+        <source>In dieser Fassung noch nicht verfügbar</source>
+        <translation>Not yet available in this version</translation>
+    </message>
+    <message>
+        <source>Effekt wird berechnet: %1 …</source>
+        <translation>Computing effect: %1 …</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>Effects</translation>
+    </message>
+    <message>
+        <source>Bild geraderichten</source>
+        <translation>Straighten Image</translation>
+    </message>
+    <message>
+        <source>Zuschneiden: Rahmen an den Griffen anpassen, dann Doppelklick in den Rahmen oder Eingabe. Esc bricht ab.</source>
+        <translation>Crop: adjust the frame with the handles, then double-click inside the frame or press Enter. Esc cancels.</translation>
+    </message>
+    <message>
+        <source>Nachzeichnen</source>
+        <translation>Trace</translation>
+    </message>
+    <message>
+        <source>Bild wird nachgezeichnet …</source>
+        <translation>Tracing the image …</translation>
+    </message>
+    <message>
+        <source>Freistellen mit KI geht auf diesem Rechner nicht (%1). Im Freistellungs-Assistenten markieren Sie das Motiv von Hand.</source>
+        <translation>Cutout with AI is not possible on this computer (%1). In the Cutout Assistant you mark the subject by hand.</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>Cut Out</translation>
+    </message>
+    <message>
+        <source>Modell laden</source>
+        <translation>Load model</translation>
+    </message>
+    <message>
+        <source>KI sucht das Motiv</source>
+        <translation>AI finds the subject</translation>
+    </message>
+    <message>
+        <source>Kanten berechnen</source>
+        <translation>Compute edges</translation>
+    </message>
+    <message>
+        <source>Weg: KI auf diesem Rechner (kein Bild verlässt ihn)</source>
+        <translation>Route: AI on this computer (no image leaves it)</translation>
+    </message>
+    <message>
+        <source>Die KI hat das Motiv gefunden.</source>
+        <translation>The AI has found the subject.</translation>
+    </message>
+    <message>
+        <source>TANGENTA berechnet die Kanten …</source>
+        <translation>TANGENTA is computing the edges …</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>Canceled.</translation>
+    </message>
+    <message>
+        <source>Die Kanten liessen sich nicht berechnen.</source>
+        <translation>The edges could not be computed.</translation>
+    </message>
+    <message>
+        <source>Fertig.</source>
+        <translation>Done.</translation>
+    </message>
+    <message>
+        <source>Bild verbessern</source>
+        <translation>Enhance Image</translation>
+    </message>
+    <message>
+        <source>Natürlich</source>
+        <translation>Natural</translation>
+    </message>
+    <message>
+        <source>Kräftig</source>
+        <translation>Vivid</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Warm</translation>
+    </message>
+    <message>
+        <source>Kühl</source>
+        <translation>Cool</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>Bright</translation>
+    </message>
+    <message>
+        <source>Mit KI verbessern</source>
+        <translation>Enhance with AI</translation>
+    </message>
+    <message>
+        <source>Ohne KI automatisch anpassen</source>
+        <translation>Adjust automatically without AI</translation>
+    </message>
+    <message>
+        <source>Tonwerte und Farben gleich hier in TANGENTA ausgleichen, ohne KI und ohne Kosten</source>
+        <translation>Balance tones and colors right here in TANGENTA, without AI and at no cost</translation>
+    </message>
+    <message>
+        <source>Bild mit KI optimieren</source>
+        <translation>Optimize Image with AI</translation>
+    </message>
+    <message>
+        <source>Bis zum Seitenrand mit Anschnitt</source>
+        <translation>To the page edge with bleed</translation>
+    </message>
+    <message>
+        <source>Seitenverhältnis %1</source>
+        <translation>Aspect ratio %1</translation>
+    </message>
+    <message>
+        <source>Rahmen füllen</source>
+        <translation>Fill frame</translation>
+    </message>
+    <message>
+        <source>Frei (mm je Seite) …</source>
+        <translation>Free (mm per side) …</translation>
+    </message>
+    <message>
+        <source>Hier gibt es nichts zu erweitern: Das Bild reicht schon so weit oder liegt nicht am Seitenrand.</source>
+        <translation>There is nothing to expand here: the image already reaches that far or does not lie at the page edge.</translation>
+    </message>
+    <message>
+        <source>Neu %1 × %2 Pixel (bisher %3 × %4); die KI malt den karierten Rand dazu.</source>
+        <translation>New %1 × %2 pixels (previously %3 × %4); the AI paints the checkered border.</translation>
+    </message>
+    <message>
+        <source>Bild erweitern</source>
+        <translation>Expand Image</translation>
+    </message>
+    <message>
+        <source>Mit KI erweitern</source>
+        <translation>Expand with AI</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erweitern</source>
+        <translation>Expand Image with AI</translation>
+    </message>
+    <message>
+        <source>Mit KI zeichnen lassen</source>
+        <translation>Draw with AI</translation>
+    </message>
+    <message>
+        <source>Tusche</source>
+        <translation>Ink</translation>
+    </message>
+    <message>
+        <source>Impressionismus</source>
+        <translation>Impressionist</translation>
+    </message>
+    <message>
+        <source>Wunsch (freiwillig), z.B. «weicher Strich» oder «mehr Farbe»</source>
+        <translation>Wish (optional), e.g. “soft stroke” or “more color”</translation>
+    </message>
+    <message>
+        <source>Zeichnen lassen</source>
+        <translation>Draw</translation>
+    </message>
+    <message>
+        <source>Alle Seiten sind in dieser Sprache schon übersetzt.</source>
+        <translation>All pages are already translated into this language.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleKiPanel</name>
+    <message>
+        <source>KI einrichten …</source>
+        <translation>Set Up AI …</translation>
+    </message>
+    <message>
+        <source>Öffnet Extras › Optionen › Global › KI</source>
+        <translation>Opens Tools › Options › Global › AI</translation>
+    </message>
+    <message>
+        <source>Bild mit KI erzeugen</source>
+        <translation>Generate Image with AI</translation>
+    </message>
+    <message>
+        <source>Beschreiben, was das Bild zeigen soll: die KI malt 2 bis 4 Varianten</source>
+        <translation>Describe what the image should show: the AI paints 2 to 4 variants</translation>
+    </message>
+    <message>
+        <source>Mit KI zeichnen lassen</source>
+        <translation>Draw with AI</translation>
+    </message>
+    <message>
+        <source>Ein Bildmodell zeichnet das Foto als Bleistift-, Kohle- oder Aquarellbild</source>
+        <translation>An image model draws the photo as a pencil, charcoal or watercolor picture</translation>
+    </message>
+    <message>
+        <source>Bild verbessern</source>
+        <translation>Enhance Image</translation>
+    </message>
+    <message>
+        <source>Farben und Licht mit KI optimieren</source>
+        <translation>Optimize colors and light with AI</translation>
+    </message>
+    <message>
+        <source>Bild erweitern</source>
+        <translation>Expand Image</translation>
+    </message>
+    <message>
+        <source>Fehlendes Bild bis an den Seitenrand mit Anschnitt ergänzen</source>
+        <translation>Fill in the missing image up to the page edge with bleed</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>Increase Resolution</translation>
+    </message>
+    <message>
+        <source>Für den Druck schärfer: mehr Pixel mit KI, Grösse auf der Seite bleibt</source>
+        <translation>Sharper for print: more pixels with AI, size on the page stays the same</translation>
+    </message>
+    <message>
+        <source>Freistellen</source>
+        <translation>Cut Out</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen, auf diesem Rechner ohne Upload</source>
+        <translation>Remove the background, on this computer without upload</translation>
+    </message>
+    <message>
+        <source>Künstlerische Striche</source>
+        <translation>Art Strokes</translation>
+    </message>
+    <message>
+        <source>Bleistift, Kohle, Aquarell und Malstile wie Monet oder Van Gogh, ohne Cloud</source>
+        <translation>Pencil, charcoal, watercolor and painting styles like Monet or Van Gogh, without the cloud</translation>
+    </message>
+    <message>
+        <source>Text übersetzen</source>
+        <translation>Translate Text</translation>
+    </message>
+    <message>
+        <source>Mehrsprachiges Dokument: Seiten mit der KI übersetzen, je Sprache ein PDF</source>
+        <translation>Multilingual document: translate pages with AI, one PDF per language</translation>
+    </message>
+    <message>
+        <source>KI-Assistent</source>
+        <translation>AI Assistant</translation>
+    </message>
+    <message>
+        <source>Mit der KI im Dokument arbeiten: fragen, ändern, gestalten</source>
+        <translation>Work with the AI in the document: ask, change, design</translation>
+    </message>
+    <message>
+        <source>Für die Bildfunktionen braucht es einen Zugang zu OpenAI oder Google Gemini mit API-Schlüssel.</source>
+        <translation>The image functions need access to OpenAI or Google Gemini with an API key.</translation>
+    </message>
+    <message>
+        <source>Noch kein KI-Zugang eingerichtet. Freistellen und Künstlerische Striche gehen auch ohne; für die übrigen braucht es einen Zugang mit API-Schlüssel (abgerechnet wird beim Anbieter).</source>
+        <translation>No AI access set up yet. Cut Out and Art Strokes also work without it; the others need access with an API key (billed by the provider).</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimplePageStrip</name>
+    <message>
+        <source>Seite hinzufügen (gleiche Grösse, nach der aktuellen)</source>
+        <translation>Add page (same size, after the current one)</translation>
+    </message>
+    <message>
+        <source>Seite hinzufügen</source>
+        <translation>Add Page</translation>
+    </message>
+    <message>
+        <source>Rasteransicht</source>
+        <translation>Grid View</translation>
+    </message>
+    <message>
+        <source>Alle Seiten nebeneinander zeigen und bearbeiten (Mehrseitenansicht)</source>
+        <translation>Show and edit all pages side by side (Multi-Page View)</translation>
+    </message>
+    <message>
+        <source>Zoomstufe</source>
+        <translation>Zoom Level</translation>
+    </message>
+    <message>
+        <source>Seite einpassen</source>
+        <translation>Zoom to Page</translation>
+    </message>
+    <message>
+        <source>Seiten</source>
+        <translation>Pages</translation>
+    </message>
+    <message>
+        <source>Duplizieren</source>
+        <translation>Duplicate</translation>
+    </message>
+    <message>
+        <source>Löschen</source>
+        <translation>Delete</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleSidebar</name>
+    <message>
+        <source>Foto hierher ziehen</source>
+        <translation>Drag a photo here</translation>
+    </message>
+    <message>
+        <source>Seitenleiste</source>
+        <translation>Sidebar</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Register</source>
+        <translation>Help for this tab</translation>
+    </message>
+    <message>
+        <source>Text einfügen</source>
+        <translation>Insert Text</translation>
+    </message>
+    <message>
+        <source>Rechteck einfügen</source>
+        <translation>Insert Rectangle</translation>
+    </message>
+    <message>
+        <source>Kreis einfügen</source>
+        <translation>Insert Circle</translation>
+    </message>
+    <message>
+        <source>Linie einfügen</source>
+        <translation>Insert Line</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>Templates</translation>
+    </message>
+    <message>
+        <source>Layouts</source>
+        <translation>Layouts</translation>
+    </message>
+    <message>
+        <source>Elemente</source>
+        <translation>Elements</translation>
+    </message>
+    <message>
+        <source>Foto in die Tabelle</source>
+        <translation>Photo into Table</translation>
+    </message>
+    <message>
+        <source>Layout anwenden</source>
+        <translation>Apply Layout</translation>
+    </message>
+    <message>
+        <source>Auf dieser Seite liegt schon etwas.</source>
+        <translation>This page already has content.</translation>
+    </message>
+    <message>
+        <source>Soll das Layout «%1» dazukommen, oder soll es die Seite ersetzen?</source>
+        <translation>Should the layout “%1” be added, or should it replace the page?</translation>
+    </message>
+    <message>
+        <source>Layout hinzufügen</source>
+        <translation>Add Layout</translation>
+    </message>
+    <message>
+        <source>Das Layout kommt über die Objekte der Seite; nichts geht verloren</source>
+        <translation>The layout goes on top of the page’s objects; nothing is lost</translation>
+    </message>
+    <message>
+        <source>Seite ersetzen</source>
+        <translation>Replace Page</translation>
+    </message>
+    <message>
+        <source>Die Objekte der Seite fallen weg (Rückgängig holt sie zurück); der gesperrte Hintergrund bleibt</source>
+        <translation>The page’s objects are removed (Undo brings them back); the locked background stays</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Nicht mehr fragen</source>
+        <translation>Don’t ask again</translation>
+    </message>
+    <message>
+        <source>Wieder fragen lässt sich unten im Register «Layouts»</source>
+        <translation>You can turn asking back on at the bottom of the “Layouts” tab</translation>
+    </message>
+    <message>
+        <source>Layout «%1»</source>
+        <translation>Layout “%1”</translation>
+    </message>
+    <message>
+        <source>Layout «%1»: Fotos auf die grauen Felder ziehen, Texte mit einem Doppelklick ändern.</source>
+        <translation>Layout “%1”: drag photos onto the grey areas, double-click texts to change them.</translation>
+    </message>
+    <message>
+        <source>Layout «%1»: Texte mit einem Doppelklick ändern.</source>
+        <translation>Layout “%1”: double-click texts to change them.</translation>
+    </message>
+    <message>
+        <source>Gross links, zwei rechts</source>
+        <translation>Large Left, Two Right</translation>
+    </message>
+    <message>
+        <source>Zwei nebeneinander</source>
+        <translation>Two Side by Side</translation>
+    </message>
+    <message>
+        <source>Vier im Raster</source>
+        <translation>Four in a Grid</translation>
+    </message>
+    <message>
+        <source>Ein Foto</source>
+        <translation>One Photo</translation>
+    </message>
+    <message>
+        <source>Ein Foto randlos</source>
+        <translation>One Photo, Full-Bleed</translation>
+    </message>
+    <message>
+        <source>Zwei übereinander</source>
+        <translation>Two Stacked</translation>
+    </message>
+    <message>
+        <source>Zwei randlos</source>
+        <translation>Two, Full-Bleed</translation>
+    </message>
+    <message>
+        <source>Gross links, zwei rechts, randlos</source>
+        <translation>Large Left, Two Right, Full-Bleed</translation>
+    </message>
+    <message>
+        <source>Gross oben, zwei unten</source>
+        <translation>Large Top, Two Below</translation>
+    </message>
+    <message>
+        <source>Drei Spalten</source>
+        <translation>Three Columns</translation>
+    </message>
+    <message>
+        <source>Gross links, drei rechts</source>
+        <translation>Large Left, Three Right</translation>
+    </message>
+    <message>
+        <source>Vier randlos</source>
+        <translation>Four, Full-Bleed</translation>
+    </message>
+    <message>
+        <source>Fünf Fotos</source>
+        <translation>Five Photos</translation>
+    </message>
+    <message>
+        <source>Sechs Fotos</source>
+        <translation>Six Photos</translation>
+    </message>
+    <message>
+        <source>Drei Polaroids</source>
+        <translation>Three Polaroids</translation>
+    </message>
+    <message>
+        <source>Foto oben, Text unten</source>
+        <translation>Photo Top, Text Below</translation>
+    </message>
+    <message>
+        <source>Foto links, Text rechts</source>
+        <translation>Photo Left, Text Right</translation>
+    </message>
+    <message>
+        <source>Ganzseitiges Foto mit Titelfeld</source>
+        <translation>Full-Page Photo with Title Box</translation>
+    </message>
+    <message>
+        <source>Foto randlos oben, Text unten</source>
+        <translation>Full-Bleed Photo Top, Text Below</translation>
+    </message>
+    <message>
+        <source>Foto randlos links, Text rechts</source>
+        <translation>Full-Bleed Photo Left, Text Right</translation>
+    </message>
+    <message>
+        <source>Foto mit Bildunterschrift</source>
+        <translation>Photo with Caption</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos und Titel</source>
+        <translation>Two Photos and Title</translation>
+    </message>
+    <message>
+        <source>Titel, Foto und Text</source>
+        <translation>Title, Photo and Text</translation>
+    </message>
+    <message>
+        <source>Drei Fotos mit Text</source>
+        <translation>Three Photos with Text</translation>
+    </message>
+    <message>
+        <source>Rundes Foto mit Text</source>
+        <translation>Round Photo with Text</translation>
+    </message>
+    <message>
+        <source>Magazinseite</source>
+        <translation>Magazine Page</translation>
+    </message>
+    <message>
+        <source>Titel und Untertitel</source>
+        <translation>Title and Subtitle</translation>
+    </message>
+    <message>
+        <source>Titel und Text</source>
+        <translation>Title and Text</translation>
+    </message>
+    <message>
+        <source>Titel und zwei Spalten</source>
+        <translation>Title and Two Columns</translation>
+    </message>
+    <message>
+        <source>Titel und drei Spalten</source>
+        <translation>Title and Three Columns</translation>
+    </message>
+    <message>
+        <source>Zitat</source>
+        <translation>Quote</translation>
+    </message>
+    <message>
+        <source>Liste</source>
+        <translation>List</translation>
+    </message>
+    <message>
+        <source>Programm</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Farbband oben</source>
+        <translation>Color Band at Top</translation>
+    </message>
+    <message>
+        <source>Foto und Farbband unten</source>
+        <translation>Photo and Color Band Below</translation>
+    </message>
+    <message>
+        <source>Halb Foto, halb Farbe</source>
+        <translation>Half Photo, Half Color</translation>
+    </message>
+    <message>
+        <source>Farbfläche links</source>
+        <translation>Color Block Left</translation>
+    </message>
+    <message>
+        <source>Einladungskarte</source>
+        <translation>Invitation Card</translation>
+    </message>
+    <message>
+        <source>Foto auf Farbfläche</source>
+        <translation>Photo on Color Block</translation>
+    </message>
+    <message>
+        <source>Zitat zwischen Fotos</source>
+        <translation>Quote between Photos</translation>
+    </message>
+    <message>
+        <source>Nur Fotos</source>
+        <translation>Photos Only</translation>
+    </message>
+    <message>
+        <source>Foto und Text</source>
+        <translation>Photo and Text</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Mit Farbfläche</source>
+        <translation>With Color Block</translation>
+    </message>
+    <message>
+        <source>Fotos</source>
+        <translation>Photos</translation>
+    </message>
+    <message>
+        <source>Bildersuche</source>
+        <translation>Image Search</translation>
+    </message>
+    <message>
+        <source>Marke</source>
+        <translation>Brand</translation>
+    </message>
+    <message>
+        <source>KI</source>
+        <translation>AI</translation>
+    </message>
+    <message>
+        <source>Ebenen</source>
+        <translation>Layers</translation>
+    </message>
+    <message>
+        <source>Hilfe zu «%1»</source>
+        <translation>Help on “%1”</translation>
+    </message>
+    <message>
+        <source>Verschieben</source>
+        <translation>Move</translation>
+    </message>
+    <message>
+        <source>%1 einfügen</source>
+        <translation>Insert %1</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Remove Background</translation>
+    </message>
+    <message>
+        <source>Diese Seite hat keinen Hintergrund.</source>
+        <translation>This page has no background.</translation>
+    </message>
+    <message>
+        <source>Hintergrund</source>
+        <translation>Background</translation>
+    </message>
+    <message>
+        <source>Hintergrund gesetzt; er liegt gesperrt auf der Ebene «Hintergrund». Ein anderer ersetzt ihn.</source>
+        <translation>Background set; it is locked on the layer “Background”. Choosing another one replaces it.</translation>
+    </message>
+    <message>
+        <source>Foto in den Rahmen</source>
+        <translation>Photo into Frame</translation>
+    </message>
+    <message>
+        <source>Überschrift</source>
+        <translation>Heading</translation>
+    </message>
+    <message>
+        <source>Untertitel</source>
+        <translation>Subtitle</translation>
+    </message>
+    <message>
+        <source>Fliesstext für weitere Angaben</source>
+        <translation>Body text for further details</translation>
+    </message>
+    <message>
+        <source>Vorlagen durchsuchen</source>
+        <translation>Search templates</translation>
+    </message>
+    <message>
+        <source>Weitere Vorlagen</source>
+        <translation>More templates</translation>
+    </message>
+    <message>
+        <source>Alle</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>Passend für %1</source>
+        <translation>Suitable for %1</translation>
+    </message>
+    <message>
+        <source>Keine Vorlage gefunden. Versuchen Sie ein anderes Wort oder «Alle».</source>
+        <translation>No template found. Try another word or “All”.</translation>
+    </message>
+    <message>
+        <source>Auf diese Seite anwenden</source>
+        <translation>Apply to This Page</translation>
+    </message>
+    <message>
+        <source>Ersetzt die Objekte dieser Seite durch die Vorlage, eingepasst und mittig</source>
+        <translation>Replaces the objects on this page with the template, fitted and centered</translation>
+    </message>
+    <message>
+        <source>Als neue Seite einfügen</source>
+        <translation>Insert as New Page</translation>
+    </message>
+    <message>
+        <source>Als neues Dokument öffnen</source>
+        <translation>Open as New Document</translation>
+    </message>
+    <message>
+        <source>Die Vorlage lässt sich nicht lesen: %1</source>
+        <translation>The template cannot be read: %1</translation>
+    </message>
+    <message>
+        <source>Vorlage auf diese Seite</source>
+        <translation>Template on This Page</translation>
+    </message>
+    <message>
+        <source>Vorlage als neue Seite</source>
+        <translation>Template as New Page</translation>
+    </message>
+    <message>
+        <source>Vorlage als neue Seiten</source>
+        <translation>Template as New Pages</translation>
+    </message>
+    <message>
+        <source>Überschrift hinzufügen</source>
+        <translation>Add a Heading</translation>
+    </message>
+    <message>
+        <source>Untertitel hinzufügen</source>
+        <translation>Add a Subtitle</translation>
+    </message>
+    <message>
+        <source>Fliesstext hinzufügen</source>
+        <translation>Add Body Text</translation>
+    </message>
+    <message>
+        <source>Neuer Text kommt mitten auf die Seite; Doppelklick ändert ihn. Taste T fügt sofort Text ein.</source>
+        <translation>New text goes in the middle of the page; double-click to edit it. The T key inserts text right away.</translation>
+    </message>
+    <message>
+        <source>Absatzstile des Dokuments</source>
+        <translation>Document paragraph styles</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument hat noch keine Absatzstile. Mit einem CI-Paket (Register «Marke») kommen sie dazu.</source>
+        <translation>This document has no paragraph styles yet. A CI package (“Brand” tab) adds them.</translation>
+    </message>
+    <message>
+        <source>Eigene Bilder hierher ziehen oder direkt auf die Seite</source>
+        <translation>Drag your own images here or directly onto the page</translation>
+    </message>
+    <message>
+        <source>Bild einfügen …</source>
+        <translation>Insert Image …</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 of %2</translation>
+    </message>
+    <message>
+        <source>Aus den Favoriten entfernen</source>
+        <translation>Remove from Favorites</translation>
+    </message>
+    <message>
+        <source>Zu den Favoriten</source>
+        <translation>Add to Favorites</translation>
+    </message>
+    <message>
+        <source>Favoriten</source>
+        <translation>Favorites</translation>
+    </message>
+    <message>
+        <source>Zuletzt verwendet</source>
+        <translation>Recently Used</translation>
+    </message>
+    <message>
+        <source>Klick zeigt, was mit der Vorlage geht; beim Überfahren blättert sie ihre Seiten durch. Der Stern merkt sie als Favorit.</source>
+        <translation>Click to see what you can do with the template; hovering flips through its pages. The star marks it as a favorite.</translation>
+    </message>
+    <message>
+        <source>Seite %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Alle %1 Seiten</source>
+        <translation>All %1 pages</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch diese %1 ersetzen …</source>
+        <translation>Replace All Pages with These %1 …</translation>
+    </message>
+    <message>
+        <source>Das Dokument bekommt alle Seiten der Vorlage; die bisherigen Seiten fallen weg</source>
+        <translation>The document gets all pages of the template; the existing pages are removed</translation>
+    </message>
+    <message>
+        <source>Die Seite der Vorlage nach dieser Seite, in der Seitengrösse des Dokuments</source>
+        <translation>The template page after this page, in the document’s page size</translation>
+    </message>
+    <message>
+        <source>Alle Seiten und ähnliche Vorlagen …</source>
+        <translation>All Pages and Similar Templates …</translation>
+    </message>
+    <message>
+        <source>Ansehen und ähnliche Vorlagen …</source>
+        <translation>View and Similar Templates …</translation>
+    </message>
+    <message>
+        <source>Vorlagenseite %1 auf diese Seite</source>
+        <translation>Template Page %1 on This Page</translation>
+    </message>
+    <message>
+        <source>Vorlagenseite %1 als neue Seite</source>
+        <translation>Template Page %1 as New Page</translation>
+    </message>
+    <message>
+        <source>Alle Seiten ersetzen</source>
+        <translation>Replace All Pages</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch die Vorlage ersetzen?</source>
+        <translation>Replace all pages with the template?</translation>
+    </message>
+    <message>
+        <source>Das Dokument bekommt die %1 Seiten von «%2»; die bisherigen %3 Seiten fallen weg. Rückgängig holt sie zurück.</source>
+        <translation>The document gets the %1 pages of “%2”; the existing %3 pages are removed. Undo brings them back.</translation>
+    </message>
+    <message>
+        <source>Alle Seiten durch die Vorlage ersetzen</source>
+        <translation>Replace All Pages with the Template</translation>
+    </message>
+    <message>
+        <source>Schriftkombinationen</source>
+        <translation>Font Combinations</translation>
+    </message>
+    <message>
+        <source>Foto oder Grafik von diesem Computer</source>
+        <translation>Photo or graphic from this computer</translation>
+    </message>
+    <message>
+        <source>Bilder im Internet suchen ›</source>
+        <translation>Search Images on the Internet ›</translation>
+    </message>
+    <message>
+        <source>Freie Fotos und Symbole aus Bildarchiven, mit Lizenz und Nachweis (Register «Bildersuche»)</source>
+        <translation>Free photos and icons from image archives, with license and credit (“Image Search” tab)</translation>
+    </message>
+    <message>
+        <source>Bilder im Dokument</source>
+        <translation>Images in the Document</translation>
+    </message>
+    <message>
+        <source>Noch keine Bilder in diesem Dokument. Eingefügte Bilder erscheinen hier und lassen sich wieder verwenden.</source>
+        <translation>No images in this document yet. Inserted images appear here and can be reused.</translation>
+    </message>
+    <message>
+        <source>Klick fügt ein, Ziehen legt es an die Stelle; ein markierter Fotorahmen bekommt das Bild.</source>
+        <translation>Click to insert, drag to place it; a selected photo frame gets the image.</translation>
+    </message>
+    <message>
+        <source>Bild %1</source>
+        <translation>Image %1</translation>
+    </message>
+    <message>
+        <source>Klick fügt es noch einmal ein</source>
+        <translation>Click to insert it again</translation>
+    </message>
+    <message>
+        <source>Klick fügt ein, Ziehen legt es an die Stelle; ein markierter Fotorahmen bekommt das Foto. Doppelklick zeigt es gross.</source>
+        <translation>Click to insert, drag to place it; a selected photo frame gets the photo. Double-click shows it large.</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument ist mit keinem CI-Paket verknüpft. Ein CI-Paket bringt Hausfarben, Schriften, Logos und Absatzstile mit.</source>
+        <translation>This document is not linked to a CI package. A CI package brings brand colors, fonts, logos and paragraph styles.</translation>
+    </message>
+    <message>
+        <source>CI-Paket verknüpfen …</source>
+        <translation>Link CI Package …</translation>
+    </message>
+    <message>
+        <source>Farben, Schriften und Logos der Firma oder des Vereins</source>
+        <translation>Colors, fonts and logos of the company or association</translation>
+    </message>
+    <message>
+        <source>Farben des Dokuments</source>
+        <translation>Document colors</translation>
+    </message>
+    <message>
+        <source>Noch keine Farben im Dokument.</source>
+        <translation>No colors in the document yet.</translation>
+    </message>
+    <message>
+        <source>CI-Paket «%1»</source>
+        <translation>CI package “%1”</translation>
+    </message>
+    <message>
+        <source>Hausfarben</source>
+        <translation>Brand colors</translation>
+    </message>
+    <message>
+        <source>Ein Klick färbt das markierte Objekt; ändert sich das CI, zieht die Farbe nach.</source>
+        <translation>One click colors the selected object; if the CI changes, the color follows.</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>Fonts</translation>
+    </message>
+    <message>
+        <source>Schrift der markierten Texte</source>
+        <translation>Font of the selected texts</translation>
+    </message>
+    <message>
+        <source>Zuerst einen Text markieren.</source>
+        <translation>Select a text first.</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>Font</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>Logos</translation>
+    </message>
+    <message>
+        <source>%1 – klicken fügt das Logo ein</source>
+        <translation>%1 – click to insert the logo</translation>
+    </message>
+    <message>
+        <source>Logo einfügen</source>
+        <translation>Insert Logo</translation>
+    </message>
+    <message>
+        <source>Absatzstile</source>
+        <translation>Paragraph styles</translation>
+    </message>
+    <message>
+        <source>Zuerst ein Objekt markieren.</source>
+        <translation>Select an object first.</translation>
+    </message>
+    <message>
+        <source>Oben liegt vorne. Ziehen ändert die Reihenfolge.</source>
+        <translation>Top is in front. Drag to change the order.</translation>
+    </message>
+    <message>
+        <source>Ausgeblendet</source>
+        <translation>Hidden</translation>
+    </message>
+    <message>
+        <source>Auf dieser Seite liegt noch nichts. Fügen Sie links Elemente, Text oder Fotos ein.</source>
+        <translation>There is nothing on this page yet. Insert elements, text or photos from the left.</translation>
+    </message>
+    <message>
+        <source>Rechteck</source>
+        <translation>Rectangle</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Rechteck</source>
+        <translation>Rounded Rectangle</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <translation>Circle</translation>
+    </message>
+    <message>
+        <source>Dreieck</source>
+        <translation>Triangle</translation>
+    </message>
+    <message>
+        <source>Stern</source>
+        <translation>Star</translation>
+    </message>
+    <message>
+        <source>Herz</source>
+        <translation>Heart</translation>
+    </message>
+    <message>
+        <source>Pfeil</source>
+        <translation>Arrow</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <translation>Line</translation>
+    </message>
+    <message>
+        <source>Sprechblase</source>
+        <translation>Speech Bubble</translation>
+    </message>
+    <message>
+        <source>Vieleck</source>
+        <translation>Polygon</translation>
+    </message>
+    <message>
+        <source>Spirale</source>
+        <translation>Spiral</translation>
+    </message>
+    <message>
+        <source>Gestrichelte Linie</source>
+        <translation>Dashed Line</translation>
+    </message>
+    <message>
+        <source>Gepunktete Linie</source>
+        <translation>Dotted Line</translation>
+    </message>
+    <message>
+        <source>Linie mit Pfeil</source>
+        <translation>Line with Arrow</translation>
+    </message>
+    <message>
+        <source>Linie mit zwei Pfeilen</source>
+        <translation>Line with Two Arrows</translation>
+    </message>
+    <message>
+        <source>Geschwungene Linie</source>
+        <translation>Curved Line</translation>
+    </message>
+    <message>
+        <source>Pinselstrich</source>
+        <translation>Brush Stroke</translation>
+    </message>
+    <message>
+        <source>Unterstreichung</source>
+        <translation>Underline</translation>
+    </message>
+    <message>
+        <source>Schwung</source>
+        <translation>Swoosh</translation>
+    </message>
+    <message>
+        <source>Eingekreist</source>
+        <translation>Circled</translation>
+    </message>
+    <message>
+        <source>Textmarker</source>
+        <translation>Highlighter</translation>
+    </message>
+    <message>
+        <source>Pinselwelle</source>
+        <translation>Brush Wave</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kreis</source>
+        <translation>Circle Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Bogen</source>
+        <translation>Arch Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen abgerundet</source>
+        <translation>Rounded Photo Frame</translation>
+    </message>
+    <message>
+        <source>Polaroid</source>
+        <translation>Polaroid</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Herz</source>
+        <translation>Heart Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Stern</source>
+        <translation>Star Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sechseck</source>
+        <translation>Hexagon Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Oval</source>
+        <translation>Oval Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Klecks</source>
+        <translation>Blob Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Quadrat</source>
+        <translation>Square Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kreis mit Rand</source>
+        <translation>Circle Photo Frame with Border</translation>
+    </message>
+    <message>
+        <source>Filmstreifen</source>
+        <translation>Film Strip</translation>
+    </message>
+    <message>
+        <source>Polaroid schräg</source>
+        <translation>Tilted Polaroid</translation>
+    </message>
+    <message>
+        <source>Raster: 2 nebeneinander</source>
+        <translation>Grid: 2 side by side</translation>
+    </message>
+    <message>
+        <source>Raster: 2 übereinander</source>
+        <translation>Grid: 2 stacked</translation>
+    </message>
+    <message>
+        <source>Raster: 3 Spalten</source>
+        <translation>Grid: 3 columns</translation>
+    </message>
+    <message>
+        <source>Raster: 3 Zeilen</source>
+        <translation>Grid: 3 rows</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 2 rechts</source>
+        <translation>Grid: 1 large, 2 right</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 2 unten</source>
+        <translation>Grid: 1 large, 2 below</translation>
+    </message>
+    <message>
+        <source>Raster: 2 × 2</source>
+        <translation>Grid: 2 × 2</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 3 rechts</source>
+        <translation>Grid: 1 large, 3 right</translation>
+    </message>
+    <message>
+        <source>Raster: 1 gross, 3 unten</source>
+        <translation>Grid: 1 large, 3 below</translation>
+    </message>
+    <message>
+        <source>Raster: 2 × 3</source>
+        <translation>Grid: 2 × 3</translation>
+    </message>
+    <message>
+        <source>Raster: 3 × 2</source>
+        <translation>Grid: 3 × 2</translation>
+    </message>
+    <message>
+        <source>Tabelle</source>
+        <translation>Table</translation>
+    </message>
+    <message>
+        <source>QR-Code</source>
+        <translation>QR code</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>QR-bill</translation>
+    </message>
+    <message>
+        <source>Strichcode</source>
+        <translation>Barcode</translation>
+    </message>
+    <message>
+        <source>Säulen</source>
+        <comment>Diagramm</comment>
+        <translation>Column</translation>
+    </message>
+    <message>
+        <source>Balken</source>
+        <comment>Diagramm</comment>
+        <translation>Bar</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <comment>Diagramm</comment>
+        <translation>Line</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <comment>Diagramm</comment>
+        <translation>Area</translation>
+    </message>
+    <message>
+        <source>Kreis</source>
+        <comment>Diagramm</comment>
+        <translation>Pie</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <comment>Diagramm</comment>
+        <translation>Donut</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <comment>Diagramm</comment>
+        <translation>Progress</translation>
+    </message>
+    <message>
+        <source>Verlauf Sand</source>
+        <translation>Sand Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Himmel</source>
+        <translation>Sky Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Pastell</source>
+        <translation>Pastel Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Pfirsich</source>
+        <translation>Peach Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Minze</source>
+        <translation>Mint Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Sonne</source>
+        <translation>Sun Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Violett</source>
+        <translation>Violet Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Nacht</source>
+        <translation>Night Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Frühling</source>
+        <translation>Spring Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Sommer</source>
+        <translation>Summer Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Tiefsee</source>
+        <translation>Deep Sea Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Lavendel</source>
+        <translation>Lavender Gradient</translation>
+    </message>
+    <message>
+        <source>Lichtkreis</source>
+        <translation>Radial Glow</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Blau</source>
+        <translation>Blue Radial Glow</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen</source>
+        <translation>Photo Frame</translation>
+    </message>
+    <message>
+        <source>Rand</source>
+        <translation>Border</translation>
+    </message>
+    <message>
+        <source>Foto %1</source>
+        <translation>Photo %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Raster mit %n Fotos</source>
+        <translation>
+            <numerusform>Grid with %n photo</numerusform>
+            <numerusform>Grid with %n photos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Formen</source>
+        <translation>Shapes</translation>
+    </message>
+    <message>
+        <source>Linien</source>
+        <translation>Lines</translation>
+    </message>
+    <message>
+        <source>Striche und Akzente</source>
+        <translation>Strokes and Accents</translation>
+    </message>
+    <message>
+        <source>Grafiken</source>
+        <translation>Graphics</translation>
+    </message>
+    <message>
+        <source>Symbole</source>
+        <translation>Icons</translation>
+    </message>
+    <message>
+        <source>Abzeichen und Sticker</source>
+        <translation>Badges and Stickers</translation>
+    </message>
+    <message>
+        <source>Rahmen und Raster</source>
+        <translation>Frames and Grids</translation>
+    </message>
+    <message>
+        <source>Tabellen</source>
+        <translation>Tables</translation>
+    </message>
+    <message>
+        <source>Diagramme</source>
+        <translation>Charts</translation>
+    </message>
+    <message>
+        <source>Hintergründe</source>
+        <translation>Backgrounds</translation>
+    </message>
+    <message>
+        <source>Mockups</source>
+        <translation>Mockups</translation>
+    </message>
+    <message>
+        <source>Mehr</source>
+        <translation>More</translation>
+    </message>
+    <message>
+        <source>Farbverläufe</source>
+        <translation>Gradients</translation>
+    </message>
+    <message>
+        <source>Verlauf in der Hauptfarbe</source>
+        <translation>Gradient in the main color</translation>
+    </message>
+    <message>
+        <source>Verlauf Haupt- und Zweitfarbe</source>
+        <translation>Main and secondary color gradient</translation>
+    </message>
+    <message>
+        <source>Muster</source>
+        <translation>Patterns</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>Colors</translation>
+    </message>
+    <message>
+        <source>Farbe %1</source>
+        <translation>Color %1</translation>
+    </message>
+    <message>
+        <source>Siegel «Neu»</source>
+        <translation>“New” Seal</translation>
+    </message>
+    <message>
+        <source>NEU</source>
+        <translation>NEW</translation>
+    </message>
+    <message>
+        <source>Explosion «Sale»</source>
+        <translation>“Sale” Burst</translation>
+    </message>
+    <message>
+        <source>SALE</source>
+        <translation>SALE</translation>
+    </message>
+    <message>
+        <source>Rabatt −20 %</source>
+        <translation>Discount −20%</translation>
+    </message>
+    <message>
+        <source>−20 %</source>
+        <translation>−20%</translation>
+    </message>
+    <message>
+        <source>RABATT</source>
+        <translation>DISCOUNT</translation>
+    </message>
+    <message>
+        <source>Explosion «Aktion»</source>
+        <translation>“Offer” Burst</translation>
+    </message>
+    <message>
+        <source>AKTION</source>
+        <translation>OFFER</translation>
+    </message>
+    <message>
+        <source>Etikett «Gratis»</source>
+        <translation>“Free” Label</translation>
+    </message>
+    <message>
+        <source>GRATIS</source>
+        <translation>FREE</translation>
+    </message>
+    <message>
+        <source>Band «Bestseller»</source>
+        <translation>“Bestseller” Ribbon</translation>
+    </message>
+    <message>
+        <source>BESTSELLER</source>
+        <translation>BESTSELLER</translation>
+    </message>
+    <message>
+        <source>Hinweis «Tipp»</source>
+        <translation>“Tip” Note</translation>
+    </message>
+    <message>
+        <source>TIPP</source>
+        <translation>TIP</translation>
+    </message>
+    <message>
+        <source>Stempel «Limitiert»</source>
+        <translation>“Limited” Stamp</translation>
+    </message>
+    <message>
+        <source>LIMITIERT</source>
+        <translation>LIMITED</translation>
+    </message>
+    <message>
+        <source>Herz «Danke»</source>
+        <translation>“Thank You” Heart</translation>
+    </message>
+    <message>
+        <source>Danke</source>
+        <translation>Thank you</translation>
+    </message>
+    <message>
+        <source>Band «Eröffnung»</source>
+        <translation>“Grand Opening” Ribbon</translation>
+    </message>
+    <message>
+        <source>ERÖFFNUNG</source>
+        <translation>GRAND OPENING</translation>
+    </message>
+    <message>
+        <source>Preisschild</source>
+        <translation>Price Tag</translation>
+    </message>
+    <message>
+        <source>9.90</source>
+        <translation>9.90</translation>
+    </message>
+    <message>
+        <source>Siegel «Top»</source>
+        <translation>“Top” Seal</translation>
+    </message>
+    <message>
+        <source>TOP</source>
+        <translation>TOP</translation>
+    </message>
+    <message>
+        <source>Eckband «Sale»</source>
+        <translation>“Sale” Corner Ribbon</translation>
+    </message>
+    <message>
+        <source>Ecke «Neu»</source>
+        <translation>“New” Corner</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Hallo!»</source>
+        <translation>“Hello!” Speech Bubble</translation>
+    </message>
+    <message>
+        <source>Hallo!</source>
+        <translation>Hello!</translation>
+    </message>
+    <message>
+        <source>Gedankenblase</source>
+        <translation>Thought Bubble</translation>
+    </message>
+    <message>
+        <source>Hmm …</source>
+        <translation>Hmm …</translation>
+    </message>
+    <message>
+        <source>Explosion «Wow!»</source>
+        <translation>“Wow!” Burst</translation>
+    </message>
+    <message>
+        <source>WOW!</source>
+        <translation>WOW!</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Fragen?»</source>
+        <translation>“Questions?” Speech Bubble</translation>
+    </message>
+    <message>
+        <source>Fragen?</source>
+        <translation>Questions?</translation>
+    </message>
+    <message>
+        <source>Wellenband «Willkommen»</source>
+        <translation>“Welcome” Wave Ribbon</translation>
+    </message>
+    <message>
+        <source>Willkommen</source>
+        <translation>Welcome</translation>
+    </message>
+    <message>
+        <source>Siegel «Alles Gute!»</source>
+        <translation>“Happy Birthday!” Seal</translation>
+    </message>
+    <message>
+        <source>Alles
+Gute!</source>
+        <translation>Happy
+Birthday!</translation>
+    </message>
+    <message>
+        <source>Etikett «Herzlichen Glückwunsch»</source>
+        <translation>“Warmest Congratulations” Label</translation>
+    </message>
+    <message>
+        <source>Herzlichen
+Glückwunsch</source>
+        <translation>Warmest
+Congratulations</translation>
+    </message>
+    <message>
+        <source>Schild «Nur heute»</source>
+        <translation>“Today Only” Sign</translation>
+    </message>
+    <message>
+        <source>NUR HEUTE</source>
+        <translation>TODAY ONLY</translation>
+    </message>
+    <message>
+        <source>Rahmen «Letzte Chance»</source>
+        <translation>“Last Chance” Frame</translation>
+    </message>
+    <message>
+        <source>LETZTE CHANCE</source>
+        <translation>LAST CHANCE</translation>
+    </message>
+    <message>
+        <source>Siegel «Qualität»</source>
+        <translation>“Quality” Seal</translation>
+    </message>
+    <message>
+        <source>QUALITÄT</source>
+        <translation>QUALITY</translation>
+    </message>
+    <message>
+        <source>Siegel «Bio»</source>
+        <translation>“Organic” Seal</translation>
+    </message>
+    <message>
+        <source>BIO</source>
+        <translation>ORGANIC</translation>
+    </message>
+    <message>
+        <source>Siegel «Vegan»</source>
+        <translation>“Vegan” Seal</translation>
+    </message>
+    <message>
+        <source>VEGAN</source>
+        <translation>VEGAN</translation>
+    </message>
+    <message>
+        <source>Stempel «Handgemacht»</source>
+        <translation>“Handmade” Stamp</translation>
+    </message>
+    <message>
+        <source>HANDGEMACHT</source>
+        <translation>HANDMADE</translation>
+    </message>
+    <message>
+        <source>Explosion −50 %</source>
+        <translation>Burst −50%</translation>
+    </message>
+    <message>
+        <source>−50 %</source>
+        <translation>−50%</translation>
+    </message>
+    <message>
+        <source>Etikett «Neuheit»</source>
+        <translation>“New Arrival” Label</translation>
+    </message>
+    <message>
+        <source>NEUHEIT</source>
+        <translation>NEW ARRIVAL</translation>
+    </message>
+    <message>
+        <source>Stempel «Ausverkauft»</source>
+        <translation>“Sold Out” Stamp</translation>
+    </message>
+    <message>
+        <source>AUSVERKAUFT</source>
+        <translation>SOLD OUT</translation>
+    </message>
+    <message>
+        <source>Pfeil «Gratis Versand»</source>
+        <translation>“Free Shipping” Arrow</translation>
+    </message>
+    <message>
+        <source>GRATIS VERSAND</source>
+        <translation>FREE SHIPPING</translation>
+    </message>
+    <message>
+        <source>Kreis «Info»</source>
+        <translation>“Info” Circle</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Info</translation>
+    </message>
+    <message>
+        <source>Warnung «Achtung»</source>
+        <translation>“Caution” Warning</translation>
+    </message>
+    <message>
+        <source>ACHTUNG</source>
+        <translation>CAUTION</translation>
+    </message>
+    <message>
+        <source>Gutschein</source>
+        <translation>Voucher</translation>
+    </message>
+    <message>
+        <source>GUTSCHEIN</source>
+        <translation>VOUCHER</translation>
+    </message>
+    <message>
+        <source>Schild «Reserviert»</source>
+        <translation>“Reserved” Sign</translation>
+    </message>
+    <message>
+        <source>RESERVIERT</source>
+        <translation>RESERVED</translation>
+    </message>
+    <message>
+        <source>Sprechblase «Gefällt mir»</source>
+        <translation>“Like” Speech Bubble</translation>
+    </message>
+    <message>
+        <source>Gefällt mir</source>
+        <translation>Like</translation>
+    </message>
+    <message>
+        <source>Etikett «Folgen Sie uns»</source>
+        <translation>“Follow Us” Label</translation>
+    </message>
+    <message>
+        <source>Folgen Sie uns</source>
+        <translation>Follow us</translation>
+    </message>
+    <message>
+        <source>Siegel «Save the Date»</source>
+        <translation>“Save the Date” Seal</translation>
+    </message>
+    <message>
+        <source>Save
+the Date</source>
+        <translation>Save
+the Date</translation>
+    </message>
+    <message>
+        <source>Explosion «Party!»</source>
+        <translation>“Party!” Burst</translation>
+    </message>
+    <message>
+        <source>PARTY!</source>
+        <translation>PARTY!</translation>
+    </message>
+    <message>
+        <source>Siegel «Frohe Weihnachten»</source>
+        <translation>“Merry Christmas” Seal</translation>
+    </message>
+    <message>
+        <source>Frohe
+Weihnachten</source>
+        <translation>Merry
+Christmas</translation>
+    </message>
+    <message>
+        <source>Sonne «Sommer»</source>
+        <translation>“Summer” Sun</translation>
+    </message>
+    <message>
+        <source>SOMMER</source>
+        <translation>SUMMER</translation>
+    </message>
+    <message>
+        <source>Formen, Symbole, Sticker … suchen</source>
+        <translation>Search shapes, icons, stickers …</translation>
+    </message>
+    <message>
+        <source>Alle Stile</source>
+        <translation>All Styles</translation>
+    </message>
+    <message>
+        <source>Plastisch mit Verläufen und Licht (Microsoft Fluent Emoji)</source>
+        <translation>3D with gradients and light (Microsoft Fluent Emoji)</translation>
+    </message>
+    <message>
+        <source>Gezeichnet mit Kontur (OpenMoji)</source>
+        <translation>Drawn with outline (OpenMoji)</translation>
+    </message>
+    <message>
+        <source>Flach in klaren Farben (Microsoft Fluent Emoji)</source>
+        <translation>Flat in clear colors (Microsoft Fluent Emoji)</translation>
+    </message>
+    <message>
+        <source>Die Grafiken sind nicht installiert: Die Datei «graphics/graphics.pack» fehlt neben dem Programm. Installieren Sie TANGENTA neu oder reparieren Sie die Installation.</source>
+        <translation>The graphics are not installed: the file “graphics/graphics.pack” is missing next to the program. Reinstall TANGENTA or repair the installation.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Alle %n Grafiken zu «%1»</source>
+        <translation>
+            <numerusform>All %n graphic for “%1”</numerusform>
+            <numerusform>All %n graphics for “%1”</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Grafiken: Microsoft Fluent Emoji (MIT) · OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 · Simple Icons (CC0). Logos sind Marken ihrer Inhaber.</source>
+        <translation>Graphics: Microsoft Fluent Emoji (MIT) · OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0 · Simple Icons (CC0). Logos are trademarks of their owners.</translation>
+    </message>
+    <message>
+        <source>Keine Grafik gefunden. Versuchen Sie ein anderes Wort, zum Beispiel «Herz», «Katze» oder «Pizza».</source>
+        <translation>No graphic found. Try another word, for example “heart”, “cat” or “pizza”.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Grafiken</source>
+        <translation>
+            <numerusform>%n graphic</numerusform>
+            <numerusform>%n graphics</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>‹ Elemente</source>
+        <translation>‹ Elements</translation>
+    </message>
+    <message>
+        <source>‹ Grafiken</source>
+        <translation>‹ Graphics</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Elemente</source>
+        <translation>Back to the elements overview</translation>
+    </message>
+    <message>
+        <source>Zurück zu allen Themen der Grafiken</source>
+        <translation>Back to all graphics topics</translation>
+    </message>
+    <message>
+        <source>Umriss</source>
+        <translation>Outline</translation>
+    </message>
+    <message>
+        <source>Gefüllt</source>
+        <translation>Filled</translation>
+    </message>
+    <message>
+        <source>Alle Kategorien</source>
+        <translation>All categories</translation>
+    </message>
+    <message>
+        <source>Alle anzeigen ›</source>
+        <translation>Show all ›</translation>
+    </message>
+    <message>
+        <source>Alle %1 zeigen</source>
+        <translation>Show all %1</translation>
+    </message>
+    <message>
+        <source>3 × 3 Zellen in der Mitte der Seite</source>
+        <translation>3 × 3 cells in the middle of the page</translation>
+    </message>
+    <message>
+        <source>Webadresse, Kontakt oder Text als QR-Code</source>
+        <translation>Web address, contact or text as a QR code</translation>
+    </message>
+    <message>
+        <source>Schweizer Einzahlungsschein mit QR-Code</source>
+        <translation>Swiss payment slip with QR code</translation>
+    </message>
+    <message>
+        <source>EAN-13 und andere; Inhalt in der Kontextleiste</source>
+        <translation>EAN-13 and others; content in the context bar</translation>
+    </message>
+    <message>
+        <source>Die Grafiken sind nicht installiert (Datei «graphics/graphics.pack» fehlt).</source>
+        <translation>The graphics are not installed (file “graphics/graphics.pack” is missing).</translation>
+    </message>
+    <message>
+        <source>Klick fügt mitten auf der Seite ein, Ziehen legt es an die Stelle. Ein Foto auf einen Rahmen ziehen füllt ihn; die Farbe ändern Sie oben in der Kontextleiste.</source>
+        <translation>Click to insert in the middle of the page, drag to place it. Dragging a photo onto a frame fills it; change the color at the top in the context bar.</translation>
+    </message>
+    <message>
+        <source>Alle %1 ›</source>
+        <translation>All %1 ›</translation>
+    </message>
+    <message>
+        <source>Nichts gefunden. Versuchen Sie ein anderes Wort, zum Beispiel «Pfeil», «Herz» oder «Sale».</source>
+        <translation>Nothing found. Try another word, for example “arrow”, “heart” or “sale”.</translation>
+    </message>
+    <message>
+        <source>In «%1» suchen</source>
+        <translation>Search in “%1”</translation>
+    </message>
+    <message>
+        <source>Zurück zu allen Gruppen</source>
+        <translation>Back to all groups</translation>
+    </message>
+    <message>
+        <source>%1
+Klick legt Ihre Seite ins Foto (auf eine neue Seite); ist ein Mockup gewählt, wechselt nur das Foto.</source>
+        <translation>%1
+Click to put your page into the photo (on a new page); if a mockup is selected, only the photo changes.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Treffer</source>
+        <translation>
+            <numerusform>%n result</numerusform>
+            <numerusform>%n results</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Diagramme folgen in dieser Version.</source>
+        <translation>Charts are coming in this version.</translation>
+    </message>
+    <message>
+        <source>Daten hinzufügen</source>
+        <translation>Add Data</translation>
+    </message>
+    <message>
+        <source>Eigene Zahlen eintippen oder einfügen</source>
+        <translation>Type or paste your own numbers</translation>
+    </message>
+    <message>
+        <source>%1
+Foto darauf ziehen füllt den Rahmen</source>
+        <translation>%1
+Drag a photo onto it to fill the frame</translation>
+    </message>
+    <message>
+        <source>%1
+Klick setzt den Hintergrund der Seite</source>
+        <translation>%1
+Click to set the page background</translation>
+    </message>
+    <message>
+        <source>Pinsel-Unterstrich</source>
+        <translation>Brush Underline</translation>
+    </message>
+    <message>
+        <source>Doppelte Unterstreichung</source>
+        <translation>Double Underline</translation>
+    </message>
+    <message>
+        <source>Wellige Unterstreichung</source>
+        <translation>Wavy Underline</translation>
+    </message>
+    <message>
+        <source>Zickzack-Unterstreichung</source>
+        <translation>Zigzag Underline</translation>
+    </message>
+    <message>
+        <source>Gekritzelte Unterstreichung</source>
+        <translation>Scribbled Underline</translation>
+    </message>
+    <message>
+        <source>Marker-Unterstreichung</source>
+        <translation>Marker Underline</translation>
+    </message>
+    <message>
+        <source>Bleistift-Unterstreichung</source>
+        <translation>Pencil Underline</translation>
+    </message>
+    <message>
+        <source>Kreide-Strich</source>
+        <translation>Chalk Stroke</translation>
+    </message>
+    <message>
+        <source>Unterstreichung mit Schlaufe</source>
+        <translation>Looped Underline</translation>
+    </message>
+    <message>
+        <source>Schwungvolle Unterstreichung</source>
+        <translation>Swash Underline</translation>
+    </message>
+    <message>
+        <source>Bogen-Swoosh</source>
+        <translation>Arc Swoosh</translation>
+    </message>
+    <message>
+        <source>S-Swoosh</source>
+        <translation>S Swoosh</translation>
+    </message>
+    <message>
+        <source>Kreis-Swoosh</source>
+        <translation>Circle Swoosh</translation>
+    </message>
+    <message>
+        <source>Doppel-Swoosh</source>
+        <translation>Double Swoosh</translation>
+    </message>
+    <message>
+        <source>Trockener Pinselstrich</source>
+        <translation>Dry Brush Stroke</translation>
+    </message>
+    <message>
+        <source>Pinseltupfer</source>
+        <translation>Brush Dab</translation>
+    </message>
+    <message>
+        <source>Punktlinie</source>
+        <translation>Dotted Divider</translation>
+    </message>
+    <message>
+        <source>Strichellinie</source>
+        <translation>Dashed Divider</translation>
+    </message>
+    <message>
+        <source>Strich-Punkt-Linie</source>
+        <translation>Dash-Dot Divider</translation>
+    </message>
+    <message>
+        <source>Trenner mit Raute</source>
+        <translation>Divider with Diamond</translation>
+    </message>
+    <message>
+        <source>Trenner mit Kreis</source>
+        <translation>Divider with Circle</translation>
+    </message>
+    <message>
+        <source>Trenner mit Stern</source>
+        <translation>Divider with Star</translation>
+    </message>
+    <message>
+        <source>Drei Punkte</source>
+        <translation>Three Dots</translation>
+    </message>
+    <message>
+        <source>Zierlinie mit Schnörkel</source>
+        <translation>Ornamental Line with Flourish</translation>
+    </message>
+    <message>
+        <source>Wellenlinie</source>
+        <translation>Wavy Line</translation>
+    </message>
+    <message>
+        <source>Rankenlinie</source>
+        <translation>Vine Line</translation>
+    </message>
+    <message>
+        <source>Trenner mit Herz</source>
+        <translation>Divider with Heart</translation>
+    </message>
+    <message>
+        <source>Doppellinie</source>
+        <translation>Double Line</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Pfeil</source>
+        <translation>Drawn Arrow</translation>
+    </message>
+    <message>
+        <source>Gebogener Pfeil</source>
+        <translation>Curved Arrow</translation>
+    </message>
+    <message>
+        <source>Pfeil mit Schlaufe</source>
+        <translation>Looped Arrow</translation>
+    </message>
+    <message>
+        <source>Abgewinkelter Pfeil</source>
+        <translation>Bent Arrow</translation>
+    </message>
+    <message>
+        <source>Zickzack-Pfeil</source>
+        <translation>Zigzag Arrow</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Doppelpfeil</source>
+        <translation>Drawn Double Arrow</translation>
+    </message>
+    <message>
+        <source>S-Pfeil</source>
+        <translation>S Arrow</translation>
+    </message>
+    <message>
+        <source>Pfeil mit voller Spitze</source>
+        <translation>Arrow with Solid Head</translation>
+    </message>
+    <message>
+        <source>Spiralpfeil</source>
+        <translation>Spiral Arrow</translation>
+    </message>
+    <message>
+        <source>Hüpfender Pfeil</source>
+        <translation>Bouncing Arrow</translation>
+    </message>
+    <message>
+        <source>Gekritzelter Kreis</source>
+        <translation>Scribbled Circle</translation>
+    </message>
+    <message>
+        <source>Ellipse um ein Wort</source>
+        <translation>Ellipse around a Word</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Kasten</source>
+        <translation>Drawn Box</translation>
+    </message>
+    <message>
+        <source>Leuchtmarker-Fläche</source>
+        <translation>Highlighter Block</translation>
+    </message>
+    <message>
+        <source>Haken</source>
+        <translation>Check Mark</translation>
+    </message>
+    <message>
+        <source>Kreuz</source>
+        <translation>Cross</translation>
+    </message>
+    <message>
+        <source>Strahlen</source>
+        <translation>Rays</translation>
+    </message>
+    <message>
+        <source>Funkeln</source>
+        <translation>Sparkle</translation>
+    </message>
+    <message>
+        <source>Betonungsstriche</source>
+        <translation>Emphasis Lines</translation>
+    </message>
+    <message>
+        <source>Bewegungslinien</source>
+        <translation>Motion Lines</translation>
+    </message>
+    <message>
+        <source>Anführungszeichen</source>
+        <translation>Quotation Marks</translation>
+    </message>
+    <message>
+        <source>Sternchen</source>
+        <translation>Asterisk</translation>
+    </message>
+    <message>
+        <source>Gezeichnetes Herz</source>
+        <translation>Drawn Heart</translation>
+    </message>
+    <message>
+        <source>Ausrufezeichen</source>
+        <translation>Exclamation Mark</translation>
+    </message>
+    <message>
+        <source>Geschweifte Klammern</source>
+        <translation>Curly Braces</translation>
+    </message>
+    <message>
+        <source>Eckige Klammern</source>
+        <translation>Square Brackets</translation>
+    </message>
+    <message>
+        <source>Runde Klammern</source>
+        <translation>Parentheses</translation>
+    </message>
+    <message>
+        <source>Gezeichneter Rahmen</source>
+        <translation>Drawn Frame</translation>
+    </message>
+    <message>
+        <source>Abgerundeter Rahmen</source>
+        <translation>Rounded Frame</translation>
+    </message>
+    <message>
+        <source>Eckmarken</source>
+        <translation>Corner Marks</translation>
+    </message>
+    <message>
+        <source>Wolkenrahmen</source>
+        <translation>Cloud Frame</translation>
+    </message>
+    <message>
+        <source>Unterstreichungen</source>
+        <translation>Underlines</translation>
+    </message>
+    <message>
+        <source>Pinselstriche und Swooshes</source>
+        <translation>Brush Strokes and Swooshes</translation>
+    </message>
+    <message>
+        <source>Trennlinien und Zierlinien</source>
+        <translation>Dividers and Ornamental Lines</translation>
+    </message>
+    <message>
+        <source>Handgezeichnete Pfeile</source>
+        <translation>Hand-Drawn Arrows</translation>
+    </message>
+    <message>
+        <source>Kreise und Markierungen</source>
+        <translation>Circles and Marks</translation>
+    </message>
+    <message>
+        <source>Klammern und Rahmen</source>
+        <translation>Brackets and Frames</translation>
+    </message>
+    <message>
+        <source>Einfache Formen</source>
+        <translation>Basic Shapes</translation>
+    </message>
+    <message>
+        <source>Polygone</source>
+        <translation>Polygons</translation>
+    </message>
+    <message>
+        <source>Sterne und Siegel</source>
+        <translation>Stars and Seals</translation>
+    </message>
+    <message>
+        <source>Pfeile</source>
+        <translation>Arrows</translation>
+    </message>
+    <message>
+        <source>Flussdiagramm</source>
+        <translation>Flowchart</translation>
+    </message>
+    <message>
+        <source>Sprechblasen</source>
+        <translation>Speech Bubbles</translation>
+    </message>
+    <message>
+        <source>Wolken</source>
+        <translation>Clouds</translation>
+    </message>
+    <message>
+        <source>Herzen</source>
+        <translation>Hearts</translation>
+    </message>
+    <message>
+        <source>Banner und Bänder</source>
+        <translation>Banners and Ribbons</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <comment>Form</comment>
+        <translation>Bar</translation>
+    </message>
+    <message>
+        <source>Tropfen</source>
+        <translation>Drop</translation>
+    </message>
+    <message>
+        <source>Zahnräder</source>
+        <translation>Gears</translation>
+    </message>
+    <message>
+        <source>Tropfen</source>
+        <comment>Gruppe von Formen</comment>
+        <translation>Drops</translation>
+    </message>
+    <message>
+        <source>Sternkreuze</source>
+        <translation>Asterisks</translation>
+    </message>
+    <message>
+        <source>Blumen und organische Formen</source>
+        <translation>Flowers and Organic Shapes</translation>
+    </message>
+    <message>
+        <source>Abstrakte Formen</source>
+        <translation>Abstract Shapes</translation>
+    </message>
+    <message>
+        <source>Kreuze und Plus</source>
+        <translation>Crosses and Plus Signs</translation>
+    </message>
+    <message>
+        <source>Rahmenformen</source>
+        <translation>Outline Shapes</translation>
+    </message>
+    <message>
+        <source>Quadrat</source>
+        <translation>Square</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Quadrat</source>
+        <translation>Rounded Square</translation>
+    </message>
+    <message>
+        <source>Kapsel</source>
+        <translation>Capsule</translation>
+    </message>
+    <message>
+        <source>Ellipse</source>
+        <translation>Ellipse</translation>
+    </message>
+    <message>
+        <source>Dreieck nach unten</source>
+        <translation>Triangle Down</translation>
+    </message>
+    <message>
+        <source>Dreieck nach rechts</source>
+        <translation>Triangle Right</translation>
+    </message>
+    <message>
+        <source>Trapez umgekehrt</source>
+        <translation>Inverted Trapezoid</translation>
+    </message>
+    <message>
+        <source>Halbkreis</source>
+        <translation>Semicircle</translation>
+    </message>
+    <message>
+        <source>Viertelkreis</source>
+        <translation>Quarter Circle</translation>
+    </message>
+    <message>
+        <source>Kreis mit Ausschnitt</source>
+        <translation>Pie</translation>
+    </message>
+    <message>
+        <source>Bogen</source>
+        <translation>Arch</translation>
+    </message>
+    <message>
+        <source>Reiter</source>
+        <translation>Tab</translation>
+    </message>
+    <message>
+        <source>Blattecken</source>
+        <translation>Leaf Corners</translation>
+    </message>
+    <message>
+        <source>Rechteck mit Fasen</source>
+        <translation>Chamfered Rectangle</translation>
+    </message>
+    <message>
+        <source>Ticket</source>
+        <translation>Ticket</translation>
+    </message>
+    <message>
+        <source>Rechteck mit schräger Ecke</source>
+        <translation>Snipped-Corner Rectangle</translation>
+    </message>
+    <message>
+        <source>Mondsichel</source>
+        <translation>Crescent Moon</translation>
+    </message>
+    <message>
+        <source>Linse</source>
+        <translation>Lens</translation>
+    </message>
+    <message>
+        <source>Streifen</source>
+        <translation>Banded</translation>
+    </message>
+    <message>
+        <source>Rechteck hoch</source>
+        <translation>Portrait Rectangle</translation>
+    </message>
+    <message>
+        <source>Raute</source>
+        <translation>Diamond</translation>
+    </message>
+    <message>
+        <source>Fünfeck</source>
+        <translation>Pentagon</translation>
+    </message>
+    <message>
+        <source>Sechseck</source>
+        <translation>Hexagon</translation>
+    </message>
+    <message>
+        <source>Siebeneck</source>
+        <translation>Heptagon</translation>
+    </message>
+    <message>
+        <source>Achteck</source>
+        <translation>Octagon</translation>
+    </message>
+    <message>
+        <source>Neuneck</source>
+        <translation>Nonagon</translation>
+    </message>
+    <message>
+        <source>Zehneck</source>
+        <translation>Decagon</translation>
+    </message>
+    <message>
+        <source>Elfeck</source>
+        <translation>Hendecagon</translation>
+    </message>
+    <message>
+        <source>Zwölfeck</source>
+        <translation>Dodecagon</translation>
+    </message>
+    <message>
+        <source>Sechseck hochkant</source>
+        <translation>Upright Hexagon</translation>
+    </message>
+    <message>
+        <source>Achteck auf der Spitze</source>
+        <translation>Octagon on Its Point</translation>
+    </message>
+    <message>
+        <source>%1 abgerundet</source>
+        <translation>Rounded %1</translation>
+    </message>
+    <message>
+        <source>Stern mit %1 Zacken</source>
+        <translation>%1-Point Star</translation>
+    </message>
+    <message>
+        <source>%1, breit</source>
+        <translation>%1, wide</translation>
+    </message>
+    <message>
+        <source>%1, schlank</source>
+        <translation>%1, slim</translation>
+    </message>
+    <message>
+        <source>Funkeln schlank</source>
+        <translation>Slim Sparkle</translation>
+    </message>
+    <message>
+        <source>Stern mit %1 Zacken, abgerundet</source>
+        <translation>Rounded %1-Point Star</translation>
+    </message>
+    <message>
+        <source>Explosion gezackt</source>
+        <translation>Jagged Burst</translation>
+    </message>
+    <message>
+        <source>Explosion unregelmässig</source>
+        <translation>Irregular Burst</translation>
+    </message>
+    <message>
+        <source>Knall</source>
+        <translation>Bang</translation>
+    </message>
+    <message>
+        <source>Strahlenkranz</source>
+        <translation>Sunburst</translation>
+    </message>
+    <message>
+        <source>Preisstern</source>
+        <translation>Price Burst</translation>
+    </message>
+    <message>
+        <source>Siegel mit %1 Bögen</source>
+        <translation>Seal with %1 Scallops</translation>
+    </message>
+    <message>
+        <source>Wellensiegel mit %1 Wellen</source>
+        <translation>Wavy Seal with %1 Waves</translation>
+    </message>
+    <message>
+        <source>Rosette</source>
+        <translation>Rosette</translation>
+    </message>
+    <message>
+        <source>Rosette mit Band</source>
+        <translation>Rosette with Ribbon</translation>
+    </message>
+    <message>
+        <source>Pfeil schmal</source>
+        <translation>Slim Arrow</translation>
+    </message>
+    <message>
+        <source>Pfeil breit</source>
+        <translation>Wide Arrow</translation>
+    </message>
+    <message>
+        <source>Pfeil mit Kerbe</source>
+        <translation>Notched Arrow</translation>
+    </message>
+    <message>
+        <source>Wegweiser</source>
+        <translation>Pentagon Arrow</translation>
+    </message>
+    <message>
+        <source>Wegweiser links</source>
+        <translation>Pentagon Arrow Left</translation>
+    </message>
+    <message>
+        <source>Winkel nach rechts</source>
+        <translation>Chevron Right</translation>
+    </message>
+    <message>
+        <source>Winkel nach links</source>
+        <translation>Chevron Left</translation>
+    </message>
+    <message>
+        <source>Winkel nach oben</source>
+        <translation>Chevron Up</translation>
+    </message>
+    <message>
+        <source>Winkel nach unten</source>
+        <translation>Chevron Down</translation>
+    </message>
+    <message>
+        <source>Doppelwinkel</source>
+        <translation>Double Chevron</translation>
+    </message>
+    <message>
+        <source>Pfeil abgerundet</source>
+        <translation>Rounded Arrow</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil nach oben</source>
+        <translation>Curved Arrow Up</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil nach unten</source>
+        <translation>Curved Arrow Down</translation>
+    </message>
+    <message>
+        <source>Wendepfeil</source>
+        <translation>U-Turn Arrow</translation>
+    </message>
+    <message>
+        <source>Kreispfeil</source>
+        <translation>Circular Arrow</translation>
+    </message>
+    <message>
+        <source>Kreislauf</source>
+        <translation>Cycle</translation>
+    </message>
+    <message>
+        <source>Winkelpfeil</source>
+        <translation>Bent Arrow</translation>
+    </message>
+    <message>
+        <source>Pfeil schräg</source>
+        <translation>Diagonal Arrow</translation>
+    </message>
+    <message>
+        <source>Zickzackpfeil</source>
+        <translation>Zigzag Arrow</translation>
+    </message>
+    <message>
+        <source>Doppelpfeil schmal</source>
+        <translation>Slim Double Arrow</translation>
+    </message>
+    <message>
+        <source>Pfeil geteilt</source>
+        <translation>Split Arrow</translation>
+    </message>
+    <message>
+        <source>Karte</source>
+        <translation>Punched Card</translation>
+    </message>
+    <message>
+        <source>Lochstreifen</source>
+        <translation>Punched Tape</translation>
+    </message>
+    <message>
+        <source>Verzögerung</source>
+        <translation>Delay</translation>
+    </message>
+    <message>
+        <source>Anzeige</source>
+        <translation>Display</translation>
+    </message>
+    <message>
+        <source>Manuelle Verarbeitung</source>
+        <translation>Manual Operation</translation>
+    </message>
+    <message>
+        <source>Gespeicherte Daten</source>
+        <translation>Stored Data</translation>
+    </message>
+    <message>
+        <source>Zusammenführung</source>
+        <translation>Merge</translation>
+    </message>
+    <message>
+        <source>Mehrere Dokumente</source>
+        <translation>Multiple Documents</translation>
+    </message>
+    <message>
+        <source>Schleifenbegrenzung</source>
+        <translation>Loop Limit</translation>
+    </message>
+    <message>
+        <source>Direktzugriffsspeicher</source>
+        <translation>Direct Access Storage</translation>
+    </message>
+    <message>
+        <source>Summierstelle</source>
+        <translation>Summing Junction</translation>
+    </message>
+    <message>
+        <source>Oder</source>
+        <translation>Or</translation>
+    </message>
+    <message>
+        <source>Sortieren</source>
+        <translation>Sort</translation>
+    </message>
+    <message>
+        <source>Sammeln</source>
+        <translation>Collate</translation>
+    </message>
+    <message>
+        <source>Interner Speicher</source>
+        <translation>Internal Storage</translation>
+    </message>
+    <message>
+        <source>Sprechblase eckig, Spitze rechts</source>
+        <translation>Rectangular Speech Bubble, Tail Right</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze rechts</source>
+        <translation>Rounded Speech Bubble, Tail Right</translation>
+    </message>
+    <message>
+        <source>Sprechblase oval, Spitze rechts</source>
+        <translation>Oval Speech Bubble, Tail Right</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze links</source>
+        <translation>Rounded Speech Bubble, Tail Left</translation>
+    </message>
+    <message>
+        <source>Sprechblase abgerundet, Spitze oben</source>
+        <translation>Rounded Speech Bubble, Tail Up</translation>
+    </message>
+    <message>
+        <source>Sprechblase rund</source>
+        <translation>Round Speech Bubble</translation>
+    </message>
+    <message>
+        <source>Chatblase links</source>
+        <translation>Chat Bubble Left</translation>
+    </message>
+    <message>
+        <source>Chatblase rechts</source>
+        <translation>Chat Bubble Right</translation>
+    </message>
+    <message>
+        <source>Ausruf</source>
+        <translation>Shout Bubble</translation>
+    </message>
+    <message>
+        <source>Zwei Sprechblasen</source>
+        <translation>Two Speech Bubbles</translation>
+    </message>
+    <message>
+        <source>Sprechblase eckig, Spitze mittig</source>
+        <translation>Rectangular Speech Bubble, Center Tail</translation>
+    </message>
+    <message>
+        <source>Sprechblase flach</source>
+        <translation>Flat Speech Bubble</translation>
+    </message>
+    <message>
+        <source>Wolke %1</source>
+        <translation>Cloud %1</translation>
+    </message>
+    <message>
+        <source>Wolke rund</source>
+        <translation>Round Cloud</translation>
+    </message>
+    <message>
+        <source>Regenwolke</source>
+        <translation>Rain Cloud</translation>
+    </message>
+    <message>
+        <source>Herz klassisch</source>
+        <translation>Classic Heart</translation>
+    </message>
+    <message>
+        <source>Herz breit</source>
+        <translation>Wide Heart</translation>
+    </message>
+    <message>
+        <source>Herz schmal</source>
+        <translation>Slim Heart</translation>
+    </message>
+    <message>
+        <source>Herz rund</source>
+        <translation>Round Heart</translation>
+    </message>
+    <message>
+        <source>Herz spitz</source>
+        <translation>Pointed Heart</translation>
+    </message>
+    <message>
+        <source>Herz schräg</source>
+        <translation>Tilted Heart</translation>
+    </message>
+    <message>
+        <source>Zwei Herzen</source>
+        <translation>Two Hearts</translation>
+    </message>
+    <message>
+        <source>Gebrochenes Herz</source>
+        <translation>Broken Heart</translation>
+    </message>
+    <message>
+        <source>Herz mit Herz</source>
+        <translation>Heart within a Heart</translation>
+    </message>
+    <message>
+        <source>Herz geschwungen</source>
+        <translation>Swirly Heart</translation>
+    </message>
+    <message>
+        <source>Pixelherz</source>
+        <translation>Pixel Heart</translation>
+    </message>
+    <message>
+        <source>Drei Herzen</source>
+        <translation>Three Hearts</translation>
+    </message>
+    <message>
+        <source>Band mit Falten</source>
+        <translation>Folded Ribbon</translation>
+    </message>
+    <message>
+        <source>Spruchband</source>
+        <translation>Notched Banner</translation>
+    </message>
+    <message>
+        <source>Bogenband</source>
+        <translation>Curved Banner</translation>
+    </message>
+    <message>
+        <source>Wimpel</source>
+        <translation>Pennant</translation>
+    </message>
+    <message>
+        <source>Fahne mit Schwalbenschwanz</source>
+        <translation>Swallowtail Flag</translation>
+    </message>
+    <message>
+        <source>Lesezeichen</source>
+        <translation>Bookmark</translation>
+    </message>
+    <message>
+        <source>Lesezeichen rund</source>
+        <translation>Rounded Bookmark</translation>
+    </message>
+    <message>
+        <source>Wappen</source>
+        <translation>Shield</translation>
+    </message>
+    <message>
+        <source>Wappen geschwungen</source>
+        <translation>Curved Shield</translation>
+    </message>
+    <message>
+        <source>Anhänger</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Etikett</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Fahne</source>
+        <translation>Flag</translation>
+    </message>
+    <message>
+        <source>Hinweisschild</source>
+        <translation>Signpost</translation>
+    </message>
+    <message>
+        <source>Eckband</source>
+        <translation>Corner Ribbon</translation>
+    </message>
+    <message>
+        <source>Plakette mit Band</source>
+        <translation>Badge with Ribbon</translation>
+    </message>
+    <message>
+        <source>Tropfen rund</source>
+        <translation>Round Drop</translation>
+    </message>
+    <message>
+        <source>Tropfen schlank</source>
+        <translation>Slim Drop</translation>
+    </message>
+    <message>
+        <source>Tropfen schräg</source>
+        <translation>Tilted Drop</translation>
+    </message>
+    <message>
+        <source>Tropfen umgekehrt</source>
+        <translation>Upside-Down Drop</translation>
+    </message>
+    <message>
+        <source>Blatt</source>
+        <translation>Leaf</translation>
+    </message>
+    <message>
+        <source>Ortsmarke</source>
+        <translation>Map Pin</translation>
+    </message>
+    <message>
+        <source>Zwei Tropfen</source>
+        <translation>Two Drops</translation>
+    </message>
+    <message>
+        <source>Zahnrad mit %1 Zähnen</source>
+        <translation>Gear with %1 Teeth</translation>
+    </message>
+    <message>
+        <source>Zahnrad ohne Loch, %1 Zähne</source>
+        <translation>Solid Gear, %1 Teeth</translation>
+    </message>
+    <message>
+        <source>Zahnrad weich, %1 Zähne</source>
+        <translation>Soft Gear, %1 Teeth</translation>
+    </message>
+    <message>
+        <source>Zahnrad mit %1 Speichen</source>
+        <translation>Gear with %1 Spokes</translation>
+    </message>
+    <message>
+        <source>Sternkreuz mit %1 Armen</source>
+        <translation>Asterisk with %1 Arms</translation>
+    </message>
+    <message>
+        <source>Sternkreuz fein, %1 Arme</source>
+        <translation>Thin Asterisk, %1 Arms</translation>
+    </message>
+    <message>
+        <source>Sternkreuz eckig, %1 Arme</source>
+        <translation>Square Asterisk, %1 Arms</translation>
+    </message>
+    <message>
+        <source>Sternkreuz spitz, %1 Arme</source>
+        <translation>Pointed Asterisk, %1 Arms</translation>
+    </message>
+    <message>
+        <source>Blume mit %1 Blättern</source>
+        <translation>Flower with %1 Petals</translation>
+    </message>
+    <message>
+        <source>Blume mit Loch, %1 Blätter</source>
+        <translation>Ring Flower, %1 Petals</translation>
+    </message>
+    <message>
+        <source>Margerite mit %1 Blättern</source>
+        <translation>Daisy with %1 Petals</translation>
+    </message>
+    <message>
+        <source>Kleeblatt</source>
+        <translation>Four-Leaf Clover</translation>
+    </message>
+    <message>
+        <source>Vierpass</source>
+        <translation>Quatrefoil</translation>
+    </message>
+    <message>
+        <source>Blatt mit Stiel</source>
+        <translation>Leaf with Stem</translation>
+    </message>
+    <message>
+        <source>Zweig</source>
+        <translation>Twig</translation>
+    </message>
+    <message>
+        <source>Sonne</source>
+        <translation>Sun</translation>
+    </message>
+    <message>
+        <source>Blüte</source>
+        <translation>Blossom</translation>
+    </message>
+    <message>
+        <source>Blütenstern</source>
+        <translation>Blossom Star</translation>
+    </message>
+    <message>
+        <source>Klecks %1</source>
+        <translation>Blob %1</translation>
+    </message>
+    <message>
+        <source>Zwei Halbkreise</source>
+        <translation>Two Semicircles</translation>
+    </message>
+    <message>
+        <source>Halbkreise versetzt</source>
+        <translation>Offset Semicircles</translation>
+    </message>
+    <message>
+        <source>Viertelkreise</source>
+        <translation>Quarter Circles</translation>
+    </message>
+    <message>
+        <source>Welle</source>
+        <translation>Wave</translation>
+    </message>
+    <message>
+        <source>Drei Wellen</source>
+        <translation>Three Waves</translation>
+    </message>
+    <message>
+        <source>Regenbogen</source>
+        <translation>Rainbow</translation>
+    </message>
+    <message>
+        <source>Kapsel schräg</source>
+        <translation>Diagonal Capsule</translation>
+    </message>
+    <message>
+        <source>Tropfen und Kreis</source>
+        <translation>Drop and Circle</translation>
+    </message>
+    <message>
+        <source>Quadrat und Kreis</source>
+        <translation>Square and Circle</translation>
+    </message>
+    <message>
+        <source>Treppe</source>
+        <translation>Stairs</translation>
+    </message>
+    <message>
+        <source>S-Form</source>
+        <translation>S Shape</translation>
+    </message>
+    <message>
+        <source>Fächer</source>
+        <translation>Fan</translation>
+    </message>
+    <message>
+        <source>Zickzackband</source>
+        <translation>Zigzag Band</translation>
+    </message>
+    <message>
+        <source>Drei Kreise</source>
+        <translation>Three Circles</translation>
+    </message>
+    <message>
+        <source>Punkteraster</source>
+        <translation>Dot Grid</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Plus</translation>
+    </message>
+    <message>
+        <source>Plus schmal</source>
+        <translation>Thin Plus</translation>
+    </message>
+    <message>
+        <source>Plus abgerundet</source>
+        <translation>Rounded Plus</translation>
+    </message>
+    <message>
+        <source>Kreuz schräg</source>
+        <translation>X Cross</translation>
+    </message>
+    <message>
+        <source>Kreuz schräg, abgerundet</source>
+        <translation>Rounded X Cross</translation>
+    </message>
+    <message>
+        <source>Schweizerkreuz</source>
+        <translation>Swiss Cross</translation>
+    </message>
+    <message>
+        <source>Tatzenkreuz</source>
+        <translation>Cross Pattée</translation>
+    </message>
+    <message>
+        <source>Lateinisches Kreuz</source>
+        <translation>Latin Cross</translation>
+    </message>
+    <message>
+        <source>Plus als Umriss</source>
+        <translation>Plus Outline</translation>
+    </message>
+    <message>
+        <source>Quadrat als Umriss</source>
+        <translation>Square Outline</translation>
+    </message>
+    <message>
+        <source>Abgerundetes Quadrat als Umriss</source>
+        <translation>Rounded Square Outline</translation>
+    </message>
+    <message>
+        <source>Kreis als Umriss</source>
+        <translation>Circle Outline</translation>
+    </message>
+    <message>
+        <source>Dreieck als Umriss</source>
+        <translation>Triangle Outline</translation>
+    </message>
+    <message>
+        <source>Sechseck als Umriss</source>
+        <translation>Hexagon Outline</translation>
+    </message>
+    <message>
+        <source>Stern als Umriss</source>
+        <translation>Star Outline</translation>
+    </message>
+    <message>
+        <source>Herz als Umriss</source>
+        <translation>Heart Outline</translation>
+    </message>
+    <message>
+        <source>Doppelrahmen</source>
+        <translation>Double Frame</translation>
+    </message>
+    <message>
+        <source>Eckenrahmen</source>
+        <translation>Corner Frame</translation>
+    </message>
+    <message>
+        <source>Raute als Umriss</source>
+        <translation>Diamond Outline</translation>
+    </message>
+    <message>
+        <source>Oval als Umriss</source>
+        <translation>Oval Outline</translation>
+    </message>
+    <message>
+        <source>Bogen als Umriss</source>
+        <translation>Arch Outline</translation>
+    </message>
+    <message>
+        <source>Linien mit Pfeil</source>
+        <translation>Lines with Arrows</translation>
+    </message>
+    <message>
+        <source>Linienenden</source>
+        <translation>Line Ends</translation>
+    </message>
+    <message>
+        <source>Geschwungen und gewinkelt</source>
+        <translation>Curved and Angled</translation>
+    </message>
+    <message>
+        <source>Kurz gestrichelt</source>
+        <translation>Short Dashes</translation>
+    </message>
+    <message>
+        <source>Lang gestrichelt</source>
+        <translation>Long Dashes</translation>
+    </message>
+    <message>
+        <source>Strichpunkt</source>
+        <translation>Dash Dot</translation>
+    </message>
+    <message>
+        <source>Strich-Punkt-Punkt</source>
+        <translation>Dash Dot Dot</translation>
+    </message>
+    <message>
+        <source>Fein gepunktet</source>
+        <translation>Fine Dots</translation>
+    </message>
+    <message>
+        <source>Dicke Linie</source>
+        <translation>Thick Line</translation>
+    </message>
+    <message>
+        <source>Haarlinie</source>
+        <translation>Hairline</translation>
+    </message>
+    <message>
+        <source>Doppellinie gestrichelt</source>
+        <translation>Dashed Double Line</translation>
+    </message>
+    <message>
+        <source>Linie mit offenem Pfeil</source>
+        <translation>Line with Open Arrow</translation>
+    </message>
+    <message>
+        <source>Linie mit zwei offenen Pfeilen</source>
+        <translation>Line with Two Open Arrows</translation>
+    </message>
+    <message>
+        <source>Linie mit schlanker Spitze</source>
+        <translation>Line with Slim Head</translation>
+    </message>
+    <message>
+        <source>Linie mit Widerhaken</source>
+        <translation>Line with Barbed Head</translation>
+    </message>
+    <message>
+        <source>Linie mit Doppelspitze</source>
+        <translation>Line with Double Head</translation>
+    </message>
+    <message>
+        <source>Linie mit halber Spitze</source>
+        <translation>Line with Half Head</translation>
+    </message>
+    <message>
+        <source>Linie mit offenem Dreieck</source>
+        <translation>Line with Open Triangle</translation>
+    </message>
+    <message>
+        <source>Gestrichelter Pfeil</source>
+        <translation>Dashed Arrow</translation>
+    </message>
+    <message>
+        <source>Gepunkteter Pfeil</source>
+        <translation>Dotted Arrow</translation>
+    </message>
+    <message>
+        <source>Dicker Pfeil</source>
+        <translation>Thick Arrow</translation>
+    </message>
+    <message>
+        <source>Linie mit Punkten</source>
+        <translation>Line with Dots</translation>
+    </message>
+    <message>
+        <source>Linie mit Ringen</source>
+        <translation>Line with Rings</translation>
+    </message>
+    <message>
+        <source>Linie mit Quadraten</source>
+        <translation>Line with Squares</translation>
+    </message>
+    <message>
+        <source>Linie mit offenen Quadraten</source>
+        <translation>Line with Open Squares</translation>
+    </message>
+    <message>
+        <source>Linie mit Rauten</source>
+        <translation>Line with Diamonds</translation>
+    </message>
+    <message>
+        <source>Linie mit offenen Rauten</source>
+        <translation>Line with Open Diamonds</translation>
+    </message>
+    <message>
+        <source>Masslinie</source>
+        <translation>Dimension Line</translation>
+    </message>
+    <message>
+        <source>Linie mit kleinen Punkten</source>
+        <translation>Line with Small Dots</translation>
+    </message>
+    <message>
+        <source>Punkt und Pfeil</source>
+        <translation>Dot to Arrow</translation>
+    </message>
+    <message>
+        <source>Ring und Pfeil</source>
+        <translation>Ring to Arrow</translation>
+    </message>
+    <message>
+        <source>Quadrat und Pfeil</source>
+        <translation>Square to Arrow</translation>
+    </message>
+    <message>
+        <source>Strich und Pfeil</source>
+        <translation>Bar to Arrow</translation>
+    </message>
+    <message>
+        <source>Geschwungener Pfeil</source>
+        <translation>Curved Arrow</translation>
+    </message>
+    <message>
+        <source>Bogenlinie</source>
+        <translation>Arc Line</translation>
+    </message>
+    <message>
+        <source>Bogenpfeil</source>
+        <translation>Arc Arrow</translation>
+    </message>
+    <message>
+        <source>Bogen mit zwei Pfeilen</source>
+        <translation>Arc with Two Arrows</translation>
+    </message>
+    <message>
+        <source>Stufenpfeil</source>
+        <translation>Step Arrow</translation>
+    </message>
+    <message>
+        <source>Zickzacklinie</source>
+        <translation>Zigzag Line</translation>
+    </message>
+    <message>
+        <source>Schleifenpfeil</source>
+        <translation>Loop Arrow</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Dreieck</source>
+        <translation>Triangle Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Raute</source>
+        <translation>Diamond Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Fünfeck</source>
+        <translation>Pentagon Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Achteck</source>
+        <translation>Octagon Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kapsel</source>
+        <translation>Capsule Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Halbkreis</source>
+        <translation>Semicircle Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Viertelkreis</source>
+        <translation>Quarter Circle Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Tropfen</source>
+        <translation>Drop Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Wolke</source>
+        <translation>Cloud Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sprechblase</source>
+        <translation>Speech Bubble Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Explosion</source>
+        <translation>Burst Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Siegel</source>
+        <translation>Seal Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Funkeln</source>
+        <translation>Sparkle Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Pfeil</source>
+        <translation>Arrow Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Wappen</source>
+        <translation>Shield Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Ticket</source>
+        <translation>Ticket Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen mit Fasen</source>
+        <translation>Chamfered Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Plus</source>
+        <translation>Plus Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blatt</source>
+        <translation>Leaf Photo Frame</translation>
+    </message>
+    <message>
+        <source>Papier</source>
+        <translation>Paper</translation>
+    </message>
+    <message>
+        <source>Film und Foto</source>
+        <translation>Film and Photo</translation>
+    </message>
+    <message>
+        <source>Loch</source>
+        <translation>Hole</translation>
+    </message>
+    <message>
+        <source>Filmstreifen hoch</source>
+        <translation>Vertical Film Strip</translation>
+    </message>
+    <message>
+        <source>Negativ</source>
+        <translation>Negative</translation>
+    </message>
+    <message>
+        <source>Dia</source>
+        <translation>Slide</translation>
+    </message>
+    <message>
+        <source>Fotostreifen</source>
+        <translation>Photo Booth Strip</translation>
+    </message>
+    <message>
+        <source>Abzug mit weissem Rand</source>
+        <translation>Print with White Border</translation>
+    </message>
+    <message>
+        <source>Foto mit Fotoecken</source>
+        <translation>Photo with Photo Corners</translation>
+    </message>
+    <message>
+        <source>Fotoecke</source>
+        <translation>Photo Corner</translation>
+    </message>
+    <message>
+        <source>Briefmarke</source>
+        <translation>Postage Stamp</translation>
+    </message>
+    <message>
+        <source>Sofortbild quer</source>
+        <translation>Landscape Instant Photo</translation>
+    </message>
+    <message>
+        <source>Sofortbilder gestapelt</source>
+        <translation>Stacked Instant Photos</translation>
+    </message>
+    <message>
+        <source>Sofortbild</source>
+        <translation>Instant Photo</translation>
+    </message>
+    <message>
+        <source>Bild</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <source>Geräte</source>
+        <translation>Devices</translation>
+    </message>
+    <message>
+        <source>Handy mit Taste</source>
+        <translation>Phone with Button</translation>
+    </message>
+    <message>
+        <source>Handy</source>
+        <translation>Phone</translation>
+    </message>
+    <message>
+        <source>Taste</source>
+        <translation>Button</translation>
+    </message>
+    <message>
+        <source>Gehäuse</source>
+        <translation>Body</translation>
+    </message>
+    <message>
+        <source>Bildschirm</source>
+        <translation>Screen</translation>
+    </message>
+    <message>
+        <source>Lautsprecher</source>
+        <translation>Speaker</translation>
+    </message>
+    <message>
+        <source>Kamera</source>
+        <translation>Camera</translation>
+    </message>
+    <message>
+        <source>Handy quer</source>
+        <translation>Phone in Landscape</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <source>Tablet quer</source>
+        <translation>Tablet in Landscape</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Laptop</translation>
+    </message>
+    <message>
+        <source>Deckel</source>
+        <translation>Lid</translation>
+    </message>
+    <message>
+        <source>Unterteil</source>
+        <translation>Base</translation>
+    </message>
+    <message>
+        <source>Griffmulde</source>
+        <translation>Notch</translation>
+    </message>
+    <message>
+        <source>Fuss</source>
+        <translation>Stand</translation>
+    </message>
+    <message>
+        <source>Bildschirm mit Kinn</source>
+        <translation>All-in-One Monitor</translation>
+    </message>
+    <message>
+        <source>Uhr rund</source>
+        <translation>Round Watch</translation>
+    </message>
+    <message>
+        <source>Uhr</source>
+        <translation>Watch</translation>
+    </message>
+    <message>
+        <source>Armband</source>
+        <translation>Strap</translation>
+    </message>
+    <message>
+        <source>Krone</source>
+        <translation>Crown</translation>
+    </message>
+    <message>
+        <source>Zifferblatt</source>
+        <translation>Watch Face</translation>
+    </message>
+    <message>
+        <source>Browserfenster</source>
+        <translation>Browser Window</translation>
+    </message>
+    <message>
+        <source>Fenster</source>
+        <translation>Window</translation>
+    </message>
+    <message>
+        <source>Knopf</source>
+        <translation>Button</translation>
+    </message>
+    <message>
+        <source>Adresszeile</source>
+        <translation>Address Bar</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Page</translation>
+    </message>
+    <message>
+        <source>Fernseher</source>
+        <translation>TV</translation>
+    </message>
+    <message>
+        <source>Papier gerissen</source>
+        <translation>Torn Paper</translation>
+    </message>
+    <message>
+        <source>Foto mit gerissenen Kanten</source>
+        <translation>Photo with Torn Edges</translation>
+    </message>
+    <message>
+        <source>Papierstreifen</source>
+        <translation>Paper Strip</translation>
+    </message>
+    <message>
+        <source>Foto mit Klebeband</source>
+        <translation>Taped Photo</translation>
+    </message>
+    <message>
+        <source>Abzug</source>
+        <translation>Print</translation>
+    </message>
+    <message>
+        <source>Klebeband</source>
+        <translation>Tape</translation>
+    </message>
+    <message>
+        <source>Foto mit Klebestreifen oben</source>
+        <translation>Photo Taped at the Top</translation>
+    </message>
+    <message>
+        <source>Foto mit gewellter Ecke</source>
+        <translation>Photo with Curled Corner</translation>
+    </message>
+    <message>
+        <source>Ecke</source>
+        <translation>Corner</translation>
+    </message>
+    <message>
+        <source>Foto mit Eselsohr</source>
+        <translation>Photo with Dog-Ear</translation>
+    </message>
+    <message>
+        <source>Notizzettel mit Nadel</source>
+        <translation>Note with Pin</translation>
+    </message>
+    <message>
+        <source>Zettel</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <source>Nadel</source>
+        <translation>Pin</translation>
+    </message>
+    <message>
+        <source>Papierstapel</source>
+        <translation>Paper Stack</translation>
+    </message>
+    <message>
+        <source>Foto mit Büttenrand</source>
+        <translation>Photo with Deckled Edge</translation>
+    </message>
+    <message>
+        <source>Blumen</source>
+        <translation>Flowers</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 5 Blättern</source>
+        <translation>Five-Petal Flower Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 6 Blättern</source>
+        <translation>Six-Petal Flower Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blume mit 8 Blättern</source>
+        <translation>Eight-Petal Flower Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blüte</source>
+        <translation>Blossom Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Bogenkreis</source>
+        <translation>Scalloped Circle Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kleeblatt</source>
+        <translation>Clover Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Vierpass</source>
+        <translation>Quatrefoil Photo Frame</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Blütenstern</source>
+        <translation>Blossom Star Photo Frame</translation>
+    </message>
+    <message>
+        <source>Farbkleckse</source>
+        <translation>Paint Splashes</translation>
+    </message>
+    <message>
+        <source>Farbklecks %1</source>
+        <translation>Paint Splash %1</translation>
+    </message>
+    <message>
+        <source>Farbklecks</source>
+        <translation>Paint Splash</translation>
+    </message>
+    <message>
+        <source>Klecks</source>
+        <translation>Blob</translation>
+    </message>
+    <message>
+        <source>Punkt</source>
+        <translation>Dot</translation>
+    </message>
+    <message>
+        <source>Retro</source>
+        <translation>Retro</translation>
+    </message>
+    <message>
+        <source>Ovaler Zierrahmen</source>
+        <translation>Ornate Oval Frame</translation>
+    </message>
+    <message>
+        <source>Perlen</source>
+        <translation>Beads</translation>
+    </message>
+    <message>
+        <source>Zierrahmen mit Bögen</source>
+        <translation>Scalloped Ornate Frame</translation>
+    </message>
+    <message>
+        <source>Art-déco-Rahmen</source>
+        <translation>Art Deco Frame</translation>
+    </message>
+    <message>
+        <source>Doppelrahmen mit Ecken</source>
+        <translation>Double Frame with Corners</translation>
+    </message>
+    <message>
+        <source>Kartusche</source>
+        <translation>Cartouche</translation>
+    </message>
+    <message>
+        <source>Fensterbogen</source>
+        <translation>Arched Window</translation>
+    </message>
+    <message>
+        <source>Kreis mit Punktekranz</source>
+        <translation>Circle with Dot Border</translation>
+    </message>
+    <message>
+        <source>Punkte</source>
+        <translation>Dots</translation>
+    </message>
+    <message>
+        <source>Vintage-Etikett</source>
+        <translation>Vintage Label</translation>
+    </message>
+    <message>
+        <source>Kreis mit Strahlen</source>
+        <translation>Circle with Rays</translation>
+    </message>
+    <message>
+        <source>Kreis mit Wellenrand</source>
+        <translation>Circle with Wavy Edge</translation>
+    </message>
+    <message>
+        <source>Buchstaben</source>
+        <translation>Letters</translation>
+    </message>
+    <message>
+        <source>Zahlen</source>
+        <translation>Numbers</translation>
+    </message>
+    <message>
+        <source>Buchstabe %1</source>
+        <translation>Letter %1</translation>
+    </message>
+    <message>
+        <source>Ziffer %1</source>
+        <translation>Digit %1</translation>
+    </message>
+    <message>
+        <source>Raster: 2 und 3 Felder</source>
+        <translation>Grid: 2 and 3 Cells</translation>
+    </message>
+    <message>
+        <source>Raster: %1 Felder</source>
+        <translation>Grid: %1 Cells</translation>
+    </message>
+    <message>
+        <source>Raster: 7 und 8 Felder</source>
+        <translation>Grid: 7 and 8 Cells</translation>
+    </message>
+    <message>
+        <source>Raster: 9 und mehr Felder</source>
+        <translation>Grid: 9 or More Cells</translation>
+    </message>
+    <message>
+        <source>Raster: %1 Felder, Variante %2</source>
+        <translation>Grid: %1 Cells, Variant %2</translation>
+    </message>
+    <message>
+        <source>Logos und Social Media</source>
+        <translation>Logos and Social Media</translation>
+    </message>
+    <message>
+        <source>Smileys</source>
+        <translation>Smileys</translation>
+    </message>
+    <message>
+        <source>Herzen und Gefühle</source>
+        <translation>Hearts and Feelings</translation>
+    </message>
+    <message>
+        <source>Menschen und Gesten</source>
+        <translation>People and Gestures</translation>
+    </message>
+    <message>
+        <source>Tiere</source>
+        <translation>Animals</translation>
+    </message>
+    <message>
+        <source>Natur und Pflanzen</source>
+        <translation>Nature and Plants</translation>
+    </message>
+    <message>
+        <source>Wetter und Himmel</source>
+        <translation>Weather and Sky</translation>
+    </message>
+    <message>
+        <source>Essen</source>
+        <translation>Food</translation>
+    </message>
+    <message>
+        <source>Getränke und Geschirr</source>
+        <translation>Drinks and Tableware</translation>
+    </message>
+    <message>
+        <source>Feste und Feiern</source>
+        <translation>Holidays and Celebrations</translation>
+    </message>
+    <message>
+        <source>Weihnachten und Winter</source>
+        <translation>Christmas and Winter</translation>
+    </message>
+    <message>
+        <source>Ostern und Frühling</source>
+        <translation>Easter and Spring</translation>
+    </message>
+    <message>
+        <source>Fasnacht und Party</source>
+        <translation>Carnival and Party</translation>
+    </message>
+    <message>
+        <source>Schweiz und 1. August</source>
+        <translation>Switzerland and Swiss National Day</translation>
+    </message>
+    <message>
+        <source>Schule und Lernen</source>
+        <translation>School and Learning</translation>
+    </message>
+    <message>
+        <source>Sport und Spiel</source>
+        <translation>Sports and Games</translation>
+    </message>
+    <message>
+        <source>Reisen und Orte</source>
+        <translation>Travel and Places</translation>
+    </message>
+    <message>
+        <source>Fahrzeuge und Verkehr</source>
+        <translation>Vehicles and Traffic</translation>
+    </message>
+    <message>
+        <source>Musik und Kunst</source>
+        <translation>Music and Art</translation>
+    </message>
+    <message>
+        <source>Büro und Geld</source>
+        <translation>Office and Money</translation>
+    </message>
+    <message>
+        <source>Technik und Werkzeug</source>
+        <translation>Technology and Tools</translation>
+    </message>
+    <message>
+        <source>Haushalt und Kleidung</source>
+        <translation>Household and Clothing</translation>
+    </message>
+    <message>
+        <source>Gesundheit und Notfall</source>
+        <translation>Health and Emergency</translation>
+    </message>
+    <message>
+        <source>Symbole und Zeichen</source>
+        <translation>Symbols and Signs</translation>
+    </message>
+    <message>
+        <source>Flaggen</source>
+        <translation>Flags</translation>
+    </message>
+    <message>
+        <source>Farben der Grafik</source>
+        <translation>Graphic Colors</translation>
+    </message>
+    <message>
+        <source>Eine Farbe anklicken und ersetzen.</source>
+        <translation>Click a color and replace it.</translation>
+    </message>
+    <message>
+        <source>%1 ersetzen</source>
+        <translation>Replace %1</translation>
+    </message>
+    <message>
+        <source>Neue Farbe</source>
+        <translation>New color</translation>
+    </message>
+    <message>
+        <source>Farben ändern</source>
+        <translation>Change Colors</translation>
+    </message>
+    <message>
+        <source>Plastisch</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Flach</source>
+        <translation>Flat</translation>
+    </message>
+    <message>
+        <source>Gezeichnet</source>
+        <translation>Drawn</translation>
+    </message>
+    <message>
+        <source>Die Farben der Grafik einzeln ersetzen</source>
+        <translation>Replace the graphic’s colors one by one</translation>
+    </message>
+    <message>
+        <source>Flyer in zwei Händen</source>
+        <translation>Flyer in Two Hands</translation>
+    </message>
+    <message>
+        <source>Flyer vor heller Wand</source>
+        <translation>Flyer against a Light Wall</translation>
+    </message>
+    <message>
+        <source>Visitenkarte zwischen den Fingern</source>
+        <translation>Business Card between Fingers</translation>
+    </message>
+    <message>
+        <source>Flyer auf dem Schreibtisch</source>
+        <translation>Flyer on a Desk</translation>
+    </message>
+    <message>
+        <source>A4-Blatt auf Marmor</source>
+        <translation>A4 Sheet on Marble</translation>
+    </message>
+    <message>
+        <source>Flyer-Stapel</source>
+        <translation>Stack of Flyers</translation>
+    </message>
+    <message>
+        <source>Flyer in der Altstadt</source>
+        <translation>Flyer in the Old Town</translation>
+    </message>
+    <message>
+        <source>Postkarte im Café</source>
+        <translation>Postcard in a Café</translation>
+    </message>
+    <message>
+        <source>Postkarte auf Leinen</source>
+        <translation>Postcard on Linen</translation>
+    </message>
+    <message>
+        <source>Visitenkarten vorne und hinten</source>
+        <translation>Business Cards Front and Back</translation>
+    </message>
+    <message>
+        <source>Visitenkarten-Stapel</source>
+        <translation>Stack of Business Cards</translation>
+    </message>
+    <message>
+        <source>Visitenkarte hochkant</source>
+        <translation>Portrait Business Card</translation>
+    </message>
+    <message>
+        <source>Grusskarte auf dem Tisch</source>
+        <translation>Greeting Card on a Table</translation>
+    </message>
+    <message>
+        <source>Einladung mit Umschlag</source>
+        <translation>Invitation with Envelope</translation>
+    </message>
+    <message>
+        <source>Buch auf dem Tisch</source>
+        <translation>Book on a Table</translation>
+    </message>
+    <message>
+        <source>Buch im Regal</source>
+        <translation>Book on a Shelf</translation>
+    </message>
+    <message>
+        <source>Magazin in Händen</source>
+        <translation>Magazine in Hands</translation>
+    </message>
+    <message>
+        <source>Broschüre auf dem Schreibtisch</source>
+        <translation>Brochure on a Desk</translation>
+    </message>
+    <message>
+        <source>Notizbuch</source>
+        <translation>Notebook</translation>
+    </message>
+    <message>
+        <source>Speisekarte im Restaurant</source>
+        <translation>Menu in a Restaurant</translation>
+    </message>
+    <message>
+        <source>Briefpapier und Umschlag</source>
+        <translation>Letterhead and Envelope</translation>
+    </message>
+    <message>
+        <source>Wandkalender</source>
+        <translation>Wall Calendar</translation>
+    </message>
+    <message>
+        <source>Flyer an der Pinnwand</source>
+        <translation>Flyer on a Pinboard</translation>
+    </message>
+    <message>
+        <source>Runder Aufkleber auf dem Laptop</source>
+        <translation>Round Sticker on a Laptop</translation>
+    </message>
+    <message>
+        <source>Aufkleber mit gelöster Ecke</source>
+        <translation>Sticker with Peeling Corner</translation>
+    </message>
+    <message>
+        <source>Eintrittskarte</source>
+        <translation>Event Ticket</translation>
+    </message>
+    <message>
+        <source>Laptop im Homeoffice</source>
+        <translation>Laptop in a Home Office</translation>
+    </message>
+    <message>
+        <source>Laptop im Café</source>
+        <translation>Laptop in a Café</translation>
+    </message>
+    <message>
+        <source>Laptop von vorne</source>
+        <translation>Laptop Front View</translation>
+    </message>
+    <message>
+        <source>Smartphone in der Stadt</source>
+        <translation>Smartphone in the City</translation>
+    </message>
+    <message>
+        <source>Smartphone auf dem Sofa</source>
+        <translation>Smartphone on the Sofa</translation>
+    </message>
+    <message>
+        <source>Smartphone auf dem Schreibtisch</source>
+        <translation>Smartphone on a Desk</translation>
+    </message>
+    <message>
+        <source>Smartphone mit Daumen</source>
+        <translation>Smartphone with Thumb</translation>
+    </message>
+    <message>
+        <source>Smartphone quer</source>
+        <translation>Smartphone in Landscape</translation>
+    </message>
+    <message>
+        <source>Tablet in Händen</source>
+        <translation>Tablet in Hands</translation>
+    </message>
+    <message>
+        <source>Tablet auf dem Schreibtisch</source>
+        <translation>Tablet on a Desk</translation>
+    </message>
+    <message>
+        <source>Tablet in der Küche</source>
+        <translation>Tablet in the Kitchen</translation>
+    </message>
+    <message>
+        <source>Monitor am Arbeitsplatz</source>
+        <translation>Monitor at the Workplace</translation>
+    </message>
+    <message>
+        <source>Monitor von vorne</source>
+        <translation>Monitor Front View</translation>
+    </message>
+    <message>
+        <source>Fernseher im Wohnzimmer</source>
+        <translation>TV in the Living Room</translation>
+    </message>
+    <message>
+        <source>Smartwatch</source>
+        <translation>Smartwatch</translation>
+    </message>
+    <message>
+        <source>Zwei Smartphones</source>
+        <translation>Two Smartphones</translation>
+    </message>
+    <message>
+        <source>Laptop und Smartphone</source>
+        <translation>Laptop and Smartphone</translation>
+    </message>
+    <message>
+        <source>T-Shirt weiss, flach gelegt</source>
+        <translation>White T-Shirt, Flat Lay</translation>
+    </message>
+    <message>
+        <source>T-Shirt am Bügel</source>
+        <translation>T-Shirt on a Hanger</translation>
+    </message>
+    <message>
+        <source>T-Shirt schwarz</source>
+        <translation>Black T-Shirt</translation>
+    </message>
+    <message>
+        <source>Kapuzenpullover</source>
+        <translation>Hoodie</translation>
+    </message>
+    <message>
+        <source>T-Shirt getragen</source>
+        <translation>T-Shirt Worn</translation>
+    </message>
+    <message>
+        <source>Stofftasche am Haken</source>
+        <translation>Tote Bag on a Hook</translation>
+    </message>
+    <message>
+        <source>Stofftasche über der Schulter</source>
+        <translation>Tote Bag over the Shoulder</translation>
+    </message>
+    <message>
+        <source>Stofftasche flach gelegt</source>
+        <translation>Tote Bag, Flat Lay</translation>
+    </message>
+    <message>
+        <source>Papiertragetasche</source>
+        <translation>Paper Shopping Bag</translation>
+    </message>
+    <message>
+        <source>Einkaufstasche in der Hand</source>
+        <translation>Shopping Bag in Hand</translation>
+    </message>
+    <message>
+        <source>Schürze</source>
+        <translation>Apron</translation>
+    </message>
+    <message>
+        <source>Sweatshirt flach gelegt</source>
+        <translation>Sweatshirt, Flat Lay</translation>
+    </message>
+    <message>
+        <source>Tasse auf dem Tisch</source>
+        <translation>Mug on a Table</translation>
+    </message>
+    <message>
+        <source>Tasse in Händen</source>
+        <translation>Mug in Hands</translation>
+    </message>
+    <message>
+        <source>Honigglas</source>
+        <translation>Honey Jar</translation>
+    </message>
+    <message>
+        <source>Weinflasche</source>
+        <translation>Wine Bottle</translation>
+    </message>
+    <message>
+        <source>Kosmetikflasche</source>
+        <translation>Cosmetic Bottle</translation>
+    </message>
+    <message>
+        <source>Getränkedose</source>
+        <translation>Beverage Can</translation>
+    </message>
+    <message>
+        <source>Kaffeebeutel</source>
+        <translation>Coffee Pouch</translation>
+    </message>
+    <message>
+        <source>Versandkarton</source>
+        <translation>Shipping Box</translation>
+    </message>
+    <message>
+        <source>Produktschachtel</source>
+        <translation>Product Box</translation>
+    </message>
+    <message>
+        <source>Pizzaschachtel</source>
+        <translation>Pizza Box</translation>
+    </message>
+    <message>
+        <source>Kerzenglas</source>
+        <translation>Candle Jar</translation>
+    </message>
+    <message>
+        <source>Geschenkschachtel</source>
+        <translation>Gift Box</translation>
+    </message>
+    <message>
+        <source>Etikett auf dem Deckel</source>
+        <translation>Label on a Lid</translation>
+    </message>
+    <message>
+        <source>Kaffeebecher zum Mitnehmen</source>
+        <translation>Takeaway Coffee Cup</translation>
+    </message>
+    <message>
+        <source>Kosmetiktube</source>
+        <translation>Cosmetic Tube</translation>
+    </message>
+    <message>
+        <source>Plakat im Rahmen</source>
+        <translation>Framed Poster</translation>
+    </message>
+    <message>
+        <source>Plakat mit Klebeband</source>
+        <translation>Taped Poster</translation>
+    </message>
+    <message>
+        <source>Plakat an der Backsteinmauer</source>
+        <translation>Poster on a Brick Wall</translation>
+    </message>
+    <message>
+        <source>Bild über dem Sofa</source>
+        <translation>Picture above the Sofa</translation>
+    </message>
+    <message>
+        <source>Bilderrahmen auf dem Schreibtisch</source>
+        <translation>Picture Frame on a Desk</translation>
+    </message>
+    <message>
+        <source>Angelehnter Rahmen</source>
+        <translation>Leaning Frame</translation>
+    </message>
+    <message>
+        <source>Leinwand</source>
+        <translation>Canvas Print</translation>
+    </message>
+    <message>
+        <source>Drei Rahmen</source>
+        <translation>Three Frames</translation>
+    </message>
+    <message>
+        <source>Plakatwand</source>
+        <translation>Billboard</translation>
+    </message>
+    <message>
+        <source>Leuchtplakat an der Haltestelle</source>
+        <translation>Backlit Poster at a Bus Stop</translation>
+    </message>
+    <message>
+        <source>Plakat im Schaufenster</source>
+        <translation>Poster in a Shop Window</translation>
+    </message>
+    <message>
+        <source>Roll-up-Banner</source>
+        <translation>Roll-Up Banner</translation>
+    </message>
+    <message>
+        <source>Kundenstopper</source>
+        <translation>Sidewalk Sign</translation>
+    </message>
+    <message>
+        <source>Türschild</source>
+        <translation>Door Sign</translation>
+    </message>
+    <message>
+        <source>Quadratischer Rahmen</source>
+        <translation>Square Frame</translation>
+    </message>
+    <message>
+        <source>Plakat mit Holzleisten</source>
+        <translation>Poster with Wooden Hanger</translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation>Print</translation>
+    </message>
+    <message>
+        <source>Kleidung und Taschen</source>
+        <translation>Clothing and Bags</translation>
+    </message>
+    <message>
+        <source>Verpackung</source>
+        <translation>Packaging</translation>
+    </message>
+    <message>
+        <source>Wand und Rahmen</source>
+        <translation>Wall and Frames</translation>
+    </message>
+    <message>
+        <source>Mockup: %1</source>
+        <translation>Mockup: %1</translation>
+    </message>
+    <message>
+        <source>Die Mockup-Fotos fehlen (Datei mockups.tgm). Installieren Sie TANGENTA neu, um sie zu erhalten.</source>
+        <translation>The mockup photos are missing (file mockups.tgm). Reinstall TANGENTA to get them.</translation>
+    </message>
+    <message>
+        <source>Mockup einfügen</source>
+        <translation>Insert Mockup</translation>
+    </message>
+    <message>
+        <source>Mockup</source>
+        <translation>Mockup</translation>
+    </message>
+    <message>
+        <source>Mockup auf einer neuen Seite: es zeigt Seite %1 und ändert sich mit ihr.</source>
+        <translation>Mockup on a new page: it shows page %1 and changes with it.</translation>
+    </message>
+    <message>
+        <source>Mockup auf einer neuen Seite: es zeigt die gewählten Objekte und ändert sich mit ihnen.</source>
+        <translation>Mockup on a new page: it shows the selected objects and changes with them.</translation>
+    </message>
+    <message>
+        <source>Mockup eingefügt; es ändert sich mit dem Design.</source>
+        <translation>Mockup inserted; it changes with the design.</translation>
+    </message>
+    <message>
+        <source>Foto des Mockups gewechselt.</source>
+        <translation>Mockup photo changed.</translation>
+    </message>
+    <message>
+        <source>Foto des Mockups wechseln</source>
+        <translation>Change Mockup Photo</translation>
+    </message>
+    <message>
+        <source>In Bild umwandeln</source>
+        <translation>Convert to Image</translation>
+    </message>
+    <message>
+        <source>Mockup zeigt Seite</source>
+        <translation>Mockup Shows Page</translation>
+    </message>
+    <message>
+        <source>Alle Mockups</source>
+        <translation>All Mockups</translation>
+    </message>
+    <message>
+        <source>Mockups suchen</source>
+        <translation>Search mockups</translation>
+    </message>
+    <message>
+        <source>Das Mockup zeigt:</source>
+        <translation>The mockup shows:</translation>
+    </message>
+    <message numerus="yes">
+        <source>Die gewählten Objekte (%n)</source>
+        <translation>
+            <numerusform>The selected object (%n)</numerusform>
+            <numerusform>The selected objects (%n)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>Page %1: %2</translation>
+    </message>
+    <message>
+        <source>Auf eine neue Seite nach der aktuellen (in der Grösse des Fotos)</source>
+        <translation>On a new page after the current one (in the size of the photo)</translation>
+    </message>
+    <message>
+        <source>Wechseln</source>
+        <translation>Change</translation>
+    </message>
+    <message>
+        <source>Einfügen</source>
+        <translation>Insert</translation>
+    </message>
+    <message>
+        <source>Hier steht Ihr Text. Ein Doppelklick wählt ihn aus, dann einfach lostippen.</source>
+        <translation>Your text goes here. Double-click to select it, then just start typing.</translation>
+    </message>
+    <message>
+        <source>Schrift, Grösse und Farbe ändern Sie oben in der Kontextleiste.</source>
+        <translation>Change font, size and color in the context bar at the top.</translation>
+    </message>
+    <message>
+        <source>Fotos ziehen Sie aus den Registern «Fotos» und «Bildersuche» auf die grauen Felder.</source>
+        <translation>Drag photos from the “Photos” and “Image Search” tabs onto the grey areas.</translation>
+    </message>
+    <message>
+        <source>Titel</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Datum und Ort</source>
+        <translation>Date and Place</translation>
+    </message>
+    <message>
+        <source>1 Foto</source>
+        <translation>1 photo</translation>
+    </message>
+    <message>
+        <source>%1 Fotos</source>
+        <translation>%1 photos</translation>
+    </message>
+    <message>
+        <source>„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“</source>
+        <translation>“A good sentence sticks in the mind. Your quote goes here.”</translation>
+    </message>
+    <message>
+        <source>Quelle</source>
+        <translation>Source</translation>
+    </message>
+    <message>
+        <source>– Vorname Name</source>
+        <translation>– First Name Last Name</translation>
+    </message>
+    <message>
+        <source>Bildunterschrift</source>
+        <translation>Caption</translation>
+    </message>
+    <message>
+        <source>Bildunterschrift: was, wo und wann</source>
+        <translation>Caption: what, where and when</translation>
+    </message>
+    <message>
+        <source>Erster Punkt</source>
+        <translation>First point</translation>
+    </message>
+    <message>
+        <source>Zweiter Punkt</source>
+        <translation>Second point</translation>
+    </message>
+    <message>
+        <source>Dritter Punkt</source>
+        <translation>Third point</translation>
+    </message>
+    <message>
+        <source>Vierter Punkt</source>
+        <translation>Fourth point</translation>
+    </message>
+    <message>
+        <source>09.00	Begrüssung</source>
+        <translation>9:00 am	Welcome</translation>
+    </message>
+    <message>
+        <source>10.30	Vortrag</source>
+        <translation>10:30 am	Talk</translation>
+    </message>
+    <message>
+        <source>12.00	Mittagessen</source>
+        <translation>12:00 pm	Lunch</translation>
+    </message>
+    <message>
+        <source>14.00	Workshop</source>
+        <translation>2:00 pm	Workshop</translation>
+    </message>
+    <message>
+        <source>17.00	Apéro</source>
+        <translation>5:00 pm	Drinks</translation>
+    </message>
+    <message>
+        <source>Farbfläche</source>
+        <translation>Color Block</translation>
+    </message>
+    <message>
+        <source>Fotos Bilder Collage Raster</source>
+        <translation>photos images collage grid</translation>
+    </message>
+    <message>
+        <source>Foto Bild Text Titel Artikel</source>
+        <translation>photo image text title article</translation>
+    </message>
+    <message>
+        <source>Titel Schrift Spalten</source>
+        <translation>title font columns</translation>
+    </message>
+    <message>
+        <source>Farbe Fläche Band Hintergrund</source>
+        <translation>color block band background</translation>
+    </message>
+    <message>
+        <source>randlos Anschnitt</source>
+        <translation>full-bleed bleed borderless</translation>
+    </message>
+    <message>
+        <source>Layouts durchsuchen, z.B. «3 Fotos»</source>
+        <translation>Search layouts, e.g. “3 photos”</translation>
+    </message>
+    <message>
+        <source>Alle %1 Layouts «%2» zeigen</source>
+        <translation>Show all %1 layouts “%2”</translation>
+    </message>
+    <message>
+        <source>Ein Klick richtet die aktuelle Seite ein, Ziehen auf die Seite ebenso. Danach Fotos auf die grauen Felder ziehen und die Texte mit einem Doppelklick ändern.</source>
+        <translation>A click sets up the current page, and so does dragging onto the page. Then drag photos onto the grey areas and double-click the texts to change them.</translation>
+    </message>
+    <message>
+        <source>‹ Layouts</source>
+        <translation>‹ Layouts</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Layouts</source>
+        <translation>Back to the layout overview</translation>
+    </message>
+    <message>
+        <source>Layouts kommen zum Inhalt dazu.</source>
+        <translation>Layouts are added to the content.</translation>
+    </message>
+    <message>
+        <source>Layouts ersetzen den Inhalt der Seite.</source>
+        <translation>Layouts replace the page content.</translation>
+    </message>
+    <message>
+        <source>Wieder fragen</source>
+        <translation>Ask Again</translation>
+    </message>
+    <message>
+        <source>Kein Layout gefunden. Versuchen Sie zum Beispiel «Foto», «Titel», «Spalten» oder «randlos».</source>
+        <translation>No layout found. Try, for example, “photo”, “title”, “columns” or “full-bleed”.</translation>
+    </message>
+    <message>
+        <source>Kein Layout in «%1» passt zu «%2».</source>
+        <translation>No layout in “%1” matches “%2”.</translation>
+    </message>
+    <message>
+        <source>, randlos</source>
+        <translation>, full-bleed</translation>
+    </message>
+    <message>
+        <source>Klick richtet die Seite damit ein</source>
+        <translation>Click to set up the page with it</translation>
+    </message>
+    <message>
+        <source>‹ Vorlagen</source>
+        <translation>‹ Templates</translation>
+    </message>
+    <message>
+        <source>Zurück zur Liste der Vorlagen</source>
+        <translation>Back to the template list</translation>
+    </message>
+    <message>
+        <source>Seiten</source>
+        <translation>Pages</translation>
+    </message>
+    <message>
+        <source>Ähnliche Vorlagen</source>
+        <translation>Similar Templates</translation>
+    </message>
+    <message>
+        <source>Seite %1 von %2</source>
+        <translation>Page %1 of %2</translation>
+    </message>
+    <message>
+        <source>1 Seite</source>
+        <translation>1 page</translation>
+    </message>
+    <message>
+        <source>%1 Seiten</source>
+        <translation>%1 pages</translation>
+    </message>
+    <message>
+        <source>Seite %1 auf diese Seite anwenden</source>
+        <translation>Apply Page %1 to This Page</translation>
+    </message>
+    <message>
+        <source>Seite %1 als neue Seite einfügen</source>
+        <translation>Insert Page %1 as New Page</translation>
+    </message>
+    <message>
+        <source>Alle %1 Seiten einfügen</source>
+        <translation>Insert All %1 Pages</translation>
+    </message>
+    <message>
+        <source>Ersetzt die Objekte der aktuellen Seite durch diese Seite der Vorlage</source>
+        <translation>Replaces the objects of the current page with this template page</translation>
+    </message>
+    <message>
+        <source>Diese Seite der Vorlage nach der aktuellen Seite</source>
+        <translation>This template page after the current page</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Basics</translation>
+    </message>
+    <message>
+        <source>Nachverfolgen</source>
+        <translation>Tracking</translation>
+    </message>
+    <message>
+        <source>Berechnung</source>
+        <translation>Calculation</translation>
+    </message>
+    <message>
+        <source>Aufgaben</source>
+        <translation>Tasks</translation>
+    </message>
+    <message>
+        <source>Planen</source>
+        <translation>Planning</translation>
+    </message>
+    <message>
+        <source>Bildung</source>
+        <translation>Education</translation>
+    </message>
+    <message>
+        <source>Preise</source>
+        <translation>Pricing</translation>
+    </message>
+    <message>
+        <source>Spalte %1</source>
+        <translation>Column %1</translation>
+    </message>
+    <message>
+        <source>Kopfzeile und Linien</source>
+        <translation>Header and Lines</translation>
+    </message>
+    <message>
+        <source>Schlicht</source>
+        <translation>Plain</translation>
+    </message>
+    <message>
+        <source>Titel und Kopfzeile</source>
+        <translation>Title and Header</translation>
+    </message>
+    <message>
+        <source>Abgerundet</source>
+        <translation>Rounded</translation>
+    </message>
+    <message>
+        <source>Mit Rahmen</source>
+        <translation>With Border</translation>
+    </message>
+    <message>
+        <source>Bestandsliste</source>
+        <translation>Inventory</translation>
+    </message>
+    <message>
+        <source>Artikel</source>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Kategorie</source>
+        <translation>Category</translation>
+    </message>
+    <message>
+        <source>Bestand</source>
+        <translation>Stock</translation>
+    </message>
+    <message>
+        <source>Kabellose Maus</source>
+        <translation>Wireless Mouse</translation>
+    </message>
+    <message>
+        <source>Elektronik</source>
+        <translation>Electronics</translation>
+    </message>
+    <message>
+        <source>Notizbuch A5</source>
+        <translation>A5 Notebook</translation>
+    </message>
+    <message>
+        <source>Büro</source>
+        <translation>Office</translation>
+    </message>
+    <message>
+        <source>Kugelschreiber</source>
+        <translation>Ballpoint Pen</translation>
+    </message>
+    <message>
+        <source>Kopfhörer</source>
+        <translation>Headphones</translation>
+    </message>
+    <message>
+        <source>Kontaktliste</source>
+        <translation>Contact List</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Firma</source>
+        <translation>Company</translation>
+    </message>
+    <message>
+        <source>Telefon</source>
+        <translation>Phone</translation>
+    </message>
+    <message>
+        <source>E-Mail</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <source>Anna Meier</source>
+        <translation>Anna Meier</translation>
+    </message>
+    <message>
+        <source>Bäckerei Meier</source>
+        <translation>Meier Bakery</translation>
+    </message>
+    <message>
+        <source>Luca Rossi</source>
+        <translation>Luca Rossi</translation>
+    </message>
+    <message>
+        <source>Rossi Bau AG</source>
+        <translation>Rossi Construction Ltd</translation>
+    </message>
+    <message>
+        <source>Sarah Keller</source>
+        <translation>Sarah Keller</translation>
+    </message>
+    <message>
+        <source>Atelier Keller</source>
+        <translation>Keller Studio</translation>
+    </message>
+    <message>
+        <source>Marco Brunner</source>
+        <translation>Marco Brunner</translation>
+    </message>
+    <message>
+        <source>Brunner Garten</source>
+        <translation>Brunner Gardens</translation>
+    </message>
+    <message>
+        <source>Interessenten</source>
+        <translation>Leads</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Nächster Schritt</source>
+        <translation>Next Step</translation>
+    </message>
+    <message>
+        <source>Ingrid Schwab</source>
+        <translation>Ingrid Schwab</translation>
+    </message>
+    <message>
+        <source>Kreativwerk</source>
+        <translation>Creative Works</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Anrufen</source>
+        <translation>Call</translation>
+    </message>
+    <message>
+        <source>Samuel Lee</source>
+        <translation>Samuel Lee</translation>
+    </message>
+    <message>
+        <source>Impact GmbH</source>
+        <translation>Impact Ltd</translation>
+    </message>
+    <message>
+        <source>Angebot</source>
+        <translation>Proposal</translation>
+    </message>
+    <message>
+        <source>Offerte senden</source>
+        <translation>Send Quote</translation>
+    </message>
+    <message>
+        <source>Ernst Kröger</source>
+        <translation>Ernst Kröger</translation>
+    </message>
+    <message>
+        <source>Vivid Studio</source>
+        <translation>Vivid Studio</translation>
+    </message>
+    <message>
+        <source>Gewonnen</source>
+        <translation>Won</translation>
+    </message>
+    <message>
+        <source>Rechnung stellen</source>
+        <translation>Send Invoice</translation>
+    </message>
+    <message>
+        <source>Nora Frei</source>
+        <translation>Nora Frei</translation>
+    </message>
+    <message>
+        <source>Frei &amp; Partner</source>
+        <translation>Frei &amp; Partners</translation>
+    </message>
+    <message>
+        <source>Kontaktiert</source>
+        <translation>Contacted</translation>
+    </message>
+    <message>
+        <source>Termin vereinbaren</source>
+        <translation>Schedule Meeting</translation>
+    </message>
+    <message>
+        <source>Bestellungen</source>
+        <translation>Orders</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>No.</translation>
+    </message>
+    <message>
+        <source>Datum</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>Kunde</source>
+        <translation>Customer</translation>
+    </message>
+    <message>
+        <source>Betrag</source>
+        <translation>Amount</translation>
+    </message>
+    <message>
+        <source>Muster AG</source>
+        <translation>Sample Ltd</translation>
+    </message>
+    <message>
+        <source>Bezahlt</source>
+        <translation>Paid</translation>
+    </message>
+    <message>
+        <source>Beispiel GmbH</source>
+        <translation>Example Ltd</translation>
+    </message>
+    <message>
+        <source>Offen</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <source>Café Sonne</source>
+        <translation>Café Sunshine</translation>
+    </message>
+    <message>
+        <source>Überfällig</source>
+        <translation>Overdue</translation>
+    </message>
+    <message>
+        <source>Velo Huber</source>
+        <translation>Huber Bikes</translation>
+    </message>
+    <message>
+        <source>Mitgliederliste</source>
+        <translation>Member List</translation>
+    </message>
+    <message>
+        <source>Funktion</source>
+        <translation>Role</translation>
+    </message>
+    <message>
+        <source>Seit</source>
+        <translation>Since</translation>
+    </message>
+    <message>
+        <source>Beitrag</source>
+        <translation>Fee</translation>
+    </message>
+    <message>
+        <source>Ruth Gerber</source>
+        <translation>Ruth Gerber</translation>
+    </message>
+    <message>
+        <source>Präsidentin</source>
+        <translation>President</translation>
+    </message>
+    <message>
+        <source>Peter Wyss</source>
+        <translation>Peter Wyss</translation>
+    </message>
+    <message>
+        <source>Kassier</source>
+        <translation>Treasurer</translation>
+    </message>
+    <message>
+        <source>Lea Baumann</source>
+        <translation>Lea Baumann</translation>
+    </message>
+    <message>
+        <source>Aktuarin</source>
+        <translation>Secretary</translation>
+    </message>
+    <message>
+        <source>Jonas Frei</source>
+        <translation>Jonas Frei</translation>
+    </message>
+    <message>
+        <source>Mitglied</source>
+        <translation>Member</translation>
+    </message>
+    <message>
+        <source>Budget</source>
+        <translation>Budget</translation>
+    </message>
+    <message>
+        <source>Posten</source>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Lohn</source>
+        <translation>Salary</translation>
+    </message>
+    <message>
+        <source>Miete</source>
+        <translation>Rent</translation>
+    </message>
+    <message>
+        <source>Krankenkasse</source>
+        <translation>Health Insurance</translation>
+    </message>
+    <message>
+        <source>Lebensmittel</source>
+        <translation>Groceries</translation>
+    </message>
+    <message>
+        <source>Freizeit</source>
+        <translation>Leisure</translation>
+    </message>
+    <message>
+        <source>Übrig</source>
+        <translation>Remaining</translation>
+    </message>
+    <message>
+        <source>Kostentabelle</source>
+        <translation>Cost Table</translation>
+    </message>
+    <message>
+        <source>Beschreibung</source>
+        <translation>Description</translation>
+    </message>
+    <message>
+        <source>Reise</source>
+        <translation>Travel</translation>
+    </message>
+    <message>
+        <source>Zugbillett Bern</source>
+        <translation>Train Ticket to Bern</translation>
+    </message>
+    <message>
+        <source>Material</source>
+        <translation>Supplies</translation>
+    </message>
+    <message>
+        <source>Druckerpapier</source>
+        <translation>Printer Paper</translation>
+    </message>
+    <message>
+        <source>Verpflegung</source>
+        <translation>Meals</translation>
+    </message>
+    <message>
+        <source>Mittagessen Team</source>
+        <translation>Team Lunch</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Total</translation>
+    </message>
+    <message>
+        <source>Rechnungspositionen</source>
+        <translation>Invoice Items</translation>
+    </message>
+    <message>
+        <source>Pos.</source>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Menge</source>
+        <translation>Qty</translation>
+    </message>
+    <message>
+        <source>Preis</source>
+        <translation>Price</translation>
+    </message>
+    <message>
+        <source>Beratung (Stunden)</source>
+        <translation>Consulting (hours)</translation>
+    </message>
+    <message>
+        <source>Gestaltung Flyer</source>
+        <translation>Flyer Design</translation>
+    </message>
+    <message>
+        <source>Druck A5 (Stück)</source>
+        <translation>A5 Printing (pieces)</translation>
+    </message>
+    <message>
+        <source>MWST 8,1 %</source>
+        <translation>VAT 8.1%</translation>
+    </message>
+    <message>
+        <source>Sparplan</source>
+        <translation>Savings Plan</translation>
+    </message>
+    <message>
+        <source>Monat</source>
+        <translation>Month</translation>
+    </message>
+    <message>
+        <source>Einzahlung</source>
+        <translation>Deposit</translation>
+    </message>
+    <message>
+        <source>Stand</source>
+        <translation>Balance</translation>
+    </message>
+    <message>
+        <source>Januar</source>
+        <translation>January</translation>
+    </message>
+    <message>
+        <source>Februar</source>
+        <translation>February</translation>
+    </message>
+    <message>
+        <source>März</source>
+        <translation>March</translation>
+    </message>
+    <message>
+        <source>April</source>
+        <translation>April</translation>
+    </message>
+    <message>
+        <source>Spesenabrechnung</source>
+        <translation>Expense Report</translation>
+    </message>
+    <message>
+        <source>Zweck</source>
+        <translation>Purpose</translation>
+    </message>
+    <message>
+        <source>km</source>
+        <translation>km</translation>
+    </message>
+    <message>
+        <source>Kundenbesuch Wil</source>
+        <translation>Client Visit Wil</translation>
+    </message>
+    <message>
+        <source>Messe Zürich</source>
+        <translation>Trade Fair Zurich</translation>
+    </message>
+    <message>
+        <source>Lieferung Frauenfeld</source>
+        <translation>Delivery Frauenfeld</translation>
+    </message>
+    <message>
+        <source>Aufgaben-Tracker</source>
+        <translation>Task Tracker</translation>
+    </message>
+    <message>
+        <source>Aufgabe</source>
+        <translation>Task</translation>
+    </message>
+    <message>
+        <source>Zuständig</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <source>Fällig am</source>
+        <translation>Due Date</translation>
+    </message>
+    <message>
+        <source>Begrüssungsmail senden</source>
+        <translation>Send Welcome Email</translation>
+    </message>
+    <message>
+        <source>Anna</source>
+        <translation>Anna</translation>
+    </message>
+    <message>
+        <source>Erledigt</source>
+        <translation>Done</translation>
+    </message>
+    <message>
+        <source>Einrichtung abschliessen</source>
+        <translation>Finish Setup</translation>
+    </message>
+    <message>
+        <source>Luca</source>
+        <translation>Luca</translation>
+    </message>
+    <message>
+        <source>In Arbeit</source>
+        <translation>In Progress</translation>
+    </message>
+    <message>
+        <source>Anleitung schreiben</source>
+        <translation>Write Guide</translation>
+    </message>
+    <message>
+        <source>Sarah</source>
+        <translation>Sarah</translation>
+    </message>
+    <message>
+        <source>Checkliste</source>
+        <translation>Checklist</translation>
+    </message>
+    <message>
+        <source>Punkt</source>
+        <comment>Spalte der Checkliste</comment>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Catering</source>
+        <translation>Catering</translation>
+    </message>
+    <message>
+        <source>Musik und Technik</source>
+        <translation>Music and Sound</translation>
+    </message>
+    <message>
+        <source>Tische und Stühle</source>
+        <translation>Tables and Chairs</translation>
+    </message>
+    <message>
+        <source>Nicht begonnen</source>
+        <translation>Not Started</translation>
+    </message>
+    <message>
+        <source>Einladungen</source>
+        <translation>Invitations</translation>
+    </message>
+    <message>
+        <source>Projektplan</source>
+        <translation>Project Plan</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>Phase</translation>
+    </message>
+    <message>
+        <source>Ende</source>
+        <translation>End</translation>
+    </message>
+    <message>
+        <source>Verantwortlich</source>
+        <translation>Responsible</translation>
+    </message>
+    <message>
+        <source>Konzept</source>
+        <translation>Concept</translation>
+    </message>
+    <message>
+        <source>Gestaltung</source>
+        <translation>Design</translation>
+    </message>
+    <message>
+        <source>Umsetzung</source>
+        <translation>Implementation</translation>
+    </message>
+    <message>
+        <source>Geplant</source>
+        <translation>Planned</translation>
+    </message>
+    <message>
+        <source>Abnahme</source>
+        <translation>Sign-off</translation>
+    </message>
+    <message>
+        <source>Marco</source>
+        <translation>Marco</translation>
+    </message>
+    <message>
+        <source>Anlass planen</source>
+        <translation>Plan an Event</translation>
+    </message>
+    <message>
+        <source>Was</source>
+        <translation>What</translation>
+    </message>
+    <message>
+        <source>Wer</source>
+        <translation>Who</translation>
+    </message>
+    <message>
+        <source>Bis wann</source>
+        <translation>By When</translation>
+    </message>
+    <message>
+        <source>Saal reservieren</source>
+        <translation>Book the Hall</translation>
+    </message>
+    <message>
+        <source>Ruth</source>
+        <translation>Ruth</translation>
+    </message>
+    <message>
+        <source>Ja</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <source>Flyer drucken</source>
+        <translation>Print Flyers</translation>
+    </message>
+    <message>
+        <source>Peter</source>
+        <translation>Peter</translation>
+    </message>
+    <message>
+        <source>Nein</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Helfer einteilen</source>
+        <translation>Assign Helpers</translation>
+    </message>
+    <message>
+        <source>Lea</source>
+        <translation>Lea</translation>
+    </message>
+    <message>
+        <source>Wochenplan</source>
+        <translation>Weekly Plan</translation>
+    </message>
+    <message>
+        <source>Zeit</source>
+        <translation>Time</translation>
+    </message>
+    <message>
+        <source>Montag</source>
+        <translation>Monday</translation>
+    </message>
+    <message>
+        <source>Dienstag</source>
+        <translation>Tuesday</translation>
+    </message>
+    <message>
+        <source>Mittwoch</source>
+        <translation>Wednesday</translation>
+    </message>
+    <message>
+        <source>Donnerstag</source>
+        <translation>Thursday</translation>
+    </message>
+    <message>
+        <source>Freitag</source>
+        <translation>Friday</translation>
+    </message>
+    <message>
+        <source>Planung</source>
+        <translation>Planning</translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation>Team</translation>
+    </message>
+    <message>
+        <source>Sport</source>
+        <translation>Sports</translation>
+    </message>
+    <message>
+        <source>Tagesplan</source>
+        <translation>Daily Schedule</translation>
+    </message>
+    <message>
+        <source>Aktivität</source>
+        <translation>Activity</translation>
+    </message>
+    <message>
+        <source>Notiz</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <source>Morgenroutine</source>
+        <translation>Morning Routine</translation>
+    </message>
+    <message>
+        <source>Frühstück</source>
+        <translation>Breakfast</translation>
+    </message>
+    <message>
+        <source>mit der Familie</source>
+        <translation>with the family</translation>
+    </message>
+    <message>
+        <source>Team-Besprechung</source>
+        <translation>Team Meeting</translation>
+    </message>
+    <message>
+        <source>Raum 2</source>
+        <translation>Room 2</translation>
+    </message>
+    <message>
+        <source>Mittagessen</source>
+        <translation>Lunch</translation>
+    </message>
+    <message>
+        <source>Kundentermin</source>
+        <translation>Client Meeting</translation>
+    </message>
+    <message>
+        <source>Unterlagen mitnehmen</source>
+        <translation>Bring Documents</translation>
+    </message>
+    <message>
+        <source>Stundenplan</source>
+        <translation>Timetable</translation>
+    </message>
+    <message>
+        <source>Mo</source>
+        <translation>Mon</translation>
+    </message>
+    <message>
+        <source>Di</source>
+        <translation>Tue</translation>
+    </message>
+    <message>
+        <source>Mi</source>
+        <translation>Wed</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Thu</translation>
+    </message>
+    <message>
+        <source>Fr</source>
+        <translation>Fri</translation>
+    </message>
+    <message>
+        <source>Mathe</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>German</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>English</translation>
+    </message>
+    <message>
+        <source>NMG</source>
+        <translation>Science</translation>
+    </message>
+    <message>
+        <source>Musik</source>
+        <translation>Music</translation>
+    </message>
+    <message>
+        <source>Gestalten</source>
+        <translation>Art</translation>
+    </message>
+    <message>
+        <source>Menüplan</source>
+        <translation>Meal Plan</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Day</translation>
+    </message>
+    <message>
+        <source>Abendessen</source>
+        <translation>Dinner</translation>
+    </message>
+    <message>
+        <source>Gemüsesuppe</source>
+        <translation>Vegetable Soup</translation>
+    </message>
+    <message>
+        <source>Älplermagronen</source>
+        <translation>Alpine Macaroni</translation>
+    </message>
+    <message>
+        <source>Risotto</source>
+        <translation>Risotto</translation>
+    </message>
+    <message>
+        <source>Salat mit Brot</source>
+        <translation>Salad with Bread</translation>
+    </message>
+    <message>
+        <source>Fischstäbchen</source>
+        <translation>Fish Sticks</translation>
+    </message>
+    <message>
+        <source>Rösti mit Spiegelei</source>
+        <translation>Rösti with Fried Egg</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <source>Gemüsecurry</source>
+        <translation>Vegetable Curry</translation>
+    </message>
+    <message>
+        <source>Wähe</source>
+        <translation>Savory Tart</translation>
+    </message>
+    <message>
+        <source>Pizza</source>
+        <translation>Pizza</translation>
+    </message>
+    <message>
+        <source>Dienstplan</source>
+        <translation>Shift Schedule</translation>
+    </message>
+    <message>
+        <source>Früh</source>
+        <translation>Early</translation>
+    </message>
+    <message>
+        <source>Spät</source>
+        <translation>Late</translation>
+    </message>
+    <message>
+        <source>Frei</source>
+        <translation>Off</translation>
+    </message>
+    <message>
+        <source>Anwesenheitsliste</source>
+        <translation>Attendance List</translation>
+    </message>
+    <message>
+        <source>Da</source>
+        <translation>Present</translation>
+    </message>
+    <message>
+        <source>Fehlt</source>
+        <translation>Absent</translation>
+    </message>
+    <message>
+        <source>Entsch.</source>
+        <translation>Excused</translation>
+    </message>
+    <message>
+        <source>Milena Frank</source>
+        <translation>Milena Frank</translation>
+    </message>
+    <message>
+        <source>Tim Reinert</source>
+        <translation>Tim Reinert</translation>
+    </message>
+    <message>
+        <source>Aylin Demir</source>
+        <translation>Aylin Demir</translation>
+    </message>
+    <message>
+        <source>Noah Steiner</source>
+        <translation>Noah Steiner</translation>
+    </message>
+    <message>
+        <source>Notenliste</source>
+        <translation>Grade List</translation>
+    </message>
+    <message>
+        <source>Prüfung 1</source>
+        <translation>Test 1</translation>
+    </message>
+    <message>
+        <source>Prüfung 2</source>
+        <translation>Test 2</translation>
+    </message>
+    <message>
+        <source>Prüfung 3</source>
+        <translation>Test 3</translation>
+    </message>
+    <message>
+        <source>Schnitt</source>
+        <translation>Average</translation>
+    </message>
+    <message>
+        <source>Hausaufgaben</source>
+        <translation>Homework</translation>
+    </message>
+    <message>
+        <source>Fach</source>
+        <translation>Subject</translation>
+    </message>
+    <message>
+        <source>Bis</source>
+        <translation>Due</translation>
+    </message>
+    <message>
+        <source>Seite 42, Nr. 1–5</source>
+        <translation>Page 42, No. 1–5</translation>
+    </message>
+    <message>
+        <source>Buchbericht</source>
+        <translation>Book Report</translation>
+    </message>
+    <message>
+        <source>Plakat Wald</source>
+        <translation>Forest Poster</translation>
+    </message>
+    <message>
+        <source>Preisliste</source>
+        <translation>Price List</translation>
+    </message>
+    <message>
+        <source>Leistung</source>
+        <translation>Service</translation>
+    </message>
+    <message>
+        <source>Dauer</source>
+        <translation>Duration</translation>
+    </message>
+    <message>
+        <source>Haarschnitt Damen</source>
+        <translation>Women’s Haircut</translation>
+    </message>
+    <message>
+        <source>45 Min.</source>
+        <translation>45 min</translation>
+    </message>
+    <message>
+        <source>Haarschnitt Herren</source>
+        <translation>Men’s Haircut</translation>
+    </message>
+    <message>
+        <source>30 Min.</source>
+        <translation>30 min</translation>
+    </message>
+    <message>
+        <source>Färben</source>
+        <translation>Coloring</translation>
+    </message>
+    <message>
+        <source>90 Min.</source>
+        <translation>90 min</translation>
+    </message>
+    <message>
+        <source>Föhnen</source>
+        <translation>Blow-Dry</translation>
+    </message>
+    <message>
+        <source>20 Min.</source>
+        <translation>20 min</translation>
+    </message>
+    <message>
+        <source>Angebote vergleichen</source>
+        <translation>Compare Plans</translation>
+    </message>
+    <message>
+        <source>Merkmal</source>
+        <translation>Feature</translation>
+    </message>
+    <message>
+        <source>Basis</source>
+        <translation>Basic</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <comment>Name eines Angebots</comment>
+        <translation>Plus</translation>
+    </message>
+    <message>
+        <source>Speicher</source>
+        <translation>Storage</translation>
+    </message>
+    <message>
+        <source>10 GB</source>
+        <translation>10 GB</translation>
+    </message>
+    <message>
+        <source>100 GB</source>
+        <translation>100 GB</translation>
+    </message>
+    <message>
+        <source>1 TB</source>
+        <translation>1 TB</translation>
+    </message>
+    <message>
+        <source>Benutzer</source>
+        <translation>Users</translation>
+    </message>
+    <message>
+        <source>unbegrenzt</source>
+        <translation>unlimited</translation>
+    </message>
+    <message>
+        <source>Sicherung</source>
+        <translation>Backup</translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation>Support</translation>
+    </message>
+    <message>
+        <source>Preis pro Monat</source>
+        <translation>Price per Month</translation>
+    </message>
+    <message>
+        <source>Getränkekarte</source>
+        <translation>Drinks Menu</translation>
+    </message>
+    <message>
+        <source>Getränk</source>
+        <translation>Drink</translation>
+    </message>
+    <message>
+        <source>3 dl</source>
+        <translation>0.3 l</translation>
+    </message>
+    <message>
+        <source>5 dl</source>
+        <translation>0.5 l</translation>
+    </message>
+    <message>
+        <source>Mineralwasser</source>
+        <translation>Mineral Water</translation>
+    </message>
+    <message>
+        <source>Apfelsaft</source>
+        <translation>Apple Juice</translation>
+    </message>
+    <message>
+        <source>Eistee</source>
+        <translation>Iced Tea</translation>
+    </message>
+    <message>
+        <source>Bier vom Fass</source>
+        <translation>Draft Beer</translation>
+    </message>
+    <message>
+        <source>Pakete</source>
+        <translation>Packages</translation>
+    </message>
+    <message>
+        <source>Paket</source>
+        <translation>Package</translation>
+    </message>
+    <message>
+        <source>Leistungen</source>
+        <translation>Services</translation>
+    </message>
+    <message>
+        <source>Logo und Visitenkarte</source>
+        <translation>Logo and Business Card</translation>
+    </message>
+    <message>
+        <source>Wachstum</source>
+        <translation>Growth</translation>
+    </message>
+    <message>
+        <source>Logo, Flyer und Webseite</source>
+        <translation>Logo, Flyer and Website</translation>
+    </message>
+    <message>
+        <source>Komplett</source>
+        <translation>Complete</translation>
+    </message>
+    <message>
+        <source>Alles mit Betreuung</source>
+        <translation>Everything with Support</translation>
+    </message>
+    <message>
+        <source>Streifen und Linien</source>
+        <translation>Bands and Lines</translation>
+    </message>
+    <message>
+        <source>Gitter</source>
+        <translation>Grid</translation>
+    </message>
+    <message>
+        <source>Nur Kopflinie</source>
+        <translation>Header Line Only</translation>
+    </message>
+    <message>
+        <source>Schlicht (ohne Farbe)</source>
+        <translation>Plain (No Color)</translation>
+    </message>
+    <message>
+        <source>Q1</source>
+        <translation>Q1</translation>
+    </message>
+    <message>
+        <source>Q2</source>
+        <translation>Q2</translation>
+    </message>
+    <message>
+        <source>Q3</source>
+        <translation>Q3</translation>
+    </message>
+    <message>
+        <source>Q4</source>
+        <translation>Q4</translation>
+    </message>
+    <message>
+        <source>Jan</source>
+        <translation>Jan</translation>
+    </message>
+    <message>
+        <source>Feb</source>
+        <translation>Feb</translation>
+    </message>
+    <message>
+        <source>Mär</source>
+        <translation>Mar</translation>
+    </message>
+    <message>
+        <source>Apr</source>
+        <translation>Apr</translation>
+    </message>
+    <message>
+        <source>Mai</source>
+        <translation>May</translation>
+    </message>
+    <message>
+        <source>Jun</source>
+        <translation>Jun</translation>
+    </message>
+    <message>
+        <source>Zürich</source>
+        <translation>Zurich</translation>
+    </message>
+    <message>
+        <source>Bern</source>
+        <translation>Bern</translation>
+    </message>
+    <message>
+        <source>Basel</source>
+        <translation>Basel</translation>
+    </message>
+    <message>
+        <source>Luzern</source>
+        <translation>Lucerne</translation>
+    </message>
+    <message>
+        <source>St. Gallen</source>
+        <translation>St. Gallen</translation>
+    </message>
+    <message>
+        <source>Säulen und Balken</source>
+        <translation>Columns and Bars</translation>
+    </message>
+    <message>
+        <source>Kreis und Ring</source>
+        <translation>Pie and Donut</translation>
+    </message>
+    <message>
+        <source>Flächen</source>
+        <translation>Areas</translation>
+    </message>
+    <message>
+        <source>Fortschritt</source>
+        <translation>Progress</translation>
+    </message>
+    <message>
+        <source>Säulen gruppiert</source>
+        <translation>Clustered Columns</translation>
+    </message>
+    <message>
+        <source>Balken gruppiert</source>
+        <translation>Clustered Bars</translation>
+    </message>
+    <message>
+        <source>Säulen gestapelt</source>
+        <translation>Stacked Columns</translation>
+    </message>
+    <message>
+        <source>Balken gestapelt</source>
+        <translation>Stacked Bars</translation>
+    </message>
+    <message>
+        <source>Säulen 100 %</source>
+        <translation>100% Stacked Columns</translation>
+    </message>
+    <message>
+        <source>Balken 100 %</source>
+        <translation>100% Stacked Bars</translation>
+    </message>
+    <message>
+        <source>Mehrere Linien</source>
+        <translation>Multiple Lines</translation>
+    </message>
+    <message>
+        <source>Geglättete Linien</source>
+        <translation>Smooth Lines</translation>
+    </message>
+    <message>
+        <source>Halbring</source>
+        <translation>Half Donut</translation>
+    </message>
+    <message>
+        <source>Flächen gestapelt</source>
+        <translation>Stacked Areas</translation>
+    </message>
+    <message>
+        <source>Fläche geglättet</source>
+        <translation>Smooth Area</translation>
+    </message>
+    <message>
+        <source>Fortschrittsbalken</source>
+        <translation>Progress Bar</translation>
+    </message>
+    <message>
+        <source>Tacho</source>
+        <translation>Gauge</translation>
+    </message>
+    <message>
+        <source>Umsatz</source>
+        <translation>Revenue</translation>
+    </message>
+    <message>
+        <source>Kunden</source>
+        <translation>Customers</translation>
+    </message>
+    <message>
+        <source>Kunden nach Ort</source>
+        <translation>Customers by City</translation>
+    </message>
+    <message>
+        <source>Produkt A</source>
+        <translation>Product A</translation>
+    </message>
+    <message>
+        <source>Produkt B</source>
+        <translation>Product B</translation>
+    </message>
+    <message>
+        <source>Produkt C</source>
+        <translation>Product C</translation>
+    </message>
+    <message>
+        <source>2024</source>
+        <translation>2024</translation>
+    </message>
+    <message>
+        <source>2025</source>
+        <translation>2025</translation>
+    </message>
+    <message>
+        <source>2026</source>
+        <translation>2026</translation>
+    </message>
+    <message>
+        <source>Verkauf nach Produkt</source>
+        <translation>Sales by Product</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation>Online</translation>
+    </message>
+    <message>
+        <source>Laden</source>
+        <translation>Store</translation>
+    </message>
+    <message>
+        <source>Frage 1</source>
+        <translation>Question 1</translation>
+    </message>
+    <message>
+        <source>Frage 2</source>
+        <translation>Question 2</translation>
+    </message>
+    <message>
+        <source>Frage 3</source>
+        <translation>Question 3</translation>
+    </message>
+    <message>
+        <source>Eher ja</source>
+        <translation>Mostly yes</translation>
+    </message>
+    <message>
+        <source>Umfrage</source>
+        <translation>Survey</translation>
+    </message>
+    <message>
+        <source>Anteile nach Kanal</source>
+        <translation>Share by Channel</translation>
+    </message>
+    <message>
+        <source>Besucher</source>
+        <translation>Visitors</translation>
+    </message>
+    <message>
+        <source>Web</source>
+        <translation>Web</translation>
+    </message>
+    <message>
+        <source>App</source>
+        <translation>App</translation>
+    </message>
+    <message>
+        <source>Leer</source>
+        <translation>Blank</translation>
+    </message>
+    <message>
+        <source>Stimmen</source>
+        <translation>Votes</translation>
+    </message>
+    <message>
+        <source>Abstimmung</source>
+        <translation>Vote</translation>
+    </message>
+    <message>
+        <source>Spendenziel</source>
+        <translation>Donation Goal</translation>
+    </message>
+    <message>
+        <source>Zufriedenheit</source>
+        <translation>Satisfaction</translation>
+    </message>
+    <message>
+        <source>Hauptfarbe</source>
+        <translation>Primary Color</translation>
+    </message>
+    <message>
+        <source>Zweitfarbe</source>
+        <translation>Secondary Color</translation>
+    </message>
+    <message>
+        <source>Akzent</source>
+        <translation>Accent</translation>
+    </message>
+    <message>
+        <source>Haupt</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>Main</translation>
+    </message>
+    <message>
+        <source>Zweit</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>Second</translation>
+    </message>
+    <message>
+        <source>Akzent</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>Accent</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <comment>Farbrolle Hintergrund, kurz</comment>
+        <translation>Back</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <comment>Farbrolle, kurz</comment>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Bergsee</source>
+        <translation>Mountain Lake</translation>
+    </message>
+    <message>
+        <source>Wald</source>
+        <translation>Forest</translation>
+    </message>
+    <message>
+        <source>Sonnenaufgang</source>
+        <translation>Sunrise</translation>
+    </message>
+    <message>
+        <source>Lavendel</source>
+        <translation>Lavender</translation>
+    </message>
+    <message>
+        <source>Küste</source>
+        <translation>Coast</translation>
+    </message>
+    <message>
+        <source>Terrakotta</source>
+        <translation>Terracotta</translation>
+    </message>
+    <message>
+        <source>Nachtblau</source>
+        <translation>Night Blue</translation>
+    </message>
+    <message>
+        <source>Minze</source>
+        <translation>Mint</translation>
+    </message>
+    <message>
+        <source>Kirschblüte</source>
+        <translation>Cherry Blossom</translation>
+    </message>
+    <message>
+        <source>Schiefer</source>
+        <translation>Slate</translation>
+    </message>
+    <message>
+        <source>Honig</source>
+        <translation>Honey</translation>
+    </message>
+    <message>
+        <source>Waldbeere</source>
+        <translation>Wild Berry</translation>
+    </message>
+    <message>
+        <source>Gletscher</source>
+        <translation>Glacier</translation>
+    </message>
+    <message>
+        <source>Senf und Petrol</source>
+        <translation>Mustard &amp; Teal</translation>
+    </message>
+    <message>
+        <source>Pfirsich</source>
+        <translation>Peach</translation>
+    </message>
+    <message>
+        <source>Olive</source>
+        <translation>Olive</translation>
+    </message>
+    <message>
+        <source>Koralle</source>
+        <translation>Coral</translation>
+    </message>
+    <message>
+        <source>Mitternacht</source>
+        <translation>Midnight</translation>
+    </message>
+    <message>
+        <source>Sand</source>
+        <translation>Sand</translation>
+    </message>
+    <message>
+        <source>Pop</source>
+        <translation>Pop</translation>
+    </message>
+    <message>
+        <source>Smaragd</source>
+        <translation>Emerald</translation>
+    </message>
+    <message>
+        <source>Graphit</source>
+        <translation>Graphite</translation>
+    </message>
+    <message>
+        <source>Himbeere</source>
+        <translation>Raspberry</translation>
+    </message>
+    <message>
+        <source>Herbst</source>
+        <translation>Autumn</translation>
+    </message>
+    <message>
+        <source>Eisblau</source>
+        <translation>Ice Blue</translation>
+    </message>
+    <message>
+        <source>Schokolade</source>
+        <translation>Chocolate</translation>
+    </message>
+    <message>
+        <source>Neonnacht</source>
+        <translation>Neon Night</translation>
+    </message>
+    <message>
+        <source>Salbei</source>
+        <translation>Sage</translation>
+    </message>
+    <message>
+        <source>Signalrot</source>
+        <translation>Signal Red</translation>
+    </message>
+    <message>
+        <source>Pastell</source>
+        <translation>Pastel</translation>
+    </message>
+    <message>
+        <source>Schwarz-Weiss</source>
+        <translation>Black &amp; White</translation>
+    </message>
+    <message>
+        <source>Königsblau</source>
+        <translation>Royal Blue</translation>
+    </message>
+    <message>
+        <source>Hausfarben «%1»</source>
+        <translation>Brand colors “%1”</translation>
+    </message>
+    <message>
+        <source>Farben aus Fotos</source>
+        <translation>Colors from Photos</translation>
+    </message>
+    <message>
+        <source>Klassisch</source>
+        <translation>Classic</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Plakat</source>
+        <translation>Poster</translation>
+    </message>
+    <message>
+        <source>Kräftig</source>
+        <translation>Bold</translation>
+    </message>
+    <message>
+        <source>Elegant</source>
+        <translation>Elegant</translation>
+    </message>
+    <message>
+        <source>Freundlich</source>
+        <translation>Friendly</translation>
+    </message>
+    <message>
+        <source>Verspielt</source>
+        <translation>Playful</translation>
+    </message>
+    <message>
+        <source>Handschrift</source>
+        <translation>Handwritten</translation>
+    </message>
+    <message>
+        <source>Zeitung</source>
+        <translation>Newspaper</translation>
+    </message>
+    <message>
+        <source>Technik</source>
+        <translation>Tech</translation>
+    </message>
+    <message>
+        <source>Buch</source>
+        <translation>Book</translation>
+    </message>
+    <message>
+        <source>Festlich</source>
+        <translation>Festive</translation>
+    </message>
+    <message>
+        <source>Schule</source>
+        <translation>School</translation>
+    </message>
+    <message>
+        <source>Natur</source>
+        <translation>Nature</translation>
+    </message>
+    <message>
+        <source>Stadt</source>
+        <translation>Urban</translation>
+    </message>
+    <message>
+        <source>Vintage</source>
+        <translation>Vintage</translation>
+    </message>
+    <message>
+        <source>Zart</source>
+        <translation>Delicate</translation>
+    </message>
+    <message>
+        <source>Business</source>
+        <translation>Business</translation>
+    </message>
+    <message>
+        <source>Fröhlich</source>
+        <translation>Cheerful</translation>
+    </message>
+    <message>
+        <source>Schriften «%1»</source>
+        <translation>Fonts “%1”</translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1»</source>
+        <translation>Color palette “%1”</translation>
+    </message>
+    <message>
+        <source>%1 ändern</source>
+        <translation>Change %1</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»</source>
+        <translation>Font pair “%1”</translation>
+    </message>
+    <message>
+        <source>Farbe überall ändern</source>
+        <translation>Change Color Everywhere</translation>
+    </message>
+    <message>
+        <source>Diese Farbe ist eine Hausfarbe des CI «%1».</source>
+        <translation>This color is a brand color of the CI “%1”.</translation>
+    </message>
+    <message>
+        <source>Alle Objekte in dieser Farbe sind mit der Hausfarbe verbunden und behalten sie. Ändern Sie die Hausfarbe im CI-Paket, ziehen alle nach.</source>
+        <translation>All objects in this color are linked to the brand color and keep it. If you change the brand color in the CI package, they all follow.</translation>
+    </message>
+    <message>
+        <source>Diese Farbe ist auch eine Hausfarbe des CI «%1».</source>
+        <translation>This color is also a brand color of the CI “%1”.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Mit der Hausfarbe verknüpft: %n Objekt(e). Sie bleiben mit dem CI verbunden und behalten ihre Farbe; die übrigen Stellen bekommen die neue Farbe.</source>
+        <translation><numerusform>Linked to the brand color: %n object. It stays connected to the CI and keeps its color; all other places get the new color.</numerusform><numerusform>Linked to the brand color: %n objects. They stay connected to the CI and keep their color; all other places get the new color.</numerusform></translation>
+    </message>
+    <message>
+        <source>Übrige ändern</source>
+        <translation>Change the Rest</translation>
+    </message>
+    <message>
+        <source>Fliesstext und Angaben</source>
+        <translation>Body text and details</translation>
+    </message>
+    <message>
+        <source>Welche Farbe ersetzen?</source>
+        <translation>Which color to replace?</translation>
+    </message>
+    <message>
+        <source>Danach die neue Farbe wählen: sie ersetzt diese überall, auf allen Seiten.</source>
+        <translation>Then choose the new color: it replaces this one everywhere, on all pages.</translation>
+    </message>
+    <message>
+        <source>Stil des Dokuments</source>
+        <translation>Document Style</translation>
+    </message>
+    <message>
+        <source>Farben und Schriften für das ganze Dokument: ein Klick, alle Seiten, ein Rückgängig-Schritt.</source>
+        <translation>Colors and fonts for the whole document: one click, all pages, one undo step.</translation>
+    </message>
+    <message>
+        <source>Farbrollen</source>
+        <translation>Color Roles</translation>
+    </message>
+    <message>
+        <source>%1 %2 (das CI erlaubt nur seine Hausfarben)</source>
+        <translation>%1 %2 (the CI allows only its brand colors)</translation>
+    </message>
+    <message>
+        <source>%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit</source>
+        <translation>%1 %2: click to change it throughout the document; lighter and darker shades follow along</translation>
+    </message>
+    <message>
+        <source>Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten</source>
+        <translation>Background: none yet; click to set the background color of the pages</translation>
+    </message>
+    <message>
+        <source>%1: kommt im Dokument noch nicht vor</source>
+        <translation>%1: not yet used in the document</translation>
+    </message>
+    <message>
+        <source>Farbe überall ändern …</source>
+        <translation>Change Color Everywhere …</translation>
+    </message>
+    <message>
+        <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
+        <translation>Choose a color of the document and replace it with a new one on all pages: fills, outlines, gradients and text</translation>
+    </message>
+    <message>
+        <source>Farbpaletten</source>
+        <translation>Color Palettes</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben.</source>
+        <translation>The CI “%1” allows only its brand colors.</translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1»: aufs ganze Dokument</source>
+        <translation>Color palette “%1”: apply to the whole document</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>Color palette “%1”: %n object recolored.</numerusform><numerusform>Color palette “%1”: %n objects recolored.</numerusform></translation>
+    </message>
+    <message>
+        <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
+        <translation>Color palette “%1” selected: new elements come in these colors.</translation>
+    </message>
+    <message>
+        <source>Weniger anzeigen</source>
+        <translation>Show less</translation>
+    </message>
+    <message>
+        <source>Alle %1 Paletten anzeigen ›</source>
+        <translation>Show all %1 palettes ›</translation>
+    </message>
+    <message>
+        <source>%1 aus den Fotos: klicken färbt das markierte Objekt</source>
+        <translation>%1 from the photos: click to color the selected object</translation>
+    </message>
+    <message>
+        <source>Textfarbe</source>
+        <translation>Text color</translation>
+    </message>
+    <message>
+        <source>Als Farbpalette anwenden</source>
+        <translation>Apply as Color Palette</translation>
+    </message>
+    <message>
+        <source>Die Farben der Fotos als Farbpalette aufs ganze Dokument</source>
+        <translation>Apply the colors of the photos to the whole document as a color palette</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farben aus Fotos: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>Colors from photos: %n object recolored.</numerusform><numerusform>Colors from photos: %n objects recolored.</numerusform></translation>
+    </message>
+    <message>
+        <source>Schriftpaare</source>
+        <translation>Font Pairs</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Schriften.</source>
+        <translation>The CI “%1” allows only its fonts.</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
+        <translation>Font pair “%1”: titles in %2, text in %3</translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
+        <translation>Font pair “%1”: %2 is missing (Tools › Install fonts)</translation>
+    </message>
+    <message numerus="yes">
+        <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
+        <translation><numerusform>Font pair “%1”: %n text changed.</numerusform><numerusform>Font pair “%1”: %n texts changed.</numerusform></translation>
+    </message>
+    <message>
+        <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
+        <translation>Font pair “%1” selected: new texts come in these fonts.</translation>
+    </message>
+    <message>
+        <source>Alle %1 Schriftpaare anzeigen ›</source>
+        <translation>Show all %1 font pairs ›</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n Objekt(e) umgefärbt.</source>
+        <translation><numerusform>%1: %n object recolored.</numerusform><numerusform>%1: %n objects recolored.</numerusform></translation>
+    </message>
+    <message>
+        <source>Neue Farbe für %1</source>
+        <translation>New color for %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Farbe %1 überall ersetzt: %n Objekt(e).</source>
+        <translation><numerusform>Color %1 replaced everywhere: %n object.</numerusform><numerusform>Color %1 replaced everywhere: %n objects.</numerusform></translation>
+    </message>
+    <message>
+        <source>Schatten</source>
+        <translation>Shadow</translation>
+    </message>
+    <message>
+        <source>Keiner</source>
+        <comment>Texteffekt</comment>
+        <translation>None</translation>
+    </message>
+    <message>
+        <source>Ohne Effekt</source>
+        <translation>No effect</translation>
+    </message>
+    <message>
+        <source>Schatten schräg unter dem Text</source>
+        <translation>Shadow at an angle below the text</translation>
+    </message>
+    <message>
+        <source>Anheben</source>
+        <translation>Lift</translation>
+    </message>
+    <message>
+        <source>Weicher Schatten: der Text schwebt über der Seite</source>
+        <translation>Soft shadow: the text floats above the page</translation>
+    </message>
+    <message>
+        <source>Hohl</source>
+        <translation>Hollow</translation>
+    </message>
+    <message>
+        <source>Nur der Umriss der Buchstaben</source>
+        <translation>Only the outline of the letters</translation>
+    </message>
+    <message>
+        <source>Kontur</source>
+        <comment>Texteffekt</comment>
+        <translation>Outline</translation>
+    </message>
+    <message>
+        <source>Farbiger Rand um die Buchstaben</source>
+        <translation>Colored edge around the letters</translation>
+    </message>
+    <message>
+        <source>Leuchten</source>
+        <translation>Glow</translation>
+    </message>
+    <message>
+        <source>Weicher Schein in der Farbe des Textes</source>
+        <translation>Soft glow in the color of the text</translation>
+    </message>
+    <message>
+        <source>Versetzt</source>
+        <translation>Splice</translation>
+    </message>
+    <message>
+        <source>Hohle Buchstaben über einer versetzten Farbfläche</source>
+        <translation>Hollow letters over an offset color area</translation>
+    </message>
+    <message>
+        <source>Farbfläche hinter dem Text zum Hervorheben</source>
+        <translation>Color area behind the text for emphasis</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Block</translation>
+    </message>
+    <message>
+        <source>Massiver Schatten wie aus einem Block geschnitten</source>
+        <translation>Solid shadow as if cut from a block</translation>
+    </message>
+    <message>
+        <source>Gerade</source>
+        <translation>Straight</translation>
+    </message>
+    <message>
+        <source>Ohne Verformung</source>
+        <translation>No distortion</translation>
+    </message>
+    <message>
+        <source>Text im Bogen; Regler nach links: unten herum</source>
+        <translation>Text in an arch; slider to the left: around the bottom</translation>
+    </message>
+    <message>
+        <source>Text in einer Welle</source>
+        <translation>Text in a wave</translation>
+    </message>
+    <message>
+        <source>Wölbung</source>
+        <translation>Bulge</translation>
+    </message>
+    <message>
+        <source>Text in der Mitte höher</source>
+        <translation>Text higher in the middle</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Perspective</translation>
+    </message>
+    <message>
+        <source>Text läuft nach hinten weg</source>
+        <translation>Text recedes into the distance</translation>
+    </message>
+    <message>
+        <source>Texteffekt «%1»</source>
+        <translation>Text effect “%1”</translation>
+    </message>
+    <message>
+        <source>Stil</source>
+        <translation>Style</translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation>Shape</translation>
+    </message>
+    <message>
+        <source>Stärke</source>
+        <translation>Intensity</translation>
+    </message>
+    <message>
+        <source>Stärke: %1</source>
+        <translation>Intensity: %1</translation>
+    </message>
+    <message>
+        <source>Effekte</source>
+        <translation>Effects</translation>
+    </message>
+    <message>
+        <source>Texteffekte: Schatten, Hohl, Kontur, Leuchten, Hintergrund, Bogen …</source>
+        <translation>Text effects: Shadow, Hollow, Outline, Glow, Background, Arch …</translation>
+    </message>
+    <message>
+        <source>Schlagzeile mit Unterzeile</source>
+        <translation>Headline with Subheading</translation>
+    </message>
+    <message>
+        <source>GROSSE NEUIGKEITEN</source>
+        <translation>BIG NEWS</translation>
+    </message>
+    <message>
+        <source>Alles Wichtige auf einen Blick</source>
+        <translation>Everything important at a glance</translation>
+    </message>
+    <message>
+        <source>Sale dreifach</source>
+        <translation>Triple Sale</translation>
+    </message>
+    <message>
+        <source>Sommerfest</source>
+        <translation>Summer Party</translation>
+    </message>
+    <message>
+        <source>Sommer</source>
+        <translation>Summer</translation>
+    </message>
+    <message>
+        <source>FEST</source>
+        <translation>PARTY</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juli · ab 14 Uhr</source>
+        <translation>Saturday, July 12 · from 2 pm</translation>
+    </message>
+    <message>
+        <source>Gemeinsam geplant
+ist doppelt gefeiert.</source>
+        <translation>Shared plans,
+double the joy.</translation>
+    </message>
+    <message>
+        <source>– Aus dem Vereinsleben</source>
+        <translation>– From club life</translation>
+    </message>
+    <message>
+        <source>nur</source>
+        <translation>only</translation>
+    </message>
+    <message>
+        <source>CHF 49.–</source>
+        <translation>$49</translation>
+    </message>
+    <message>
+        <source>statt CHF 69.–</source>
+        <translation>was $69</translation>
+    </message>
+    <message>
+        <source>Rabatt</source>
+        <translation>Discount</translation>
+    </message>
+    <message>
+        <source>−30 %</source>
+        <translation>−30%</translation>
+    </message>
+    <message>
+        <source>AUF ALLES</source>
+        <translation>ON EVERYTHING</translation>
+    </message>
+    <message>
+        <source>Eröffnung</source>
+        <translation>Opening</translation>
+    </message>
+    <message>
+        <source>GROSSE</source>
+        <translation>GRAND</translation>
+    </message>
+    <message>
+        <source>Freitag, 3. April · 17 Uhr</source>
+        <translation>Friday, April 3 · 5 pm</translation>
+    </message>
+    <message>
+        <source>Einladung</source>
+        <translation>Invitation</translation>
+    </message>
+    <message>
+        <source>ZUM GEBURTSTAG</source>
+        <translation>TO MY BIRTHDAY</translation>
+    </message>
+    <message>
+        <source>Save the Date</source>
+        <translation>Save the Date</translation>
+    </message>
+    <message>
+        <source>14 · 06 · 2027</source>
+        <translation>06 · 14 · 2027</translation>
+    </message>
+    <message>
+        <source>HERZLICH</source>
+        <translation>A WARM</translation>
+    </message>
+    <message>
+        <source>Konzert</source>
+        <translation>Concert</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>LIVE</translation>
+    </message>
+    <message>
+        <source>KONZERT</source>
+        <translation>CONCERT</translation>
+    </message>
+    <message>
+        <source>im Stadtpark · Eintritt frei</source>
+        <translation>in the city park · free admission</translation>
+    </message>
+    <message>
+        <source>Neu eingetroffen</source>
+        <translation>New Arrivals</translation>
+    </message>
+    <message>
+        <source>eingetroffen</source>
+        <translation>arrivals</translation>
+    </message>
+    <message>
+        <source>Danke!</source>
+        <translation>Thank you!</translation>
+    </message>
+    <message>
+        <source>für Ihre Unterstützung</source>
+        <translation>for your support</translation>
+    </message>
+    <message>
+        <source>Workshop</source>
+        <translation>Workshop</translation>
+    </message>
+    <message>
+        <source>WORKSHOP</source>
+        <translation>WORKSHOP</translation>
+    </message>
+    <message>
+        <source>Kreativ mit Farbe</source>
+        <translation>Creative with Color</translation>
+    </message>
+    <message>
+        <source>Anmeldung bis 30. Mai</source>
+        <translation>Register by May 30</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten</source>
+        <translation>Opening Hours</translation>
+    </message>
+    <message>
+        <source>Mo – Fr  8 – 18 Uhr
+Sa  9 – 16 Uhr</source>
+        <translation>Mon – Fri  8 am – 6 pm
+Sat  9 am – 4 pm</translation>
+    </message>
+    <message>
+        <source>Flohmarkt</source>
+        <translation>Flea Market</translation>
+    </message>
+    <message>
+        <source>FLOH</source>
+        <translation>FLEA</translation>
+    </message>
+    <message>
+        <source>MARKT</source>
+        <translation>MARKET</translation>
+    </message>
+    <message>
+        <source>Sonntag ab 9 Uhr</source>
+        <translation>Sunday from 9 am</translation>
+    </message>
+    <message>
+        <source>Frohe Weihnachten</source>
+        <translation>Merry Christmas</translation>
+    </message>
+    <message>
+        <source>Frohe</source>
+        <translation>Merry</translation>
+    </message>
+    <message>
+        <source>WEIHNACHTEN</source>
+        <translation>CHRISTMAS</translation>
+    </message>
+    <message>
+        <source>Gutes neues Jahr</source>
+        <translation>Happy New Year</translation>
+    </message>
+    <message>
+        <source>Angebot der Woche</source>
+        <translation>Deal of the Week</translation>
+    </message>
+    <message>
+        <source>ANGEBOT DER WOCHE</source>
+        <translation>DEAL OF THE WEEK</translation>
+    </message>
+    <message>
+        <source>Frische Erdbeeren</source>
+        <translation>Fresh Strawberries</translation>
+    </message>
+    <message>
+        <source>CHF 4.90</source>
+        <translation>$4.90</translation>
+    </message>
+    <message>
+        <source>Kapitel</source>
+        <translation>Chapter</translation>
+    </message>
+    <message>
+        <source>Einleitung</source>
+        <translation>Introduction</translation>
+    </message>
+    <message>
+        <source>Worum es in diesem Teil geht</source>
+        <translation>What this part is about</translation>
+    </message>
+    <message>
+        <source>Zahl mit Erklärung</source>
+        <translation>Number with Caption</translation>
+    </message>
+    <message>
+        <source>250+</source>
+        <translation>250+</translation>
+    </message>
+    <message>
+        <source>zufriedene Kundschaft</source>
+        <translation>happy customers</translation>
+    </message>
+    <message>
+        <source>Jubiläum</source>
+        <translation>Anniversary</translation>
+    </message>
+    <message>
+        <source>JAHRE</source>
+        <translation>YEARS</translation>
+    </message>
+    <message>
+        <source>Musikverein</source>
+        <translation>Music Club</translation>
+    </message>
+    <message>
+        <source>Sommernachtskino</source>
+        <translation>Summer Movie Night</translation>
+    </message>
+    <message>
+        <source>NACHTS</source>
+        <translation>MOVIE</translation>
+    </message>
+    <message>
+        <source>KINO</source>
+        <translation>NIGHT</translation>
+    </message>
+    <message>
+        <source>Wussten Sie?</source>
+        <translation>Did you know?</translation>
+    </message>
+    <message>
+        <source>Hier steht eine kurze,
+spannende Tatsache.</source>
+        <translation>Here is a short,
+fascinating fact.</translation>
+    </message>
+    <message>
+        <source>Tipp</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Ein kurzer Hinweis für alle,
+die mehr wissen möchten</source>
+        <translation>A quick note for everyone
+who wants to know more</translation>
+    </message>
+    <message>
+        <source>Tagesmenü</source>
+        <translation>Today’s Menu</translation>
+    </message>
+    <message>
+        <source>Kürbissuppe · Risotto · Tiramisu</source>
+        <translation>Pumpkin soup · Risotto · Tiramisu</translation>
+    </message>
+    <message>
+        <source>Kontakt</source>
+        <translation>Contact</translation>
+    </message>
+    <message>
+        <source>info@beispiel.ch
++41 71 000 00 00</source>
+        <translation>info@example.com
++1 555 000 0000</translation>
+    </message>
+    <message>
+        <source>Stadtlauf</source>
+        <translation>City Run</translation>
+    </message>
+    <message>
+        <source>LAUF</source>
+        <translation>RUN</translation>
+    </message>
+    <message>
+        <source>Stadtlauf · 10 km · 7. Juni</source>
+        <translation>City Run · 10 km · June 7</translation>
+    </message>
+    <message>
+        <source>Kindernachmittag</source>
+        <translation>Kids’ Afternoon</translation>
+    </message>
+    <message>
+        <source>Kinder</source>
+        <translation>Kids</translation>
+    </message>
+    <message>
+        <source>nachmittag</source>
+        <translation>afternoon</translation>
+    </message>
+    <message>
+        <source>Lesung</source>
+        <translation>Book Reading</translation>
+    </message>
+    <message>
+        <source>LESUNG</source>
+        <translation>READING</translation>
+    </message>
+    <message>
+        <source>Ein Abend mit Geschichten</source>
+        <translation>An evening of stories</translation>
+    </message>
+    <message>
+        <source>mit anschliessendem Apéro</source>
+        <translation>followed by drinks</translation>
+    </message>
+    <message>
+        <source>Extrablatt</source>
+        <translation>Special Edition</translation>
+    </message>
+    <message>
+        <source>Ausgabe Nr. 12 · gratis</source>
+        <translation>Issue No. 12 · free</translation>
+    </message>
+    <message>
+        <source>10 %</source>
+        <translation>10%</translation>
+    </message>
+    <message>
+        <source>Code: HERBST10</source>
+        <translation>Code: FALL10</translation>
+    </message>
+    <message>
+        <source>JULI</source>
+        <translation>JULY</translation>
+    </message>
+    <message>
+        <source>Motto</source>
+        <translation>Motto</translation>
+    </message>
+    <message>
+        <source>Gemeinsam</source>
+        <translation>Stronger</translation>
+    </message>
+    <message>
+        <source>STARK</source>
+        <translation>TOGETHER</translation>
+    </message>
+    <message>
+        <source>Hochzeit</source>
+        <translation>Wedding</translation>
+    </message>
+    <message>
+        <source>Anna &amp; Luca</source>
+        <translation>Anna &amp; Luca</translation>
+    </message>
+    <message>
+        <source>HEIRATEN</source>
+        <translation>TIE THE KNOT</translation>
+    </message>
+    <message>
+        <source>21. August 2027 · im Rosengarten</source>
+        <translation>August 21, 2027 · in the rose garden</translation>
+    </message>
+    <message>
+        <source>Letzte Chance</source>
+        <translation>Last Chance</translation>
+    </message>
+    <message>
+        <source>LETZTE</source>
+        <translation>LAST</translation>
+    </message>
+    <message>
+        <source>CHANCE</source>
+        <translation>CHANCE</translation>
+    </message>
+    <message>
+        <source>nur noch bis Samstag</source>
+        <translation>only until Saturday</translation>
+    </message>
+    <message>
+        <source>Unser Team</source>
+        <translation>Our Team</translation>
+    </message>
+    <message>
+        <source>Unser</source>
+        <translation>Our</translation>
+    </message>
+    <message>
+        <source>TEAM</source>
+        <translation>TEAM</translation>
+    </message>
+    <message>
+        <source>Vereinsabend</source>
+        <translation>Club Night</translation>
+    </message>
+    <message>
+        <source>VEREINSABEND</source>
+        <translation>CLUB NIGHT</translation>
+    </message>
+    <message>
+        <source>Gross und klein</source>
+        <translation>Big and Small</translation>
+    </message>
+    <message>
+        <source>Frisch</source>
+        <translation>Fresh</translation>
+    </message>
+    <message>
+        <source>VOM HOF</source>
+        <translation>FROM THE FARM</translation>
+    </message>
+    <message>
+        <source>Frage</source>
+        <translation>Question</translation>
+    </message>
+    <message>
+        <source>Lust auf</source>
+        <translation>Hungry for</translation>
+    </message>
+    <message>
+        <source>MEHR?</source>
+        <translation>MORE?</translation>
+    </message>
+    <message>
+        <source>In den Schriften des CI</source>
+        <translation>In the CI fonts</translation>
+    </message>
+    <message>
+        <source>In den Schriften des Dokuments</source>
+        <translation>In the document fonts</translation>
+    </message>
+    <message>
+        <source>Titel in %1, Text in %2</source>
+        <translation>Titles in %1, text in %2</translation>
+    </message>
+    <message>
+        <source>%1 – klicken fügt ein, Doppelklick auf einen Text ändert ihn</source>
+        <translation>%1 – click to insert, double-click a text to change it</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleStraightenPage</name>
+    <message>
+        <source>Ziehen Sie den Regler, bis Horizont oder Kanten parallel zu den Hilfslinien liegen. Der Rand wird danach so zugeschnitten, dass keine leeren Ecken bleiben.</source>
+        <translation>Drag the slider until the horizon or edges are parallel to the guidelines. The border is then cropped so that no empty corners remain.</translation>
+    </message>
+    <message>
+        <source>Drehen:</source>
+        <translation>Rotate:</translation>
+    </message>
+    <message>
+        <source>0°</source>
+        <translation>0°</translation>
+    </message>
+    <message>
+        <source>Zurück auf 0°</source>
+        <translation>Back to 0°</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleTopBar</name>
+    <message>
+        <source>Obere Leiste (Einfach)</source>
+        <translation>Top Bar (Simple)</translation>
+    </message>
+    <message>
+        <source>Startseite</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Startseite: neues Dokument, Vorlage oder zuletzt geöffnete Datei</source>
+        <translation>Home: new document, template or recently opened file</translation>
+    </message>
+    <message>
+        <source>Grösse ändern …</source>
+        <translation>Resize …</translation>
+    </message>
+    <message>
+        <source>Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst</source>
+        <translation>The same document in a different format; the content is fitted</translation>
+    </message>
+    <message>
+        <source>Suchen</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>Befehle und Hilfe suchen (/ oder %1)</source>
+        <translation>Search commands and help (/ or %1)</translation>
+    </message>
+    <message>
+        <source>Herunterladen</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
+        <translation>PDF for the print shop, PDF for sending, image or SVG</translation>
+    </message>
+    <message>
+        <source>Format der aktuellen Seite: %1</source>
+        <translation>Format of the current page: %1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::SimpleTracePage</name>
+    <message>
+        <source>Nachzeichnen macht aus dem Bild Vektorflächen, die sich ohne Qualitätsverlust vergrössern und einfärben lassen. Das Bild bleibt darunter liegen.</source>
+        <translation>Tracing turns the image into vector areas that can be enlarged and recolored without loss of quality. The image stays underneath.</translation>
+    </message>
+    <message>
+        <source>Vorschau wird berechnet …</source>
+        <translation>Computing preview …</translation>
+    </message>
+</context>
+<context>
     <name>vek::SpellDialog</name>
     <message>
         <source>Rechtschreibprüfung</source>
@@ -22121,8 +31913,112 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Release to open</translation>
     </message>
     <message>
+        <source>Neues Dokument in einer eigenen Grösse</source>
+        <translation>New document in a custom size</translation>
+    </message>
+    <message>
+        <source>Neues Dokument: %1, %2</source>
+        <translation>New document: %1, %2</translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation>%1 of %2</translation>
+    </message>
+    <message>
+        <source>Vorlagen mit der Hauptfarbe %1</source>
+        <translation>Templates with the main color %1</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>Plakat A3</source>
+        <translation>Poster A3</translation>
+    </message>
+    <message>
+        <source>Poster Aushang Anschlag Hochformat</source>
+        <translation>poster notice bulletin portrait</translation>
+    </message>
+    <message>
+        <source>Flyer A5</source>
+        <translation>Flyer A5</translation>
+    </message>
+    <message>
+        <source>Flugblatt Handzettel Prospekt</source>
+        <translation>leaflet handout brochure</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>Business card</translation>
+    </message>
+    <message>
+        <source>Geschäftskarte Kontakt Karte</source>
+        <translation>business card contact card</translation>
+    </message>
+    <message>
+        <source>Einladung A6</source>
+        <translation>Invitation A6</translation>
+    </message>
+    <message>
+        <source>Karte Fest Party Feier</source>
+        <translation>card celebration party festivity</translation>
+    </message>
+    <message>
+        <source>Kalender A3 quer</source>
+        <translation>Calendar A3 landscape</translation>
+    </message>
+    <message>
+        <source>Jahreskalender Wandkalender Querformat</source>
+        <translation>annual calendar wall calendar landscape</translation>
+    </message>
+    <message>
+        <source>Instagram-Beitrag</source>
+        <translation>Instagram post</translation>
+    </message>
+    <message>
+        <source>%1 × %2 px</source>
+        <translation>%1 × %2 px</translation>
+    </message>
+    <message>
+        <source>Social Media Post Facebook Beitrag</source>
+        <translation>social media post facebook</translation>
+    </message>
+    <message>
+        <source>Präsentation 16:9</source>
+        <translation>Presentation 16:9</translation>
+    </message>
+    <message>
+        <source>Folien Vortrag Bildschirm Breitbild</source>
+        <translation>slides talk screen widescreen</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse …</source>
+        <translation>Custom Size …</translation>
+    </message>
+    <message>
+        <source>Breite × Höhe</source>
+        <translation>Width × height</translation>
+    </message>
+    <message>
+        <source>Format Breite Höhe leer neu</source>
+        <translation>format width height blank new</translation>
+    </message>
+    <message>
         <source>Version %1</source>
         <translation>Version %1</translation>
+    </message>
+    <message>
+        <source>Was möchten Sie gestalten?</source>
+        <translation>What would you like to design?</translation>
+    </message>
+    <message>
+        <source>Zum Beispiel: Plakat Sommerfest, Gutschein, Visitenkarte</source>
+        <translation>For example: summer party poster, voucher, business card</translation>
+    </message>
+    <message>
+        <source>Formate und Vorlagen nach Name, Kategorie und Stichwort suchen. Enter öffnet den ersten Treffer, Pfeil nach unten springt in die Treffer.</source>
+        <translation>Search formats and templates by name, category and keyword. Enter opens the first match, Down arrow jumps into the results.</translation>
     </message>
     <message>
         <source>Start</source>
@@ -22149,12 +32045,44 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Tutorial Videos</translation>
     </message>
     <message>
+        <source>Alle</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>Favoriten</source>
+        <translation>Favorites</translation>
+    </message>
+    <message>
+        <source>Eigene Vorlagen</source>
+        <translation>My templates</translation>
+    </message>
+    <message>
+        <source>1 Vorlage</source>
+        <translation>1 template</translation>
+    </message>
+    <message>
+        <source>%1 Vorlagen</source>
+        <translation>%1 templates</translation>
+    </message>
+    <message>
+        <source>Keine Vorlage passt zur Suche. Anderen Begriff, eine andere Kategorie oder Farbe wählen.</source>
+        <translation>No template matches the search. Choose another term, another category or color.</translation>
+    </message>
+    <message>
         <source>Noch keine Dateien geöffnet.</source>
         <translation>No files opened yet.</translation>
     </message>
     <message>
         <source>Dateien lassen sich auch einfach hierher ziehen.</source>
         <translation>You can also simply drag files here.</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>Templates</translation>
+    </message>
+    <message>
+        <source>Farbe:</source>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>nicht mehr vorhanden</source>
@@ -22984,6 +32912,144 @@ Create your own with File › Save as template …</translation>
     </message>
 </context>
 <context>
+    <name>vek::TemplateSearch</name>
+    <message>
+        <source>Rot</source>
+        <translation>Red</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Orange</translation>
+    </message>
+    <message>
+        <source>Gelb</source>
+        <translation>Yellow</translation>
+    </message>
+    <message>
+        <source>Grün</source>
+        <translation>Green</translation>
+    </message>
+    <message>
+        <source>Blau</source>
+        <translation>Blue</translation>
+    </message>
+    <message>
+        <source>Violett</source>
+        <translation>Violet</translation>
+    </message>
+    <message>
+        <source>Dunkel</source>
+        <translation>Dark</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <source>Plakat Poster Aushang Anschlag Werbung</source>
+        <translation>poster bill notice advertising</translation>
+    </message>
+    <message>
+        <source>Flyer Flugblatt Handzettel Prospekt Werbung</source>
+        <translation>flyer leaflet handout brochure advertising</translation>
+    </message>
+    <message>
+        <source>Broschüre Heft Prospekt Katalog Faltblatt Magazin</source>
+        <translation>brochure booklet prospectus catalog leaflet magazine</translation>
+    </message>
+    <message>
+        <source>Büro Brief Briefpapier Geschäft Firma Formular Rechnung</source>
+        <translation>office letter letterhead business company form invoice</translation>
+    </message>
+    <message>
+        <source>Einladung Fest Party Feier Anlass</source>
+        <translation>invitation celebration party festivity occasion</translation>
+    </message>
+    <message>
+        <source>Etikette Etikett Aufkleber Sticker Schild</source>
+        <translation>label tag sticker sign</translation>
+    </message>
+    <message>
+        <source>Gutschein Urkunde Diplom Zertifikat Geschenk Auszeichnung</source>
+        <translation>voucher certificate diploma gift award</translation>
+    </message>
+    <message>
+        <source>Haushalt Liste Plan Checkliste Familie</source>
+        <translation>household list plan checklist family</translation>
+    </message>
+    <message>
+        <source>Kalender Jahr Monat Planer Termine</source>
+        <translation>calendar year month planner appointments</translation>
+    </message>
+    <message>
+        <source>Karte Grusskarte Postkarte Klappkarte Glückwunschkarte</source>
+        <translation>card greeting card postcard folded card congratulations card</translation>
+    </message>
+    <message>
+        <source>Schule Arbeitsblatt Unterricht Klasse Kinder Kindergarten</source>
+        <translation>school worksheet lesson class children kindergarten</translation>
+    </message>
+    <message>
+        <source>Social Media Instagram Facebook Beitrag Post Story</source>
+        <translation>social media instagram facebook post story</translation>
+    </message>
+    <message>
+        <source>Speisekarte Menü Restaurant Essen Getränke</source>
+        <translation>menu restaurant food drinks</translation>
+    </message>
+    <message>
+        <source>Verein Club Mitglieder Sport Musik</source>
+        <translation>association club members sport music</translation>
+    </message>
+    <message>
+        <source>Visitenkarte Geschäftskarte Kontakt Karte</source>
+        <translation>business card contact card</translation>
+    </message>
+</context>
+<context>
+    <name>vek::TemplatesEmptyState</name>
+    <message>
+        <source>Keine Vorlagen gefunden</source>
+        <translation>No templates found</translation>
+    </message>
+    <message>
+        <source>Ordner wählen …</source>
+        <translation>Choose Folder …</translation>
+    </message>
+    <message>
+        <source>Ein Ordner mit Vorlagen, zum Beispiel auf einem Netzlaufwerk</source>
+        <translation>A folder with templates, for example on a network drive</translation>
+    </message>
+    <message>
+        <source>Vorlagen mit dem Setup installieren …</source>
+        <translation>Install Templates with Setup …</translation>
+    </message>
+    <message>
+        <source>Die Vorlagen installiert das Setup von TANGENTA. Gesucht wurde im Ordner %1.</source>
+        <translation>The templates are installed by the TANGENTA setup. The folder searched was %1.</translation>
+    </message>
+    <message>
+        <source>Den Vorlagenordner gibt die IT vor (Gruppenrichtlinie).</source>
+        <translation>The template folder is set by IT (group policy).</translation>
+    </message>
+    <message>
+        <source>Ordner mit Vorlagen wählen, zum Beispiel ein Netzlaufwerk (wie Extras › Optionen › Global › Vorlagen)</source>
+        <translation>Choose a folder with templates, for example a network drive (like Tools › Options › Global › Templates)</translation>
+    </message>
+    <message>
+        <source>Öffnet das installierte Setup («Ändern»): dort die Vorlagen wählen</source>
+        <translation>Opens the installed setup (“Change”): choose the templates there</translation>
+    </message>
+    <message>
+        <source>Lädt das Setup von tangenta.ch: es bringt die Vorlagen mit</source>
+        <translation>Downloads the setup from tangenta.ch: it includes the templates</translation>
+    </message>
+    <message>
+        <source>Ordner mit Vorlagen wählen</source>
+        <translation>Choose a Folder with Templates</translation>
+    </message>
+</context>
+<context>
     <name>vek::TextPropertiesDocker</name>
     <message>
         <source>Zeichen</source>
@@ -23741,6 +33807,192 @@ Create your own with File › Save as template …</translation>
     </message>
 </context>
 <context>
+    <name>vek::UpscaleDialog</name>
+    <message>
+        <source>unter einer Sekunde</source>
+        <translation>under a second</translation>
+    </message>
+    <message numerus="yes">
+        <source>etwa %n Sekunde(n)</source>
+        <translation>
+            <numerusform>about %n second</numerusform>
+            <numerusform>about %n seconds</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>etwa %n Minute(n)</source>
+        <translation>
+            <numerusform>about %n minute</numerusform>
+            <numerusform>about %n minutes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>etwa %1 Stunden</source>
+        <translation>about %1 hours</translation>
+    </message>
+    <message>
+        <source>Auflösung mit KI erhöhen</source>
+        <translation>Increase Resolution with AI</translation>
+    </message>
+    <message>
+        <source>Vorschau</source>
+        <translation>Preview</translation>
+    </message>
+    <message>
+        <source>Vorschau wird berechnet …</source>
+        <translation>Computing preview …</translation>
+    </message>
+    <message>
+        <source>Vorschau: Bildmitte in Zielauflösung, links ohne KI, rechts mit KI</source>
+        <translation>Preview: center of the image at the target resolution, left without AI, right with AI</translation>
+    </message>
+    <message>
+        <source>Bild:</source>
+        <translation>Image:</translation>
+    </message>
+    <message>
+        <source>Auflösung:</source>
+        <translation>Resolution:</translation>
+    </message>
+    <message>
+        <source>Für den Druck: 300 dpi</source>
+        <translation>For print: 300 dpi</translation>
+    </message>
+    <message>
+        <source>Für grosse Drucke: 400 dpi</source>
+        <translation>For large prints: 400 dpi</translation>
+    </message>
+    <message>
+        <source>Doppelte Grösse (2 ×)</source>
+        <translation>Double size (2 ×)</translation>
+    </message>
+    <message>
+        <source>Vierfache Grösse (4 ×)</source>
+        <translation>Quadruple size (4 ×)</translation>
+    </message>
+    <message>
+        <source>Ziel:</source>
+        <translation>Target:</translation>
+    </message>
+    <message>
+        <source>Beste Qualität (Fotos)</source>
+        <translation>Best quality (photos)</translation>
+    </message>
+    <message>
+        <source>Schnell</source>
+        <translation>Fast</translation>
+    </message>
+    <message>
+        <source>Beste Qualität: Real-ESRGAN x4plus, für Fotos. Schnell: Real-ESRGAN General x4v3, etwa zehnmal schneller, etwas weicher.</source>
+        <translation>Best quality: Real-ESRGAN x4plus, for photos. Fast: Real-ESRGAN General x4v3, about ten times faster, slightly softer.</translation>
+    </message>
+    <message>
+        <source>Qualität:</source>
+        <translation>Quality:</translation>
+    </message>
+    <message>
+        <source>Nur das ausgewählte Bild</source>
+        <translation>Only the selected image</translation>
+    </message>
+    <message>
+        <source>Alle Bilder unter</source>
+        <translation>All images below</translation>
+    </message>
+    <message>
+        <source> dpi</source>
+        <translation> dpi</translation>
+    </message>
+    <message>
+        <source>Schwelle in dpi</source>
+        <translation>Threshold in dpi</translation>
+    </message>
+    <message>
+        <source>Bilder:</source>
+        <translation>Images:</translation>
+    </message>
+    <message>
+        <source>Die Grösse auf der Seite bleibt, wie sie ist; nur die Pixel werden ersetzt. Die KI ergänzt feine Einzelheiten, die im Original fehlen. Alles wird auf diesem Rechner gerechnet.</source>
+        <translation>The size on the page stays as it is; only the pixels are replaced. The AI adds fine details that are missing in the original. Everything is computed on this computer.</translation>
+    </message>
+    <message>
+        <source>Modelle herunterladen</source>
+        <translation>Download Models</translation>
+    </message>
+    <message>
+        <source>Auflösung erhöhen</source>
+        <translation>Increase Resolution</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message numerus="yes">
+        <source>im Dokument (%n Bild(er), alle Seiten, Masterseite und Sprachen)</source>
+        <translation>
+            <numerusform>in the document (%n image, all pages, master page and languages)</numerusform>
+            <numerusform>in the document (%n images, all pages, master page and languages)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Zum Hochrechnen braucht TANGENTA einmalig die Modelle «Real-ESRGAN» (Lizenz BSD-3-Clause, zusammen %1 MB). Sie werden von %2 geladen, geprüft und unter %3 gespeichert. Ihre Bilder verlassen den Rechner nicht.</source>
+        <translation>To upscale, TANGENTA needs the “Real-ESRGAN” models once (BSD-3-Clause license, %1 MB in total). They are downloaded from %2, verified and saved in %3. Your images do not leave the computer.</translation>
+    </message>
+    <message>
+        <source>%1 × %2 Pixel, auf der Seite %3 × %4 mm</source>
+        <translation>%1 × %2 pixels, %3 × %4 mm on the page</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1 dpi&lt;/b&gt; wirksam bei dieser Grösse</source>
+        <translation>&lt;b&gt;%1 dpi&lt;/b&gt; effective at this size</translation>
+    </message>
+    <message>
+        <source>Hat schon %1 dpi: hier gibt es nichts zu tun.</source>
+        <translation>Already has %1 dpi: nothing to do here.</translation>
+    </message>
+    <message>
+        <source>Ergebnis: %1 × %2 Pixel (%3 ×), %4 dpi, Datei etwa %5 MB</source>
+        <translation>Result: %1 × %2 pixels (%3 ×), %4 dpi, file about %5 MB</translation>
+    </message>
+    <message>
+        <source>(höchstens %1-fach)</source>
+        <translation>(at most %1 ×)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) werden hochgerechnet, Dateien zusammen etwa %1 MB.</source>
+        <translation>
+            <numerusform>%n image will be upscaled, files about %1 MB in total.</numerusform>
+            <numerusform>%n images will be upscaled, files about %1 MB in total.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Bild(er) haben das Ziel schon erreicht.</source>
+        <translation>
+            <numerusform>%n image already meets the target.</numerusform>
+            <numerusform>%n images already meet the target.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Dauer: %1 auf dem Prozessor dieses Rechners</source>
+        <translation>Duration: %1 on this computer’s processor</translation>
+    </message>
+    <message>
+        <source>Dauer: %1 auf der Grafikkarte %2</source>
+        <translation>Duration: %1 on the graphics card %2</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht: Bild %1 von %2 …</source>
+        <translation>Increasing resolution with AI: image %1 of %2 …</translation>
+    </message>
+    <message>
+        <source>Auflösung wird mit KI erhöht …</source>
+        <translation>Increasing resolution with AI …</translation>
+    </message>
+    <message>
+        <source>Noch %1</source>
+        <translation>%1 left</translation>
+    </message>
+</context>
+<context>
     <name>vek::ViewportPicker</name>
     <message>
         <source>Mit der Maus den Bereich markieren, der auf der Seite sichtbar sein soll (Anfang und Ende, Zeilen und Spalten). Blau hinterlegt: feste Kopfzeilen und -spalten, die beim Blättern stehen bleiben.</source>
@@ -23916,6 +34168,25 @@ Create your own with File › Save as template …</translation>
     <message>
         <source>Zugang funktioniert. %1 antwortet mit Modell %2: „%3“</source>
         <translation>Access works. %1 answers with model %2: “%3”</translation>
+    </message>
+</context>
+<context>
+    <name>vek::aidevice</name>
+    <message>
+        <source>Prozessor</source>
+        <translation>Processor</translation>
+    </message>
+    <message>
+        <source>%1 (im Prozessor)</source>
+        <translation>%1 (integrated in the processor)</translation>
+    </message>
+    <message>
+        <source>%1 (%2 GB)</source>
+        <translation>%1 (%2 GB)</translation>
+    </message>
+    <message>
+        <source>%1 (%2 MB)</source>
+        <translation>%1 (%2 MB)</translation>
     </message>
 </context>
 <context>
@@ -24231,6 +34502,69 @@ Create your own with File › Save as template …</translation>
     </message>
 </context>
 <context>
+    <name>vek::download</name>
+    <message>
+        <source>PDF für die Druckerei</source>
+        <translation>PDF for the print shop</translation>
+    </message>
+    <message>
+        <source>PDF zum Verschicken</source>
+        <translation>PDF for sending</translation>
+    </message>
+    <message>
+        <source>Bild PNG</source>
+        <translation>PNG image</translation>
+    </message>
+    <message>
+        <source>Bild JPG</source>
+        <translation>JPG image</translation>
+    </message>
+    <message>
+        <source>SVG</source>
+        <translation>SVG</translation>
+    </message>
+    <message>
+        <source>Endformat mit %1 mm Anschnitt, fehlender Anschnitt gespiegelt, Voreinstellung Druckvorstufe (CMYK)</source>
+        <translation>Trim size with %1 mm bleed, missing bleed mirrored, Prepress preset (CMYK)</translation>
+    </message>
+    <message>
+        <source>Klein, Schriften eingebettet, Text durchsuchbar</source>
+        <translation>Small, fonts embedded, text searchable</translation>
+    </message>
+    <message>
+        <source>Für Bildschirm und Web, je Seite ein Bild</source>
+        <translation>For screen and web, one image per page</translation>
+    </message>
+    <message>
+        <source>Für Fotos und Mail, klein, je Seite ein Bild</source>
+        <translation>For photos and email, small, one image per page</translation>
+    </message>
+    <message>
+        <source>Vektorgrafik fürs Web, je Seite eine Datei</source>
+        <translation>Vector graphics for the web, one file per page</translation>
+    </message>
+    <message>
+        <source>PDF (*.pdf)</source>
+        <translation>PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <source>PNG-Bild (*.png)</source>
+        <translation>PNG image (*.png)</translation>
+    </message>
+    <message>
+        <source>JPG-Bild (*.jpg *.jpeg)</source>
+        <translation>JPG image (*.jpg *.jpeg)</translation>
+    </message>
+    <message>
+        <source>SVG (*.svg)</source>
+        <translation>SVG (*.svg)</translation>
+    </message>
+    <message>
+        <source>Keine Seiten gewählt.</source>
+        <translation>No pages selected.</translation>
+    </message>
+</context>
+<context>
     <name>vek::fx</name>
     <message>
         <source>Gerissenes Papier</source>
@@ -24329,6 +34663,22 @@ Create your own with File › Save as template …</translation>
         <source>ONNX Runtime wurde nicht gefunden. Sie gehört neben das Programm (onnxruntime.dll bzw. libonnxruntime) oder wird als Paket installiert.</source>
         <translation>ONNX Runtime was not found. It belongs next to the program (onnxruntime.dll or libonnxruntime) or is installed as a package.</translation>
     </message>
+    <message>
+        <source>zu wenig Grafikspeicher</source>
+        <translation>not enough graphics memory</translation>
+    </message>
+    <message>
+        <source>Fehler der Grafikkarte</source>
+        <translation>graphics card error</translation>
+    </message>
+    <message>
+        <source>KI-Modell «%1» rechnet auf dem Prozessor: %2 hat es nicht geschafft (%3).</source>
+        <translation>AI model “%1” runs on the processor: %2 could not handle it (%3).</translation>
+    </message>
+    <message>
+        <source>KI-Modell «%1» rechnet über %2: %3 hat es nicht geschafft (%4).</source>
+        <translation>AI model “%1” runs via %2: %3 could not handle it (%4).</translation>
+    </message>
 </context>
 <context>
     <name>vek::outline</name>
@@ -24359,6 +34709,307 @@ Create your own with File › Save as template …</translation>
     <message>
         <source>Pinselstrich</source>
         <translation>Brush stroke</translation>
+    </message>
+</context>
+<context>
+    <name>vek::pageformat</name>
+    <message>
+        <source>Letter</source>
+        <translation>Letter</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Legal</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>Business card</translation>
+    </message>
+    <message>
+        <source>Instagram-Beitrag</source>
+        <translation>Instagram post</translation>
+    </message>
+    <message>
+        <source>Instagram quadratisch</source>
+        <translation>Instagram square</translation>
+    </message>
+    <message>
+        <source>Instagram-Story</source>
+        <translation>Instagram story</translation>
+    </message>
+    <message>
+        <source>Facebook-Beitrag</source>
+        <translation>Facebook post</translation>
+    </message>
+    <message>
+        <source>YouTube-Vorschaubild</source>
+        <translation>YouTube thumbnail</translation>
+    </message>
+    <message>
+        <source>Präsentation 16:9</source>
+        <translation>Presentation 16:9</translation>
+    </message>
+    <message>
+        <source>Quadratisch</source>
+        <translation>Square</translation>
+    </message>
+    <message>
+        <source>Querformat</source>
+        <translation>Landscape</translation>
+    </message>
+    <message>
+        <source>Hochformat</source>
+        <translation>Portrait</translation>
+    </message>
+    <message>
+        <source>%1 × %2 px</source>
+        <translation>%1 × %2 px</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>Eigene Grösse · %1</source>
+        <translation>Custom size · %1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::printcheck</name>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Bild</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <source>Foto</source>
+        <translation>Photo</translation>
+    </message>
+    <message>
+        <source>Rahmen</source>
+        <translation>Frame</translation>
+    </message>
+    <message>
+        <source>QR-Code</source>
+        <translation>QR code</translation>
+    </message>
+    <message>
+        <source>Strichcode</source>
+        <translation>Barcode</translation>
+    </message>
+    <message>
+        <source>Tabelle</source>
+        <translation>Table</translation>
+    </message>
+    <message>
+        <source>Diagramm</source>
+        <translation>Chart</translation>
+    </message>
+    <message>
+        <source>Gruppe mit Text</source>
+        <translation>Group with text</translation>
+    </message>
+    <message>
+        <source>Gruppe</source>
+        <translation>Group</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <translation>Shape</translation>
+    </message>
+    <message>
+        <source>Text «%1»</source>
+        <translation>Text “%1”</translation>
+    </message>
+    <message>
+        <source>Nach innen rücken</source>
+        <translation>Move inside</translation>
+    </message>
+    <message>
+        <source>Bis in den Anschnitt ziehen</source>
+        <translation>Extend into bleed</translation>
+    </message>
+    <message>
+        <source>Mustertext löschen</source>
+        <translation>Delete sample text</translation>
+    </message>
+    <message>
+        <source>Leeren Rahmen entfernen</source>
+        <translation>Remove empty frame</translation>
+    </message>
+    <message>
+        <source>Schrift vergrössern</source>
+        <translation>Enlarge text</translation>
+    </message>
+    <message>
+        <source>Schriftfarbe</source>
+        <translation>Text color</translation>
+    </message>
+</context>
+<context>
+    <name>vek::printcheck::Checker</name>
+    <message>
+        <source>Leere Bildzelle in einer Tabelle</source>
+        <translation>Empty image cell in a table</translation>
+    </message>
+    <message>
+        <source>%1 leere Bildzellen in einer Tabelle</source>
+        <translation>%1 empty image cells in a table</translation>
+    </message>
+    <message>
+        <source>Ziehen Sie ein Foto auf jede Zelle mit dem Bildsymbol; leer bleibt sie im Druck weiss.</source>
+        <translation>Drag a photo onto each cell with the image icon; if left empty, it stays white in print.</translation>
+    </message>
+    <message>
+        <source>%1 wird angeschnitten</source>
+        <translation>%1 is cut off</translation>
+    </message>
+    <message>
+        <source>Ein Teil ragt über den Seitenrand und fällt beim Schneiden weg.</source>
+        <translation>Part of it extends beyond the page edge and is lost when trimming.</translation>
+    </message>
+    <message>
+        <source>%1 zu nah am Rand</source>
+        <translation>%1 too close to the edge</translation>
+    </message>
+    <message>
+        <source>Nur %1 mm vom Schnitt. Die Druckerei schneidet auf etwa 1 mm genau; halten Sie mindestens %2 mm Abstand.</source>
+        <translation>Only %1 mm from the trim. The print shop trims to within about 1 mm; keep at least %2 mm away.</translation>
+    </message>
+    <message>
+        <source>%1 endet knapp vor dem Rand</source>
+        <translation>%1 ends just short of the edge</translation>
+    </message>
+    <message>
+        <source>Zwischen der Kante und dem Schnitt bleiben %1 mm; nach dem Schneiden sieht man dort einen weissen Streifen. Lassen Sie randabfallende Objekte %2 mm über den Rand in den Anschnitt reichen.</source>
+        <translation>%1 mm remain between the edge and the trim; after trimming, a white strip shows there. Let full-bleed objects extend %2 mm beyond the edge into the bleed.</translation>
+    </message>
+    <message>
+        <source>%1 reicht nicht ganz in den Anschnitt</source>
+        <translation>%1 does not quite reach into the bleed</translation>
+    </message>
+    <message>
+        <source>Es ragt nur %1 mm über den Rand; die Druckerei braucht %2 mm Anschnitt.</source>
+        <translation>It extends only %1 mm beyond the edge; the print shop needs %2 mm of bleed.</translation>
+    </message>
+    <message>
+        <source>%1 ohne Anschnitt</source>
+        <translation>%1 without bleed</translation>
+    </message>
+    <message>
+        <source>Die Fläche reicht bis an den Rand, aber nicht darüber. TANGENTA ergänzt den Anschnitt beim Herunterladen gespiegelt; bei einer einfarbigen Fläche sieht man keinen Unterschied.</source>
+        <translation>The area reaches the edge but not beyond it. TANGENTA adds the bleed by mirroring when downloading; with a single-color area, you see no difference.</translation>
+    </message>
+    <message>
+        <source>Es reicht bis an den Rand, aber nicht %1 mm darüber. Beim Herunterladen wird der Anschnitt gespiegelt ergänzt; bei Fotos und Verläufen fällt das oft auf.</source>
+        <translation>It reaches the edge but not %1 mm beyond it. When downloading, the bleed is added by mirroring; with photos and gradients, this is often noticeable.</translation>
+    </message>
+    <message>
+        <source>«Beheben» zieht es bis an den Rand des Anschnitts.</source>
+        <translation>“Fix” extends it to the edge of the bleed.</translation>
+    </message>
+    <message>
+        <source>Das Objekt ist gesperrt.</source>
+        <translation>The object is locked.</translation>
+    </message>
+    <message>
+        <source>Nur %1 mm vom Schnitt. Die Druckerei schneidet auf etwa 1 mm genau; halten Sie mindestens %2 mm Abstand oder lassen Sie es über den Rand in den Anschnitt reichen.</source>
+        <translation>Only %1 mm from the trim. The print shop trims to within about 1 mm; keep at least %2 mm away or let it extend beyond the edge into the bleed.</translation>
+    </message>
+    <message>
+        <source>Es ist breiter oder höher als der sichere Bereich: verkleinern Sie es.</source>
+        <translation>It is wider or taller than the safe area: make it smaller.</translation>
+    </message>
+    <message>
+        <source>«Beheben» rückt es %1 mm nach innen.</source>
+        <translation>“Fix” moves it %1 mm inward.</translation>
+    </message>
+    <message>
+        <source>Bild wird unscharf (%1 dpi)</source>
+        <translation>Image will be blurry (%1 dpi)</translation>
+    </message>
+    <message>
+        <source>Bild unter 300 dpi (%1 dpi)</source>
+        <translation>Image below 300 dpi (%1 dpi)</translation>
+    </message>
+    <message>
+        <source>Für den Druck braucht ein Foto rund 300 dpi in der gedruckten Grösse; dieses hat %1 × %2 Pixel.</source>
+        <translation>For print, a photo needs about 300 dpi at the printed size; this one has %1 × %2 pixels.</translation>
+    </message>
+    <message>
+        <source>«Beheben» öffnet «Auflösung mit KI erhöhen».</source>
+        <translation>“Fix” opens “Increase Resolution with AI”.</translation>
+    </message>
+    <message>
+        <source>Leerer Fotorahmen</source>
+        <translation>Empty photo frame</translation>
+    </message>
+    <message>
+        <source>Am Bildschirm steht «Foto hierher ziehen», im Druck bleibt der Rahmen leer. Ziehen Sie ein Foto hinein.</source>
+        <translation>On screen it says “Drag a photo here”; in print the frame stays empty. Drag a photo into it.</translation>
+    </message>
+    <message>
+        <source>«Beheben» entfernt den leeren Rahmen.</source>
+        <translation>“Fix” removes the empty frame.</translation>
+    </message>
+    <message>
+        <source>Mustertext: %1</source>
+        <translation>Sample text: %1</translation>
+    </message>
+    <message>
+        <source>Dieser Text stammt aus einem Layout oder einer Vorlage. Doppelklicken Sie ihn und schreiben Sie Ihren eigenen.</source>
+        <translation>This text comes from a layout or a template. Double-click it and write your own.</translation>
+    </message>
+    <message>
+        <source>«Beheben» löscht den Mustertext.</source>
+        <translation>“Fix” deletes the sample text.</translation>
+    </message>
+    <message>
+        <source>Sehr kleine Schrift (%1 pt): %2</source>
+        <translation>Very small text (%1 pt): %2</translation>
+    </message>
+    <message>
+        <source>Gedruckt ist Schrift unter %1 pt kaum lesbar.</source>
+        <translation>In print, text below %1 pt is hard to read.</translation>
+    </message>
+    <message>
+        <source>«Beheben» vergrössert die kleinen Stellen auf %1 pt.</source>
+        <translation>“Fix” enlarges the small parts to %1 pt.</translation>
+    </message>
+    <message>
+        <source>Schwacher Kontrast (%1 : 1): %2</source>
+        <translation>Low contrast (%1:1): %2</translation>
+    </message>
+    <message>
+        <source>Die Schrift hebt sich kaum vom Hintergrund ab; gedruckt wirkt das noch blasser. Gut lesbar ist ab etwa %1 : 1.</source>
+        <translation>The text barely stands out from the background; in print it looks even paler. Good legibility starts at about %1:1.</translation>
+    </message>
+    <message>
+        <source>«Beheben» setzt die Schrift auf Schwarz.</source>
+        <translation>“Fix” sets the text to black.</translation>
+    </message>
+    <message>
+        <source>«Beheben» setzt die Schrift auf Weiss.</source>
+        <translation>“Fix” sets the text to white.</translation>
+    </message>
+    <message>
+        <source>Das Dokument folgt dem CI «%1»; diese Farbe bzw. Schrift gehört nicht dazu. Wählen Sie eine Hausfarbe oder eine Schrift aus dem Register «Marke».</source>
+        <translation>The document follows the CI “%1”; this color or font is not part of it. Choose a brand color or a font from the “Brand” tab.</translation>
     </message>
 </context>
 <context>
@@ -24465,6 +35116,45 @@ Create your own with File › Save as template …</translation>
     <message>
         <source>PTX fehlt</source>
         <translation>PTX missing</translation>
+    </message>
+</context>
+<context>
+    <name>vek::upscale</name>
+    <message>
+        <source>Das Modell %1 fehlt.</source>
+        <translation>The model %1 is missing.</translation>
+    </message>
+    <message>
+        <source>Kein Bild</source>
+        <translation>No image</translation>
+    </message>
+    <message>
+        <source>Mehr als vierfach geht in einem Durchgang nicht</source>
+        <translation>More than four times is not possible in one pass</translation>
+    </message>
+    <message>
+        <source>Abgebrochen.</source>
+        <translation>Canceled.</translation>
+    </message>
+    <message>
+        <source>Das Modell hat nicht gerechnet</source>
+        <translation>The model did not run</translation>
+    </message>
+    <message>
+        <source>Unerwartete Ausgabe des Modells</source>
+        <translation>Unexpected model output</translation>
+    </message>
+    <message>
+        <source>Höchstens %1-fach</source>
+        <translation>At most %1 ×</translation>
+    </message>
+    <message>
+        <source>Das Bild fehlt im Bildspeicher.</source>
+        <translation>The image is missing from the image store.</translation>
+    </message>
+    <message>
+        <source>Das Bild liess sich nicht speichern.</source>
+        <translation>The image could not be saved.</translation>
     </message>
 </context>
 </TS>

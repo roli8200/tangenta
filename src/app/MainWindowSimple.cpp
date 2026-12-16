@@ -1,0 +1,397 @@
+// Perspektive «Einfach» im Hauptfenster (ROKA 14.12.2026): Seitenleiste (Etappe B1; die Leiste selbst steht in
+// SimpleSidebar.cpp und SimpleRegisters.cpp), obere Leiste, Kontextleiste (kurze Stufe der Eigenschaftsleiste),
+// Seitenstreifen, «Herunterladen» nach Zweck und «Grösse ändern …» (Etappe B2). Der Konstruktor des Hauptfensters ruft
+// nur createSimpleSidebar() und setupSimpleBars().
+#include "MainWindow.h"
+
+#include "Busy.h"
+#include "Canvas.h"
+#include "DocumentIO.h"
+#include "Icons.h"
+#include "OptionsDialog.h"
+#include "PageFormats.h"
+#include "PropertyBar.h"
+#include "ResizeDocumentDialog.h"
+#include "SimpleDownload.h"
+#include "SimpleHints.h"
+#include "SimpleImageWidgets.h"
+#include "SimplePageStrip.h"
+#include "SimpleSidebar.h"
+#include "SimpleTopBar.h"
+#include "StartPanel.h"
+#include "TransformDocker.h"
+
+#include <QAction>
+#include <QApplication>
+#include <QDir>
+#include <QDockWidget>
+#include <QFileInfo>
+#include <QMdiArea>
+#include <QMdiSubWindow>
+#include <QMenu>
+#include <QMessageBox>
+#include <QSettings>
+#include <QStackedWidget>
+#include <QStatusBar>
+#include <QToolButton>
+
+namespace vek {
+
+// --- Seitenleiste (Etappe B1) ---------------------------------------------------------------------------------------
+
+void MainWindow::createSimpleSidebar()
+{
+    SimpleSidebar::Hooks hooks;
+    hooks.showHelp = [this](const QString& topic) { showHelp(topic); };
+    hooks.importImage = [this] { importFiles(); };
+    hooks.insertQrCode = [this] { insertQrCode(); };
+    hooks.insertBarcode = [this] {
+        if (auto* a = findChild<QAction*>(QStringLiteral("editInsertBarcode")))
+            a->trigger();
+    };
+    hooks.insertQrBill = [this] { insertQrBill(); };
+    hooks.linkCi = [this] {
+        if (auto* a = findChild<QAction*>(QStringLiteral("linkCi")))
+            a->trigger();
+    };
+    hooks.openTemplate = [this](const QString& path) { withPerspectiveQuestion([this, path] { openFile(path); }); };
+    hooks.imageSearchOptions = [this](QWidget* parent) {
+        OptionsDialog options(m_editor, this, parent);
+        options.selectPage(tr("Global/Bildersuche"));
+        options.exec();
+    };
+    hooks.message = [this](const QString& text) { statusBar()->showMessage(text, 10000); };
+
+    m_simpleSidebar = new SimpleSidebar(this, m_editor, *m_canvas, std::move(hooks));
+    // Register KI: die einfachen Bild- und KI-Werkzeuge (Etappe B4)
+    m_simpleSidebar->setRegisterWidget(QStringLiteral("ki"), new SimpleKiPanel(*simpleImageTools()));
+    addDockWidget(Qt::LeftDockWidgetArea, m_simpleSidebar);
+    m_simpleSidebar->hide(); // «Fortgeschritten» wie bisher; in «Einfach» zeigt die Perspektive sie
+}
+
+// --- Leisten (Etappe B2) ------------------------------------------------------------------------------------------
+
+PropertyBar* MainWindow::propertyBar() const
+{
+    return static_cast<PropertyBar*>(m_propertyBar);
+}
+
+void MainWindow::setupSimpleBars()
+{
+    // Obere Leiste: eigene Zeile unter der Menüleiste, über der Eigenschaftsleiste (die Standardleiste ist in «Einfach» aus)
+    m_simpleTopBar = new SimpleTopBar(m_editor, m_undo, m_redo, this);
+    m_simpleTopBar->setNameProvider([this] { return documentBaseName(); });
+    insertToolBar(m_propertyBar, m_simpleTopBar);
+    insertToolBarBreak(m_propertyBar);
+    connect(m_simpleTopBar, &SimpleTopBar::startPageRequested, this, &MainWindow::showStartPage);
+    connect(m_simpleTopBar, &SimpleTopBar::resizeRequested, this, &MainWindow::resizeDocument);
+    connect(m_simpleTopBar, &SimpleTopBar::downloadRequested, this, &MainWindow::showDownloadPanel);
+    connect(m_simpleTopBar, &SimpleTopBar::searchRequested, this, [this] { showCommandSearch(); });
+    m_perspectives->registerWidget(m_simpleTopBar, Perspective::Simple);
+
+    // Seitenstreifen unten
+    m_simplePageStrip = new SimplePageStrip(m_editor, *m_canvas, this);
+    m_simplePageDock = SimplePageStrip::createDock(this, m_simplePageStrip);
+    m_perspectives->registerWidget(m_simplePageDock, Perspective::Simple);
+    // Gehören zur Perspektive: nicht über die Kontextmenüs der Leisten ein- oder ausschaltbar
+    m_simpleTopBar->toggleViewAction()->setVisible(false);
+    m_simplePageDock->toggleViewAction()->setVisible(false);
+
+    // Kontextleiste: die Eigenschaftsleiste in der kurzen Stufe
+    PropertyBar* bar = propertyBar();
+    bar->setMoreMenu([this](QMenu* menu, const QString& kind) { fillSimpleMoreMenu(menu, kind); });
+    // Ausgewähltes Bild: die einfachen Bild- und KI-Werkzeuge (Etappe B4); «Mehr …» hat die Leiste schon am Ende (mit dem
+    // Menü Bitmaps), der eigene der Bildleiste entfällt hier
+    auto* imageBar = new SimpleImageBar(*simpleImageTools());
+    if (QToolButton* more = imageBar->button(QStringLiteral("more")))
+        more->setVisible(false);
+    bar->setImageSection(imageBar);
+    connect(m_perspectives, &PerspectiveManager::changed, this, [this] {
+        const bool simple = m_perspectives->current() == Perspective::Simple;
+        propertyBar()->setCompact(simple);
+        m_canvas->setBeginnerHandles(simple); // Drehgriff, Text ohne Strecken (PickTool)
+        if (m_pageNavigator)
+            m_pageNavigator->setVisible(!simple); // in «Einfach» zeigt der Seitenstreifen die Seiten
+        if (!simple && m_startOverlay)
+            showStartPage(false);
+    });
+
+    // Befehle für das Menü Datei von «Einfach» (perspective::simpleMenus)
+    auto* download = new QAction(icon(QStringLiteral("download")), tr("Herunterladen …"), this);
+    download->setObjectName(QStringLiteral("fileDownload"));
+    download->setStatusTip(tr("PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG"));
+    connect(download, &QAction::triggered, this, &MainWindow::showDownloadPanel);
+    auto* resize = new QAction(icon(QStringLiteral("page-resize")), tr("Grösse ändern …"), this);
+    resize->setObjectName(QStringLiteral("fileResizeDocument"));
+    resize->setStatusTip(tr("Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst"));
+    connect(resize, &QAction::triggered, this, &MainWindow::resizeDocument);
+    setupSimpleHints();
+}
+
+// --- Hinweise beim ersten Arbeiten in «Einfach» -------------------------------------------------------------------
+
+void MainWindow::setupSimpleHints()
+{
+    m_simpleHints = new SimpleHints(this);
+    m_simpleHints->setSteps({
+        {[this]() -> QWidget* { return m_simpleSidebar; }, tr("Alles zum Einfügen"),
+         tr("Hier finden Sie Vorlagen, Elemente, Text und Fotos: anklicken oder auf die Seite ziehen.")},
+        {[this]() -> QWidget* { return m_propertyBar; }, tr("Ändern"),
+         tr("Wählen Sie etwas auf der Seite aus – hier oben ändern Sie dann Farbe, Schrift und Grösse.")},
+        {[this]() -> QWidget* { return m_simpleTopBar ? static_cast<QWidget*>(m_simpleTopBar->downloadButton()) : nullptr; }, tr("Fertig?"),
+         tr("Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.")},
+    });
+    m_simpleHints->setReady([this] {
+        return m_perspectives && m_perspectives->current() == Perspective::Simple && !m_documentless && !m_startOverlay && isVisible()
+               && !QApplication::activeModalWidget();
+    });
+    // Hilfe › «Hinweise wieder anzeigen» (nur in «Einfach»; das Menü Hilfe ist in beiden Perspektiven dasselbe)
+    auto* again = new QAction(icon(QStringLiteral("help-contents")), tr("Hinweise wieder anzeigen"), this);
+    again->setObjectName(QStringLiteral("helpShowHints"));
+    again->setStatusTip(tr("Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen"));
+    connect(again, &QAction::triggered, this, [this] { m_simpleHints->reset(); });
+    if (QMenu* help = findChild<QMenu*>(QStringLiteral("menu-help"))) {
+        QAction* about = findChild<QAction*>(QStringLiteral("about"));
+        help->insertAction(about && help->actions().contains(about) ? about : nullptr, again);
+    }
+    auto sync = [this, again] {
+        const bool simple = m_perspectives->current() == Perspective::Simple;
+        again->setVisible(simple);
+        if (simple)
+            m_simpleHints->maybeShow();
+        else
+            m_simpleHints->cancel();
+    };
+    connect(m_perspectives, &PerspectiveManager::changed, this, sync);
+    sync();
+}
+
+void MainWindow::fillSimpleMoreMenu(QMenu* menu, const QString& kind)
+{
+    auto showDock = [](QDockWidget* dock) {
+        if (!dock)
+            return;
+        dock->show();
+        dock->raise();
+    };
+    auto add = [menu](const QString& iconName, const QString& text, const std::function<void()>& fn) {
+        QAction* a = menu->addAction(icon(iconName), text);
+        QObject::connect(a, &QAction::triggered, menu, fn);
+        return a;
+    };
+    if (kind == QLatin1String("page")) {
+        add(QStringLiteral("page-settings"), tr("Seite einrichten …"), [this] {
+            OptionsDialog dialog(m_editor, this, this);
+            dialog.selectPage(tr("Dokument") + tr("/Seitengrösse"));
+            dialog.exec();
+        });
+        add(QStringLiteral("fill-uniform"), tr("Hintergrund …"), [this] {
+            OptionsDialog dialog(m_editor, this, this);
+            dialog.selectPage(tr("Dokument") + tr("/Hintergrund"));
+            dialog.exec();
+        });
+        add(QStringLiteral("pages-list"), tr("Seiten verwalten …"), [this, showDock] { showDock(m_pagesDock); });
+        return;
+    }
+    if (kind == QLatin1String("chart")) {
+        // Diagramm: Daten, Umwandeln in eine Gruppe (Füllung und Kontur des Objekts gelten hier nicht)
+        add(QStringLiteral("chart-data"), tr("Diagrammdaten bearbeiten …"), [this] {
+            if (const QList<const DrawObject*> sel = m_editor.selectedObjects(); sel.size() == 1)
+                editChart(sel.first()->id());
+        });
+        add(QStringLiteral("to-curves"), tr("In Formen und Texte umwandeln"), [this] { m_editor.convertSelectionToCurves(); });
+        menu->addSeparator();
+        add(QStringLiteral("tool-transform"), tr("Transformieren …"), [this] { showTransformDocker(0); });
+        add(QStringLiteral("docker"), tr("Objekteigenschaften …"), [this, showDock] { showDock(m_propertiesDock); });
+        return;
+    }
+    if (kind == QLatin1String("image")) {
+        if (QMenu* bitmaps = findChild<QMenu*>(QStringLiteral("menu-bitmaps")))
+            menu->addMenu(bitmaps); // alle Bildbefehle wie in «Fortgeschritten»
+        menu->addSeparator();
+    }
+    if (kind == QLatin1String("text")) {
+        add(QStringLiteral("docker-text"), tr("Zeichen und Absatz …"), [this, showDock] { showDock(m_textPropsDock); });
+        add(QStringLiteral("docker-styles"), tr("Stile …"), [this, showDock] { showDock(m_stylesDock); });
+    }
+    if (kind != QLatin1String("image") && kind != QLatin1String("line")) {
+        add(QStringLiteral("fill-uniform"), tr("Füllung …"), [this] { editUniformFill(); });
+        add(QStringLiteral("fill-linear"), tr("Farbverlauf …"), [this] { editFountainFill(); });
+    }
+    if (kind != QLatin1String("image") && kind != QLatin1String("text"))
+        add(QStringLiteral("outline-pen"), tr("Konturstift …"), [this] { editOutlinePen(); });
+    if (kind == QLatin1String("rectangle") || kind == QLatin1String("shape"))
+        add(QStringLiteral("corner-round"), tr("Ecken …"), [this, showDock] { showDock(m_cornersDock); });
+    menu->addSeparator();
+    add(QStringLiteral("tool-transform"), tr("Transformieren …"), [this] { showTransformDocker(0); });
+    add(QStringLiteral("docker"), tr("Objekteigenschaften …"), [this, showDock] { showDock(m_propertiesDock); });
+}
+
+// --- Startseite über den Dokumenten -------------------------------------------------------------------------------
+
+void MainWindow::showStartPage(bool show)
+{
+    if (show && m_documentless)
+        show = false; // ohne Dokument ist die Startseite ohnehin da
+    if (show == m_startOverlay) {
+        if (m_simpleTopBar)
+            m_simpleTopBar->setStartPageShown(show);
+        return;
+    }
+    m_startOverlay = show;
+    if (show) {
+        m_startPanel->hideLoading();
+        m_startPanel->setRecentFiles(recentFiles());
+        m_workspace->setCurrentWidget(m_startPanel);
+        // Wie ohne Dokument: Seitenleiste, Kontextleiste und Seitenstreifen weg (ausgegraut verwirrten sie), die Lage
+        // merken (gilt auch, wenn die Perspektive gespeichert wird); die obere Leiste bleibt für den Weg zurück
+        m_stateBeforeDocumentless = saveState(4);
+        hideForDocumentless();
+        if (m_simpleTopBar)
+            m_simpleTopBar->show();
+        // Befehle, die ein Dokument brauchen, ruhen wie ohne Dokument; die obere Leiste bleibt bedienbar (zurück)
+        lockForDocumentless();
+        if (m_simpleTopBar && m_lockedWidgets.removeAll(QPointer<QWidget>(m_simpleTopBar)) > 0)
+            m_simpleTopBar->setEnabled(true);
+        m_startPanel->setFocus();
+        if (m_simpleHints)
+            m_simpleHints->cancel();
+    } else {
+        m_workspace->setCurrentWidget(m_mdi);
+        // Lage von vorher bzw. der inzwischen gewählten Perspektive (PerspectiveManager legt sie hier ab)
+        if (!m_stateBeforeDocumentless.isEmpty())
+            restoreState(m_stateBeforeDocumentless, 4);
+        m_stateBeforeDocumentless.clear();
+        if (m_perspectives)
+            m_perspectives->refreshWidgets();
+        for (const QPointer<QAction>& a : std::as_const(m_lockedActions))
+            if (a)
+                a->setEnabled(true);
+        for (const QPointer<QWidget>& w : std::as_const(m_lockedWidgets))
+            if (w)
+                w->setEnabled(true);
+        m_lockedActions.clear();
+        m_lockedWidgets.clear();
+        updateActions();
+        if (m_canvas)
+            m_canvas->setFocus();
+        if (m_simpleHints)
+            m_simpleHints->maybeShow();
+    }
+    if (m_simpleTopBar)
+        m_simpleTopBar->setStartPageShown(show);
+}
+
+// --- Herunterladen ------------------------------------------------------------------------------------------------
+
+void MainWindow::showDownloadPanel()
+{
+    if (m_documentless)
+        return;
+    auto* panel = new DownloadPanel(m_editor.document().pageCount(), m_editor.currentPageIndex(), this);
+    connect(panel, &DownloadPanel::downloadRequested, this,
+            [this](download::Purpose purpose, const QList<int>& pages) { downloadFor(int(purpose), pages); });
+    connect(panel, &DownloadPanel::checkRequested, this, [this](const QList<int>& pages) { showPrintCheck(pages); });
+    QWidget* anchor = m_simpleTopBar && m_simpleTopBar->isVisible() ? static_cast<QWidget*>(m_simpleTopBar->downloadButton()) : m_canvas;
+    panel->popup(anchor);
+}
+
+QStringList MainWindow::downloadFor(int purposeId, const QList<int>& pages, const QString& givenPath, QString* errorOut)
+{
+    const auto purpose = download::Purpose(purposeId);
+    const bool pdf = purpose == download::Purpose::PrintPdf || purpose == download::Purpose::SendPdf;
+    if (purpose == download::Purpose::PrintPdf && !errorOut) {
+        // Vor dem Druck prüfen: Ränder, Anschnitt, Bilder, Platzhalter, Schrift und das CI (PrintCheck.h)
+        if (!checkBeforePrint(pages))
+            return {};
+    } else if (pdf && !errorOut && !confirmCiBeforeExport()) { // CI-Prüfung wie bei «Als PDF freigeben»
+        return {};
+    }
+    QString path = givenPath;
+    if (path.isEmpty()) {
+        // Name wie beim Speichern; zur Druckerei mit dem Zusatz «druckfertig»
+        QString suggestion = suggestedExportPath(download::suffix(purpose));
+        if (purpose == download::Purpose::PrintPdf) {
+            const QFileInfo info(suggestion);
+            suggestion = info.absoluteDir().filePath(tr("%1 – druckfertig.pdf").arg(info.completeBaseName()));
+        }
+        path = download::askPath(this, purpose, suggestion);
+        if (path.isEmpty())
+            return {};
+    }
+    QStringList written;
+    QStringList notes;
+    QString error;
+    bool ok = false;
+    {
+        busy::Scope busy(tr("Wird heruntergeladen: %1 …").arg(QFileInfo(path).fileName()));
+        ok = download::write(*m_canvas, purpose, pages, path, documentBaseName(), &written, &error, &notes);
+    }
+    if (!ok) {
+        if (errorOut)
+            *errorOut = error;
+        else
+            QMessageBox::warning(this, download::title(purpose), tr("%1 konnte nicht geschrieben werden.\n\n%2").arg(QDir::toNativeSeparators(path), error));
+        return written;
+    }
+    QSettings().setValue(QStringLiteral("files/exportDir"), QFileInfo(path).absolutePath());
+    // Rückmeldung mit dem Ort (Statusleiste; ohne Ghostscript auch, was fehlt)
+    QString message = written.size() == 1
+                          ? tr("Heruntergeladen: %1").arg(QDir::toNativeSeparators(written.first()))
+                          : tr("%1 Dateien heruntergeladen nach %2").arg(written.size()).arg(QDir::toNativeSeparators(QFileInfo(path).absolutePath()));
+    if (!notes.isEmpty())
+        message += tr(" (ohne Ghostscript fehlt: %1)").arg(notes.join(QStringLiteral(", ")));
+    statusBar()->showMessage(message, 10000);
+    return written;
+}
+
+// --- Grösse ändern ------------------------------------------------------------------------------------------------
+
+void MainWindow::resizeDocument()
+{
+    if (m_documentless)
+        return;
+    ResizeDocumentDialog dialog(documentBaseName(), m_editor.currentPage().size(), this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    resizeDocumentTo(dialog.chosenSize(), !dialog.changeThisDocument(), dialog.formatName());
+}
+
+bool MainWindow::resizeDocumentTo(const QSizeF& size, bool copy, const QString& formatName)
+{
+    if (m_documentless || size.width() < 1.0 || size.height() < 1.0)
+        return false;
+    const QString format = formatName.isEmpty() ? pageformat::sizeText(size, false) : formatName;
+    if (copy) {
+        // Kopie des Dokuments als neues, ungespeichertes Dokument; erst dann skalieren (ein Schritt in der Kopie)
+        QString error;
+        const QByteArray bytes = io::saveToBytes(m_editor.document(), &error);
+        std::unique_ptr<Document> twin;
+        if (!bytes.isEmpty())
+            twin = io::loadFromBytes(bytes, &error);
+        if (!twin) {
+            QMessageBox::warning(this, tr("Grösse ändern"), tr("Die Kopie liess sich nicht anlegen.\n\n%1").arg(error));
+            return false;
+        }
+        const QString name = documentBaseName();
+        showDocument(std::move(twin), QString());
+        // Name der Kopie: «Plakat (A4 Hochformat)»; Punkte würden den Namen beim Speichern abschneiden
+        if (QMdiSubWindow* window = m_mdi->subWindowList(QMdiArea::CreationOrder).value(m_editor.activeDocumentIndex()))
+            window->setProperty("sourceName", tr("%1 (%2)").arg(name, QString(format).replace(QLatin1Char('.'), QLatin1Char(','))));
+    }
+    if (!m_editor.scaleDocumentToPageSize(size, tr("Grösse ändern"))) {
+        statusBar()->showMessage(tr("Das Seitenformat ist durch das CI gesperrt."), 8000);
+        updateTitle();
+        return false;
+    }
+    m_canvas->fitPage();
+    updateTitle();
+    if (m_simpleTopBar)
+        m_simpleTopBar->refresh();
+    statusBar()->showMessage(copy ? tr("Kopie im Format %1 angelegt; der Inhalt ist eingepasst und mittig.").arg(format)
+                                  : tr("Format %1: der Inhalt ist eingepasst und mittig.").arg(format),
+                             8000);
+    return true;
+}
+
+} // namespace vek

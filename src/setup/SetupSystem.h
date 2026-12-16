@@ -19,6 +19,8 @@ qint64 freeBytes(const QString& path);
 // Wurzel des Laufwerks («C:/»)
 QString driveRoot(const QString& path);
 QString systemRoot();
+// Eine Grafikkarte (auch im Prozessor), keine Software-Grafik: DirectML lohnt sich
+bool hardwareGpu();
 // Läuft TANGENTA (tangenta.exe) gerade?
 bool programRunning();
 bool isElevated();

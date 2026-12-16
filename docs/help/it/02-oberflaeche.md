@@ -2,6 +2,8 @@
 
 Questo capitolo mostra dove si trova ogni elemento nella finestra principale: menu, barre, casella degli strumenti, tavolozza colori, finestre mobili, barra di stato e righelli. Tratta inoltre lo zoom e le modalità di visualizzazione, le finestre di più documenti e lo scambio tramite gli Appunti.
 
+Qui è descritta la prospettiva «Avanzato» con tutti gli strumenti. La prospettiva «Semplice» mostra invece una barra laterale con modelli, elementi, testo e foto, una barra contestuale essenziale e la striscia delle pagine; ha un capitolo a sé: [Lavorare in modo semplice](21-einfach.md). Si cambia in qualsiasi momento con il pulsante in alto a destra accanto ai menu, che mostra la prospettiva attuale, oppure da **Finestra > Prospettiva**; il documento resta invariato.
+
 ## La finestra principale in sintesi
 
 ![finestra principale con le aree etichettate (barra dei menu, barra standard, barra delle proprietà, casella degli strumenti, area di disegno con righelli, schede delle pagine, finestre mobili, tavolozza colori, barra di stato)](img/main-window.png)
@@ -26,16 +28,16 @@ Le barre visibili si scelgono in **Strumenti > Opzioni > Area di lavoro > Person
 | Menu | Contenuto |
 |---|---|
 | File | Nuovo, Apri, Chiudi, Salva, Importa, Ricerca immagini, Esporta, Condividi come PDF, Stampa, Anteprima di stampa, Imposizione, Esci |
-| Modifica | Annulla, Ripeti, Appunti, Simbolo, Inserisci codice QR, codice a barre e QR-fattura svizzera, Duplica, Clona, Duplicazione multipla, Seleziona tutto, Trova e sostituisci, Proprietà oggetto |
+| Modifica | Annulla, Ripeti, Appunti, Simbolo, Inserisci codice QR, codice a barre, QR-fattura svizzera e grafico, Duplica, Clona, Duplicazione multipla, Seleziona tutto, Trova e sostituisci, Proprietà oggetto |
 | Visualizza | modalità di visualizzazione, Vista multipagina, Anteprima a schermo intero, Zoom, Righelli, Linee guida, Griglia, Aggancia a, Dimensioni interfaccia, Lingua |
 | Layout | inserire, duplicare, rinominare, eliminare, spostare e scorrere le pagine, cambiare l'orientamento |
 | Disponi | Trasformazioni, Allinea e distribuisci, Ordine, Raggruppa, Converti in curve, Combina, Modellatura, Blocco, Specchia, Riempimento, Contorno |
 | Effetti | Sfocatura, Trasparenza, Regola, Correzione, Fusione, Contorno, Inviluppo, Estrudi, Lente, Prospettiva, SuperClip e altro |
-| Bitmap | Ricerca immagini, Ottimizza immagine con IA, Assistente di scontorno (anche con IA), vettorializzazione, effetti bitmap |
+| Bitmap | Ricerca immagini, Ottimizza immagine con IA, Aumenta risoluzione con IA, Estendi l’immagine con l’IA, Assistente di scontorno (anche con IA), vettorializzazione, effetti bitmap |
 | Testo | Adatta testo al tracciato, Elenchi puntati, Capolettera, Cornici testo paragrafo, Controllo ortografico |
 | Tabella | inserire, selezionare, eliminare e distribuire tabelle, unire celle |
 | Strumenti | Opzioni, Assistente IA, Script |
-| Finestra | disporre e alternare le finestre dei documenti, Finestre mobili |
+| Finestra | disporre e alternare le finestre dei documenti, Finestre mobili, Prospettiva |
 | Aiuto | Indice della guida, TANGENTA sul Web, Cerca nuova versione, Informazioni su TANGENTA |
 
 Accanto alla maggior parte dei comandi di menu compaiono un'icona e, se disponibile, la scorciatoia da tastiera. Facendo clic con il pulsante destro sugli oggetti, TANGENTA mostra un menu contestuale: Raggruppa, Converti in curve, Separa, Annulla, Taglia, Copia, Elimina, Blocca oggetto e Ordine.

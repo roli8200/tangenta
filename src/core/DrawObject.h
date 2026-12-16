@@ -139,6 +139,9 @@ public:
     // Gesperrt: lässt sich auswählen, aber weder verschieben noch ändern
     bool locked() const { return m_locked; }
     void setLocked(bool locked) { m_locked = locked; }
+    // Ausgeblendet («Einfach» › Ebenen, Auge): weder gezeichnet noch ausgegeben, nicht anklickbar
+    bool hidden() const { return m_hidden; }
+    void setHidden(bool hidden) { m_hidden = hidden; }
     // Textumfluss: Mengentext auf derselben Seite fliesst um dieses Objekt
     enum class TextWrap { None, Contour, Box };
     TextWrap textWrap() const { return m_textWrap; }
@@ -160,6 +163,14 @@ public:
     void setFillColorStyle(const QString& name) { m_fillColorStyle = name; }
     const QString& strokeColorStyle() const { return m_strokeColorStyle; }
     void setStrokeColorStyle(const QString& name) { m_strokeColorStyle = name; }
+    // Link (ROKA 15.12.2026): Webadresse, mailto:, tel: oder Seite im Dokument (#seite-N), leer = keiner. Im PDF eine
+    // anklickbare Fläche über dem Objekt, in SVG und HTML ein <a>. Text kann zusätzlich einzelne Stellen verlinken
+    // (CharFormat::hyperlink). Siehe hyperlink:: (Hyperlink.h)
+    const QString& hyperlink() const { return m_hyperlink; }
+    void setHyperlink(const QString& url) { m_hyperlink = url; }
+    // Alternativtext für Bilder und Grafiken (Barrierefreiheit): kurze Beschreibung für Bildschirmleser, leer = keiner
+    const QString& altText() const { return m_altText; }
+    void setAltText(const QString& text) { m_altText = text; }
 
     // --- Grundfunktionen ---------------------------------------------------------------
     // m wird nach der bestehenden Transformation angewendet (also in Seitenkoordinaten).
@@ -228,11 +239,14 @@ private:
     };
     mutable PathEffectCache m_pathEffectCache;
     bool m_locked = false;
+    bool m_hidden = false;
     TextWrap m_textWrap = TextWrap::None;
     NodeId m_effectSource = InvalidNodeId;
     QString m_objectStyle;
     QString m_fillColorStyle;
     QString m_strokeColorStyle;
+    QString m_hyperlink;
+    QString m_altText;
     double m_textWrapOffset = 2.0;
 };
 

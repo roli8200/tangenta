@@ -1609,4 +1609,53 @@ Result traceImage(const QImage& image, const Settings& s)
     return run(image, s);
 }
 
+QList<PaletteEntry> dominantColors(const QList<QImage>& images, int k, int maxSide)
+{
+    // Alle Bilder verkleinert in eine Stichprobe (durchsichtige Pixel zählen nicht), dann dasselbe k-Means wie oben
+    std::vector<QRgba64> pixels;
+    std::vector<bool> opaque;
+    for (const QImage& source : images) {
+        if (source.isNull())
+            continue;
+        QImage img = source.width() > maxSide || source.height() > maxSide
+                         ? source.scaled(maxSide, maxSide, Qt::KeepAspectRatio, Qt::FastTransformation)
+                         : source;
+        img = img.convertToFormat(QImage::Format_RGBA64);
+        for (int y = 0; y < img.height(); ++y) {
+            const auto* line = reinterpret_cast<const QRgba64*>(img.constScanLine(y));
+            for (int x = 0; x < img.width(); ++x) {
+                pixels.push_back(line[x]);
+                opaque.push_back(line[x].alpha() > 0xC000);
+            }
+        }
+    }
+    const std::vector<Rgb> centers = quantize(pixels, opaque, std::clamp(k, 1, 32));
+    QList<PaletteEntry> out;
+    if (centers.empty())
+        return out;
+    std::vector<int> count(centers.size(), 0);
+    for (std::size_t i = 0; i < pixels.size(); ++i) {
+        if (!opaque[i])
+            continue;
+        const Rgb p = toRgb(pixels[i]);
+        std::size_t best = 0;
+        float bestD = std::numeric_limits<float>::max();
+        for (std::size_t c = 0; c < centers.size(); ++c)
+            if (const float d = distance2(p, centers[c]); d < bestD) {
+                bestD = d;
+                best = c;
+            }
+        ++count[best];
+    }
+    for (std::size_t c = 0; c < centers.size(); ++c) {
+        if (count[c] == 0)
+            continue;
+        const QColor color = QColor::fromRgb(std::clamp(int(std::lround(centers[c].r)), 0, 255), std::clamp(int(std::lround(centers[c].g)), 0, 255),
+                                             std::clamp(int(std::lround(centers[c].b)), 0, 255));
+        out << PaletteEntry{color.rgb(), color, count[c]};
+    }
+    std::stable_sort(out.begin(), out.end(), [](const PaletteEntry& a, const PaletteEntry& b) { return a.pixels > b.pixels; });
+    return out;
+}
+
 } // namespace vek::trace

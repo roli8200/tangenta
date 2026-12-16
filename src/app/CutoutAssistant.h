@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Cutout.h"
+
 #include <QPointer>
 
 #include <QDialog>
@@ -73,6 +75,13 @@ public:
     // Kantenband: alle Bildpunkte höchstens radius vom Rand der Maske (Schwelle 50 %) entfernt, dazu die weichen
     // Bildpunkte der Maske
     static QImage edgeBand(const QImage& mask, int radius);
+    // Kantenband und Füllung aus der Maske der KI, wie «Mit KI freistellen» sie anlegt (brush = Spitzengrösse)
+    static void subjectLayers(const QImage& mask, const QSize& size, int brush, QImage* band, QImage* fill);
+    // Ein Klick ohne Dialog («Freistellen» in «Einfach»): dasselbe wie «Mit KI freistellen» und «OK» mit den Vorgaben
+    // des Assistenten (Spitzengrösse nach Bildgrösse, Farbsaum entfernen); leer bei Abbruch. Darf in einem eigenen
+    // Faden laufen.
+    static QImage cutOutWithMask(const QImage& image, const QImage& mask, const cutout::Progress& progress = {});
+    static int defaultBrushSize(const QSize& image);
 
 signals:
     void previewReady();

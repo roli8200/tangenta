@@ -23,6 +23,9 @@ Qui si stabilisce come si avvia TANGENTA, quanti passaggi può annullare e che a
 | **All'avvio di TANGENTA:** | **Schermata di benvenuto** e **Niente**: pagina iniziale senza documento (Nuovo, Apri, file aperti di recente); **Nuovo documento**: un documento vuoto; **Nuovo documento da modello**: la finestra di dialogo dei modelli; **Apri documento**: la finestra di dialogo per aprire un file; **Apri l'ultimo documento modificato**: l'ultimo file usato, se esiste ancora | Nuovo documento |
 | **Mostra la finestra di dialogo 'Nuovo documento'** | **File > Nuovo** mostra la finestra di dialogo «Crea nuovo documento» con formato e numero di pagine, e così anche all'avvio con «Nuovo documento»; se disattivato viene creato subito un documento A4 con una pagina | disattivato |
 | **Cerca nuove versioni all'avvio** | dopo l'avvio interroga GitHub sull'ultima versione pubblicata (solo l'elenco pubblico delle release, senza dati sull'utente) e segnala una versione più recente | attivato |
+| **Prospettiva** (gruppo) | | |
+| **Prospettiva all’avvio:** | **Semplice**, **Avanzato** oppure **Ultima usata**: in quale prospettiva si avvia TANGENTA. Se un utente non ne ha mai usata una, con «Ultima usata» vale l'impostazione predefinita del computer, altrimenti «Avanzato». | Ultima usata |
+| **Chiedi la prospettiva quando si crea o si apre un documento** | con Nuovo, Apri e i modelli chiede se si vuole lavorare in «Semplice» o in «Avanzato»; riattiva la domanda dopo che si è scelto «Non chiedere più» | attivato (l'IT può impostarlo per tutti gli utenti) |
 | **Livelli di annullamento** (gruppo) | | |
 | **Normale:** | quanti passaggi può annullare **Modifica > Annulla** (1–99999) | 150 |
 | **Effetti bitmap:** | (ancora senza funzione) | 2 |
@@ -34,7 +37,7 @@ Qui si stabilisce come si avvia TANGENTA, quanti passaggi può annullare e che a
 | **Esegui automaticamente i menu a comparsa con una sola voce** | (ancora senza funzione) | disattivato |
 | **Attiva i suoni** | (ancora senza funzione) | attivato |
 
-Per saperne di più: [Il primo avvio](01-erste-schritte.md#first-start), [Creare un nuovo documento](01-erste-schritte.md#dlg-new-document), [Schema colori: chiaro o scuro](13-anpassen.md#color-scheme).
+Per saperne di più: [Il primo avvio](01-erste-schritte.md#first-start), [Creare un nuovo documento](01-erste-schritte.md#dlg-new-document), [Due modi di lavorare: Semplice e Avanzato](21-einfach.md#simple-perspectives), [Schema colori: chiaro o scuro](13-anpassen.md#color-scheme).
 
 ### Visualizzazione {#opt-ws-display}
 
@@ -126,6 +129,7 @@ Le linee guida di allineamento compaiono durante lo spostamento non appena i bor
 | **Usa i margini come linee guida di allineamento** | linee aggiuntive alla distanza **Margine:** all'esterno dei bordi degli oggetti | disattivato |
 | **Margine:** | distanza di queste linee di margine dai bordi degli oggetti (0–100 mm) | 5,0 mm |
 | **Mostra per:** | **Solo margini**: solo le linee di margine; **Margini e oggetto**: linee di margine e bordi degli oggetti | Margini e oggetto |
+| **Mostra distanze uguali** | durante lo spostamento e il ridimensionamento mostra le distanze uguali dagli oggetti vicini con la loro misura e vi aggancia l'oggetto; durante lo spostamento anche al centro della pagina. Vale indipendentemente dall'interruttore **Linee guida di allineamento attive**, in entrambe le prospettive. | attivato |
 
 Per saperne di più: [Aggancio](04-objekte.md#snapping).
 
@@ -246,7 +250,7 @@ La Correzione rapida corregge il testo durante la digitazione.
 | **Maiuscola all'inizio delle frasi** | rende maiuscola la prima lettera dopo la fine di una frase | disattivato |
 | **Correggi due maiuscole consecutive a inizio parola** | «TAngenta» diventa «Tangenta» | attivato |
 | **Iniziale maiuscola per i nomi dei giorni** | i nomi dei giorni della settimana iniziano con la maiuscola | attivato |
-| **Crea automaticamente i collegamenti ipertestuali** | (ancora senza funzione) | attivato |
+| **Crea automaticamente i collegamenti ipertestuali** | durante la digitazione trasforma in [link](04-objekte.md#links) gli indirizzi web (`www.…`, `https://…`) e gli indirizzi e-mail, non appena segue uno spazio o la fine del paragrafo | attivato |
 | **Lingua:** | **Tedesco (Svizzera)**, **Tedesco (Germania)**, **Inglese** o **Francese**; determina anche il dizionario del controllo ortografico | Tedesco (Svizzera) |
 | **Sostituisci le virgolette dritte con virgolette tipografiche** | durante la digitazione sostituisce le virgolette dritte con i caratteri dei quattro campi sottostanti | attivato |
 | **Usa virgolette dritte dopo i numeri** | lascia dritte le virgolette subito dopo le cifre (segni di pollice e di minuto) | attivato |

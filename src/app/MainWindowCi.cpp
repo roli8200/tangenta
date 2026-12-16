@@ -132,14 +132,16 @@ void MainWindow::setupCi()
             openProject(path);
     });
     connect(m_projectDocker, &ProjectDocker::closeProjectRequested, this, &MainWindow::closeProject);
-    connect(m_projectDocker, &ProjectDocker::newDocumentRequested, this, [this] { newDocument(false); });
-    connect(m_projectDocker, &ProjectDocker::openDocumentRequested, this, [this](const QString& path) { openFile(path); });
+    // Anlegen und Öffnen fragen nach der Perspektive (wie Datei › Neu und Öffnen)
+    connect(m_projectDocker, &ProjectDocker::newDocumentRequested, this, [this] { withPerspectiveQuestion([this] { newDocument(false); }); });
+    connect(m_projectDocker, &ProjectDocker::openDocumentRequested, this,
+            [this](const QString& path) { withPerspectiveQuestion([this, path] { openFile(path); }); });
     connect(m_projectDocker, &ProjectDocker::templateRequested, this, [this](const QString& path) {
         if (!QFileInfo::exists(path)) {
             QMessageBox::warning(this, tr("Vorlage"), tr("Die Vorlage %1 gibt es nicht.").arg(QDir::toNativeSeparators(path)));
             return;
         }
-        openFile(path);
+        withPerspectiveQuestion([this, path] { openFile(path); });
     });
     connect(m_projectDocker, &ProjectDocker::linkCiRequested, this, [this] {
         CiLinkDialog dialog(this);

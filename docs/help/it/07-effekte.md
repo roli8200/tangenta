@@ -503,7 +503,7 @@ Altre impostazioni:
 | **Direzione luce:** | la direzione da cui proviene la luce (da 0 a 360°) |
 | **Altezza luce:** | quanto è alta la luce (da 1 a 89°) |
 
-## SuperClip
+## SuperClip {#superclip}
 
 Con SuperClip si collocano foto, motivi o grafiche all'interno di una cornice: in una forma, in un cerchio o perfino in un testo. È visibile solo ciò che si trova all'interno della cornice; il contenuto resta spostabile e sostituibile.
 

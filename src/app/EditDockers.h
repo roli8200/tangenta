@@ -36,6 +36,9 @@ private:
     QComboBox* m_blendMode;
     QDoubleSpinBox* m_blur;
     QCheckBox* m_locked;
+    // Link und Alternativtext (ROKA 15.12.2026): direkt eintippen oder «…» öffnet den Dialog
+    QLineEdit* m_link = nullptr;
+    QLineEdit* m_altText = nullptr;
     bool m_updating = false;
 };
 

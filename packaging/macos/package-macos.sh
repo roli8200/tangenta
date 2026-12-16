@@ -33,6 +33,15 @@ unzip -p "$ORT_PKG" runtimes/osx-arm64/native/libonnxruntime.dylib > "$APP/Conte
 unzip -p "$ORT_PKG" LICENSE > "$APP/Contents/Resources/licenses/ONNXRuntime-MIT.txt"
 cp "$(dirname "$0")/../../third_party/tweetnacl/LICENSE" "$APP/Contents/Resources/licenses/TweetNaCl-PublicDomain.txt"
 cp "$(dirname "$0")/../LICENSE-RealESRGAN.txt" "$APP/Contents/Resources/licenses/RealESRGAN-BSD-3-Clause.txt"
+cp "$(dirname "$0")/../LICENSE-TablerIcons.txt" "$APP/Contents/Resources/licenses/TablerIcons-MIT.txt"
+# Grafiken («Einfach» › Elemente): graphics.pack kopiert der Bau nach Resources/graphics (CMakeLists.txt), sonst hier
+cp "$(dirname "$0")/../LICENSE-FluentEmoji.txt" "$APP/Contents/Resources/licenses/FluentEmoji-MIT.txt"
+cp "$(dirname "$0")/../LICENSE-OpenMoji.txt" "$APP/Contents/Resources/licenses/OpenMoji-CC-BY-SA-4.0.txt"
+cp "$(dirname "$0")/../LICENSE-SimpleIcons.txt" "$APP/Contents/Resources/licenses/SimpleIcons-CC0.txt"
+if [ ! -f "$APP/Contents/Resources/graphics/graphics.pack" ]; then
+    mkdir -p "$APP/Contents/Resources/graphics"
+    cp "$(dirname "$0")/../../resources/graphics/graphics.pack" "$APP/Contents/Resources/graphics/"
+fi
 
 # Zusätze (ROKA 04.12.2026), nicht im Repo: TANGENTA_EXTRAS (Vorgabe <build-ordner>/extras) mit
 #   fonts/   Inhalt von build/fonts-cache (tools/fonts/fetch_fonts.py, mit fonts-index.json)

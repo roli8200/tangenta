@@ -81,6 +81,18 @@ a { color: #1f5fae; }
 <td>为网站或社交媒体生成图像</td>
 <td><a href="#workflow-web">导出用于网页和社交媒体</a></td>
 </tr>
+<tr>
+<td>快速设计一张传单，而不必使用众多工具</td>
+<td><a href="#workflow-flyer-simple">在“简单”模式中设计传单</a></td>
+</tr>
+<tr>
+<td>让太小的照片在印刷时更清晰</td>
+<td><a href="#workflow-upscale">为印刷提高图像分辨率</a></td>
+</tr>
+<tr>
+<td>将 Excel 或 Calc 中的数字显示为图表</td>
+<td><a href="#workflow-chart">根据 Excel 或 Calc 表格制作图表</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="workflow-print"><a name="workflow-print"></a>在自己的打印机上打印</h2>
@@ -103,7 +115,7 @@ a { color: #1f5fae; }
 <li>直接以 <strong>成品尺寸</strong> 创建文档（例如 A4 或 85 x 55 mm），可使用 <strong>文件 &gt; 新建</strong>，或在未选择任何对象时在属性栏中设置。</li>
 <li>向印刷厂询问 <strong>出血</strong>（通常为 2 或 3 mm）。在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 页面尺寸</strong> 下的 <strong>出血：</strong> 中填入该值，并打开 <strong>显示出血区域</strong>：现在一条红色虚线会显示图像和区域必须超出页面边缘多远。</li>
 <li>将需要延伸到边缘的背景图像和色块 <strong>拉到红色虚线处</strong>。重要的文本和徽标则应与页面边缘保持几毫米的距离。</li>
-<li>检查图像：印刷时，图像在印刷尺寸下需要约 300 dpi。大幅放大的图像会变得模糊。</li>
+<li>检查图像：印刷时，图像在印刷尺寸下需要约 300 dpi。大幅放大的图像会变得模糊。太小的图像可以按<a href="#workflow-upscale">为印刷提高图像分辨率</a>提高分辨率。</li>
 </ol>
 <p><strong>写入 PDF</strong></p>
 <p>有两种方法；请询问印刷厂要求哪一种。</p>
@@ -343,7 +355,7 @@ a { color: #1f5fae; }
 <li>保存文档。</li>
 <li>选择 <strong>文件 &gt; 收集输出…</strong> 和一个目标文件夹。TANGENTA 会在其中创建文件夹“‹名称› – 输出”。</li>
 <li>其中包含：文档的副本（<code>.vek</code>）、包含所有页面的 PDF、文件夹“字体”（所有使用的字体文件）和“图像”（原始形式的图像）、有置入页面时的“链接的文档”，以及报告“输出信息.txt”。</li>
-<li>阅读最后显示的消息：它会列出找不到文件的字体和低分辨率（低于 200 dpi）的图像。请替换这些图像，或与接收方商定。</li>
+<li>阅读最后显示的消息：它会列出找不到文件的字体和低分辨率（低于 200 dpi）的图像。请替换这些图像，按<a href="#workflow-upscale">为印刷提高图像分辨率</a>提高其分辨率，或与接收方商定。</li>
 <li>将文件夹打包（例如打包为 ZIP）并发送。</li>
 </ol>
 <blockquote>
@@ -367,8 +379,61 @@ a { color: #1f5fae; }
 </ol>
 <blockquote>
 <p><strong>提示：</strong> <strong>文件 &gt; 发布到 Web：HTML…</strong> 可将多个页面写成一个小型网站。</p>
+<p><strong>提示：</strong> 在“简单”模式中更加便捷：<strong>调整尺寸…</strong> 可将海报等改为 Instagram 帖子（1080 × 1350 px），<strong>下载 &gt; PNG 图片</strong> 会按这些像素精确输出每一页。参见<a href="21-einfach.html#simple-resize">调整尺寸</a>和<a href="21-einfach.html#simple-download">下载</a>。</p>
 </blockquote>
 <p>更多信息：<a href="12-dateien.html#dlg-export">导出</a>。</p>
+<h2 id="workflow-flyer-simple"><a name="workflow-flyer-simple"></a>在“简单”模式中设计传单</h2>
+<p>您想快速设计一张传单，例如用于协会的节庆活动，并以 PDF 形式交给印刷厂。为此您只需要“简单”界面模式。</p>
+<ol>
+<li><strong>开始：</strong> 单击右上角菜单旁边显示当前界面模式的按钮，然后选择 <strong>简单</strong>。如果没有打开任何文档，您会看到首页；否则可以用顶部栏中的 <strong>首页</strong> 打开它。</li>
+<li><strong>选择模板或格式：</strong> 在首页的搜索框中输入“传单”。单击一个您喜欢的模板，或单击格式 <strong>A5 传单</strong> 以获得一张空白页面。如果 TANGENTA 询问您想如何工作，请单击 <strong>简单</strong>。</li>
+<li><strong>将模板应用到空白页面（如果您从空白页面开始）：</strong> 打开左侧的 <strong>模板</strong> 选项卡，单击一个模板，然后选择 <strong>应用到此页面</strong>。</li>
+<li><strong>修改文本：</strong> 双击模板中的某段文本，然后输入您自己的文本。字体、大小、颜色和对齐方式在顶部的上下文栏中更改。要再添加一段文本，请使用 <strong>文本</strong> 选项卡或按 <code>T</code> 键。</li>
+<li><strong>放入照片：</strong> 打开 <strong>照片</strong> 选项卡，搜索一个主题，然后将照片拖到模板的照片框上或空白处。自己的照片可以从文件资源管理器拖到页面上，或通过 <strong>插入图片…</strong> 插入。双击框架会选中其中的照片；移动或放大照片，直到取景合适为止。</li>
+<li><strong>装饰（如果您愿意）：</strong> 在 <strong>元素</strong> 选项卡中可以找到“新品”或“盛大开业”等贴纸、图标和背景。单击即可插入，颜色在上下文栏中更改。</li>
+<li><strong>检查出血：</strong> 单击页面旁边的空白处，使没有任何对象被选中。上下文栏会显示 <strong>出血：</strong>；请输入印刷厂要求的数值（通常为 3 mm）。延伸到页面边缘的背景和照片必须超出页面边缘。</li>
+<li><strong>下载：</strong> 单击右上角的 <strong>下载</strong>，然后单击 <strong>印刷用 PDF</strong>。保持选择 <strong>全部</strong> 页面，然后单击 <strong>下载</strong>。保存文件；TANGENTA 建议的文件名为“名称 – 印刷版.pdf”。</li>
+<li><strong>保存：</strong> 另外用 <strong>文件 &gt; 保存</strong>（<code>Ctrl+S</code>）将传单保存为 <code>.vek</code> 文件。只有这样，您以后才能修改它。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 重要的文本和徽标需要与页面边缘保持几毫米的距离，否则可能会被印刷厂裁掉。</p>
+<p><strong>注意：</strong> 印刷时，照片在印刷尺寸下需要约 300 dpi。太小的照片可以按<a href="#workflow-upscale">为印刷提高图像分辨率</a>提高分辨率。许多免费照片要求署名：请将出处以小字写在传单上。</p>
+</blockquote>
+<p>更多信息：<a href="21-einfach.html">简单模式</a>、<a href="21-einfach.html#simple-start">首页</a>、<a href="21-einfach.html#simple-download">下载</a>、<a href="#workflow-print-pdf">为印刷厂制作可印刷的 PDF</a>。</p>
+<h2 id="workflow-upscale"><a name="workflow-upscale"></a>为印刷提高图像分辨率</h2>
+<p>您想将一份文档交付印刷，但其中一些照片的像素相对于它们在页面上的尺寸来说太少。印刷出来会模糊。借助 AI，您可以一次性提高所有太小照片的分辨率，而版面不会改变。</p>
+<ol>
+<li><strong>找出太小的图像：</strong> 选择 <strong>文件 &gt; 共享为 PDF…</strong>，在 <strong>PDF 预设：</strong> 下选择 <strong>印前</strong>，然后单击 <strong>设置…</strong>。最后一个选项卡（<strong>无问题</strong> 或 <strong>问题</strong>）会报告例如“2 个位图低于 150 dpi”，并给出最低的分辨率。<strong>文件 &gt; 收集输出…</strong> 会在报告中列出低于 200 dpi 的图像。下一步中的对话框会提供准确的概况。</li>
+<li><strong>打开对话框：</strong> 选择文档中的任意一张照片，然后打开 <strong>位图 &gt; 用 AI 提高分辨率…</strong>。在“简单”模式中，单击上下文栏中的 <strong>提高分辨率</strong>。</li>
+<li><strong>选择目标：</strong> 保持 <strong>用于打印：300 dpi</strong> 不变。对于需要近距离观看的大幅印刷品，请选择 <strong>用于大幅打印：400 dpi</strong>。</li>
+<li><strong>所有太小的图像：</strong> 在 <strong>图像：</strong> 下选择 <strong>所有低于 300 dpi 的文档图像</strong>。对话框会显示有多少张图像（所有页面、主页面和语言），以及之后文件大约有多大。</li>
+<li><strong>选择质量：</strong> 有独立显卡时预选 <strong>最佳质量（照片）</strong>，否则预选 <strong>快速</strong>。下面一行显示大致的耗时。请在左侧的预览中查看 AI 对图像中心的处理效果（左边未用 AI，右边使用 AI）。</li>
+<li><strong>开始：</strong> 单击 <strong>提高分辨率</strong>。如果缺少模型，请先用 <strong>下载模型</strong> 下载（只需一次）。TANGENTA 计算期间，一个窗口会显示进度；<strong>取消</strong> 会让所有图像保持原样。</li>
+<li><strong>检查并保存：</strong> 缩放到 100 %，检查照片，特别是人脸和图像中的文字。如果有不满意的地方，<code>Ctrl+Z</code> 可一步撤销所有图像的更改。保存文档，然后为印刷厂制作 PDF（参见<a href="#workflow-print-pdf">为印刷厂制作可印刷的 PDF</a>）；印前检查将不再报告这些图像。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 如果您有分辨率更高的照片（例如相机中的原图，而不是邮件中缩小过的图像），请先换用这些照片。AI 补充的细节是它编造的；真正更大的照片总是更好。</p>
+<p><strong>提示：</strong> 在处理器上，用“最佳质量”处理大照片需要很长时间。请先用 <strong>快速</strong> 计算并检查结果；对于大多数印刷品已经足够。显卡在<a href="09-ki.html#ai-gpu">AI 模型使用的显卡</a>中设置。</p>
+</blockquote>
+<p>更多信息：<a href="08-bitmaps.html#dlg-ai-upscale">用 AI 提高分辨率</a>、<a href="12-dateien.html#dlg-pdf">PDF</a>、<a href="12-dateien.html#collect-output">收集输出</a>。</p>
+<h2 id="workflow-chart"><a name="workflow-chart"></a>根据 Excel 或 Calc 表格制作图表</h2>
+<p>您在 Microsoft Excel 或 LibreOffice Calc 中有一些数字，例如每季度的销售额，想用它们为报告或海报制作图表。</p>
+<ol>
+<li><strong>准备表格：</strong> 在第一行中写入系列名称（例如“2025”“2026”），在第一列中写入类别（例如“Q1”到“Q4”）。单元格中只写数字，不带“CHF”等单位。</li>
+<li><strong>复制：</strong> 在 Excel 或 Calc 中选择整个表格，包括第一行和第一列，然后复制（<code>Ctrl+C</code>）。</li>
+<li><strong>打开对话框：</strong> 在 TANGENTA 中选择 <strong>编辑 &gt; 图表 &gt; 图表…</strong>。在“简单”模式中，在 <strong>元素</strong> 选项卡的 <strong>图表</strong> 下插入一种类型，然后单击上下文栏中的 <strong>编辑数据…</strong>。</li>
+<li><strong>选择类型：</strong> 单击顶部的类型，例如 <strong>柱形图</strong>。</li>
+<li><strong>粘贴：</strong> 单击对话框中的表格，然后按 <code>Ctrl+V</code>（或单击 <strong>从剪贴板获取表格（Excel、LibreOffice Calc）</strong> 按钮）。预览会立即显示图表。表格下方显示识别出多少个类别和系列。红色单元格不包含数字。</li>
+<li><strong>不复制，改为读取文件：</strong> <strong>导入表格（CSV、Excel、Calc）…</strong> 可直接读取 <code>.xlsx</code>、<code>.ods</code> 或 <code>.csv</code> 文件。</li>
+<li><strong>设计：</strong> 在 <strong>外观</strong> 选项卡中输入 <strong>标题：</strong>，选择 <strong>图例：</strong>，并打开 <strong>显示数值</strong>；在 <strong>单位：</strong> 下选择例如 CHF 或 %。在 <strong>颜色和字体</strong> 选项卡中选择 <strong>配色：</strong>；如果链接了 CI 包，那里会列出品牌色。</li>
+<li><strong>插入：</strong> 单击 <strong>插入</strong>（或 <strong>确定</strong>）。像其他任何对象一样移动和缩放图表。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 图表只接收数字；它与 Excel 或 Calc 文件之间没有链接。如果数字发生变化，请双击图表，然后重新粘贴表格。</p>
+<p><strong>注意：</strong> 饼图和圆环图只显示第一个系列。要比较多个年份，请使用柱形图或条形图。</p>
+<p><strong>提示：</strong> 如果文档也需要能用旧版 TANGENTA（直至 0.95）打开，或者您想自由设计单个柱形，请在最后用 <strong>对象 &gt; 转换为曲线</strong>（<code>Ctrl+Q</code>）将图表转换为形状和文本。</p>
+</blockquote>
+<p>更多信息：<a href="04-objekte.html#charts">图表</a>、<a href="04-objekte.html#dlg-chart">图表数据</a>。</p>
 <h2 id="workflow-more"><a name="workflow-more"></a>更多操作流程</h2>
 <ul>
 <li><strong>创建 QR 账单：</strong> 如何创建带瑞士 QR 付款部分的账单并将其与表格关联，请参见<a href="07-effekte.html#dlg-qrbill">瑞士 QR 账单</a>。</li>

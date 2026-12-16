@@ -7,6 +7,7 @@ Dieses Kapitel beschreibt, wie Sie Fotos und andere Pixelbilder in TANGENTA hole
 - **Datei > Importieren …** (`Strg+I`) setzt ein oder mehrere Bilder in das aktuelle Dokument.
 - **Datei > Öffnen …** (`Strg+O`) öffnet ein Bild als neues Dokument (Seitengrösse A4).
 - **Datei > Bildersuche …** oder **Bitmaps > Bildersuche …** sucht freie Fotos und Symbole im Internet, siehe [Bildersuche](10-bildersuche.md#dlg-image-search).
+- **Bitmaps > Bild mit KI erzeugen …** lässt ein Bild nach Ihrer Beschreibung von einer KI malen, siehe [Bild mit KI erzeugen](#dlg-ai-generate).
 
 TANGENTA liest alle Bildformate, die Qt kennt (PNG, JPEG, TIFF auch mit 16 Bit, WebP, GIF, BMP …), dazu PSD und PCX.
 
@@ -244,6 +245,47 @@ Unter **Anzahl der Farben** legen Sie fest, mit wie vielen Farben vektorisiert w
 
 Die Vorschau zeigt das Bild blass mit den gefundenen Linien in Rot. Das Ergebnis liegt über dem Bild; Kreuzungen teilen die Linien in einzelne Teilpfade.
 
+## Bild mit KI erzeugen {#dlg-ai-generate}
+
+**Bitmaps > Bild mit KI erzeugen …** lässt ein Bild nach Ihrer Beschreibung von einem Bildmodell malen: ein Foto, eine Illustration, ein Aquarell. Das hilft dort, wo die [Bildersuche](10-bildersuche.md#dlg-image-search) kein passendes freies Foto findet. In «Einfach» öffnen denselben Dialog das Register **Elemente**, das Register **KI** und **KI-Bild …** in der Kontextleiste eines leeren Fotorahmens, siehe [Bild mit KI erzeugen in «Einfach»](21-einfach.md#simple-elemente-ai).
+
+1. Beschreiben Sie unter **Was soll das Bild zeigen?** das Motiv in eigenen Worten, zum Beispiel «Sonnenblumenfeld im Abendlicht, im Hintergrund Berge». Deutsch genügt. `Eingabe` erzeugt die Bilder, `Umschalt+Eingabe` beginnt eine neue Zeile.
+2. Wählen Sie den **Stil**: **Foto**, **Illustration**, **Aquarell**, **Flach** (einfache Formen in klaren Farben, ohne Verläufe), **3D**, **Zeichnung**, **Ölgemälde** oder **Comic**.
+3. Prüfen Sie das **Seitenverhältnis:** (siehe unten) und wählen Sie unter **Varianten:**, wie viele Bilder die KI malt: 2, 3 oder 4.
+4. Klicken Sie **Bilder erzeugen**. Das [Fortschrittsfenster](09-ki.md#ai-progress) zeigt, was geschieht; dort lässt sich die Anfrage abbrechen. Die KI braucht meist eine halbe bis zwei Minuten.
+5. Klicken Sie unter **Varianten** das beste Bild an. **Weitere Varianten erzeugen** fragt die KI noch einmal; die bisherigen Varianten bleiben stehen.
+6. Setzen Sie die Variante mit einem der Knöpfe unten ein. Ein Doppelklick auf eine Variante wirkt wie der fett gedruckte Knopf.
+
+| Seitenverhältnis | Vorgewählt, wenn … |
+|---|---|
+| **Wie der Rahmen** | ein Fotorahmen ausgewählt ist |
+| **Wie das Bild** | ein Bild ausgewählt ist |
+| **Wie die Seite**, zum Beispiel «(A4 Hochformat)» | nichts davon ausgewählt ist |
+| **Quadratisch (1:1)**, **Querformat (3:2)**, **Hochformat (2:3)**, **Breitbild (16:9)** | zur freien Wahl |
+
+OpenAI malt Bilder mit 1024 × 1024, 1536 × 1024 oder 1024 × 1536 Pixeln; TANGENTA bestellt das nächstliegende Format und schneidet es mittig auf das gewählte Seitenverhältnis zu. Google Gemini bekommt das Seitenverhältnis mit.
+
+| Knopf | Wirkung |
+|---|---|
+| **Einfügen** bzw. **Als neues Bild einfügen** | Die Variante kommt als neues Bild mitten auf die Seite: im Seitenverhältnis der Seite so gross wie die Seite, sonst höchstens 60 % der Seite. |
+| **In den Rahmen setzen** (ein Fotorahmen ist ausgewählt) | Die Variante füllt den Rahmen. Ein Doppelklick auf den Rahmen wählt das Bild darin, zum Verschieben. |
+| **Bild ersetzen** (ein Bild ist ausgewählt) | Die Variante ersetzt die Pixel des Bildes. Lage, Grösse, Rahmen und Effekte bleiben; ein anderes Seitenverhältnis schneidet TANGENTA mittig zu. |
+
+Das Einsetzen ist ein Rückgängig-Schritt. Der Name des Bildes (Register **Ebenen** oder Objekt-Manager) nennt die Herkunft, zum Beispiel «KI-Bild (OpenAI, gpt-image-2): Sonnenblumenfeld im Abendlicht». Ihre Beschreibung wird zum [Alternativtext](04-objekte.md#dlg-alt-text) des Bildes.
+
+### Für den Druck: Auflösung erhöhen
+
+Ein Bild der KI hat höchstens rund 1500 Pixel. Auf einem A4-Blatt sind das etwa 125 dpi; für den Druck braucht es rund 300 dpi. Auf Papierformaten zeigt der Dialog darum unter dem Knopf, wie viele dpi das Bild in der gewählten Grösse hat, und bietet **Danach die Auflösung für den Druck erhöhen** an (eingeschaltet, TANGENTA merkt sich die Wahl). Ist der Haken gesetzt und das Bild unter 300 dpi, öffnet sich nach dem Einsetzen [Auflösung mit KI erhöhen](#dlg-ai-upscale) mit dem neuen Bild. Das Hochrechnen läuft auf Ihrem Rechner und kostet nichts. Bei Bildschirmformaten in Pixeln (Instagram, Präsentation) fehlt das Angebot, dort genügt das Bild der KI.
+
+### KI-Zugang, Daten und Kosten
+
+- Der Dialog braucht einen [KI-Zugang](09-ki.md#dlg-ai-accounts) zu **OpenAI** oder **Google Gemini** mit API-Schlüssel, wie [Bild mit KI optimieren](#dlg-ai-image). Unter **KI-Zugang:** wählen Sie Zugang, Bildmodell und bei OpenAI die Qualität (**Hoch**, **Mittel** als Vorgabe, **Niedrig**). Ohne passenden Zugang zeigt der Dialog einen Hinweis mit **KI einrichten …**.
+- Über dem Knopf **Bilder erzeugen** steht, wohin die Beschreibung geht: Ihre Beschreibung (mit dem Stil, englisch ergänzt) wird an den gewählten Anbieter geschickt und dort verarbeitet. Bilder aus Ihrem Dokument schickt TANGENTA dabei keine.
+- Abgerechnet wird beim Anbieter nach Verbrauch, nicht von TANGENTA. Jede Variante ist ein eigenes Bild: 4 Varianten kosten etwa doppelt so viel wie 2. OpenAI malt alle Varianten in einer Anfrage, Gemini nacheinander.
+- Die KI setzt keine Schrift ins Bild, ausser die Beschreibung verlangt es. Titel und Texte setzen Sie besser als Text in TANGENTA darüber: Sie bleiben scharf und änderbar.
+
+> **Achtung:** Prüfen Sie Bilder der KI vor dem Druck genau, besonders Hände, Gesichter und Schrift. Für Bilder der KI gelten die Nutzungsbedingungen des Anbieters.
+
 ## Bild mit KI optimieren {#dlg-ai-image}
 
 **Bitmaps > Bild mit KI optimieren …** verbessert ein ausgewähltes Foto mit einem KI-Dienst. Unter **Verfahren** wählen Sie zwischen zwei Arten:
@@ -313,6 +355,38 @@ Jeder weitere Klick auf **Weitere Variante** schickt eine neue Anfrage und legt 
 ### Kosten
 
 Abgerechnet wird beim Anbieter nach Verbrauch, nicht von TANGENTA. Für die Bildbearbeitung schickt TANGENTA das Bild mit höchstens 1536 Pixeln, für Reglervorschläge eine verkleinerte Kopie.
+
+## Auflösung mit KI erhöhen {#dlg-ai-upscale}
+
+> **Ablauf:** Schritt für Schritt unter [Bilder für den Druck hochrechnen](18-ablaeufe.md#workflow-upscale).
+
+Ein Foto, das im Druck gross erscheint, braucht viele Pixel: rund 300 dpi in der gedruckten Grösse. Hat es zu wenige, wirkt es unscharf oder pixelig. **Bitmaps > Auflösung mit KI erhöhen …** rechnet das Bild auf mehr Pixel hoch. Eine KI ergänzt dabei feine Einzelheiten, die im Original fehlen; das wirkt schärfer als ein gewöhnliches Vergrössern.
+
+- Die Grösse auf der Seite bleibt genau gleich. Nur die Pixel werden ersetzt; Rahmen, Zuschnitt, Drehung und Effekte bleiben, wie sie sind.
+- Alles wird auf Ihrem Rechner gerechnet. Kein Bild verlässt den Rechner, es entstehen keine Kosten.
+- Ein JPEG bleibt ein JPEG (hohe Qualität), ein Bild mit Transparenz wird als PNG gespeichert. So bleiben die Dateien vernünftig gross.
+
+Wählen Sie ein Bild aus und öffnen Sie den Dialog. In «Einfach» geht es auch mit **Auflösung erhöhen** in der Kontextleiste oder im Register **KI**.
+
+| Feld | Bedeutung |
+|---|---|
+| **Bild:** | Pixel des Bildes und seine Grösse auf der Seite in mm |
+| **Auflösung:** | die wirksame Auflösung in dpi bei dieser Grösse |
+| **Ziel:** | **Für den Druck: 300 dpi** (Vorgabe), **Für grosse Drucke: 400 dpi**, **Doppelte Grösse (2 ×)** oder **Vierfache Grösse (4 ×)**. Darunter stehen die neuen Pixel, der Faktor, die neue Auflösung und die ungefähre Dateigrösse. Hat das Bild das Ziel schon, meldet der Dialog «hier gibt es nichts zu tun». Mehr als achtfach rechnet TANGENTA nicht hoch. |
+| **Qualität:** | **Beste Qualität (Fotos)**: Modell Real-ESRGAN x4plus, für Fotos. **Schnell**: Modell Real-ESRGAN General x4v3, etwa zehnmal schneller, etwas weicher. Darunter steht, wie lange es etwa dauert und ob der Prozessor oder die Grafikkarte rechnet. |
+| **Bilder:** | **Nur das ausgewählte Bild** oder **Alle Bilder unter … dpi** im Dokument. Die Schwelle ist 300 dpi; der Dialog nennt, wie viele Bilder darunter liegen. Gezählt werden alle Seiten, die Masterseite und alle Sprachen eines mehrsprachigen Dokuments, je mit ihrer Grösse auf der Seite. |
+
+**Vorschau:** Links zeigt der Dialog die Mitte des Bildes in der Zielauflösung, Pixel für Pixel: links ohne KI (nur vergrössert), rechts mit KI. So sehen Sie vor dem Rechnen, was die KI bringt.
+
+**Auflösung erhöhen** startet. Ein Fortschrittsfenster zeigt den Stand, bei mehreren Bildern zum Beispiel «Auflösung wird mit KI erhöht: Bild 2 von 5 …». Nach **Abbrechen** bleiben alle Bilder, wie sie waren. Alle hochgerechneten Bilder zusammen sind ein einziger Rückgängig-Schritt. Die Statusleiste meldet danach, wie viele Bilder hochgerechnet sind.
+
+**Welche Qualität?** Rechnet eine eigenständige Grafikkarte (siehe [Grafikkarte für KI-Modelle](09-ki.md#ai-gpu)), ist **Beste Qualität (Fotos)** vorgewählt, sonst **Schnell**. Auf dem Prozessor dauert «Beste Qualität» bei einem grossen Foto leicht eine halbe Stunde; «Schnell» reicht für die meisten Drucksachen. Die Zeitangabe stützt sich auf Messungen auf Ihrem Rechner und wird mit jedem Lauf genauer.
+
+**Modelle:** Die typische Installation bringt die beiden Modelle Real-ESRGAN (Lizenz BSD-3-Clause) mit. Fehlen sie, zeigt der Dialog **Modelle herunterladen**: TANGENTA lädt sie einmal aus dem Internet, prüft sie und legt sie im Modellordner ab. Ihre Bilder werden dabei nicht übertragen.
+
+> **Tipp:** Welche Bilder zu klein sind, verraten auch die Vorabkontrolle von **Als PDF freigeben** (bei CMYK und PDF/X: Bitmaps unter 150 dpi) und der Bericht von [Für Ausgabe sammeln](12-dateien.md#collect-output) (Bilder unter 200 dpi). Beide nennen **Bitmaps > Auflösung mit KI erhöhen …** als Abhilfe.
+
+> **Achtung:** Die KI erfindet Einzelheiten. Bei Schrift im Bild, Gesichtern und feinen Mustern kann sie danebenliegen. Prüfen Sie das Ergebnis in der Vorschau und bei 100 % Zoom.
 
 ## Bild mit KI erweitern {#dlg-ai-expand}
 

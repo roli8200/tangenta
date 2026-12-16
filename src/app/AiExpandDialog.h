@@ -37,6 +37,12 @@ public:
 
     explicit AiExpandDialog(const Context& context, QWidget* parent = nullptr);
     ~AiExpandDialog() override;
+    // Umgebung eines Bildes: Grösse, Lage, Seite, Anschnitt und Rahmen (der eigene, mit dem Formwerkzeug grösser
+    // gezogene, oder der SuperClip-Rahmen, in dem das Bild steckt)
+    static Context contextFor(const ImageObject& image, const QSizeF& page, double bleed);
+    // Seitenverhältnisse der Auswahl (Beschriftungen, z.B. «4:3») und Wahl eines davon (Ausrichtung bleibt)
+    static QStringList aspectLabels();
+    void setAspect(int index);
 
     Target target() const;
     void setTarget(Target target);

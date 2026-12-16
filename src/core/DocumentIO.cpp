@@ -4,10 +4,12 @@
 #include "Busy.h"
 
 #include "ImageObject.h"
+#include "TableObject.h"
 #include "Hdri3D.h"
 #include "Mesh3D.h"
 #include "Object3D.h"
 #include "Page.h"
+#include "MockupObject.h"
 #include "PlacedPageObject.h"
 #include "ImagePool.h"
 #include "Serialization.h"
@@ -15,6 +17,7 @@
 
 #include <QCoreApplication>
 #include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QSet>
 #include <QSaveFile>
@@ -107,10 +110,20 @@ void collectImages(const Node& node, QStringList& keys)
             }
         collectJsonImages(o3->sources(), keys);
     }
+    // Foto und Maske eines Mockups
+    if (const auto* m = node_cast<MockupObject>(&node))
+        for (const QString& key : {m->photoKey(), m->maskKey()})
+            if (!key.isEmpty() && !keys.contains(key))
+                keys << key;
     // Bilder im Schnappschuss einer platzierten Seite (damit das Dokument ohne die Quelldatei richtig aussieht)
     if (const auto* p = node_cast<PlacedPageObject>(&node))
         if (const std::shared_ptr<const Document> snap = p->snapshotDocument())
             collectImages(snap->root(), keys);
+    // Bildzellen einer Tabelle
+    if (const auto* table = node_cast<TableObject>(&node))
+        for (const QString& key : table->imageKeys())
+            if (!keys.contains(key))
+                keys << key;
     // Eingebettetes Hintergrundbild (Optionen > Dokument > Hintergrund)
     if (const auto* page = node_cast<Page>(&node)) {
         const QString bg = page->options().value(QStringLiteral("doc/background/bitmap")).toString();
@@ -435,6 +448,43 @@ QJsonObject manifest(const QString& path)
     if (!zip.read(kManifestEntry, bytes))
         return {};
     return QJsonDocument::fromJson(bytes).object();
+}
+
+QSizeF firstPageSize(const QString& path)
+{
+    FileZipReader zip(path);
+    QByteArray bytes;
+    if (!zip.read(kDocumentEntry, bytes))
+        return {};
+    // Wurzel: erstes Kind die Masterseite, danach die Seiten
+    const QJsonArray children = QJsonDocument::fromJson(bytes).object().value(QStringLiteral("root")).toObject()
+                                    .value(QStringLiteral("children")).toArray();
+    for (const QJsonValue& v : children) {
+        const QJsonObject page = v.toObject();
+        if (page.value(QStringLiteral("type")).toString() != QLatin1String("page"))
+            continue;
+        const QSizeF size(page.value(QStringLiteral("width")).toDouble(), page.value(QStringLiteral("height")).toDouble());
+        return size.width() > 0 && size.height() > 0 ? size : QSizeF();
+    }
+    return {};
+}
+
+QList<QSizeF> pageSizes(const QString& path)
+{
+    FileZipReader zip(path);
+    QByteArray bytes;
+    if (!zip.read(kDocumentEntry, bytes))
+        return {};
+    QList<QSizeF> out;
+    const QJsonArray children = QJsonDocument::fromJson(bytes).object().value(QStringLiteral("root")).toObject()
+                                    .value(QStringLiteral("children")).toArray();
+    for (const QJsonValue& v : children) {
+        const QJsonObject page = v.toObject();
+        // Seiten in anderen Sprachen (variantOf) zählen nicht: sie gehören zu ihrer Originalseite
+        if (page.value(QStringLiteral("type")).toString() == QLatin1String("page") && !page.contains(QStringLiteral("variantOf")))
+            out << QSizeF(page.value(QStringLiteral("width")).toDouble(), page.value(QStringLiteral("height")).toDouble());
+    }
+    return out;
 }
 
 std::unique_ptr<Document> load(const QString& path, QString* error)

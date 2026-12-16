@@ -27,6 +27,16 @@ Mientras escribe, se aplican estas teclas:
 
 > **Consejo:** Mientras escribe, todas las teclas pertenecen al texto. Los atajos de una letra como `F` o `T` no cambian entonces de herramienta.
 
+### Cuadros de texto con altura automática {#text-autoheight}
+
+Los textos que inserta en «Sencillo» son **cuadros de texto**: marcos de texto de párrafo cuya altura sigue al texto. El texto salta de línea en la anchura del marco; si escribe más, el marco se hace más alto, y si borra texto, más bajo. Así el texto nunca se desborda y no queda espacio vacío debajo del texto.
+
+- Los tiradores de la izquierda y de la derecha cambian la anchura; el marco conserva su altura automática.
+- Si en «Avanzado» arrastra el tirador superior o el inferior, el cuadro de texto se convierte en un marco de texto de párrafo normal con esa altura fija.
+- Si enlaza un cuadro de texto con otro marco, se aplican las alturas fijas de la cadena.
+
+Las versiones anteriores de TANGENTA leen un cuadro de texto como un marco de texto de párrafo con la altura que tenía al guardarlo. Más información sobre el trabajo con cuadros de texto en «Sencillo»: [El cuadro de texto](21-einfach.md#simple-textfeld).
+
 <!-- Imagen: texto artístico y texto de párrafo con un marco discontinuo, uno junto a otro -->
 
 ## Dar formato a caracteres y párrafos
@@ -70,6 +80,8 @@ En el menú **Texto** se activan y desactivan dos formatos de párrafo:
 
 - **Texto > Viñetas**: coloca una viñeta delante del párrafo.
 - **Texto > Letra capitular**: amplía la primera letra del párrafo a lo largo de tres líneas.
+
+Las listas numeradas (1., 2., 3. …), el tachado y las mayúsculas y minúsculas se establecen en «Sencillo» en la barra contextual; véase [Dar formato al texto](21-einfach.md#simple-context-text). Se conservan en «Avanzado».
 
 Mientras escribe, ambos comandos se aplican al párrafo que contiene el cursor o a todos los párrafos seleccionados; si un objeto de texto solo está seleccionado, se aplican a todo el texto.
 
@@ -264,20 +276,24 @@ Corrección rápida mejora el texto mientras escribe. Se configura en **Herramie
 
 ## Instalar las fuentes incluidas {#dlg-fonts}
 
-En Windows, TANGENTA incluye 226 familias de fuentes libres (licencias OFL, Apache y similares). El setup las coloca en la carpeta del programa y al final abre este diálogo; más adelante puede acceder a él en **Herramientas > Instalar fuentes**. Las fuentes instaladas están disponibles en todos los programas, por ejemplo también en Word.
+TANGENTA incluye 226 familias de fuentes libres (licencias OFL, Apache y similares). Las fuentes instaladas están disponibles en todos los programas, por ejemplo también en Word.
+
+**Windows:** las fuentes se eligen ya en el instalador, que las instala directamente en Windows: en la instalación típica, todas; en la personalizada, las elegidas (pestaña **Fuentes**; véase [Instalación](01-erste-schritte.md#setup-custom)). Más adelante, la selección se cambia en **Configuración > Aplicaciones > TANGENTA > Modificar**, pestaña **Fuentes**. **Herramientas > Instalar fuentes …** explica este camino; si el instalador guardó una copia de sí mismo, **Abrir el programa de instalación** lo abre directamente en **Cambiar**.
+
+El diálogo **Instalar fuentes** solo aparece si las fuentes están en la carpeta del programa, por ejemplo en una instalación creada por una versión anterior de TANGENTA:
 
 | Parte | Para qué sirve |
 |---|---|
 | Lista a la izquierda | fuentes por grupos (sin serifa, con serifa, para títulos, manuscritas, técnicas, decorativas, históricas); para cada familia, el número de estilos, la licencia y el estado |
 | **Buscar** | muestra solo las familias cuyo nombre, grupo o licencia contiene el texto buscado |
 | Vista previa a la derecha | todos los estilos de la familia seleccionada con un texto de prueba propio y en un tamaño a elegir; la vista previa procede directamente del archivo de fuente, no se instala nada para ello |
-| **Todas**, **Ninguna**, **Como instalado** | marca todas las casillas, las desmarca todas o restablece el estado actual |
+| **Todas**, **Ninguna**, **Recomendadas**, **Como instalado** | marca todas las casillas, las desmarca todas, elige unas 30 familias populares de todas las categorías o restablece el estado actual |
 | **Para todos los usuarios de este equipo** | instala en `C:\Windows\Fonts`; Windows solicita derechos de administrador |
 | **Solo para mí** | instala solo para el usuario que ha iniciado sesión, sin derechos de administrador |
 
 Una casilla marcada significa: instalar o mantener instalada. Si desmarca una familia instalada, **Aplicar** la vuelve a quitar. La columna **Estado** muestra de antemano lo que ocurrirá («se instalará», «se quitará»), y la línea inferior, el total. Las familias que ya existen en el equipo por otra vía aparecen en la lista como «ya está en el sistema»; TANGENTA no las modifica.
 
-Incluso sin instalarlas, las plantillas y los documentos con fuentes incluidas se ven correctamente en TANGENTA: al abrirlos, TANGENTA carga las fuentes que faltan para su propio uso. Solo necesita instalarlas si también las necesita en otros programas o si quiere verlas siempre en la lista de fuentes.
+Si las fuentes están en la carpeta del programa, las plantillas y los documentos con fuentes incluidas se ven correctamente en TANGENTA incluso sin instalarlas: al abrirlos, TANGENTA carga las fuentes que faltan para su propio uso. Si una fuente falta por completo (en Windows: no se eligió en el instalador), TANGENTA muestra una parecida. Solo necesita instalarlas si también las necesita en otros programas o si quiere verlas siempre en la lista de fuentes.
 
 En macOS, las fuentes se eligen en el instalador (**Personalizar**); en Linux, con el paquete `tangenta-fonts`.
 

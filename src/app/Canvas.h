@@ -28,6 +28,7 @@ namespace vek {
 class TableObject;
 
 class Object3D;
+class MockupObject;
 class Rotate3DTool;
 
 enum class ToolId {
@@ -46,6 +47,7 @@ struct TextFrameGeometry {
     bool visible = true; // liegt auf der angezeigten Seite oder der Masterseite
     QList<double> grid;  // Grundlinienraster lokal zum Rahmen (mm), leer = keins
     TextFlow::FrameOptions options; // Spalten und Textumfluss
+    bool autoHeight = false; // Höhe folgt dem Text (TextObject::growsWithText)
 };
 
 class ArtisticMediaTool;
@@ -86,6 +88,15 @@ public:
         update();
     }
     PickTool& pickTool() const;
+    // Griffe für Einsteiger (Perspektive «Einfach», ROKA 15.12.2026; das Hauptfenster schaltet sie): sichtbarer Drehgriff
+    // unter der Auswahl, kein Dreh-/Neigemodus beim zweiten Klick, Text ohne Strecken (Seitengriffe ändern die Breite
+    // eines Textfelds, Ecken skalieren samt Schrift), keine Laschen zum Verketten
+    void setBeginnerHandles(bool on)
+    {
+        m_beginnerHandles = on;
+        update();
+    }
+    bool beginnerHandles() const { return m_beginnerHandles; }
     Rotate3DTool& rotate3DTool() const;
     CropTool& cropTool() const;
     EraserTool& eraserTool() const;
@@ -165,6 +176,11 @@ public:
     void paintObjectPreview(QPainter& p, const DrawObject& o, const QTransform& extra) const;
     // Objekt, das (noch) nicht im Dokument steht, wie im Dokument zeichnen (Arbeitskopien der Werkzeuge)
     void paintObjectDirect(QPainter& p, const DrawObject& o) const;
+    // Mockups (CanvasMockup.cpp): Foto mit dem Design in den Flächen. scale = Anteil der vollen Fotogrösse (1 = volle
+    // Auflösung); das Design einer Fläche (Seite bzw. Objekte auf Papierweiss) in px Bildpunkten, null = keine Quelle
+    QImage mockupImage(const MockupObject& o, double scale = 1.0) const;
+    QImage mockupDesign(const MockupObject& o, int surface, const QSize& px) const;
+    void paintMockup(QPainter& p, const MockupObject& o) const;
     // Objekt samt seinen Bitmap-Effekten gerastert (ohne Unschärfe/Transparenz/Schatten):
     // image deckt rect (Seite, mm) mit pxPerMm. count = nur die ersten count Effekte (-1 = alle).
     // silhouette: statt Füllung und Kontur die Form deckend (Maske eines SuperClip-Rahmens).
@@ -231,6 +247,7 @@ public:
 
     // Blauer Hinweis wie "Knoten" oder "Hilfslinie" an der Einrast-Stelle
     void paintSnapHint(QPainter& p, const SnapResult& snap) const;
+    void paintSpacingMarks(QPainter& p, const SnapResult& snap) const; // gleiche Abstände (B3)
 
     static QColor previewColor() { return QColor(0x1e, 0x88, 0xe5); }
 
@@ -471,6 +488,7 @@ private:
     Editor& m_editor;
     std::array<std::unique_ptr<Tool>, static_cast<std::size_t>(ToolId::Count)> m_tools;
     bool m_toolOverlay = true;
+    bool m_beginnerHandles = false;
     ToolId m_toolId = ToolId::Pick;
     ToolId m_lastDrawingTool = ToolId::Rectangle;
     double m_zoom = 2.0;

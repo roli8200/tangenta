@@ -3,39 +3,198 @@
 #include <QDate>
 #include <QHash>
 #include <QLocale>
+#include <QMutex>
 #include <QRegularExpression>
 #include <QSet>
 
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <memory>
 
 namespace vek::tablecalc {
 
 namespace {
-QChar g_group = QChar(0x2019);
-} // namespace
 
-void setGroupSeparator(QChar separator)
+// Schreibweise der Zahlen in der Region des Systems (QLocale(): Windows-Regionseinstellungen, in Tests
+// QLocale::setDefault), je Gebietsschema einmal ermittelt
+struct NumberStyle {
+    QLocale key;                // QLocale() beim Ermitteln
+    QLocale locale;             // dasselbe mit den üblichen Zahlenoptionen (mit Tausendertrennung)
+    QLocale plain;              // ohne Tausendertrennung
+    QString qtGroup;            // Tausendertrennzeichen, wie Qt es setzt
+    QString group;              // in der Anzeige: ’ statt ' (de-CH, it-CH wie bisher)
+    QString percentGap;         // zwischen Zahl und %
+    QString ownCurrency;        // Währung der Region (ISO: CHF, EUR, USD …)
+    bool currencyBefore = true; // ihr Zeichen vor dem Betrag
+    bool currencyGap = true;    // mit Leerzeichen dazwischen
+};
+
+// Abstand vor dem % (Qt kennt kein Prozentmuster): Deutsch wie bisher «15 %» (auch de-CH, obwohl Windows dort «15%»
+// schreibt); wie Windows mit geschütztem Leerzeichen Französisch ausser in der Schweiz, Spanisch, die nordischen
+// Sprachen, Tschechisch und Slowakisch; Englisch, Italienisch, Portugiesisch, Chinesisch … ohne
+QString percentGap(const QLocale& l)
 {
-    g_group = separator;
+    switch (l.language()) {
+    case QLocale::German:
+        return QStringLiteral(" ");
+    case QLocale::French:
+        return l.territory() == QLocale::Switzerland ? QString() : QString(QChar(0x00a0));
+    case QLocale::Spanish:
+    case QLocale::Swedish:
+    case QLocale::NorwegianBokmal:
+    case QLocale::NorwegianNynorsk:
+    case QLocale::Danish:
+    case QLocale::Finnish:
+    case QLocale::Czech:
+    case QLocale::Slovak:
+        return QString(QChar(0x00a0));
+    default:
+        return {};
+    }
 }
 
-QChar groupSeparator()
+NumberStyle makeStyle(const QLocale& l)
 {
-    return g_group;
+    NumberStyle s;
+    s.key = l;
+    s.locale = l;
+    s.locale.setNumberOptions(QLocale::DefaultNumberOptions);
+    s.plain = l;
+    s.plain.setNumberOptions(QLocale::OmitGroupSeparator);
+    s.qtGroup = l.groupSeparator();
+    s.group = s.qtGroup == QLatin1String("'") ? QString(QChar(0x2019)) : s.qtGroup;
+    s.percentGap = percentGap(l);
+    s.ownCurrency = l.currencySymbol(QLocale::CurrencyIsoCode);
+    // Stelle des Währungszeichens, wie die Region (unter Windows das System selbst) es setzt: «¤ 1.00», «1,00 ¤», «¤1.00»
+    const QChar mark(0x00a4);
+    const QString probe = l.toCurrencyString(1.0, QString(mark), 0);
+    const qsizetype at = probe.indexOf(mark);
+    if (at >= 0) {
+        qsizetype digit = -1;
+        for (qsizetype i = 0; i < probe.size(); ++i)
+            if (probe[i].isDigit() && (digit < 0 || i < at))
+                digit = i; // vorne: die erste Ziffer danach; hinten: die letzte davor
+        if (digit >= 0) {
+            s.currencyBefore = at < digit;
+            const QString between = s.currencyBefore ? probe.mid(at + 1, digit - at - 1) : probe.mid(digit + 1, at - digit - 1);
+            s.currencyGap = std::any_of(between.begin(), between.end(), [](QChar c) { return c.isSpace(); });
+        }
+    }
+    return s;
 }
 
-namespace {
-
-// Zahlen in Tabellen auf jedem Rechner gleich und so, wie das Menü es verspricht: 1’234.50 (eingetippt wird mit
-// Punkt oder Komma). Vorher folgten sie dem Gebietsschema des Systems: ein deutsches zeigte «CHF 67,50» (Video 54)
-QString swissNumber(double value, int decimals, bool thousands)
+std::shared_ptr<const NumberStyle> numberStyle()
 {
-    QLocale l(QLocale::German, QLocale::Switzerland);
-    l.setNumberOptions(thousands ? QLocale::DefaultNumberOptions : QLocale::OmitGroupSeparator);
-    // typografischer Apostroph wie im Menü (Qt setzt den geraden)
-    return l.toString(value, 'f', decimals).replace(QChar(u'\''), g_group);
+    static QMutex mutex;
+    static std::shared_ptr<const NumberStyle> cached;
+    const QLocale now;
+    QMutexLocker lock(&mutex);
+    if (!cached || cached->key != now)
+        cached = std::make_shared<const NumberStyle>(makeStyle(now));
+    return cached;
+}
+
+// Zahl mit festen Nachkommastellen in der Schreibweise der Region; de-CH «1’234.50» wie bisher. Vorher stand hier fest
+// die Schweizer Schreibweise (Video 54: ein deutsches System zeigte «CHF 67,50»); ROKA 16.12.2026: die Region gilt
+QString localNumber(double value, int decimals, bool thousands)
+{
+    const std::shared_ptr<const NumberStyle> s = numberStyle();
+    QString out = (thousands ? s->locale : s->plain).toString(value, 'f', decimals);
+    if (!thousands || s->qtGroup.isEmpty())
+        return out;
+    if (!out.contains(s->qtGroup)) {
+        // Qt trennt in manchen Regionen (it-CH, es …) erst ab fünf Stellen; Windows schon ab vier: 1’234.50
+        qsizetype start = 0;
+        while (start < out.size() && !out[start].isDigit())
+            ++start;
+        qsizetype end = start;
+        while (end < out.size() && out[end].isDigit())
+            ++end;
+        for (qsizetype i = end - 3; i > start; i -= 3)
+            out.insert(i, s->group);
+        return out;
+    }
+    if (s->qtGroup != s->group)
+        out.replace(s->qtGroup, s->group);
+    return out;
+}
+
+// Prozent: «15.5 %» (de-CH), «15,5 %» (de-DE), «15.5%» (en-US)
+QString localPercent(double value, int decimals)
+{
+    const std::shared_ptr<const NumberStyle> s = numberStyle();
+    return localNumber(value * 100.0, decimals, false) + s->percentGap + s->locale.percent();
+}
+
+// Währung: die der Region steht, wo die Region sie hinsetzt; eine fremde wie bisher (CHF vorne mit Abstand, € hinten,
+// $ vorne ohne Abstand). Das Minus steht vor der Zahl, bei angehängtem Zeichen vorne davor: «CHF -5.00», «-$5.00»
+QString localCurrency(double value, int decimals, const QString& code)
+{
+    const std::shared_ptr<const NumberStyle> s = numberStyle();
+    const QString amount = localNumber(std::abs(value), decimals, true);
+    const QString sign = value < 0 ? s->locale.negativeSign() : QString();
+    QString symbol = code;
+    bool before = true, gap = true;
+    if (code == QLatin1String("EUR")) {
+        symbol = QStringLiteral("€");
+        before = false;
+    } else if (code == QLatin1String("USD")) {
+        symbol = QStringLiteral("$");
+        gap = false;
+    }
+    if (code == s->ownCurrency) {
+        before = s->currencyBefore;
+        gap = s->currencyGap;
+    }
+    const QString space = gap ? QStringLiteral(" ") : QString();
+    if (!before)
+        return sign + amount + space + symbol;
+    return gap ? symbol + space + sign + amount : sign + symbol + amount;
+}
+
+// Schreibweise der Region (siehe parseNumber); Apostrophe und Leerräume sind schon entfernt
+std::optional<double> regionNumber(const QString& t)
+{
+    const std::shared_ptr<const NumberStyle> s = numberStyle();
+    if (!s->qtGroup.isEmpty() && t.contains(s->qtGroup)) {
+        // Tausender beginnen nie mit einer Null (Qt liest «0.125» in Deutschland sonst als 125)
+        qsizetype i = 0;
+        while (i < t.size() && (t[i] == u'-' || t[i] == u'+' || t[i] == QChar(0x2212)))
+            ++i;
+        if (i < t.size() && t[i] == u'0')
+            return std::nullopt;
+    }
+    bool ok = false;
+    const double v = s->locale.toDouble(t, &ok);
+    if (!ok)
+        return std::nullopt;
+    return v;
+}
+
+// Rückfall: Punkt oder Komma als Dezimalzeichen (C-Format, Dezimalkomma)
+std::optional<double> plainNumber(QString t)
+{
+    const qsizetype dot = t.lastIndexOf(u'.'), comma = t.lastIndexOf(u',');
+    if (dot >= 0 && comma >= 0) {
+        // das hintere ist das Dezimalzeichen
+        if (comma > dot) {
+            t.remove(u'.');
+            t.replace(u',', u'.');
+        } else {
+            t.remove(u',');
+        }
+    } else if (comma >= 0) {
+        if (t.count(u',') > 1)
+            t.remove(u','); // 1,234,567
+        else
+            t.replace(u',', u'.');
+    }
+    bool ok = false;
+    const double v = t.toDouble(&ok);
+    if (!ok)
+        return std::nullopt;
+    return v;
 }
 
 } // namespace
@@ -104,33 +263,29 @@ std::optional<double> parseNumber(const QString& textIn)
         percent = true;
         t.chop(1);
     }
+    // trennen nur Tausender, nie Dezimalstellen
     t.remove(u'\'');
-    t.remove(QChar(0x2019)); // ’ (Schweizer Tausendertrennzeichen)
-    t.remove(QChar(0x202f)); // schmales Leerzeichen (Französisch, Italienisch …)
-    if (g_group == u',' && t.count(u',') >= 1 && t.contains(u'.'))
-        t.remove(u','); // englische Oberfläche: 1,234.50
-    t.remove(QChar(0x00a0));
+    t.remove(QChar(0x2019)); // ’ (Schweiz)
+    t.remove(QChar(0x202f)); // schmales Leerzeichen (Französisch …)
+    t.remove(QChar(0x00a0)); // geschütztes Leerzeichen (Österreich …)
     t.remove(u' ');
-    const qsizetype dot = t.lastIndexOf(u'.'), comma = t.lastIndexOf(u',');
-    if (dot >= 0 && comma >= 0) {
-        // das hintere ist das Dezimalzeichen
-        if (comma > dot) {
-            t.remove(u'.');
-            t.replace(u',', u'.');
-        } else {
-            t.remove(u',');
-        }
-    } else if (comma >= 0) {
-        if (t.count(u',') > 1)
-            t.remove(u','); // 1,234,567
-        else
-            t.replace(u',', u'.');
-    }
-    bool ok = false;
-    const double v = t.toDouble(&ok);
-    if (!ok || !std::isfinite(v))
+    if (t.isEmpty())
         return std::nullopt;
-    return percent ? v / 100.0 : v;
+    std::optional<double> v = regionNumber(t);
+    if (!v)
+        v = plainNumber(t);
+    if (!v || !std::isfinite(*v))
+        return std::nullopt;
+    return percent ? *v / 100.0 : *v;
+}
+
+QString numberText(double value)
+{
+    QString text = QString::number(value, 'g', 15);
+    const std::optional<double> back = parseNumber(text);
+    if (text.contains(u'.') && !text.contains(u'e') && (!back || std::abs(*back - value) > 1e-9 * std::max(1.0, std::abs(value))))
+        text += u'0'; // «1.234» wäre in Deutschland 1234; «1.2340» nicht
+    return text;
 }
 
 QString formatNumber(double value)
@@ -146,7 +301,7 @@ QString formatNumber(double value)
         if (std::abs(scaled - std::round(scaled)) < 1e-9 * std::max(1.0, std::abs(scaled)))
             break;
     }
-    return swissNumber(value, decimals, false);
+    return localNumber(value, decimals, false);
 }
 
 std::optional<double> parseTime(const QString& textIn)
@@ -246,24 +401,14 @@ QString formatValue(const Value& v, const QString& format)
                                              : v.text;
     const QStringList p = format.split(u':');
     const QLocale locale; // Monats- und Tagesnamen
-    auto grouped = [](double x, int decimals, bool thousands) {
-        return swissNumber(x, std::clamp(decimals, 0, 10), thousands);
-    };
+    auto decimals = [&p](const char* fallback) { return std::clamp(p.value(1, QString::fromLatin1(fallback)).toInt(), 0, 10); };
     const QString kind = p.value(0);
     if (kind == QLatin1String("n"))
-        return grouped(v.number, p.value(1, QStringLiteral("2")).toInt(), p.value(2) == QLatin1String("1"));
+        return localNumber(v.number, decimals("2"), p.value(2) == QLatin1String("1"));
     if (kind == QLatin1String("p"))
-        return grouped(v.number * 100.0, p.value(1, QStringLiteral("0")).toInt(), false) + QStringLiteral(" %");
-    if (kind == QLatin1String("c")) {
-        const QString symbol = p.value(2, QStringLiteral("CHF"));
-        const QString amount = grouped(std::abs(v.number), p.value(1, QStringLiteral("2")).toInt(), true);
-        const QString sign = v.number < 0 ? QStringLiteral("-") : QString();
-        if (symbol == QLatin1String("EUR"))
-            return sign + amount + QStringLiteral(" €");
-        if (symbol == QLatin1String("USD"))
-            return sign + QStringLiteral("$") + amount;
-        return symbol + QLatin1Char(' ') + sign + amount;
-    }
+        return localPercent(v.number, decimals("0"));
+    if (kind == QLatin1String("c"))
+        return localCurrency(v.number, decimals("2"), p.value(2, QStringLiteral("CHF")));
     if (kind == QLatin1String("t")) {
         const qint64 seconds = qint64(std::llround(std::abs(v.number) * 86400.0));
         const QString sign = v.number < 0 && seconds > 0 ? QStringLiteral("-") : QString();
@@ -540,7 +685,7 @@ QString renderNumber(double v, const QString& body)
             if (pattern[i] == u'0' || pattern[i] == u'#' || pattern[i] == u'?')
                 ++decimals;
     const bool thousands = pattern.left(dot < 0 ? pattern.size() : dot).contains(u',');
-    QString num = swissNumber(percent ? v * 100.0 : v, decimals, thousands);
+    QString num = localNumber(percent ? v * 100.0 : v, decimals, thousands);
     if (percent && !suffix.contains(u'%'))
         num += u'%';
     return prefix + num + suffix;

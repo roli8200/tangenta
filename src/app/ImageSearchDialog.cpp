@@ -1,8 +1,11 @@
 #include "ImageSearchDialog.h"
+#include "AiGenerate.h"
 #include "Theme.h"
 
 #include "Options.h"
+#include "SimpleWidgets.h"
 
+#include <QAction>
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
@@ -12,6 +15,9 @@
 #include <QImage>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMimeData>
+#include <QTimer>
+#include <QToolButton>
 #include <QListWidget>
 #include <QPainter>
 #include <QPainterPath>
@@ -40,16 +46,6 @@ namespace {
 
 constexpr int kTile = 140;
 
-QIcon placeholder(const QString& text)
-{
-    QPixmap pm(kTile, kTile);
-    pm.fill(Qt::transparent);
-    QPainter p(&pm);
-    p.setPen(theme::pick(QColor(0x90, 0x90, 0x90), QColor(0x9b, 0xa0, 0xa8)));
-    p.drawText(pm.rect(), Qt::AlignCenter | Qt::TextWordWrap, text);
-    return QIcon(pm);
-}
-
 bool licensed(const QString& source)
 {
     return source == QLatin1String("adobe") || source == QLatin1String("getty") || source == QLatin1String("istock");
@@ -63,8 +59,6 @@ constexpr int kStateRole = Qt::UserRole + 5;   // 0 frei, 1 Premium mit Abo, 2 l
 
 // Kachel: Karte mit Titel oben, Bild, Lizenz und Archiv unten
 constexpr int kPad = 8;
-constexpr int kCardWidth = kTile + 2 * kPad + 4;
-constexpr int kCardHeight = kTile + 112;
 
 // Titel ohne Dateiendung (Commons-Titel sind Dateinamen)
 QString displayTitle(const QString& title)
@@ -234,14 +228,18 @@ public:
     using QStyledItemDelegate::QStyledItemDelegate;
     std::function<void(const QUrl&)> open;
     mutable QHash<int, QRect> painted; // zuletzt gezeichnete Globen je Zeile (für Tests)
+    int tile = 140;                    // Kachelgrösse (Bild)
+    bool globeReleased = false;        // letzter Klick ging auf den Globus (kein Einfügen in «Einfach»)
 
+    int cardWidth() const { return tile + 2 * kPad + 4; }
+    int cardHeight() const { return tile + 112; }
     QRect card(const QStyleOptionViewItem& option) const { return option.rect.adjusted(2, 2, -2, -2); }
 
     QRect image(const QStyleOptionViewItem& option) const
     {
         const QRect c = card(option);
         const int titleHeight = 2 * QFontMetrics(titleFont(option)).lineSpacing();
-        return QRect(c.center().x() - kTile / 2 + 1, c.top() + kPad + titleHeight + 6, kTile, kTile);
+        return QRect(c.center().x() - tile / 2 + 1, c.top() + kPad + titleHeight + 6, tile, tile);
     }
 
     QRect globe(const QStyleOptionViewItem& option, const QModelIndex&) const
@@ -257,7 +255,7 @@ public:
         return f;
     }
 
-    QSize sizeHint(const QStyleOptionViewItem&, const QModelIndex&) const override { return {kCardWidth, kCardHeight}; }
+    QSize sizeHint(const QStyleOptionViewItem&, const QModelIndex&) const override { return {cardWidth(), cardHeight()}; }
 
     void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override
     {
@@ -269,10 +267,11 @@ public:
         painter->setRenderHint(QPainter::Antialiasing);
         // Karte
         QColor background = pal.color(QPalette::Base);
+        // Gewählt: zart getönt (im dunklen Schema dunkel getönt, sonst verschwänden Lizenz und Archiv auf hellem Blau)
+        const QColor tint = theme::isDark() ? pal.color(QPalette::Highlight).darker(170) : pal.color(QPalette::Highlight).lighter(170);
         if (selected)
-            background = QColor::fromRgbF(0.5 * background.redF() + 0.5 * pal.color(QPalette::Highlight).lighter(170).redF(),
-                                          0.5 * background.greenF() + 0.5 * pal.color(QPalette::Highlight).lighter(170).greenF(),
-                                          0.5 * background.blueF() + 0.5 * pal.color(QPalette::Highlight).lighter(170).blueF());
+            background = QColor::fromRgbF(0.5 * background.redF() + 0.5 * tint.redF(), 0.5 * background.greenF() + 0.5 * tint.greenF(),
+                                          0.5 * background.blueF() + 0.5 * tint.blueF());
         const QColor border = selected ? pal.color(QPalette::Highlight) : hover ? pal.color(QPalette::Mid) : pal.color(QPalette::Midlight).darker(112);
         painter->setPen(QPen(border, selected ? 2.0 : 1.0));
         painter->setBrush(background);
@@ -328,8 +327,10 @@ public:
                                event->type() == QEvent::MouseButtonPress)) {
             const auto* mouse = static_cast<QMouseEvent*>(event);
             if (globe(option, index).adjusted(-2, -2, 2, 2).contains(mouse->position().toPoint())) {
-                if (event->type() == QEvent::MouseButtonRelease && mouse->button() == Qt::LeftButton && open)
+                if (event->type() == QEvent::MouseButtonRelease && mouse->button() == Qt::LeftButton && open) {
+                    globeReleased = true;
                     open(page);
+                }
                 return true; // weder auswählen noch Betrachter öffnen
             }
         }
@@ -346,98 +347,163 @@ public:
     }
 };
 
-ImageSearchDialog::ImageSearchDialog(QWidget* parent)
-    : QDialog(parent)
+namespace {
+
+// Trefferliste; in der Seitenleiste lassen sich die Kacheln auf die Seite ziehen (dragFormat gesetzt)
+class HitList : public QListWidget {
+public:
+    using QListWidget::QListWidget;
+    QString dragFormat;
+
+protected:
+    void startDrag(Qt::DropActions supported) override
+    {
+        if (dragFormat.isEmpty()) {
+            QListWidget::startDrag(supported);
+            return;
+        }
+        QListWidgetItem* item = currentItem();
+        if (!item)
+            return;
+        auto* mime = new QMimeData;
+        mime->setData(dragFormat, QStringLiteral("photo:%1").arg(row(item)).toUtf8());
+        simpledrag::start(this, mime, item->icon().pixmap(QSize(64, 64)));
+    }
+};
+
+} // namespace
+
+// --- ImageSearchPanel -----------------------------------------------------------------------------------------------
+
+ImageSearchPanel::ImageSearchPanel(Layout layout, QWidget* parent)
+    : QWidget(parent)
+    , m_layoutKind(layout)
+    , m_tile(layout == Layout::Compact ? 88 : kTile)
     , m_search(new ImageSearch(this))
     , m_decoder(new QThreadPool(this))
 {
+    const bool compact = layout == Layout::Compact;
+    setObjectName(compact ? QStringLiteral("imageSearchCompact") : QStringLiteral("imageSearchPanel"));
     m_decoder->setMaxThreadCount(std::max(2, QThread::idealThreadCount() - 1));
-    setWindowTitle(tr("Bildersuche"));
     m_search->setKeys(keysFromOptions());
 
-    auto* layout = new QVBoxLayout(this);
+    auto* box = new QVBoxLayout(this);
+    box->setContentsMargins(0, 0, 0, 0);
+    if (compact)
+        box->setSpacing(6);
 
     auto* top = new QHBoxLayout;
     m_term = new QLineEdit(this);
-    m_term->setPlaceholderText(tr("Motiv beschreiben, z.B. „Serverschrank“ oder „monitor“"));
+    m_term->setPlaceholderText(compact ? QCoreApplication::translate("vek::ImageSearchDialog", "Motiv, z.B. „See bei Nacht“") : QCoreApplication::translate("vek::ImageSearchDialog", "Motiv beschreiben, z.B. „Serverschrank“ oder „monitor“"));
     m_term->setClearButtonEnabled(true);
     top->addWidget(m_term, 1);
     m_kind = new QComboBox(this);
-    m_kind->addItems({tr("Fotos und Symbole"), tr("Nur Fotos"), tr("Nur Symbole")});
+    m_kind->addItems({QCoreApplication::translate("vek::ImageSearchDialog", "Fotos und Symbole"), QCoreApplication::translate("vek::ImageSearchDialog", "Nur Fotos"), QCoreApplication::translate("vek::ImageSearchDialog", "Nur Symbole")});
     m_kind->setCurrentIndex(std::clamp(Options::instance().integer(QStringLiteral("global/imageSearch/kind")), 0, 2));
-    top->addWidget(m_kind);
-    auto* go = new QPushButton(tr("Suchen"), this);
-    go->setDefault(true);
+    if (!compact)
+        top->addWidget(m_kind);
+    auto* go = new QPushButton(QCoreApplication::translate("vek::ImageSearchDialog", "Suchen"), this);
+    go->setDefault(!compact);
     top->addWidget(go);
-    layout->addLayout(top);
+    box->addLayout(top);
+    if (compact)
+        box->addWidget(m_kind);
 
-    // Quellen: ohne Schlüssel ausgegraut, der Hinweis sagt, woher er kommt
+    // Quellen: ohne Schlüssel ausgegraut, der Hinweis sagt, woher er kommt. Kompakt: einklappbar unter «Quellen»
+    QWidget* sourcesHost = this;
+    QVBoxLayout* sourcesBox = box;
+    if (compact) {
+        auto* toggle = new QToolButton(this);
+        toggle->setObjectName(QStringLiteral("imageSearchSourcesToggle"));
+        toggle->setText(QCoreApplication::translate("vek::ImageSearchDialog", "Quellen und Lizenzen"));
+        toggle->setCheckable(true);
+        toggle->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        toggle->setArrowType(Qt::RightArrow);
+        toggle->setAutoRaise(true);
+        box->addWidget(toggle);
+        sourcesHost = new QWidget(this);
+        sourcesHost->setObjectName(QStringLiteral("imageSearchSources"));
+        sourcesBox = new QVBoxLayout(sourcesHost);
+        sourcesBox->setContentsMargins(8, 0, 0, 0);
+        sourcesHost->hide();
+        box->addWidget(sourcesHost);
+        connect(toggle, &QToolButton::toggled, this, [toggle, sourcesHost](bool on) {
+            toggle->setArrowType(on ? Qt::DownArrow : Qt::RightArrow);
+            sourcesHost->setVisible(on);
+        });
+    }
     auto* sourcesRow = new QGridLayout;
     int column = 0, line = 0;
+    const int columns = compact ? 2 : 6;
     const QStringList ready = available(m_search->keys());
     for (const Source& s : sources()) {
-        auto* box = new QCheckBox(s.name, this);
-        box->setChecked(ready.contains(s.key) && !licensed(s.key));
-        box->setProperty("ready", ready.contains(s.key));
-        box->setToolTip(s.hint + (ready.contains(s.key) ? QString() : QStringLiteral("\n") + tr("Kein Schlüssel hinterlegt: Optionen > Global > Bildersuche.")));
-        m_sourceBoxes.insert(s.key, box);
-        sourcesRow->addWidget(box, line, column);
-        if (++column == 6) {
+        auto* sourceBox = new QCheckBox(s.name, sourcesHost);
+        sourceBox->setChecked(ready.contains(s.key) && !licensed(s.key));
+        sourceBox->setProperty("ready", ready.contains(s.key));
+        sourceBox->setToolTip(s.hint + (ready.contains(s.key) ? QString() : QStringLiteral("\n") + QCoreApplication::translate("vek::ImageSearchDialog", "Kein Schlüssel hinterlegt: Optionen > Global > Bildersuche.")));
+        m_sourceBoxes.insert(s.key, sourceBox);
+        sourcesRow->addWidget(sourceBox, line, column);
+        if (++column == columns) {
             column = 0;
             ++line;
         }
     }
-    layout->addLayout(sourcesRow);
+    sourcesBox->addLayout(sourcesRow);
 
     auto* options = new QHBoxLayout;
-    m_onlyFree = new QCheckBox(tr("nur frei verwendbare"), this);
+    m_onlyFree = new QCheckBox(QCoreApplication::translate("vek::ImageSearchDialog", "nur frei verwendbare"), sourcesHost);
     m_onlyFree->setChecked(Options::instance().flag(QStringLiteral("global/imageSearch/onlyFree")));
-    m_onlyFree->setToolTip(tr("Ohne Häkchen erscheinen auch Vorschauen von Getty, iStock, Adobe Stock und Premium-Treffer: "
+    m_onlyFree->setToolTip(QCoreApplication::translate("vek::ImageSearchDialog", "Ohne Häkchen erscheinen auch Vorschauen von Getty, iStock, Adobe Stock und Premium-Treffer: "
                               "zum Finden eines Motivs, einfügen lassen sie sich nicht."));
     options->addWidget(m_onlyFree);
     options->addStretch(1);
-    auto* keys = new QPushButton(tr("Schlüssel …"), this);
-    keys->setToolTip(tr("API-Schlüssel der Archive (Optionen > Global > Bildersuche)"));
+    auto* keys = new QPushButton(QCoreApplication::translate("vek::ImageSearchDialog", "Schlüssel …"), sourcesHost);
+    keys->setToolTip(QCoreApplication::translate("vek::ImageSearchDialog", "API-Schlüssel der Archive (Optionen > Global > Bildersuche)"));
     options->addWidget(keys);
-    layout->addLayout(options);
+    sourcesBox->addLayout(options);
 
     m_complaints = new QLabel(this);
     m_complaints->setWordWrap(true);
     m_complaints->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::Warning)));
     m_complaints->hide();
-    layout->addWidget(m_complaints);
+    box->addWidget(m_complaints);
 
     // Anzeige eingrenzen: nur Treffer bestimmter Archive zeigen (ändert die Suche nicht)
     m_viewRow = new QWidget(this);
-    auto* viewLayout = new QHBoxLayout(m_viewRow);
-    viewLayout->setContentsMargins(0, 0, 0, 0);
-    viewLayout->addWidget(new QLabel(tr("Anzeigen:"), m_viewRow));
-    m_viewAll = new QCheckBox(tr("Alle"), m_viewRow);
+    if (compact)
+        m_viewLayout = new FlowLayout(m_viewRow, 4);
+    else
+        m_viewLayout = new QHBoxLayout(m_viewRow);
+    m_viewLayout->setContentsMargins(0, 0, 0, 0);
+    m_viewLayout->addWidget(new QLabel(QCoreApplication::translate("vek::ImageSearchDialog", "Anzeigen:"), m_viewRow));
+    m_viewAll = new QCheckBox(QCoreApplication::translate("vek::ImageSearchDialog", "Alle"), m_viewRow);
     m_viewAll->setChecked(true);
-    viewLayout->addWidget(m_viewAll);
-    viewLayout->addStretch(1);
+    m_viewLayout->addWidget(m_viewAll);
+    if (auto* row = qobject_cast<QHBoxLayout*>(m_viewLayout))
+        row->addStretch(1);
     m_viewRow->hide();
-    layout->addWidget(m_viewRow);
+    box->addWidget(m_viewRow);
     connect(m_viewAll, &QCheckBox::clicked, this, [this](bool on) {
         // Teilweise gewählt + Klick = alle
         if (m_viewAll->checkState() == Qt::PartiallyChecked)
             on = true;
-        for (QCheckBox* box : std::as_const(m_viewBoxes)) {
-            const QSignalBlocker block(box);
-            box->setChecked(on);
+        for (QCheckBox* view : std::as_const(m_viewBoxes)) {
+            const QSignalBlocker block(view);
+            view->setChecked(on);
         }
         updateViewAll();
         filter();
     });
 
-    m_list = new QListWidget(this);
+    m_list = new HitList(this);
     m_list->setViewMode(QListView::IconMode);
-    m_list->setIconSize(QSize(kTile, kTile));
-    m_list->setGridSize(QSize(kCardWidth + 8, kCardHeight + 8));
-    m_list->setSpacing(4);
+    m_list->setIconSize(QSize(m_tile, m_tile));
+    m_delegate = new TileDelegate(m_list);
+    m_delegate->tile = m_tile;
+    m_list->setGridSize(QSize(m_delegate->cardWidth() + (compact ? 4 : 8), m_delegate->cardHeight() + (compact ? 4 : 8)));
+    m_list->setSpacing(compact ? 2 : 4);
     m_list->viewport()->setAttribute(Qt::WA_Hover);
     m_list->setMouseTracking(true);
-    m_delegate = new TileDelegate(m_list);
     m_delegate->open = [this](const QUrl& url) { m_openUrl(url); };
     m_list->setItemDelegate(m_delegate);
     m_openUrl = [](const QUrl& url) { QDesktopServices::openUrl(url); };
@@ -446,34 +512,45 @@ ImageSearchDialog::ImageSearchDialog(QWidget* parent)
     m_list->setWordWrap(true);
     m_list->setUniformItemSizes(true);
     m_list->setSelectionMode(QAbstractItemView::SingleSelection);
-    layout->addWidget(m_list, 1);
+    if (compact) {
+        m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        // darf auf eine halbe Kachel schrumpfen (Register «Bildersuche» bei 768 Pixel Höhe: sonst überlappen sich die Teile)
+        m_list->setMinimumHeight(m_delegate->cardHeight() / 2);
+    }
+    box->addWidget(m_list, 1);
 
     m_details = new QLabel(this);
     m_details->setWordWrap(true);
     m_details->setTextFormat(Qt::RichText);
     m_details->setOpenExternalLinks(true);
-    m_details->setMinimumHeight(48);
-    layout->addWidget(m_details);
+    m_details->setMinimumHeight(compact ? 0 : 48);
+    if (compact)
+        m_details->setStyleSheet(QStringLiteral("font-size: 11px;"));
+    box->addWidget(m_details);
 
-    auto* bottom = new QHBoxLayout;
-    m_more = new QPushButton(tr("Mehr laden"), this);
+    m_bottom = new QHBoxLayout;
+    m_more = new QPushButton(QCoreApplication::translate("vek::ImageSearchDialog", "Mehr laden"), this);
     m_more->setEnabled(false);
-    bottom->addWidget(m_more);
-    bottom->addStretch(1);
+    m_bottom->addWidget(m_more);
+    m_bottom->addStretch(1);
     // Welche Fassung eingefügt wird: Original, kleinere Stufen, SVG/PNG bei Symbolen
-    m_sizeLabel = new QLabel(tr("Auflösung:"), this);
-    bottom->addWidget(m_sizeLabel);
+    m_sizeLabel = new QLabel(QCoreApplication::translate("vek::ImageSearchDialog", "Auflösung:"), this);
     m_size = new QComboBox(this);
     m_size->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-    m_size->setToolTip(tr("Welche Fassung eingefügt wird. Das Original ist die beste, aber auch die grösste Datei."));
+    m_size->setToolTip(QCoreApplication::translate("vek::ImageSearchDialog", "Welche Fassung eingefügt wird. Das Original ist die beste, aber auch die grösste Datei."));
     m_sizeLabel->setBuddy(m_size);
-    bottom->addWidget(m_size);
-    auto* buttons = new QDialogButtonBox(this);
-    m_insert = buttons->addButton(tr("Einfügen"), QDialogButtonBox::AcceptRole);
-    m_insert->setEnabled(false);
-    buttons->addButton(QDialogButtonBox::Cancel);
-    bottom->addWidget(buttons);
-    layout->addLayout(bottom);
+    if (compact) {
+        // eine Zeile: Mehr laden, Auflösung
+        m_size->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+        m_size->setMinimumContentsLength(8);
+        m_bottom->addWidget(m_sizeLabel);
+        m_bottom->addWidget(m_size, 2);
+        box->addLayout(m_bottom);
+    } else {
+        m_bottom->addWidget(m_sizeLabel);
+        m_bottom->addWidget(m_size);
+        box->addLayout(m_bottom);
+    }
 
     connect(go, &QPushButton::clicked, this, [this] { search(false); });
     connect(m_term, &QLineEdit::returnPressed, this, [this] { search(false); });
@@ -494,14 +571,19 @@ ImageSearchDialog::ImageSearchDialog(QWidget* parent)
         m_search->setKeys(keysFromOptions());
         const QStringList now = available(m_search->keys());
         for (auto it = m_sourceBoxes.begin(); it != m_sourceBoxes.end(); ++it) {
-            const bool ready = now.contains(it.key());
-            if (ready && !it.value()->property("ready").toBool())
+            const bool isReady = now.contains(it.key());
+            if (isReady && !it.value()->property("ready").toBool())
                 it.value()->setChecked(!licensed(it.key()));
-            it.value()->setProperty("ready", ready);
+            it.value()->setProperty("ready", isReady);
         }
         updateSources();
     });
-    connect(m_list, &QListWidget::currentRowChanged, this, &ImageSearchDialog::updateDetails);
+    connect(m_list, &QListWidget::currentRowChanged, this, &ImageSearchPanel::updateDetails);
+    connect(m_list, &QListWidget::itemClicked, this, [this](QListWidgetItem* item) {
+        if (std::exchange(m_delegate->globeReleased, false))
+            return; // Globus: Seite beim Anbieter, nicht einfügen
+        emit hitClicked(m_list->row(item));
+    });
     // Unten angekommen: nächste Seite aller Quellen nachladen (wie auf den Plattformen)
     connect(m_list->verticalScrollBar(), &QScrollBar::valueChanged, this, [this](int value) {
         if (value > 0 && value >= m_list->verticalScrollBar()->maximum() && m_more->isEnabled() && !m_busy)
@@ -511,8 +593,6 @@ ImageSearchDialog::ImageSearchDialog(QWidget* parent)
     connect(m_list, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem* item) { showViewer(m_list->row(item)); });
     auto* space = new QShortcut(QKeySequence(Qt::Key_Space), m_list, [this] { showViewer(m_list->currentRow()); });
     space->setContext(Qt::WidgetShortcut);
-    connect(buttons, &QDialogButtonBox::accepted, this, &ImageSearchDialog::insertCurrent);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     connect(m_search, &ImageSearch::arrived, this, [this](const QList<Hit>& hits) {
         showResults(hits, {}, !m_fresh);
         m_fresh = false;
@@ -532,10 +612,9 @@ ImageSearchDialog::ImageSearchDialog(QWidget* parent)
 
     updateSources();
     updateDetails();
-    resize(1000, 720);
 }
 
-ImageSearchDialog::~ImageSearchDialog()
+ImageSearchPanel::~ImageSearchPanel()
 {
     // Sauber beenden: keine Abrufe und keine Rückmeldungen mehr, Hintergrundarbeit abwarten
     ++m_generation;
@@ -544,7 +623,17 @@ ImageSearchDialog::~ImageSearchDialog()
     m_decoder->waitForDone();
 }
 
-void ImageSearchDialog::updateSources()
+QIcon ImageSearchPanel::placeholder(const QString& text) const
+{
+    QPixmap pm(m_tile, m_tile);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setPen(theme::pick(QColor(0x90, 0x90, 0x90), QColor(0x9b, 0xa0, 0xa8)));
+    p.drawText(pm.rect(), Qt::AlignCenter | Qt::TextWordWrap, text);
+    return QIcon(pm);
+}
+
+void ImageSearchPanel::updateSources()
 {
     const int kind = m_kind->currentIndex();
     for (auto it = m_sourceBoxes.begin(); it != m_sourceBoxes.end(); ++it) {
@@ -555,30 +644,35 @@ void ImageSearchDialog::updateSources()
     }
 }
 
-QStringList ImageSearchDialog::checkedSources() const
+QStringList ImageSearchPanel::checkedSources() const
 {
     QStringList out;
     for (const Source& s : sources()) {
-        const QCheckBox* box = m_sourceBoxes.value(s.key);
-        if (box && box->isEnabled() && box->isChecked())
+        const QCheckBox* sourceBox = m_sourceBoxes.value(s.key);
+        if (sourceBox && sourceBox->isEnabled() && sourceBox->isChecked())
             out << s.key;
     }
     return out;
 }
 
-void ImageSearchDialog::setTerm(const QString& term)
+void ImageSearchPanel::setTerm(const QString& term)
 {
     m_term->setText(term);
 }
 
-void ImageSearchDialog::search(bool more)
+QString ImageSearchPanel::term() const
+{
+    return m_term->text();
+}
+
+void ImageSearchPanel::search(bool more)
 {
     const QString term = more ? m_lastTerm : m_term->text().trimmed();
     if (term.isEmpty())
         return;
     const QStringList wanted = checkedSources();
     if (wanted.isEmpty()) {
-        showResults({}, {tr("Keine Quelle gewählt.")});
+        showResults({}, {QCoreApplication::translate("vek::ImageSearchDialog", "Keine Quelle gewählt.")});
         return;
     }
     m_lastTerm = term;
@@ -591,8 +685,9 @@ void ImageSearchDialog::search(bool more)
     m_search->search(term, wanted, m_page);
 }
 
-void ImageSearchDialog::showResults(const QList<Hit>& hits, const QStringList& complaints, bool append)
+void ImageSearchPanel::showResults(const QList<Hit>& hits, const QStringList& complaints, bool append)
 {
+    delete findChild<QWidget*>(QStringLiteral("simpleAiSuggestion")); // Vorschlag ohne Treffer (showNoHits)
     if (!append) {
         m_hits.clear();
         m_list->clear();
@@ -610,16 +705,16 @@ void ImageSearchDialog::showResults(const QList<Hit>& hits, const QStringList& c
         const Source* s = source(h.source);
         const QString title = shortTitle(h.title);
         const QString label = (title.isEmpty() ? QString() : title + QLatin1Char('\n')) + (s ? s->name : h.source) + QLatin1Char('\n') +
-                              (h.freeToUse ? h.license : h.subscription ? tr("Premium (Abo)") : tr("kostenpflichtig"));
-        auto* item = new QListWidgetItem(placeholder(tr("lädt …")), label, m_list);
+                              (h.freeToUse ? h.license : h.subscription ? QCoreApplication::translate("vek::ImageSearchDialog", "Premium (Abo)") : QCoreApplication::translate("vek::ImageSearchDialog", "kostenpflichtig"));
+        auto* item = new QListWidgetItem(placeholder(QCoreApplication::translate("vek::ImageSearchDialog", "lädt …")), label, m_list);
         item->setData(Qt::UserRole, index);
         item->setData(kTitleRole, displayTitle(h.title));
-        item->setData(kLicenseRole, h.freeToUse ? h.license : h.subscription ? tr("Premium (Abo)") : tr("kostenpflichtig"));
+        item->setData(kLicenseRole, h.freeToUse ? h.license : h.subscription ? QCoreApplication::translate("vek::ImageSearchDialog", "Premium (Abo)") : QCoreApplication::translate("vek::ImageSearchDialog", "kostenpflichtig"));
         item->setData(kSourceRole, s ? s->name : h.source);
         item->setData(kStateRole, h.freeToUse ? 0 : h.subscription ? 1 : 2);
         if (h.page.isValid() && !h.page.isEmpty())
             item->setData(kPageRole, h.page);
-        item->setToolTip(QStringLiteral("%1\n%2: %3\n%4: %5\n%6").arg(h.title, tr("Urheber"), h.author, tr("Lizenz"), h.license, h.condition));
+        item->setToolTip(QStringLiteral("%1\n%2: %3\n%4: %5\n%6").arg(h.title, QCoreApplication::translate("vek::ImageSearchDialog", "Urheber"), h.author, QCoreApplication::translate("vek::ImageSearchDialog", "Lizenz"), h.license, h.condition));
         loadPreview(index);
     }
     updateViewBoxes();
@@ -629,20 +724,32 @@ void ImageSearchDialog::showResults(const QList<Hit>& hits, const QStringList& c
         showNoHits();
 }
 
-void ImageSearchDialog::showNoHits()
+void ImageSearchPanel::showNoHits()
 {
-    m_details->setText(tr("Keine Treffer.") +
-                           (m_onlyFree->isChecked() ? QLatin1Char(' ') + tr("Vielleicht hilft es, „nur frei verwendbare“ abzuschalten.") : QString()) +
-                           QLatin1Char(' ') + tr("Englische Begriffe bringen oft mehr Treffer."));
+    m_details->setText(QCoreApplication::translate("vek::ImageSearchDialog", "Keine Treffer.") +
+                           (m_onlyFree->isChecked() ? QLatin1Char(' ') + QCoreApplication::translate("vek::ImageSearchDialog", "Vielleicht hilft es, „nur frei verwendbare“ abzuschalten.") : QString()) +
+                           QLatin1Char(' ') + QCoreApplication::translate("vek::ImageSearchDialog", "Englische Begriffe bringen oft mehr Treffer."));
+    // Im Hauptfenster (Register «Bildersuche» in «Einfach»): das Motiv von der KI malen lassen (AiGenerate.h)
+    delete findChild<QWidget*>(QStringLiteral("simpleAiSuggestion"));
+    auto* box = qobject_cast<QBoxLayout*>(layout());
+    if (box && box->indexOf(m_details) >= 0 && window()->findChild<QAction*>(QLatin1String(aigen::kActionName)))
+        box->insertWidget(box->indexOf(m_details) + 1, aigen::searchSuggestion(m_lastTerm, this));
 }
 
-void ImageSearchDialog::loadPreview(int index, bool fallback)
+void ImageSearchPanel::showComplaint(const QString& text)
+{
+    m_complaints->setText(text);
+    m_complaints->setVisible(!text.isEmpty());
+}
+
+void ImageSearchPanel::loadPreview(int index, bool fallback)
 {
     const QUrl url = fallback ? m_hits.at(index).fallbackPreview : m_hits.at(index).preview;
     if (!url.isValid() || url.isEmpty())
         return;
     const int generation = m_generation;
-    m_search->fetch(url, [this, index, generation, fallback](const QByteArray& data) {
+    const int side = m_tile;
+    m_search->fetch(url, [this, index, generation, fallback, side](const QByteArray& data) {
         if (generation != m_generation)
             return;
         const QUrl second = m_hits.at(index).fallbackPreview;
@@ -651,16 +758,16 @@ void ImageSearchDialog::loadPreview(int index, bool fallback)
             return;
         }
         // Dekodieren und Verkleinern (Fotos bis 1600 Pixel) in einem Hintergrund-Thread
-        QPointer<ImageSearchDialog> self(this);
-        m_decoder->start([self, index, generation, data] {
+        QPointer<ImageSearchPanel> self(this);
+        m_decoder->start([self, index, generation, data, side] {
             const QImage image = QImage::fromData(data);
             QImage tile;
             if (!image.isNull()) {
-                tile = QImage(kTile, kTile, QImage::Format_ARGB32_Premultiplied);
+                tile = QImage(side, side, QImage::Format_ARGB32_Premultiplied);
                 tile.fill(Qt::transparent);
                 QPainter p(&tile);
-                const QImage scaled = image.scaled(kTile, kTile, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-                p.drawImage((kTile - scaled.width()) / 2, (kTile - scaled.height()) / 2, scaled);
+                const QImage scaled = image.scaled(side, side, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                p.drawImage((side - scaled.width()) / 2, (side - scaled.height()) / 2, scaled);
             }
             if (!self)
                 return;
@@ -672,29 +779,28 @@ void ImageSearchDialog::loadPreview(int index, bool fallback)
     });
 }
 
-void ImageSearchDialog::setPreview(int index, const QImage& tile)
+void ImageSearchPanel::setPreview(int index, const QImage& tile)
 {
     for (int row = 0; row < m_list->count(); ++row) {
         QListWidgetItem* item = m_list->item(row);
         if (item->data(Qt::UserRole).toInt() == index)
-            item->setIcon(tile.isNull() ? placeholder(tr("keine Vorschau")) : QIcon(QPixmap::fromImage(tile)));
+            item->setIcon(tile.isNull() ? placeholder(QCoreApplication::translate("vek::ImageSearchDialog", "keine Vorschau")) : QIcon(QPixmap::fromImage(tile)));
     }
 }
 
-void ImageSearchDialog::updateViewBoxes()
+void ImageSearchPanel::updateViewBoxes()
 {
     QHash<QString, int> counts;
     for (const Hit& h : std::as_const(m_hits))
         ++counts[h.source];
-    auto* viewLayout = static_cast<QHBoxLayout*>(m_viewRow->layout());
     for (const Source& s : sources()) {
         if (!counts.contains(s.key))
             continue;
-        QCheckBox* box = m_viewBoxes.value(s.key);
-        if (!box) {
-            box = new QCheckBox(m_viewRow);
-            box->setChecked(m_viewAll->checkState() != Qt::Unchecked);
-            connect(box, &QCheckBox::toggled, this, [this] {
+        QCheckBox* view = m_viewBoxes.value(s.key);
+        if (!view) {
+            view = new QCheckBox(m_viewRow);
+            view->setChecked(m_viewAll->checkState() != Qt::Unchecked);
+            connect(view, &QCheckBox::toggled, this, [this] {
                 updateViewAll();
                 filter();
             });
@@ -706,27 +812,30 @@ void ImageSearchDialog::updateViewBoxes()
                 if (m_viewBoxes.contains(o.key))
                     ++position;
             }
-            m_viewBoxes.insert(s.key, box);
-            viewLayout->insertWidget(position, box);
+            m_viewBoxes.insert(s.key, view);
+            if (auto* row = qobject_cast<QHBoxLayout*>(m_viewLayout))
+                row->insertWidget(position, view);
+            else
+                static_cast<FlowLayout*>(m_viewLayout)->insertWidget(position, view);
         }
-        box->setText(QStringLiteral("%1 (%2)").arg(s.name).arg(counts.value(s.key)));
+        view->setText(QStringLiteral("%1 (%2)").arg(s.name).arg(counts.value(s.key)));
     }
     m_viewRow->setVisible(!m_viewBoxes.isEmpty());
     updateViewAll();
 }
 
-void ImageSearchDialog::updateViewAll()
+void ImageSearchPanel::updateViewAll()
 {
     int on = 0;
-    for (const QCheckBox* box : std::as_const(m_viewBoxes))
-        on += box->isChecked() ? 1 : 0;
+    for (const QCheckBox* view : std::as_const(m_viewBoxes))
+        on += view->isChecked() ? 1 : 0;
     const int all = int(m_viewBoxes.size());
     const QSignalBlocker block(m_viewAll);
     m_viewAll->setTristate(on > 0 && on < all);
     m_viewAll->setCheckState(on == all ? Qt::Checked : on == 0 ? Qt::Unchecked : Qt::PartiallyChecked);
 }
 
-void ImageSearchDialog::showSources(const QStringList& shown)
+void ImageSearchPanel::showSources(const QStringList& shown)
 {
     for (auto it = m_viewBoxes.begin(); it != m_viewBoxes.end(); ++it) {
         const QSignalBlocker block(it.value());
@@ -736,7 +845,7 @@ void ImageSearchDialog::showSources(const QStringList& shown)
     filter();
 }
 
-void ImageSearchDialog::filter()
+void ImageSearchPanel::filter()
 {
     const int kind = m_kind->currentIndex();
     for (int row = 0; row < m_list->count(); ++row) {
@@ -751,7 +860,7 @@ void ImageSearchDialog::filter()
     updateDetails();
 }
 
-int ImageSearchDialog::visibleCount() const
+int ImageSearchPanel::visibleCount() const
 {
     int n = 0;
     for (int row = 0; row < m_list->count(); ++row)
@@ -759,17 +868,24 @@ int ImageSearchDialog::visibleCount() const
     return n;
 }
 
-bool ImageSearchDialog::canInsert(int row) const
+const Hit* ImageSearchPanel::hitAt(int row) const
+{
+    if (row < 0 || row >= m_list->count())
+        return nullptr;
+    return &m_hits.at(m_list->item(row)->data(Qt::UserRole).toInt());
+}
+
+bool ImageSearchPanel::canInsert(int row) const
 {
     if (row < 0 || row >= m_list->count() || m_list->item(row)->isHidden())
         return false;
     return insertable(m_hits.at(m_list->item(row)->data(Qt::UserRole).toInt()));
 }
 
-void ImageSearchDialog::updateDetails()
+void ImageSearchPanel::updateDetails()
 {
     const int row = m_list->currentRow();
-    m_insert->setEnabled(canInsert(row));
+    emit insertableChanged(canInsert(row));
     m_size->clear();
     m_size->setEnabled(canInsert(row));
     m_sizeLabel->setEnabled(canInsert(row));
@@ -777,36 +893,43 @@ void ImageSearchDialog::updateDetails()
         for (const Size& s : choices(m_hits.at(m_list->item(row)->data(Qt::UserRole).toInt())))
             m_size->addItem(sizeLabel(s));
     if (row < 0 || m_list->item(row)->isHidden()) {
-        m_details->setText(m_hits.isEmpty() ? tr("Beschreiben Sie das Motiv, nicht den Zweck. Zwei bis drei Wörter genügen.") : QString());
+        m_details->setText(m_hits.isEmpty() ? QCoreApplication::translate("vek::ImageSearchDialog", "Beschreiben Sie das Motiv, nicht den Zweck. Zwei bis drei Wörter genügen.") : QString());
         return;
     }
     const Hit& h = m_hits.at(m_list->item(row)->data(Qt::UserRole).toInt());
     const Source* s = source(h.source);
     QString text = QStringLiteral("<b>%1</b><br>").arg(h.title.toHtmlEscaped());
-    text += tr("%1 · Urheber: %2 · Lizenz: %3").arg((s ? s->name : h.source).toHtmlEscaped(), h.author.toHtmlEscaped(), h.license.toHtmlEscaped());
+    text += QCoreApplication::translate("vek::ImageSearchDialog", "%1 · Urheber: %2 · Lizenz: %3").arg((s ? s->name : h.source).toHtmlEscaped(), h.author.toHtmlEscaped(), h.license.toHtmlEscaped());
     if (h.width > 0)
         text += QStringLiteral(" · %1 × %2").arg(h.width).arg(h.height);
     if (h.vector)
-        text += QStringLiteral(" · ") + tr("als Vektor (SVG)");
+        text += QStringLiteral(" · ") + QCoreApplication::translate("vek::ImageSearchDialog", "als Vektor (SVG)");
     text += QStringLiteral("<br>") + h.condition.toHtmlEscaped();
     if (!h.sizeNote.isEmpty())
         text += QLatin1Char(' ') + h.sizeNote.toHtmlEscaped();
     if (h.page.isValid() && !h.page.isEmpty())
-        text += QStringLiteral(" <a href=\"%1\">%2</a>").arg(h.page.toString(QUrl::FullyEncoded).toHtmlEscaped(), tr("Seite beim Anbieter"));
+        text += QStringLiteral(" <a href=\"%1\">%2</a>").arg(h.page.toString(QUrl::FullyEncoded).toHtmlEscaped(), QCoreApplication::translate("vek::ImageSearchDialog", "Seite beim Anbieter"));
     m_details->setText(text);
 }
 
-void ImageSearchDialog::setUrlOpener(std::function<void(const QUrl&)> open)
+void ImageSearchPanel::setUrlOpener(std::function<void(const QUrl&)> open)
 {
     m_openUrl = std::move(open);
 }
 
-QRect ImageSearchDialog::globeRect(int row) const
+QRect ImageSearchPanel::globeRect(int row) const
 {
     return m_delegate->painted.value(row);
 }
 
-QDialog* ImageSearchDialog::showViewer(int row)
+void ImageSearchPanel::setDragFormat(const QString& mimeFormat)
+{
+    static_cast<HitList*>(m_list)->dragFormat = mimeFormat;
+    m_list->setDragEnabled(!mimeFormat.isEmpty());
+    m_list->setDragDropMode(mimeFormat.isEmpty() ? QAbstractItemView::NoDragDrop : QAbstractItemView::DragOnly);
+}
+
+QDialog* ImageSearchPanel::showViewer(int row)
 {
     if (row < 0 || row >= m_list->count() || m_list->item(row)->isHidden())
         return nullptr;
@@ -840,16 +963,16 @@ QDialog* ImageSearchDialog::showViewer(int row)
     QListWidgetItem* item = m_list->item(row);
     const Hit& h = m_hits.at(item->data(Qt::UserRole).toInt());
     const Source* s = source(h.source);
-    viewer->setWindowTitle(h.title.isEmpty() ? tr("Bild") : h.title.left(120));
+    viewer->setWindowTitle(h.title.isEmpty() ? QCoreApplication::translate("vek::ImageSearchDialog", "Bild") : h.title.left(120));
     QString info = QStringLiteral("<b>%1</b><br>").arg(h.title.toHtmlEscaped());
-    info += tr("%1 · Urheber: %2 · Lizenz: %3").arg((s ? s->name : h.source).toHtmlEscaped(), h.author.toHtmlEscaped(), h.license.toHtmlEscaped());
+    info += QCoreApplication::translate("vek::ImageSearchDialog", "%1 · Urheber: %2 · Lizenz: %3").arg((s ? s->name : h.source).toHtmlEscaped(), h.author.toHtmlEscaped(), h.license.toHtmlEscaped());
     if (h.width > 0)
         info += QStringLiteral(" · %1 × %2").arg(h.width).arg(h.height);
     viewer->info->setText(info);
     viewer->browser->setEnabled(h.page.isValid() && !h.page.isEmpty());
     viewer->insert->setEnabled(canInsert(row));
     // Sofort die Kachel zeigen, dann das grössere Bild nachladen
-    viewer->setImage(item->icon().pixmap(kTile, kTile).toImage());
+    viewer->setImage(item->icon().pixmap(m_tile, m_tile).toImage());
     const int token = ++m_viewerToken;
     QPointer<ImageViewer> target(viewer);
     m_search->fetch(viewUrl(h), [this, target, token](const QByteArray& data) {
@@ -865,38 +988,86 @@ QDialog* ImageSearchDialog::showViewer(int row)
     return viewer;
 }
 
-void ImageSearchDialog::keyPressEvent(QKeyEvent* event)
+void ImageSearchPanel::download(int row, std::function<void(const Hit&, const QByteArray&)> done)
 {
-    // Ohne Fenstermanager oder nach einem Klick in die Liste hat die Vorschau keinen Fokus: Escape kommt hier an
-    if (event->key() == Qt::Key_Escape && m_viewer && m_viewer->isVisible()) {
-        m_viewer->hide();
-        event->accept();
+    if (!canInsert(row))
         return;
-    }
-    QDialog::keyPressEvent(event);
+    const Hit hit = m_hits.at(m_list->item(row)->data(Qt::UserRole).toInt());
+    const int size = row == m_list->currentRow() ? std::max(0, m_size->currentIndex()) : 0;
+    setCursor(Qt::WaitCursor);
+    QPointer<ImageSearchPanel> self(this);
+    m_search->download(hit, [self, hit, done](const QByteArray& data, const QString& error) {
+        if (!self)
+            return;
+        self->unsetCursor();
+        if (data.isEmpty()) {
+            self->showComplaint(error.isEmpty() ? QCoreApplication::translate("vek::ImageSearchDialog", "Das Bild liess sich nicht herunterladen.") : error);
+            return;
+        }
+        done(hit, data);
+    }, size);
 }
 
-void ImageSearchDialog::insertCurrent()
+void ImageSearchPanel::insertCurrent()
 {
     const int row = m_list->currentRow();
     if (!canInsert(row))
         return;
     const Hit hit = m_hits.at(m_list->item(row)->data(Qt::UserRole).toInt());
     setCursor(Qt::WaitCursor);
-    m_insert->setEnabled(false);
+    emit insertableChanged(false);
     const int size = std::max(0, m_size->currentIndex());
-    m_search->download(hit, [this, hit](const QByteArray& data, const QString& error) {
-        unsetCursor();
-        m_insert->setEnabled(true);
+    QPointer<ImageSearchPanel> self(this);
+    m_search->download(hit, [self, hit](const QByteArray& data, const QString& error) {
+        if (!self)
+            return;
+        self->unsetCursor();
+        emit self->insertableChanged(true);
         if (data.isEmpty()) {
-            m_complaints->setText(error.isEmpty() ? tr("Das Bild liess sich nicht herunterladen.") : error);
-            m_complaints->show();
+            self->showComplaint(error.isEmpty() ? QCoreApplication::translate("vek::ImageSearchDialog", "Das Bild liess sich nicht herunterladen.") : error);
             return;
         }
+        emit self->downloaded(hit, data);
+    }, size);
+}
+
+// --- ImageSearchDialog ----------------------------------------------------------------------------------------------
+
+ImageSearchDialog::ImageSearchDialog(QWidget* parent)
+    : QDialog(parent)
+{
+    setWindowTitle(tr("Bildersuche"));
+    auto* layout = new QVBoxLayout(this);
+    m_panel = new ImageSearchPanel(ImageSearchPanel::Layout::Dialog, this);
+    layout->addWidget(m_panel);
+    auto* buttons = new QDialogButtonBox(this);
+    m_insert = buttons->addButton(tr("Einfügen"), QDialogButtonBox::AcceptRole);
+    m_insert->setEnabled(false);
+    buttons->addButton(QDialogButtonBox::Cancel);
+    m_panel->bottomRow()->addWidget(buttons);
+    connect(buttons, &QDialogButtonBox::accepted, m_panel, &ImageSearchPanel::insertCurrent);
+    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    connect(m_panel, &ImageSearchPanel::insertableChanged, m_insert, &QPushButton::setEnabled);
+    connect(m_panel, &ImageSearchPanel::optionsRequested, this, &ImageSearchDialog::optionsRequested);
+    connect(m_panel, &ImageSearchPanel::downloaded, this, [this](const imagesearch::Hit& hit, const QByteArray& data) {
         m_hit = hit;
         m_data = data;
         accept();
-    }, size);
+    });
+    resize(1000, 720);
+}
+
+ImageSearchDialog::~ImageSearchDialog() = default;
+
+void ImageSearchDialog::keyPressEvent(QKeyEvent* event)
+{
+    // Ohne Fenstermanager oder nach einem Klick in die Liste hat die Vorschau keinen Fokus: Escape kommt hier an
+    if (event->key() == Qt::Key_Escape && viewer() && viewer()->isVisible()) {
+        viewer()->hide();
+        event->accept();
+        return;
+    }
+    QDialog::keyPressEvent(event);
 }
 
 } // namespace vek

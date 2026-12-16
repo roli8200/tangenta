@@ -1,13 +1,18 @@
 // Versionsangaben für die Dateieigenschaften der Setup-Programme (Herausgeber, Copyright; ROKA 15.12.2026), wie
-// resources/brand/tangenta.rc. Vor dem #include setzt die einbindende Datei VEK_RC_FILE und VEK_RC_DESCRIPTION;
-// tangenta-version-rc.h (VEK_RC_MAJOR/MINOR/PATCH/VERSION) erzeugt CMakeLists.txt bzw. tools/package-windows.ps1.
+// resources/brand/tangenta.rc. Vor dem #include setzt die einbindende Datei VEK_RC_FILE und VEK_RC_DESCRIPTION,
+// bei DLLs VEK_RC_FILETYPE 0x2 (tangenta-thumbs.dll, tangenta-msi.dll: Produktname und -version braucht jede über
+// SignPath signierte Datei); tangenta-version-rc.h (VEK_RC_MAJOR/MINOR/PATCH/VERSION) erzeugt CMakeLists.txt bzw.
+// tools/package-windows.ps1.
 #include "tangenta-version-rc.h"
+#ifndef VEK_RC_FILETYPE
+#define VEK_RC_FILETYPE 0x1
+#endif
 
 1 VERSIONINFO
 FILEVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
 PRODUCTVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
 FILEOS 0x40004
-FILETYPE 0x1
+FILETYPE VEK_RC_FILETYPE
 BEGIN
     BLOCK "StringFileInfo"
     BEGIN

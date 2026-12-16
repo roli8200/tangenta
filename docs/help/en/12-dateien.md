@@ -49,9 +49,9 @@ If you import a file with several pages (PDF, AI, CDR …) with **File > Import 
 
 If the file should become a document of its own, open it with **File > Open …** instead of importing it.
 
-### CorelDRAW files (CDR, CMX) {#cdr}
+### CDR and CMX files {#cdr}
 
-TANGENTA opens CDR and CMX files directly, without any additional program. It imports curves, fills (including fountain fills and mesh fills), outlines, transparency, PowerClip contents (as SuperClip in TANGENTA), text, layers, and all pages.
+TANGENTA opens CDR and CMX files directly, without any additional program. It imports curves, fills (including fountain fills and mesh fills), outlines, transparency, frame contents (as SuperClip in TANGENTA), text, layers, and all pages.
 
 When exporting, choose between **CDR – vector drawing (version 16, X6)** and **CDR – vector drawing (version 13, X3)** as the file type. Curves, fills, outlines, layers, and pages are written.
 
@@ -257,11 +257,11 @@ The built-in presets are **Prepress**, **Web**, **Document Distribution**, **Edi
 |---|---|
 | **General** | **Export Range** (**Current Document**, **Selection**, **Current Page**, **Pages:** e.g. `1-3, 5`), **Page Size** (**As defined in TANGENTA** or **Determined by selected objects**), **PDF preset:**, **Compatibility:** (Acrobat 4.0 to 9.0, PDF/X-1a, PDF/X-3, PDF/A-1b, PDF/A-2b) |
 | **Color** | **Output colors as:** **Native** (as in the document, RGB), **RGB**, **CMYK**, or **Grayscale**; **Embed color profile: sRGB IEC61966-2.1**; **Preserve document overprints** |
-| **Document** | **Author:**, **Keywords:**, **Subject:**, **Optimize for fast web view**, **Generate bookmarks** (one per page with its name), **Generate thumbnails**, **On start, display:**, **Encoding** ASCII 85 or Binary |
+| **Document** | **Author:**, **Keywords:**, **Subject:**, **Optimize for fast web view**, **Include hyperlinks** ([links](04-objekte.md#links) clickable; off for PDF/X), **Generate bookmarks** (one per page with its name), **Generate thumbnails**, **On start, display:**, **Encoding** ASCII 85 or Binary, **Accessibility**: **Report images without alt text** (preflight) |
 | **Objects** | **Bitmap Compression** (None, ZIP, JPEG with JPEG quality), **Bitmap Downsampling** for color, grayscale, and monochrome, **Compress text and line art**, **Export all text as curves**, **Embed fonts in document**, **Embed Base 14 fonts**, **Subset fonts**, **Render complex fills as bitmaps** (for older imagesetters) |
 | **Prepress** | **Bleed limit:** in mm, **Printer's Marks**: **Crop marks**, **Registration marks**, **File information**, **Densitometer scales**. With bleed or marks, the PDF page becomes larger; the final format (TrimBox) and bleed (BleedBox) are stored in the PDF. |
 | **Security** | **Password to open the document**, **Permissions password**, **Printing allowed:**, **Changes allowed:**, **Enable copying of text, images and other content** |
-| **No Issues** / **Issues** | Preflight: lists possible problems with an explanation. **Don't check again** turns it off. If it reports errors, TANGENTA asks before writing the file. |
+| **No Issues** / **Issues** | Preflight: lists possible problems with an explanation. **Don't check again** turns it off. If it reports errors, TANGENTA asks before writing the file. For bitmaps below 150 dpi (CMYK and PDF/X), it states the lowest resolution and suggests [Increase Resolution with AI](08-bitmaps.md#dlg-ai-upscale) as the remedy. |
 
 Some settings require Ghostscript: CMYK and grayscale output, PDF/X, PDF/A-2b, password protection, author and keywords, bookmarks, thumbnails, and fast web view. If Ghostscript is missing, TANGENTA still writes the PDF and reports what is missing. Preflight warns you beforehand.
 
@@ -335,7 +335,7 @@ The dialog shows which placeholders the document contains and which of them have
 - in the folder "Linked documents", the documents that [placed pages](#dlg-place-page) come from; the copy of the document points to these files,
 - the report "Output-Info.txt" with page sizes, fonts, images and their effective resolution.
 
-Fonts without a font file and images below 200 dpi are reported at the end and in the report.
+Fonts without a font file and images below 200 dpi are reported at the end and in the report. For images that are too small, the message names **Bitmaps > Increase Resolution with AI …** as the remedy (see [Increase Resolution with AI](08-bitmaps.md#dlg-ai-upscale)).
 
 > **Warning:** Check the licence of a font before passing on font files.
 
@@ -378,3 +378,5 @@ Print shops usually want the data as a PDF in the **final format plus bleed**: f
 5. **Save as PDF …** – the suggested name is "… – print-ready.pdf".
 
 The PDF contains the final format (TrimBox) and the bleed (BleedBox) for each page so that the print shop trims correctly. The paper format does not matter here: each page becomes its own PDF sheet.
+
+> **Tip:** In the "Simple" perspective, **Download > PDF for the print shop** does the same in one step: bleed from the context bar (otherwise 3 mm), missing bleed mirrored, Prepress preset. See [Download](21-einfach.md#simple-download).

@@ -27,6 +27,16 @@ Beim Tippen gelten diese Tasten:
 
 > **Tipp:** Solange Sie tippen, gehören alle Tasten dem Text. Buchstaben-Kürzel wie `F` oder `T` wechseln dann nicht das Werkzeug.
 
+### Textfelder mit automatischer Höhe {#text-autoheight}
+
+Texte, die Sie in «Einfach» einfügen, sind **Textfelder**: Mengentextrahmen, deren Höhe dem Text folgt. Der Text bricht an der Rahmenbreite um; schreiben Sie mehr, wird der Rahmen höher, löschen Sie Text, wird er niedriger. So läuft nie Text über, und es bleibt kein leerer Raum unter dem Text.
+
+- Die Griffe links und rechts ändern die Breite; der Rahmen behält seine automatische Höhe.
+- Ziehen Sie in «Fortgeschritten» den oberen oder unteren Griff, wird das Textfeld zum gewöhnlichen Mengentextrahmen mit dieser festen Höhe.
+- Verknüpfen Sie ein Textfeld mit einem weiteren Rahmen, gelten die festen Höhen der Kette.
+
+Ältere Versionen von TANGENTA lesen ein Textfeld als Mengentextrahmen in der Höhe, die es beim Speichern hatte. Mehr zur Arbeit mit Textfeldern in «Einfach»: [Das Textfeld](21-einfach.md#simple-textfeld).
+
 <!-- Bild: Grafiktext und Mengentext mit gestricheltem Rahmen nebeneinander -->
 
 ## Zeichen und Absätze formatieren
@@ -70,6 +80,8 @@ Im Menü **Text** schalten Sie zwei Absatzformate ein und aus:
 
 - **Text > Aufzählungszeichen**: setzt ein Aufzählungszeichen vor den Absatz.
 - **Text > Initiale**: vergrössert den ersten Buchstaben des Absatzes über drei Zeilen.
+
+Nummerierte Listen (1., 2., 3. …), Durchgestrichen und Gross- und Kleinschreibung setzen Sie in «Einfach» in der Kontextleiste, siehe [Text gestalten](21-einfach.md#simple-context-text). Sie bleiben in «Fortgeschritten» erhalten.
 
 Während Sie tippen, wirken beide Befehle auf den Absatz mit der Schreibmarke bzw. auf alle markierten Absätze; ist ein Textobjekt nur ausgewählt, auf den ganzen Text.
 
@@ -264,20 +276,24 @@ Die Blitzkorrektur verbessert Text, während Sie tippen. Sie stellen sie unter *
 
 ## Mitgelieferte Schriften installieren {#dlg-fonts}
 
-TANGENTA bringt unter Windows 226 freie Schriftfamilien mit (Lizenzen OFL, Apache und ähnliche). Das Setup legt sie in den Programmordner und öffnet am Ende diesen Dialog; später erreichen Sie ihn unter **Extras > Schriften installieren**. Installierte Schriften stehen in allen Programmen zur Verfügung, zum Beispiel auch in Word.
+TANGENTA bringt 226 freie Schriftfamilien mit (Lizenzen OFL, Apache und ähnliche). Installierte Schriften stehen in allen Programmen zur Verfügung, zum Beispiel auch in Word.
+
+**Windows:** Die Schriften wählen Sie schon im Setup, und das Setup installiert sie gleich in Windows: bei der typischen Installation alle, bei der angepassten die gewählten (Register **Fonts**, siehe [Installation](01-erste-schritte.md#setup-custom)). Später ändern Sie die Auswahl unter **Einstellungen > Apps > TANGENTA > Ändern**, Register **Fonts**. **Extras > Schriften installieren …** erklärt diesen Weg; hat das Setup eine Kopie von sich aufbewahrt, öffnet **Setup öffnen** es gleich bei **Ändern**.
+
+Der Dialog **Schriften installieren** erscheint nur, wenn die Schriften im Programmordner liegen, zum Beispiel bei einer Installation, die eine ältere Version von TANGENTA angelegt hat:
 
 | Teil | Wozu |
 |---|---|
 | Liste links | Schriften nach Gruppen (Serifenlose, Serifen, Titel- und Plakatschriften, Handschriften, Technisch, Dekorativ, Historisch); je Familie die Anzahl Schnitte, die Lizenz und der Stand |
 | **Suchen** | zeigt nur Familien, deren Name, Gruppe oder Lizenz den Suchtext enthält |
 | Vorschau rechts | alle Schnitte der gewählten Familie mit einem eigenen Probetext und in wählbarer Grösse; die Vorschau kommt direkt aus der Schriftdatei, nichts wird dafür installiert |
-| **Alle**, **Keine**, **Wie installiert** | setzt alle Haken, entfernt alle oder stellt den jetzigen Stand wieder her |
+| **Alle**, **Keine**, **Empfohlen**, **Wie installiert** | setzt alle Haken, entfernt alle, wählt rund 30 beliebte Familien aus allen Kategorien oder stellt den jetzigen Stand wieder her |
 | **Für alle Benutzer dieses Computers** | installiert nach `C:\Windows\Fonts`; Windows fragt nach Administratorrechten |
 | **Nur für mich** | installiert nur für den angemeldeten Benutzer, ohne Administratorrechte |
 
 Ein Haken heisst: installieren bzw. installiert lassen. Entfernen Sie einen Haken bei einer installierten Familie, entfernt **Übernehmen** sie wieder. Die Spalte **Status** zeigt vorher, was geschieht («wird installiert», «wird entfernt»), die Zeile unten die Summe. Familien, die schon anders auf dem Rechner sind, zeigt die Liste als «bereits im System»; TANGENTA ändert an ihnen nichts.
 
-Auch ohne Installation sehen Vorlagen und Dokumente mit mitgelieferten Schriften in TANGENTA richtig aus: TANGENTA lädt die fehlenden Schriften beim Öffnen für sich selbst. Installieren müssen Sie sie erst, wenn Sie sie auch in anderen Programmen brauchen oder in der Schriftliste immer sehen möchten.
+Liegen die Schriften im Programmordner, sehen Vorlagen und Dokumente mit mitgelieferten Schriften in TANGENTA auch ohne Installation richtig aus: TANGENTA lädt die fehlenden Schriften beim Öffnen für sich selbst. Fehlt eine Schrift ganz (unter Windows: im Setup nicht gewählt), zeigt TANGENTA eine ähnliche. Installieren müssen Sie sie erst, wenn Sie sie auch in anderen Programmen brauchen oder in der Schriftliste immer sehen möchten.
 
 Unter macOS wählen Sie die Schriften im Installationsprogramm (**Anpassen**), unter Linux mit dem Paket `tangenta-fonts`.
 

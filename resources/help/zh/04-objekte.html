@@ -367,6 +367,129 @@ a { color: #1f5fae; }
 <li><strong>对象 &gt; 解锁对象</strong> 解除所选对象的锁定，<strong>解锁全部对象</strong> 解除所有对象的锁定。</li>
 </ul>
 <p>上下文菜单始终显示这两项中相应的一项。</p>
+<h2 id="links"><a name="links"></a>链接和替代文字</h2>
+<p><strong>链接</strong> 使 PDF 中的对象或文本位置可以点击：指向网页、电子邮件地址、电话号码或文档的另一页。这样，邀请函可以直接通向报名页面，报价可以直接通向网店。<strong>替代文字</strong> 用一句话为看不到画面内容的人描述图像或图形；屏幕阅读器会朗读它。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>链接</th>
+<th>替代文字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>菜单</td>
+<td><strong>编辑 &gt; 链接…</strong></td>
+<td><strong>编辑 &gt; 替代文字…</strong></td>
+</tr>
+<tr>
+<td>上下文菜单（右键单击对象）</td>
+<td><strong>链接…</strong></td>
+<td><strong>替代文字…</strong></td>
+</tr>
+<tr>
+<td>输入时（在文本中右键单击）</td>
+<td>针对所选位置的 <strong>链接…</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>键盘</td>
+<td><code>Ctrl+H</code>（“H”代表 Hyperlink），在两种界面模式中都有效，输入时针对所选位置</td>
+<td>–</td>
+</tr>
+<tr>
+<td><a href="05-fuellung-kontur.html#docker-properties">对象属性</a>泊坞窗</td>
+<td><strong>链接：</strong> 字段</td>
+<td><strong>替代文字：</strong> 字段</td>
+</tr>
+</tbody>
+</table>
+<p>将鼠标移到带链接的对象上时，工具提示会显示地址。输入时，带链接的文本位置带有细的蓝色点状下划线；这条线只显示在屏幕上，不会打印出来。</p>
+<h3 id="dlg-link"><a name="dlg-link"></a>插入链接</h3>
+<ol>
+<li>选择对象，或在输入时选中文本。如果没有选中任何内容，TANGENTA 会使用光标处的链接或光标所在的单词。</li>
+<li>选择 <strong>链接…</strong>（或按 <code>Ctrl+H</code>）。</li>
+<li>选择类型并输入地址，然后单击 <strong>确定</strong>。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>输入</th>
+<th>保存为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>网站</strong></td>
+<td><code>www.example.com</code> 或完整地址</td>
+<td><code>https://www.example.com</code>（如果缺少 <code>https://</code>，TANGENTA 会自动补上）</td>
+</tr>
+<tr>
+<td><strong>电子邮件</strong></td>
+<td><code>name@example.com</code></td>
+<td><code>mailto:name@example.com</code></td>
+</tr>
+<tr>
+<td><strong>电话</strong></td>
+<td><code>+41 71 123 45 67</code>（允许使用空格、<code>-</code>、<code>/</code> 和括号）</td>
+<td><code>tel:+41711234567</code></td>
+</tr>
+<tr>
+<td><strong>文档中的页面</strong></td>
+<td>从列表中选择页面</td>
+<td>跳转到该页面</td>
+</tr>
+</tbody>
+</table>
+<p>字段下方会显示将要保存的内容，或以红色说明输入无效的原因；只有地址有效时才能单击 <strong>确定</strong>。如果在 <strong>网站</strong> 下输入了电子邮件地址或电话号码，TANGENTA 会自动识别正确的类型。其他类型的地址（例如 <code>javascript:</code> 或 <code>file:</code>）TANGENTA 一律不接受。</p>
+<p>对于文本，<strong>为链接文本加下划线</strong> 已预先勾选，这样在 PDF 中就能看出可点击的位置。在链接末尾继续输入时，新输入的文本不再属于该链接。</p>
+<p>已有链接时会显示 <strong>删除链接</strong>；对于文本，删除链接时其下划线也会随之消失。每次更改都是一个可 <strong>撤销</strong> 的步骤。</p>
+<p>使用<a href="20-optionen.html#opt-text-quickcorrect">快速更正</a>中的 <strong>自动设置超链接</strong>，网址（<code>www.…</code>、<code>https://…</code>）和电子邮件地址在输入时就会变为链接，只要后面跟有空格或段落结束。</p>
+<h3 id="dlg-alt-text"><a name="dlg-alt-text"></a>替代文字</h3>
+<ol>
+<li>选择图像或图形。</li>
+<li>选择 <strong>替代文字…</strong>。</li>
+<li>用一句话描述画面内容，然后单击 <strong>确定</strong>。</li>
+</ol>
+<p>对话框左侧显示所选内容的预览。下方的计数器建议最多约 150 个字符；换行会变为空格。纯装饰元素（线条、背景）不需要替代文字。群组或照片框上的替代文字也适用于其中的图像。</p>
+<h3 id="links-output"><a name="links-output"></a>输出中包含的内容</h3>
+<table>
+<thead>
+<tr>
+<th>输出</th>
+<th>链接</th>
+<th>替代文字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>共享为 PDF</strong>、<strong>发送用 PDF</strong></td>
+<td>对象上方的可点击区域，或文本位置上逐行的可点击区域，旋转后以及在每一页上都有效；可用 <strong>包含超链接</strong> 关闭</td>
+<td>如果对象有链接，则作为链接的说明</td>
+</tr>
+<tr>
+<td><strong>文件 &gt; 导出…</strong> 为 PDF</td>
+<td>可点击（无需 Ghostscript 也可以）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><strong>SVG</strong> 和 <strong>HTML</strong></td>
+<td>对象上方的 <code>&lt;a&gt;</code>；在 HTML 中，页面链接跳转到该页所在的部分</td>
+<td><code>&lt;title&gt;</code> 以及角色为“图像”的 <code>aria-label</code></td>
+</tr>
+<tr>
+<td><strong>PDF/X</strong> 和 <strong>印刷用 PDF</strong></td>
+<td>省略（该标准禁止在成品中使用可点击区域）</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>限制：</strong> TANGENTA 目前还不能生成完整加标签的无障碍 PDF（PDF/UA），即带有阅读顺序且每个图像都有替代文字的 PDF；Qt 和 Ghostscript 不会为页面内容写入结构。因此，在 PDF 中只有带链接的对象才包含替代文字。在网页和 SVG 中，替代文字是完整的。</p>
+</blockquote>
+<p><a href="12-dateien.html#dlg-pdf">印前检查</a>可以根据需要报告没有替代文字的图像：<strong>文档</strong> 选项卡，<strong>报告没有替代文字的图像</strong>。</p>
 <h2 id="_14"><a name="_14"></a>造形：焊接、修剪、相交</h2>
 <p>使用造形命令，您可以将多个对象合成为新的轮廓。这些命令位于 <strong>对象 &gt; 造形</strong> 下、属性栏中（只要至少选中两个对象）以及 <strong>造形</strong> 泊坞窗中。</p>
 <table>
@@ -558,4 +681,245 @@ a { color: #1f5fae; }
 <li>贴齐类型：<strong>节点</strong>、<strong>交点</strong>、<strong>中点</strong>、<strong>象限</strong>、<strong>切线</strong>、<strong>垂直</strong>、<strong>边缘</strong>、<strong>中心</strong>、<strong>文本基线</strong>。</li>
 </ul>
 <p><strong>动态辅助线</strong> 在绘制时显示穿过贴齐点的临时线条（带有角度和距离屏幕提示）。<strong>对齐辅助线</strong> 显示拖动对象的边缘或中心何时与其他对象对齐。它们的设置位于同名的选项页面上。<a href="11-seiten-ebenen.html#guides">页面和图层</a>一章介绍了辅助线、网格和基线网格。</p>
+<h3 id="equal-spacing"><a name="equal-spacing"></a>等间距和页面中心</h3>
+<p>在其他对象旁边移动一个对象时，一旦它与相邻对象的间距等于另一侧的间距，或等于下一对相邻对象之间的间距，它就会贴齐。带有以 mm 为单位的尺寸的紫色线段显示这些相等的间距：水平方向在一行中，垂直方向在一列中。移动时，对象还会贴齐页面的水平中心和垂直中心；一条虚线标示出中心。调整大小时，TANGENTA 同样会显示并贴齐相等的间距。</p>
+<p>这样，您无需测量就能均匀分布三个或更多对象。这在两种界面模式中都适用。可以在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 对齐辅助线</strong> 中通过 <strong>显示等间距</strong> 关闭此功能（参见<a href="20-optionen.html#opt-ws-alignment-guides">对齐辅助线</a>）。</p>
+<h2 id="charts"><a name="charts"></a>图表</h2>
+<p>图表以柱形、条形、折线、面积、饼形、圆环或进度指示器的形式显示数字。它是一个独立的对象：数字保存在文档中，每次更改后图表都会重新绘制。它是矢量图形，在任何大小下都保持清晰；文字使用文档的默认字体。</p>
+<blockquote>
+<p><strong>操作流程：</strong> 分步说明请参见<a href="18-ablaeufe.html#workflow-chart">根据 Excel 或 Calc 表格制作图表</a>。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>用途</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>柱形图</strong></td>
+<td>比较数值，例如每季度的销售额</td>
+<td>也可堆积</td>
+</tr>
+<tr>
+<td><strong>条形图</strong></td>
+<td>与柱形图相同，但为水平方向；适合较长的名称</td>
+<td>也可堆积</td>
+</tr>
+<tr>
+<td><strong>折线图</strong></td>
+<td>随时间的变化</td>
+<td>可平滑，可显示数据点</td>
+</tr>
+<tr>
+<td><strong>面积图</strong></td>
+<td>带填充区域的变化</td>
+<td>也可堆积、平滑</td>
+</tr>
+<tr>
+<td><strong>饼图</strong></td>
+<td>整体中各部分的占比</td>
+<td>仅第一个系列</td>
+</tr>
+<tr>
+<td><strong>圆环图</strong></td>
+<td>与饼图相同，但中间有孔</td>
+<td>仅第一个系列</td>
+</tr>
+<tr>
+<td><strong>进度指示器</strong></td>
+<td>一个数值占最大值的比例，以圆环或条形显示，带有大号数字</td>
+<td>仅第一个数值</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_22"><a name="_22"></a>插入</h3>
+<ul>
+<li><strong>编辑 &gt; 图表 &gt; 图表…</strong> 打开<a href="#dlg-chart">图表数据</a>对话框：选择类型，输入或粘贴数字，然后单击 <strong>插入</strong>。</li>
+<li><strong>编辑 &gt; 图表 &gt; 柱形图</strong>（以及其他类型）直接将带有示例数据的图表插入到可见页面的中央。</li>
+<li>在“简单”模式中：<strong>元素</strong> 选项卡的 <strong>图表</strong> 部分，其中有“百分比堆积柱形”、“半圆环”和“仪表盘”等模板（参见<a href="21-einfach.html#simple-elemente-charts">“简单”模式中的图表</a>）。</li>
+</ul>
+<p>新图表采用文档的颜色：如果链接了 CI 包，则使用品牌色，否则使用文档调色板中的自定义颜色，再否则使用默认颜色。插入是一个撤销步骤。</p>
+<h3 id="_23"><a name="_23"></a>更改</h3>
+<ul>
+<li><strong>双击</strong> 图表，或在上下文菜单（右键单击）中选择 <strong>编辑图表数据…</strong>，会打开包含所有设置的<a href="#dlg-chart">图表数据</a>对话框。</li>
+<li>选中图表时，<strong>属性栏</strong> 显示位置和大小、<strong>图表类型</strong>、视类型而定的 <strong>堆积</strong>（此时还有 <strong>100%（占比）</strong>）、<strong>平滑</strong>、<strong>显示数据点</strong> 和 <strong>半圆</strong>（饼图、圆环图；进度指示器为 <strong>半圆（仪表）</strong>）、<strong>图例</strong>（无、顶部、右侧、底部）、<strong>显示数值</strong>、<strong>编辑图表数据…</strong> 以及颜色（单击颜色框会显示每个系列的颜色，以便更改）。</li>
+<li>在“简单”模式中，上下文栏显示 <strong>类型</strong>、<strong>编辑数据…</strong>、<strong>颜色</strong>、<strong>图例</strong>、显示数值和堆积（参见<a href="21-einfach.html#simple-context">上下文栏</a>）。</li>
+<li>像其他任何对象一样移动、缩放和旋转图表。标签的字号在对话框中设置。</li>
+</ul>
+<p>数据或设置的每次更改都是一个撤销步骤。</p>
+<h3 id="_24"><a name="_24"></a>转换为形状和文本</h3>
+<p><strong>对象 &gt; 转换为曲线</strong>（<code>Ctrl+Q</code>）将图表变为由形状和文本组成的普通组合，在“简单”模式中使用 <strong>更多… &gt; 转换为形状和文本</strong>。之后您可以单独设计每个柱形和每个标签，但不能再更改数字。这是一个撤销步骤。</p>
+<h3 id="_25"><a name="_25"></a>输出和限制</h3>
+<ul>
+<li>在屏幕上、打印中、PDF 中、图像中以及 SVG 和 EPS 中，图表都以矢量图形显示；在 PDF 中，标签仍是真正的可搜索文本。</li>
+<li>没有专门图表对象的格式（例如 CDR、AI 和 DXF）会以曲线和文本组成的组合形式接收图表。</li>
+<li>一个图表最多有 100 个类别和 12 个系列。</li>
+<li>旧版 TANGENTA（直至 0.95）不支持图表，无法打开包含图表的文档。如果有人需要用旧版本打开该文档，请事先将图表转换为形状和文本。</li>
+</ul>
+<h2 id="dlg-chart"><a name="dlg-chart"></a>图表数据</h2>
+<p>该对话框在插入时称为 <strong>插入图表</strong>，在更改时称为 <strong>编辑图表数据</strong>。顶部选择类型，左侧是数据，右侧是预览，下方是 <strong>外观</strong> 和 <strong>颜色和字体</strong> 选项卡。预览会立即显示每项更改。<strong>插入</strong> 或 <strong>确定</strong> 在一个撤销步骤中应用所有设置，<strong>取消</strong> 则放弃更改。</p>
+<h3 id="_26"><a name="_26"></a>类型</h3>
+<p>顶部的按钮以所选颜色的小图显示七种类型：<strong>柱形图</strong>、<strong>条形图</strong>、<strong>折线图</strong>、<strong>面积图</strong>、<strong>饼图</strong>、<strong>圆环图</strong> 和 <strong>进度指示器</strong>。单击即可切换类型；数据保持不变。</p>
+<h3 id="_27"><a name="_27"></a>数据</h3>
+<p>表格的结构与电子表格相同：</p>
+<ul>
+<li><strong>第一行</strong> 包含系列名称，例如“2025”和“2026”。</li>
+<li><strong>第一列</strong> 包含类别，例如“Q1”到“Q4”或月份。</li>
+<li>其余单元格中是数字。按惯常方式书写即可，中文使用小数点（<code>12.5</code>）。</li>
+</ul>
+<p>表格下方显示有多少个类别和系列。没有有效数字的单元格显示为红色，在图表中留空。</p>
+<table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>添加类别（行）</strong></td>
+<td>在末尾添加新行</td>
+</tr>
+<tr>
+<td><strong>删除所选行</strong></td>
+<td>删除所选类别</td>
+</tr>
+<tr>
+<td><strong>添加系列（列）</strong></td>
+<td>在末尾添加新列</td>
+</tr>
+<tr>
+<td><strong>删除所选系列</strong></td>
+<td>删除所选系列</td>
+</tr>
+<tr>
+<td><strong>从剪贴板获取表格（Excel、LibreOffice Calc）</strong></td>
+<td>用复制的表格替换数据</td>
+</tr>
+<tr>
+<td><strong>导入表格（CSV、Excel、Calc）…</strong></td>
+<td>读取文件：<code>.csv</code>、<code>.tsv</code>、<code>.txt</code>、<code>.xlsx</code> 或 <code>.ods</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>从 Excel 或 Calc 粘贴：</strong> 在电子表格中选择包括标题在内的单元格，复制（<code>Ctrl+C</code>），单击对话框中的表格，然后按 <code>Ctrl+V</code>。TANGENTA 会自动识别第一行是否包含名称、第一列是否包含类别。如果导入的文件中没有表格或没有数字，对话框会给出提示。</p>
+<h3 id="_28"><a name="_28"></a>外观</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+<th>适用于</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>标题：</strong></td>
+<td>图表上方的标题；留空 = 无标题</td>
+<td>全部</td>
+</tr>
+<tr>
+<td><strong>图例：</strong></td>
+<td><strong>无</strong>、<strong>顶部</strong>、<strong>右侧</strong> 或 <strong>底部</strong></td>
+<td>除进度指示器外的全部</td>
+</tr>
+<tr>
+<td><strong>显示数值</strong></td>
+<td>在每个柱形、每个数据点或每个扇区上标出数字</td>
+<td>除进度指示器外的全部</td>
+</tr>
+<tr>
+<td><strong>网格线</strong></td>
+<td>位于柱形和折线后面、对应坐标轴数值的辅助线</td>
+<td>柱形、条形、折线、面积</td>
+</tr>
+<tr>
+<td><strong>堆积</strong></td>
+<td>各系列上下叠放，而不是并排</td>
+<td>柱形、条形、面积</td>
+</tr>
+<tr>
+<td><strong>平滑</strong></td>
+<td>用圆滑曲线代替折角</td>
+<td>折线、面积</td>
+</tr>
+<tr>
+<td><strong>显示数据点</strong></td>
+<td>在数值处显示点</td>
+<td>折线</td>
+</tr>
+<tr>
+<td><strong>单位：</strong></td>
+<td>数字后面的符号，例如 %、CHF、€ 或 kg；留空 = 无</td>
+<td>全部</td>
+</tr>
+<tr>
+<td><strong>小数位数：</strong></td>
+<td><strong>自动</strong> 或 0 到 4</td>
+<td>全部</td>
+</tr>
+<tr>
+<td><strong>起始角度：</strong></td>
+<td>第一个扇区的起始位置（0 到 359 度）</td>
+<td>饼图、圆环</td>
+</tr>
+<tr>
+<td><strong>内孔大小：</strong></td>
+<td>孔的大小（百分比）</td>
+<td>圆环、圆环样式的进度指示器</td>
+</tr>
+<tr>
+<td><strong>最大值：</strong></td>
+<td>对应完整圆环或条形的数值（100 = 百分比）</td>
+<td>进度指示器</td>
+</tr>
+<tr>
+<td><strong>样式：</strong></td>
+<td><strong>圆环</strong> 或 <strong>条形</strong></td>
+<td>进度指示器</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_29"><a name="_29"></a>颜色和字体</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>配色：</strong></td>
+<td>链接了 CI 包时为 <strong>品牌色（CI「…」）</strong>，此外有 <strong>文档颜色</strong>、<strong>默认</strong>、<strong>蓝色系</strong>、<strong>暖色系</strong>、<strong>绿色系</strong>、<strong>灰度</strong> 或 <strong>自定义颜色</strong>。“默认”配色经过挑选，即使有色觉障碍，相邻颜色也能区分开。</td>
+</tr>
+<tr>
+<td><strong>每个系列：</strong> 或 <strong>每个类别：</strong></td>
+<td>每个系列一个颜色按钮，饼图和圆环图则每个类别一个；设置自定义颜色会将配色改为 <strong>自定义颜色</strong></td>
+</tr>
+<tr>
+<td><strong>文字：</strong></td>
+<td>标签的颜色</td>
+</tr>
+<tr>
+<td><strong>背景：</strong></td>
+<td>打开或关闭 <strong>图表背景区域</strong> 并选择其颜色</td>
+</tr>
+<tr>
+<td><strong>字号：</strong></td>
+<td>标签的大小，以磅为单位</td>
+</tr>
+<tr>
+<td><strong>柱形圆角：</strong></td>
+<td>圆角，以 mm 为单位（柱形、条形）</td>
+</tr>
+<tr>
+<td><strong>线条粗细：</strong></td>
+<td>线条的粗细，以 mm 为单位（折线、面积）</td>
+</tr>
+</tbody>
+</table>
 </body></html>

@@ -155,8 +155,8 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>如果要让文件成为一个单独的文档，请使用 <strong>文件 &gt; 打开…</strong> 打开它，而不是导入。</p>
-<h3 id="cdr"><a name="cdr"></a>CorelDRAW 文件（CDR、CMX）</h3>
-<p>TANGENTA 直接打开 CDR 和 CMX 文件，无需任何附加程序。它会导入曲线、填充（包括渐变填充和网状填充）、轮廓、透明度、PowerClip 内容（在 TANGENTA 中作为 SuperClip）、文本、图层和所有页面。</p>
+<h3 id="cdr"><a name="cdr"></a>CDR 和 CMX 文件</h3>
+<p>TANGENTA 直接打开 CDR 和 CMX 文件，无需任何附加程序。它会导入曲线、填充（包括渐变填充和网状填充）、轮廓、透明度、框架内容（在 TANGENTA 中作为 SuperClip）、文本、图层和所有页面。</p>
 <p>导出时，可选择 <strong>CDR – 矢量绘图（版本 16，X6）</strong> 或 <strong>CDR – 矢量绘图（版本 13，X3）</strong> 作为文件类型。曲线、填充、轮廓、图层和页面都会被写入。</p>
 <h2 id="dlg-place-page"><a name="dlg-place-page"></a>置入页面</h2>
 <p>使用 <strong>文件 &gt; 置入页面…</strong>（也在 <strong>编辑</strong> 菜单中），可以将此文档或其他 TANGENTA 文档的某个页面作为 <strong>链接对象</strong> 放到当前页面上，类似于排版程序中置入的文件。该对象以矢量形式显示页面及其所有对象，并自动跟随源页面：更改源页面时，对象也随之更改。</p>
@@ -517,7 +517,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>文档</strong></td>
-<td><strong>作者：</strong>、<strong>关键字：</strong>、<strong>主题：</strong>、<strong>优化以便快速网页查看</strong>、<strong>生成书签</strong>（每页一个，使用页面名称）、<strong>生成缩略图</strong>、<strong>启动时显示：</strong>、<strong>编码</strong> ASCII 85 或二进制</td>
+<td><strong>作者：</strong>、<strong>关键字：</strong>、<strong>主题：</strong>、<strong>优化以便快速网页查看</strong>、<strong>包含超链接</strong>（<a href="04-objekte.html#links">链接</a>可点击；PDF/X 时关闭）、<strong>生成书签</strong>（每页一个，使用页面名称）、<strong>生成缩略图</strong>、<strong>启动时显示：</strong>、<strong>编码</strong> ASCII 85 或二进制、<strong>无障碍</strong>：<strong>报告没有替代文字的图像</strong>（印前检查）</td>
 </tr>
 <tr>
 <td><strong>对象</strong></td>
@@ -533,7 +533,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>无问题</strong> / <strong>问题</strong></td>
-<td>印前检查：列出可能的问题并附说明。<strong>不再检查</strong> 关闭此检查。如果报告了错误，TANGENTA 会在写入文件之前询问。</td>
+<td>印前检查：列出可能的问题并附说明。<strong>不再检查</strong> 关闭此检查。如果报告了错误，TANGENTA 会在写入文件之前询问。对于低于 150 dpi 的位图（CMYK 和 PDF/X），它会给出最低的分辨率，并建议使用<a href="08-bitmaps.html#dlg-ai-upscale">用 AI 提高分辨率</a>作为解决办法。</td>
 </tr>
 </tbody>
 </table>
@@ -618,7 +618,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>在“链接的文档”文件夹中，<a href="#dlg-place-page">置入的页面</a>所来自的文档；文档副本指向这些文件，</li>
 <li>报告“输出信息.txt”，包含页面大小、字体、图像及其有效分辨率。</li>
 </ul>
-<p>没有字体文件的字体和低于 200 dpi 的图像会在最后以及报告中列出。</p>
+<p>没有字体文件的字体和低于 200 dpi 的图像会在最后以及报告中列出。对于太小的图像，提示会建议使用 <strong>位图 &gt; 用 AI 提高分辨率…</strong> 作为解决办法（参见<a href="08-bitmaps.html#dlg-ai-upscale">用 AI 提高分辨率</a>）。</p>
 <blockquote>
 <p><strong>注意：</strong> 在传递字体文件之前，请检查字体的许可证。</p>
 </blockquote>
@@ -693,7 +693,10 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>设置 <strong>出血</strong>，例如 <strong>2 mm</strong>（TANGENTA 建议 2 mm）。TANGENTA 会关闭裁切标记和文件信息，因为印刷厂通常不需要它们。</li>
 <li><strong>大小：</strong> 如果文档已经是成品尺寸，选择 <strong>原始大小</strong>；否则，例如选择 <strong>缩放到 A3</strong> 将 A4 页面放大到 A3。</li>
 <li>如果照片或区域正好在页面边缘结束，请保持 <strong>补全缺失的出血（镜像页面边缘）</strong> 处于打开状态。</li>
-<li><strong>另存为 PDF…</strong> – 建议的名称为“… – print-ready.pdf”。</li>
+<li><strong>另存为 PDF…</strong> – 建议的名称为“… – 印刷版.pdf”。</li>
 </ol>
 <p>PDF 包含每个页面的成品尺寸（TrimBox）和出血（BleedBox），以便印刷厂正确裁切。此处纸张格式无关紧要：每个页面都会成为单独的 PDF 页面。</p>
+<blockquote>
+<p><strong>提示：</strong> 在“简单”界面模式中，<strong>下载 &gt; 印刷用 PDF</strong> 一步即可完成同样的操作：出血取自上下文栏（否则为 3 mm），缺少的出血以镜像补齐，使用预设“印前”。参见<a href="21-einfach.html#simple-download">下载</a>。</p>
+</blockquote>
 </body></html>

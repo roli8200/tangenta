@@ -155,8 +155,8 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Se il file deve diventare un documento a sé, aprirlo con <strong>File &gt; Apri …</strong> invece di importarlo.</p>
-<h3 id="cdr"><a name="cdr"></a>File CorelDRAW (CDR, CMX)</h3>
-<p>TANGENTA apre direttamente i file CDR e CMX, senza alcun programma aggiuntivo. Importa curve, riempimenti (compresi riempimenti sfumati e riempimenti a maglia), contorni, trasparenza, contenuti PowerClip (come SuperClip in TANGENTA), testo, livelli e tutte le pagine.</p>
+<h3 id="cdr"><a name="cdr"></a>File CDR e CMX</h3>
+<p>TANGENTA apre direttamente i file CDR e CMX, senza alcun programma aggiuntivo. Importa curve, riempimenti (compresi riempimenti sfumati e riempimenti a maglia), contorni, trasparenza, contenuti delle cornici (come SuperClip in TANGENTA), testo, livelli e tutte le pagine.</p>
 <p>Durante l'esportazione, scegliere come tipo di file tra <strong>CDR – disegno vettoriale (versione 16, X6)</strong> e <strong>CDR – disegno vettoriale (versione 13, X3)</strong>. Vengono scritti curve, riempimenti, contorni, livelli e pagine.</p>
 <h2 id="dlg-place-page"><a name="dlg-place-page"></a>Colloca pagina</h2>
 <p>Con <strong>File &gt; Colloca pagina …</strong> (anche sotto <strong>Modifica</strong>) si colloca una pagina di questo o di un altro documento TANGENTA come <strong>oggetto collegato</strong> sulla pagina corrente, in modo simile a un file collocato in un programma di impaginazione. L'oggetto mostra la pagina con tutti gli oggetti come vettori e la segue da sé: se si modifica la pagina della fonte, l'oggetto cambia con essa.</p>
@@ -517,7 +517,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>Documento</strong></td>
-<td><strong>Autore:</strong>, <strong>Parole chiave:</strong>, <strong>Oggetto:</strong>, <strong>Ottimizza per visualizzazione web veloce</strong>, <strong>Genera segnalibri</strong> (uno per pagina con il suo nome), <strong>Genera miniature</strong>, <strong>All'avvio, mostra:</strong>, <strong>Codifica</strong> ASCII 85 o Binario</td>
+<td><strong>Autore:</strong>, <strong>Parole chiave:</strong>, <strong>Oggetto:</strong>, <strong>Ottimizza per visualizzazione web veloce</strong>, <strong>Includi collegamenti ipertestuali</strong> (<a href="04-objekte.html#links">link</a> cliccabili; disattivato con PDF/X), <strong>Genera segnalibri</strong> (uno per pagina con il suo nome), <strong>Genera miniature</strong>, <strong>All'avvio, mostra:</strong>, <strong>Codifica</strong> ASCII 85 o Binario, <strong>Accessibilità</strong>: <strong>Segnala immagini senza testo alternativo</strong> (verifica preliminare)</td>
 </tr>
 <tr>
 <td><strong>Oggetti</strong></td>
@@ -533,7 +533,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>Nessun problema</strong> / <strong>Problemi</strong></td>
-<td>Verifica preliminare: elenca i possibili problemi con una spiegazione. <strong>Non controllare più</strong> la disattiva. Se segnala errori, TANGENTA chiede conferma prima di scrivere il file.</td>
+<td>Verifica preliminare: elenca i possibili problemi con una spiegazione. <strong>Non controllare più</strong> la disattiva. Se segnala errori, TANGENTA chiede conferma prima di scrivere il file. Per le bitmap con meno di 150 dpi (CMYK e PDF/X) indica la risoluzione più bassa e, come rimedio, <a href="08-bitmaps.html#dlg-ai-upscale">Aumenta risoluzione con IA</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -618,7 +618,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>nella cartella "Documenti collegati", i documenti da cui provengono le <a href="#dlg-place-page">pagine collocate</a>; la copia del documento rimanda a questi file,</li>
 <li>il rapporto "Info-output.txt" con dimensioni delle pagine, font, immagini e la loro risoluzione effettiva.</li>
 </ul>
-<p>I font senza file di font e le immagini sotto i 200 dpi vengono segnalati alla fine e nel rapporto.</p>
+<p>I font senza file di font e le immagini sotto i 200 dpi vengono segnalati alla fine e nel rapporto. Per le immagini troppo piccole il messaggio indica come rimedio <strong>Bitmap &gt; Aumenta risoluzione con IA …</strong> (vedere <a href="08-bitmaps.html#dlg-ai-upscale">Aumenta risoluzione con IA</a>).</p>
 <blockquote>
 <p><strong>Attenzione:</strong> Prima di passare ad altri i file dei font, verificare la licenza del font.</p>
 </blockquote>
@@ -696,4 +696,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li><strong>Salva come PDF …</strong>: il nome suggerito è "… – pronto-per-la-stampa.pdf".</li>
 </ol>
 <p>Il PDF contiene per ogni pagina il formato finito (TrimBox) e l'abbondanza (BleedBox), in modo che la tipografia rifili correttamente. Il formato della carta qui non ha importanza: ogni pagina diventa un foglio PDF a sé.</p>
+<blockquote>
+<p><strong>Suggerimento:</strong> Nella prospettiva «Semplice», <strong>Scarica &gt; PDF per la tipografia</strong> fa la stessa cosa in un solo passaggio: abbondanza dalla barra contestuale (altrimenti 3 mm), abbondanza mancante riflessa, preimpostazione Prestampa. Vedere <a href="21-einfach.html#simple-download">Scarica</a>.</p>
+</blockquote>
 </body></html>

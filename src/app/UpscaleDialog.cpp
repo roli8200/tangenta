@@ -5,6 +5,7 @@
 #include "ImageDialogs.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
+#include "Language.h"
 #include "Matting.h"
 #include "ModelDownload.h"
 
@@ -43,7 +44,7 @@ namespace {
 QString megabytes(qint64 bytes)
 {
     const double mb = bytes / 1e6;
-    return QLocale().toString(mb, 'f', mb < 10 ? 1 : 0);
+    return uiLocale().toString(mb, 'f', mb < 10 ? 1 : 0); // Zahlen in der Sprache der Oberfläche (0,1 MB)
 }
 
 // Durchsichtiges in der Vorschau auf Weiss (sonst erschiene es schwarz)
@@ -103,7 +104,7 @@ QString durationText(double seconds)
         return QCoreApplication::translate("vek::UpscaleDialog", "etwa %n Sekunde(n)", nullptr, int(std::ceil(seconds / 5.0) * 5));
     if (seconds < 5400)
         return QCoreApplication::translate("vek::UpscaleDialog", "etwa %n Minute(n)", nullptr, int(std::lround(seconds / 60.0)));
-    return QCoreApplication::translate("vek::UpscaleDialog", "etwa %1 Stunden").arg(QLocale().toString(seconds / 3600.0, 'f', 1));
+    return QCoreApplication::translate("vek::UpscaleDialog", "etwa %1 Stunden").arg(uiLocale().toString(seconds / 3600.0, 'f', 1));
 }
 
 UpscaleDialog::UpscaleDialog(Editor& editor, QWidget* parent) : QDialog(parent), m_editor(editor)
@@ -452,7 +453,7 @@ void UpscaleDialog::updateModelOffer()
 
 void UpscaleDialog::updateNumbers()
 {
-    const QLocale locale;
+    const QLocale locale = uiLocale(); // 61,0 × 45,7 mm, (3,00 ×) auf Deutsch
     m_info->setText(tr("%1 × %2 Pixel, auf der Seite %3 × %4 mm")
                         .arg(m_pixels.width())
                         .arg(m_pixels.height())

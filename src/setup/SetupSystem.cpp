@@ -13,11 +13,34 @@
 
 #ifdef Q_OS_WIN
 #include <windows.h>
+#include <dxgi.h>
 #include <msi.h>
 #include <tlhelp32.h>
 #endif
 
 namespace vek::setup::sys {
+
+bool hardwareGpu()
+{
+#ifdef Q_OS_WIN
+    IDXGIFactory1* factory = nullptr;
+    if (FAILED(CreateDXGIFactory1(IID_IDXGIFactory1, reinterpret_cast<void**>(&factory))))
+        return false;
+    bool found = false;
+    IDXGIAdapter1* adapter = nullptr;
+    for (UINT i = 0; !found && factory->EnumAdapters1(i, &adapter) != DXGI_ERROR_NOT_FOUND; ++i) {
+        DXGI_ADAPTER_DESC1 d{};
+        // Software-Grafik (Microsoft Basic Render Driver, WARP) zählt nicht
+        if (SUCCEEDED(adapter->GetDesc1(&d)) && !(d.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) && d.VendorId != 0x1414)
+            found = true;
+        adapter->Release();
+    }
+    factory->Release();
+    return found;
+#else
+    return false;
+#endif
+}
 
 int compareVersions(const QString& a, const QString& b)
 {
@@ -134,6 +157,8 @@ InstalledState detect(const Manifest& manifest)
     InstalledState s;
     const QString fake = qEnvironmentVariable("TANGENTA_SETUP_FAKE_INSTALLED");
     if (!fake.isEmpty() || qEnvironmentVariableIsSet("TANGENTA_SETUP_FAKE_INSTALLED")) {
+        // Grafikkarte im Probelauf nur mit TANGENTA_SETUP_FAKE_GPU=1 (Tests rechnen ohne)
+        s.gpu = qEnvironmentVariable("TANGENTA_SETUP_FAKE_GPU") == QLatin1String("1");
         // Probelauf: «0.94», «0.95», «0.94;legacy», leer = nichts installiert
         const QStringList parts = fake.split(QLatin1Char(';'));
         if (!parts.value(0).isEmpty()) {
@@ -147,6 +172,8 @@ InstalledState detect(const Manifest& manifest)
             }
             s.folder = SetupPlan::defaultFolder();
             s.setupKept = !parts.contains(QLatin1String("nocopy")); // «0.95;nocopy»: ohne Setup-Kopie
+            if (parts.contains(QLatin1String("update0")) || parts.contains(QLatin1String("update1"))) // Wahl gespeichert
+                s.updateCheck = parts.contains(QLatin1String("update1")) ? 1 : 0;
             const int cmp = compareVersions(s.version, manifest.version);
             s.sameVersion = cmp == 0;
             s.newerInstalled = cmp > 0;
@@ -202,6 +229,10 @@ InstalledState detect(const Manifest& manifest)
     s.templateLangs = value(QStringLiteral("TemplateLanguages")).toString();
     s.templateCats = value(QStringLiteral("TemplateCategories")).toString();
     s.desktopShortcut = value(QStringLiteral("DesktopShortcut")).toInt() == 1;
+    // Automatisch nach neuen Versionen suchen: Wahl der letzten Installation (fehlt bis 0.95: noch nie gefragt)
+    if (const QString update = value(QStringLiteral("UpdateCheck")).toString().trimmed(); !update.isEmpty())
+        s.updateCheck = update == QLatin1String("0") ? 0 : 1;
+    s.gpu = hardwareGpu();
     s.associate = value(QStringLiteral("Associate"), 1).toInt() == 1;
     if (!s.folder.isEmpty())
         for (const QFileInfo& f : QDir(s.folder + QStringLiteral("\\models")).entryInfoList({QStringLiteral("*.onnx")}, QDir::Files))

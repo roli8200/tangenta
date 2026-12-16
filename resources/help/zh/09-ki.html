@@ -162,6 +162,33 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>注意：</strong> Claude Code 账户无法传递图像。对于 <strong>用 AI 优化图像</strong>，您需要一个带 API 密钥的账户。</p>
 </blockquote>
+<h3 id="ai-gpu"><a name="ai-gpu"></a>AI 模型使用的显卡</h3>
+<p>有些 AI 模型不在互联网上的提供商处运行，而是在您的计算机上运行：<strong>图像抠图</strong>、<strong>艺术笔触</strong> 的绘图模型和风格迁移，以及 <strong>用 AI 提高分辨率</strong>。在显卡上，它们的运行速度比在处理器上快很多倍。在同一页 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong> 的 <strong>AI 模型使用的显卡：</strong> 字段中选择它们在哪里运行：</p>
+<table>
+<thead>
+<tr>
+<th>选择</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>自动</strong>（默认）</td>
+<td>使用显存最大的独立显卡；如果没有独立显卡，则使用处理器内置的显卡</td>
+</tr>
+<tr>
+<td>某块显卡，例如“NVIDIA Quadro P620 (2 GB) · DirectML”</td>
+<td>在这块显卡上运行；名称后面标明使用的接口</td>
+</tr>
+<tr>
+<td><strong>关闭（仅用处理器）</strong></td>
+<td>所有模型都在处理器上运行</td>
+</tr>
+</tbody>
+</table>
+<p>列表显示 TANGENTA 在这台计算机上找到的显卡。在 Windows 上通过 <strong>DirectML</strong> 或 <strong>WebGPU</strong> 运行，在 Linux 上通过 <strong>WebGPU</strong>（Vulkan）运行，如果安装了 CUDA 和 cuDNN，也可通过 <strong>CUDA</strong> 运行。在 macOS 上，模型目前在处理器上运行。如果 TANGENTA 找不到合适的显卡，字段下方会注明。</p>
+<p><strong>回退到处理器：</strong> 如果某块显卡的显存不足以运行某个模型，或者显卡运行失败（驱动程序、缺少所需的运算类型），该模型会改在处理器上继续运行。结果完全相同，只是耗时更长。TANGENTA 会针对这个模型和这块显卡记住这一点，并在状态栏中提示一次。如果您在此处重新选择，TANGENTA 会再次尝试使用显卡。</p>
+<p><strong>处理器内置的显卡：</strong> 许多处理器中内置的显卡（例如 Intel UHD Graphics）与系统共享内存，运行速度几乎不比处理器本身快。TANGENTA 只在值得使用的模型上使用它。因此，在 <strong>用 AI 提高分辨率</strong> 中，只有在有独立显卡时才预选 <strong>最佳质量（照片）</strong>，否则预选 <strong>快速</strong>（参见<a href="08-bitmaps.html#dlg-ai-upscale">用 AI 提高分辨率</a>）。</p>
 <h2 id="dlg-mcp"><a name="dlg-mcp"></a>面向外部程序的 MCP 接口</h2>
 <p>支持模型上下文协议（MCP）的程序——例如 Claude Code、Claude Desktop 或您自己的智能体——可以控制 TANGENTA：查看文档、绘图、插入 SVG 和图像、运行脚本以及导出。它们使用的工具与 AI 助手相同。</p>
 <ol>

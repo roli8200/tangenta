@@ -44,6 +44,14 @@ struct CharFormat {
     // Farbstil der Textfarbe (Name, ROKA 08.12.2026): die Farbe folgt jeder Änderung des Farbstils, wie die verknüpfte
     // Füllung eines Objekts (StyleSheet::restyle). Leer = Farbe als Wert
     QString colorStyle;
+    // Durchgestrichen und Gross-/Kleinschreibung (ROKA 15.12.2026, Kontextleiste «Einfach»): nur die Darstellung, der
+    // gespeicherte Text behält seine Schreibweise
+    bool strikeout = false;
+    enum class Caps { Normal, Upper, Lower, SmallCaps };
+    Caps caps = Caps::Normal;
+    // Link dieser Textstelle (ROKA 15.12.2026): Webadresse, mailto:, tel: oder #seite-N, leer = keiner. Im
+    // QTextDocument als Anker (anchorHref), im PDF je Zeile eine anklickbare Fläche
+    QString hyperlink;
 
     friend bool operator==(const CharFormat&, const CharFormat&) = default;
 };
@@ -62,6 +70,9 @@ struct TextParagraph {
     Align align = Align::Left;
     QList<double> tabs; // Tabulatoren in mm ab dem linken Rand
     bool bullet = false; // Aufzählungszeichen (hängender Einzug)
+    // Nummerierung «1.», «2.» … (hängender Einzug wie das Aufzählungszeichen; ROKA 15.12.2026). Gezählt wird über die
+    // aufeinander folgenden nummerierten Absätze eines Textes
+    bool numbered = false;
     int dropCap = 0;     // Initiale über so viele Zeilen (0 = keine)
     double lineSpacing = 100.0; // Zeilenabstand in % des natürlichen
     double spaceBefore = 0.0;   // Abstand vor dem Absatz (pt)
@@ -117,6 +128,7 @@ public:
     static constexpr int kTabLeaderProperty = 0x100000 + 43;
     static constexpr int kAnchorProperty = 0x100000 + 44;
     static constexpr int kGridAlignProperty = 0x100000 + 45;
+    static constexpr int kNumberedProperty = 0x100000 + 46;
     // Standard-Tabulatorabstand (0,5 Zoll)
     static constexpr double kDefaultTabMm = 12.7;
 
@@ -137,8 +149,17 @@ public:
     void applyTransform(const QTransform& m) override;
 
     Kind kind() const { return m_kind; }
-    QSizeF frameSize() const { return m_frame; }
+    // Mengentext: Rahmengrösse (bei growsWithText() die Höhe, die der Text gerade braucht)
+    QSizeF frameSize() const;
     void setFrameSize(const QSizeF& size);
+    // Textfeld für Einsteiger (ROKA 15.12.2026, «Einfach»): Mengentext, dessen Höhe dem Text folgt. Der Text bricht an
+    // der Rahmenbreite um, der Rahmen wächst und schrumpft mit dem Inhalt. Nicht in verketteten Rahmen. Wird der Rahmen
+    // nur in der Höhe gestreckt (oberer oder unterer Griff in «Fortgeschritten»), wird er zum festen Rahmen.
+    bool autoHeight() const { return m_autoHeight; }
+    void setAutoHeight(bool on);
+    // Die Höhe folgt gerade dem Text (autoHeight, Mengentext, nicht verkettet, eine Spalte)
+    bool growsWithText() const;
+    double frameWidth() const { return m_frame.width(); }
     // Rahmen (Mengentext) bzw. Ausdehnung des gesetzten Textes (Grafiktext), lokal
     QRectF frameRect() const;
 
@@ -158,6 +179,11 @@ public:
     // Erzeugter Inhalt (Inhaltsverzeichnis …): Einstellungen, aus denen der Text neu aufgebaut wird; leer = gewöhnlicher Text
     QJsonObject generator() const { return m_generator; }
     void setGenerator(const QJsonObject& spec) { m_generator = spec; }
+    // Mustertext (ROKA 16.12.2026, Schriftkombinationen in «Einfach»): der Text, mit dem das Objekt eingefügt wurde. Solange
+    // plainText() gleich ist, meldet «Vor dem Druck prüfen» ihn als Mustertext; leer = eigener Text
+    const QString& sampleText() const { return m_sampleText; }
+    void setSampleText(const QString& text) { m_sampleText = text; }
+    bool isUnchangedSample() const { return !m_sampleText.isEmpty() && plainText() == m_sampleText; }
     void setHyphenate(bool on);
     // Mengentext: Zeilen am Grundlinienraster ausrichten, wenn das Dokument es verlangt (Vorgabe ja)
     bool followsBaselineGrid() const { return m_followGrid; }
@@ -302,6 +328,17 @@ public:
     static QTextBlockFormat blockFormatFor(const TextParagraph& paragraph);
     static TextParagraph::Align fromQtAlignment(Qt::Alignment align);
 
+    // Verlinkte Textstellen (CharFormat::hyperlink), je Zeile ein Rechteck lokal zum Rahmen frame der Kette (0 = dieser
+    // bzw. der erste Rahmen); nur am ersten Rahmen einer Kette (er hält den Text). Text an Pfad oder mit Hülle: das
+    // Rechteck um den ganzen Text. Umgesetzt in Hyperlink.cpp
+    struct LinkSpan {
+        QString url;
+        int frame = 0;
+        QRectF rect;
+    };
+    QList<LinkSpan> linkSpans() const;
+    bool hasTextLinks() const;
+
     // Kombination aufheben (Grafiktext): mehrere Zeilen -> ein Objekt je Zeile, sonst je Wort,
     // sonst je Zeichen. Die Teile stehen genau dort, wo sie im Original standen, mit Stil,
     // Effekten und Zeichenformaten. Leer, wenn sich nichts weiter teilen lässt.
@@ -320,6 +357,7 @@ private:
         QRectF extent;
         bool overflow = false;
         QList<TextGlyph> glyphs; // erster Rahmen, für Text an Pfad
+        double autoHeight = 0.0;  // growsWithText(): Höhe des gesetzten Textes (mm)
     };
     bool fitted() const { return m_pathId != 0 && !m_pathShape.isEmpty(); }
     const FrameContent& fittedContent() const;
@@ -339,7 +377,9 @@ private:
     QSizeF m_frame;
     QList<TextParagraph> m_paragraphs;
     bool m_hyphenate = false;
+    bool m_autoHeight = false;
     QJsonObject m_generator;
+    QString m_sampleText;
     bool m_followGrid = true;
     mutable QList<double> m_grid;
     mutable QString m_hyphenLanguage;

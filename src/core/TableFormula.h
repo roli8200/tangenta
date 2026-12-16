@@ -11,13 +11,14 @@
 
 namespace vek::tablecalc {
 
-// Tausendertrennung der Zahlenformate nach der Oberflächensprache (Dezimalzeichen bleibt der Punkt):
-// Deutsch ’ (Schweiz), Englisch/Chinesisch «,», sonst schmales Leerzeichen. Vorgabe ’.
-void setGroupSeparator(QChar separator);
-QChar groupSeparator();
+// Zahlen in Tabellen folgen der Region des Systems (QLocale(): Windows-Regionseinstellungen, ROKA 16.12.2026), wie die
+// Währung: Dezimal- und Tausendertrennzeichen, Abstand vor %, Stelle des Währungszeichens. de-CH bleibt «1’234.50»
+// (typografischer Apostroph statt Qts geradem). Gespeichert wird der eingegebene Text; angezeigt wird jedes Mal neu.
 
 // Tabelle als kleine Tabellenkalkulation (ROKA 28.11.): Zellen mit «=» am Anfang sind Formeln.
-//  - Zahlen (12.5, 12,5, 1'234.50, 15%), Zellbezüge (A1, $B$2), Bereiche (A1:C3)
+//  - Zahlen (12.5, 12,5, 1'234.50, 15%), Zellbezüge (A1, $B$2), Bereiche (A1:C3); in der Formel ist der Punkt immer
+//    Dezimalzeichen, das Komma nur ausserhalb von Funktionsargumenten oder wenn «;» die Argumente trennt (unabhängig
+//    von der Region)
 //  - + - * / ^, Klammern, Vorzeichen
 //  - SUMME/SUM, MITTELWERT/AVERAGE, MIN, MAX, ANZAHL/COUNT, ANZAHL2/COUNTA, PRODUKT/PRODUCT,
 //    RUNDEN/ROUND, ABS, WURZEL/SQRT, GANZZAHL/INT; Trennzeichen ; oder ,
@@ -31,10 +32,19 @@ QString rangeName(int row0, int col0, int row1, int col1);
 // «B12» / «$B$12» -> Zeile 11, Spalte 1
 bool parseCellName(const QString& name, int* row, int* column);
 
-// Zahl aus einem Zelltext (Tausendertrennzeichen, Dezimalkomma, Prozent); leer = keine Zahl
+// Zahl aus einem Zelltext (Eingabe, Einfügen aus Excel/Calc, Kriterien); leer = keine Zahl. Regel:
+//  - Apostroph (’ ') und Leerräume trennen nur Tausender und fallen weg, «%» am Ende teilt durch 100;
+//  - zuerst die Schreibweise der Region: de-DE «1.234,5» und «2,5», en-US «1,234.5»; Tausendertrennzeichen nur in
+//    gültigen Dreiergruppen und nicht nach einer führenden Null («0.125» ist auch in Deutschland 0.125);
+//  - sonst Punkt oder Komma als Dezimalzeichen (C-Format, Dezimalkomma): stehen beide, ist das hintere das
+//    Dezimalzeichen; mehrere Kommas trennen Tausender. So bleibt «2.5» in Deutschland 2.5 und «12,5» in den USA 12.5.
+//  Mehrdeutig ist nur «1.234» bzw. «1,234»: dort gilt die Region (de-DE 1234, de-CH 1.234; en-US 1234, de-DE 1.234).
 std::optional<double> parseNumber(const QString& text);
-// Ergebnis für die Anzeige (ohne unnötige Nullen)
+// Ergebnis für die Anzeige (ohne unnötige Nullen, ohne Tausendertrennung) in der Schreibweise der Region
 QString formatNumber(double value);
+// Zahl als Zelltext, den parseNumber in dieser Region genau so zurückliest (Import aus Excel/Calc): C-Format, nur wo
+// die Region es als Tausender läse («1.234» in Deutschland) mit einer Null mehr («1.2340»)
+QString numberText(double value);
 // Zeit «8:45», «-2:09», «299:55», «7:35:20» -> Tage (wie Excel: 1 = 24 Stunden); leer = keine Zeit
 std::optional<double> parseTime(const QString& text);
 // Tage -> «h:mm» (Stunden auch über 24, Minus bei negativen Zeiten)
@@ -58,8 +68,9 @@ Value evaluate(const std::function<QString(int, int)>& raw, int rows, int column
 // Zahlenformat wie in Excel (Code in der Zelle gespeichert):
 //  ""            Standard
 //  "n:D:T"       Zahl mit D Nachkommastellen, T = 1 mit Tausendertrennzeichen
-//  "p:D"         Prozent
-//  "c:D:SYM"     Währung (CHF, EUR, USD)
+//  "p:D"         Prozent (Abstand vor % nach der Sprache der Region: Deutsch «15 %», Englisch «15%»)
+//  "c:D:SYM"     Währung (CHF, EUR, USD); die Währung der Region steht, wo Windows sie hinsetzt («2.000,00 €»,
+//                «$2,000.00»), eine fremde wie bisher: «CHF 1’234.50», «1’234.50 €», «$1’234.50»
 //  "t:hm"/"t:hms" Uhrzeit
 //  "d:dmy"/"d:dmyy"/"d:long"/"d:wd" Datum (28.11.2026 / 28.11.26 / 28. November 2026 / Samstag, 28.11.2026)
 //  "x"           Text (Eingabe bleibt, wie sie ist)

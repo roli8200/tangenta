@@ -127,6 +127,7 @@ TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool w
         int region = 0;
         double y = 0.0;
         int blockIndex = 0;
+        int number = 0; // Nummerierung: laufende Nummer der aufeinander folgenden nummerierten Absätze
         for (QTextBlock block = doc.begin(); block.isValid(); block = block.next(), ++blockIndex) {
             const QTextBlockFormat bf = block.blockFormat();
             QTextOption option(bf.alignment());
@@ -184,6 +185,22 @@ TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool w
                 // Punkt wandert mit dem Absatzeinzug (Vorlagen Teil G: mit 3 mm Einzug stand er am Rand, Text 7–8 mm weiter)
                 extra.bulletX = bf.leftMargin() + bf.textIndent() + em * 0.25;
                 extra.bulletIndent = em * 1.1;
+            }
+            if (bf.property(TextObject::kNumberedProperty).toBool() && !bf.property(TextObject::kBulletProperty).toBool()) {
+                // Nummer «1.» rechtsbündig vor dem hängenden Einzug, in der Schrift des ersten Zeichens
+                ++number;
+                const QRawFont raw = QRawFont::fromFont(font);
+                const QList<quint32> g = raw.glyphIndexesForString(QStringLiteral("%1.").arg(number));
+                const QList<QPointF> advances = raw.advancesForGlyphIndexes(g);
+                double width = 0.0;
+                for (int i = 0; i < g.size(); ++i) {
+                    extra.bullet.addPath(raw.pathForGlyph(g[i]).translated(width, 0.0));
+                    width += i < advances.size() ? advances[i].x() : 0.0;
+                }
+                extra.bulletIndent = std::max(em * 1.6, width + em * 0.45);
+                extra.bulletX = bf.leftMargin() + bf.textIndent() + extra.bulletIndent - em * 0.35 - width;
+            } else {
+                number = 0;
             }
             if (const int lines = bf.property(TextObject::kDropCapProperty).toInt(); lines >= 2 && !block.text().isEmpty()) {
                 // Initiale: Grossbuchstabe von der ersten Oberlänge bis zur Grundlinie der n-ten Zeile
@@ -442,6 +459,15 @@ QList<TextPiece> TextFlow::pieces(int frame) const
                     const double baseline = positions.first().y();
                     const double thickness = std::max(1.0, font.lineThickness());
                     const QRectF bar(box.left(), baseline + font.underlinePosition(), box.width(), thickness);
+                    target.path.addRect(bar);
+                    target.extras.addRect(bar);
+                }
+                if (cf.fontStrikeOut() && !positions.isEmpty()) {
+                    // Durchgestrichen: Strich auf halber x-Höhe, so dick wie die Unterstreichung
+                    const QRectF box = run.boundingRect();
+                    const double baseline = positions.first().y();
+                    const double thickness = std::max(1.0, font.lineThickness());
+                    const QRectF bar(box.left(), baseline - font.xHeight() * 0.5 - thickness * 0.5, box.width(), thickness);
                     target.path.addRect(bar);
                     target.extras.addRect(bar);
                 }

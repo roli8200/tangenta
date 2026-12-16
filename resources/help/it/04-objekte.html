@@ -367,6 +367,129 @@ a { color: #1f5fae; }
 <li><strong>Disponi &gt; Sblocca oggetto</strong> rimuove il blocco per la selezione, <strong>Sblocca tutti gli oggetti</strong> per tutti gli oggetti.</li>
 </ul>
 <p>Il menu contestuale mostra sempre quella delle due voci che corrisponde.</p>
+<h2 id="links"><a name="links"></a>Link e testo alternativo</h2>
+<p>Un <strong>link</strong> rende cliccabile nel PDF un oggetto o un punto del testo: una pagina web, un indirizzo e-mail, un numero di telefono o un'altra pagina del documento. Così un invito porta direttamente all'iscrizione, un'offerta al negozio online. Un <strong>testo alternativo</strong> descrive in una frase un'immagine o una grafica per le persone che non vedono che cosa vi è raffigurato; i lettori di schermo lo leggono ad alta voce.</p>
+<table>
+<thead>
+<tr>
+<th>Dove</th>
+<th>Link</th>
+<th>Testo alternativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu</td>
+<td><strong>Modifica &gt; Link …</strong></td>
+<td><strong>Modifica &gt; Testo alternativo …</strong></td>
+</tr>
+<tr>
+<td>Menu contestuale (clic destro sull'oggetto)</td>
+<td><strong>Link …</strong></td>
+<td><strong>Testo alternativo …</strong></td>
+</tr>
+<tr>
+<td>Durante la scrittura (clic destro nel testo)</td>
+<td><strong>Link …</strong> per il punto selezionato</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Tastiera</td>
+<td><code>Ctrl+H</code> («H» come hyperlink), in entrambe le prospettive, durante la scrittura per il punto selezionato</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Finestra mobile <a href="05-fuellung-kontur.html#docker-properties">Proprietà oggetto</a></td>
+<td>campo <strong>Link:</strong></td>
+<td>campo <strong>Testo alternativo:</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Se si passa con il mouse su un oggetto con un link, il tooltip mostra l'indirizzo. Durante la scrittura i punti del testo con un link sono sottolineati da una sottile linea punteggiata blu; questa linea compare solo sullo schermo, non in stampa.</p>
+<h3 id="dlg-link"><a name="dlg-link"></a>Inserisci link</h3>
+<ol>
+<li>Selezionare l'oggetto oppure, durante la scrittura, evidenziare il testo. Senza evidenziazione TANGENTA prende il link sotto il cursore o la parola in corrispondenza del cursore.</li>
+<li>Scegliere <strong>Link …</strong> (oppure <code>Ctrl+H</code>).</li>
+<li>Scegliere il tipo e inserire l'indirizzo, poi <strong>OK</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Inserimento</th>
+<th>Salvato come</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sito web</strong></td>
+<td><code>www.esempio.ch</code> o un indirizzo completo</td>
+<td><code>https://www.esempio.ch</code> (se manca <code>https://</code>, TANGENTA lo aggiunge)</td>
+</tr>
+<tr>
+<td><strong>E-mail</strong></td>
+<td><code>nome@esempio.ch</code></td>
+<td><code>mailto:nome@esempio.ch</code></td>
+</tr>
+<tr>
+<td><strong>Telefono</strong></td>
+<td><code>+41 71 123 45 67</code> (sono ammessi spazi, <code>-</code>, <code>/</code> e parentesi)</td>
+<td><code>tel:+41711234567</code></td>
+</tr>
+<tr>
+<td><strong>Pagina del documento</strong></td>
+<td>la pagina dall'elenco</td>
+<td>salto a questa pagina</td>
+</tr>
+</tbody>
+</table>
+<p>Sotto il campo è indicato che cosa viene salvato oppure, in rosso, perché l'inserimento non è valido; <strong>OK</strong> funziona solo con un indirizzo valido. Se si digita un indirizzo e-mail o un numero di telefono in <strong>Sito web</strong>, TANGENTA riconosce da solo il tipo giusto. Altri tipi di indirizzo (ad esempio <code>javascript:</code> o <code>file:</code>) TANGENTA non li accetta mai.</p>
+<p>Per il testo, <strong>Sottolinea il testo collegato</strong> è preselezionato, così nel PDF si vede dove si può fare clic. Se si continua a digitare alla fine di un link, il nuovo testo non ne fa più parte.</p>
+<p><strong>Rimuovi link</strong> compare quando esiste già un link; per il testo scompare così anche la sua sottolineatura. Ogni modifica si può annullare con <strong>Annulla</strong>.</p>
+<p>Con la <a href="20-optionen.html#opt-text-quickcorrect">correzione rapida</a> <strong>Crea automaticamente i collegamenti ipertestuali</strong>, gli indirizzi web (<code>www.…</code>, <code>https://…</code>) e gli indirizzi e-mail diventano link già durante la digitazione, non appena segue uno spazio o la fine del paragrafo.</p>
+<h3 id="dlg-alt-text"><a name="dlg-alt-text"></a>Testo alternativo</h3>
+<ol>
+<li>Selezionare l'immagine o la grafica.</li>
+<li>Scegliere <strong>Testo alternativo …</strong>.</li>
+<li>Descrivere in una frase che cosa si vede e fare clic su <strong>OK</strong>.</li>
+</ol>
+<p>A sinistra nella finestra di dialogo si vede un'anteprima della selezione. Il contatore sottostante consiglia al massimo circa 150 caratteri; le interruzioni di riga diventano spazi. Gli elementi puramente decorativi (linee, sfondi) non hanno bisogno di un testo alternativo. Un testo alternativo assegnato a un gruppo o a una cornice foto vale anche per l'immagine al suo interno.</p>
+<h3 id="links-output"><a name="links-output"></a>Che cosa arriva nell'output</h3>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Link</th>
+<th>Testo alternativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Condividi come PDF</strong>, <strong>PDF da inviare</strong></td>
+<td>aree cliccabili sopra l'oggetto o, riga per riga, sopra il punto del testo, anche ruotate e su ogni pagina; disattivabili con <strong>Includi collegamenti ipertestuali</strong></td>
+<td>come descrizione del link, se l'oggetto ha un link</td>
+</tr>
+<tr>
+<td><strong>File &gt; Esporta …</strong> come PDF</td>
+<td>cliccabili (anche senza Ghostscript)</td>
+<td>come sopra</td>
+</tr>
+<tr>
+<td><strong>SVG</strong> e <strong>HTML</strong></td>
+<td><code>&lt;a&gt;</code> sopra l'oggetto; nell'HTML i link a una pagina saltano alla sezione di quella pagina</td>
+<td><code>&lt;title&gt;</code> e <code>aria-label</code> con il ruolo «immagine»</td>
+</tr>
+<tr>
+<td><strong>PDF/X</strong> e <strong>PDF per la tipografia</strong></td>
+<td>omessi (lo standard vieta aree cliccabili nel formato finito)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Limite:</strong> TANGENTA non crea ancora un PDF completamente taggato e accessibile (PDF/UA) con ordine di lettura e testo alternativo su ogni immagine; Qt e Ghostscript non scrivono alcuna struttura per il contenuto della pagina. Nel PDF il testo alternativo compare quindi solo per gli oggetti con un link. Per le pagine web e SVG è completo.</p>
+</blockquote>
+<p>La <a href="12-dateien.html#dlg-pdf">verifica preliminare</a> segnala a richiesta le immagini senza testo alternativo: scheda <strong>Documento</strong>, <strong>Segnala immagini senza testo alternativo</strong>.</p>
 <h2 id="modellatura-saldatura-ritaglio-intersezione"><a name="modellatura-saldatura-ritaglio-intersezione"></a>Modellatura: saldatura, ritaglio, intersezione</h2>
 <p>Con i comandi di modellatura si combinano più oggetti in nuovi contorni. Sono disponibili in <strong>Disponi &gt; Modellatura</strong>, come pulsanti nella barra delle proprietà (non appena sono selezionati almeno due oggetti) e nella finestra mobile <strong>Modellatura</strong>.</p>
 <table>
@@ -567,4 +690,245 @@ di conseguenza più grande o più piccola (se lo strumento stesso è un'immagine
 <li>I tipi di aggancio: <strong>Nodo</strong>, <strong>Intersezione</strong>, <strong>Punto medio</strong>, <strong>Quadrante</strong>, <strong>Tangente</strong>, <strong>Perpendicolare</strong>, <strong>Bordo</strong>, <strong>Centro</strong>, <strong>Linea di base del testo</strong>.</li>
 </ul>
 <p>Le <strong>Linee guida dinamiche</strong> mostrano durante il disegno linee temporanee passanti per i punti di aggancio (con un suggerimento a schermo per angolo e distanza). Le <strong>Linee guida di allineamento</strong> mostrano quando i bordi o i centri dell'oggetto trascinato sono allineati con altri oggetti. Le loro impostazioni si trovano nelle pagine delle opzioni con lo stesso nome. Il capitolo <a href="11-seiten-ebenen.html#guides">Pagine e livelli</a> descrive linee guida, griglia e griglia delle linee di base.</p>
+<h3 id="equal-spacing"><a name="equal-spacing"></a>Distanze uguali e centro della pagina</h3>
+<p>Quando si sposta un oggetto accanto ad altri, questo si aggancia non appena la sua distanza dall'oggetto vicino è uguale alla distanza sull'altro lato o alla distanza tra i vicini successivi. Segmenti viola con la misura in mm mostrano le distanze uguali, in orizzontale in una riga e in verticale in una colonna. Durante lo spostamento l'oggetto si aggancia anche al centro orizzontale e verticale della pagina, indicato da una linea tratteggiata. Anche quando si cambiano le dimensioni, TANGENTA mostra le distanze uguali e vi aggancia l'oggetto.</p>
+<p>Così si distribuiscono tre o più oggetti in modo uniforme senza misurare, in entrambe le prospettive. Si disattiva in <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Linee guida di allineamento</strong> con <strong>Mostra distanze uguali</strong> (vedere <a href="20-optionen.html#opt-ws-alignment-guides">Linee guida di allineamento</a>).</p>
+<h2 id="charts"><a name="charts"></a>Grafici</h2>
+<p>Un grafico mostra dei numeri come colonne, barre, linea, area, torta, anello o indicatore di avanzamento. È un oggetto a sé: i numeri restano salvati nel documento e il grafico si ridisegna a ogni modifica. È grafica vettoriale e resta nitido a qualsiasi dimensione; il testo usa il carattere predefinito del documento.</p>
+<blockquote>
+<p><strong>Procedura:</strong> passo dopo passo in <a href="18-ablaeufe.html#workflow-chart">Grafico da una tabella Excel o Calc</a>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>A cosa serve</th>
+<th>Particolarità</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grafico a colonne</strong></td>
+<td>confrontare valori, ad esempio il fatturato per trimestre</td>
+<td>anche in pila</td>
+</tr>
+<tr>
+<td><strong>Grafico a barre</strong></td>
+<td>come le colonne, ma in orizzontale; adatto a nomi lunghi</td>
+<td>anche in pila</td>
+</tr>
+<tr>
+<td><strong>Grafico a linee</strong></td>
+<td>andamento nel tempo</td>
+<td>smussato, con punti</td>
+</tr>
+<tr>
+<td><strong>Grafico ad area</strong></td>
+<td>andamento con area riempita</td>
+<td>anche in pila, smussato</td>
+</tr>
+<tr>
+<td><strong>Grafico a torta</strong></td>
+<td>parti di un intero</td>
+<td>solo la prima serie</td>
+</tr>
+<tr>
+<td><strong>Grafico ad anello</strong></td>
+<td>come la torta, con un foro al centro</td>
+<td>solo la prima serie</td>
+</tr>
+<tr>
+<td><strong>Indicatore di avanzamento</strong></td>
+<td>un valore rispetto a un massimo, come anello o barra, con un numero grande</td>
+<td>solo il primo valore</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inserire"><a name="inserire"></a>Inserire</h3>
+<ul>
+<li><strong>Modifica &gt; Grafico &gt; Grafico …</strong> apre la finestra di dialogo <a href="#dlg-chart">Dati del grafico</a>: scegliere il tipo, digitare o incollare i numeri, <strong>Inserisci</strong>.</li>
+<li><strong>Modifica &gt; Grafico &gt; Grafico a colonne</strong> (e gli altri tipi) inserisce subito il grafico con dati di esempio al centro della pagina visibile.</li>
+<li>In «Semplice»: scheda <strong>Elementi</strong>, sezione <strong>Grafici</strong> con modelli come «Colonne in pila 100%», «Semianello» e «Tachimetro» (vedere <a href="21-einfach.html#simple-elemente-charts">Grafici in «Semplice»</a>).</li>
+</ul>
+<p>Un nuovo grafico prende i colori del documento: i colori del marchio se è collegato un pacchetto CI, altrimenti i colori propri della tavolozza del documento, altrimenti i colori predefiniti. L'inserimento è un unico passaggio di annullamento.</p>
+<h3 id="modificare"><a name="modificare"></a>Modificare</h3>
+<ul>
+<li>Un <strong>doppio clic</strong> sul grafico oppure <strong>Modifica dati del grafico …</strong> nel menu contestuale (clic destro) apre la finestra di dialogo <a href="#dlg-chart">Dati del grafico</a> con tutte le impostazioni.</li>
+<li>Per un grafico selezionato, la <strong>barra delle proprietà</strong> mostra posizione e dimensioni, <strong>Tipo di grafico</strong>, a seconda del tipo <strong>In pila</strong> (e allora anche <strong>100% (quote)</strong>), <strong>Smussato</strong>, <strong>Mostra punti</strong> e <strong>Semicerchio</strong> (torta, anello; per l'avanzamento <strong>Semicerchio (tachimetro)</strong>), la <strong>Legenda</strong> (nessuna, in alto, a destra, in basso), <strong>Mostra valori</strong>, <strong>Modifica dati del grafico …</strong> e i colori (un clic sul campo colore mostra il colore di ogni serie per modificarlo).</li>
+<li>In «Semplice» la barra contestuale mostra <strong>Tipo</strong>, <strong>Modifica dati …</strong>, <strong>Colori</strong>, <strong>Legenda</strong>, Mostra valori e In pila (vedere <a href="21-einfach.html#simple-context">La barra contestuale</a>).</li>
+<li>Spostare, ridimensionare e ruotare il grafico come qualsiasi altro oggetto. La dimensione del testo delle etichette si imposta nella finestra di dialogo.</li>
+</ul>
+<p>Ogni modifica dei dati o delle impostazioni è un passaggio di annullamento.</p>
+<h3 id="convertire-in-forme-e-testi"><a name="convertire-in-forme-e-testi"></a>Convertire in forme e testi</h3>
+<p><strong>Disponi &gt; Converti in curve</strong> (<code>Ctrl+Q</code>) trasforma il grafico in un normale gruppo di forme e testi; in «Semplice» si usa <strong>Altro … &gt; Converti in forme e testi</strong>. Dopo si può modificare ogni colonna e ogni etichetta singolarmente, ma non più i numeri. È un passaggio di annullamento.</p>
+<h3 id="output-e-limiti"><a name="output-e-limiti"></a>Output e limiti</h3>
+<ul>
+<li>Sullo schermo, in stampa, nel PDF, nelle immagini e in SVG ed EPS il grafico appare come grafica vettoriale; nel PDF le etichette restano testo vero e ricercabile.</li>
+<li>I formati senza un proprio oggetto grafico (ad esempio CDR, AI e DXF) lo ricevono come gruppo di curve e testi.</li>
+<li>Un grafico ha al massimo 100 categorie e 12 serie.</li>
+<li>Le versioni precedenti di TANGENTA (fino alla 0.95) non conoscono i grafici e non possono aprire documenti che ne contengono. Se qualcuno deve aprire il documento con una versione precedente, convertire prima i grafici in forme e testi.</li>
+</ul>
+<h2 id="dlg-chart"><a name="dlg-chart"></a>Dati del grafico</h2>
+<p>All'inserimento la finestra di dialogo si chiama <strong>Inserisci grafico</strong>, alla modifica <strong>Modifica dati del grafico</strong>. In alto si sceglie il tipo, a sinistra ci sono i dati, a destra l'anteprima e sotto le schede <strong>Aspetto</strong> e <strong>Colori e carattere</strong>. L'anteprima mostra subito ogni modifica. <strong>Inserisci</strong> o <strong>OK</strong> applica tutto in un unico passaggio di annullamento, <strong>Annulla</strong> lo scarta.</p>
+<h3 id="tipo"><a name="tipo"></a>Tipo</h3>
+<p>I pulsanti in alto mostrano i sette tipi con una piccola immagine nei colori scelti: <strong>Grafico a colonne</strong>, <strong>Grafico a barre</strong>, <strong>Grafico a linee</strong>, <strong>Grafico ad area</strong>, <strong>Grafico a torta</strong>, <strong>Grafico ad anello</strong> e <strong>Indicatore di avanzamento</strong>. Un clic cambia il tipo; i dati restano.</p>
+<h3 id="dati"><a name="dati"></a>Dati</h3>
+<p>La tabella è strutturata come in un foglio di calcolo:</p>
+<ul>
+<li>La <strong>prima riga</strong> contiene i nomi delle serie, ad esempio «2025» e «2026».</li>
+<li>La <strong>prima colonna</strong> contiene le categorie, ad esempio da «Q1» a «Q4» oppure i mesi.</li>
+<li>Nelle altre celle si trovano i numeri. Scriverli come d'abitudine, in italiano con la virgola (<code>12,5</code>).</li>
+</ul>
+<p>Sotto la tabella è indicato quante categorie e serie ci sono. Le celle senza un numero valido sono rosse e nel grafico restano vuote.</p>
+<table>
+<thead>
+<tr>
+<th>Pulsante</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aggiungi categoria (riga)</strong></td>
+<td>nuova riga alla fine</td>
+</tr>
+<tr>
+<td><strong>Rimuovi le righe selezionate</strong></td>
+<td>elimina le categorie selezionate</td>
+</tr>
+<tr>
+<td><strong>Aggiungi serie (colonna)</strong></td>
+<td>nuova colonna alla fine</td>
+</tr>
+<tr>
+<td><strong>Rimuovi le serie selezionate</strong></td>
+<td>elimina le serie selezionate</td>
+</tr>
+<tr>
+<td><strong>Prendi la tabella dagli appunti (Excel, LibreOffice Calc)</strong></td>
+<td>sostituisce i dati con la tabella copiata</td>
+</tr>
+<tr>
+<td><strong>Importa tabella (CSV, Excel, Calc) …</strong></td>
+<td>legge un file: <code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, <code>.xlsx</code> oppure <code>.ods</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Incollare da Excel o Calc:</strong> nel foglio di calcolo selezionare le celle insieme alle intestazioni, copiarle (<code>Ctrl+C</code>), fare clic nella tabella della finestra di dialogo e premere <code>Ctrl+V</code>. TANGENTA riconosce da sé se la prima riga contiene nomi e la prima colonna categorie. Se durante l'importazione il file non contiene una tabella o un numero, la finestra di dialogo lo segnala.</p>
+<h3 id="aspetto"><a name="aspetto"></a>Aspetto</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Effetto</th>
+<th>Vale per</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Titolo:</strong></td>
+<td>intestazione sopra il grafico; vuoto = senza titolo</td>
+<td>tutti</td>
+</tr>
+<tr>
+<td><strong>Legenda:</strong></td>
+<td><strong>Nessuna</strong>, <strong>In alto</strong>, <strong>A destra</strong> oppure <strong>In basso</strong></td>
+<td>tutti tranne l'avanzamento</td>
+</tr>
+<tr>
+<td><strong>Mostra valori</strong></td>
+<td>scrive il numero su ogni colonna, punto o spicchio</td>
+<td>tutti tranne l'avanzamento</td>
+</tr>
+<tr>
+<td><strong>Griglia</strong></td>
+<td>linee di riferimento ai valori dell'asse, dietro colonne e linee</td>
+<td>colonne, barre, linee, aree</td>
+</tr>
+<tr>
+<td><strong>In pila</strong></td>
+<td>serie una sopra l'altra invece che affiancate</td>
+<td>colonne, barre, aree</td>
+</tr>
+<tr>
+<td><strong>Smussato</strong></td>
+<td>curve arrotondate invece di angoli</td>
+<td>linee, aree</td>
+</tr>
+<tr>
+<td><strong>Mostra punti</strong></td>
+<td>punti in corrispondenza dei valori</td>
+<td>linee</td>
+</tr>
+<tr>
+<td><strong>Unità:</strong></td>
+<td>simbolo dopo i numeri, ad esempio %, CHF, € o kg; vuoto = nessuno</td>
+<td>tutti</td>
+</tr>
+<tr>
+<td><strong>Decimali:</strong></td>
+<td><strong>Automatico</strong> oppure da 0 a 4</td>
+<td>tutti</td>
+</tr>
+<tr>
+<td><strong>Angolo iniziale:</strong></td>
+<td>dove inizia il primo spicchio (da 0 a 359 gradi)</td>
+<td>torta, anello</td>
+</tr>
+<tr>
+<td><strong>Dimensione del foro:</strong></td>
+<td>dimensione del foro in percentuale</td>
+<td>anello, avanzamento ad anello</td>
+</tr>
+<tr>
+<td><strong>Massimo:</strong></td>
+<td>il valore che corrisponde all'anello o alla barra pieni (100 = percentuale)</td>
+<td>avanzamento</td>
+</tr>
+<tr>
+<td><strong>Stile:</strong></td>
+<td><strong>Anello</strong> oppure <strong>Barra</strong></td>
+<td>avanzamento</td>
+</tr>
+</tbody>
+</table>
+<h3 id="colori-e-carattere"><a name="colori-e-carattere"></a>Colori e carattere</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Serie di colori:</strong></td>
+<td><strong>Colori del marchio (CI «…»)</strong> se è collegato un pacchetto CI, <strong>Colori del documento</strong>, <strong>Predefinito</strong>, <strong>Toni del blu</strong>, <strong>Toni caldi</strong>, <strong>Toni del verde</strong>, <strong>Scala di grigi</strong> oppure <strong>Colori personalizzati</strong>. La serie «Predefinito» è scelta in modo che i colori vicini restino distinguibili anche in caso di daltonismo.</td>
+</tr>
+<tr>
+<td><strong>Per serie:</strong> o <strong>Per categoria:</strong></td>
+<td>un pulsante colore per ogni serie, per torta e anello per ogni categoria; un colore proprio imposta la serie di colori su <strong>Colori personalizzati</strong></td>
+</tr>
+<tr>
+<td><strong>Testo:</strong></td>
+<td>colore delle etichette</td>
+</tr>
+<tr>
+<td><strong>Sfondo:</strong></td>
+<td>attivare o disattivare <strong>Area dietro il grafico</strong> e sceglierne il colore</td>
+</tr>
+<tr>
+<td><strong>Dimensione font:</strong></td>
+<td>dimensione delle etichette in punti</td>
+</tr>
+<tr>
+<td><strong>Angoli delle colonne:</strong></td>
+<td>angoli arrotondati in mm (colonne, barre)</td>
+</tr>
+<tr>
+<td><strong>Spessore della linea:</strong></td>
+<td>spessore della linea in mm (linee, aree)</td>
+</tr>
+</tbody>
+</table>
 </body></html>

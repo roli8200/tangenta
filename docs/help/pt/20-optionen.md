@@ -23,6 +23,9 @@ Aqui você define como o TANGENTA inicia, quantas etapas ele pode desfazer e qua
 | **Ao iniciar o TANGENTA:** | **Tela de boas-vindas** e **Nada**: página inicial sem documento (Novo, Abrir, arquivos abertos recentemente); **Novo documento**: um documento vazio; **Novo documento a partir de modelo**: o diálogo de modelos; **Abrir documento**: o diálogo para abrir; **Abrir o último documento editado**: o último arquivo usado, se ele ainda existir | Novo documento |
 | **Mostrar a caixa de diálogo 'Novo documento'** | **Arquivo > Novo** mostra o diálogo "Criar um novo documento" com formato e número de páginas, assim como ao iniciar com "Novo documento"; desativado, um documento A4 com uma página é criado imediatamente | desativado |
 | **Procurar novas versões ao iniciar** | após iniciar, consulta o GitHub sobre a versão mais recente (apenas a lista pública de versões, sem dados sobre você) e avisa se houver uma versão mais nova | ativado |
+| **Perspectiva** (grupo) | | |
+| **Perspectiva ao iniciar:** | **Simples**, **Avançado** ou **Última usada**: em qual perspectiva o TANGENTA inicia. Se um usuário ainda nunca tiver usado nenhuma, com "Última usada" vale o padrão do computador; caso contrário, "Avançado". | Última usada |
+| **Perguntar pela perspectiva ao criar e abrir** | ao criar um documento, ao abrir e com modelos, pergunta se você quer trabalhar em "Simples" ou em "Avançado"; reativa a pergunta depois que você escolheu "Não perguntar novamente" | ativado (a TI pode defini-lo para todos os usuários) |
 | **Níveis de desfazer** (grupo) | | |
 | **Normal:** | quantas etapas **Editar > Desfazer** pode voltar (1–99999) | 150 |
 | **Efeitos de bitmap:** | (ainda sem função) | 2 |
@@ -34,7 +37,7 @@ Aqui você define como o TANGENTA inicia, quantas etapas ele pode desfazer e qua
 | **Executar automaticamente menus pop-up com um único item** | (ainda sem função) | desativado |
 | **Ativar sons** | (ainda sem função) | ativado |
 
-Saiba mais: [A primeira inicialização](01-erste-schritte.md#first-start), [Criar um novo documento](01-erste-schritte.md#dlg-new-document), [Esquema de cores: claro ou escuro](13-anpassen.md#color-scheme).
+Saiba mais: [A primeira inicialização](01-erste-schritte.md#first-start), [Criar um novo documento](01-erste-schritte.md#dlg-new-document), [Duas formas de trabalhar: Simples e Avançado](21-einfach.md#simple-perspectives), [Esquema de cores: claro ou escuro](13-anpassen.md#color-scheme).
 
 ### Exibição {#opt-ws-display}
 
@@ -126,6 +129,7 @@ As guias de alinhamento aparecem ao mover, assim que as bordas ou os centros do 
 | **Usar as margens como guias de alinhamento** | linhas adicionais à distância **Margem:** fora das bordas dos objetos | desativado |
 | **Margem:** | distância dessas linhas de margem às bordas dos objetos (0–100 mm) | 5,0 mm |
 | **Mostrar para:** | **Somente margens**: somente as linhas de margem; **Margens e objeto**: linhas de margem e bordas do objeto | Margens e objeto |
+| **Mostrar espaçamentos iguais** | ao mover e ao redimensionar, mostra espaçamentos iguais em relação aos objetos vizinhos com a sua medida e encaixa neles; ao mover, também no centro da página. Vale independentemente da opção **Guias de alinhamento ativadas**, nas duas perspectivas. | ativado |
 
 Saiba mais: [Ajuste](04-objekte.md#snapping).
 
@@ -246,7 +250,7 @@ A Correção rápida melhora o texto enquanto você digita.
 | **Colocar em maiúscula a primeira letra das frases** | coloca em maiúscula a primeira letra depois do fim de uma frase | desativado |
 | **Corrigir duas maiúsculas iniciais consecutivas** | "TAngenta" vira "Tangenta" | ativado |
 | **Iniciar nomes dos dias com maiúscula** | os dias da semana começam com letra maiúscula | ativado |
-| **Criar hiperlinks automaticamente** | (ainda sem função) | ativado |
+| **Criar hiperlinks automaticamente** | transforma endereços web (`www.…`, `https://…`) e endereços de e-mail em [links](04-objekte.md#links) durante a digitação, assim que vier um espaço ou o fim do parágrafo | ativado |
 | **Idioma:** | **Alemão (Suíça)**, **Alemão (Alemanha)**, **Inglês** ou **Francês**; também determina o dicionário da verificação ortográfica | Alemão (Suíça) |
 | **Trocar aspas retas por aspas tipográficas** | substitui as aspas retas, durante a digitação, pelos caracteres dos quatro campos abaixo | ativado |
 | **Usar aspas retas depois de números** | mantém retas as aspas logo depois de algarismos (sinais de polegada e de minuto) | ativado |

@@ -1,0 +1,466 @@
+# Stichwörter für «Einfach» › Elemente › Symbole (Tabler Icons): Kategorien (@) und die wichtigsten Symbole
+# Spalten: Kennung | de | en | fr | it | es | pt | zh (Wörter mit Komma getrennt; das erste Wort der Sprache der
+# Oberfläche ist der Name im Tooltip). Die englischen Namen und Stichwörter von Tabler gelten zusätzlich.
+@Animals | Tiere | animals | animaux | animali | animales | animais | 动物
+@Arrows | Pfeile, Pfeil, Richtung | arrows, arrow, direction | flèches, flèche, direction | frecce, freccia, direzione | flechas, flecha, dirección | setas, seta, direção | 箭头, 方向
+@Badges | Abzeichen, Rang | badges, rank | insignes | distintivi | insignias | emblemas | 徽章
+@Brand | Marken, Logo, soziale Medien | brands, logo, social media | marques, logo, réseaux sociaux | marchi, logo, social | marcas, logo, redes sociales | marcas, logo, redes sociais | 品牌, 标志, 社交媒体
+@Buildings | Gebäude, Haus | buildings, house | bâtiments, maison | edifici, casa | edificios, casa | edifícios, casa | 建筑, 房子
+@Charts | Diagramme, Statistik | charts, statistics | graphiques, statistiques | grafici, statistiche | gráficos, estadísticas | gráficos, estatísticas | 图表, 统计
+@Communication | Kommunikation, Kontakt, Nachricht | communication, contact, message | communication, contact, message | comunicazione, contatto, messaggio | comunicación, contacto, mensaje | comunicação, contato, mensagem | 通讯, 联系, 消息
+@Computers | Computer, Rechner | computers | ordinateurs | computer | ordenadores | computadores | 电脑
+@Currencies | Währungen, Geld | currencies, money | devises, argent | valute, soldi | monedas, dinero | moedas, dinheiro | 货币, 钱
+@Database | Datenbank, Daten | database, data | base de données, données | database, dati | base de datos, datos | banco de dados, dados | 数据库, 数据
+@Design | Gestaltung, Design | design | conception, design | design | diseño | design | 设计
+@Development | Entwicklung, Programmieren | development, coding | développement, programmation | sviluppo, programmazione | desarrollo, programación | desenvolvimento, programação | 开发, 编程
+@Devices | Geräte | devices | appareils | dispositivi | dispositivos | dispositivos | 设备
+@Document | Dokumente, Datei, Papier | documents, file, paper | documents, fichier, papier | documenti, file, carta | documentos, archivo, papel | documentos, arquivo, papel | 文档, 文件
+@E-commerce | Einkaufen, Laden, Verkauf | shopping, shop, sale | achats, magasin, vente | acquisti, negozio, vendita | compras, tienda, venta | compras, loja, venda | 购物, 商店, 销售
+@Electrical | Elektrisch, Strom | electrical, power | électrique, courant | elettrico, corrente | eléctrico, corriente | elétrico, energia | 电气, 电
+@Food | Essen, Trinken, Lebensmittel | food, drink | nourriture, boisson | cibo, bevande | comida, bebida | comida, bebida | 食物, 饮料
+@Games | Spiele, Spiel | games, game | jeux, jeu | giochi, gioco | juegos, juego | jogos, jogo | 游戏
+@Gender | Geschlecht | gender | genre | genere | género | gênero | 性别
+@Gestures | Gesten, Hand | gestures, hand | gestes, main | gesti, mano | gestos, mano | gestos, mão | 手势, 手
+@Health | Gesundheit, Medizin, Arzt | health, medicine, doctor | santé, médecine, médecin | salute, medicina, medico | salud, medicina, médico | saúde, medicina, médico | 健康, 医疗, 医生
+@Laundry | Wäsche, Pflege | laundry, care | lessive, entretien | bucato, lavaggio | lavandería, colada | lavanderia | 洗衣
+@Letters | Buchstaben | letters | lettres | lettere | letras | letras | 字母
+@Logic | Logik | logic | logique | logica | lógica | lógica | 逻辑
+@Map | Karte, Ort, Reise | map, place, travel | carte, lieu, voyage | mappa, luogo, viaggio | mapa, lugar, viaje | mapa, local, viagem | 地图, 地点, 旅行
+@Math | Mathematik, Rechnen | math, maths | mathématiques, calcul | matematica, calcolo | matemáticas, cálculo | matemática, cálculo | 数学
+@Media | Medien, Musik, Video | media, music, video | médias, musique, vidéo | media, musica, video | medios, música, vídeo | mídia, música, vídeo | 媒体, 音乐, 视频
+@Mood | Stimmung, Gesicht, Gefühl | mood, face, emotion | humeur, visage, émotion | umore, viso, emozione | ánimo, cara, emoción | humor, rosto, emoção | 心情, 表情
+@Nature | Natur, Pflanzen | nature, plants | nature, plantes | natura, piante | naturaleza, plantas | natureza, plantas | 自然, 植物
+@Numbers | Zahlen, Ziffern | numbers, digits | nombres, chiffres | numeri, cifre | números, cifras | números, dígitos | 数字
+@Photography | Fotografie, Foto | photography, photo | photographie, photo | fotografia, foto | fotografía, foto | fotografia, foto | 摄影, 照片
+@Shapes | Formen | shapes | formes | forme | formas | formas | 形状
+@Sport | Sport | sport, sports | sport | sport | deporte | esporte | 运动, 体育
+@Symbols | Zeichen, Symbole | symbols, signs | symboles, signes | simboli, segni | símbolos, signos | símbolos, sinais | 符号
+@System | System, Bedienung | system, interface | système, interface | sistema, interfaccia | sistema, interfaz | sistema, interface | 系统, 界面
+@Text | Text, Schrift | text, typography | texte, typographie | testo, tipografia | texto, tipografía | texto, tipografia | 文本, 文字
+@Vehicles | Fahrzeuge, Verkehr | vehicles, transport, traffic | véhicules, transport | veicoli, trasporti | vehículos, transporte | veículos, transporte | 车辆, 交通
+@Version control | Versionen | version control | gestion de versions | controllo versione | control de versiones | controle de versão | 版本控制
+@Weather | Wetter | weather | météo | meteo, tempo | tiempo, clima | tempo, clima | 天气
+@Zodiac | Sternzeichen, Tierkreis | zodiac, horoscope | zodiaque, horoscope | zodiaco, oroscopo | zodiaco, horóscopo | zodíaco, horóscopo | 星座, 黄道
+@Extensions | Dateiendungen, Dateityp | file extensions, file type | extensions, type de fichier | estensioni, tipo di file | extensiones, tipo de archivo | extensões, tipo de arquivo | 文件扩展名
+
+# Kontakt und Kommunikation
+phone | Telefon, Anruf, Kontakt | phone, call, contact | téléphone, appel | telefono, chiamata | teléfono, llamada | telefone, chamada | 电话, 呼叫
+phone-call | Anruf, Telefon klingelt | phone call, ringing | appel téléphonique | chiamata | llamada | ligação | 来电
+device-mobile | Handy, Smartphone, Mobiltelefon | mobile phone, smartphone, cell phone | portable, smartphone | cellulare, smartphone | móvil, celular | celular, smartphone | 手机
+mail | Mail, E-Mail, Brief | mail, email, letter | courriel, e-mail, lettre | posta, email, lettera | correo, email, carta | e-mail, correio, carta | 邮件, 电子邮件, 信
+mail-opened | Brief offen, Post | open letter, post | lettre ouverte, courrier | lettera aperta, posta | carta abierta, correo | carta aberta, correio | 打开的信
+send | Senden, Abschicken | send | envoyer | inviare | enviar | enviar | 发送
+message | Nachricht, Mitteilung | message | message | messaggio | mensaje | mensagem | 消息
+message-circle | Sprechblase, Chat | speech bubble, chat | bulle, discussion | fumetto, chat | burbuja, chat | balão, conversa | 对话, 聊天
+messages | Nachrichten, Unterhaltung | messages, conversation | messages, conversation | messaggi, conversazione | mensajes, conversación | mensagens, conversa | 消息, 对话
+at | At-Zeichen, Klammeraffe | at sign | arobase | chiocciola | arroba | arroba | 艾特
+address-book | Adressbuch, Kontakte | address book, contacts | carnet d'adresses, contacts | rubrica, contatti | agenda, contactos | agenda, contatos | 通讯录
+id-badge | Ausweis, Namensschild | badge, name tag | badge, porte-nom | badge, cartellino | credencial, gafete | crachá | 胸卡, 工牌
+world | Welt, Erde, international | world, globe, international | monde, terre | mondo, terra | mundo, tierra | mundo, terra | 世界, 地球
+world-www | Webseite, Internet | website, internet, web | site web, internet | sito web, internet | sitio web, internet | site, internet | 网站, 互联网
+link | Link, Verknüpfung | link | lien | collegamento, link | enlace | link, ligação | 链接
+share | Teilen | share | partager | condividere | compartir | compartilhar | 分享
+inbox | Posteingang | inbox | boîte de réception | posta in arrivo | bandeja de entrada | caixa de entrada | 收件箱
+bell | Glocke, Benachrichtigung | bell, notification | cloche, notification | campana, notifica | campana, notificación | sino, notificação | 铃, 通知
+bell-ringing | Glocke läutet, Alarm | bell ringing, alarm | cloche qui sonne | campana che suona | campana sonando | sino tocando | 响铃
+microphone | Mikrofon | microphone | micro, microphone | microfono | micrófono | microfone | 麦克风
+speakerphone | Megafon, Durchsage, Ankündigung | megaphone, announcement | mégaphone, annonce | megafono, annuncio | megáfono, anuncio | megafone, anúncio | 喇叭, 公告
+news | Zeitung, Neuigkeiten | newspaper, news | journal, nouvelles | giornale, notizie | periódico, noticias | jornal, notícias | 报纸, 新闻
+rss | RSS, Feed | rss, feed | flux rss | feed rss | rss | rss | 订阅
+# Ort und Reise
+map-pin | Ort, Standort, Adresse, Stecknadel | location, place, address, pin | lieu, adresse, épingle | luogo, indirizzo, posizione | ubicación, dirección, lugar | local, endereço, localização | 地点, 位置, 地址
+map | Karte, Landkarte, Stadtplan | map | carte, plan | mappa, cartina | mapa, plano | mapa | 地图
+map-2 | Karte mit Ort | map with pin | carte avec lieu | mappa con luogo | mapa con lugar | mapa com local | 带地点的地图
+compass | Kompass, Orientierung | compass | boussole | bussola | brújula | bússola | 指南针
+location | Navigation, Position | navigation, position | navigation, position | navigazione, posizione | navegación, posición | navegação, posição | 导航, 定位
+navigation | Navigation, Richtungspfeil | navigation | navigation | navigazione | navegación | navegação | 导航
+route | Route, Weg | route, path | itinéraire, trajet | percorso | ruta, camino | rota, caminho | 路线
+directions | Wegweiser, Richtungen | signpost, directions | panneau, directions | cartello, indicazioni | señal, direcciones | placa, direções | 路标, 方向
+current-location | Aktueller Standort, Ziel | current location | position actuelle | posizione attuale | ubicación actual | localização atual | 当前位置
+flag | Fahne, Flagge, Ziel | flag, goal | drapeau | bandiera | bandera | bandeira | 旗帜
+gps | GPS, Satellit | gps | gps | gps | gps | gps | 卫星定位
+plane | Flugzeug, Flug, Reise | airplane, flight, travel | avion, vol, voyage | aereo, volo, viaggio | avión, vuelo, viaje | avião, voo, viagem | 飞机, 航班, 旅行
+luggage | Koffer, Gepäck, Ferien | luggage, suitcase, holiday | valise, bagage, vacances | valigia, bagaglio, vacanze | maleta, equipaje, vacaciones | mala, bagagem, férias | 行李, 旅行箱
+beach | Strand, Ferien, Sonnenschirm | beach, holiday | plage, vacances | spiaggia, vacanze | playa, vacaciones | praia, férias | 海滩, 假期
+tent | Zelt, Camping | tent, camping | tente, camping | tenda, campeggio | tienda, campamento | barraca, acampamento | 帐篷, 露营
+campfire | Lagerfeuer, Feuer | campfire, bonfire | feu de camp | falò | fogata | fogueira | 篝火
+mountain | Berg, Gebirge, Wandern | mountain, hiking | montagne, randonnée | montagna, escursione | montaña, senderismo | montanha, caminhada | 山, 远足
+binoculars | Fernglas | binoculars | jumelles | binocolo | prismáticos | binóculos | 望远镜
+backpack | Rucksack | backpack | sac à dos | zaino | mochila | mochila | 背包
+sailboat | Segelboot, Segeln | sailboat, sailing | voilier | barca a vela | velero | veleiro | 帆船
+anchor | Anker, Hafen | anchor, harbour | ancre, port | ancora, porto | ancla, puerto | âncora, porto | 锚, 港口
+# Zeit
+clock | Uhr, Zeit, Uhrzeit | clock, time | horloge, heure | orologio, ora | reloj, hora | relógio, hora | 时钟, 时间
+clock-hour-4 | Uhr vier, Öffnungszeiten | clock, opening hours | heures d'ouverture | orari di apertura | horario de apertura | horário de funcionamento | 营业时间
+alarm | Wecker | alarm clock | réveil | sveglia | despertador | despertador | 闹钟
+hourglass | Sanduhr, Wartezeit | hourglass, wait | sablier, attente | clessidra, attesa | reloj de arena, espera | ampulheta, espera | 沙漏, 等待
+calendar | Kalender, Datum, Termin | calendar, date, appointment | calendrier, date, rendez-vous | calendario, data, appuntamento | calendario, fecha, cita | calendário, data, compromisso | 日历, 日期, 预约
+calendar-event | Veranstaltung, Termin | event, appointment | événement | evento | evento | evento | 活动
+calendar-time | Datum und Uhrzeit | date and time | date et heure | data e ora | fecha y hora | data e hora | 日期时间
+calendar-check | Termin bestätigt, Reservation | confirmed, booking | réservation confirmée | prenotazione confermata | reserva confirmada | reserva confirmada | 已确认
+history | Verlauf, Geschichte | history | historique | cronologia, storia | historial | histórico | 历史
+stopwatch | Stoppuhr | stopwatch | chronomètre | cronometro | cronómetro | cronômetro | 秒表
+# Personen
+user | Person, Benutzer, Mensch | person, user | personne, utilisateur | persona, utente | persona, usuario | pessoa, usuário | 人, 用户
+users | Personen, Gruppe, Team | people, group, team | personnes, groupe, équipe | persone, gruppo, squadra | personas, grupo, equipo | pessoas, grupo, equipe | 人们, 团队
+user-circle | Profil, Konto | profile, account | profil, compte | profilo, account | perfil, cuenta | perfil, conta | 个人资料, 账户
+user-plus | Mitglied werden, Anmeldung | join, sign up | rejoindre, inscription | iscriversi | unirse, registro | inscrever-se | 注册, 加入
+friends | Freunde | friends | amis | amici | amigos | amigos | 朋友
+man | Mann, Herren | man, men | homme | uomo | hombre | homem | 男人
+woman | Frau, Damen | woman, women | femme | donna | mujer | mulher | 女人
+baby-carriage | Kinderwagen, Baby, Geburt | pram, baby, birth | poussette, bébé, naissance | carrozzina, bambino, nascita | cochecito, bebé, nacimiento | carrinho de bebê, bebê, nascimento | 婴儿车, 婴儿
+baby-bottle | Schoppen, Babyflasche | baby bottle | biberon | biberon | biberón | mamadeira | 奶瓶
+accessible | Barrierefrei, Rollstuhl | accessible, wheelchair | accessible, fauteuil roulant | accessibile, sedia a rotelle | accesible, silla de ruedas | acessível, cadeira de rodas | 无障碍
+wheelchair | Rollstuhl | wheelchair | fauteuil roulant | sedia a rotelle | silla de ruedas | cadeira de rodas | 轮椅
+mood-kid | Kind, Kinder | child, kids | enfant | bambino | niño | criança | 儿童
+# Gebäude und Wohnen
+home | Haus, Zuhause, Startseite | house, home | maison, accueil | casa | casa, inicio | casa, início | 房子, 家
+building | Gebäude, Büro, Firma | building, office, company | immeuble, bureau, entreprise | edificio, ufficio, azienda | edificio, oficina, empresa | prédio, escritório, empresa | 建筑, 办公楼, 公司
+building-store | Laden, Geschäft, Shop | store, shop | magasin, boutique | negozio | tienda | loja | 商店
+building-community | Gemeinde, Quartier | community | communauté, quartier | comunità, quartiere | comunidad, barrio | comunidade, bairro | 社区
+building-church | Kirche | church | église | chiesa | iglesia | igreja | 教堂
+building-hospital | Spital, Krankenhaus | hospital | hôpital | ospedale | hospital | hospital | 医院
+building-bank | Bank | bank | banque | banca | banco | banco | 银行
+building-castle | Burg, Schloss | castle | château | castello | castillo | castelo | 城堡
+building-factory | Fabrik, Industrie | factory, industry | usine, industrie | fabbrica, industria | fábrica, industria | fábrica, indústria | 工厂
+building-skyscraper | Hochhaus, Stadt | skyscraper, city | gratte-ciel, ville | grattacielo, città | rascacielos, ciudad | arranha-céu, cidade | 摩天楼, 城市
+building-warehouse | Lager, Lagerhalle | warehouse | entrepôt | magazzino | almacén | armazém | 仓库
+school | Schule, Abschluss, Bildung | school, graduation, education | école, diplôme, éducation | scuola, laurea, istruzione | escuela, graduación, educación | escola, formatura, educação | 学校, 毕业, 教育
+door | Tür, Eingang | door, entrance | porte, entrée | porta, ingresso | puerta, entrada | porta, entrada | 门, 入口
+bed | Bett, Übernachtung, Hotel | bed, hotel | lit, hôtel | letto, hotel | cama, hotel | cama, hotel | 床, 酒店
+armchair | Sessel, Möbel | armchair, furniture | fauteuil, meubles | poltrona, mobili | sillón, muebles | poltrona, móveis | 扶手椅, 家具
+sofa | Sofa, Couch | sofa, couch | canapé | divano | sofá | sofá | 沙发
+lamp | Lampe | lamp | lampe | lampada | lámpara | luminária | 灯
+bath | Bad, Badewanne | bath, bathtub | bain, baignoire | bagno, vasca | baño, bañera | banho, banheira | 浴缸
+key | Schlüssel | key | clé | chiave | llave | chave | 钥匙
+lock | Schloss, gesperrt, sicher | lock, secure | cadenas, verrouillé | lucchetto, bloccato | candado, bloqueado | cadeado, bloqueado | 锁
+lock-open | Offen, entsperrt | unlocked, open | déverrouillé | sbloccato | desbloqueado | desbloqueado | 解锁
+# Verkehr
+car | Auto, Wagen | car | voiture | auto, macchina | coche, carro | carro | 汽车
+car-suv | Geländewagen | suv | 4x4, suv | suv | todoterreno | suv | 越野车
+bus | Bus | bus | bus | autobus | autobús | ônibus | 公共汽车
+bus-stop | Bushaltestelle | bus stop | arrêt de bus | fermata dell'autobus | parada de autobús | ponto de ônibus | 公交车站
+bike | Velo, Fahrrad | bicycle, bike | vélo | bicicletta | bicicleta | bicicleta | 自行车
+train | Zug, Bahn | train, railway | train | treno | tren | trem | 火车
+ship | Schiff | ship | navire, bateau | nave | barco | navio | 船
+truck | Lastwagen | truck, lorry | camion | camion | camión | caminhão | 卡车
+truck-delivery | Lieferung, Versand | delivery, shipping | livraison | consegna | entrega, envío | entrega | 送货
+motorbike | Motorrad | motorbike | moto | moto | moto | moto | 摩托车
+scooter | Roller, Trottinett | scooter | trottinette | monopattino | patinete | patinete | 滑板车
+walk | Gehen, zu Fuss | walk, pedestrian | marcher, piéton | camminare, pedone | caminar, peatón | caminhar, pedestre | 步行
+parking | Parkplatz | parking | parking | parcheggio | aparcamiento | estacionamento | 停车场
+gas-station | Tankstelle | gas station, petrol | station-service | distributore | gasolinera | posto de gasolina | 加油站
+helicopter | Helikopter | helicopter | hélicoptère | elicottero | helicóptero | helicóptero | 直升机
+rocket | Rakete, Start | rocket, launch | fusée, lancement | razzo, lancio | cohete, lanzamiento | foguete, lançamento | 火箭, 发射
+ambulance | Ambulanz, Krankenwagen | ambulance | ambulance | ambulanza | ambulancia | ambulância | 救护车
+firetruck | Feuerwehr | fire truck | camion de pompiers | autopompa, pompieri | camión de bomberos | caminhão de bombeiros | 消防车
+tractor | Traktor, Landwirtschaft | tractor, farming | tracteur, agriculture | trattore, agricoltura | tractor, agricultura | trator, agricultura | 拖拉机
+road | Strasse | road | route | strada | carretera | estrada | 道路
+traffic-lights | Ampel | traffic lights | feu de circulation | semaforo | semáforo | semáforo | 红绿灯
+# Einkaufen und Geld
+shopping-cart | Einkaufswagen, Einkaufen | shopping cart | caddie, panier | carrello | carrito | carrinho | 购物车
+shopping-bag | Einkaufstasche, Tasche | shopping bag | sac de courses | borsa della spesa | bolsa de compras | sacola de compras | 购物袋
+basket | Korb, Warenkorb | basket | panier | cestino | cesta | cesta | 篮子
+tag | Etikett, Preisschild | tag, price tag | étiquette, prix | etichetta, prezzo | etiqueta, precio | etiqueta, preço | 标签, 价签
+tags | Etiketten | tags | étiquettes | etichette | etiquetas | etiquetas | 标签
+receipt | Quittung, Beleg, Rechnung | receipt, bill | reçu, facture | ricevuta, scontrino | recibo, factura | recibo, nota | 收据
+credit-card | Kreditkarte, Karte zahlen | credit card, payment | carte de crédit, paiement | carta di credito, pagamento | tarjeta de crédito, pago | cartão de crédito, pagamento | 信用卡, 支付
+cash | Bargeld, Geld | cash, money | espèces, argent | contanti, soldi | efectivo, dinero | dinheiro | 现金, 钱
+coin | Münze | coin | pièce | moneta | moneda | moeda | 硬币
+coins | Münzen, Kleingeld | coins | pièces | monete | monedas | moedas | 硬币
+currency-euro | Euro | euro | euro | euro | euro | euro | 欧元
+currency-dollar | Dollar | dollar | dollar | dollaro | dólar | dólar | 美元
+currency-frank | Franken | franc | franc | franco | franco | franco | 法郎
+discount | Rabatt, Prozent | discount, percent | remise, rabais | sconto | descuento | desconto | 折扣
+percentage | Prozent | percent | pourcentage | percentuale | porcentaje | porcentagem | 百分比
+gift | Geschenk | gift, present | cadeau | regalo | regalo | presente | 礼物
+gift-card | Gutschein, Geschenkkarte | voucher, gift card | bon, carte cadeau | buono, carta regalo | vale, tarjeta regalo | vale, cartão presente | 礼品卡, 代金券
+package | Paket | package, parcel | colis | pacco | paquete | pacote | 包裹
+box | Schachtel, Kiste | box | boîte | scatola | caja | caixa | 盒子
+barcode | Strichcode | barcode | code-barres | codice a barre | código de barras | código de barras | 条形码
+qrcode | QR-Code | qr code | code qr | codice qr | código qr | código qr | 二维码
+wallet | Portemonnaie, Geldbörse | wallet | portefeuille | portafoglio | cartera | carteira | 钱包
+pig-money | Sparschwein, Sparen | piggy bank, savings | tirelire, épargne | salvadanaio, risparmio | hucha, ahorro | cofrinho, poupança | 存钱罐, 储蓄
+report-money | Finanzen, Bericht | finance report | rapport financier | rapporto finanziario | informe financiero | relatório financeiro | 财务报告
+# Essen und Trinken
+coffee | Kaffee, Café | coffee, cafe | café | caffè | café | café | 咖啡
+cup | Tasse, Tee | cup, tea | tasse, thé | tazza, tè | taza, té | xícara, chá | 杯子, 茶
+mug | Becher | mug | mug | tazza | taza | caneca | 马克杯
+beer | Bier | beer | bière | birra | cerveza | cerveja | 啤酒
+glass-full | Weinglas, Wein | wine glass, wine | verre à vin, vin | bicchiere di vino, vino | copa de vino, vino | taça de vinho, vinho | 酒杯, 葡萄酒
+glass-champagne | Champagner, Anstossen | champagne, toast | champagne, trinquer | champagne, brindisi | champán, brindis | champanhe, brinde | 香槟
+glass-cocktail | Cocktail, Bar | cocktail, bar | cocktail, bar | cocktail, bar | cóctel, bar | coquetel, bar | 鸡尾酒
+bottle | Flasche | bottle | bouteille | bottiglia | botella | garrafa | 瓶子
+pizza | Pizza | pizza | pizza | pizza | pizza | pizza | 比萨
+burger | Burger, Hamburger | burger | hamburger | hamburger | hamburguesa | hambúrguer | 汉堡
+cake | Kuchen, Torte, Geburtstag | cake, birthday | gâteau, anniversaire | torta, compleanno | pastel, cumpleaños | bolo, aniversário | 蛋糕, 生日
+cookie | Keks, Guetzli | cookie, biscuit | biscuit | biscotto | galleta | biscoito | 饼干
+ice-cream | Glace, Eis | ice cream | glace | gelato | helado | sorvete | 冰淇淋
+apple | Apfel, Obst | apple, fruit | pomme, fruit | mela, frutta | manzana, fruta | maçã, fruta | 苹果, 水果
+carrot | Rüebli, Karotte, Gemüse | carrot, vegetable | carotte, légume | carota, verdura | zanahoria, verdura | cenoura, legume | 胡萝卜, 蔬菜
+salad | Salat | salad | salade | insalata | ensalada | salada | 沙拉
+soup | Suppe | soup | soupe | zuppa | sopa | sopa | 汤
+tools-kitchen | Besteck, Restaurant | cutlery, restaurant | couverts, restaurant | posate, ristorante | cubiertos, restaurante | talheres, restaurante | 餐具, 餐厅
+tools-kitchen-2 | Messer und Gabel, Essen | knife and fork, dining | couteau et fourchette | coltello e forchetta | cuchillo y tenedor | faca e garfo | 刀叉
+chef-hat | Kochmütze, Koch | chef hat, chef | toque, chef | cappello da cuoco | gorro de chef | chapéu de chef | 厨师帽
+egg | Ei, Ostern | egg, easter | œuf, pâques | uovo, pasqua | huevo, pascua | ovo, páscoa | 鸡蛋, 复活节
+fish | Fisch | fish | poisson | pesce | pez, pescado | peixe | 鱼
+meat | Fleisch | meat | viande | carne | carne | carne | 肉
+bread | Brot, Bäckerei | bread, bakery | pain, boulangerie | pane, panetteria | pan, panadería | pão, padaria | 面包
+baguette | Baguette | baguette | baguette | baguette | baguette | baguete | 法棍
+cheese | Käse | cheese | fromage | formaggio | queso | queijo | 奶酪
+lemon | Zitrone | lemon | citron | limone | limón | limão | 柠檬
+cherry | Kirsche | cherry | cerise | ciliegia | cereza | cereja | 樱桃
+avocado | Avocado | avocado | avocat | avocado | aguacate | abacate | 牛油果
+candy | Bonbon, Süssigkeit | candy, sweets | bonbon | caramella | caramelo | bala, doce | 糖果
+pepper | Peperoni, Paprika | pepper | poivron | peperone | pimiento | pimentão | 辣椒
+milk | Milch | milk | lait | latte | leche | leite | 牛奶
+# Natur und Wetter
+sun | Sonne, Sommer | sun, summer | soleil, été | sole, estate | sol, verano | sol, verão | 太阳, 夏天
+moon | Mond, Nacht | moon, night | lune, nuit | luna, notte | luna, noche | lua, noite | 月亮, 夜晚
+star | Stern, Favorit | star, favourite | étoile, favori | stella, preferito | estrella, favorito | estrela, favorito | 星星, 收藏
+cloud | Wolke | cloud | nuage | nuvola | nube | nuvem | 云
+cloud-rain | Regen | rain | pluie | pioggia | lluvia | chuva | 雨
+snowflake | Schneeflocke, Winter, Schnee | snowflake, winter, snow | flocon, hiver, neige | fiocco di neve, inverno | copo de nieve, invierno | floco de neve, inverno | 雪花, 冬天, 雪
+umbrella | Schirm, Regenschirm | umbrella | parapluie | ombrello | paraguas | guarda-chuva | 雨伞
+leaf | Blatt, Herbst, Bio | leaf, autumn, organic | feuille, automne, bio | foglia, autunno, bio | hoja, otoño, ecológico | folha, outono, orgânico | 叶子, 秋天
+leaf-2 | Blatt, Natur | leaf, nature | feuille | foglia | hoja | folha | 叶子
+tree | Baum | tree | arbre | albero | árbol | árvore | 树
+trees | Bäume, Wald | trees, forest | arbres, forêt | alberi, bosco | árboles, bosque | árvores, floresta | 树林, 森林
+christmas-tree | Weihnachtsbaum, Weihnachten | christmas tree, christmas | sapin de noël, noël | albero di natale, natale | árbol de navidad, navidad | árvore de natal, natal | 圣诞树, 圣诞节
+flower | Blume, Blüte, Frühling | flower, blossom, spring | fleur, printemps | fiore, primavera | flor, primavera | flor, primavera | 花, 春天
+plant | Pflanze, Topfpflanze | plant | plante | pianta | planta | planta | 植物
+plant-2 | Pflanze, Garten | plant, garden | plante, jardin | pianta, giardino | planta, jardín | planta, jardim | 植物, 花园
+seedling | Keimling, Wachstum, nachhaltig | seedling, growth, sustainable | pousse, croissance, durable | germoglio, crescita, sostenibile | brote, crecimiento, sostenible | broto, crescimento, sustentável | 幼苗, 成长, 可持续
+clover | Kleeblatt, Glück | clover, luck | trèfle, chance | quadrifoglio, fortuna | trébol, suerte | trevo, sorte | 四叶草, 幸运
+cactus | Kaktus | cactus | cactus | cactus | cactus | cacto | 仙人掌
+droplet | Tropfen, Wasser | drop, water | goutte, eau | goccia, acqua | gota, agua | gota, água | 水滴, 水
+flame | Flamme, Feuer, heiss | flame, fire, hot | flamme, feu | fiamma, fuoco | llama, fuego | chama, fogo | 火焰, 火
+bolt | Blitz, Energie, schnell | lightning, energy, fast | éclair, énergie | fulmine, energia | rayo, energía | raio, energia | 闪电, 能量
+rainbow | Regenbogen | rainbow | arc-en-ciel | arcobaleno | arcoíris | arco-íris | 彩虹
+sunset | Sonnenuntergang | sunset | coucher de soleil | tramonto | atardecer | pôr do sol | 日落
+temperature | Temperatur, Thermometer | temperature, thermometer | température, thermomètre | temperatura, termometro | temperatura, termómetro | temperatura, termômetro | 温度
+wind | Wind | wind | vent | vento | viento | vento | 风
+butterfly | Schmetterling | butterfly | papillon | farfalla | mariposa | borboleta | 蝴蝶
+paw | Pfote, Haustier | paw, pet | patte, animal | zampa, animale | pata, mascota | pata, animal de estimação | 爪子, 宠物
+dog | Hund | dog | chien | cane | perro | cachorro | 狗
+cat | Katze | cat | chat | gatto | gato | gato | 猫
+bug | Käfer, Insekt | bug, insect | insecte | insetto | insecto | inseto | 虫子
+feather | Feder | feather | plume | piuma | pluma | pena | 羽毛
+horse | Pferd | horse | cheval | cavallo | caballo | cavalo | 马
+bone | Knochen | bone | os | osso | hueso | osso | 骨头
+fish-hook | Angelhaken, Fischen | fish hook, fishing | hameçon, pêche | amo, pesca | anzuelo, pesca | anzol, pesca | 鱼钩, 钓鱼
+mushroom | Pilz | mushroom | champignon | fungo | seta, hongo | cogumelo | 蘑菇
+pumpkin-scary | Kürbis, Halloween | pumpkin, halloween | citrouille, halloween | zucca, halloween | calabaza, halloween | abóbora, halloween | 南瓜, 万圣节
+# Gesundheit und Sport
+heart | Herz, Liebe | heart, love | cœur, amour | cuore, amore | corazón, amor | coração, amor | 心, 爱
+heartbeat | Herzschlag, Puls | heartbeat, pulse | battement de cœur, pouls | battito, polso | latido, pulso | batimento, pulso | 心跳
+first-aid-kit | Erste Hilfe | first aid | premiers secours | pronto soccorso | primeros auxilios | primeiros socorros | 急救
+pill | Tablette, Medikament | pill, medicine | pilule, médicament | pillola, medicina | pastilla, medicamento | comprimido, remédio | 药片, 药
+stethoscope | Stethoskop, Arzt | stethoscope, doctor | stéthoscope, médecin | stetoscopio, medico | estetoscopio, médico | estetoscópio, médico | 听诊器, 医生
+vaccine | Impfung, Spritze | vaccine, syringe | vaccin, seringue | vaccino, siringa | vacuna, jeringa | vacina, seringa | 疫苗, 注射器
+dental | Zahn, Zahnarzt | tooth, dentist | dent, dentiste | dente, dentista | diente, dentista | dente, dentista | 牙齿, 牙医
+eyeglass | Brille, Optiker | glasses, optician | lunettes, opticien | occhiali, ottico | gafas, óptica | óculos, ótica | 眼镜
+ball-football | Fussball | football, soccer | football | calcio, pallone | fútbol | futebol | 足球
+ball-basketball | Basketball | basketball | basket-ball | pallacanestro | baloncesto | basquete | 篮球
+ball-tennis | Tennis | tennis | tennis | tennis | tenis | tênis | 网球
+ball-volleyball | Volleyball | volleyball | volley-ball | pallavolo | voleibol | vôlei | 排球
+ball-american-football | American Football, Rugby | american football, rugby | football américain, rugby | football americano, rugby | fútbol americano, rugby | futebol americano, rúgbi | 橄榄球
+golf | Golf | golf | golf | golf | golf | golfe | 高尔夫
+swimming | Schwimmen | swimming | natation | nuoto | natación | natação | 游泳
+run | Laufen, Joggen | running, jogging | course | corsa | correr | corrida | 跑步
+yoga | Yoga | yoga | yoga | yoga | yoga | ioga | 瑜伽
+barbell | Hantel, Fitness | barbell, fitness | haltère, fitness | bilanciere, fitness | pesa, gimnasio | haltere, academia | 杠铃, 健身
+trophy | Pokal, Sieg | trophy, winner | trophée, victoire | trofeo, vittoria | trofeo, victoria | troféu, vitória | 奖杯, 胜利
+medal | Medaille | medal | médaille | medaglia | medalla | medalha | 奖牌
+award | Auszeichnung, Preis | award, prize | récompense, prix | premio | premio | prêmio | 奖励
+target | Ziel, Zielscheibe | target, goal | cible, objectif | bersaglio, obiettivo | diana, objetivo | alvo, objetivo | 目标
+chess | Schach | chess | échecs | scacchi | ajedrez | xadrez | 国际象棋
+dice | Würfel, Spiel | dice, game | dé, jeu | dado, gioco | dado, juego | dado, jogo | 骰子, 游戏
+cards | Spielkarten | playing cards | cartes à jouer | carte da gioco | naipes | cartas de baralho | 扑克牌
+puzzle | Puzzle, Teil | puzzle, piece | puzzle, pièce | puzzle, pezzo | rompecabezas, pieza | quebra-cabeça, peça | 拼图
+# Medien, Feste, Kultur
+music | Musik, Note | music, note | musique, note | musica, nota | música, nota | música, nota | 音乐, 音符
+headphones | Kopfhörer | headphones | casque | cuffie | auriculares | fones de ouvido | 耳机
+player-play | Abspielen, Start | play | lecture | riproduci | reproducir | reproduzir | 播放
+player-pause | Pause | pause | pause | pausa | pausa | pausa | 暂停
+video | Video, Film | video | vidéo | video | vídeo | vídeo | 视频
+movie | Kino, Film | cinema, movie, film | cinéma, film | cinema, film | cine, película | cinema, filme | 电影
+camera | Kamera, Fotoapparat | camera | appareil photo | fotocamera | cámara | câmera | 相机
+photo | Foto, Bild | photo, picture | photo, image | foto, immagine | foto, imagen | foto, imagem | 照片, 图片
+microphone-2 | Mikrofon, Gesang, Karaoke | microphone, singing, karaoke | micro, chant | microfono, canto | micrófono, canto | microfone, canto | 麦克风, 唱歌
+vinyl | Schallplatte | vinyl record | disque vinyle | disco in vinile | disco de vinilo | disco de vinil | 黑胶唱片
+piano | Klavier | piano | piano | pianoforte | piano | piano | 钢琴
+guitar-pick | Gitarre, Plektrum | guitar pick | médiator | plettro | púa | palheta | 拨片
+ticket | Ticket, Eintritt, Billett | ticket, admission | billet, entrée | biglietto, ingresso | entrada, boleto | ingresso, bilhete | 门票, 票
+device-tv | Fernseher, TV | television, tv | télévision | televisione | televisión | televisão | 电视
+confetti | Konfetti, Party, Fest | confetti, party | confettis, fête | coriandoli, festa | confeti, fiesta | confete, festa | 彩纸, 派对
+balloon | Ballon, Fest | balloon, party | ballon, fête | palloncino, festa | globo, fiesta | balão, festa | 气球
+mask | Maske, Fasnacht | mask, carnival | masque, carnaval | maschera, carnevale | máscara, carnaval | máscara, carnaval | 面具, 狂欢节
+palette | Farbpalette, Malen, Kunst | palette, painting, art | palette, peinture, art | tavolozza, pittura, arte | paleta, pintura, arte | paleta, pintura, arte | 调色板, 绘画, 艺术
+brush | Pinsel | brush | pinceau | pennello | pincel | pincel | 画笔
+pencil | Bleistift, Schreiben | pencil, write | crayon, écrire | matita, scrivere | lápiz, escribir | lápis, escrever | 铅笔, 写
+ballpen | Kugelschreiber | pen | stylo | penna | bolígrafo | caneta | 圆珠笔
+book | Buch, Lesen | book, reading | livre, lecture | libro, lettura | libro, lectura | livro, leitura | 书, 阅读
+books | Bücher, Bibliothek | books, library | livres, bibliothèque | libri, biblioteca | libros, biblioteca | livros, biblioteca | 书籍, 图书馆
+notebook | Notizbuch, Heft | notebook | carnet, cahier | quaderno | cuaderno | caderno | 笔记本
+certificate | Zertifikat, Urkunde, Diplom | certificate, diploma | certificat, diplôme | certificato, diploma | certificado, diploma | certificado, diploma | 证书, 文凭
+microscope | Mikroskop, Labor | microscope, lab | microscope, laboratoire | microscopio, laboratorio | microscopio, laboratorio | microscópio, laboratório | 显微镜, 实验室
+flask | Labor, Chemie | flask, chemistry | flacon, chimie | provetta, chimica | matraz, química | frasco, química | 烧瓶, 化学
+atom | Atom, Physik, Wissenschaft | atom, physics, science | atome, physique, science | atomo, fisica, scienza | átomo, física, ciencia | átomo, física, ciência | 原子, 物理, 科学
+globe | Globus | globe | globe | mappamondo | globo terráqueo | globo | 地球仪
+abc | ABC, Alphabet, Lesen lernen | abc, alphabet | abc, alphabet | abc, alfabeto | abc, alfabeto | abc, alfabeto | 字母表
+math | Mathe, Rechnen | maths, calculation | maths, calcul | matematica | matemáticas | matemática | 数学
+# Bedienung und Zeichen
+check | Haken, erledigt, richtig | check, done, correct | coche, fait, correct | spunta, fatto, giusto | marca, hecho, correcto | marca, feito, correto | 勾, 完成, 正确
+x | Kreuz, schliessen, falsch | cross, close, wrong | croix, fermer, faux | croce, chiudi, sbagliato | cruz, cerrar, incorrecto | cruz, fechar, errado | 叉, 关闭, 错误
+plus | Plus, hinzufügen | plus, add | plus, ajouter | più, aggiungere | más, añadir | mais, adicionar | 加, 添加
+minus | Minus | minus | moins | meno | menos | menos | 减
+search | Suche, Lupe | search, magnifier | recherche, loupe | cerca, lente | buscar, lupa | pesquisa, lupa | 搜索, 放大镜
+settings | Einstellungen, Zahnrad | settings, gear | réglages, engrenage | impostazioni, ingranaggio | ajustes, engranaje | configurações, engrenagem | 设置, 齿轮
+info-circle | Info, Information | info, information | info, information | info, informazione | info, información | info, informação | 信息
+alert-triangle | Warnung, Achtung | warning, caution | avertissement, attention | avviso, attenzione | advertencia, atención | aviso, atenção | 警告, 注意
+alert-circle | Hinweis, Ausrufezeichen | alert, exclamation | alerte | allerta | alerta | alerta | 提醒
+help | Hilfe, Frage | help, question | aide, question | aiuto, domanda | ayuda, pregunta | ajuda, pergunta | 帮助, 问题
+question-mark | Fragezeichen | question mark | point d'interrogation | punto interrogativo | signo de interrogación | ponto de interrogação | 问号
+eye | Auge, ansehen | eye, view | œil, voir | occhio, vedere | ojo, ver | olho, ver | 眼睛, 查看
+trash | Abfall, Papierkorb, löschen | trash, bin, delete | poubelle, supprimer | cestino, eliminare | papelera, borrar | lixeira, excluir | 垃圾桶, 删除
+edit | Bearbeiten, Stift | edit | modifier | modifica | editar | editar | 编辑
+download | Herunterladen | download | télécharger | scaricare | descargar | baixar | 下载
+upload | Hochladen | upload | téléverser | caricare | subir | enviar | 上传
+refresh | Aktualisieren, Wiederholen | refresh, repeat | actualiser | aggiorna | actualizar | atualizar | 刷新
+filter | Filter, Trichter | filter, funnel | filtre, entonnoir | filtro, imbuto | filtro, embudo | filtro, funil | 过滤
+list | Liste, Aufzählung | list | liste | elenco | lista | lista | 列表
+list-check | Checkliste, Aufgaben | checklist, tasks | liste de contrôle, tâches | lista di controllo, compiti | lista de verificación, tareas | lista de verificação, tarefas | 清单, 任务
+checkbox | Kontrollkästchen, abhaken | checkbox | case à cocher | casella di controllo | casilla | caixa de seleção | 复选框
+circle-check | Erledigt, OK, bestätigt | ok, confirmed | validé, ok | confermato, ok | confirmado, ok | confirmado, ok | 已确认, 好
+circle-x | Abgelehnt, Fehler | rejected, error | refusé, erreur | rifiutato, errore | rechazado, error | rejeitado, erro | 拒绝, 错误
+power | Ein, Aus, Einschalten | power, on off | marche, arrêt | accensione | encendido | ligar | 电源
+wifi | WLAN, Wifi, Internet | wifi, wireless | wifi, sans fil | wifi, senza fili | wifi, inalámbrico | wi-fi, sem fio | 无线网络
+bluetooth | Bluetooth | bluetooth | bluetooth | bluetooth | bluetooth | bluetooth | 蓝牙
+battery | Batterie, Akku | battery | batterie | batteria | batería | bateria | 电池
+printer | Drucker, Drucken | printer, print | imprimante, imprimer | stampante, stampare | impresora, imprimir | impressora, imprimir | 打印机, 打印
+device-laptop | Laptop, Notebook | laptop | ordinateur portable | portatile | portátil | notebook, laptop | 笔记本电脑
+device-desktop | Bildschirm, Computer | monitor, computer | écran, ordinateur | schermo, computer | pantalla, ordenador | monitor, computador | 显示器, 电脑
+keyboard | Tastatur | keyboard | clavier | tastiera | teclado | teclado | 键盘
+mouse | Maus (Computer) | mouse | souris | mouse | ratón | mouse | 鼠标
+cloud-upload | Cloud, Hochladen | cloud upload | nuage, téléverser | cloud, caricare | nube, subir | nuvem, enviar | 云上传
+cloud-download | Cloud, Herunterladen | cloud download | nuage, télécharger | cloud, scaricare | nube, descargar | nuvem, baixar | 云下载
+database | Datenbank | database | base de données | database | base de datos | banco de dados | 数据库
+server | Server | server | serveur | server | servidor | servidor | 服务器
+code | Code, Programmieren | code, programming | code, programmation | codice, programmazione | código, programación | código, programação | 代码, 编程
+terminal | Terminal, Konsole | terminal, console | terminal, console | terminale, console | terminal, consola | terminal, console | 终端
+bulb | Glühbirne, Idee, Tipp | light bulb, idea, tip | ampoule, idée, astuce | lampadina, idea, consiglio | bombilla, idea, consejo | lâmpada, ideia, dica | 灯泡, 想法, 提示
+tool | Werkzeug, Schraubenschlüssel | tool, wrench | outil, clé | strumento, chiave | herramienta, llave | ferramenta, chave | 工具, 扳手
+tools | Werkzeuge, Handwerk | tools, crafts | outils, artisanat | attrezzi, artigianato | herramientas, oficio | ferramentas, artesanato | 工具, 手艺
+hammer | Hammer | hammer | marteau | martello | martillo | martelo | 锤子
+ruler | Lineal, Massstab | ruler, measure | règle, mesure | righello, misura | regla, medida | régua, medida | 尺子, 测量
+scissors | Schere, Schneiden | scissors, cut | ciseaux, couper | forbici, tagliare | tijeras, cortar | tesoura, cortar | 剪刀, 剪
+paperclip | Büroklammer, Anhang | paper clip, attachment | trombone, pièce jointe | graffetta, allegato | clip, adjunto | clipe, anexo | 回形针, 附件
+pin | Pinnnadel, Reissnagel | pin, pushpin | punaise, épingle | puntina | chincheta | alfinete, tachinha | 图钉
+bookmark | Lesezeichen, Merken | bookmark | marque-page, favori | segnalibro | marcador | marcador | 书签
+thumb-up | Daumen hoch, gefällt mir | thumbs up, like | pouce levé, j'aime | pollice su, mi piace | pulgar arriba, me gusta | polegar para cima, curtir | 点赞, 喜欢
+thumb-down | Daumen runter | thumbs down, dislike | pouce baissé | pollice giù | pulgar abajo | polegar para baixo | 不喜欢
+hand-stop | Hand, Stopp | hand, stop | main, stop | mano, stop | mano, alto | mão, pare | 手, 停止
+hand-click | Klicken, Finger | click, finger | clic, doigt | clic, dito | clic, dedo | clique, dedo | 点击, 手指
+mood-smile | Lächeln, freundlich | smile, friendly | sourire | sorriso | sonrisa | sorriso | 微笑
+mood-happy | Fröhlich, glücklich | happy | heureux, joyeux | felice | feliz | feliz | 快乐
+mood-sad | Traurig | sad | triste | triste | triste | triste | 难过
+mood-heart | Verliebt, Liebe | in love | amoureux | innamorato | enamorado | apaixonado | 爱心表情
+mood-wink | Zwinkern | wink | clin d'œil | occhiolino | guiño | piscadela | 眨眼
+sparkles | Funkeln, neu, glänzend | sparkles, new, shiny | étincelles, nouveau | scintillii, nuovo | destellos, nuevo | brilhos, novo | 闪光, 新
+crown | Krone, König, Premium | crown, king, premium | couronne, roi | corona, re | corona, rey | coroa, rei | 皇冠, 国王
+diamond | Diamant, Edelstein, Schmuck | diamond, gem, jewellery | diamant, bijou | diamante, gioiello | diamante, joya | diamante, joia | 钻石, 珠宝
+shield | Schild, Schutz | shield, protection | bouclier, protection | scudo, protezione | escudo, protección | escudo, proteção | 盾牌, 保护
+shield-check | Sicher, geschützt, geprüft | safe, protected, verified | sécurisé, vérifié | sicuro, verificato | seguro, verificado | seguro, verificado | 安全, 已验证
+fingerprint | Fingerabdruck | fingerprint | empreinte digitale | impronta digitale | huella dactilar | impressão digital | 指纹
+# Pfeile
+arrow-right | Pfeil rechts, weiter | arrow right, next | flèche droite, suivant | freccia destra, avanti | flecha derecha, siguiente | seta direita, próximo | 右箭头, 下一个
+arrow-left | Pfeil links, zurück | arrow left, back | flèche gauche, retour | freccia sinistra, indietro | flecha izquierda, atrás | seta esquerda, voltar | 左箭头, 返回
+arrow-up | Pfeil hoch, nach oben | arrow up | flèche haut | freccia su | flecha arriba | seta para cima | 上箭头
+arrow-down | Pfeil runter, nach unten | arrow down | flèche bas | freccia giù | flecha abajo | seta para baixo | 下箭头
+arrow-up-right | Pfeil schräg, Wachstum | arrow up right, growth | flèche diagonale, croissance | freccia diagonale, crescita | flecha diagonal, crecimiento | seta diagonal, crescimento | 右上箭头, 增长
+arrow-back-up | Rückgängig, zurück | undo, back | annuler, retour | annulla, indietro | deshacer, atrás | desfazer, voltar | 撤销, 返回
+arrows-exchange | Austausch, Tausch | exchange, swap | échange | scambio | intercambio | troca | 交换
+chevron-right | Winkel rechts | chevron right | chevron droit | chevron destra | chevrón derecha | divisa direita | 右尖括号
+chevron-left | Winkel links | chevron left | chevron gauche | chevron sinistra | chevrón izquierda | divisa esquerda | 左尖括号
+chevron-down | Winkel unten | chevron down | chevron bas | chevron giù | chevrón abajo | divisa para baixo | 下尖括号
+chevron-up | Winkel oben | chevron up | chevron haut | chevron su | chevrón arriba | divisa para cima | 上尖括号
+arrow-big-right | Dicker Pfeil | big arrow | grosse flèche | freccia grande | flecha grande | seta grande | 大箭头
+arrow-narrow-right | Schmaler Pfeil | narrow arrow | flèche fine | freccia sottile | flecha estrecha | seta estreita | 细箭头
+arrow-curve-right | Gebogener Pfeil | curved arrow | flèche courbée | freccia curva | flecha curva | seta curva | 弯箭头
+corner-down-right | Pfeil um die Ecke | corner arrow | flèche d'angle | freccia ad angolo | flecha de esquina | seta de canto | 拐角箭头
+rotate | Drehen | rotate | tourner | ruotare | girar | girar | 旋转
+arrows-maximize | Vergrössern, Vollbild | maximize, fullscreen | agrandir, plein écran | ingrandire, schermo intero | maximizar, pantalla completa | maximizar, tela cheia | 最大化, 全屏
+# Dokumente und Büro
+file | Datei, Dokument | file, document | fichier, document | file, documento | archivo, documento | arquivo, documento | 文件, 文档
+file-text | Textdokument, Brief | text document, letter | document texte, lettre | documento di testo, lettera | documento de texto, carta | documento de texto, carta | 文本文档
+file-invoice | Rechnung, Faktura | invoice, bill | facture | fattura | factura | fatura | 发票
+files | Dateien, Akten | files | fichiers | file, documenti | archivos | arquivos | 文件
+folder | Ordner, Mappe | folder | dossier | cartella | carpeta | pasta | 文件夹
+clipboard | Klemmbrett, Notizen | clipboard | presse-papiers | appunti | portapapeles | prancheta | 剪贴板
+clipboard-check | Checkliste, erledigt | checklist, done | liste vérifiée | lista completata | lista completada | lista concluída | 清单完成
+note | Notiz, Zettel | note | note | nota | nota | nota | 便条
+notes | Notizen | notes | notes | note | notas | notas | 笔记
+writing | Schreiben, Brief | writing | écriture | scrittura | escritura | escrita | 写作
+signature | Unterschrift | signature | signature | firma | firma | assinatura | 签名
+license | Lizenz, Vertrag | license, contract | licence, contrat | licenza, contratto | licencia, contrato | licença, contrato | 许可证, 合同
+report | Bericht | report | rapport | rapporto | informe | relatório | 报告
+presentation | Präsentation, Vortrag | presentation, talk | présentation, exposé | presentazione | presentación | apresentação | 演示, 报告
+chart-pie | Kuchendiagramm | pie chart | camembert | grafico a torta | gráfico circular | gráfico de pizza | 饼图
+chart-bar | Balkendiagramm, Statistik | bar chart, statistics | histogramme | grafico a barre | gráfico de barras | gráfico de barras | 柱状图, 统计
+chart-line | Liniendiagramm, Verlauf | line chart, trend | graphique linéaire, tendance | grafico a linee, tendenza | gráfico de líneas, tendencia | gráfico de linhas, tendência | 折线图, 趋势
+table | Tabelle | table | tableau | tabella | tabla | tabela | 表格
+calculator | Taschenrechner, Rechnen | calculator | calculatrice | calcolatrice | calculadora | calculadora | 计算器
+briefcase | Aktentasche, Beruf, Arbeit | briefcase, job, work | mallette, travail | valigetta, lavoro | maletín, trabajo | maleta, trabalho | 公文包, 工作
+id | Ausweis, Identität | id card, identity | carte d'identité | carta d'identità | identificación | identidade | 身份证
+# Soziale Medien
+brand-facebook | Facebook | facebook | facebook | facebook | facebook | facebook | 脸书
+brand-instagram | Instagram | instagram | instagram | instagram | instagram | instagram | 照片墙
+brand-x | X (Twitter) | x, twitter | x, twitter | x, twitter | x, twitter | x, twitter | 推特
+brand-linkedin | LinkedIn | linkedin | linkedin | linkedin | linkedin | linkedin | 领英
+brand-youtube | YouTube | youtube | youtube | youtube | youtube | youtube | 油管
+brand-tiktok | TikTok | tiktok | tiktok | tiktok | tiktok | tiktok | 抖音
+brand-whatsapp | WhatsApp | whatsapp | whatsapp | whatsapp | whatsapp | whatsapp | 微信, 即时通讯
+brand-pinterest | Pinterest | pinterest | pinterest | pinterest | pinterest | pinterest | 拼趣
+brand-telegram | Telegram | telegram | telegram | telegram | telegram | telegram | 电报
+brand-threads | Threads | threads | threads | threads | threads | threads | 社交
+brand-snapchat | Snapchat | snapchat | snapchat | snapchat | snapchat | snapchat | 色拉布
+brand-spotify | Spotify | spotify | spotify | spotify | spotify | spotify | 声破天
+brand-mastodon | Mastodon | mastodon | mastodon | mastodon | mastodon | mastodon | 长毛象
+brand-bluesky | Bluesky | bluesky | bluesky | bluesky | bluesky | bluesky | 蓝天
+brand-discord | Discord | discord | discord | discord | discord | discord | 聊天
+brand-github | GitHub | github | github | github | github | github | 代码托管
+brand-apple | Apple | apple | apple | apple | apple | apple | 苹果公司
+brand-android | Android | android | android | android | android | android | 安卓
+brand-google | Google | google | google | google | google | google | 谷歌
+brand-paypal | PayPal | paypal | paypal | paypal | paypal | paypal | 贝宝
+# Weitere
+recycle | Recycling, Wiederverwerten, Umwelt | recycle, environment | recyclage, environnement | riciclo, ambiente | reciclaje, medio ambiente | reciclagem, meio ambiente | 回收, 环保
+heart-handshake | Hilfe, Spende, Wohltätigkeit | charity, donation, support | charité, don, soutien | beneficenza, donazione | caridad, donación | caridade, doação | 慈善, 捐赠
+ear | Ohr, Hören | ear, hearing | oreille, ouïe | orecchio, udito | oreja, oído | orelha, audição | 耳朵, 听
+gavel | Hammer, Recht, Auktion | gavel, law, auction | marteau, droit, enchères | martelletto, legge, asta | mazo, ley, subasta | martelo, lei, leilão | 法槌, 法律, 拍卖
+scale | Waage, Gerechtigkeit | scale, justice | balance, justice | bilancia, giustizia | balanza, justicia | balança, justiça | 天平, 正义
+library | Bibliothek | library | bibliothèque | biblioteca | biblioteca | biblioteca | 图书馆
+candle | Kerze, Advent | candle, advent | bougie, avent | candela, avvento | vela, adviento | vela, advento | 蜡烛
+egg-fried | Spiegelei, Frühstück | fried egg, breakfast | œuf au plat, petit-déjeuner | uovo fritto, colazione | huevo frito, desayuno | ovo frito, café da manhã | 煎蛋, 早餐
+building-lighthouse | Leuchtturm | lighthouse | phare | faro | faro | farol | 灯塔
+map-pins | Orte, Filialen | places, locations | lieux, adresses | luoghi, sedi | lugares, sucursales | locais, filiais | 多个地点
+mail-heart | Liebesbrief | love letter | lettre d'amour | lettera d'amore | carta de amor | carta de amor | 情书
+sunglasses | Sonnenbrille, Sommer | sunglasses, summer | lunettes de soleil, été | occhiali da sole, estate | gafas de sol, verano | óculos de sol, verão | 太阳镜, 夏天
+shirt | T-Shirt, Kleidung, Mode | shirt, clothing, fashion | t-shirt, vêtements, mode | maglietta, abbigliamento, moda | camiseta, ropa, moda | camiseta, roupa, moda | T恤, 衣服, 时尚
+hanger | Kleiderbügel, Garderobe | hanger, wardrobe | cintre, vestiaire | gruccia, guardaroba | percha, guardarropa | cabide, guarda-roupa | 衣架
+shoe | Schuh | shoe | chaussure | scarpa | zapato | sapato | 鞋
+lifebuoy | Rettungsring, Hilfe | lifebuoy, help | bouée, aide | salvagente, aiuto | salvavidas, ayuda | boia, ajuda | 救生圈
+christmas-ball | Christbaumkugel | christmas bauble | boule de noël | pallina di natale | bola de navidad | bola de natal | 圣诞球
+snowman | Schneemann | snowman | bonhomme de neige | pupazzo di neve | muñeco de nieve | boneco de neve | 雪人
+building-cottage | Häuschen, Ferienhaus | cottage | chalet, maisonnette | casetta, baita | cabaña | chalé | 小屋
+paint | Farbroller, Malen | paint roller, painting | rouleau, peinture | rullo, pittura | rodillo, pintura | rolo, pintura | 油漆滚筒
+hand-love-you | Liebe, Handzeichen | love you, hand sign | je t'aime, signe | ti amo, segno | te quiero, señal | te amo, sinal | 爱你, 手势
+ghost | Gespenst, Halloween | ghost, halloween | fantôme, halloween | fantasma, halloween | fantasma, halloween | fantasma, halloween | 鬼, 万圣节
+users-group | Gruppe, Verein, Gemeinschaft | group, club, community | groupe, association | gruppo, associazione | grupo, asociación | grupo, associação | 团体, 社团
+user-heart | Lieblingsperson, Pflege | favourite person, care | personne aimée, soin | persona cara, cura | persona querida, cuidado | pessoa querida, cuidado | 关爱
+solar-panel | Solaranlage, Solarstrom | solar panel | panneau solaire | pannello solare | panel solar | painel solar | 太阳能板
+battery-charging | Laden, Akku laden | charging | recharge | ricarica | cargando | carregando | 充电
+plug | Stecker, Strom | plug, power | prise, courant | spina, corrente | enchufe, corriente | tomada, energia | 插头, 电
+school-bell | Schulglocke | school bell | cloche d'école | campanella | campana escolar | sino da escola | 校铃

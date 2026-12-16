@@ -1,0 +1,6 @@
+// Versionsangaben der Explorer-Vorschau tangenta-thumbs.dll (Produktname, Version, Herausgeber wie tangenta.exe; jede
+// über SignPath signierte Datei braucht sie). tangenta-version-rc.h erzeugt CMakeLists.txt.
+#define VEK_RC_FILE "tangenta-thumbs.dll"
+#define VEK_RC_DESCRIPTION "TANGENTA Explorer-Vorschau"
+#define VEK_RC_FILETYPE 0x2
+#include "setup-versioninfo.rc"

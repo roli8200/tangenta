@@ -22,7 +22,10 @@ Hier legen Sie fest, wie TANGENTA startet, wie viele Schritte es rückgängig ma
 | **Erste Schritte** (Gruppe) | | |
 | **Beim Starten von TANGENTA:** | **Begrüssungsbildschirm** und **Nichts**: Startseite ohne Dokument (Neu, Öffnen, zuletzt geöffnete Dateien); **Neues Dokument**: ein leeres Dokument; **Neues Dokument aus Vorlage**: der Vorlagen-Dialog; **Dokument öffnen**: der Dialog zum Öffnen; **Letztes bearbeitetes Dokument öffnen**: die zuletzt benutzte Datei, sofern es sie noch gibt | Neues Dokument |
 | **Dialogfeld 'Neue Dokumente' anzeigen** | **Datei > Neu** zeigt den Dialog «Neues Dokument erstellen» mit Format und Seitenzahl, beim Start mit «Neues Dokument» ebenso; ausgeschaltet entsteht sofort ein Dokument A4 mit einer Seite | aus |
-| **Beim Start nach neuen Versionen suchen** | fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version | ein |
+| **Beim Start nach neuen Versionen suchen** | fragt nach dem Start bei GitHub (`api.github.com`) die neueste Veröffentlichung ab und meldet eine neuere Version; gesendet wird nur die Programmversion | die Wahl im Setup; ohne sie aus, bis Sie die einmalige Frage nach dem ersten Start beantworten |
+| **Perspektive** (Gruppe) | | |
+| **Perspektive beim Start:** | **Einfach**, **Fortgeschritten** oder **Zuletzt verwendet**: in welcher Perspektive TANGENTA startet. Hat ein Benutzer noch nie eine verwendet, gilt bei «Zuletzt verwendet» die Vorgabe des Rechners, sonst «Fortgeschritten». | Zuletzt verwendet |
+| **Beim Anlegen und Öffnen nach der Perspektive fragen** | fragt bei Neu, Öffnen und Vorlagen, ob Sie in «Einfach» oder «Fortgeschritten» arbeiten möchten; schaltet die Frage wieder ein, nachdem Sie «Nicht mehr fragen» gewählt haben | ein (die IT kann es für alle Benutzer vorgeben) |
 | **Anzahl der Rückgängig-Schritte** (Gruppe) | | |
 | **Normal:** | wie viele Schritte **Bearbeiten > Rückgängig** zurückgehen kann (1–99999) | 150 |
 | **Bitmapeffekte:** | (noch ohne Funktion) | 2 |
@@ -34,7 +37,7 @@ Hier legen Sie fest, wie TANGENTA startet, wie viele Schritte es rückgängig ma
 | **Popup-Menüs mit einem Eintrag automatisch ausführen** | (noch ohne Funktion) | aus |
 | **Klänge aktivieren** | (noch ohne Funktion) | ein |
 
-Mehr dazu: [Der erste Start](01-erste-schritte.md#first-start), [Ein neues Dokument anlegen](01-erste-schritte.md#dlg-new-document), [Farbschema: hell oder dunkel](13-anpassen.md#color-scheme).
+Mehr dazu: [Der erste Start](01-erste-schritte.md#first-start), [Ein neues Dokument anlegen](01-erste-schritte.md#dlg-new-document), [Zwei Arbeitsweisen: Einfach und Fortgeschritten](21-einfach.md#simple-perspectives), [Farbschema: hell oder dunkel](13-anpassen.md#color-scheme).
 
 ### Anzeige {#opt-ws-display}
 
@@ -126,6 +129,7 @@ Ausrichtungshilfslinien erscheinen beim Verschieben, sobald Kanten oder Mitten d
 | **Ränder als Ausrichtungshilfslinien verwenden** | zusätzliche Linien im Abstand **Rand:** ausserhalb der Objektkanten | aus |
 | **Rand:** | Abstand dieser Randlinien von den Objektkanten (0–100 mm) | 5,0 mm |
 | **Anzeigen für:** | **Nur Ränder**: nur die Randlinien; **Ränder und Objekt**: Randlinien und Objektkanten | Ränder und Objekt |
+| **Gleiche Abstände anzeigen** | beim Verschieben und beim Ändern der Grösse gleiche Abstände zu den Nachbarn mit ihrem Mass zeigen und daran einrasten; beim Verschieben auch an der Seitenmitte. Gilt unabhängig vom Schalter **Ausrichtungshilfslinien auf**, in beiden Perspektiven. | ein |
 
 Mehr dazu: [Einrasten](04-objekte.md#snapping).
 
@@ -246,7 +250,7 @@ Die Blitzkorrektur verbessert Text, während Sie tippen.
 | **Ersten Buchstaben von Sätzen grossschreiben** | macht den ersten Buchstaben nach einem Satzende gross | aus |
 | **Zwei aufeinander folgende Anfangsgrossbuchstaben korrigieren** | «TAngenta» wird zu «Tangenta» | ein |
 | **Tagesnamen grossschreiben** | Wochentage beginnen gross | ein |
-| **Automatisch Hyperlink setzen** | (noch ohne Funktion) | ein |
+| **Automatisch Hyperlink setzen** | macht Webadressen (`www.…`, `https://…`) und Mailadressen beim Tippen zu [Links](04-objekte.md#links), sobald ein Leerzeichen oder Absatzende folgt | ein |
 | **Sprache:** | **Deutsch (Schweiz)**, **Deutsch (Deutschland)**, **Englisch** oder **Französisch**; bestimmt auch das Wörterbuch der Rechtschreibprüfung | Deutsch (Schweiz) |
 | **Gerade in typografische Anführungszeichen ändern** | ersetzt beim Tippen gerade Anführungszeichen durch die Zeichen aus den vier Feldern darunter | ein |
 | **Nach Zahlen gerade Anführungszeichen verwenden** | lässt Anführungszeichen direkt nach Ziffern gerade (Zoll- und Minutenzeichen) | ein |

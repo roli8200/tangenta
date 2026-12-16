@@ -62,6 +62,9 @@ private:
     int runMsi(const Job& job, QString* error);
     void removeLegacyBundle(const Job& job);
     QStringList placeModels(const Job& job, double base, double span);
+    // DirectML.dll von nuget.org neben onnxruntime.dll (ROKA 16.12.2026); false = nicht geladen (TANGENTA rechnet dann
+    // mit WebGPU oder dem Prozessor und bietet das Laden später an)
+    bool placeDirectMl(const Job& job);
     bool registerApps(const Job& job, QString* error);
     void unregisterApps();
     void log(const QString& line);

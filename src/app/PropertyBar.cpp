@@ -17,6 +17,7 @@
 #include "ImageObject.h"
 #include "ObjectManager.h"
 #include "PlacedPageObject.h"
+#include "TableObject.h"
 #include "Vectorizer.h"
 #include "GradientDialog.h"
 #include "Icons.h"
@@ -115,6 +116,19 @@ namespace {
 // verbreitern: die Mindestbreite der Leiste ist sonst die Summe aller Felder. Der Rollbalken ist
 // schmal und hat immer seinen Platz: sonst würde die Leiste beim Erscheinen höher und die
 // Zeichenfläche spränge nach unten (z.B. beim Wählen mehrerer Objekte).
+// Schmaler waagrechter Rollbalken: QAbstractScrollArea nimmt dem Inhalt so viel Höhe weg, wie sizeHint() des Rollbalkens
+// sagt (die Breite eines normalen Rollbalkens), nicht seine feste Höhe; sonst wäre die untere Zeile der Felder
+// abgeschnitten, sobald der Rollbalken erscheint (schmale Fenster, viele Felder)
+class ThinScrollBar final : public QScrollBar {
+public:
+    ThinScrollBar(int height, QWidget* parent) : QScrollBar(Qt::Horizontal, parent), m_height(height) { setFixedHeight(height); }
+    QSize sizeHint() const override { return {QScrollBar::sizeHint().width(), m_height}; }
+    QSize minimumSizeHint() const override { return {QScrollBar::minimumSizeHint().width(), m_height}; }
+
+private:
+    int m_height;
+};
+
 class BarScroller final : public QScrollArea {
 public:
     explicit BarScroller(QWidget* parent) : QScrollArea(parent)
@@ -123,7 +137,7 @@ public:
         setWidgetResizable(true);
         setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-        horizontalScrollBar()->setFixedHeight(kBar);
+        setHorizontalScrollBar(new ThinScrollBar(kBar, this));
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         viewport()->setAutoFillBackground(false);
     }
@@ -274,7 +288,7 @@ QString PropertyBar::layoutSignature() const
 
 void PropertyBar::sync()
 {
-    if (layoutSignature() != m_signature)
+    if (compactSignature(layoutSignature()) != m_signature)
         rebuild();
     else
         refresh();
@@ -284,7 +298,7 @@ void PropertyBar::rebuild()
 {
     // Jede Zusammensetzung der Leiste wird nur einmal gebaut und danach aufbewahrt. Neue
     // Widgets erst zu gestalten (Stylesheet) kostet ein Vielfaches vom blossen Umschalten.
-    m_signature = layoutSignature();
+    m_signature = compactSignature(layoutSignature()); // kurze Stufe («Einfach»): eigene Zusammensetzungen
     if (m_host)
         m_host->hide();
     if (auto it = m_sections.find(m_signature); it != m_sections.end()) {
@@ -295,8 +309,10 @@ void PropertyBar::rebuild()
         // Zu viele aufbewahrte Leisten (z.B. je Eckenzahl eines Sterns): die anderen verwerfen.
         // Erst später löschen, rebuild kann aus einem Signal genau dieser Widgets kommen.
         if (m_sections.size() >= 32) {
-            for (const Section& old : std::as_const(m_sections))
+            for (const Section& old : std::as_const(m_sections)) {
+                releaseImageSection(old.host);
                 old.host->deleteLater();
+            }
             m_sections.clear();
         }
         m_host = new QWidget(m_frame);
@@ -320,12 +336,16 @@ void PropertyBar::rebuild()
     m_frame->setMinimumHeight(std::max(m_frame->minimumHeight(), m_host->sizeHint().height()));
     m_scroller->updateGeometry();
     refresh();
+    if (m_compact)
+        fitCompact(); // kurze Stufe: bei wenig Platz nur Symbole
 }
 
 void PropertyBar::buildSections()
 {
     const QList<const DrawObject*> objects = m_editor.selectedObjects();
-    if (m_signature == QLatin1String("guide")) {
+    if (m_signature.startsWith(QLatin1String("compact:"))) {
+        buildCompactSections(); // kurze Stufe («Einfach»)
+    } else if (m_signature == QLatin1String("guide")) {
         buildGuideSection();
     } else if (m_signature == QLatin1String("fill")) {
         buildFillSection();
@@ -536,6 +556,16 @@ void PropertyBar::buildSections()
         buildImageSection();
         addSeparator();
         buildBlurSlider();
+    } else if (m_signature.startsWith(QLatin1String("objects:chart:1"))) {
+        // Diagramm: Lage und Grösse, typeigene Felder (ChartObject::propertyDescriptors), Farben
+        buildGeometrySection();
+        buildTypeSection(objects.first()->propertyDescriptors());
+        buildChartSection();
+        addSeparator();
+        buildBlurSlider();
+    } else if (m_signature.startsWith(QLatin1String("objects:mockup:1"))) {
+        buildGeometrySection();
+        buildMockupSection(false);
     } else if (m_signature.startsWith(QLatin1String("objects:placedpage:1"))) {
         buildGeometrySection();
         buildPlacedPageSection();
@@ -556,6 +586,8 @@ void PropertyBar::buildSections()
         buildGeometrySection();
         if (!m_signature.contains(QLatin1String(":*:")))
             buildTypeSection(objects.first()->propertyDescriptors());
+        if (objects.size() == 1 && node_cast<TableObject>(objects.first()))
+            buildTableSection(); // Tabellenstil (PropertyBarTable.cpp)
         if (objects.size() >= 2) {
             addSeparator();
             addButton(QStringLiteral("align-dialog"), tr("Ausrichten und verteilen (Strg+Umschalt+A)"),

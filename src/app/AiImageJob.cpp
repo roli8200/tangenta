@@ -10,6 +10,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 
+#include <algorithm>
 #include <memory>
 
 namespace vek {
@@ -54,6 +55,7 @@ void AiImageJob::abort()
 void AiImageJob::start()
 {
     m_clock.start();
+    m_images.clear();
     m_net = new QNetworkAccessManager(this);
     m_progress = new AiProgressWindow(m_request.title, m_window);
     m_progress->setAttribute(Qt::WA_DeleteOnClose);
@@ -68,8 +70,141 @@ void AiImageJob::start()
         sendOpenAi(false);
 }
 
+QByteArray AiImageJob::openAiGenerateBody(const Request& request, const QString& model, bool stream)
+{
+    const QSize size = request.size.isEmpty() ? QSize(1024, 1024) : request.size;
+    QJsonObject body{{QStringLiteral("model"), model},
+                     {QStringLiteral("prompt"), request.prompt},
+                     {QStringLiteral("n"), std::max(1, request.count)},
+                     {QStringLiteral("size"), QStringLiteral("%1x%2").arg(size.width()).arg(size.height())},
+                     {QStringLiteral("output_format"), QStringLiteral("png")}};
+    if (!request.quality.isEmpty())
+        body.insert(QStringLiteral("quality"), request.quality);
+    if (stream) {
+        body.insert(QStringLiteral("stream"), true);
+        body.insert(QStringLiteral("partial_images"), 1);
+    }
+    return QJsonDocument(body).toJson(QJsonDocument::Compact);
+}
+
+QByteArray AiImageJob::geminiGenerateBody(const Request& request)
+{
+    // Nur Text hin, Bild zurück; das Seitenverhältnis über imageConfig
+    QJsonObject config{{QStringLiteral("responseModalities"), QJsonArray{QStringLiteral("TEXT"), QStringLiteral("IMAGE")}}};
+    if (!request.aspect.isEmpty())
+        config.insert(QStringLiteral("imageConfig"), QJsonObject{{QStringLiteral("aspectRatio"), request.aspect}});
+    const QJsonObject body{
+        {QStringLiteral("contents"), QJsonArray{QJsonObject{{QStringLiteral("parts"), QJsonArray{QJsonObject{{QStringLiteral("text"), request.prompt}}}}}}},
+        {QStringLiteral("generationConfig"), config}};
+    return QJsonDocument(body).toJson(QJsonDocument::Compact);
+}
+
+void AiImageJob::deliver(const QList<QImage>& images)
+{
+    emit finishedAll(images);
+    emit finished(images.first());
+}
+
 void AiImageJob::sendOpenAi(bool retry)
 {
+    if (generating()) {
+        // Bild aus dem Text: JSON an images/generations; Zwischenbilder nur bei einem einzigen Bild
+        const bool stream = !m_noStream && m_request.count <= 1;
+        QString base = m_request.account.baseUrl.isEmpty() ? QStringLiteral("https://api.openai.com/v1") : m_request.account.baseUrl;
+        while (base.endsWith(QLatin1Char('/')))
+            base.chop(1);
+        QNetworkRequest request{QUrl(base + QStringLiteral("/images/generations"))};
+        request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+        request.setRawHeader("Authorization", "Bearer " + m_request.account.key.toUtf8());
+        request.setTransferTimeout(360000);
+        const QSize size = m_request.size.isEmpty() ? QSize(1024, 1024) : m_request.size;
+        if (!retry && m_progress) {
+            const int n = std::max(1, m_request.count);
+            m_progress->setDetail(tr("OpenAI · Modell %1 · %n Bild(er) %2 × %3 Pixel", nullptr, n).arg(m_model).arg(size.width()).arg(size.height()));
+            // mehrere Bilder entstehen nebeneinander, dauern aber etwas länger
+            const int one = m_request.quality == QLatin1String("low") ? 25 : m_request.quality == QLatin1String("high") ? 90 : 50;
+            m_progress->setExpectedSeconds(one + (n - 1) * one / 3);
+            m_progress->setTokenEstimate(aiopt::estimateTokens(m_request.prompt), QStringLiteral("OpenAI"));
+            m_progress->log(tr("Anfrage an OpenAI, Modell %1: %n Bild(er) mit %2 × %3 Pixel", nullptr, n)
+                                .arg(m_model)
+                                .arg(size.width())
+                                .arg(size.height()));
+            m_progress->log(tr("Auftrag: %1").arg(m_request.prompt));
+        }
+        QNetworkReply* reply = m_net->post(request, openAiGenerateBody(m_request, m_model, stream));
+        m_reply = reply;
+        auto raw = std::make_shared<QByteArray>();
+        auto pending = std::make_shared<QByteArray>();
+        auto streamed = std::make_shared<QImage>();
+        auto usage = std::make_shared<std::pair<int, int>>(-1, -1);
+        connect(reply, &QNetworkReply::readyRead, this, [this, reply, raw, pending, streamed, usage, stream] {
+            const QByteArray chunk = reply->readAll();
+            *raw += chunk;
+            if (!stream || reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200)
+                return;
+            *pending += chunk;
+            for (const QJsonObject& event : aiopt::takeSseEvents(*pending)) {
+                const bool hasImage = event.contains(QStringLiteral("b64_json"));
+                if (event.value(QStringLiteral("type")).toString().contains(QLatin1String("partial"))) {
+                    if (m_progress && hasImage)
+                        m_progress->setPartialImage(decodeEvent(event), event.value(QStringLiteral("partial_image_index")).toInt(), 1);
+                } else if (hasImage) {
+                    *streamed = decodeEvent(event);
+                }
+                const QJsonObject u = event.value(QStringLiteral("usage")).toObject();
+                if (!u.isEmpty())
+                    *usage = {u.value(QStringLiteral("input_tokens")).toInt(-1), u.value(QStringLiteral("output_tokens")).toInt(-1)};
+            }
+        });
+        connect(reply, &QNetworkReply::finished, this, [this, reply, raw, streamed, usage, stream] {
+            reply->deleteLater();
+            const QByteArray body = *raw + reply->readAll();
+            const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            m_reply = nullptr;
+            if (reply->error() == QNetworkReply::OperationCanceledError)
+                return;
+            if (stream && status == 400 && (body.contains("stream") || body.contains("partial_images"))) {
+                m_noStream = true;
+                if (m_progress)
+                    m_progress->log(tr("Dieses Modell liefert keine Zwischenbilder; neuer Versuch am Stück."));
+                sendOpenAi(true);
+                return;
+            }
+            const QJsonObject json = QJsonDocument::fromJson(body).object();
+            if (usage->first < 0 && usage->second < 0) {
+                const QJsonObject u = json.value(QStringLiteral("usage")).toObject();
+                *usage = {u.value(QStringLiteral("input_tokens")).toInt(-1), u.value(QStringLiteral("output_tokens")).toInt(-1)};
+            }
+            if (m_progress && (usage->first >= 0 || usage->second >= 0))
+                m_progress->setTokens(usage->first, usage->second);
+            if (reply->error() != QNetworkReply::NoError || status != 200) {
+                const QString message = ai::explainFailure(QStringLiteral("OpenAI"), status, body, reply->errorString());
+                if (m_progress)
+                    m_progress->finish(false, message);
+                emit failed(message);
+                return;
+            }
+            QList<QImage> images;
+            if (!streamed->isNull())
+                images << *streamed;
+            for (const QJsonValue& v : json.value(QStringLiteral("data")).toArray())
+                if (QImage img = decodeEvent(v.toObject()); !img.isNull())
+                    images << img;
+            if (images.isEmpty()) {
+                const QString message = tr("OpenAI hat kein Bild geliefert.");
+                if (m_progress)
+                    m_progress->finish(false, message);
+                emit failed(message);
+                return;
+            }
+            if (m_progress)
+                m_progress->finish(true, tr("%n Bild(er) erhalten (%1 × %2 Pixel).", nullptr, int(images.size()))
+                                             .arg(images.first().width())
+                                             .arg(images.first().height()));
+            deliver(images);
+        });
+        return;
+    }
     const QByteArray image = pngOf(m_request.image);
     const QByteArray mask = m_request.mask.isNull() ? QByteArray() : pngOf(m_request.mask);
     auto* multi = new QHttpMultiPart(QHttpMultiPart::FormDataType);
@@ -197,18 +332,30 @@ void AiImageJob::sendOpenAi(bool retry)
 
 void AiImageJob::sendGemini()
 {
-    const QByteArray png = pngOf(m_request.image.convertToFormat(QImage::Format_RGB888));
     QNetworkRequest request{QUrl(aiopt::geminiEndpoint(m_request.account.baseUrl, m_model))};
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
     request.setRawHeader("x-goog-api-key", m_request.account.key.toUtf8());
     request.setTransferTimeout(360000);
-    if (m_progress) {
+    const int count = std::max(1, m_request.count);
+    if (m_progress && generating()) {
+        // Gemini liefert je Anfrage ein Bild: die Varianten nacheinander
+        if (m_images.isEmpty()) {
+            m_progress->setDetail(tr("Google Gemini · Modell %1 · %n Bild(er)", nullptr, count).arg(m_model));
+            m_progress->setExpectedSeconds(20 * count);
+            m_progress->setTokenEstimate(aiopt::estimateTokens(m_request.prompt) * count, QStringLiteral("Google Gemini"));
+            m_progress->log(tr("Auftrag: %1").arg(m_request.prompt));
+        }
+        if (count > 1)
+            m_progress->log(tr("Bild %1 von %2 …").arg(m_images.size() + 1).arg(count));
+    } else if (m_progress) {
         m_progress->setDetail(tr("Google Gemini · Modell %1 · Bild %2 × %3 Pixel").arg(m_model).arg(m_request.image.width()).arg(m_request.image.height()));
         m_progress->setExpectedSeconds(30);
         m_progress->setTokenEstimate(aiopt::estimateTokens(m_request.prompt), QStringLiteral("Google Gemini"));
         m_progress->log(tr("Auftrag: %1").arg(m_request.prompt));
     }
-    QNetworkReply* reply = m_net->post(request, aiopt::geminiRequest(m_request.prompt, png));
+    const QByteArray body = generating() ? geminiGenerateBody(m_request)
+                                         : aiopt::geminiRequest(m_request.prompt, pngOf(m_request.image.convertToFormat(QImage::Format_RGB888)));
+    QNetworkReply* reply = m_net->post(request, body);
     m_reply = reply;
     connect(reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater();
@@ -228,9 +375,29 @@ void AiImageJob::sendGemini()
         const QImage result = aiopt::geminiImage(body, &said);
         if (result.isNull()) {
             const QString message = said.isEmpty() ? tr("Gemini hat kein Bild geliefert.") : tr("Gemini hat kein Bild geliefert: %1").arg(said);
+            // Beim Erzeugen zählen die schon gelieferten Bilder
+            if (generating() && !m_images.isEmpty()) {
+                if (m_progress) {
+                    m_progress->log(message);
+                    m_progress->finish(true, tr("%n Bild(er) erhalten.", nullptr, int(m_images.size())));
+                }
+                deliver(m_images);
+                return;
+            }
             if (m_progress)
                 m_progress->finish(false, message);
             emit failed(message);
+            return;
+        }
+        if (generating()) {
+            m_images << result;
+            if (m_images.size() < std::max(1, m_request.count)) {
+                sendGemini();
+                return;
+            }
+            if (m_progress)
+                m_progress->finish(true, tr("%n Bild(er) erhalten (%1 × %2 Pixel).", nullptr, int(m_images.size())).arg(result.width()).arg(result.height()));
+            deliver(m_images);
             return;
         }
         if (m_progress)

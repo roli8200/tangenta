@@ -73,6 +73,14 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>提示：</strong> 输入时，所有按键都属于文本。此时 <code>F</code> 或 <code>T</code> 等字母快捷键不会切换工具。</p>
 </blockquote>
+<h3 id="text-autoheight"><a name="text-autoheight"></a>自动高度的文本框</h3>
+<p>您在“简单”中插入的文本是 <strong>自适应文本框</strong>：高度随文本变化的段落文本框。文本在文本框宽度处换行；输入更多内容时文本框变高，删除文本时文本框变矮。这样文本永远不会溢出，文本下方也不会留下空白。</p>
+<ul>
+<li>左侧和右侧的控制手柄更改宽度；文本框保持其自动高度。</li>
+<li>在“高级”中拖动上方或下方的控制手柄，自适应文本框会变为具有该固定高度的普通段落文本框。</li>
+<li>如果将自适应文本框与另一个文本框链接，则整条链使用固定高度。</li>
+</ul>
+<p>TANGENTA 的旧版本会将自适应文本框读取为段落文本框，其高度为保存时的高度。有关在“简单”中使用自适应文本框的更多信息：<a href="21-einfach.html#simple-textfeld">自适应文本框</a>。</p>
 <h2 id="_3"><a name="_3"></a>设置字符和段落格式</h2>
 <p>使用文本工具并选中文本时，属性栏显示：</p>
 <table>
@@ -129,6 +137,7 @@ a { color: #1f5fae; }
 <li><strong>文本 &gt; 项目符号</strong>：在段落前面添加项目符号。</li>
 <li><strong>文本 &gt; 首字下沉</strong>：将段落的第一个字母放大，跨越三行。</li>
 </ul>
+<p>编号列表（1.、2.、3. …）、删除线和大小写在“简单”的上下文栏中设置，参见<a href="21-einfach.html#simple-context-text">设置文本格式</a>。它们在“高级”中会保留。</p>
 <p>输入时，这两个命令应用于光标所在的段落或所有选中的段落；如果只是选中了文本对象，则应用于整个文本。</p>
 <h3 id="_7"><a name="_7"></a>拆分美术字并将其转换为曲线</h3>
 <ul>
@@ -455,7 +464,9 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <h2 id="dlg-fonts"><a name="dlg-fonts"></a>安装附带的字体</h2>
-<p>在 Windows 上，TANGENTA 附带 226 个免费字体系列（许可证为 OFL、Apache 等）。安装程序会将它们放入程序文件夹，并在结束时打开此对话框；之后可通过 <strong>工具 &gt; 安装字体</strong> 打开它。已安装的字体可在所有程序中使用，例如也可在 Word 中使用。</p>
+<p>TANGENTA 附带 226 个免费字体系列（许可证为 OFL、Apache 等）。已安装的字体可在所有程序中使用，例如也可在 Word 中使用。</p>
+<p><strong>Windows：</strong> 字体在安装程序中就已选择，安装程序会直接将其安装到 Windows 中：典型安装时安装全部字体，自定义安装时安装所选字体（<strong>字体</strong> 选项卡，参见<a href="01-erste-schritte.html#setup-custom">安装</a>）。之后可在 <strong>设置 &gt; 应用 &gt; TANGENTA &gt; 修改</strong> 的 <strong>字体</strong> 选项卡中更改选择。<strong>工具 &gt; 安装字体…</strong> 会说明这一途径；如果安装程序保留了自身的副本，<strong>打开安装程序</strong> 会直接在 <strong>更改</strong> 处打开它。</p>
+<p>只有当字体位于程序文件夹中时（例如由旧版 TANGENTA 创建的安装），才会出现 <strong>安装字体</strong> 对话框：</p>
 <table>
 <thead>
 <tr>
@@ -477,8 +488,8 @@ a { color: #1f5fae; }
 <td>以自定义的示例文本和可选的大小显示所选字体系列的所有样式；预览直接读取字体文件，无需为此安装任何内容</td>
 </tr>
 <tr>
-<td><strong>全部</strong>、<strong>无</strong>、<strong>恢复当前状态</strong></td>
-<td>勾选全部复选框、全部取消勾选或恢复当前状态</td>
+<td><strong>全部</strong>、<strong>无</strong>、<strong>推荐</strong>、<strong>恢复当前状态</strong></td>
+<td>勾选全部复选框、全部取消勾选、选择所有分组中约 30 个常用字体系列，或恢复当前状态</td>
 </tr>
 <tr>
 <td><strong>此计算机的所有用户</strong></td>
@@ -491,7 +502,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>勾选表示：安装或保持已安装。如果取消勾选某个已安装的字体系列，<strong>应用</strong> 会将其移除。<strong>状态</strong> 列会事先显示将要发生的操作（“将安装”“将移除”），底部一行显示合计。已通过其他方式存在于计算机上的字体系列在列表中显示为“系统中已有”；TANGENTA 不会对其做任何更改。</p>
-<p>即使不安装，使用附带字体的模板和文档在 TANGENTA 中也能正确显示：打开时，TANGENTA 会为自身加载缺少的字体。只有当您也需要在其他程序中使用这些字体，或希望它们始终出现在字体列表中时，才需要安装。</p>
+<p>如果字体位于程序文件夹中，即使不安装，使用附带字体的模板和文档在 TANGENTA 中也能正确显示：打开时，TANGENTA 会为自身加载缺少的字体。如果某个字体完全不存在（在 Windows 上：安装时未选择），TANGENTA 会显示一个相似的字体。只有当您也需要在其他程序中使用这些字体，或希望它们始终出现在字体列表中时，才需要安装。</p>
 <p>在 macOS 上，您可以在安装程序中（<strong>自定</strong>）选择字体；在 Linux 上，则通过 <code>tangenta-fonts</code> 软件包选择。</p>
 <h2 id="dlg-font-match"><a name="dlg-font-match"></a>打开时的字体替换</h2>
 <p>当您打开或导入来自其他程序的文件（例如 CDR 或 PDF），而其字体未安装在您的计算机上时，会出现 <strong>字体替换</strong> 对话框。对于每种缺少的字体，它会列出：</p>

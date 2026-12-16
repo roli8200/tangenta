@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SignPath, erste Signieranfrage (Artefakt-Konfiguration «binaries»): die eigenen Programmdateien von TANGENTA,
+     bevor sie ins MSI und ins Setup kommen. Inhalt des GitHub-Artefakts «unsigned-binaries» (ZIP, von
+     tools/package-windows.ps1 -Stage Binaries): program/… und setup/…. Fremd-DLLs (Qt, MinGW, ONNX Runtime,
+     Ghostscript, Open Image Denoise) sind nicht dabei und bleiben unsigniert. Parameter version = Version aus
+     CMakeLists.txt (.github/workflows/windows.yml). -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file-set product-name="TANGENTA" product-version="${version}">
+      <include path="program/tangenta.exe" />
+      <include path="program/tangenta-thumbs.dll" />
+      <include path="setup/tangenta-setup.exe" />
+      <include path="setup/tangenta-setup-helper.exe" />
+      <include path="setup/tangenta-msi.dll" />
+      <for-each>
+        <authenticode-sign hash-algorithm="sha256" description="TANGENTA" description-url="https://tangenta.ch" />
+      </for-each>
+    </pe-file-set>
+  </zip-file>
+</artifact-configuration>

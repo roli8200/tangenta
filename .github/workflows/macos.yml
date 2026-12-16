@@ -55,15 +55,12 @@ jobs:
         run: ctest --test-dir build --output-on-failure --timeout 1800
 
       - name: Schriften und KI-Modelle für das Installationspaket
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 -m venv ~/fontenv
-          ~/fontenv/bin/pip install -q fonttools brotli
-          ~/fontenv/bin/python tools/fonts/fetch_fonts.py
           mkdir -p build/extras/models
-          cp -R build/fonts-cache build/extras/fonts
-          # Modelle mit Download-Adresse aus src/core/Matting.cpp (AdaIN hat keine: Stiltransfer fehlt dann im Paket)
+          # Schriften und AdaIN liegen im Repository (ROKA 16.12.2026)
+          cp -R packaging/fonts/bundled build/extras/fonts
+          cp packaging/models/adain-encoder.onnx packaging/models/adain-decoder.onnx build/extras/models/
+          # übrige Modelle mit Download-Adresse und SHA-256 aus src/core/Matting.cpp
           python3 - <<'PY'
           import hashlib, re, urllib.request
           src = open('src/core/Matting.cpp', encoding='utf-8').read()

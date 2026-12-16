@@ -2,6 +2,7 @@
 #include "MainWindow.h"
 
 #include "CiSupport.h"
+#include "Perspective.h"
 #include "TemplateLibrary.h"
 #include "Render3DQueue.h"
 #include "AiDevice.h"
@@ -486,10 +487,25 @@ void OptionsDialog::buildWorkspace()
     check(QStringLiteral("ws/general/newDocDialog"), tr("Dialogfeld 'Neue Dokumente' anzeigen"));
     check(QStringLiteral("ws/general/updateCheck"), tr("Beim Start nach neuen Versionen suchen"));
     if (auto* box = qobject_cast<QCheckBox*>(field(QStringLiteral("ws/general/updateCheck"))))
-        box->setToolTip(tr("Fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche "
-                           "Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version."));
+        box->setToolTip(tr("Fragt nach dem Start bei GitHub (api.github.com) die neueste Veröffentlichung ab und meldet "
+                           "eine neuere Version. Gesendet wird nur die Programmversion."));
     note(tr("«Begrüssungsbildschirm» und «Nichts» starten ohne Dokument mit der Startseite (Neu, Öffnen, zuletzt "
             "geöffnete Dateien)."));
+    endGroup();
+    // Perspektiven (ROKA 14.12.2026): Einfach / Fortgeschritten, Frage beim Anlegen und Öffnen
+    group(tr("Perspektive"));
+    choice(QStringLiteral("ws/general/startPerspective"), tr("Perspektive beim Start:"),
+           {tr("Einfach"), tr("Fortgeschritten"), tr("Zuletzt verwendet"), perspective::displayName(Perspective::Illustrator),
+            perspective::displayName(Perspective::InDesign)});
+    field(QStringLiteral("ws/general/startPerspective"))->setObjectName(QStringLiteral("startPerspective"));
+    check(QStringLiteral("ws/general/askPerspective"), tr("Beim Anlegen und Öffnen nach der Perspektive fragen"));
+    field(QStringLiteral("ws/general/askPerspective"))->setObjectName(QStringLiteral("askPerspective"));
+    note(tr("«Einfach» zeigt Vorlagen, Formen, Text und Fotos mit wenigen Klicks, «Fortgeschritten» alle Werkzeuge, Menüs "
+            "und Andockfenster. Wechseln: oben rechts neben den Menüs oder unter Fenster › Perspektive."));
+    // Für Umsteiger (ROKA 15.12.2026)
+    note(tr("Für Umsteiger: «%1» und «%2» haben alle Befehle von «Fortgeschritten», ordnen Leisten und Andockfenster wie "
+            "im Vorbild an und übernehmen dessen Tastenkürzel.")
+             .arg(perspective::displayName(Perspective::Illustrator), perspective::displayName(Perspective::InDesign)));
     endGroup();
     group(tr("Anzahl der Rückgängig-Schritte"));
     number(QStringLiteral("ws/general/undo"), tr("Normal:"), 1, 99999, 0);
@@ -638,6 +654,11 @@ void OptionsDialog::buildWorkspace()
     check(QStringLiteral("ws/alignguides/useMargins"), tr("Ränder als Ausrichtungshilfslinien verwenden"));
     number(QStringLiteral("ws/alignguides/margin"), tr("Rand:"), 0, 100, 1, QStringLiteral(" mm"));
     radios(QStringLiteral("ws/alignguides/marginScope"), tr("Anzeigen für:"), {tr("Nur Ränder"), tr("Ränder und Objekt")});
+    // Perspektiven B3: gleiche Abstände und Seitenmitte beim Ziehen, unabhängig von den Ausrichtungshilfslinien
+    QCheckBox* equalSpacing = check(QStringLiteral("ws/alignguides/equalSpacing"), tr("Gleiche Abstände anzeigen"));
+    equalSpacing->setObjectName(QStringLiteral("equalSpacing"));
+    equalSpacing->setToolTip(tr("Beim Verschieben und beim Ändern der Grösse gleiche Abstände zu den Nachbarn mit ihrem Mass "
+                                "zeigen und daran einrasten; beim Verschieben auch an der Seitenmitte."));
 
     page(ws + tr("/Warnungen"), tr("Warnungen"));
     note(tr("Warnungen anzeigen bei:"));
@@ -774,9 +795,7 @@ void OptionsDialog::buildText()
     check(QStringLiteral("ws/text/autocorrect/capSentence"), tr("Ersten Buchstaben von Sätzen grossschreiben"));
     check(QStringLiteral("ws/text/autocorrect/twoCaps"), tr("Zwei aufeinander folgende Anfangsgrossbuchstaben korrigieren"));
     check(QStringLiteral("ws/text/autocorrect/dayNames"), tr("Tagesnamen grossschreiben"));
-    markLaterStart();
     check(QStringLiteral("ws/text/autocorrect/hyperlink"), tr("Automatisch Hyperlink setzen"));
-    laterRest();
     choice(QStringLiteral("ws/text/autocorrect/language"), tr("Sprache:"),
            {tr("Deutsch (Schweiz)"), tr("Deutsch (Deutschland)"), tr("Englisch"), tr("Französisch")});
     check(QStringLiteral("ws/text/autocorrect/typoQuotes"), tr("Gerade in typografische Anführungszeichen ändern"));
@@ -789,7 +808,7 @@ void OptionsDialog::buildText()
     note(tr("Ersatztext (Ersetzen → Durch), je Zeile \"alt=neu\":"));
     textField(QStringLiteral("ws/text/autocorrect/replacements"), tr("Ersatztext:"));
     note(tr("Beispiel: \"zb=z. B.;mfg=Mit freundlichen Grüssen\" (Strichpunkt oder neue Zeile trennt die Einträge). "
-            "Hyperlinks folgen, sobald Objekte Verknüpfungen tragen können."));
+            "«Automatisch Hyperlink setzen» macht Webadressen (www., https://) und Mailadressen beim Tippen zu Links."));
 }
 
 void OptionsDialog::buildTools()
@@ -999,7 +1018,7 @@ QWidget* OptionsDialog::buildCommandsPage()
     QList<std::pair<QString, QAction*>> actions;
     QStringList groupPrefixes;
     if (m_window) {
-        for (QAction* top : m_window->menuBar()->actions()) {
+        for (QAction* top : perspective::commandMenus(m_window)) { // alle Befehle, auch in «Einfach»
             if (top->menu()) {
                 categories->addItem(plain(top->text()));
                 collectActions(top->menu(), plain(top->text()), actions);

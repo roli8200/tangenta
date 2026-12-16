@@ -81,6 +81,18 @@ a { color: #1f5fae; }
 <td>create images for a website or social media</td>
 <td><a href="#workflow-web">Exporting for the web and social media</a></td>
 </tr>
+<tr>
+<td>design a flyer quickly, without the many tools</td>
+<td><a href="#workflow-flyer-simple">Designing a flyer in "Simple"</a></td>
+</tr>
+<tr>
+<td>make photos that are too small sharper for printing</td>
+<td><a href="#workflow-upscale">Upscaling images for print</a></td>
+</tr>
+<tr>
+<td>show numbers from Excel or Calc as a chart</td>
+<td><a href="#workflow-chart">Creating a chart from an Excel or Calc table</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="workflow-print"><a name="workflow-print"></a>Printing on your own printer</h2>
@@ -103,7 +115,7 @@ a { color: #1f5fae; }
 <li>Create the document in the <strong>final format</strong> right away (for example A4 or 85 x 55 mm), with <strong>File &gt; New</strong> or in the property bar with no object selected.</li>
 <li>Ask the print shop for the <strong>bleed</strong> (often 2 or 3 mm). Enter it under <strong>Tools &gt; Options … &gt; Document &gt; Page Size</strong> in <strong>Bleed:</strong> and turn on <strong>Show bleed area</strong>: a dashed red line now shows how far images and areas must extend beyond the page edge.</li>
 <li>Drag background images and color areas that should reach the edge <strong>up to the dashed line</strong>. Important text and logos, on the other hand, keep a few millimeters away from the page edge.</li>
-<li>Check the images: for print they need about 300 dpi at the printed size. An image that you enlarge a lot becomes blurred.</li>
+<li>Check the images: for print they need about 300 dpi at the printed size. An image that you enlarge a lot becomes blurred. Upscale images that are too small as described in <a href="#workflow-upscale">Upscaling images for print</a>.</li>
 </ol>
 <p><strong>Writing the PDF</strong></p>
 <p>There are two ways; ask the print shop what it requires.</p>
@@ -343,7 +355,7 @@ a { color: #1f5fae; }
 <li>Save the document.</li>
 <li>Choose <strong>File &gt; Collect for output …</strong> and a target folder. TANGENTA creates the folder "‹Name› – Output" in it.</li>
 <li>It contains: a copy of the document (<code>.vek</code>), a PDF of all pages, the folders "Fonts" (all font files used), "Images" (the images in their original form), "Linked documents" for placed pages, and the report "Output-Info.txt".</li>
-<li>Read the message at the end: it names fonts for which no font file could be found and images with low resolution (below 200 dpi). Replace such images or clarify this with the recipient.</li>
+<li>Read the message at the end: it names fonts for which no font file could be found and images with low resolution (below 200 dpi). Replace such images, upscale them as described in <a href="#workflow-upscale">Upscaling images for print</a> or clarify this with the recipient.</li>
 <li>Pack the folder (for example as a ZIP file) and send it.</li>
 </ol>
 <blockquote>
@@ -367,8 +379,61 @@ a { color: #1f5fae; }
 </ol>
 <blockquote>
 <p><strong>Tip:</strong> <strong>File &gt; Publish to the Web: HTML …</strong> writes several pages as a small website.</p>
+<p><strong>Tip:</strong> In "Simple" it is quicker: <strong>Resize …</strong> turns a poster into an Instagram post (1080 × 1350 px), for example, and <strong>Download &gt; PNG image</strong> writes each page with exactly these pixels. See <a href="21-einfach.html#simple-resize">Resize</a> and <a href="21-einfach.html#simple-download">Download</a>.</p>
 </blockquote>
 <p>More information: <a href="12-dateien.html#dlg-export">Exporting</a>.</p>
+<h2 id="workflow-flyer-simple"><a name="workflow-flyer-simple"></a>Designing a flyer in "Simple"</h2>
+<p>You want to design a flyer quickly, for example for a club party, and send it to the print shop as a PDF. All you need is the "Simple" perspective.</p>
+<ol>
+<li><strong>Get started:</strong> Click the button with the current perspective at the top right next to the menus and choose <strong>Simple</strong>. If no document is open, you see the start page; otherwise <strong>Home</strong> in the top bar opens it.</li>
+<li><strong>Choose a template or format:</strong> Type "flyer" into the search field of the start page. Click a template you like, or the <strong>Flyer A5</strong> format for an empty page. If TANGENTA asks how you would like to work, click <strong>Simple</strong>.</li>
+<li><strong>Put a template on an empty page (if you started empty):</strong> Open the <strong>Templates</strong> tab on the left, click a template and choose <strong>Apply to This Page</strong>.</li>
+<li><strong>Change the texts:</strong> Double-click a text of the template and type your text. Change font, size, color and alignment at the top in the context bar. Insert another text in the <strong>Text</strong> tab or with the <code>T</code> key.</li>
+<li><strong>Insert photos:</strong> Open the <strong>Photos</strong> tab, search for a subject and drag the photo onto a photo frame of the template or to a free spot. Drag your own photos from File Explorer onto the page or get them with <strong>Insert Image …</strong>. A double-click on the frame selects the photo inside it; move or enlarge it until the section is right.</li>
+<li><strong>Decorate (if you like):</strong> In the <strong>Elements</strong> tab you find stickers such as "New" or "Grand Opening", icons and backgrounds. One click inserts; change the color in the context bar.</li>
+<li><strong>Check the bleed:</strong> Click an empty spot next to the page so that nothing is selected. The context bar shows <strong>Bleed:</strong>; enter the print shop's value (usually 3 mm). Backgrounds and photos that go up to the edge must extend beyond the page edge.</li>
+<li><strong>Download:</strong> Click <strong>Download</strong> at the top right, then <strong>PDF for the print shop</strong>. Leave <strong>All</strong> pages selected and click <strong>Download</strong>. Save the file; TANGENTA suggests "Name – print-ready.pdf".</li>
+<li><strong>Save:</strong> Also save the flyer with <strong>File &gt; Save</strong> (<code>Ctrl+S</code>) as a <code>.vek</code> file. Only then can you change it later.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> Important text and logos need a few millimeters of distance from the page edge; otherwise the print shop may cut into them.</p>
+<p><strong>Caution:</strong> For printing, photos need about 300 dpi at the printed size. Upscale photos that are too small as described in <a href="#workflow-upscale">Upscaling images for print</a>. Many free photos require attribution: put the credit on the flyer in small print.</p>
+</blockquote>
+<p>More information: <a href="21-einfach.html">Working in Simple</a>, <a href="21-einfach.html#simple-start">The start page</a>, <a href="21-einfach.html#simple-download">Download</a>, <a href="#workflow-print-pdf">Print-ready PDF for the print shop</a>.</p>
+<h2 id="workflow-upscale"><a name="workflow-upscale"></a>Upscaling images for print</h2>
+<p>You want to have a document printed, but some photos have too few pixels for their size on the page. In print they would be blurry. With the AI you upscale all photos that are too small at once, without changing the layout.</p>
+<ol>
+<li><strong>Find images that are too small:</strong> Choose <strong>File &gt; Share as PDF …</strong>, under <strong>PDF preset:</strong> choose <strong>Prepress</strong> and click <strong>Settings …</strong>. The last tab (<strong>No Issues</strong> or <strong>Issues</strong>) reports, for example, "2 bitmaps below 150 dpi" and states the lowest resolution. <strong>File &gt; Collect for output …</strong> names the images below 200 dpi in its report. The dialog in the next step gives the exact overview.</li>
+<li><strong>Open the dialog:</strong> Select any photo of the document and open <strong>Bitmaps &gt; Increase Resolution with AI …</strong>. In "Simple", click <strong>Increase Resolution</strong> in the context bar.</li>
+<li><strong>Choose the target:</strong> Leave <strong>For print: 300 dpi</strong>. For large prints that are viewed from close up, choose <strong>For large prints: 400 dpi</strong>.</li>
+<li><strong>All images that are too small:</strong> Under <strong>Images:</strong>, choose <strong>All images below 300 dpi</strong>. The dialog states how many images there are (all pages, master page and languages) and about how large the files will be afterwards.</li>
+<li><strong>Choose the quality:</strong> With a dedicated graphics card, <strong>Best quality (photos)</strong> is preselected, otherwise <strong>Fast</strong>. The line below states the approximate duration. Look at the preview on the left to see what the AI makes of the center of the image (left without, right with AI).</li>
+<li><strong>Start:</strong> Click <strong>Increase Resolution</strong>. If the models are missing, download them first with <strong>Download Models</strong> (once). While TANGENTA computes, a window shows the status; <strong>Cancel</strong> leaves all images as they were.</li>
+<li><strong>Check and save:</strong> Zoom to 100% and check the photos, especially faces and text in the image. If you do not like something, <code>Ctrl+Z</code> takes back all images in one step. Save the document and write the PDF for the print shop (see <a href="#workflow-print-pdf">Print-ready PDF for the print shop</a>); the preflight no longer reports the images.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> If you have the photos in a better resolution (for example the original from the camera instead of a reduced image from an email), use those first. The AI adds details that it invents; a real larger photo is always better.</p>
+<p><strong>Tip:</strong> On the processor, "Best quality" takes a long time for large photos. Compute with <strong>Fast</strong> first and check the result; it is enough for most print jobs. You set a graphics card under <a href="09-ki.html#ai-gpu">Graphics card for AI models</a>.</p>
+</blockquote>
+<p>More information: <a href="08-bitmaps.html#dlg-ai-upscale">Increase Resolution with AI</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>, <a href="12-dateien.html#collect-output">Collect for output</a>.</p>
+<h2 id="workflow-chart"><a name="workflow-chart"></a>Creating a chart from an Excel or Calc table</h2>
+<p>You have numbers in Microsoft Excel or LibreOffice Calc, for example the revenue per quarter, and want to turn them into a chart for a report or a poster.</p>
+<ol>
+<li><strong>Prepare the table:</strong> Write the names of the series in the first row (for example "2025", "2026") and the categories in the first column (for example "Q1" to "Q4"). The cells contain only numbers, without a unit such as "CHF".</li>
+<li><strong>Copy:</strong> In Excel or Calc, select the whole table including the first row and first column and copy it (<code>Ctrl+C</code>).</li>
+<li><strong>Open the dialog:</strong> In TANGENTA, choose <strong>Edit &gt; Chart &gt; Chart …</strong>. In "Simple", insert a type in the <strong>Elements</strong> tab under <strong>Charts</strong> and then click <strong>Edit Data …</strong> in the context bar.</li>
+<li><strong>Choose the type:</strong> Click the type at the top, for example <strong>Column Chart</strong>.</li>
+<li><strong>Paste:</strong> Click into the table of the dialog and press <code>Ctrl+V</code> (or the button <strong>Take the table from the clipboard (Excel, LibreOffice Calc)</strong>). The preview shows the chart immediately. Below the table you see how many categories and series were detected. Red cells contain no number.</li>
+<li><strong>Instead of copying: read a file:</strong> <strong>Import Table (CSV, Excel, Calc) …</strong> reads an <code>.xlsx</code>, <code>.ods</code> or <code>.csv</code> file directly.</li>
+<li><strong>Design:</strong> In the <strong>Appearance</strong> tab, enter the <strong>Title:</strong>, choose the <strong>Legend:</strong> and turn on <strong>Show values</strong>; under <strong>Unit:</strong> choose, for example, CHF or %. In the <strong>Colors and Font</strong> tab, choose the <strong>Color scheme:</strong>; if a CI package is linked, the brand colors are offered there.</li>
+<li><strong>Insert:</strong> Click <strong>Insert</strong> (or <strong>OK</strong>). Move and scale the chart like any object.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> The chart takes over the numbers; it does not stay linked to the Excel or Calc file. If the numbers change, double-click the chart and paste the table again.</p>
+<p><strong>Caution:</strong> Pie and donut charts show only the first series. To compare several years, use columns or bars.</p>
+<p><strong>Tip:</strong> If the document should also open in an older version of TANGENTA (up to 0.95), or if you want to design individual columns freely, convert the chart into shapes and text at the end with <strong>Arrange &gt; Convert to Curves</strong> (<code>Ctrl+Q</code>).</p>
+</blockquote>
+<p>More information: <a href="04-objekte.html#charts">Charts</a>, <a href="04-objekte.html#dlg-chart">Chart data</a>.</p>
 <h2 id="workflow-more"><a name="workflow-more"></a>More workflows</h2>
 <ul>
 <li><strong>Creating a QR-bill:</strong> How to create an invoice with a Swiss QR payment part and link it to a table is described under <a href="07-effekte.html#dlg-qrbill">Swiss QR-bill</a>.</li>

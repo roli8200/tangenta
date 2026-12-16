@@ -225,13 +225,14 @@ QWidget* PdfSettingsDialog::documentTab()
     auto* row = new QHBoxLayout;
     auto* marks = group(tr("Lesezeichen"), w);
     auto* mv = new QVBoxLayout(marks);
-    auto* links = new QCheckBox(tr("Verknüpfungen berücksichtigen"), marks);
-    links->setEnabled(false);
-    links->setToolTip(tr("TANGENTA-Dokumente enthalten noch keine Verknüpfungen (Hyperlinks)."));
+    m_links = new QCheckBox(tr("Verknüpfungen berücksichtigen"), marks);
+    m_links->setObjectName(QStringLiteral("pdfLinks"));
+    m_links->setToolTip(tr("Links an Objekten und Textstellen (Webadresse, Mail, Telefon, Seite) werden im PDF anklickbar. "
+                           "Bei PDF/X entfallen sie."));
     m_bookmarks = new QCheckBox(tr("Lesezeichen erstellen"), marks);
     m_bookmarks->setToolTip(tr("Ein Lesezeichen je Seite mit ihrem Namen"));
     m_thumbnails = new QCheckBox(tr("Skizzen erstellen"), marks);
-    mv->addWidget(links);
+    mv->addWidget(m_links);
     mv->addWidget(m_bookmarks);
     mv->addWidget(m_thumbnails);
     mv->addWidget(new QLabel(tr("Beim Start anzeigen:"), marks));
@@ -250,7 +251,19 @@ QWidget* PdfSettingsDialog::documentTab()
     cv->addWidget(m_ascii85);
     cv->addWidget(m_binary);
     cv->addStretch(1);
-    row->addWidget(coding, 0, Qt::AlignTop);
+    auto* side = new QVBoxLayout;
+    side->addWidget(coding);
+    // Barrierefreiheit (ROKA 15.12.2026): Vorabkontrolle meldet Bilder ohne Alternativtext nur auf Wunsch
+    auto* access = group(tr("Barrierefreiheit"), w);
+    auto* av = new QVBoxLayout(access);
+    m_checkAltText = new QCheckBox(tr("Bilder ohne Alternativtext melden"), access);
+    m_checkAltText->setObjectName(QStringLiteral("pdfCheckAltText"));
+    m_checkAltText->setToolTip(tr("Die Vorabkontrolle nennt Bilder, denen eine Beschreibung für Bildschirmleser fehlt "
+                                  "(Bearbeiten › Alternativtext …)."));
+    av->addWidget(m_checkAltText);
+    side->addWidget(access);
+    side->addStretch(1);
+    row->addLayout(side);
     v->addLayout(row);
     v->addStretch(1);
     return w;
@@ -436,6 +449,8 @@ void PdfSettingsDialog::setSettings(const PdfSettings& s)
     m_startView->button(int(s.startView))->setChecked(true);
     m_ascii85->setChecked(s.ascii85);
     m_binary->setChecked(!s.ascii85);
+    m_links->setChecked(s.links);
+    m_checkAltText->setChecked(s.checkAltText);
     m_compression->setCurrentIndex(int(s.compression));
     m_quality->setValue(100 - s.jpegQuality);
     m_downColor->setChecked(s.downsampleColor);
@@ -493,6 +508,8 @@ PdfSettings PdfSettingsDialog::settings() const
     s.thumbnails = m_thumbnails->isChecked();
     s.startView = PdfSettings::StartView(std::max(0, m_startView->checkedId()));
     s.ascii85 = m_ascii85->isChecked();
+    s.links = m_links->isChecked();
+    s.checkAltText = m_checkAltText->isChecked();
     s.compression = PdfSettings::Compression(m_compression->currentIndex());
     s.jpegQuality = 100 - m_quality->value();
     s.downsampleColor = m_downColor->isChecked();
@@ -558,6 +575,9 @@ void PdfSettingsDialog::updateEnabled()
     m_subset->setEnabled(fonts && m_embedFonts->isChecked());
     m_subsetBelow->setEnabled(fonts && m_embedFonts->isChecked() && m_subset->isChecked());
     m_bleed->setEnabled(m_bleedLimit->isChecked());
+    const bool pdfx = m_compatibility->currentIndex() == int(PdfSettings::Compatibility::PdfX1a)
+                      || m_compatibility->currentIndex() == int(PdfSettings::Compatibility::PdfX3);
+    m_links->setEnabled(!pdfx);
     const bool standard = m_compatibility->currentIndex() >= int(PdfSettings::Compatibility::PdfX1a);
     for (QWidget* x : std::initializer_list<QWidget*>{m_openPassword, m_permPassword})
         x->setEnabled(!standard);

@@ -34,6 +34,7 @@ Aqui você encontra os atalhos padrão do TANGENTA, agrupados por área. Você p
 | `Ctrl+D` | **Editar > Duplicar** |
 | `+` (teclado numérico) | **Editar > Duplicar no lugar** |
 | `Ctrl+Shift+D` | **Editar > Etapa e repetição …** |
+| `Ctrl+H` | **Editar > [Link …](04-objekte.md#dlg-link)** (ao digitar: para o texto marcado) |
 | `Ctrl+A` | **Editar > Selecionar tudo > Selecionar tudo** |
 | `Ctrl+Shift+Alt+A` | **Editar > Selecionar tudo > Nós** (com a ferramenta Forma) |
 | `Ctrl+F3` | **Editar > Símbolo > Gerenciador de símbolos** |
@@ -138,6 +139,7 @@ Enquanto você digita texto, as teclas pertencem à ferramenta Texto. `Ctrl+B`, 
 |---|---|
 | `Ctrl+J` | **Ferramentas > Opções …** |
 | `Ctrl+Alt+K` | **Ferramentas > Assistente de IA** |
+| `Ctrl+F` | **Ajuda > [Pesquisa de comandos …](21-einfach.md#simple-command-search)**: encontrar qualquer comando e a ajuda (na perspectiva "Adobe® InDesign®", `Ctrl+F` pesquisa texto) |
 | `Ctrl+F6` | **Janela > Próxima janela** |
 | `Ctrl+Shift+F6` | **Janela > Janela anterior** |
 
@@ -161,6 +163,195 @@ Enquanto você digita texto, as teclas pertencem à ferramenta Texto. `Ctrl+B`, 
 | `F8` | Texto |
 | `G` | Preenchimento interativo |
 | `M` | Preenchimento de malha |
+
+## Somente na perspectiva "Simples"
+
+Na perspectiva "Simples", uma única letra insere imediatamente um objeto no centro da página visível e o seleciona. Isso só vale quando você não está editando texto e nenhum campo de entrada está com o cursor. Todos os outros atalhos deste capítulo valem em "Simples" e "Avançado"; as perspectivas para quem está mudando têm os seus próprios (veja [Para quem está mudando](#keys-switchers)).
+
+| Atalho | Insere |
+|---|---|
+| `T` | Texto (pronto para digitar) |
+| `R` | Retângulo |
+| `C` | Círculo |
+| `L` | Linha |
+
+Na perspectiva "Simples", `/` abre a [Pesquisa de comandos](21-einfach.md#simple-command-search), também somente quando você não está digitando.
+
+Saiba mais: [Letras T, R, C e L](21-einfach.md#simple-letters).
+
+
+## Para quem está mudando {#keys-switchers}
+
+Nas perspectivas **Adobe® Illustrator®** e **Adobe® InDesign®** (veja [Para quem está mudando](21-einfach.md#perspective-adobe)) valem os atalhos de teclado padrão do Windows do programa habitual, desde que o TANGENTA tenha um comando que faça a mesma coisa. Se o programa habitual atribui uma tecla de forma diferente do TANGENTA, nesta perspectiva vale a atribuição dele; todos os outros atalhos deste capítulo continuam valendo. Letras isoladas nunca agem enquanto você digita texto ou um campo de entrada está com o cursor. As tabelas seguem a lista da Adobe para Windows (teclado americano).
+
+### Adobe® Illustrator® {#keys-illustrator}
+
+| Atalho | Comando no Illustrator | Comando no TANGENTA |
+|---|---|---|
+| `V` | Ferramenta Seleção | Ferramenta **Seleção** |
+| `A` | Ferramenta Seleção direta | Ferramenta **Forma** |
+| `P` | Ferramenta Caneta | Ferramenta **Caneta** |
+| `T` | Ferramenta Tipo | Ferramenta **Texto** |
+| `\` | Ferramenta Segmento de linha | Ferramenta **Linha de 2 pontos** |
+| `M` | Ferramenta Retângulo | Ferramenta **Retângulo** |
+| `L` | Ferramenta Elipse | Ferramenta **Elipse** |
+| `B` | Ferramenta Pincel | Ferramenta **Mídia artística** |
+| `N` | Ferramenta Lápis | Ferramenta **Mão livre** |
+| `Shift+E` | Ferramenta Borracha | Ferramenta **Borracha** |
+| `C` | Ferramenta Tesoura | Ferramenta **Faca** |
+| `E` | Ferramenta Transformação livre | Ferramenta **Transformação livre** |
+| `K` | Ferramenta Balde de pintura dinâmica | Ferramenta **Preenchimento inteligente** |
+| `U` | Ferramenta Malha | Ferramenta **Preenchimento de malha** |
+| `G` | Ferramenta Gradiente | Ferramenta **Preenchimento interativo** |
+| `I` | Ferramenta Conta-gotas | Ferramenta **Conta-gotas de atributos** |
+| `W` | Ferramenta Mesclagem | Ferramenta **Mistura** |
+| `H` | Ferramenta Mão | Ferramenta **Panorâmica** |
+| `Z` | Ferramenta Zoom | Ferramenta **Zoom** |
+| `Ctrl+N` | Arquivo > Novo | **Arquivo > Novo** |
+| `Ctrl+Shift+N` | Arquivo > Novo do modelo | **Arquivo > Novo a partir de modelo …** |
+| `Ctrl+O` | Arquivo > Abrir | **Arquivo > Abrir …** |
+| `Ctrl+W` | Arquivo > Fechar | **Arquivo > Fechar** |
+| `Ctrl+Alt+W` | Arquivo > Fechar tudo | **Arquivo > Fechar tudo** |
+| `Ctrl+S` | Arquivo > Salvar | **Arquivo > Salvar** |
+| `Ctrl+Shift+S` | Arquivo > Salvar como | **Arquivo > Salvar como …** |
+| `Ctrl+Shift+P` | Arquivo > Inserir | **Arquivo > Importar …** |
+| `Ctrl+Shift+Alt+P` | Arquivo > Empacotar | **Arquivo > Reunir para saída …** |
+| `Ctrl+P` | Arquivo > Imprimir | **Arquivo > Imprimir …** |
+| `Ctrl+Q` | Arquivo > Sair | **Arquivo > Sair** |
+| `Ctrl+Z` | Editar > Desfazer | **Editar > Desfazer** |
+| `Ctrl+Shift+Z` | Editar > Refazer | **Editar > Refazer** |
+| `Ctrl+X` | Editar > Recortar | **Editar > Recortar** |
+| `Ctrl+C` | Editar > Copiar | **Editar > Copiar** |
+| `Ctrl+V` | Editar > Colar | **Editar > Colar** |
+| `Ctrl+A` | Selecionar > Tudo | **Editar > Selecionar tudo > Selecionar tudo** |
+| `Ctrl+Shift+A` | Selecionar > Desmarcar | **Editar > Desmarcar seleção** |
+| `Ctrl+I` | Editar > Ortografia > Verificar ortografia | **Texto > Verificação ortográfica …** |
+| `Ctrl+K` | Editar > Preferências > Geral | **Ferramentas > Opções …** |
+| `F1` | Ajuda > Ajuda do Illustrator | **Ajuda > Conteúdo da ajuda** |
+| `Ctrl+D` | Objeto > Transformar > Transformar novamente | **Editar > Repetir** |
+| `Ctrl+Shift+M` | Objeto > Transformar > Mover | **Organizar > Transformações > Posição** |
+| `Ctrl+G` | Objeto > Agrupar | **Organizar > Agrupar** |
+| `Ctrl+Shift+G` | Objeto > Desagrupar | **Organizar > Desagrupar** |
+| `Ctrl+Shift+]` | Objeto > Organizar > Trazer para frente | **Organizar > Ordem > Para a frente da camada** |
+| `Ctrl+]` | Objeto > Organizar > Avançar | **Organizar > Ordem > Avançar um** |
+| `Ctrl+[` | Objeto > Organizar > Recuar | **Organizar > Ordem > Recuar um** |
+| `Ctrl+Shift+[` | Objeto > Organizar > Enviar para trás | **Organizar > Ordem > Para trás da camada** |
+| `Ctrl+2` | Objeto > Bloquear > Seleção | **Organizar > Bloquear objeto** |
+| `Ctrl+Alt+2` | Objeto > Desbloquear tudo | **Organizar > Desbloquear todos os objetos** |
+| `Ctrl+7` | Objeto > Máscara de corte > Criar | **Efeitos > SuperClip > Colocar dentro do quadro …** |
+| `Ctrl+Alt+7` | Objeto > Máscara de corte > Liberar | **Efeitos > SuperClip > Extrair conteúdo** |
+| `Ctrl+8` | Objeto > Demarcador composto > Criar | **Organizar > Combinar** |
+| `Ctrl+Shift+Alt+8` | Objeto > Demarcador composto > Liberar | **Organizar > Separar** |
+| `Ctrl+J` | Objeto > Demarcador > Unir | **Organizar > Unir curvas** |
+| `Ctrl+Shift+O` | Tipo > Criar contornos | **Organizar > Converter em curvas** |
+| `F8` | Novo símbolo | **Editar > Símbolo > Novo símbolo …** |
+| `Ctrl+Y` | Exibir > Contorno / Visualização | **Exibir > Aramado** liga e desliga (volta à exibição anterior) |
+| `Ctrl+=` | Exibir > Mais zoom | **Exibir > Ampliar** |
+| `Ctrl+-` | Exibir > Menos zoom | **Exibir > Reduzir** |
+| `Ctrl+0` | Exibir > Ajustar prancheta na janela | **Exibir > Ajustar à página** |
+| `Ctrl+Alt+0` | Exibir > Ajustar tudo na janela | **Exibir > Ajustar a todas as páginas** |
+| `Ctrl+1` | Exibir > Tamanho real | Zoom em 100% |
+| `Ctrl+R` | Exibir > Réguas > Mostrar réguas | **Exibir > Réguas** |
+| `Ctrl+;` | Exibir > Guias > Ocultar guias | **Exibir > Linhas-guia** |
+| `Ctrl+'` | Exibir > Mostrar grade | **Exibir > Grade** |
+| `Ctrl+Shift+'` | Exibir > Ajustar à grade | **Exibir > Ajustar a > Grade** |
+| `Ctrl+U` | Exibir > Guias inteligentes | **Exibir > Ajustar a > Guias de alinhamento** |
+| `F7` | Janela > Camadas | **Janela > Janelas de encaixe > Gerenciador de objetos** |
+| `Shift+F7` | Janela > Alinhar | **Organizar > Alinhar e distribuir > Alinhar e distribuir …** |
+| `Ctrl+F10` | Janela > Traçado | **Organizar > Contorno > Caneta de contorno …** |
+| `Ctrl+Shift+F9` | Janela > Pathfinder | **Organizar > Modelagem > Modelagem …** |
+| `Shift+F8` | Janela > Transformar | **Organizar > Transformações > Posição** |
+| `Ctrl+F9` | Janela > Gradiente | **Organizar > Preenchimento > Preenchimento gradiente …** |
+| `F6` | Janela > Cor | **Organizar > Preenchimento > Preenchimento uniforme …** |
+| `F5` | Janela > Pincéis | **Janela > Janelas de encaixe > Mídia artística** |
+| `Ctrl+Shift+F11` | Janela > Símbolos | **Editar > Símbolo > Gerenciador de símbolos** |
+| `Ctrl+T` | Janela > Tipo > Caractere | **Janela > Janelas de encaixe > Propriedades do texto** |
+| `Ctrl+Alt+T` | Janela > Tipo > Parágrafo | **Janela > Janelas de encaixe > Propriedades do texto** |
+| `Shift+F6` | Janela > Aparência | **Editar > Propriedades do objeto** |
+| `Shift+F5` | Janela > Estilos de gráficos | **Janela > Janelas de encaixe > Estilos** |
+
+### Adobe® InDesign® {#keys-indesign}
+
+| Atalho | Comando no InDesign | Comando no TANGENTA |
+|---|---|---|
+| `V` | Ferramenta Seleção | Ferramenta **Seleção** |
+| `A` | Ferramenta Seleção direta | Ferramenta **Forma** |
+| `P` | Ferramenta Caneta | Ferramenta **Caneta** |
+| `T` | Ferramenta Tipo | Ferramenta **Texto** |
+| `\` | Ferramenta Linha | Ferramenta **Linha de 2 pontos** |
+| `M` | Ferramenta Retângulo | Ferramenta **Retângulo** |
+| `L` | Ferramenta Elipse | Ferramenta **Elipse** |
+| `N` | Ferramenta Lápis | Ferramenta **Mão livre** |
+| `C` | Ferramenta Tesoura | Ferramenta **Faca** |
+| `E` | Ferramenta Transformação livre | Ferramenta **Transformação livre** |
+| `G` | Ferramenta Amostra de gradiente | Ferramenta **Preenchimento interativo** |
+| `I` | Ferramenta Conta-gotas | Ferramenta **Conta-gotas de atributos** |
+| `H` | Ferramenta Mão | Ferramenta **Panorâmica** |
+| `Z` | Ferramenta Zoom | Ferramenta **Zoom** |
+| `Ctrl+N` | Arquivo > Novo > Documento | **Arquivo > Novo** |
+| `Ctrl+O` | Arquivo > Abrir | **Arquivo > Abrir …** |
+| `Ctrl+W` | Arquivo > Fechar | **Arquivo > Fechar** |
+| `Ctrl+S` | Arquivo > Salvar | **Arquivo > Salvar** |
+| `Ctrl+Shift+S` | Arquivo > Salvar como | **Arquivo > Salvar como …** |
+| `Ctrl+D` | Arquivo > Inserir | **Arquivo > Importar …** |
+| `Ctrl+E` | Arquivo > Exportar | **Arquivo > Exportar …** |
+| `Ctrl+Shift+Alt+P` | Arquivo > Empacotar | **Arquivo > Reunir para saída …** |
+| `Ctrl+P` | Arquivo > Imprimir | **Arquivo > Imprimir …** |
+| `Ctrl+Q` | Arquivo > Sair | **Arquivo > Sair** |
+| `Ctrl+Z` | Editar > Desfazer | **Editar > Desfazer** |
+| `Ctrl+Shift+Z` | Editar > Refazer | **Editar > Refazer** |
+| `Ctrl+X` | Editar > Recortar | **Editar > Recortar** |
+| `Ctrl+C` | Editar > Copiar | **Editar > Copiar** |
+| `Ctrl+V` | Editar > Colar | **Editar > Colar** |
+| `Ctrl+Shift+Alt+D` | Editar > Duplicar | **Editar > Duplicar** |
+| `Ctrl+Alt+U` | Editar > Etapa e repetição | **Editar > Etapa e repetição …** |
+| `Ctrl+A` | Editar > Selecionar tudo | **Editar > Selecionar tudo > Selecionar tudo** |
+| `Ctrl+Shift+A` | Editar > Desmarcar tudo | **Editar > Desmarcar seleção** |
+| `Ctrl+F` | Editar > Localizar/alterar | **Editar > Pesquisar e substituir > Substituir texto …** |
+| `Ctrl+I` | Editar > Ortografia > Verificar ortografia | **Texto > Verificação ortográfica …** |
+| `Ctrl+K` | Editar > Preferências > Geral | **Ferramentas > Opções …** |
+| `F1` | Ajuda > Ajuda do InDesign | **Ajuda > Conteúdo da ajuda** |
+| `Ctrl+Shift+P` | Layout > Páginas > Adicionar página | **Layout > Inserir página** |
+| `Shift+Page Up` | Layout > Página anterior | **Layout > Página anterior** |
+| `Shift+Page Down` | Layout > Próxima página | **Layout > Próxima página** |
+| `Ctrl+G` | Objeto > Agrupar | **Organizar > Agrupar** |
+| `Ctrl+Shift+G` | Objeto > Desagrupar | **Organizar > Desagrupar** |
+| `Ctrl+L` | Objeto > Bloquear | **Organizar > Bloquear objeto** |
+| `Ctrl+Alt+L` | Objeto > Desbloquear tudo na página espelhada | **Organizar > Desbloquear todos os objetos** |
+| `Ctrl+Shift+]` | Objeto > Organizar > Trazer para frente | **Organizar > Ordem > Para a frente da camada** |
+| `Ctrl+]` | Objeto > Organizar > Avançar | **Organizar > Ordem > Avançar um** |
+| `Ctrl+[` | Objeto > Organizar > Recuar | **Organizar > Ordem > Recuar um** |
+| `Ctrl+Shift+[` | Objeto > Organizar > Enviar para trás | **Organizar > Ordem > Para trás da camada** |
+| `Ctrl+8` | Objeto > Caminhos > Criar caminho composto | **Organizar > Combinar** |
+| `Ctrl+Shift+Alt+8` | Objeto > Caminhos > Liberar caminho composto | **Organizar > Separar** |
+| `Ctrl+Shift+M` | Objeto > Transformar > Mover | **Organizar > Transformações > Posição** |
+| `Ctrl+Alt+4` | Objeto > Transformar novamente > Transformar sequência novamente | **Editar > Repetir** |
+| `Ctrl+Shift+O` | Tipo > Criar contornos | **Organizar > Converter em curvas** |
+| `Ctrl+=` | Exibir > Mais zoom | **Exibir > Ampliar** |
+| `Ctrl+-` | Exibir > Menos zoom | **Exibir > Reduzir** |
+| `Ctrl+0` | Exibir > Ajustar página na janela | **Exibir > Ajustar à página** |
+| `Ctrl+1` | Exibir > Tamanho real | Zoom em 100% |
+| `Ctrl+Alt+=` | Exibir > Ajustar seleção na janela | **Exibir > Zoom na seleção** |
+| `Ctrl+R` | Exibir > Mostrar réguas | **Exibir > Réguas** |
+| `Ctrl+;` | Exibir > Grades e guias > Ocultar guias | **Exibir > Linhas-guia** |
+| `Ctrl+Shift+;` | Exibir > Grades e guias > Ajustar às guias | **Exibir > Ajustar a > Linhas-guia** |
+| `Ctrl+'` | Exibir > Grades e guias > Mostrar grade do documento | **Exibir > Grade** |
+| `Ctrl+Shift+'` | Exibir > Grades e guias > Ajustar à grade do documento | **Exibir > Ajustar a > Grade** |
+| `Ctrl+Alt+'` | Exibir > Grades e guias > Mostrar grade de linha de base | **Exibir > Grade de linha de base** |
+| `Ctrl+U` | Exibir > Grades e guias > Guias inteligentes | **Exibir > Ajustar a > Guias de alinhamento** |
+| `F12` | Janela > Páginas | **Janela > Janelas de encaixe > Páginas** |
+| `F7` | Janela > Camadas | **Janela > Janelas de encaixe > Gerenciador de objetos** |
+| `F10` | Janela > Traçado | **Organizar > Contorno > Caneta de contorno …** |
+| `F6` | Janela > Cor > Cor | **Organizar > Preenchimento > Preenchimento uniforme …** |
+| `F11` | Janela > Estilos > Estilos de parágrafo | **Janela > Janelas de encaixe > Estilos** |
+| `Shift+F11` | Janela > Estilos > Estilos de caractere | **Janela > Janelas de encaixe > Estilos** |
+| `Ctrl+F7` | Janela > Estilos > Estilos de objeto | **Janela > Janelas de encaixe > Estilos** |
+| `Shift+F7` | Janela > Objeto e layout > Alinhar | **Organizar > Alinhar e distribuir > Alinhar e distribuir …** |
+| `Ctrl+T` | Janela > Tipo e tabelas > Caractere | **Janela > Janelas de encaixe > Propriedades do texto** |
+| `Ctrl+Alt+T` | Janela > Tipo e tabelas > Parágrafo | **Janela > Janelas de encaixe > Propriedades do texto** |
+| `Ctrl+Alt+W` | Janela > Disposição do texto | **Janela > Janelas de encaixe > Propriedades do texto** |
+
+Adobe, Illustrator e InDesign são marcas da Adobe Inc. O TANGENTA não tem nenhuma relação com a Adobe.
 
 ## Na área de desenho
 

@@ -178,6 +178,62 @@ Bezug ist das **zuletzt ausgewählte Objekt** (nach der Reihenfolge, in der Sie 
 
 Im Kontextmenü steht jeweils der passende der beiden Einträge.
 
+## Links und Alternativtext {#links}
+
+Ein **Link** macht ein Objekt oder eine Textstelle im PDF anklickbar: eine Webseite, eine Mailadresse, eine Telefonnummer oder eine andere Seite des Dokuments. So führt eine Einladung direkt zur Anmeldung, ein Angebot zum Shop. Ein **Alternativtext** beschreibt ein Bild oder eine Grafik in einem Satz für Menschen, die nicht sehen, was darauf ist; Bildschirmleser lesen ihn vor.
+
+| Wo | Link | Alternativtext |
+|---|---|---|
+| Menü | **Bearbeiten > Link …** | **Bearbeiten > Alternativtext …** |
+| Kontextmenü (Rechtsklick auf das Objekt) | **Link …** | **Alternativtext …** |
+| Beim Schreiben (Rechtsklick in den Text) | **Link …** für die markierte Stelle | – |
+| Tastatur | `Strg+H` («H» wie Hyperlink), in beiden Perspektiven, beim Schreiben für die markierte Stelle | – |
+| Andockfenster [Objekteigenschaften](05-fuellung-kontur.md#docker-properties) | Feld **Link:** | Feld **Alternativtext:** |
+
+Fahren Sie mit der Maus über ein verlinktes Objekt, zeigt die Kurzinfo die Adresse. Verlinkte Textstellen sind beim Schreiben fein blau gepunktet unterstrichen; diese Linie erscheint nur am Bildschirm, nicht im Druck.
+
+### Link einfügen {#dlg-link}
+
+1. Wählen Sie das Objekt oder markieren Sie beim Schreiben den Text. Ohne Markierung nimmt TANGENTA den Link unter der Schreibmarke bzw. das Wort an der Schreibmarke.
+2. Wählen Sie **Link …** (oder `Strg+H`).
+3. Wählen Sie die Art und tragen Sie die Adresse ein, dann **OK**.
+
+| Art | Eingabe | Gespeichert als |
+|---|---|---|
+| **Webseite** | `www.beispiel.ch` oder eine ganze Adresse | `https://www.beispiel.ch` (fehlt `https://`, ergänzt TANGENTA es) |
+| **E-Mail** | `name@beispiel.ch` | `mailto:name@beispiel.ch` |
+| **Telefon** | `+41 71 123 45 67` (Leerzeichen, `-`, `/` und Klammern erlaubt) | `tel:+41711234567` |
+| **Seite im Dokument** | die Seite aus der Liste | Sprung auf diese Seite |
+
+Unter dem Feld steht, was gespeichert wird, oder rot, warum die Eingabe nicht gilt; **OK** geht erst mit einer gültigen Adresse. Tippen Sie eine Mailadresse oder Telefonnummer unter **Webseite**, erkennt TANGENTA die richtige Art selbst. Andere Arten von Adressen (etwa `javascript:` oder `file:`) nimmt TANGENTA nie an.
+
+Bei Text ist **Verlinkten Text unterstreichen** vorgewählt, damit man im PDF sieht, wo man klicken kann. Tippen Sie am Ende eines Links weiter, gehört der neue Text nicht mehr dazu.
+
+**Link entfernen** erscheint, wenn schon ein Link besteht; bei Text verschwindet damit auch seine Unterstreichung. Jede Änderung ist ein Schritt für **Rückgängig**.
+
+Mit der [Blitzkorrektur](20-optionen.md#opt-text-quickcorrect) **Automatisch Hyperlink setzen** werden Webadressen (`www.…`, `https://…`) und Mailadressen schon beim Tippen zu Links, sobald ein Leerzeichen oder ein Absatzende folgt.
+
+### Alternativtext {#dlg-alt-text}
+
+1. Wählen Sie das Bild oder die Grafik.
+2. Wählen Sie **Alternativtext …**.
+3. Beschreiben Sie in einem Satz, was zu sehen ist, und klicken Sie **OK**.
+
+Links im Dialog sehen Sie eine Vorschau der Auswahl. Der Zähler darunter empfiehlt höchstens etwa 150 Zeichen; Zeilenumbrüche werden zu Leerzeichen. Reine Zierde (Linien, Hintergründe) braucht keinen Alternativtext. Ein Alternativtext an einer Gruppe oder einem Bildrahmen gilt auch für das Bild darin.
+
+### Was in der Ausgabe ankommt {#links-output}
+
+| Ausgabe | Links | Alternativtext |
+|---|---|---|
+| **Als PDF freigeben**, **PDF zum Verschicken** | anklickbare Flächen über dem Objekt bzw. je Zeile über der Textstelle, auch gedreht und auf jeder Seite; abschaltbar mit **Verknüpfungen berücksichtigen** | als Beschreibung des Links, wenn das Objekt einen Link hat |
+| **Datei > Exportieren …** als PDF | anklickbar (auch ohne Ghostscript) | wie oben |
+| **SVG** und **HTML** | `<a>` über dem Objekt; Seitenlinks springen im HTML auf den Abschnitt der Seite | `<title>` und `aria-label` mit der Rolle «Bild» |
+| **PDF/X** und **PDF für die Druckerei** | entfallen (der Standard verbietet anklickbare Flächen im Endformat) | – |
+
+> **Grenze:** Ein vollständig getaggtes, barrierefreies PDF (PDF/UA) mit Lesereihenfolge und Alternativtext an jedem Bild erzeugt TANGENTA noch nicht; Qt und Ghostscript schreiben keine Struktur für den Seiteninhalt. Im PDF steht der Alternativtext darum nur bei verlinkten Objekten. Für Webseiten und SVG ist er vollständig.
+
+Die [Vorabkontrolle](12-dateien.md#dlg-pdf) meldet auf Wunsch Bilder ohne Alternativtext: Register **Dokument**, **Bilder ohne Alternativtext melden**.
+
 ## Formen: verschmelzen, zuschneiden, Schnittmenge
 
 Mit den Formbefehlen verrechnen Sie mehrere Objekte zu neuen Umrissen. Sie stehen unter **Anordnen > Formen**, als Knöpfe in der Eigenschaftsleiste (sobald mindestens zwei Objekte ausgewählt sind) und im Andockfenster **Formen**.
@@ -316,3 +372,112 @@ Ein- und ausschalten unter **Ansicht > Ausrichten an**:
 - Die Einrast-Arten: **Knoten**, **Schnittpunkt**, **Mittelpunkt**, **Quadrant**, **Tangente**, **Senkrecht**, **Rand**, **Mitte**, **Textbasislinie**.
 
 **Dynamische Hilfslinien** zeigen beim Zeichnen vorübergehende Linien durch Einrast-Punkte (mit Winkel- und Abstands-Bildschirmtipp). **Ausrichtungshilfslinien** zeigen, wenn Kanten oder Mitten des gezogenen Objekts mit anderen Objekten fluchten. Ihre Einstellungen stehen auf den gleichnamigen Seiten der Optionen. Hilfslinien, Gitter und Grundlinienraster beschreibt das Kapitel [Seiten und Ebenen](11-seiten-ebenen.md#guides).
+
+### Gleiche Abstände und Seitenmitte {#equal-spacing}
+
+Verschieben Sie ein Objekt neben anderen, rastet es ein, sobald sein Abstand zum Nachbarn gleich gross ist wie der Abstand auf der anderen Seite oder wie der Abstand zwischen den nächsten Nachbarn. Violette Strecken mit dem Mass in mm zeigen die gleichen Abstände, waagrecht in einer Reihe und senkrecht in einer Spalte. Beim Verschieben rastet das Objekt auch auf der waagrechten und der senkrechten Mitte der Seite ein; eine gestrichelte Linie zeigt sie. Beim Ändern der Grösse zeigt und fängt TANGENTA die gleichen Abstände ebenso.
+
+So verteilen Sie drei oder mehr Objekte gleichmässig, ohne zu messen. Das gilt in beiden Perspektiven. Ausschalten lässt es sich unter **Extras > Optionen > Arbeitsbereich > Ausrichtungshilfslinien** mit **Gleiche Abstände anzeigen** (siehe [Ausrichtungshilfslinien](20-optionen.md#opt-ws-alignment-guides)).
+
+## Diagramme {#charts}
+
+Ein Diagramm zeigt Zahlen als Säulen, Balken, Linie, Fläche, Kreis, Ring oder Fortschrittsanzeige. Es ist ein eigenes Objekt: Die Zahlen bleiben im Dokument gespeichert, und das Diagramm zeichnet sich bei jeder Änderung neu. Es ist Vektorgrafik und bleibt in jeder Grösse scharf; der Text verwendet die Standardschrift des Dokuments.
+
+> **Ablauf:** Schritt für Schritt unter [Diagramm aus einer Excel- oder Calc-Tabelle](18-ablaeufe.md#workflow-chart).
+
+| Art | Wofür | Besonderes |
+|---|---|---|
+| **Säulendiagramm** | Werte vergleichen, zum Beispiel Umsatz je Quartal | auch gestapelt |
+| **Balkendiagramm** | wie Säulen, aber waagrecht; gut für lange Namen | auch gestapelt |
+| **Liniendiagramm** | Verlauf über die Zeit | geglättet, mit Punkten |
+| **Flächendiagramm** | Verlauf mit gefüllter Fläche | auch gestapelt, geglättet |
+| **Kreisdiagramm** | Anteile an einem Ganzen | nur die erste Reihe |
+| **Ringdiagramm** | wie Kreis, mit Loch in der Mitte | nur die erste Reihe |
+| **Fortschrittsanzeige** | ein Wert von einem Maximum, als Ring oder Balken, mit grosser Zahl | nur der erste Wert |
+
+### Einfügen
+
+- **Bearbeiten > Diagramm > Diagramm …** öffnet den Dialog [Diagrammdaten](#dlg-chart): Art wählen, Zahlen eingeben oder einfügen, **Einfügen**.
+- **Bearbeiten > Diagramm > Säulendiagramm** (und die übrigen Arten) fügt das Diagramm gleich mit Beispieldaten in die Mitte der sichtbaren Seite ein.
+- In «Einfach»: Register **Elemente**, Abschnitt **Diagramme** mit Vorlagen wie «Säulen 100 %», «Halbring» und «Tacho» (siehe [Diagramme in «Einfach»](21-einfach.md#simple-elemente-charts)).
+
+Ein neues Diagramm nimmt die Farben des Dokuments: die Hausfarben, wenn ein CI-Paket verknüpft ist, sonst die eigenen Farben der Dokumentpalette, sonst die Standardfarben. Einfügen ist ein Rückgängig-Schritt.
+
+### Ändern
+
+- **Doppelklick** auf das Diagramm oder **Diagrammdaten bearbeiten …** im Kontextmenü (Rechtsklick) öffnet den Dialog [Diagrammdaten](#dlg-chart) mit allen Einstellungen.
+- Die **Eigenschaftsleiste** zeigt für ein ausgewähltes Diagramm Lage und Grösse, **Diagrammart**, je nach Art **Gestapelt** (dann auch **100 % (Anteile)**), **Geglättet**, **Punkte zeigen** und **Halbkreis** (Kreis, Ring; beim Fortschritt **Halbkreis (Tacho)**), die **Legende** (keine, oben, rechts, unten), **Werte anzeigen**, **Diagrammdaten bearbeiten …** und die Farben (ein Klick auf das Farbfeld zeigt die Farbe jeder Reihe zum Ändern).
+- In «Einfach» zeigt die Kontextleiste **Typ**, **Daten bearbeiten …**, **Farben**, **Legende**, Werte anzeigen und Gestapelt (siehe [Die Kontextleiste](21-einfach.md#simple-context)).
+- Verschieben, skalieren und drehen Sie das Diagramm wie jedes andere Objekt. Die Schriftgrösse der Beschriftungen stellen Sie im Dialog ein.
+
+Jede Änderung der Daten oder Einstellungen ist ein Rückgängig-Schritt.
+
+### In Formen und Texte umwandeln
+
+**Anordnen > In Kurven konvertieren** (`Strg+Q`) macht aus dem Diagramm eine gewöhnliche Gruppe aus Formen und Texten, in «Einfach» **Mehr … > In Formen und Texte umwandeln**. Danach können Sie jede Säule und jede Beschriftung einzeln gestalten, die Zahlen aber nicht mehr ändern. Das ist ein Rückgängig-Schritt.
+
+### Ausgabe und Grenzen
+
+- Am Bildschirm, im Druck, im PDF, in Bildern sowie in SVG und EPS erscheint das Diagramm als Vektorgrafik; Beschriftungen bleiben im PDF echter, durchsuchbarer Text.
+- Formate ohne eigenes Diagramm (zum Beispiel CDR, AI und DXF) erhalten es als Gruppe aus Kurven und Texten.
+- Ein Diagramm hat höchstens 100 Kategorien und 12 Reihen.
+- Ältere Versionen von TANGENTA (bis 0.95) kennen keine Diagramme und können Dokumente mit Diagrammen nicht öffnen. Muss jemand das Dokument mit einer älteren Version öffnen, wandeln Sie die Diagramme vorher in Formen und Texte um.
+
+## Diagrammdaten {#dlg-chart}
+
+Der Dialog heisst beim Einfügen **Diagramm einfügen**, beim Ändern **Diagrammdaten bearbeiten**. Oben wählen Sie die Art, links stehen die Daten, rechts die Vorschau und darunter die Register **Darstellung** sowie **Farben und Schrift**. Die Vorschau zeigt jede Änderung sofort. **Einfügen** bzw. **OK** übernimmt alles in einem Rückgängig-Schritt, **Abbrechen** verwirft es.
+
+### Art
+
+Die Knöpfe oben zeigen die sieben Arten mit einem kleinen Bild in den gewählten Farben: **Säulendiagramm**, **Balkendiagramm**, **Liniendiagramm**, **Flächendiagramm**, **Kreisdiagramm**, **Ringdiagramm** und **Fortschrittsanzeige**. Ein Klick wechselt die Art; die Daten bleiben.
+
+### Daten
+
+Die Tabelle ist aufgebaut wie in einer Tabellenkalkulation:
+
+- Die **erste Zeile** enthält die Namen der Reihen, zum Beispiel «2025» und «2026».
+- Die **erste Spalte** enthält die Kategorien, zum Beispiel «Q1» bis «Q4» oder die Monate.
+- In den übrigen Zellen stehen die Zahlen. Schreiben Sie sie wie gewohnt, auf Deutsch mit Komma (`12,5`).
+
+Unter der Tabelle steht, wie viele Kategorien und Reihen es sind. Zellen ohne gültige Zahl sind rot und bleiben im Diagramm leer.
+
+| Knopf | Wirkung |
+|---|---|
+| **Kategorie (Zeile) hinzufügen** | neue Zeile am Ende |
+| **Markierte Zeilen entfernen** | löscht die markierten Kategorien |
+| **Reihe (Spalte) hinzufügen** | neue Spalte am Ende |
+| **Markierte Reihen entfernen** | löscht die markierten Reihen |
+| **Tabelle aus der Zwischenablage übernehmen (Excel, LibreOffice Calc)** | ersetzt die Daten durch die kopierte Tabelle |
+| **Tabelle importieren (CSV, Excel, Calc) …** | liest eine Datei: `.csv`, `.tsv`, `.txt`, `.xlsx` oder `.ods` |
+
+**Aus Excel oder Calc einfügen:** Markieren Sie in der Tabellenkalkulation die Zellen samt Überschriften, kopieren Sie sie (`Strg+C`), klicken Sie in die Tabelle des Dialogs und drücken Sie `Strg+V`. TANGENTA erkennt selbst, ob die erste Zeile Namen und die erste Spalte Kategorien enthält. Steht beim Import keine Tabelle oder keine Zahl in der Datei, meldet der Dialog das.
+
+### Darstellung
+
+| Feld | Wirkung | Gilt für |
+|---|---|---|
+| **Titel:** | Überschrift über dem Diagramm; leer = ohne Titel | alle |
+| **Legende:** | **Keine**, **Oben**, **Rechts** oder **Unten** | alle ausser Fortschritt |
+| **Werte anzeigen** | schreibt die Zahl an jede Säule, jeden Punkt oder jedes Stück | alle ausser Fortschritt |
+| **Gitternetzlinien** | Hilfslinien an den Werten der Achse, hinter den Säulen und Linien | Säulen, Balken, Linie, Fläche |
+| **Gestapelt** | Reihen übereinander statt nebeneinander | Säulen, Balken, Fläche |
+| **Geglättet** | runde Kurven statt Ecken | Linie, Fläche |
+| **Punkte zeigen** | Punkte an den Werten | Linie |
+| **Einheit:** | Zeichen nach den Zahlen, zum Beispiel %, CHF, € oder kg; leer = keine | alle |
+| **Nachkommastellen:** | **Automatisch** oder 0 bis 4 | alle |
+| **Startwinkel:** | wo das erste Stück beginnt (0 bis 359 Grad) | Kreis, Ring |
+| **Lochgrösse:** | Grösse des Lochs in Prozent | Ring, Fortschritt als Ring |
+| **Maximum:** | der Wert, der dem vollen Ring bzw. Balken entspricht (100 = Prozent) | Fortschritt |
+| **Darstellung:** | **Ring** oder **Balken** | Fortschritt |
+
+### Farben und Schrift
+
+| Feld | Wirkung |
+|---|---|
+| **Farbreihe:** | **Hausfarben (CI «…»)**, wenn ein CI-Paket verknüpft ist, **Dokumentfarben**, **Standard**, **Blautöne**, **Warm**, **Grüntöne**, **Graustufen** oder **Eigene Farben**. Die Reihe «Standard» ist so gewählt, dass benachbarte Farben auch bei Farbfehlsichtigkeit unterscheidbar bleiben. |
+| **Je Reihe:** bzw. **Je Kategorie:** | ein Farbknopf je Reihe, bei Kreis und Ring je Kategorie; eine eigene Farbe stellt die Farbreihe auf **Eigene Farben** |
+| **Schrift:** | Farbe der Beschriftungen |
+| **Hintergrund:** | **Fläche hinter dem Diagramm** ein- oder ausschalten und ihre Farbe wählen |
+| **Schriftgrösse:** | Grösse der Beschriftungen in Punkt |
+| **Ecken der Säulen:** | abgerundete Ecken in mm (Säulen, Balken) |
+| **Linienstärke:** | Stärke der Linie in mm (Linie, Fläche) |

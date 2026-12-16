@@ -5,6 +5,8 @@
 #include "AiImageJob.h"
 #include "Busy.h"
 #include "Icons.h"
+#include "ImageObject.h"
+#include "SuperClipObject.h"
 
 #include <QBuffer>
 #include <QComboBox>
@@ -235,6 +237,39 @@ AiExpandDialog::~AiExpandDialog()
 AiExpandDialog::Target AiExpandDialog::target() const
 {
     return Target(m_target->currentData().toInt());
+}
+
+AiExpandDialog::Context AiExpandDialog::contextFor(const ImageObject& image, const QSizeF& page, double bleed)
+{
+    Context context;
+    context.image = image.image();
+    context.size = image.size();
+    context.transform = image.transform();
+    context.page = page;
+    context.bleed = bleed;
+    // Rahmen: der eigene (mit dem Formwerkzeug grösser gezogen) oder der SuperClip-Rahmen, in dem das Bild steckt
+    QMarginsF frame = expand::toFrame(image);
+    if (const auto* clip = node_cast<SuperClipObject>(image.parent()); clip && clip->frame() && clip->frame() != &image) {
+        const QMarginsF cover = expand::toCover(image.size(), image.transform(), clip->frame()->boundingRect());
+        frame = QMarginsF(std::max(frame.left(), cover.left()), std::max(frame.top(), cover.top()), std::max(frame.right(), cover.right()),
+                          std::max(frame.bottom(), cover.bottom()));
+    }
+    context.frame = frame;
+    return context;
+}
+
+QStringList AiExpandDialog::aspectLabels()
+{
+    QStringList labels;
+    for (const AspectChoice& a : kAspects)
+        labels << QString::fromUtf8(a.label);
+    return labels;
+}
+
+void AiExpandDialog::setAspect(int index)
+{
+    if (index >= 0 && index < m_aspect->count())
+        m_aspect->setCurrentIndex(index);
 }
 
 void AiExpandDialog::setTarget(Target t)

@@ -38,7 +38,11 @@ Stellen Sie unter **Ansicht > Oberflächengrösse** eine andere Stufe ein (70 % 
 
 ### Wie erfahre ich von neuen Versionen?
 
-**Hilfe > Nach neuer Version suchen …** fragt bei GitHub nach der neuesten Veröffentlichung. Ist die Option «Beim Start nach neuen Versionen suchen» unter **Extras > Optionen > Arbeitsbereich > Allgemein** eingeschaltet, prüft TANGENTA das bei jedem Start. Dabei wird nur die öffentliche Liste der Veröffentlichungen abgefragt, ohne Angaben zu Ihnen. Ihre installierte Version zeigt **Hilfe > Über TANGENTA …**.
+**Hilfe > Nach neuer Version suchen …** fragt bei GitHub (`api.github.com`) nach der neuesten Veröffentlichung. Ist die Option «Beim Start nach neuen Versionen suchen» unter **Extras > Optionen > Arbeitsbereich > Allgemein** eingeschaltet, prüft TANGENTA das bei jedem Start. Gesendet wird dabei nur die Programmversion; GitHub sieht wie bei jedem Abruf Ihre IP-Adresse. Ob TANGENTA von selbst sucht, wählen Sie im Setup; ohne diese Wahl fragt TANGENTA einmal nach dem ersten Start (siehe [Neue Versionen](01-erste-schritte.md#setup-updatecheck)). Ihre installierte Version zeigt **Hilfe > Über TANGENTA …**.
+
+### Wie ändere ich später Schriften, Vorlagen oder KI-Modelle? (Windows)
+
+Öffnen Sie **Einstellungen > Apps > TANGENTA > Ändern** und wählen Sie im Setup **Ändern**. Die Register **Modelle**, **Fonts** und **Vorlagen** zeigen, was installiert ist; setzen oder entfernen Sie die Haken und klicken Sie **Übernehmen**. Hat das Setup keine Kopie von sich aufbewahrt, fragt es nach dem Setup der installierten Version oder lädt es herunter. Siehe [Später ändern, reparieren oder entfernen](01-erste-schritte.md#setup-maintenance).
 
 ## KI
 
@@ -95,6 +99,10 @@ Beim ersten lokalen Freistellen lädt TANGENTA zudem einmalig das Freistellmodel
 
 Für EPS, PS und ältere AI-Dateien nutzt TANGENTA das Programm Ghostscript. In den Windows-Paketen ist es enthalten. Unter Linux und macOS installieren Sie Ghostscript selbst, zum Beispiel mit `sudo apt install ghostscript` oder über Homebrew. Meldet TANGENTA «Ghostscript liess sich nicht starten.», fehlt es oder ist nicht im Suchpfad.
 
+### Freistellen oder Auflösung erhöhen dauert sehr lange
+
+Diese KI-Modelle rechnen auf Ihrem Rechner. Auf einer Grafikkarte sind sie um ein Vielfaches schneller als auf dem Prozessor. Prüfen Sie unter **Extras > Optionen > Global > KI** das Feld **Grafikkarte für KI-Modelle:**; **Automatisch** nimmt die eigenständige Karte mit dem meisten Speicher (siehe [Grafikkarte für KI-Modelle](09-ki.md#ai-gpu)). Meldet die Statusleiste, dass ein Modell auf dem Prozessor weiterrechnet, reicht der Speicher der Karte für dieses Modell nicht. Bei **Auflösung mit KI erhöhen** wählen Sie ohne Grafikkarte **Schnell**: Das ist etwa zehnmal schneller als **Beste Qualität (Fotos)**.
+
 ### Ein eingefügtes Bildschirmfoto ist kleiner als erwartet
 
 Grosse Bilder aus der Zwischenablage verkleinert TANGENTA beim Einfügen auf die Seitengrösse. Skalieren Sie das Bild danach auf die gewünschte Grösse. Siehe [Zwischenablage](02-oberflaeche.md#clipboard).
@@ -106,6 +114,10 @@ Grosse Bilder aus der Zwischenablage verkleinert TANGENTA beim Einfügen auf die
 Diese Tasten wirken nur, wenn die Zeichenfläche den Fokus hat. Steht der Cursor in einem Feld der Eigenschaftsleiste oder eines Andockfensters, gehört die Taste diesem Feld. Klicken Sie einmal auf die Zeichenfläche und versuchen Sie es erneut.
 
 Auch beim Eingeben von Text gehören die Tasten dem Textwerkzeug. Wechseln Sie zuerst zum Auswahlwerkzeug.
+
+### Menüs, Werkzeuge und Andockfenster fehlen
+
+Sie arbeiten wahrscheinlich in der Perspektive «Einfach». Sie zeigt nur kurze Menüs, die Seitenleiste und die Kontextleiste. Klicken Sie oben rechts neben den Menüs auf den Knopf **Einfach** und wählen Sie **Fortgeschritten**, oder klicken Sie in einem Menü auf **Alle Befehle: zu «Fortgeschritten» wechseln**. Ihr Dokument bleibt dabei, wie es ist. Die Tastenkürzel wirken übrigens in beiden Perspektiven. Siehe [Einfach arbeiten](21-einfach.md#simple-perspectives).
 
 ### Ein Andockfenster ist verschwunden
 

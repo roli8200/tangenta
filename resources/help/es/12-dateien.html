@@ -155,8 +155,8 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Si el archivo debe ser un documento propio, ábralo con <strong>Archivo &gt; Abrir …</strong> en lugar de importarlo.</p>
-<h3 id="cdr"><a name="cdr"></a>Archivos de CorelDRAW (CDR, CMX)</h3>
-<p>TANGENTA abre directamente los archivos CDR y CMX, sin ningún programa adicional. Importa curvas, rellenos (incluidos los rellenos degradados y los rellenos de malla), contornos, transparencia, contenido de PowerClip (como SuperClip en TANGENTA), texto, capas y todas las páginas.</p>
+<h3 id="cdr"><a name="cdr"></a>Archivos CDR y CMX</h3>
+<p>TANGENTA abre directamente los archivos CDR y CMX, sin ningún programa adicional. Importa curvas, rellenos (incluidos los rellenos degradados y los rellenos de malla), contornos, transparencia, contenido de marcos (como SuperClip en TANGENTA), texto, capas y todas las páginas.</p>
 <p>Al exportar, elija como tipo de archivo entre <strong>CDR – dibujo vectorial (versión 16, X6)</strong> y <strong>CDR – dibujo vectorial (versión 13, X3)</strong>. Se escriben las curvas, los rellenos, los contornos, las capas y las páginas.</p>
 <h2 id="dlg-place-page"><a name="dlg-place-page"></a>Colocar página</h2>
 <p>Con <strong>Archivo &gt; Colocar página …</strong> (también en <strong>Edición</strong>) coloca una página de este u otro documento de TANGENTA como <strong>objeto vinculado</strong> en la página actual, de forma parecida a un archivo colocado en un programa de maquetación. El objeto muestra la página con todos sus objetos como vectores y la sigue por sí mismo: si cambia la página de origen, el objeto cambia con ella.</p>
@@ -517,7 +517,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>Documento</strong></td>
-<td><strong>Autor:</strong>, <strong>Palabras clave:</strong>, <strong>Asunto:</strong>, <strong>Optimizar para visualización rápida en la web</strong>, <strong>Generar marcadores</strong> (uno por página con su nombre), <strong>Generar miniaturas</strong>, <strong>Al iniciar, mostrar:</strong>, <strong>Codificación</strong> ASCII 85 o binaria</td>
+<td><strong>Autor:</strong>, <strong>Palabras clave:</strong>, <strong>Asunto:</strong>, <strong>Optimizar para visualización rápida en la web</strong>, <strong>Incluir hipervínculos</strong> (<a href="04-objekte.html#links">enlaces</a> en los que se puede hacer clic; desactivado con PDF/X), <strong>Generar marcadores</strong> (uno por página con su nombre), <strong>Generar miniaturas</strong>, <strong>Al iniciar, mostrar:</strong>, <strong>Codificación</strong> ASCII 85 o binaria, <strong>Accesibilidad</strong>: <strong>Avisar de imágenes sin texto alternativo</strong> (comprobación previa)</td>
 </tr>
 <tr>
 <td><strong>Objetos</strong></td>
@@ -533,7 +533,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>Sin problemas</strong> / <strong>Problemas</strong></td>
-<td>Comprobación previa: enumera los posibles problemas con una explicación. <strong>No volver a comprobar</strong> la desactiva. Si informa de errores, TANGENTA pregunta antes de escribir el archivo.</td>
+<td>Comprobación previa: enumera los posibles problemas con una explicación. <strong>No volver a comprobar</strong> la desactiva. Si informa de errores, TANGENTA pregunta antes de escribir el archivo. Con mapas de bits de menos de 150 ppp (CMYK y PDF/X), indica la resolución más baja y propone como solución <a href="08-bitmaps.html#dlg-ai-upscale">Aumentar resolución con IA</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -618,7 +618,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>en la carpeta «Documentos vinculados», los documentos de los que proceden las <a href="#dlg-place-page">páginas colocadas</a>; la copia del documento remite a estos archivos,</li>
 <li>el informe «Info-salida.txt» con los tamaños de página, las fuentes, las imágenes y su resolución efectiva.</li>
 </ul>
-<p>Las fuentes sin archivo de fuente y las imágenes por debajo de 200 ppp se indican al final y en el informe.</p>
+<p>Las fuentes sin archivo de fuente y las imágenes por debajo de 200 ppp se indican al final y en el informe. Para las imágenes demasiado pequeñas, el mensaje propone como solución <strong>Mapas de bits &gt; Aumentar resolución con IA …</strong> (véase <a href="08-bitmaps.html#dlg-ai-upscale">Aumentar resolución con IA</a>).</p>
 <blockquote>
 <p><strong>Atención:</strong> Compruebe la licencia de una fuente antes de pasar a otros sus archivos de fuente.</p>
 </blockquote>
@@ -696,4 +696,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li><strong>Guardar como PDF …</strong>: el nombre propuesto es «… – listo-para-imprimir.pdf».</li>
 </ol>
 <p>El PDF contiene el formato final (TrimBox) y el sangrado (BleedBox) de cada página para que la imprenta corte correctamente. El formato del papel no importa aquí: cada página se convierte en una hoja de PDF propia.</p>
+<blockquote>
+<p><strong>Consejo:</strong> En la perspectiva «Sencillo», <strong>Descargar &gt; PDF para la imprenta</strong> hace lo mismo en un solo paso: sangrado de la barra contextual (si no, 3 mm), sangrado que falta reflejado, valor preestablecido Preimpresión. Véase <a href="21-einfach.html#simple-download">Descargar</a>.</p>
+</blockquote>
 </body></html>

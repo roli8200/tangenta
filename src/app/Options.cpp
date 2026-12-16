@@ -1,6 +1,8 @@
 #include "Options.h"
 
 #include "CiSupport.h"
+#include "Language.h"
+#include "Perspective.h"
 #include "TemplateLibrary.h"
 
 #include "Editor.h"
@@ -32,6 +34,10 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("ws/general/sounds"), true},
         // Farbschema: 0 Wie System, 1 Hell, 2 Dunkel (theme::Scheme)
         {QStringLiteral("ws/general/colorScheme"), 1},
+        // Perspektive beim Start: 0 Einfach, 1 Fortgeschritten, 2 Zuletzt verwendet; beim Anlegen und Öffnen fragen
+        // (Vorgabe des Rechners: AskPerspective, siehe Perspective.h)
+        {QStringLiteral("ws/general/startPerspective"), 2},
+        {QStringLiteral("ws/general/askPerspective"), true},
         // --- Anzeige
         {QStringLiteral("ws/display/proof"), false},
         {QStringLiteral("ws/display/interruptRedraw"), true},
@@ -43,6 +49,9 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("ws/display/postscript"), true},
         {QStringLiteral("ws/display/antialiasBitmaps"), true},
         {QStringLiteral("ws/display/hideCurveBox"), false},
+        // Sicherheitsabstand (ROKA 15.12.2026, «Einfach»): Linie innen auf der Seite; dieselbe Strecke prüft «Vor dem Druck prüfen»
+        {QStringLiteral("ws/display/safetyMargin"), false},
+        {QStringLiteral("ws/display/safetyDistance"), 4.0},
         {QStringLiteral("ws/display/highlightOutline"), false},
         {QStringLiteral("ws/display/fullPreview"), 1},
         {QStringLiteral("ws/display/gradientSteps"), 256},
@@ -80,6 +89,7 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("ws/alignguides/useMargins"), false},
         {QStringLiteral("ws/alignguides/margin"), 5.0},
         {QStringLiteral("ws/alignguides/marginScope"), 1},
+        {QStringLiteral("ws/alignguides/equalSpacing"), true}, // gleiche Abstände und Seitenmitte (B3)
         // --- Warnungen (ausgeschaltete, durch Komma getrennt)
         {QStringLiteral("ws/warnings/off"), QString()},
         // --- VBA
@@ -377,7 +387,9 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("global/mcp/port"), 47811},
         {QStringLiteral("global/mcp/token"), QString()},
         {QStringLiteral("global/mcp/write"), true},
-        {QStringLiteral("ws/general/updateCheck"), true},
+        // Nach neuen Versionen suchen: nur mit Zustimmung (ROKA 16.12.2026, SignPath). Vorgabe ist die Wahl beim
+        // Installieren (UpdateCheck des Rechners); ohne sie aus, bis die einmalige Frage beantwortet ist (UpdateCheck.h)
+        {QStringLiteral("ws/general/updateCheck"), false},
         {QStringLiteral("global/ai/claudePath"), QString()},
         // Websuche der KI: 0 = SearXNG, 1 = Brave Search
         {QStringLiteral("global/web/provider"), 0},
@@ -453,6 +465,14 @@ bool Options::known(const QString& key) const
 
 QVariant Options::defaultValue(const QString& key) const
 {
+    // Schulen und Vereine geben die Frage nach der Perspektive für den ganzen Rechner vor (AskPerspective)
+    if (key == QLatin1String("ws/general/askPerspective"))
+        if (const std::optional<bool> ask = perspective::machinePolicy().ask)
+            return *ask;
+    // Wahl beim Installieren «Automatisch nach neuen Versionen suchen» (Setup, MSI UPDATECHECK)
+    if (key == QLatin1String("ws/general/updateCheck"))
+        if (const std::optional<bool> update = perspective::machinePolicy().updateCheck)
+            return *update;
     return defaults().value(key);
 }
 
@@ -574,8 +594,10 @@ double Options::rulerValue(double mm, bool horizontal) const
 QString Options::positionText(const QPointF& mm) const
 {
     const int decimals = std::clamp(integer(QStringLiteral("ws/edit/precision")), 0, 6);
-    const QString x = QString::number(rulerValue(mm.x(), true), 'f', decimals);
-    const QString y = QString::number(rulerValue(mm.y(), false), 'f', decimals);
+    // Sprache der Oberfläche: Deutsch mit Komma (12,500 ; 7,250), Englisch mit Punkt
+    const QLocale locale = uiLocale();
+    const QString x = locale.toString(rulerValue(mm.x(), true), 'f', decimals);
+    const QString y = locale.toString(rulerValue(mm.y(), false), 'f', decimals);
     return QStringLiteral("( %1 ; %2 ) %3").arg(x, y, unitSymbol(rulerUnit(true)));
 }
 

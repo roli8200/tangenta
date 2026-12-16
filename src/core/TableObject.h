@@ -46,8 +46,39 @@ public:
         std::array<int, 4> borders{0, 0, 0, 0};
         int rowSpan = 1;
         int colSpan = 1;
+        // Etikett (ROKA 15.12.2026): die Füllfarbe liegt als runde Marke hinter dem Text statt über der ganzen Zelle
+        // (Status «Erledigt», Kategorie «Büro» …)
+        bool chip = false;
+        // Bildzelle: zeigt ein Bild (Schlüssel im Bildvorrat, füllt die Zelle bis auf den Innenabstand); leer = Platzhalter
+        // (nur am Bildschirm), ein abgelegtes Foto füllt sie
+        bool picture = false;
+        QString image;
         friend bool operator==(const Cell&, const Cell&) = default;
     };
+    // Tabellenstil (ROKA 15.12.2026, «Einfach» › Elemente › Tabellen, auch «Fortgeschritten»): Titel, Kopf, Streifen,
+    // Summenzeile und Linien aus einer Akzentfarbe für die ganze Tabelle; neue Zeilen folgen ihm. Eigene Farben der Zellen
+    // und bedingte Formate gehen vor. Ohne Akzentfarbe: kein Stil (wie bisher).
+    enum class Lines {
+        All,       // Gitter (wie bisher)
+        Rows,      // nur waagrechte Linien zwischen den Zeilen
+        FrameRows, // Rahmen aussen und waagrechte Linien
+        Header,    // nur unter dem Kopf und über der Summenzeile
+        None,      // keine Linien
+    };
+    struct Look {
+        std::optional<Color> accent;
+        int titleRows = 0;        // oberste Zeilen: Titel (Akzentfarbe, helle fette Schrift)
+        int headerRows = 0;       // danach: Spaltenköpfe (ohne Titel kräftig, sonst hell getönt; fett)
+        bool bands = false;       // jede zweite Zeile des Inhalts leicht getönt
+        int totalRows = 0;        // letzte Zeilen: Summe (fett, getönt, Linie darüber)
+        bool firstColumn = false; // erste Spalte fett
+        Lines lines = Lines::All;
+        double radius = 0.0; // äussere Ecken gerundet (mm)
+        bool active() const { return accent.has_value(); }
+        friend bool operator==(const Look&, const Look&) = default;
+    };
+    // Rolle einer Zeile im Tabellenstil
+    enum class RowRole { Body, Band, Title, Header, Total };
     // Zellbereich (einschliesslich)
     struct Range {
         int row0 = 0, col0 = 0, row1 = 0, col1 = 0;
@@ -210,6 +241,32 @@ public:
     CharFormat textFormat() const { return m_format; }
     void setTextFormat(const CharFormat& f);
 
+    // --- Tabellenstil, Etiketten und Bildzellen (ROKA 15.12.2026) ---------------------------------------------------
+    const Look& look() const { return m_look; }
+    void setLook(const Look& look);
+    RowRole rowRole(int row) const;
+    // Farben des Stils (abgeleitet aus der Akzentfarbe); leer = keine
+    std::optional<Color> lookFill(int row, int column) const;
+    std::optional<Color> lookTextColor(int row, int column) const;
+    bool lookBold(int row, int column) const;
+    // Mischfarbe aus dem Akzent: kräftig (Titel), Kopf getönt, Streifen, Summe
+    static Color tint(const Color& accent, double towardsWhite);
+    // Weiss oder dunkle Schrift auf einer Füllung
+    static Color inkOn(const Color& fill);
+    // Eigene Schriftgrösse einer Zelle (0 = Schrift der Tabelle)
+    void setCellSize(int row, int column, double pt);
+    void setCellChip(int row, int column, bool chip);
+    // Runde Marken der Etiketten (lokal) mit ihrer Farbe, nur sichtbare Zellen mit Text
+    QList<std::pair<QPainterPath, Color>> chipShapes() const;
+    void setCellPicture(int row, int column, bool picture);
+    void setCellImage(int row, int column, const QString& key);
+    // Fläche des Bildes in einer Bildzelle (lokal, ohne Innenabstand)
+    QRectF pictureRect(int row, int column) const;
+    // Umriss der Tabelle mit den gerundeten Ecken des Stils (lokal)
+    QPainterPath outline() const;
+    // Bildschlüssel aller Bildzellen (Speichern)
+    QStringList imageKeys() const;
+
     static constexpr double kCellMargin = 1.0; // mm Innenabstand (Vorgabe)
     double cellMargin() const { return m_margin; }
     void setCellMargin(double mm);
@@ -245,12 +302,16 @@ private:
     QString m_linkSheet;
     QList<Rule> m_rules;
     double m_margin = kCellMargin;
+    Look m_look;
     // je Zelle beim Aufbau der Textstücke bestimmt: Hintergrund, Schriftfarbe, fett (bedingte Formatierung)
     struct Shown {
         std::optional<Color> fill;
         std::optional<Color> color;
         bool bold = false;
+        std::optional<Color> chip; // Etikett: Farbe der Marke (die Zelle selbst hat dann fill)
     };
+    Shown baseShown(int row, int column) const;
+    mutable QList<std::pair<QPainterPath, Color>> m_chips;
     mutable std::vector<Shown> m_shown;
     Shown computeShown(int row, int column, const tablecalc::Value& value, tablecalc::Calculator& calc) const;
     QString displayWith(tablecalc::Calculator& calc, int row, int column) const;
@@ -277,6 +338,8 @@ private:
         double margin = 0;
         QList<TextObject::Piece> pieces;
         bool overflow = false; // Text passt nicht in den Rahmen
+        QRectF chip;           // Etikett: Marke relativ zum Textrahmen (leer = keine)
+        bool chipped = false;  // als Etikett gesetzt (Text eingerückt)
     };
     mutable QHash<int, CellLayout> m_layouts; // nur gesetzte (sichtbare) Zellen; Stücke relativ zum Textrahmen
 };

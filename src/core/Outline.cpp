@@ -34,6 +34,10 @@ const Arrow kArrows[] = {
     {QT_TRANSLATE_NOOP("outline", "Doppelpfeil"), 7.5},
     {QT_TRANSLATE_NOOP("outline", "Halbpfeil"), 0.5},
     {QT_TRANSLATE_NOOP("outline", "Punkt"), 0.0},
+    // Offene Formen (ROKA 15.12.2026): die Linie endet an ihrer Rückseite, innen bleibt frei
+    {QT_TRANSLATE_NOOP("outline", "Dreieck offen"), 5.0},
+    {QT_TRANSLATE_NOOP("outline", "Quadrat offen"), 4.0},
+    {QT_TRANSLATE_NOOP("outline", "Raute offen"), 5.0},
 };
 
 double length(const QPointF& v)
@@ -129,6 +133,23 @@ QPainterPath arrowShape(int index)
     case 12: {
         QPainterPath p;
         p.addEllipse(QPointF(0, 0), 1.3, 1.3);
+        return p;
+    }
+    // Offen: innere Form als Loch (gerade-ungerade), Rand 0.8 Einheiten wie beim Ring
+    case 13: {
+        QPainterPath p = polygon({{0, 0}, {-5, -2.5}, {-5, 2.5}});
+        p.addPath(polygon({{-1.79, 0}, {-4.2, -1.2}, {-4.2, 1.2}}));
+        return p;
+    }
+    case 14: {
+        QPainterPath p;
+        p.addRect(QRectF(-4, -2, 4, 4));
+        p.addRect(QRectF(-3.2, -1.2, 2.4, 2.4));
+        return p;
+    }
+    case 15: {
+        QPainterPath p = polygon({{0, 0}, {-2.5, -2.5}, {-5, 0}, {-2.5, 2.5}});
+        p.addPath(polygon({{-1.13, 0}, {-2.5, -1.37}, {-3.87, 0}, {-2.5, 1.37}}));
         return p;
     }
     default: return {};
@@ -306,10 +327,13 @@ Stroke withArrows(const QPainterPath& path, const Style& style)
             line.setElementPositionAt(control, at(control).x() + shift.x(), at(control).y() + shift.y());
     };
 
+    // Unbekannte Spitzen (Datei einer neueren Fassung) wie keine
+    const bool endKnown = style.endArrow > 0 && style.endArrow < arrowCount();
+    const bool startKnown = style.startArrow > 0 && style.startArrow < arrowCount();
     for (const auto& [first, last] : ranges) {
         if (last <= first || length(at(first) - at(last)) < 1e-9)
             continue; // einzelner Punkt oder geschlossen
-        if (style.endArrow > 0) {
+        if (endKnown) {
             int prev = last - 1;
             while (prev > first && length(at(last) - at(prev)) < 1e-9)
                 --prev;
@@ -320,7 +344,7 @@ Stroke withArrows(const QPainterPath& path, const Style& style)
             retract(last, curve ? last - 1 : -1, dir, kArrows[style.endArrow].retract * unit,
                     length(tip - at(prev)));
         }
-        if (style.startArrow > 0) {
+        if (startKnown) {
             int next = first + 1;
             while (next < last && length(at(next) - at(first)) < 1e-9)
                 ++next;

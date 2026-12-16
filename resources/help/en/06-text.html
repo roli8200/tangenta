@@ -73,6 +73,14 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Tip:</strong> While you are typing, all keys belong to the text. Letter shortcuts such as <code>F</code> or <code>T</code> do not switch tools then.</p>
 </blockquote>
+<h3 id="text-autoheight"><a name="text-autoheight"></a>Text fields with automatic height</h3>
+<p>Texts you insert in "Simple" are <strong>text fields</strong>: paragraph text frames whose height follows the text. The text wraps at the width of the frame; if you write more, the frame becomes taller; if you delete text, it becomes shorter. This way, text never overflows, and no empty space remains below the text.</p>
+<ul>
+<li>The handles on the left and right change the width; the frame keeps its automatic height.</li>
+<li>If you drag the top or bottom handle in "Advanced", the text field becomes an ordinary paragraph text frame with this fixed height.</li>
+<li>If you link a text field to another frame, the fixed heights of the chain apply.</li>
+</ul>
+<p>Older versions of TANGENTA read a text field as a paragraph text frame with the height it had when it was saved. More about working with text fields in "Simple": <a href="21-einfach.html#simple-textfeld">The text field</a>.</p>
 <h2 id="formatting-characters-and-paragraphs"><a name="formatting-characters-and-paragraphs"></a>Formatting characters and paragraphs</h2>
 <p>With the Text tool and with text selected, the property bar shows:</p>
 <table>
@@ -129,6 +137,7 @@ a { color: #1f5fae; }
 <li><strong>Text &gt; Bullets</strong>: puts a bullet in front of the paragraph.</li>
 <li><strong>Text &gt; Drop Cap</strong>: enlarges the first letter of the paragraph across three lines.</li>
 </ul>
+<p>In "Simple", you set numbered lists (1., 2., 3. …), strikethrough and capitalization in the context bar, see <a href="21-einfach.html#simple-context-text">Formatting text</a>. They are kept in "Advanced".</p>
 <p>While you type, both commands apply to the paragraph containing the cursor or to all selected paragraphs; if a text object is only selected, they apply to the entire text.</p>
 <h3 id="breaking-apart-artistic-text-and-converting-it-to-curves"><a name="breaking-apart-artistic-text-and-converting-it-to-curves"></a>Breaking apart artistic text and converting it to curves</h3>
 <ul>
@@ -455,7 +464,9 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <h2 id="dlg-fonts"><a name="dlg-fonts"></a>Installing bundled fonts</h2>
-<p>On Windows, TANGENTA comes with 226 free font families (licenses OFL, Apache and similar). The setup places them in the program folder and opens this dialog at the end; later you reach it under <strong>Tools &gt; Install fonts</strong>. Installed fonts are available in all programs, for example in Word too.</p>
+<p>TANGENTA comes with 226 free font families (licenses OFL, Apache and similar). Installed fonts are available in all programs, for example in Word too.</p>
+<p><strong>Windows:</strong> You choose the fonts already in the setup, and the setup installs them directly in Windows: all of them with the typical installation, the selected ones with the custom installation (<strong>Fonts</strong> tab, see <a href="01-erste-schritte.html#setup-custom">Installation</a>). Later you change the selection under <strong>Settings &gt; Apps &gt; TANGENTA &gt; Modify</strong>, <strong>Fonts</strong> tab. <strong>Tools &gt; Install fonts …</strong> explains this way; if the setup has kept a copy of itself, <strong>Open Setup</strong> opens it directly at <strong>Change</strong>.</p>
+<p>The <strong>Install fonts</strong> dialog appears only if the fonts are in the program folder, for example in an installation created by an older version of TANGENTA:</p>
 <table>
 <thead>
 <tr>
@@ -477,8 +488,8 @@ a { color: #1f5fae; }
 <td>all styles of the selected family with your own sample text and in a size you choose; the preview comes directly from the font file, nothing is installed for it</td>
 </tr>
 <tr>
-<td><strong>All</strong>, <strong>None</strong>, <strong>As installed</strong></td>
-<td>checks all boxes, clears all of them or restores the current state</td>
+<td><strong>All</strong>, <strong>None</strong>, <strong>Recommended</strong>, <strong>As installed</strong></td>
+<td>checks all boxes, clears all of them, selects about 30 popular families from all categories or restores the current state</td>
 </tr>
 <tr>
 <td><strong>For all users of this computer</strong></td>
@@ -491,7 +502,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>A check mark means: install or keep installed. If you clear the check mark of an installed family, <strong>Apply</strong> removes it again. The <strong>Status</strong> column shows beforehand what will happen ("will be installed", "will be removed"), the line at the bottom shows the total. Families that are already on the computer from another source are shown in the list as "already on the system"; TANGENTA does not change them.</p>
-<p>Even without installing them, templates and documents with bundled fonts look right in TANGENTA: when opening, TANGENTA loads the missing fonts for its own use. You only need to install them if you also need them in other programs or want to see them in the font list at all times.</p>
+<p>If the fonts are in the program folder, templates and documents with bundled fonts look right in TANGENTA even without installing them: when opening, TANGENTA loads the missing fonts for its own use. If a font is missing entirely (on Windows: not selected in the setup), TANGENTA shows a similar one. You only need to install them if you also need them in other programs or want to see them in the font list at all times.</p>
 <p>On macOS you choose the fonts in the installer (<strong>Customize</strong>), on Linux with the package <code>tangenta-fonts</code>.</p>
 <h2 id="dlg-font-match"><a name="dlg-font-match"></a>Font substitution when opening</h2>
 <p>When you open or import a file from another program (e.g. CDR or PDF) whose fonts are not installed on your computer, the <strong>Font Substitution</strong> dialog appears. For each missing font, it lists:</p>

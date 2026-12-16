@@ -54,8 +54,23 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td><strong>Beim Start nach neuen Versionen suchen</strong></td>
-<td>fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version</td>
-<td>ein</td>
+<td>fragt nach dem Start bei GitHub (<code>api.github.com</code>) die neueste Veröffentlichung ab und meldet eine neuere Version; gesendet wird nur die Programmversion</td>
+<td>die Wahl im Setup; ohne sie aus, bis Sie die einmalige Frage nach dem ersten Start beantworten</td>
+</tr>
+<tr>
+<td><strong>Perspektive</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Perspektive beim Start:</strong></td>
+<td><strong>Einfach</strong>, <strong>Fortgeschritten</strong> oder <strong>Zuletzt verwendet</strong>: in welcher Perspektive TANGENTA startet. Hat ein Benutzer noch nie eine verwendet, gilt bei «Zuletzt verwendet» die Vorgabe des Rechners, sonst «Fortgeschritten».</td>
+<td>Zuletzt verwendet</td>
+</tr>
+<tr>
+<td><strong>Beim Anlegen und Öffnen nach der Perspektive fragen</strong></td>
+<td>fragt bei Neu, Öffnen und Vorlagen, ob Sie in «Einfach» oder «Fortgeschritten» arbeiten möchten; schaltet die Frage wieder ein, nachdem Sie «Nicht mehr fragen» gewählt haben</td>
+<td>ein (die IT kann es für alle Benutzer vorgeben)</td>
 </tr>
 <tr>
 <td><strong>Anzahl der Rückgängig-Schritte</strong> (Gruppe)</td>
@@ -109,7 +124,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>Mehr dazu: <a href="01-erste-schritte.html#first-start">Der erste Start</a>, <a href="01-erste-schritte.html#dlg-new-document">Ein neues Dokument anlegen</a>, <a href="13-anpassen.html#color-scheme">Farbschema: hell oder dunkel</a>.</p>
+<p>Mehr dazu: <a href="01-erste-schritte.html#first-start">Der erste Start</a>, <a href="01-erste-schritte.html#dlg-new-document">Ein neues Dokument anlegen</a>, <a href="21-einfach.html#simple-perspectives">Zwei Arbeitsweisen: Einfach und Fortgeschritten</a>, <a href="13-anpassen.html#color-scheme">Farbschema: hell oder dunkel</a>.</p>
 <h3 id="opt-ws-display"><a name="opt-ws-display"></a>Anzeige</h3>
 <p>Einstellungen zur Darstellung am Bildschirm und zum Mausrad.</p>
 <table>
@@ -416,6 +431,11 @@ a { color: #1f5fae; }
 <td><strong>Anzeigen für:</strong></td>
 <td><strong>Nur Ränder</strong>: nur die Randlinien; <strong>Ränder und Objekt</strong>: Randlinien und Objektkanten</td>
 <td>Ränder und Objekt</td>
+</tr>
+<tr>
+<td><strong>Gleiche Abstände anzeigen</strong></td>
+<td>beim Verschieben und beim Ändern der Grösse gleiche Abstände zu den Nachbarn mit ihrem Mass zeigen und daran einrasten; beim Verschieben auch an der Seitenmitte. Gilt unabhängig vom Schalter <strong>Ausrichtungshilfslinien auf</strong>, in beiden Perspektiven.</td>
+<td>ein</td>
 </tr>
 </tbody>
 </table>
@@ -760,7 +780,7 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td><strong>Automatisch Hyperlink setzen</strong></td>
-<td>(noch ohne Funktion)</td>
+<td>macht Webadressen (<code>www.…</code>, <code>https://…</code>) und Mailadressen beim Tippen zu <a href="04-objekte.html#links">Links</a>, sobald ein Leerzeichen oder Absatzende folgt</td>
 <td>ein</td>
 </tr>
 <tr>

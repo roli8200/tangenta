@@ -20,6 +20,9 @@ Algunas tareas requieren varios comandos en el orden correcto: imprimir un cuade
 | convertir en vectores un logotipo escaneado | [Vectorizar un logotipo o un boceto](#workflow-trace) |
 | reunir todos los archivos para la imprenta o para colegas | [Recopilar archivos para entregarlos](#workflow-collect) |
 | crear imágenes para un sitio web o para las redes sociales | [Exportar para la web y las redes sociales](#workflow-web) |
+| diseñar rápidamente un folleto, sin tantas herramientas | [Diseñar un folleto en «Sencillo»](#workflow-flyer-simple) |
+| dar más nitidez a fotos demasiado pequeñas para la impresión | [Aumentar la resolución de las imágenes para imprimir](#workflow-upscale) |
+| mostrar como gráfico números de Excel o Calc | [Gráfico a partir de una tabla de Excel o Calc](#workflow-chart) |
 
 ## Imprimir en su propia impresora {#workflow-print}
 
@@ -48,7 +51,7 @@ Quiere encargar la impresión profesional de un cartel, un folleto o un calendar
 1. Cree el documento directamente en el **formato final** (por ejemplo, A4 u 85 x 55 mm), con **Archivo > Nuevo** o en la barra de propiedades sin ningún objeto seleccionado.
 2. Pregunte a la imprenta por el **sangrado** (a menudo 2 o 3 mm). Introdúzcalo en **Herramientas > Opciones … > Documento > Tamaño de página**, en **Sangrado:**, y active **Mostrar área de sangrado**: una línea roja discontinua muestra ahora hasta dónde deben sobrepasar el borde de la página las imágenes y las superficies.
 3. Arrastre las imágenes de fondo y las superficies de color que deben llegar hasta el borde **hasta la línea discontinua**. Los textos y los logotipos importantes, en cambio, deben quedar a unos milímetros del borde de la página.
-4. Compruebe las imágenes: para la impresión necesitan unos 300 ppp en el tamaño impreso. Una imagen muy ampliada se ve borrosa.
+4. Compruebe las imágenes: para la impresión necesitan unos 300 ppp en el tamaño impreso. Una imagen muy ampliada se ve borrosa. Aumente la resolución de las imágenes demasiado pequeñas con [Aumentar la resolución de las imágenes para imprimir](#workflow-upscale).
 
 **Escribir el PDF**
 
@@ -264,7 +267,7 @@ Quiere pasar un documento a una imprenta, a una agencia o a otro equipo, con tod
 1. Guarde el documento.
 2. Elija **Archivo > Recopilar para salida …** y una carpeta de destino. TANGENTA crea en ella la carpeta «‹Nombre› – Salida».
 3. Esta contiene: una copia del documento (`.vek`), un PDF de todas las páginas, las carpetas «Fuentes» (todos los archivos de fuente utilizados) e «Imágenes» (las imágenes en su forma original), la carpeta «Documentos vinculados» si hay páginas colocadas y el informe «Info-salida.txt».
-4. Lea el mensaje final: indica las fuentes cuyo archivo no se ha encontrado y las imágenes de baja resolución (menos de 200 ppp). Sustituya esas imágenes o aclárelo con el destinatario.
+4. Lea el mensaje final: indica las fuentes cuyo archivo no se ha encontrado y las imágenes de baja resolución (menos de 200 ppp). Sustituya esas imágenes, aumente su resolución con [Aumentar la resolución de las imágenes para imprimir](#workflow-upscale) o aclárelo con el destinatario.
 5. Comprima la carpeta (por ejemplo, como ZIP) y envíela.
 
 > **Atención:** Compruebe la licencia de las fuentes antes de pasar a otros sus archivos de fuente. A menudo basta un PDF sin archivos de fuente: en el [PDF listo para la imprenta](#workflow-print-pdf), las fuentes están incrustadas.
@@ -287,7 +290,68 @@ Quiere crear un gráfico, una publicación o un banner como imagen para un sitio
 
 > **Consejo:** **Archivo > Publicar en la web: HTML …** escribe varias páginas como un pequeño sitio web.
 
+> **Consejo:** En «Sencillo» es más rápido: **Cambiar tamaño …** convierte, por ejemplo, un cartel en una publicación de Instagram (1080 × 1350 px), y **Descargar > Imagen PNG** genera cada página exactamente con esos píxeles. Consulte [Cambiar tamaño](21-einfach.md#simple-resize) y [Descargar](21-einfach.md#simple-download).
+
 Más información: [Exportar](12-dateien.md#dlg-export).
+
+## Diseñar un folleto en «Sencillo» {#workflow-flyer-simple}
+
+Quiere diseñar rápidamente un folleto, por ejemplo para la fiesta de una asociación, y enviarlo como PDF a la imprenta. Para ello solo necesita la perspectiva «Sencillo».
+
+1. **Empezar:** haga clic, arriba a la derecha junto a los menús, en el botón con la perspectiva actual y elija **Sencillo**. Si no hay ningún documento abierto, verá la página de inicio; si no, ábrala con **Inicio** en la barra superior.
+2. **Elegir una plantilla o un formato:** escriba «folleto» en el campo de búsqueda de la página de inicio. Haga clic en una plantilla que le guste o en el formato **Folleto A5** para una página vacía. Si TANGENTA pregunta cómo desea trabajar, haga clic en **Sencillo**.
+3. **Llevar una plantilla a una página vacía (si empezó en blanco):** abra la pestaña **Plantillas** de la izquierda, haga clic en una plantilla y elija **Aplicar a esta página**.
+4. **Cambiar los textos:** haga doble clic en un texto de la plantilla y escriba el suyo. La fuente, el tamaño, el color y la alineación se cambian arriba, en la barra contextual. Otro texto se inserta desde la pestaña **Texto** o con la tecla `T`.
+5. **Colocar fotos:** abra la pestaña **Fotos**, busque un motivo y arrastre la foto sobre un marco de foto de la plantilla o a un lugar libre. Sus propias fotos se arrastran desde el Explorador de archivos a la página o se insertan con **Insertar imagen …**. Un doble clic en el marco selecciona la foto que contiene; muévala o amplíela hasta que el encuadre sea el correcto.
+6. **Decorar (si lo desea):** en la pestaña **Elementos** encontrará pegatinas como «Nuevo» o «Inauguración», iconos y fondos. Un clic los inserta; el color se cambia en la barra contextual.
+7. **Comprobar el sangrado:** haga clic en un lugar vacío junto a la página para que no haya nada seleccionado. La barra contextual muestra **Sangrado:**; introduzca el valor de la imprenta (normalmente 3 mm). Los fondos y las fotos que llegan hasta el borde deben sobrepasar el borde de la página.
+8. **Descargar:** haga clic en **Descargar**, arriba a la derecha, y luego en **PDF para la imprenta**. Deje elegidas **Todas** las páginas y haga clic en **Descargar**. Guarde el archivo; TANGENTA propone «Nombre – listo-para-imprimir.pdf».
+9. **Guardar:** guarde además el folleto con **Archivo > Guardar** (`Ctrl+S`) como archivo `.vek`. Solo así podrá modificarlo más adelante.
+
+> **Atención:** Los textos y los logotipos importantes deben quedar a unos milímetros del borde de la página; si no, la imprenta podría cortarlos.
+
+> **Atención:** Para la impresión, las fotos necesitan unos 300 ppp en el tamaño impreso. Aumente la resolución de las fotos demasiado pequeñas con [Aumentar la resolución de las imágenes para imprimir](#workflow-upscale). Muchas fotos libres exigen citar al autor: escriba el crédito en pequeño en el folleto.
+
+Más información: [Trabajar de forma sencilla](21-einfach.md), [La página de inicio](21-einfach.md#simple-start), [Descargar](21-einfach.md#simple-download), [PDF listo para la imprenta](#workflow-print-pdf).
+
+## Aumentar la resolución de las imágenes para imprimir {#workflow-upscale}
+
+Quiere encargar la impresión de un documento, pero algunas fotos tienen muy pocos píxeles para su tamaño en la página. Al imprimirlas, se verían borrosas. Con la IA aumenta de una vez la resolución de todas las fotos demasiado pequeñas, sin que cambie la maquetación.
+
+1. **Encontrar las imágenes demasiado pequeñas:** elija **Archivo > Compartir como PDF …**, en **Valor preest. de PDF:** elija **Preimpresión** y haga clic en **Configuración …**. La última pestaña (**Sin problemas** o **Problemas**) indica, por ejemplo, «2 mapas de bits con menos de 150 dpi» y la resolución más baja. **Archivo > Recopilar para salida …** indica en el informe las imágenes por debajo de 200 ppp. El cuadro de diálogo del paso siguiente da la visión de conjunto exacta.
+2. **Abrir el cuadro de diálogo:** seleccione cualquier foto del documento y abra **Mapas de bits > Aumentar resolución con IA …**. En «Sencillo», haga clic en **Aumentar resolución** en la barra contextual.
+3. **Elegir el objetivo:** deje **Para imprimir: 300 dpi**. Para impresiones grandes que se miran de cerca, elija **Para impresiones grandes: 400 dpi**.
+4. **Todas las imágenes demasiado pequeñas:** en **Imágenes:**, elija **Todas las imágenes por debajo de 300 dpi**. El cuadro de diálogo indica cuántas imágenes son (todas las páginas, la página maestra y los idiomas) y qué tamaño tendrán aproximadamente los archivos después.
+5. **Elegir la calidad:** con una tarjeta gráfica dedicada, está preseleccionada **Máxima calidad (fotos)**; si no, **Rápido**. La línea de debajo indica la duración aproximada. Observe en la vista previa de la izquierda lo que hace la IA con el centro de la imagen (a la izquierda sin IA, a la derecha con IA).
+6. **Iniciar:** haga clic en **Aumentar resolución**. Si faltan los modelos, descárguelos antes con **Descargar modelos** (una sola vez). Mientras TANGENTA calcula, una ventana muestra el estado; **Cancelar** deja todas las imágenes como estaban.
+7. **Comprobar y guardar:** haga zoom al 100 % y compruebe las fotos, sobre todo las caras y el texto dentro de la imagen. Si algo no le gusta, `Ctrl+Z` deshace todas las imágenes en un solo paso. Guarde el documento y genere el PDF para la imprenta (consulte [PDF listo para la imprenta](#workflow-print-pdf)); la comprobación previa ya no indica esas imágenes.
+
+> **Atención:** Si tiene las fotos con mejor resolución (por ejemplo, el original de la cámara en lugar de una imagen reducida de un correo), utilice primero esas. La IA añade detalles que inventa; una foto realmente más grande siempre es mejor.
+
+> **Consejo:** En el procesador, «Máxima calidad» tarda mucho con fotos grandes. Calcule primero con **Rápido** y compruebe el resultado; basta para la mayoría de los impresos. La tarjeta gráfica se configura en [Tarjeta gráfica para los modelos de IA](09-ki.md#ai-gpu).
+
+Más información: [Aumentar resolución con IA](08-bitmaps.md#dlg-ai-upscale), [PDF](12-dateien.md#dlg-pdf), [Recopilar para salida](12-dateien.md#collect-output).
+
+## Gráfico a partir de una tabla de Excel o Calc {#workflow-chart}
+
+Tiene números en Microsoft Excel o LibreOffice Calc, por ejemplo la facturación por trimestre, y quiere convertirlos en un gráfico para un informe o un cartel.
+
+1. **Preparar la tabla:** escriba en la primera fila los nombres de las series (por ejemplo «2025», «2026») y en la primera columna las categorías (por ejemplo de «T1» a «T4»). En las celdas solo debe haber números, sin unidades como «CHF».
+2. **Copiar:** en Excel o Calc, seleccione toda la tabla junto con la primera fila y la primera columna y cópiela (`Ctrl+C`).
+3. **Abrir el cuadro de diálogo:** en TANGENTA, elija **Edición > Gráfico > Gráfico …**. En «Sencillo», inserte un tipo desde la pestaña **Elementos**, en **Gráficos**, y haga clic después en **Editar datos …** en la barra contextual.
+4. **Elegir el tipo:** haga clic arriba en el tipo, por ejemplo **Gráfico de columnas**.
+5. **Pegar:** haga clic en la tabla del cuadro de diálogo y pulse `Ctrl+V` (o el botón **Tomar la tabla del portapapeles (Excel, LibreOffice Calc)**). La vista previa muestra el gráfico al instante. Debajo de la tabla se indica cuántas categorías y series se han reconocido. Las celdas rojas no contienen ningún número.
+6. **En lugar de copiar, leer un archivo:** **Importar tabla (CSV, Excel, Calc) …** lee directamente un archivo `.xlsx`, `.ods` o `.csv`.
+7. **Diseñar:** en la pestaña **Apariencia**, introduzca el **Título:**, elija la **Leyenda:** y active **Mostrar valores**; en **Unidad:**, elija por ejemplo CHF o %. En la pestaña **Colores y fuente**, elija la **Gama de colores:**; si hay un paquete de CI vinculado, ahí están los colores corporativos.
+8. **Insertar:** haga clic en **Insertar** (o en **Aceptar**). Mueva y escale el gráfico como cualquier objeto.
+
+> **Atención:** El gráfico toma los números, pero no queda vinculado al archivo de Excel o Calc. Si los números cambian, haga doble clic en el gráfico y vuelva a pegar la tabla.
+
+> **Atención:** Los gráficos circular y de anillos solo muestran la primera serie. Para comparar varios años, use columnas o barras.
+
+> **Consejo:** Si el documento también debe abrirse con una versión anterior de TANGENTA (hasta la 0.95) o si quiere diseñar libremente cada columna, convierta al final el gráfico en formas y textos con **Organizar > Convertir en curvas** (`Ctrl+Q`).
+
+Más información: [Gráficos](04-objekte.md#charts), [Datos del gráfico](04-objekte.md#dlg-chart).
 
 ## Otros procedimientos {#workflow-more}
 

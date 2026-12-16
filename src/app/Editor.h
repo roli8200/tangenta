@@ -22,6 +22,7 @@
 #include <QMarginsF>
 #include <QMimeData>
 #include <QObject>
+#include <QTransform>
 #include <QVariant>
 
 #include <functional>
@@ -286,6 +287,10 @@ public:
     bool deleteSymbol(NodeId symbol); // nur unbenutzte
     void renameSymbol(NodeId symbol, const QString& name);
     void renameObject(NodeId id, const QString& name);
+    // Link und Alternativtext (ROKA 15.12.2026, EditorLinks.cpp): je ein Undo-Schritt, leer = entfernen; gesperrte
+    // Objekte bleiben, wie sie sind. url wird nicht mehr geprüft (hyperlink::normalized vorher)
+    void setObjectsHyperlink(const QList<NodeId>& ids, const QString& url);
+    void setObjectsAltText(const QList<NodeId>& ids, const QString& text);
     int symbolUses(NodeId symbol) const;
     enum CopyWhat { CopyOutlinePen = 1, CopyOutlineColor = 2, CopyFill = 4, CopyText = 8 };
     void copyPropertiesFrom(NodeId source, int what);
@@ -622,6 +627,12 @@ public:
     int duplicatePage(int index, bool withContent, bool after);
     // Seite an Position to verschieben (Index nach dem Verschieben); die aktuelle Seite bleibt aktuell
     void movePage(int from, int to);
+    // «Grösse ändern …» (Perspektive «Einfach», EditorResize.cpp): alle Seiten in jeder Sprache und die Masterseite auf
+    // size; der Inhalt jeder Seite wird gleichmässig skaliert, bis er hineinpasst, und mittig gesetzt (Hilfslinien
+    // ebenso). Ein Rückgängig-Schritt; false = CI sperrt das Seitenformat oder ungültige Grösse
+    bool scaleDocumentToPageSize(const QSizeF& size, const QString& label = QString());
+    // Abbildung dafür: gleichmässig skaliert und mittig, aus der Seite from wird die Seite to
+    static QTransform fitTransform(const QSizeF& from, const QSizeF& to);
 
     // --- Mehrsprachige Dokumente (ROKA 30.11.) ---
     // Aktive Sprache wechseln; die Seite bleibt dieselbe
@@ -695,6 +706,67 @@ public:
     QList<NodeId> insertObjects(const QJsonArray& objects, std::optional<QPointF> center, const QString& label);
     // Tooltip für gesperrte Bedienelemente
     static QString ciLockedText(const QString& ciName);
+
+    // --- «Einfach»: Seitenleiste (ROKA 14.12.2026, Etappe B1; EditorSimple.cpp) ---------------------------------------
+    // Objekt mittig um center (Seite) bzw. auf der Seitenmitte einfügen und wählen; ein Rückgängig-Schritt
+    NodeId insertCentered(std::unique_ptr<DrawObject> object, std::optional<QPointF> center, const QString& label);
+    // Vorlage «Auf diese Seite anwenden»: die Objekte der Seite page von source (davor die ihrer Masterseite) ersetzen die
+    // Objekte der aktuellen Seite (bearbeitbare Ebenen), gleichmässig eingepasst und mittig. Fehlende Stile der Vorlage
+    // kommen dazu. Ein Rückgängig-Schritt; false = nichts zu übernehmen
+    bool applyTemplatePage(const Document& source, int page, const QString& label);
+    // Vorlage «Als neue Seite einfügen»: alle Seiten von source nach der aktuellen Seite, in der Grösse der aktuellen Seite
+    // (Inhalt eingepasst und mittig). Ein Rückgängig-Schritt; die erste neue Seite wird aktuell. Index (-1 = nichts)
+    int insertTemplatePages(const Document& source, const QString& label);
+    // Nur die Seiten pages (Indizes in source, in dieser Reihenfolge) als neue Seiten nach der aktuellen (ROKA 15.12.2026)
+    int insertTemplatePages(const Document& source, const QList<int>& pages, const QString& label);
+    // «Alle Seiten ersetzen»: das Dokument bekommt die Seiten von source (in der Seitengrösse der aktuellen Seite, Inhalt
+    // eingepasst und mittig), die bisherigen Seiten fallen weg (in allen Sprachen). Ein Rückgängig-Schritt; erste Seite aktuell
+    bool replacePagesWithTemplate(const Document& source, const QString& label);
+    // Fotorahmen: Bild als einziger Inhalt des SuperClips clip (deckend und mittig); bisheriger Inhalt fällt weg.
+    // Ein Rückgängig-Schritt; liefert das Bild (InvalidNodeId = kein lesbares Bild oder kein SuperClip)
+    NodeId fillPhotoFrame(NodeId clip, const QByteArray& encoded, const QString& name, const QString& label);
+    // Ausblenden («Einfach» › Ebenen, Auge); ein Rückgängig-Schritt
+    void setObjectHidden(NodeId id, bool hidden);
+    // Stapelreihenfolge: id direkt vor bzw. hinter target legen (auch in dessen Ebene); ein Rückgängig-Schritt
+    void moveObjectRelativeTo(NodeId id, NodeId target, bool inFront);
+    // Hintergrund der aktuellen Seite («Einfach» › Elemente › Hintergründe, ROKA 15.12.2026): object kommt allein auf die
+    // gesperrte Ebene «Hintergrund» ganz unten (wird bei Bedarf angelegt); ein vorhandener Hintergrund wird ersetzt, nie
+    // gestapelt. Ein Rückgängig-Schritt; liefert das Objekt
+    NodeId setPageBackground(std::unique_ptr<DrawObject> object, const QString& label);
+    // Hintergrund der aktuellen Seite entfernen (die Ebene fällt mit weg); false = es gab keinen
+    bool removePageBackground(const QString& label);
+    // Ebene «Hintergrund» der aktuellen Seite bzw. das Hintergrundobjekt darauf (nullptr = keine)
+    const Layer* pageBackgroundLayer() const;
+    const DrawObject* pageBackground() const;
+    static QString backgroundLayerName() { return QStringLiteral("Hintergrund"); }
+    // Layout («Einfach» › Layouts, ROKA 15.12.2026): objects (Seitenkoordinaten) auf die aktuelle Seite, mit replace werden
+    // vorher die Objekte der Seite entfernt (bearbeitbare Ebenen; der gesperrte Hintergrund bleibt). Ein Rückgängig-Schritt,
+    // nichts gewählt; liefert die neuen Objekte (leer = nichts eingefügt)
+    QList<NodeId> applyPageLayout(std::vector<std::unique_ptr<DrawObject>> objects, bool replace, const QString& label);
+    // Liegen auf der aktuellen Seite Objekte, die ein Layout ersetzen würde (sichtbare, nicht gesperrte Ebenen)?
+    bool pageHasEditableObjects() const;
+
+    // --- «Einfach»: Textfeld und Griffe für Einsteiger (ROKA 15.12.2026; EditorSimpleText.cpp) --------------------------
+    // Schrift eines Mengentexts gleichmässig skalieren: Grösse, Abstände, Einzüge und Tabulatoren (der Rahmen nimmt eine
+    // Skalierung der Matrix auf, die Schrift nicht)
+    static void scaleTextContent(TextObject& text, double s);
+    // Lässt sich die Breite des Textes am Seitengriff ändern, ohne die Schrift zu strecken? (nicht gedreht, gespiegelt,
+    // an einem Pfad, in einer Hülle; Grafiktext nur gleichmässig skaliert)
+    static bool textWidthAdjustable(const TextObject& text);
+    // Seitengriff an einem Text («Einfach»): Rahmen von left bis right (Seite, mm), oben bleibt; keepRight = die rechte
+    // Kante bleibt, wenn die Breite das Minimum (ein Geviert) unterschreitet. Mengentext bricht neu um; Grafiktext wird
+    // zum Textfeld mit automatischer Höhe (gleiche Schrift, die Skalierung der Matrix geht in die Schriftgrösse).
+    // Ein Rückgängig-Schritt; false = geht nicht (textWidthAdjustable)
+    bool setTextFrameSpan(NodeId id, double left, double right, bool keepRight, const QString& label);
+    // Eckgriff in «Einfach»: Auswahl mit m gleichmässig um s skalieren, Mengentext und Textfelder samt Schrift (auch in
+    // Gruppen); ein Rückgängig-Schritt
+    void scaleSelectionWithText(const QTransform& m, double s, const QString& label);
+    // «An Seite ausrichten» (Kontextleiste und Kontextmenü von «Einfach»): die Auswahl als Ganzes an Kante bzw. Mitte der
+    // Seite; ein Rückgängig-Schritt
+    void alignSelectionToPage(align::H h, align::V v);
+    // «Format übertragen»: Kontur, Füllung bzw. Textformat und Transparenz von source auf target (zwischen Text und Form
+    // die Farbe, bei Bildern nur Rand und Transparenz); ein Rückgängig-Schritt, false = nichts geändert
+    bool transferFormat(NodeId source, NodeId target);
 
 signals:
     // Eine Änderung wurde abgelehnt, weil das CI sie verbietet (Meldung für die Statusleiste)

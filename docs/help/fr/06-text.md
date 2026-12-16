@@ -27,6 +27,16 @@ Pendant la saisie, les touches suivantes s'appliquent :
 
 > **Astuce :** Pendant la saisie, toutes les touches appartiennent au texte. Les raccourcis à une lettre comme `F` ou `T` ne changent alors pas d'outil.
 
+### Zones de texte à hauteur automatique {#text-autoheight}
+
+Les textes que vous insérez en « Simple » sont des **zones de texte** : des cadres de texte courant dont la hauteur suit le texte. Le texte passe à la ligne à la largeur du cadre ; si vous écrivez davantage, le cadre s'agrandit en hauteur, si vous supprimez du texte, il diminue. Ainsi, le texte ne déborde jamais et il ne reste aucun espace vide sous le texte.
+
+- Les poignées de gauche et de droite modifient la largeur ; le cadre conserve sa hauteur automatique.
+- Si vous faites glisser la poignée du haut ou du bas en « Avancé », la zone de texte devient un cadre de texte courant ordinaire avec cette hauteur fixe.
+- Si vous liez une zone de texte à un autre cadre, les hauteurs fixes de la chaîne s'appliquent.
+
+Les versions plus anciennes de TANGENTA lisent une zone de texte comme un cadre de texte courant de la hauteur qu'elle avait à l'enregistrement. Pour en savoir plus sur le travail avec les zones de texte en « Simple » : [La zone de texte](21-einfach.md#simple-textfeld).
+
 <!-- Image: artistic text and paragraph text with a dashed frame side by side -->
 
 ## Mettre en forme les caractères et les paragraphes
@@ -70,6 +80,8 @@ Dans le menu **Texte**, vous activez et désactivez deux formats de paragraphe :
 
 - **Texte > Puces** : place une puce devant le paragraphe.
 - **Texte > Lettrine** : agrandit la première lettre du paragraphe sur trois lignes.
+
+En « Simple », vous définissez les listes numérotées (1., 2., 3. …), le barré et les majuscules et minuscules dans la barre contextuelle, voir [Mettre en forme le texte](21-einfach.md#simple-context-text). Ils sont conservés en « Avancé ».
 
 Pendant la saisie, les deux commandes s'appliquent au paragraphe contenant le curseur ou à tous les paragraphes sélectionnés ; si un objet texte est seulement sélectionné, elles s'appliquent à tout le texte.
 
@@ -264,20 +276,24 @@ La Correction rapide améliore le texte pendant la saisie. Vous la configurez so
 
 ## Installer les polices fournies {#dlg-fonts}
 
-Sous Windows, TANGENTA est livré avec 226 familles de polices libres (licences OFL, Apache et similaires). Le setup les place dans le dossier du programme et ouvre cette boîte de dialogue à la fin ; par la suite, vous y accédez via **Outils > Installer des polices**. Les polices installées sont disponibles dans tous les programmes, par exemple aussi dans Word.
+TANGENTA est livré avec 226 familles de polices libres (licences OFL, Apache et similaires). Les polices installées sont disponibles dans tous les programmes, par exemple aussi dans Word.
+
+**Windows :** vous choisissez les polices dès le setup, et le setup les installe directement dans Windows : toutes avec l'installation standard, celles que vous avez choisies avec l'installation personnalisée (onglet **Polices**, voir [Installation](01-erste-schritte.md#setup-custom)). Par la suite, vous modifiez la sélection sous **Paramètres > Applications > TANGENTA > Modifier**, onglet **Polices**. **Outils > Installer des polices …** explique cette marche à suivre ; si le setup a conservé une copie de lui-même, **Ouvrir le programme d’installation** l'ouvre directement sur **Modifier**.
+
+La boîte de dialogue **Installer des polices** n'apparaît que si les polices se trouvent dans le dossier du programme, par exemple dans une installation créée par une version plus ancienne de TANGENTA :
 
 | Élément | Rôle |
 |---|---|
 | Liste à gauche | polices par groupe (sans empattement, à empattements, titrage, manuscrites, techniques, décoratives, historiques) ; pour chaque famille, le nombre de styles, la licence et l'état |
 | **Rechercher** | n'affiche que les familles dont le nom, le groupe ou la licence contient le texte recherché |
 | Aperçu à droite | tous les styles de la famille choisie avec votre propre texte d'essai et dans une taille au choix ; l'aperçu provient directement du fichier de police, rien n'est installé pour cela |
-| **Toutes**, **Aucune**, **Comme installé** | coche toutes les cases, les décoche toutes ou rétablit l'état actuel |
+| **Toutes**, **Aucune**, **Recommandées**, **Comme installé** | coche toutes les cases, les décoche toutes, choisit une trentaine de familles populaires de toutes les catégories ou rétablit l'état actuel |
 | **Pour tous les utilisateurs de cet ordinateur** | installe dans `C:\Windows\Fonts` ; Windows demande les droits d'administrateur |
 | **Uniquement pour moi** | installe uniquement pour l'utilisateur connecté, sans droits d'administrateur |
 
 Une case cochée signifie : installer ou laisser installée. Si vous décochez une famille installée, **Appliquer** la supprime. La colonne **Statut** indique à l'avance ce qui va se passer (« sera installée », « sera supprimée »), la ligne du bas indique le total. Les familles déjà présentes sur l'ordinateur par un autre moyen apparaissent dans la liste comme « déjà présente dans le système » ; TANGENTA ne les modifie pas.
 
-Même sans installation, les modèles et documents qui utilisent les polices fournies s'affichent correctement dans TANGENTA : à l'ouverture, TANGENTA charge les polices manquantes pour son propre usage. Vous ne devez les installer que si vous en avez aussi besoin dans d'autres programmes ou si vous voulez toujours les voir dans la liste des polices.
+Si les polices se trouvent dans le dossier du programme, les modèles et documents qui utilisent les polices fournies s'affichent correctement dans TANGENTA même sans installation : à l'ouverture, TANGENTA charge les polices manquantes pour son propre usage. S'il manque complètement une police (sous Windows : non choisie dans le setup), TANGENTA en affiche une semblable. Vous ne devez les installer que si vous en avez aussi besoin dans d'autres programmes ou si vous voulez toujours les voir dans la liste des polices.
 
 Sous macOS, vous choisissez les polices dans le programme d'installation (**Personnaliser**), sous Linux avec le paquet `tangenta-fonts`.
 

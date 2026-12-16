@@ -458,7 +458,10 @@ bool addPdfPageBoxes(const QString& path, const QList<PdfPageBoxes>& boxes)
         oldBoxRe(QStringLiteral("/(TrimBox|BleedBox)\\s*\\[[^\\]]*\\]\\s*"));
     QByteArray tail = "\n";
     QList<std::pair<int, qsizetype>> offsets;
+    int nextObject = size.captured(1).toInt(); // neue Objekte (Linkflächen) ab /Size
     for (int i = 0; i < pageObjects.size(); ++i) {
+        if (!boxes[i].exactMedia && boxes[i].trim.isEmpty() && boxes[i].links.isEmpty())
+            continue; // nichts zu ändern
         QString dict = QString::fromLatin1(objectDict(pageObjects[i]));
         const auto media = mediaRe.match(dict);
         if (dict.size() < 4 || !media.hasMatch())
@@ -483,19 +486,77 @@ bool addPdfPageBoxes(const QString& path, const QList<PdfPageBoxes>& boxes)
             auto n = [](double v) { return QString::number(v, 'f', 3); };
             return QStringLiteral("[%1 %2 %3 %4]").arg(n(x(r.left())), n(y(r.bottom())), n(x(r.right())), n(y(r.top())));
         };
-        dict.remove(oldBoxRe); // QPdfWriter schreibt selbst eine TrimBox = MediaBox
+        if (!boxes[i].trim.isEmpty())
+            dict.remove(oldBoxRe); // QPdfWriter schreibt selbst eine TrimBox = MediaBox
         dict.chop(2);
         if (!dict.endsWith(QLatin1Char('\n')))
             dict += QLatin1Char('\n');
-        dict += QStringLiteral("/TrimBox %1\n/BleedBox %2\n>>").arg(box(boxes[i].trim), box(boxes[i].bleed));
+        if (!boxes[i].trim.isEmpty())
+            dict += QStringLiteral("/TrimBox %1\n/BleedBox %2\n").arg(box(boxes[i].trim), box(boxes[i].bleed));
+        // Links: je Fläche eine Annotation /Link (URI oder Sprung auf eine Seite)
+        QByteArray annots;
+        QStringList refs;
+        auto toPdf = [&mediaPt](const QPointF& mm) {
+            constexpr double pt = 72.0 / 25.4;
+            return QPointF(mediaPt.left() + mm.x() * pt, mediaPt.bottom() - mm.y() * pt);
+        };
+        for (const PdfLink& link : boxes[i].links) {
+            const QString geometry = pdfLinkGeometry(link, toPdf, QRectF(QPointF(0, 0), boxes[i].media));
+            if (geometry.isEmpty())
+                continue;
+            QString action;
+            if (link.page) {
+                if (*link.page < 0 || *link.page >= pageObjects.size())
+                    continue;
+                action = QStringLiteral("/Dest [%1 0 R /XYZ null null null]").arg(pageObjects[*link.page]);
+            } else {
+                action = QStringLiteral("/A << /S /URI /URI %1 >>").arg(pdfUriString(link.url));
+            }
+            const int number = nextObject++;
+            refs << QStringLiteral("%1 0 R").arg(number);
+            offsets.append({number, pdf.size() + tail.size() + annots.size()});
+            annots += QByteArray::number(number) + " 0 obj\n<< /Type /Annot /Subtype /Link " + geometry.toLatin1() + ' ' + action.toLatin1()
+                      + " >>\nendobj\n";
+        }
+        if (!refs.isEmpty()) {
+            // Vorhandene Annotationen bleiben: QPdfWriter verweist mit «/Annots n 0 R» auf ein (meist leeres) Feld
+            static const QRegularExpression annotsRe(QStringLiteral("/Annots\\s*\\[([^\\]]*)\\]")),
+                annotsRefRe(QStringLiteral("/Annots\\s+(\\d+)\\s+0\\s+R"));
+            QString before;
+            QRegularExpressionMatch old = annotsRe.match(dict);
+            if (!old.hasMatch()) {
+                old = annotsRefRe.match(dict);
+                if (old.hasMatch()) {
+                    // Inhalt des Feldes «n 0 obj [ … ] endobj» (letzte Fassung)
+                    const QByteArray head = old.captured(1).toLatin1() + " 0 obj";
+                    const qsizetype at = pdf.lastIndexOf(head);
+                    const qsizetype open = at < 0 ? -1 : pdf.indexOf('[', at);
+                    const qsizetype close = open < 0 ? -1 : pdf.indexOf(']', open);
+                    const qsizetype end = at < 0 ? -1 : pdf.indexOf("endobj", at);
+                    if (open > 0 && close > open && (end < 0 || close < end))
+                        before = QString::fromLatin1(pdf.mid(open + 1, close - open - 1)).trimmed();
+                }
+            } else {
+                before = old.captured(1).trimmed();
+            }
+            const QString list = QStringLiteral("/Annots [%1]").arg((before.isEmpty() ? QString() : before + QLatin1Char(' ')) + refs.join(QLatin1Char(' ')));
+            if (old.hasMatch())
+                dict.replace(old.capturedStart(), old.capturedLength(), list);
+            else
+                dict += list + QLatin1Char('\n');
+        }
+        dict += QStringLiteral(">>");
+        tail += annots;
         offsets.append({pageObjects[i], pdf.size() + tail.size()});
         tail += QByteArray::number(pageObjects[i]) + " 0 obj\n" + dict.toLatin1() + "\nendobj\n";
     }
+    if (offsets.isEmpty())
+        return true;
     const qsizetype xrefAt = pdf.size() + tail.size();
     tail += "xref\n0 1\n0000000000 65535 f \n";
     for (const auto& [number, offset] : offsets)
         tail += QByteArray::number(number) + " 1\n" + QByteArray::number(offset).rightJustified(10, '0') + " 00000 n \n";
-    tail += "trailer\n<< /Size " + size.captured(1).toLatin1() + " /Root " + root.captured(1).toLatin1() + " 0 R";
+    tail += "trailer\n<< /Size " + QByteArray::number(nextObject) + " /Root " + root.captured(1).toLatin1() + " 0 R";
     if (info.hasMatch())
         tail += " /Info " + info.captured(1).toLatin1() + " 0 R";
     if (id.hasMatch())
@@ -534,6 +595,22 @@ bool exportPdf(const Canvas& canvas, const QString& path, const QList<int>& page
         canvas.renderPage(p, pages[i], pxPerMm, QPointF(0, 0), true);
     }
     p.end();
+    // Links als anklickbare Flächen (ROKA 15.12.2026)
+    QList<PdfPageBoxes> boxes;
+    bool anyLink = false;
+    for (int i = 0; i < pages.size(); ++i) {
+        PdfPageBoxes b;
+        b.media = pageSize(canvas, pages[i]);
+        b.links = pdfLinks(doc(canvas), pages[i], {}, QPointF(0, 0), QRectF(QPointF(0, 0), b.media),
+                           [&pages](int target) -> std::optional<int> {
+                               const qsizetype at = pages.indexOf(target);
+                               return at >= 0 ? std::optional<int>(int(at)) : std::nullopt;
+                           });
+        anyLink = anyLink || !b.links.isEmpty();
+        boxes << b;
+    }
+    if (anyLink)
+        addPdfPageBoxes(path, boxes);
     return true;
 }
 
@@ -732,6 +809,12 @@ bool exportPdf(const Canvas& canvas, const QString& path, const ExportOptions& o
     }
     renderArea(canvas, p, options, area, 1200.0 / 25.4, false);
     p.end();
+    PdfPageBoxes b;
+    b.media = area.size();
+    b.links = pdfLinks(doc(canvas), options.page, options.only, -area.topLeft(), QRectF(QPointF(0, 0), area.size()),
+                       [](int) { return std::nullopt; });
+    if (!b.links.isEmpty())
+        addPdfPageBoxes(path, {b});
     return true;
 }
 
@@ -754,7 +837,8 @@ QByteArray areaSvg(const Canvas& canvas, const ExportOptions& options)
         QPainter p(&gen);
         renderArea(canvas, p, options, area, pxPerMm, true);
     }
-    return exactSvgSize(canvas.svgWithBlendModes(buffer.data()), area.size());
+    return exactSvgSize(addSvgLinks(canvas.svgWithBlendModes(buffer.data()), doc(canvas), options.page, options.only, area.topLeft(), pxPerMm),
+                        area.size());
 }
 
 bool exportSvg(const Canvas& canvas, const QString& path, const ExportOptions& options, QString* error)
@@ -1433,9 +1517,12 @@ QByteArray areaDxf(const Canvas& canvas, const ExportOptions& options, QList<std
             if (!layer || !layer->visible() || !layer->printable())
                 continue;
             QList<NodeId> ids;
-            for (int i = 0; i < layer->childCount(); ++i)
+            for (int i = 0; i < layer->childCount(); ++i) {
+                if (const auto* o = node_cast<DrawObject>(layer->child(i)); o && o->hidden())
+                    continue; // ausgeblendet («Einfach» › Ebenen): keine leere DXF-Ebene
                 if (options.only.isEmpty() || options.only.contains(layer->child(i)->id()))
                     ids << layer->child(i)->id();
+            }
             if (!ids.isEmpty())
                 layers << std::pair{dxfLayerName(layer->name()), ids};
         }
@@ -1611,6 +1698,8 @@ QByteArray areaCdr(const Canvas& canvas, const ExportOptions& options, QString* 
                     const NodeId id = layer->child(i)->id();
                     if (!options.only.isEmpty() && !options.only.contains(id))
                         continue;
+                    if (const auto* o = node_cast<DrawObject>(layer->child(i)); o && o->hidden())
+                        continue; // ausgeblendet («Einfach» › Ebenen): keine leere Gruppe
                     ExportOptions part = pageOptions;
                     part.only = {id};
                     VectorRecorder recorder(size, 72.0);
@@ -1742,7 +1831,7 @@ QByteArray pageSvg(const Canvas& canvas, int page)
         QPainter p(&gen);
         canvas.renderPage(p, page, pxPerMm, QPointF(0, 0), true);
     }
-    return exactSvgSize(canvas.svgWithBlendModes(buffer.data()), mm);
+    return exactSvgSize(addSvgLinks(canvas.svgWithBlendModes(buffer.data()), doc(canvas), page, {}, QPointF(0, 0), pxPerMm), mm);
 }
 
 bool exportSvg(const Canvas& canvas, const QString& path, int page, QString* error)

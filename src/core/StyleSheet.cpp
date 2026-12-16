@@ -181,6 +181,7 @@ void StyleSheet::applyParagraph(TextParagraph& p, const QString& styleName) cons
     p.align = d.align;
     p.tabs = d.tabs;
     p.bullet = d.bullet;
+    p.numbered = d.numbered;
     p.dropCap = d.dropCap;
     p.lineSpacing = d.lineSpacing;
     p.spaceBefore = d.spaceBefore;

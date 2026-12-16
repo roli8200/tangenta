@@ -7,7 +7,12 @@
 #                                                     selbst in C:\Windows\Fonts (ROKA 14.12.2026);
 #                                                     TEMPLATELANG=de|en|fr|it|de,fr|All|None = Sprachen der Vorlagen,
 #                                                     leer = bisherige Auswahl, sonst Anzeigesprache von Windows;
-#                                                     TEMPLATECATS=All|Flyers,Cards,… = Kategorien; ASSOCIATE=0|1 Dateitypen)
+#                                                     TEMPLATECATS=All|Flyers,Cards,… = Kategorien; ASSOCIATE=0|1 Dateitypen;
+#                                                     UPDATECHECK=1|0 (automatisch nach neuen Versionen suchen, Vorgabe 1),
+#                                                     DIRECTML=1|0 (DirectML.dll von nuget.org laden, Vorgabe 1),
+#                                                     PERSPECTIVE=Simple|Advanced|Illustrator|InDesign,
+#                                                     ASKPERSPECTIVE=0|1 = Perspektive für
+#                                                     alle Benutzer (Schulen, Vereine), leer = nichts vorgeben)
 #   build\packages\TANGENTA-<version>-x64-setup.exe  (eigenes Setup, ROKA 14.12.2026: Qt-Oberfläche tangenta-setup.exe
 #                                                     in einem selbstentpackenden Stub mit dem MSI; lädt die KI-Modelle
 #                                                     beim Installieren, SHA-256 geprüft)
@@ -19,12 +24,24 @@
 #              [-FontCache <schriftenordner>] [-Work <zwischenordner>]
 #   (-CpuOnlyAi: KI-Modelle nur auf dem Prozessor, ohne DirectML und WebGPU; siehe build-windows.ps1)
 #
+# Signieren über die SignPath Foundation (.github/workflows/windows.yml, packaging\windows\signpath\README.md):
+#   -Stage Binaries         baut nur die eigenen Programmdateien (tangenta.exe, tangenta-thumbs.dll, tangenta-setup.exe,
+#                           tangenta-setup-helper.exe, tangenta-msi.dll) und legt sie zum Signieren nach
+#                           <Out>\unsigned-binaries\program|setup, ohne MSI und Setup
+#   -SignedBinaries <ordner> nimmt diese Dateien signiert aus <ordner> (gleiche Struktur, Signatur geprüft) und baut
+#                           damit MSI und Setups; die fertigen Pakete signiert danach die zweite Signieranfrage
+#   -AllowTestSignature     auch nicht vertrauenswürdige Signaturen annehmen (SignPath-Testzertifikat)
+#   -QtRoot <ordner>        Ordner von aqtinstall (Vorgabe Variable VEK_QT_ROOT, sonst %USERPROFILE%\Qt)
+#
 # Setup.exe (packaging\windows\setup-stub.cpp, src\setup): Lizenz, Typisch/Angepasst mit den Registern Modelle, Fonts,
 #   Vorlagen, Zielordner, Installation mit Bilderschau; ist TANGENTA installiert: Aktualisieren, Ändern, Reparieren,
 #   Entfernen. Schalter: /quiet, /passive, /lang <LCID>, --uninstall, --repair, --modify, InstallFolder=<ordner>,
 #   DesktopShortcut=1, InstallDrawingModels=0, InstallMattingModel=0, Install<Gruppe>Models=0, MODELS=…, FONTS=…,
-#   TemplateLang=…, TEMPLATECATS=…, ASSOCIATE=0, KEEPSETUP=0 (keine Setup-Kopie für «Ändern» behalten),
-#   SETUPURL=… (Herkunft des Setups für «Ändern» ohne Kopie) und jede weitere EIGENSCHAFT=Wert (unverändert ans MSI).
+#   TemplateLang=…, TEMPLATECATS=…, ASSOCIATE=0, PERSPECTIVE=Simple|Advanced|Illustrator|InDesign, ASKPERSPECTIVE=0|1,
+#   UPDATECHECK=0|1 (ans MSI), DIRECTML=0|1 (das Setup lädt DirectML.dll selbst und gibt dem MSI DIRECTML=0),
+#   KEEPSETUP=0 (keine Setup-Kopie für «Ändern» behalten), SETUPURL=… (Herkunft des Setups für «Ändern» ohne Kopie) und
+#   jede weitere
+#   EIGENSCHAFT=Wert (unverändert ans MSI). Die Burn-Setups (-LegacyBundles) nehmen Perspective=…, AskPerspective=….
 #
 # Voraussetzungen (ohne Administratorrechte, siehe BUILD.md):
 #   dotnet tool install --global wix --version 4.0.6
@@ -32,12 +49,16 @@
 #   wix extension add -g WixToolset.Bal.wixext/4.0.6
 #   wix extension add -g WixToolset.Util.wixext/4.0.6
 #   MinGW aus Qt (Stub, tangenta-msi.dll, tangenta-models.exe), Python mit Pillow und fontTools (Bilder und
-#   Schriftproben des Setups), Internet beim ersten Lauf (Modelle für die Prüfsummen)
+#   Schriftproben des Setups), 7-Zip, Internet beim ersten Lauf (KI-Modelle aus src\core\Matting.cpp, Fremddateien aus
+#   packaging\third-party-downloads.json, je mit SHA-256)
 param([switch]$SkipBuild, [switch]$SkipTests, [switch]$CpuOnlyAi, [switch]$LegacyBundles,
-      [string]$Dist = '', [string]$Out = '', [string]$BuildDir = '', [string]$FontCache = '', [string]$Work = '')
+      [string]$Dist = '', [string]$Out = '', [string]$BuildDir = '', [string]$FontCache = '', [string]$Work = '',
+      [ValidateSet('All', 'Binaries')][string]$Stage = 'All', [string]$SignedBinaries = '', [switch]$AllowTestSignature,
+      [string]$QtRoot = $(if ($env:VEK_QT_ROOT) { $env:VEK_QT_ROOT } else { Join-Path $env:USERPROFILE 'Qt' }))
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+. (Join-Path $PSScriptRoot 'third-party.ps1')
 $source   = Split-Path -Parent $PSScriptRoot
 $out      = if ($Out) { $Out } else { Join-Path $source 'build\packages' }
 $dist     = if ($Dist) { $Dist } else { Join-Path $source 'build\dist\TANGENTA' }
@@ -46,8 +67,8 @@ $work     = if ($Work) { $Work } else { Join-Path $source 'build\wix' }  # Zwisc
 $setupSrc = Join-Path $source 'packaging\windows'
 $wix      = Join-Path $env:USERPROFILE '.dotnet\tools\wix.exe'
 if (-not (Test-Path $wix)) { $wix = 'wix' }
-$qtDir    = Join-Path $env:USERPROFILE 'Qt\6.10.3\mingw_64'
-$mingw    = Join-Path $env:USERPROFILE 'Qt\Tools\mingw1310_64\bin'
+$qtDir    = Join-Path $QtRoot '6.10.3\mingw_64'
+$mingw    = Join-Path $QtRoot 'Tools\mingw1310_64\bin'
 $env:PATH = "$mingw;$qtDir\bin;$env:PATH"
 
 # Version aus CMakeLists.txt (project(Tangenta VERSION x.y[.z] ...))
@@ -63,7 +84,8 @@ $homepage      = 'https://tangenta.ch'
 
 if (-not $SkipBuild) {
     if (Test-Path $dist) { Remove-Item -Recurse -Force $dist }
-    $buildArgs = @('-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'build-windows.ps1'), '-Target', $dist, '-Build', $build)
+    $buildArgs = @('-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'build-windows.ps1'), '-Target', $dist, '-Build', $build,
+                   '-QtRoot', $QtRoot)
     if ($SkipTests) { $buildArgs += '-SkipTests' }
     if ($CpuOnlyAi) { $buildArgs += '-CpuOnlyAi' }
     & powershell @buildArgs
@@ -85,8 +107,9 @@ foreach ($item in @(Get-ChildItem -LiteralPath $dist -Recurse -Force | Where-Obj
 Get-ChildItem -LiteralPath $dist -Recurse -Directory | Sort-Object { $_.FullName.Length } -Descending |
     Where-Object { -not (Get-ChildItem -LiteralPath $_.FullName -Force) } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
 Copy-Item (Join-Path $source 'LICENSE') (Join-Path $dist 'LICENSE.txt') -Force
-# Entrauscher Open Image Denoise (Apache 2.0) neben das Programm; ohne ihn rechnet TANGENTA ohne Entrauschen
-$oidn = if ($env:VEK_OIDN_DIR) { $env:VEK_OIDN_DIR } else { Join-Path $env:USERPROFILE 'deps\oidn-2.5.1.x64.windows' }
+# Entrauscher Open Image Denoise (Apache 2.0) neben das Programm; ohne ihn rechnet TANGENTA ohne Entrauschen.
+# Quelle: Release 2.5.1 auf GitHub (third-party-downloads.json, SHA-256 geprüft) bzw. Variable VEK_OIDN_DIR
+$oidn = if ($env:VEK_OIDN_DIR) { $env:VEK_OIDN_DIR } else { Get-ThirdParty 'oidn' }
 if (Test-Path (Join-Path $oidn 'bin\OpenImageDenoise.dll')) {
     foreach ($dll in 'OpenImageDenoise.dll', 'OpenImageDenoise_core.dll', 'OpenImageDenoise_device_cpu.dll', 'OpenImageDenoise_device_cuda.dll', 'tbb12.dll') {
         Copy-Item (Join-Path $oidn "bin\$dll") $dist -Force
@@ -96,23 +119,123 @@ if (Test-Path (Join-Path $oidn 'bin\OpenImageDenoise.dll')) {
 } else {
     Write-Warning "Open Image Denoise fehlt ($oidn): Paket ohne Entrauscher"
 }
-# Stiltransfer AdaIN (MIT): Encoder + Decoder immer mitliefern (zusammen 28 MB), aus dem Modell-Cache
-$styleModels = if ($env:VEK_MODEL_CACHE) { $env:VEK_MODEL_CACHE } else { Join-Path $env:USERPROFILE 'deps\tangenta-models' }
+# Stiltransfer AdaIN (MIT): Encoder + Decoder immer mitliefern (zusammen 28 MB). Sie liegen im Repository
+# (packaging\models, erzeugt mit tools\models\adain-export.py; ROKA 16.12.2026: alles für den Bau gehört ins Repository)
+$styleModels = Join-Path $source 'packaging\models'
 $modelDir = Join-Path $dist 'models'
 New-Item -ItemType Directory -Force $modelDir | Out-Null
 foreach ($m in 'adain-encoder.onnx', 'adain-decoder.onnx') {
     $file = Join-Path $styleModels $m
-    if (-not (Test-Path $file)) { throw "Stiltransfer-Modell fehlt: $file (aus ~/Claude/tangenta-hilfen/adain erzeugen)" }
+    if (-not (Test-Path $file)) { throw "Stiltransfer-Modell fehlt: $file (tools\models\adain-export.py)" }
     Copy-Item $file $modelDir -Force
 }
 Copy-Item (Join-Path $source 'packaging\LICENSE-AdaIN.txt') (Join-Path $dist 'LICENSE-AdaIN.txt') -Force
 # Hochrechnen Real-ESRGAN (BSD-3-Clause): die Modelle kommen wie die übrigen über das Setup bzw. den Download im Programm
 Copy-Item (Join-Path $source 'packaging\LICENSE-RealESRGAN.txt') (Join-Path $dist 'LICENSE-RealESRGAN.txt') -Force
+# Symbole in «Einfach» › Elemente: Tabler Icons (MIT), fest im Programm (resources/elements)
+Copy-Item (Join-Path $source 'packaging\LICENSE-TablerIcons.txt') (Join-Path $dist 'LICENSE-TablerIcons.txt') -Force
+# Grafiken in «Einfach» › Elemente: Datenpaket graphics\graphics.pack (von build-windows.ps1, eine Komponente des MSI wie
+# jede Datei im Programmordner) mit Fluent Emoji (MIT), OpenMoji (CC BY-SA 4.0) und Simple Icons (CC0)
+if (-not (Test-Path (Join-Path $dist 'graphics\graphics.pack'))) {
+    New-Item -ItemType Directory -Force (Join-Path $dist 'graphics') | Out-Null
+    Copy-Item (Join-Path $source 'resources\graphics\graphics.pack') (Join-Path $dist 'graphics\graphics.pack') -Force
+}
+foreach ($gfx in 'LICENSE-FluentEmoji.txt', 'LICENSE-OpenMoji.txt', 'LICENSE-SimpleIcons.txt') {
+    Copy-Item (Join-Path $source "packaging\$gfx") (Join-Path $dist $gfx) -Force
+}
+# Mockup-Fotos (eigene, KI-erzeugt, rund 17 MB; build-windows.ps1 legt sie nach mockups\mockups.tgm, das MSI nimmt den Ordner mit)
+if (-not (Test-Path (Join-Path $dist 'mockups\mockups.tgm'))) { Write-Warning 'Mockup-Fotos fehlen (resources\mockups\mockups.tgm): Paket ohne Mockups' }
 # Ed25519-Signatur der CI-Pakete: TweetNaCl (gemeinfrei), fest im Programm
 Copy-Item (Join-Path $source 'third_party\tweetnacl\LICENSE') (Join-Path $dist 'LICENSE-TweetNaCl.txt') -Force
 
 New-Item -ItemType Directory -Force $out, $work | Out-Null
 $work = (Get-Item -LiteralPath $work).FullName  # lange Form (8.3-Pfade verschieben sonst die relativen Namen)
+
+# --- Eigene Hilfsprogramme des Setups (MinGW, statisch, ohne MinGW-DLLs) ----------------------------------------
+# Vor MSI und Setup gebaut, damit sie wie tangenta.exe vor dem Einpacken signiert werden können (-Stage Binaries)
+$setupWork = Join-Path $work 'setup'
+if (Test-Path $setupWork) { Remove-Item -Recurse -Force $setupWork }
+$runtime = Join-Path $setupWork 'runtime'
+$ui = Join-Path $setupWork 'ui'
+New-Item -ItemType Directory -Force $runtime, $ui | Out-Null
+$runtime = (Get-Item -LiteralPath $runtime).FullName
+$ui = (Get-Item -LiteralPath $ui).FullName
+# Versionsnummern für die Dateieigenschaften von Stub, Hilfsprogramm und tangenta-msi.dll (setup-versioninfo.rc)
+$verParts = @($version -split '\.') + @('0', '0')
+[IO.File]::WriteAllText((Join-Path $setupWork 'tangenta-version-rc.h'),
+    "#define VEK_RC_MAJOR $($verParts[0])`n#define VEK_RC_MINOR $($verParts[1])`n#define VEK_RC_PATCH $($verParts[2])`n#define VEK_RC_VERSION `"$version`"`n")
+# tangenta-msi.dll mit den Custom Actions (MinGW, statisch: läuft ohne MinGW-DLLs aus dem MSI):
+# DetectTemplateLanguage (template-language.cpp), NormalizeSelection, SkipPresentFonts, PrepareLegacyFonts,
+# RemoveLegacyFonts, RemoveDownloadedModels, DownloadDirectML (msi-actions.cpp; DirectML von nuget.org mit
+# src\core\ZipRange.cpp und miniz, Quelle und Prüfsummen aus <Bauordner>\generated\directml-source.h, das CMake aus
+# packaging\third-party-downloads.json erzeugt)
+$msiDll = Join-Path $work 'tangenta-msi.dll'
+$generated = Join-Path $build 'generated'
+if (-not (Test-Path (Join-Path $generated 'directml-source.h'))) { throw "directml-source.h fehlt in $generated (CMake-Konfiguration)" }
+& windres --include-dir $setupWork (Join-Path $setupSrc 'msi-actions.rc') -O coff -o (Join-Path $setupWork 'msi-actions.res')
+if ($LASTEXITCODE -ne 0) { throw 'Ressourcen von tangenta-msi.dll nicht übersetzt' }
+& gcc -O2 -w -c (Join-Path $source 'third_party\miniz\miniz.c') -o (Join-Path $setupWork 'miniz.o')
+if ($LASTEXITCODE -ne 0) { throw 'miniz für tangenta-msi.dll nicht übersetzt' }
+& g++ -std=c++17 -O2 -s -shared -static "-I$generated" ("-I" + (Join-Path $source 'src\core')) ("-I" + (Join-Path $source 'third_party\miniz')) `
+    (Join-Path $setupSrc 'template-language.cpp') (Join-Path $setupSrc 'msi-actions.cpp') (Join-Path $source 'src\core\ZipRange.cpp') `
+    (Join-Path $setupWork 'miniz.o') (Join-Path $setupWork 'msi-actions.res') -o $msiDll `
+    -lmsi -ladvapi32 -lgdi32 -luser32 -lwinhttp -lbcrypt -ldxgi -ldxguid
+if ($LASTEXITCODE -ne 0) { throw 'tangenta-msi.dll nicht gebaut' }
+& windres --include-dir $setupWork (Join-Path $setupSrc 'setup-stub.rc') -O coff -o (Join-Path $setupWork 'setup-stub.res')
+if ($LASTEXITCODE -ne 0) { throw 'Ressourcen des Stubs nicht übersetzt' }
+$stub = Join-Path $setupWork 'setup-stub.exe'
+$packer = Join-Path $setupWork 'setup-pack.exe'
+& g++ -std=c++17 -O2 -s -static -municode -mwindows (Join-Path $setupSrc 'setup-stub.cpp') (Join-Path $setupWork 'setup-stub.res') -o $stub -lbcrypt -lcabinet -ladvapi32 -lshell32
+if ($LASTEXITCODE -ne 0) { throw 'Setup-Stub nicht gebaut' }
+& g++ -std=c++17 -O2 -s -static -municode -DSETUP_PACKER (Join-Path $setupSrc 'setup-stub.cpp') -o $packer -lbcrypt -lcabinet -ladvapi32 -lshell32
+if ($LASTEXITCODE -ne 0) { throw 'Packer nicht gebaut' }
+# Hilfsprogramm für «Ändern» in «Apps» (ROKA 15.12.2026): startet die Setup-Kopie oder fragt nach dem Setup bzw. lädt es
+& windres --include-dir $setupWork (Join-Path $setupSrc 'setup-helper.rc') -O coff -o (Join-Path $setupWork 'setup-helper.res')
+if ($LASTEXITCODE -ne 0) { throw 'Ressourcen des Hilfsprogramms nicht übersetzt' }
+$setupHelper = Join-Path $setupWork 'tangenta-setup-helper.exe'
+& g++ -std=c++17 -O2 -s -static -municode -mwindows -DSETUP_HELPER (Join-Path $setupSrc 'setup-stub.cpp') (Join-Path $setupWork 'setup-helper.res') -o $setupHelper -lbcrypt -lcabinet -ladvapi32 -lshell32 -lwinhttp -lcomctl32 -lcomdlg32 -lole32 -luuid
+if ($LASTEXITCODE -ne 0) { throw 'Hilfsprogramm tangenta-setup-helper.exe nicht gebaut' }
+
+# --- Signieren (SignPath Foundation): eigene Programmdateien vor dem Einpacken ----------------------------------
+# Erste Signieranfrage: diese fünf Dateien (packaging\windows\signpath\artifact-configuration-binaries.xml). Der Stub
+# selbst wird erst als fertiges Setup signiert (zweite Anfrage), Fremd-DLLs bleiben unsigniert (SignPath: «sign your
+# own binaries only»).
+$ownBinaries = [ordered]@{
+    'program\tangenta.exe'            = Join-Path $dist 'tangenta.exe'
+    'program\tangenta-thumbs.dll'     = Join-Path $dist 'tangenta-thumbs.dll'
+    'setup\tangenta-setup.exe'        = $setupExe
+    'setup\tangenta-setup-helper.exe' = $setupHelper
+    'setup\tangenta-msi.dll'          = $msiDll
+}
+$shipSetupExe = $setupExe # tangenta-setup.exe, die ins Setup kommt
+if ($Stage -eq 'Binaries') {
+    $unsigned = Join-Path $out 'unsigned-binaries'
+    if (Test-Path $unsigned) { Remove-Item -Recurse -Force $unsigned }
+    foreach ($rel in $ownBinaries.Keys) {
+        $target = Join-Path $unsigned $rel
+        New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+        Copy-Item -LiteralPath $ownBinaries[$rel] -Destination $target
+    }
+    Write-Host "Zum Signieren bereit: $unsigned"
+    return
+}
+if ($SignedBinaries) {
+    foreach ($rel in $ownBinaries.Keys) {
+        $signed = Join-Path $SignedBinaries $rel
+        if (-not (Test-Path -LiteralPath $signed)) { throw "Signierte Datei fehlt: $signed" }
+        $sig = Get-AuthenticodeSignature -LiteralPath $signed
+        $ok = $sig.Status -eq 'Valid' -or ($AllowTestSignature -and $sig.SignerCertificate -and $sig.Status -notin 'NotSigned', 'HashMismatch')
+        if (-not $ok) { throw "Signatur von $signed nicht gültig: $($sig.Status) $($sig.StatusMessage)" }
+        Write-Host "Signiert ($($sig.SignerCertificate.Subject)): $rel"
+        if ($rel -eq 'setup\tangenta-setup.exe') {
+            # Bauordner nicht verändern: die signierte Fassung geht nur ins Setup
+            $shipSetupExe = Join-Path $setupWork 'tangenta-setup.exe'
+            Copy-Item -LiteralPath $signed -Destination $shipSetupExe -Force
+        } else {
+            Copy-Item -LiteralPath $signed -Destination $ownBinaries[$rel] -Force
+        }
+    }
+}
 
 # Lizenz als RTF (MSI-Dialog und Lesefeld im Setup): Absätze fliessen, Überschriften fett,
 # eingerückte Blöcke (Titel, Beispieltexte am Schluss) behalten ihre Zeilen
@@ -255,7 +378,11 @@ function Emit-Directory([string]$dir, [string]$indent) {
 # installiert hinzugekommene und entfernt abgewählte. Schriften, die schon anders im System sind, lässt SkipPresentFonts
 # aus; Schriften des alten Setups (bis 0.94) übernimmt bzw. entfernt RemoveLegacyFonts. Gruppen und Kategorien wie im
 # Programm: tangenta-setup.exe --font-table (src/core/BundledFontIndex.cpp).
-$fontCache = if ($FontCache) { $FontCache } elseif ($env:VEK_FONT_CACHE) { $env:VEK_FONT_CACHE } else { Join-Path $source 'build\fonts-cache' }
+# Schriften: im Repository unter packaging\fonts\bundled (ROKA 16.12.2026, mit fonts-index.json; nachführen mit
+# VEK_FONT_CACHE=packaging\fonts\bundled python tools\fonts\fetch_fonts.py), sonst build\fonts-cache
+$bundledFonts = Join-Path $source 'packaging\fonts\bundled'
+$fontCache = if ($FontCache) { $FontCache } elseif ($env:VEK_FONT_CACHE) { $env:VEK_FONT_CACHE } `
+             elseif (Test-Path (Join-Path $bundledFonts 'fonts-index.json')) { $bundledFonts } else { Join-Path $source 'build\fonts-cache' }
 if (Test-Path -LiteralPath $fontCache) { $fontCache = (Get-Item -LiteralPath $fontCache).FullName }
 $fontIndex = Join-Path $fontCache 'fonts-index.json'
 foreach ($old in 'fonts', 'fonts-licenses') { $p = Join-Path $dist $old; if (Test-Path $p) { Remove-Item -Recurse -Force $p } }
@@ -428,13 +555,7 @@ foreach ($lang in $tplLanguages) {
     Write-Host "Vorlagen $lang`: $(@($templates | Where-Object Lang -eq $lang).Count) Dateien"
 }
 Write-Host "Vorlagen: $($tplMedia.Count) Cabs für $(@($templates | Group-Object Group).Count) Gruppen"
-
-# tangenta-msi.dll mit den Custom Actions (MinGW, statisch: läuft ohne MinGW-DLLs aus dem MSI):
-# DetectTemplateLanguage (template-language.cpp), NormalizeSelection, SkipPresentFonts, PrepareLegacyFonts,
-# RemoveLegacyFonts, RemoveDownloadedModels (msi-actions.cpp)
-$msiDll = Join-Path $work 'tangenta-msi.dll'
-& g++ -std=c++17 -O2 -s -shared -static (Join-Path $setupSrc 'template-language.cpp') (Join-Path $setupSrc 'msi-actions.cpp') -o $msiDll -lmsi -ladvapi32 -lgdi32 -luser32
-if ($LASTEXITCODE -ne 0) { throw 'tangenta-msi.dll nicht gebaut' }
+# tangenta-msi.dll (Custom Actions) ist oben gebaut bzw. signiert übernommen
 
 
 $product = @"
@@ -453,6 +574,19 @@ $product = @"
     <Property Id="DESKTOPSHORTCUT" Value="0" />
     <Property Id="ASSOCIATE" Value="1" Secure="yes" />
     <Property Id="MODELS" Value="All" Secure="yes" />
+    <!-- Automatisch nach neuen Versionen suchen (ROKA 16.12.2026): UPDATECHECK=1|0, leer = bisherige Wahl, sonst 1. Steht als
+         UpdateCheck in HKLM\Software\TANGENTA, TANGENTA nimmt es als Vorgabe und fragt dann nicht mehr (Perspective.h) -->
+    <Property Id="UPDATECHECK" Secure="yes" />
+    <Property Id="PREVIOUSUPDATECHECK" Secure="yes">
+      <RegistrySearch Id="FindUpdateCheck" Root="HKLM" Key="Software\TANGENTA" Name="UpdateCheck" Type="raw" Bitness="always64" />
+    </Property>
+    <SetProperty Id="UPDATECHECK" Action="SetUpdateCheckPrevious" Value="[PREVIOUSUPDATECHECK]" After="AppSearch" Sequence="both" Condition="NOT UPDATECHECK AND PREVIOUSUPDATECHECK" />
+    <SetProperty Id="UPDATECHECK" Action="SetUpdateCheckDefault" Value="1" After="SetUpdateCheckPrevious" Sequence="both" Condition="NOT UPDATECHECK" />
+    <!-- DirectML.dll (Microsoft, nicht im Paket) von nuget.org neben das Programm legen (ROKA 16.12.2026): DIRECTML=1|0,
+         Vorgabe 1; nur mit Grafikkarte, Fehler brechen nicht ab (msi-actions.cpp DownloadDirectML). Das Setup lädt selbst. -->
+    <Property Id="DIRECTML" Value="1" Secure="yes" />
+    <CustomAction Id="DownloadDirectML" BinaryRef="TangentaMsi" DllEntry="DownloadDirectML" Execute="deferred" Impersonate="no" Return="ignore" />
+    <SetProperty Id="DownloadDirectML" Value="[INSTALLFOLDER]" Before="DownloadDirectML" Sequence="execute" Condition="DIRECTML = &quot;1&quot; AND NOT REMOVE~=&quot;ALL&quot;" />
     <!-- Schriften (ROKA 14.12.2026): All, None, Recommended, Gruppen Sans,Serif,Display,Script,Mono,Decorative,Historic,
          Familiennamen oder @Datei; leer bzw. Default/Ask: bisherige Auswahl (FontSelection), sonst All. Das MSI installiert
          sie selbst (Font-Tabelle), NormalizeSelection setzt FONTSLIST/FONTSALL für die Bedingungen der Komponenten. -->
@@ -491,6 +625,7 @@ $product = @"
       <CreateShortcuts Sequence="6550" /><!-- RemoveExistingProducts 6501, InstallFinalize 6600 -->
       <Custom Action="RemoveBundledFonts" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
       <Custom Action="RemoveDownloadedModels" After="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="DownloadDirectML" Before="InstallFinalize" Condition="DIRECTML = &quot;1&quot; AND NOT REMOVE~=&quot;ALL&quot;" />
       <Custom Action="RemoveSetupEntry" After="RemoveDownloadedModels" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
       <Custom Action="AnnounceFonts" After="RemoveSetupEntry" Condition="NOT UPGRADINGPRODUCTCODE" />
     </InstallExecuteSequence>
@@ -509,6 +644,13 @@ $product = @"
       <Custom Action="NormalizeSelection" Before="CostFinalize" />
       <Custom Action="SkipPresentFonts" Before="CostFinalize" Condition="NOT REMOVE~=&quot;ALL&quot;" />
     </InstallUISequence>
+    <!-- Perspektive für alle Benutzer des Rechners (Schulen, Vereine; ROKA 14.12.2026): PERSPECTIVE=Simple|Advanced,
+         für Umsteiger auch Illustrator|InDesign (ROKA 15.12.2026)
+         (HKLM\Software\TANGENTA DefaultPerspective: Perspektive, solange ein Benutzer noch keine verwendet hat) und
+         ASKPERSPECTIVE=0|1 (AskPerspective: Vorgabe von «Beim Anlegen und Öffnen nach der Perspektive fragen»).
+         Leer = nichts vorgeben; einmal gesetzt bleibt der Wert bei Updates (Permanent), ein neuer Wert ersetzt ihn. -->
+    <Property Id="PERSPECTIVE" Secure="yes" />
+    <Property Id="ASKPERSPECTIVE" Secure="yes" />
     <!-- Registry-Namen und Dateinamen der Schriften für SkipPresentFonts/PrepareLegacyFonts -->
     <CustomTable Id="TangentaFont">
       <Column Id="Component_" Type="string" Width="72" PrimaryKey="yes" Category="identifier" KeyTable="Component" KeyColumn="1" Modularize="column" Description="Komponente der Schrift" />
@@ -541,10 +683,19 @@ $($fontXml.ToString())    </StandardDirectory>
             <!-- Auswahl für das nächste Setup (Aktualisieren, Ändern, Reparieren) -->
             <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="TemplateCategories" Type="string" Value="[TEMPLATECATSELECTION]" />
             <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="FontSelection" Type="string" Value="[FONTSELECTION]" />
+            <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="UpdateCheck" Type="string" Value="[UPDATECHECK]" />
           </Component>
           <Component Id="TemplateFolderPriority" Bitness="always64" NeverOverwrite="yes" Permanent="yes">
             <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="GlobalTemplateFolderHasPriority" Type="integer" Value="0" KeyPath="yes" />
             <CreateFolder />
+          </Component>
+          <Component Id="PerspectiveDefault" Bitness="always64" Permanent="yes"
+                     Condition="PERSPECTIVE ~= &quot;Simple&quot; OR PERSPECTIVE ~= &quot;Advanced&quot; OR PERSPECTIVE ~= &quot;Illustrator&quot; OR PERSPECTIVE ~= &quot;InDesign&quot;">
+            <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="DefaultPerspective" Type="string" Value="[PERSPECTIVE]" KeyPath="yes" />
+          </Component>
+          <Component Id="PerspectiveAsk" Bitness="always64" Permanent="yes"
+                     Condition="ASKPERSPECTIVE = &quot;0&quot; OR ASKPERSPECTIVE = &quot;1&quot;">
+            <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="AskPerspective" Type="integer" Value="[ASKPERSPECTIVE]" KeyPath="yes" />
           </Component>
 $($tplXml.ToString())        </Directory>
       </Directory>
@@ -565,6 +716,7 @@ foreach ($m in [regex]::Matches($sb.ToString(), '<Component Id="([^"]+)"')) {
     $product += "      <ComponentRef Id=`"$($m.Groups[1].Value)`" />`r`n"
 }
 $product += "      <ComponentRef Id=`"TemplateFolderKey`" />`r`n      <ComponentRef Id=`"TemplateFolderPriority`" />`r`n"
+$product += "      <ComponentRef Id=`"PerspectiveDefault`" />`r`n      <ComponentRef Id=`"PerspectiveAsk`" />`r`n"
 foreach ($id in $tplIds) { $product += "      <ComponentRef Id=`"$id`" />`r`n" }
 foreach ($id in $fontIds) { $product += "      <ComponentRef Id=`"$id`" />`r`n" }
 $product += "    </Feature>`r`n"
@@ -598,6 +750,11 @@ foreach ($m in [regex]::Matches($matting, '(?s)const Model& (\w+)\(\)\s*\{(.*?)\
     $allModels += [pscustomobject]$info
 }
 $downloadModels = @($allModels | Where-Object { -not $_.always })
+# Modelle im Programm (AdaIN aus packaging\models) gegen Matting.cpp prüfen
+foreach ($m in $allModels | Where-Object { $_.always }) {
+    $f = Join-Path $modelDir $m.file
+    if (-not (Test-Path $f) -or (Get-FileHash $f -Algorithm SHA256).Hash -ne $m.sha256) { throw "Modell $f fehlt oder Prüfsumme falsch (Matting.cpp)" }
+}
 Write-Host "KI-Modelle: $($allModels.Count) ($($downloadModels.Count) zum Laden): $(($allModels | ForEach-Object { $_.file }) -join ', ')"
 $modelCache = if ($env:VEK_MODEL_CACHE) { $env:VEK_MODEL_CACHE } else { Join-Path $env:USERPROFILE 'deps\tangenta-models' }
 New-Item -ItemType Directory -Force $modelCache | Out-Null
@@ -707,14 +864,8 @@ Build-Msi $true (Join-Path $out "TANGENTA-$version-x64.msi")
 # --- Eigenes Setup (ROKA 14.12.2026): Stub + Qt-Oberfläche + MSI (+ Modelle offline) -----------------------------
 # Inhalt (Format packaging\windows\setup-payload.h): «ui» entpackt der Stub für die Oberfläche nach %TEMP%, «all» erst
 # der erhöhte Teil in einen nur für Administratoren zugänglichen Ordner. Laufzeit und ui-Dateien LZMS-gepackt.
-$setupWork = Join-Path $work 'setup'
-if (Test-Path $setupWork) { Remove-Item -Recurse -Force $setupWork }
-$runtime = Join-Path $setupWork 'runtime'
-$ui = Join-Path $setupWork 'ui'
-New-Item -ItemType Directory -Force $runtime, $ui | Out-Null
-$runtime = (Get-Item -LiteralPath $runtime).FullName
-$ui = (Get-Item -LiteralPath $ui).FullName
-Copy-Item $setupExe $runtime
+# Arbeitsordner, Stub, Packer und Hilfsprogramm: siehe oben (vor dem Signieren gebaut)
+Copy-Item -LiteralPath $shipSetupExe -Destination (Join-Path $runtime 'tangenta-setup.exe')
 foreach ($dll in 'Qt6Core.dll', 'Qt6Gui.dll', 'Qt6Widgets.dll', 'Qt6Network.dll') { Copy-Item (Join-Path $qtDir "bin\$dll") $runtime }
 foreach ($plugin in 'platforms\qwindows.dll', 'imageformats\qjpeg.dll', 'tls\qschannelbackend.dll') {
     $target = Join-Path $runtime $plugin
@@ -760,24 +911,6 @@ function New-Manifest([string]$variant) {
         fonts = $families; templates = $tpl; slides = @($assets.slides)
     }
 }
-# Versionsnummern für die Dateieigenschaften von Stub und Hilfsprogramm (setup-versioninfo.rc)
-$verParts = @($version -split '\.') + @('0', '0')
-[IO.File]::WriteAllText((Join-Path $setupWork 'tangenta-version-rc.h'),
-    "#define VEK_RC_MAJOR $($verParts[0])`n#define VEK_RC_MINOR $($verParts[1])`n#define VEK_RC_PATCH $($verParts[2])`n#define VEK_RC_VERSION `"$version`"`n")
-& windres --include-dir $setupWork (Join-Path $setupSrc 'setup-stub.rc') -O coff -o (Join-Path $setupWork 'setup-stub.res')
-if ($LASTEXITCODE -ne 0) { throw 'Ressourcen des Stubs nicht übersetzt' }
-$stub = Join-Path $setupWork 'setup-stub.exe'
-$packer = Join-Path $setupWork 'setup-pack.exe'
-& g++ -std=c++17 -O2 -s -static -municode -mwindows (Join-Path $setupSrc 'setup-stub.cpp') (Join-Path $setupWork 'setup-stub.res') -o $stub -lbcrypt -lcabinet -ladvapi32 -lshell32
-if ($LASTEXITCODE -ne 0) { throw 'Setup-Stub nicht gebaut' }
-& g++ -std=c++17 -O2 -s -static -municode -DSETUP_PACKER (Join-Path $setupSrc 'setup-stub.cpp') -o $packer -lbcrypt -lcabinet -ladvapi32 -lshell32
-if ($LASTEXITCODE -ne 0) { throw 'Packer nicht gebaut' }
-# Hilfsprogramm für «Ändern» in «Apps» (ROKA 15.12.2026): startet die Setup-Kopie oder fragt nach dem Setup bzw. lädt es
-& windres --include-dir $setupWork (Join-Path $setupSrc 'setup-helper.rc') -O coff -o (Join-Path $setupWork 'setup-helper.res')
-if ($LASTEXITCODE -ne 0) { throw 'Ressourcen des Hilfsprogramms nicht übersetzt' }
-$setupHelper = Join-Path $setupWork 'tangenta-setup-helper.exe'
-& g++ -std=c++17 -O2 -s -static -municode -mwindows -DSETUP_HELPER (Join-Path $setupSrc 'setup-stub.cpp') (Join-Path $setupWork 'setup-helper.res') -o $setupHelper -lbcrypt -lcabinet -ladvapi32 -lshell32 -lwinhttp -lcomctl32 -lcomdlg32 -lole32 -luuid
-if ($LASTEXITCODE -ne 0) { throw 'Hilfsprogramm tangenta-setup-helper.exe nicht gebaut' }
 function Build-Setup([string]$variant, [string]$fileName) {
     $manifest = New-Manifest $variant
     $utf8 = New-Object Text.UTF8Encoding($false)
@@ -893,6 +1026,10 @@ $($variables.ToString())    <!-- Schriften installiert das MSI selbst (Vorgabe A
     <Variable Name="FONTS" Type="string" Value="" bal:Overridable="yes" Persisted="yes" />
     <!-- Sprachen der Vorlagen wie TEMPLATELANG beim MSI (de, en, fr, it, de,fr, All, None); leer = automatisch -->
     <Variable Name="TemplateLang" bal:Overridable="yes" Persisted="yes" />
+    <!-- Perspektive für alle Benutzer wie PERSPECTIVE / ASKPERSPECTIVE beim MSI; leer = nichts vorgeben -->
+    <Variable Name="Perspective" bal:Overridable="yes" Persisted="yes" />
+    <Variable Name="AskPerspective" bal:Overridable="yes" Persisted="yes" />
+    <Variable Name="UpdateCheck" bal:Overridable="yes" Persisted="yes" />
     <Variable Name="LaunchTarget" Type="formatted" Value="[InstallFolder]\tangenta.exe" />
     <!-- Beim Aktualisieren den bisherigen Zielordner vorschlagen -->
     <util:RegistrySearch Id="FindPreviousFolder" Variable="PreviousInstallFolder" Root="HKLM" Key="Software\TANGENTA"
@@ -905,6 +1042,9 @@ $($searches.ToString())    <Chain>
         <MsiProperty Name="DESKTOPSHORTCUT" Value="[DesktopShortcut]" />
         <MsiProperty Name="FONTS" Value="[FONTS]" Condition="FONTS" />
         <MsiProperty Name="TEMPLATELANG" Value="[TemplateLang]" Condition="TemplateLang" />
+        <MsiProperty Name="PERSPECTIVE" Value="[Perspective]" Condition="Perspective" />
+        <MsiProperty Name="ASKPERSPECTIVE" Value="[AskPerspective]" Condition="AskPerspective = &quot;0&quot; OR AskPerspective = &quot;1&quot;" />
+        <MsiProperty Name="UPDATECHECK" Value="[UpdateCheck]" Condition="UpdateCheck = &quot;0&quot; OR UpdateCheck = &quot;1&quot;" />
       </MsiPackage>
 $chain    </Chain>
   </Bundle>

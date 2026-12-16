@@ -584,7 +584,7 @@ CutoutAssistant::CutoutAssistant(const QImage& image, QWidget* parent) : QDialog
         m_view->update();
     });
     connect(m_sizeSlider, &QSlider::valueChanged, m_size, &QSpinBox::setValue);
-    const int defaultSize = std::clamp(std::max(size.width(), size.height()) / 60, 6, 120);
+    const int defaultSize = defaultBrushSize(size);
     m_size->setValue(settings.value(QStringLiteral("cutoutAssistant/brush"), defaultSize).toInt());
     m_bandWidth->setValue(m_size->value());
     connect(m_size, &QSpinBox::valueChanged, m_bandWidth, [this](int v) {
@@ -1093,24 +1093,48 @@ QImage CutoutAssistant::edgeBand(const QImage& mask, int radius)
     return band;
 }
 
+void CutoutAssistant::subjectLayers(const QImage& mask, const QSize& size, int brush, QImage* band, QImage* fill)
+{
+    const QImage m = mask.convertToFormat(QImage::Format_Grayscale8).scaled(size);
+    // Band so breit, wie man es mit dem Marker malen würde (halbe Spitzengrösse auf jeder Seite der Kante)
+    *band = edgeBand(m, std::max(2, brush / 2));
+    *fill = emptyLayer(size);
+    for (int y = 0; y < m.height(); ++y) {
+        const uchar* src = m.constScanLine(y);
+        const uchar* b = band->constScanLine(y);
+        uchar* f = fill->scanLine(y);
+        for (int x = 0; x < m.width(); ++x)
+            f[x] = (src[x] >= 128 && !b[x]) ? 255 : 0;
+    }
+}
+
+int CutoutAssistant::defaultBrushSize(const QSize& image)
+{
+    return std::clamp(std::max(image.width(), image.height()) / 60, 6, 120);
+}
+
+QImage CutoutAssistant::cutOutWithMask(const QImage& image, const QImage& mask, const cutout::Progress& progress)
+{
+    if (image.isNull() || mask.isNull())
+        return {};
+    QImage band, fill;
+    subjectLayers(mask, image.size(), defaultBrushSize(image.size()), &band, &fill);
+    // wie startSolve: ohne das Modell als Vorwissen (gemessen: verschlechtert die Kanten), Kante unverändert
+    const QImage alpha = cutout::solveAlpha(image, cutout::trimap(band, fill), QImage(), cutout::Settings{}, progress);
+    if (alpha.isNull() || (progress.cancel && progress.cancel->load()))
+        return {};
+    return cutout::compose(image, cutout::refineAlpha(alpha, 0, 0, 0), true);
+}
+
 void CutoutAssistant::applySubjectMask(const QImage& mask)
 {
     m_findButton->setEnabled(true);
     if (mask.isNull())
         return;
     m_subjectMask = mask;
-    const QImage m = mask.convertToFormat(QImage::Format_Grayscale8).scaled(m_image.size());
     pushUndo();
-    // Band so breit, wie man es mit dem Marker malen würde (halbe Spitzengrösse auf jeder Seite der Kante)
-    const QImage band = edgeBand(m, std::max(2, brushSize() / 2));
-    QImage fill = emptyLayer(m_image.size());
-    for (int y = 0; y < m.height(); ++y) {
-        const uchar* src = m.constScanLine(y);
-        const uchar* b = band.constScanLine(y);
-        uchar* f = fill.scanLine(y);
-        for (int x = 0; x < m.width(); ++x)
-            f[x] = (src[x] >= 128 && !b[x]) ? 255 : 0;
-    }
+    QImage band, fill;
+    subjectLayers(mask, m_image.size(), brushSize(), &band, &fill);
     const QSize size = m_image.size();
     m_layers = {band, fill, emptyLayer(size), emptyLayer(size)};
     m_alpha = QImage();

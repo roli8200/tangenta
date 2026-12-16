@@ -4,6 +4,7 @@
 
 #include <QList>
 #include <QPainterPath>
+#include <QPolygonF>
 #include <QRectF>
 #include <QStringList>
 #include <QPointF>
@@ -17,9 +18,12 @@ class QPrinter;
 #include "Imposition.h"
 #include "Node.h"
 
+#include <optional>
+
 namespace vek {
 
 class Canvas;
+class Document;
 
 // Ausgabe ausserhalb der Zeichenfläche: Drucken (mit Etiketten- und Layout-Ausschiessen) und Export als PDF, Bitmap, SVG und HTML. Alles läuft über Canvas::renderPage,
 // damit Druck und Export genau so aussehen wie die Ansicht.
@@ -60,8 +64,31 @@ bool exportImposedPdf(const Canvas& canvas, const QString& path, const impose::R
 // Seitenrand gespiegelt in den acht Anschnittfeldern um trim (Gerätekoordinaten). Der Aufrufer zeichnet danach die
 // Seite normal darüber, damit Objekte, die wirklich über den Rand reichen, gewinnen.
 void paintMirroredBleed(QPainter& p, const QRectF& trim, const QMarginsF& bleed, const std::function<void()>& draw);
+// Anklickbare Fläche im PDF (Links, ROKA 15.12.2026): Viereck auf dem Blatt in mm, Ursprung oben links
+struct PdfLink {
+    QString url;             // https:, http:, mailto:, tel:
+    std::optional<int> page; // statt url: Sprung auf diese PDF-Seite (0-basiert)
+    QPolygonF quad;          // vier Ecken, wie hyperlink::Area
+    QString contents;        // Beschreibung für Bildschirmleser (Alternativtext), leer = Adresse
+};
+// Links einer Dokumentseite auf einem PDF-Blatt: offset = Lage des Seitenursprungs auf dem Blatt (mm), clip = sichtbarer
+// Teil des Blatts (mm, leer = alles); targetPage bildet eine Dokumentseite auf die PDF-Seite ab (nullopt = nicht im
+// PDF, der Seitenlink entfällt)
+QList<PdfLink> pdfLinks(const Document& doc, int page, const QList<NodeId>& only, const QPointF& offset, const QRectF& clip,
+                        const std::function<std::optional<int>(int)>& targetPage);
+// Gemeinsamer Teil einer Linkfläche im PDF (Annotation bzw. pdfmark): /Rect, /QuadPoints, /Border, /F, /Contents.
+// toPdf bildet Blatt-mm auf PDF-Punkte ab, clip (mm) beschneidet /Rect; leer = Fläche liegt ausserhalb
+QString pdfLinkGeometry(const PdfLink& link, const std::function<QPointF(const QPointF&)>& toPdf, const QRectF& clip);
+// Adresse als PDF-Zeichenkette (ASCII, Sonderzeichen als %XX, Klammern maskiert); Text als UTF-16 <FEFF…>
+QString pdfUriString(const QString& url);
+QString pdfTextString(const QString& text);
+// SVG und HTML: Links als <a> über einer durchsichtigen Fläche, Alternativtexte als <title> und aria-label, vor dem
+// schliessenden </svg> eingefügt. origin = Seitenpunkt (mm) in der linken oberen Ecke des SVG, pxPerMm = Massstab
+QByteArray addSvgLinks(const QByteArray& svg, const Document& doc, int page, const QList<NodeId>& only, const QPointF& origin, double pxPerMm);
+
 // Endformat (TrimBox) und Anschnitt (BleedBox) je Seite in ein PDF von QPdfWriter eintragen (inkrementell angehängt);
-// alle Masse in mm mit Ursprung oben links, media = Grösse des PDF-Blatts. false = Datei unverändert
+// alle Masse in mm mit Ursprung oben links, media = Grösse des PDF-Blatts. false = Datei unverändert.
+// Leeres trim: Rahmen bleiben, wie sie sind; links: anklickbare Flächen dieser Seite (ohne Ghostscript)
 struct PdfPageBoxes {
     QSizeF media;
     QRectF trim;
@@ -69,6 +96,7 @@ struct PdfPageBoxes {
     // Blattgrösse genau auf media (mm) setzen, oben links verankert: QPdfWriter rundet auf ganze Punkte
     // (A5 wurde 420 x 595 pt = 148,2 x 209,9 mm, Video 66)
     bool exactMedia = false;
+    QList<PdfLink> links;
 };
 bool addPdfPageBoxes(const QString& path, const QList<PdfPageBoxes>& boxes);
 

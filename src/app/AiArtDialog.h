@@ -48,6 +48,8 @@ public:
 
     Style style() const;
     void setStyle(Style style, int painter = 0);
+    // Freier Wunsch (Feld «Wunsch»), z.B. aus der einfachen Seite in «Einfach»
+    void setWish(const QString& wish);
     void draw(); // Knopf «Zeichnen» bzw. «Weitere Variante»
     bool busy() const { return m_job && m_job->running(); }
     // Antwort des Modells (im gesendeten Format) als neue Variante; auch für Tests

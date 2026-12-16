@@ -299,6 +299,7 @@ Lo strumento **Testo** (`F8`):
 - `Shift`+clic o il trascinamento sulle celle seleziona un intervallo.
 - Un colore della tavolozza (clic sinistro) colora lo sfondo della cella corrente.
 - `Esc` o un clic all'esterno termina la modifica.
+- **Stile tabella** nella barra delle proprietà configura l'intera tabella a partire da un colore d'accento: stile (Linee, Bande, Arrotondato, Cornice, Griglia, Solo linea d’intestazione, Semplice), riga del titolo, di intestazione e dei totali, prima colonna e **Colore d’accento …**. Le nuove righe assumono lo stile, i colori propri delle celle hanno la precedenza (vedere [Tabelle in «Semplice»](21-einfach.md#simple-elemente-tables)).
 
 ### Incollare da Excel o Calc {#table-paste}
 

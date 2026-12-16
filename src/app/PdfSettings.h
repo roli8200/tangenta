@@ -34,6 +34,11 @@ struct PdfSettings {
     enum class StartView { PageOnly, FullScreen, Bookmarks, Thumbnails };
     StartView startView = StartView::PageOnly;
     bool ascii85 = false;
+    // Links (ROKA 15.12.2026): Links der Objekte und Textstellen als anklickbare Flächen («Verknüpfungen
+    // berücksichtigen»); bei PDF/X entfallen sie (der Standard verbietet Annotationen im Endformat)
+    bool links = true;
+    // Vorabkontrolle meldet Bilder ohne Alternativtext (nur auf Wunsch)
+    bool checkAltText = false;
 
     // Objekte
     enum class Compression { None, Zip, Jpeg };

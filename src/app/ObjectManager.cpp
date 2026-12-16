@@ -62,6 +62,7 @@ QString displayName(const Node& node)
         {QStringLiteral("polygon"), QT_TRANSLATE_NOOP("QObject", "Polygon")},
         {QStringLiteral("qrcode"), QT_TRANSLATE_NOOP("QObject", "QR-Code")},
         {QStringLiteral("qrbill"), QT_TRANSLATE_NOOP("QObject", "QR-Rechnung")},
+        {QStringLiteral("chart"), QT_TRANSLATE_NOOP("QObject", "Diagramm")},
         {QStringLiteral("superclip"), QT_TRANSLATE_NOOP("QObject", "SuperClip")},
         {QStringLiteral("table"), QT_TRANSLATE_NOOP("QObject", "Tabelle")},
         {QStringLiteral("text"), QT_TRANSLATE_NOOP("QObject", "Text")},
@@ -162,6 +163,11 @@ QTreeWidgetItem* ObjectManager::addNode(QTreeWidgetItem* parent, const Node& nod
             item->setFont(NameColumn, f);
             item->setToolTip(NameColumn, tr("Aktive Ebene: neue Objekte kommen hierher"));
         }
+    } else if (const auto* object = node_cast<DrawObject>(&node); object && object->hidden()) {
+        // In «Einfach» › Ebenen ausgeblendetes Objekt: grau, Auge zum Einblenden (sonst bleibt die Spalte leer)
+        item->setForeground(NameColumn, palette().color(QPalette::Disabled, QPalette::Text));
+        item->setIcon(VisibleColumn, icon(QStringLiteral("layer-hidden")));
+        item->setToolTip(VisibleColumn, tr("Verborgen (klicken zum Einblenden)"));
     }
     m_items.insert(node.id(), item);
     for (int i = node.childCount() - 1; i >= 0; --i) // vorderstes Objekt oben
@@ -229,6 +235,10 @@ void ObjectManager::onItemSelectionChanged()
 void ObjectManager::onItemClicked(QTreeWidgetItem* item, int column)
 {
     const NodeId id = item->data(NameColumn, Qt::UserRole).toULongLong();
+    if (const auto* object = m_editor.document().findAs<DrawObject>(id); object && object->hidden() && column == VisibleColumn) {
+        m_editor.setObjectHidden(id, false);
+        return;
+    }
     const auto* layer = m_editor.document().findAs<Layer>(id);
     if (!layer)
         return;

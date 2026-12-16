@@ -25,6 +25,8 @@ struct InstalledState {
     QStringList models;          // Modelldateien in <Zielordner>\models
     bool desktopShortcut = false;
     bool associate = true;
+    int updateCheck = -1;        // UpdateCheck (Wahl der letzten Installation): 1, 0, -1 = noch nie gefragt
+    bool gpu = false;            // Grafikkarte da (DXGI, ohne Software-Grafik): DirectML lohnt sich
     QString legacyBundleKey;     // altes Burn-Setup (bis 0.94) in «Apps», Registry-Schlüssel
     QString legacyQuietUninstall;
     bool sameVersion = false;
@@ -55,6 +57,15 @@ public:
     QString folder;
     bool desktopShortcut = false;
     bool associate = true;
+    // Automatisch nach neuen Versionen suchen (ROKA 16.12.2026): Wahl auf der Seite Zielordner und Optionen, ans MSI als
+    // UPDATECHECK=1|0; das Programm fragt dann nicht mehr. Vorgabe ja, beim Aktualisieren die bisherige Wahl.
+    bool updateCheck = true;
+    // DirectML.dll für die KI auf der Grafikkarte von nuget.org laden (ROKA 16.12.2026, nicht im Paket): Vorgabe ja, wenn
+    // eine Grafikkarte da ist und das Setup online ist. Das Setup lädt selbst (Fortschritt, Protokoll) und gibt dem MSI
+    // DIRECTML=0; still DIRECTML=0|1. Liegt sie schon da, lädt das Setup nichts (SetupWorker prüft nach dem MSI: eine
+    // ältere Fassung mit eingebauter DLL entfernt sie beim Aktualisieren). Gehört zur typischen Auswahl.
+    bool directMl = false;
+    bool directMlAvailable() const; // Grafikkarte da und nicht offline
     QSet<QString> models;        // gewählte Modelldateien (ohne die immer installierten)
     QSet<QString> fonts;         // gewählte Familien
     QSet<QString> templateLangs; // de, en, fr, it

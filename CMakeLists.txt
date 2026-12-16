@@ -29,6 +29,41 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+# --- DirectML: Quelle und Prüfsummen (ROKA 16.12.2026) -------------------------
+# DirectML.dll (Microsoft, nicht quelloffen) liegt nicht im Paket: Setup, MSI (DIRECTML=1) und Programm laden sie von
+# nuget.org. Adresse, Eintrag im Paket und SHA-256 stehen nur in packaging/third-party-downloads.json; daraus entsteht
+# generated/directml-source.h für Programm, Setup und tangenta-msi.dll (tools/package-windows.ps1 nimmt dieselbe Datei)
+file(READ ${CMAKE_CURRENT_SOURCE_DIR}/packaging/third-party-downloads.json VEK_DOWNLOADS_JSON)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS packaging/third-party-downloads.json)
+string(JSON VEK_DOWNLOADS_COUNT LENGTH "${VEK_DOWNLOADS_JSON}" downloads)
+math(EXPR VEK_DOWNLOADS_LAST "${VEK_DOWNLOADS_COUNT} - 1")
+foreach(i RANGE ${VEK_DOWNLOADS_LAST})
+    string(JSON VEK_DOWNLOAD_ID GET "${VEK_DOWNLOADS_JSON}" downloads ${i} id)
+    if(VEK_DOWNLOAD_ID STREQUAL "directml")
+        foreach(field version url bytes dllEntry dllSha256 dllBytes dllPacked licenseEntry licenseSha256 licenseBytes licenseFile)
+            string(JSON VEK_DML_${field} GET "${VEK_DOWNLOADS_JSON}" downloads ${i} ${field})
+        endforeach()
+    endif()
+endforeach()
+if(NOT VEK_DML_dllSha256)
+    message(FATAL_ERROR "packaging/third-party-downloads.json: Eintrag directml fehlt")
+endif()
+file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/directml-source.h CONTENT
+"// Erzeugt von CMakeLists.txt aus packaging/third-party-downloads.json (Eintrag directml); nicht von Hand ändern
+#pragma once
+#define VEK_DIRECTML_VERSION \"${VEK_DML_version}\"
+#define VEK_DIRECTML_URL \"${VEK_DML_url}\"
+#define VEK_DIRECTML_PACKAGE_BYTES ${VEK_DML_bytes}LL
+#define VEK_DIRECTML_DLL_ENTRY \"${VEK_DML_dllEntry}\"
+#define VEK_DIRECTML_DLL_SHA256 \"${VEK_DML_dllSha256}\"
+#define VEK_DIRECTML_DLL_BYTES ${VEK_DML_dllBytes}LL
+#define VEK_DIRECTML_DLL_PACKED ${VEK_DML_dllPacked}LL
+#define VEK_DIRECTML_LICENSE_ENTRY \"${VEK_DML_licenseEntry}\"
+#define VEK_DIRECTML_LICENSE_SHA256 \"${VEK_DML_licenseSha256}\"
+#define VEK_DIRECTML_LICENSE_BYTES ${VEK_DML_licenseBytes}LL
+#define VEK_DIRECTML_LICENSE_FILE \"${VEK_DML_licenseFile}\"
+")
+
 # --- miniz (ZIP-Container des Dateiformats) ---------------------------------
 add_library(miniz STATIC third_party/miniz/miniz.c)
 target_include_directories(miniz PUBLIC third_party/miniz)
@@ -39,7 +74,19 @@ endif()
 # --- Explorer-Vorschau (.vek/.vte): COM-DLL ohne Qt, liest thumbnail.png aus dem Container -------------------
 # Miniaturansicht (IThumbnailProvider) und Vorschaufenster (IPreviewHandler, Alt+P) in einer DLL
 if(WIN32)
-    add_library(tangenta-thumbs SHARED src/shell/ShellModule.cpp src/shell/ThumbnailProvider.cpp src/shell/PreviewHandler.cpp)
+    # Versionsangaben (Produktname, Version, Herausgeber) wie bei tangenta.exe: jede über SignPath signierte Datei
+    # braucht sie; tangenta-version-rc.h wie unten bei tangenta.exe und tangenta-setup
+    set(VEK_RC_PATCH 0)
+    if(NOT "${PROJECT_VERSION_PATCH}" STREQUAL "")
+        set(VEK_RC_PATCH ${PROJECT_VERSION_PATCH})
+    endif()
+    file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h CONTENT
+        "#define VEK_RC_MAJOR ${PROJECT_VERSION_MAJOR}\n#define VEK_RC_MINOR ${PROJECT_VERSION_MINOR}\n#define VEK_RC_PATCH ${VEK_RC_PATCH}\n#define VEK_RC_VERSION \"${PROJECT_VERSION}\"\n")
+    set(VEK_THUMBS_RC ${CMAKE_CURRENT_SOURCE_DIR}/src/shell/tangenta-thumbs.rc)
+    set_source_files_properties(${VEK_THUMBS_RC} PROPERTIES INCLUDE_DIRECTORIES
+        "${CMAKE_CURRENT_BINARY_DIR}/generated;${CMAKE_CURRENT_SOURCE_DIR}/packaging/windows")
+    add_library(tangenta-thumbs SHARED src/shell/ShellModule.cpp src/shell/ThumbnailProvider.cpp src/shell/PreviewHandler.cpp
+        ${VEK_THUMBS_RC})
     target_link_libraries(tangenta-thumbs PRIVATE miniz ole32 windowscodecs shlwapi shell32 uuid advapi32 gdi32 user32)
     set_target_properties(tangenta-thumbs PROPERTIES PREFIX "")
     if(NOT MSVC)
@@ -112,6 +159,11 @@ include(third_party/cdr-support/cdr.cmake)
 set(VEK_DICTIONARY_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/dictionaries)
 # 3D-Materialbibliothek (tools/fetch-material-library.py): neben das Programm bzw. nach share/tangenta
 set(VEK_MATERIALS3D_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/materials3d)
+# «Einfach» › Elemente › Grafiken (tools/graphics-pack.py): ein Datenpaket graphics/graphics.pack neben das Programm bzw.
+# nach share/tangenta und ins Mac-Paket; Entwicklungsfassungen lesen es im Quellbaum
+set(VEK_GRAPHICS_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/graphics)
+# Mockup-Fotos (tools/mockups, Datei mockups.tgm): neben das Programm bzw. nach share/tangenta/mockups
+set(VEK_MOCKUPS_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/mockups)
 
 # --- Dokumentkern: kennt keine Widgets ----------------------------------------
 add_library(vekcore STATIC
@@ -120,17 +172,23 @@ add_library(vekcore STATIC
     src/core/Node.cpp
     src/core/Page.cpp
     src/core/PageLayout.cpp
+    src/core/BasicLayouts.cpp
     src/core/DrawObject.cpp
     src/core/RectangleObject.cpp
     src/core/DimensionObject.cpp
     src/core/QrCodeObject.cpp
+    src/core/Chart.cpp
+    src/core/ChartObject.cpp
     src/core/QrBill.cpp
     src/core/QrBillObject.cpp
     src/core/TableObject.cpp
     src/core/AutoCorrect.cpp
     src/core/Align.cpp
+    src/core/EqualSpacing.cpp
     src/core/CloneObject.cpp
     src/core/PlacedPageObject.cpp
+    src/core/MockupLibrary.cpp
+    src/core/MockupObject.cpp
     src/core/Blend.cpp
     src/core/Effects.cpp
     src/core/Mosaic.cpp
@@ -158,6 +216,7 @@ add_library(vekcore STATIC
     src/core/TextFlow.cpp
     src/core/BaselineGrid.cpp
     src/core/Matting.cpp
+    src/core/ZipRange.cpp
     src/core/AiDevice.cpp
     src/core/Upscale.cpp
     src/core/Cutout.cpp
@@ -167,6 +226,7 @@ add_library(vekcore STATIC
     src/core/BarcodeObject.cpp
     src/core/Centerline.cpp
     src/core/TextObject.cpp
+    src/core/Hyperlink.cpp
     src/core/Hyphenator.cpp
     src/core/ImageObject.cpp
     src/core/ImageExpand.cpp
@@ -217,7 +277,7 @@ add_library(vekcore STATIC
     src/core/rt/RtRhi.cpp
     src/core/rt/RtCuda.cpp
 )
-target_include_directories(vekcore PUBLIC src/core)
+target_include_directories(vekcore PUBLIC src/core ${CMAKE_CURRENT_BINARY_DIR}/generated)
 # ONNX Runtime (MIT): nur der C-Header; die Bibliothek wird zur Laufzeit geladen (Matting.cpp)
 target_include_directories(vekcore PRIVATE third_party/onnxruntime/include)
 # Vulkan-Header (Khronos, Apache 2.0) für den Raytracer über Qt RHI; die Bibliothek lädt Qt zur Laufzeit
@@ -233,6 +293,7 @@ if(OpenMP_CXX_FOUND)
 endif()
 target_compile_definitions(vekcore PUBLIC VEK_DICTIONARY_SOURCE="${VEK_DICTIONARY_SOURCE}")
 target_compile_definitions(vekcore PUBLIC VEK_MATERIALS3D_SOURCE="${VEK_MATERIALS3D_SOURCE}")
+set_source_files_properties(src/core/MockupLibrary.cpp PROPERTIES COMPILE_DEFINITIONS VEK_MOCKUPS_SOURCE="${VEK_MOCKUPS_SOURCE}")
 # Deutsche Trennmuster (hyph-utf8, MIT) für die Silbentrennung im Mengentext
 qt_add_resources(vekcore "hyphenation" PREFIX "/hyphenation" BASE resources/hyphenation
     FILES resources/hyphenation/hyph-de-1996.pat resources/hyphenation/hyph-en-us.pat resources/hyphenation/hyph-en-gb.pat
@@ -280,6 +341,8 @@ if(VEK_BUILD_APP)
         src/app/PerfectShapeTool.cpp
         src/app/PatternDialog.cpp
         src/app/QrCodeDialog.cpp
+        src/app/ChartDialog.cpp
+        src/app/PropertyBarChart.cpp
         src/app/QrBillDialog.cpp
         src/app/ExportDialog.cpp
         src/app/VectorRecorder.cpp
@@ -308,6 +371,74 @@ if(VEK_BUILD_APP)
         src/app/EditDockers.cpp
         src/app/PipetteTools.cpp
         src/app/PerspectiveTool.cpp
+        src/app/Perspective.cpp
+        src/app/PerspectiveDialog.cpp
+        src/app/PerspectiveShortcuts.cpp
+        src/app/SimpleImageTools.cpp
+        src/app/SimpleImagePages.cpp
+        src/app/SimpleImageWidgets.cpp
+        # Perspektive «Einfach», Etappe B2: obere Leiste, Kontextleiste, Seitenstreifen, Herunterladen, Grösse ändern
+        src/app/PageFormats.cpp
+        src/app/EditorResize.cpp
+        src/app/PropertyBarCompact.cpp
+        src/app/SimpleColorPopup.cpp
+        src/app/SimpleTopBar.cpp
+        src/app/SimplePageStrip.cpp
+        src/app/SimpleDownload.cpp
+        src/app/ResizeDocumentDialog.cpp
+        # «Einfach»: Seitenleiste (Etappe B1)
+        src/app/SimpleSidebar.cpp
+        src/app/SimpleRegisters.cpp
+        src/app/SimpleWidgets.cpp
+        # «Einfach»: Register Elemente, Hinweise beim ersten Start (ROKA 15.12.2026)
+        src/app/SimpleElements.cpp
+        src/app/SimpleIcons.cpp
+        src/app/SimpleStickers.cpp
+        src/app/SimpleStrokes.cpp
+        # Elemente Runde 3: Formen, Linien, Fotorahmen, Raster; Linienenden in der Kontextleiste
+        src/app/SimpleShapes.cpp
+        src/app/SimpleFrames.cpp
+        src/app/PropertyBarLineEnds.cpp
+        src/app/SimpleGraphics.cpp
+        src/app/SimpleGraphicsPane.cpp
+        src/app/SimpleMockups.cpp
+        src/app/CanvasMockup.cpp
+        src/app/PropertyBarMockup.cpp
+        src/app/SimpleElementsRegister.cpp
+        src/app/SimpleLayouts.cpp
+        src/app/TemplatesEmptyState.cpp
+        src/app/TemplatePages.cpp
+        src/app/SimpleUsage.cpp
+        src/app/SimpleTemplateDetail.cpp
+        # «Einfach»: Tabellen nach Zweck, Diagramm-Galerie (ROKA 15.12.2026, Runde 3)
+        src/app/SimpleTables.cpp
+        src/app/SimpleChartGallery.cpp
+        src/app/PropertyBarTable.cpp
+        src/app/SimpleHints.cpp
+        src/app/EditorSimple.cpp
+        src/app/EditorSimpleText.cpp
+        src/app/SimpleContext.cpp
+        src/app/PropertyBarCompactExtras.cpp
+        # Stil des Dokuments, Texteffekte, Schriftkombinationen (Teil B, ROKA 16.12.2026)
+        src/app/SimpleStyles.cpp
+        src/app/SimpleStylesPane.cpp
+        src/app/SimpleTextEffects.cpp
+        src/app/SimpleFontCombos.cpp
+        src/app/MainWindowSimpleMenu.cpp
+        # Links und Alternativtext (Teil D, ROKA 15.12.2026)
+        src/app/EditorLinks.cpp
+        src/app/LinkDialog.cpp
+        src/app/MainWindowLinks.cpp
+        src/app/OutputLinks.cpp
+        # Befehlssuche, Vor dem Druck prüfen, Sicherheitsabstand und Spalten (Teil C, ROKA 15.12.2026)
+        src/app/CommandSearch.cpp
+        src/app/MainWindowCommandSearch.cpp
+        src/app/PrintCheck.cpp
+        src/app/PrintCheckDialog.cpp
+        src/app/SimpleColumnsDialog.cpp
+        src/app/MainWindowPrintCheck.cpp
+        src/app/MainWindowSimple.cpp
+        src/app/MainWindowSwitchers.cpp
         src/app/ShadowTool.cpp
         src/app/BlockShadowTool.cpp
         src/app/MosaicDialogs.cpp
@@ -356,6 +487,8 @@ if(VEK_BUILD_APP)
         src/app/AiExpandDialog.cpp
         src/app/AiImageJob.cpp
         src/app/AiArtDialog.cpp
+        src/app/AiGenerate.cpp
+        src/app/AiGenerateDialog.cpp
         src/app/TocDialog.cpp
         src/app/CrossRefDialog.cpp
         src/app/StyleDialog.cpp
@@ -364,6 +497,8 @@ if(VEK_BUILD_APP)
         src/app/CutoutAssistant.cpp
         src/app/SubjectFinder.cpp
         src/app/ModelDownload.cpp
+        src/app/DirectMlDownload.cpp
+        src/app/DirectMlOffer.cpp
         src/app/UpscaleDialog.cpp
         src/app/McpServer.cpp
         src/app/ClaudeCode.cpp
@@ -380,6 +515,7 @@ if(VEK_BUILD_APP)
         src/app/Theme.cpp
         src/app/Splash.cpp
         src/app/StartPanel.cpp
+        src/app/TemplateSearch.cpp
         src/app/BusyStripe.cpp
         src/app/LanguageBar.cpp
         src/app/LanguagePicker.cpp
@@ -423,6 +559,11 @@ if(VEK_BUILD_APP)
     file(GLOB_RECURSE VEK_HELP RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} resources/help/*.html resources/help/*.json resources/help/img/*)
     qt_add_resources(vekapp "help" PREFIX "/help" BASE resources/help FILES ${VEK_HELP})
     qt_add_resources(vekapp "dxf" PREFIX "/dxf" BASE resources/dxf FILES resources/dxf/acad2004.dxf)
+    # «Einfach» › Elemente › Symbole: Tabler Icons (MIT, tools/tabler-icons.py) und eigene Stichwörter, stark komprimiert
+    qt_add_resources(vekapp "elements" PREFIX "/elements" BASE resources/elements OPTIONS -compress 9 -threshold 0 FILES
+        resources/elements/tabler-icons.tsv resources/elements/icon-keywords.txt resources/elements/graphics-keywords.txt)
+    # Nur diese Datei kennt den Quellordner des Grafikpakets (keine neue Definition für alle Ziele)
+    set_source_files_properties(src/app/SimpleGraphics.cpp PROPERTIES COMPILE_DEFINITIONS VEK_GRAPHICS_SOURCE="${VEK_GRAPHICS_SOURCE}")
     qt_add_resources(vekapp "claude-skill" PREFIX "/claude-skill" BASE resources/claude-skill FILES resources/claude-skill/SKILL.md)
     qt_add_resources(vekapp "brand" PREFIX "/brand" BASE resources/brand FILES
         resources/brand/tangenta.svg resources/brand/tangenta-mark.svg
@@ -488,7 +629,11 @@ if(VEK_BUILD_APP)
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_DICTIONARY_SOURCE}
                     $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/dictionaries
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_MATERIALS3D_SOURCE}
-                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/materials3d)
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/materials3d
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_GRAPHICS_SOURCE}
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/graphics
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_MOCKUPS_SOURCE}
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/mockups)
     endif()
 
     if(UNIX AND NOT APPLE)
@@ -500,6 +645,8 @@ if(VEK_BUILD_APP)
         install(FILES resources/brand/tangenta.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
         install(DIRECTORY resources/dictionaries/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/dictionaries)
         install(DIRECTORY resources/materials3d/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/materials3d)
+        install(FILES resources/graphics/graphics.pack DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/graphics)
+        install(FILES resources/mockups/mockups.tgm DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/mockups)
         install(FILES resources/brand/tangenta.svg
                 DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
         foreach(size 16 24 32 48 64 128 256 512)
@@ -521,9 +668,12 @@ if(WIN32 AND VEK_BUILD_SETUP)
         src/setup/SetupEngine.cpp
         src/setup/SetupWorker.cpp
         src/setup/SetupWindow.cpp
-        src/core/BundledFontIndex.cpp)
-    target_include_directories(veksetup PUBLIC src/setup PRIVATE src/core)
-    target_link_libraries(veksetup PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network PRIVATE msi advapi32 shell32)
+        src/core/BundledFontIndex.cpp
+        # DirectML von nuget.org laden (wie das Programm; ROKA 16.12.2026)
+        src/app/DirectMlDownload.cpp
+        src/core/ZipRange.cpp)
+    target_include_directories(veksetup PUBLIC src/setup ${CMAKE_CURRENT_BINARY_DIR}/generated PRIVATE src/core src/app)
+    target_link_libraries(veksetup PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network PRIVATE miniz msi advapi32 shell32 dxgi dxguid)
     qt_add_resources(veksetup "setupui" PREFIX "/setup" BASE packaging/windows/setup-ui FILES
         packaging/windows/setup-ui/logo.png packaging/windows/setup-ui/logo@2x.png
         packaging/windows/setup-ui/Inter-400.ttf packaging/windows/setup-ui/Inter-600.ttf)
@@ -604,8 +754,9 @@ if(VEK_BUILD_TESTS)
     if(WIN32 AND VEK_BUILD_SETUP)
         # Setup: Auswahl → MSI-Eigenschaften, Platzbedarf, Manifest, Paketformat, Seiten im Probelauf
         qt_add_executable(tst_setup tests/tst_setup.cpp)
-        target_link_libraries(tst_setup PRIVATE veksetup Qt6::Test bcrypt cabinet)
-        target_include_directories(tst_setup PRIVATE src/core packaging/windows)
+        # miniz: Testpaket für den DirectML-Teilabruf; src/app: DirectMlDownload.h
+        target_link_libraries(tst_setup PRIVATE veksetup miniz Qt6::Test bcrypt cabinet)
+        target_include_directories(tst_setup PRIVATE src/core src/app packaging/windows)
         target_compile_definitions(tst_setup PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
         add_test(NAME tst_setup COMMAND tst_setup)
         vek_test_environment(tst_setup)

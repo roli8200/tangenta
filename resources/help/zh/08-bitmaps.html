@@ -21,6 +21,7 @@ a { color: #1f5fae; }
 <li><strong>文件 &gt; 导入…</strong>（<code>Ctrl+I</code>）将一个或多个图像放入当前文档。</li>
 <li><strong>文件 &gt; 打开…</strong>（<code>Ctrl+O</code>）将图像作为新文档打开（页面大小 A4）。</li>
 <li><strong>文件 &gt; 图片搜索…</strong> 或 <strong>位图 &gt; 图片搜索…</strong> 在互联网上搜索免费的照片和图标，参见<a href="10-bildersuche.html#dlg-image-search">图片搜索</a>。</li>
+<li><strong>位图 &gt; 用 AI 生成图像…</strong> 让 AI 按您的描述绘制图像，参见<a href="#dlg-ai-generate">用 AI 生成图像</a>。</li>
 </ul>
 <p>TANGENTA 可读取 Qt 支持的所有图像格式（PNG、JPEG、TIFF（包括 16 位）、WebP、GIF、BMP …），此外还支持 PSD 和 PCX。</p>
 <h3 id="_3"><a name="_3"></a>相机原始文件</h3>
@@ -454,6 +455,78 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>预览以淡化的图像显示，找到的线条以红色显示。结果放在图像上方；交叉处会将线条拆分为单独的子路径。</p>
+<h2 id="dlg-ai-generate"><a name="dlg-ai-generate"></a>用 AI 生成图像</h2>
+<p><strong>位图 &gt; 用 AI 生成图像…</strong> 让图像模型按您的描述绘制图像：照片、插画或水彩画。当<a href="10-bildersuche.html#dlg-image-search">图片搜索</a>找不到合适的免费照片时，这个功能很有帮助。在“简单”中，<strong>元素</strong> 选项卡、<strong>AI</strong> 选项卡以及空照片框上下文栏中的 <strong>AI 图像…</strong> 都会打开同一个对话框，参见<a href="21-einfach.html#simple-elemente-ai">在“简单”中用 AI 生成图像</a>。</p>
+<ol>
+<li>在 <strong>图像应显示什么？</strong> 下用自己的话描述主体，例如“傍晚阳光下的向日葵田，背景是群山”。用中文描述即可。<code>Enter</code> 生成图像，<code>Shift+Enter</code> 换行。</li>
+<li>选择 <strong>样式</strong>：<strong>照片</strong>、<strong>插画</strong>、<strong>水彩</strong>、<strong>扁平</strong>（简单的形状、清晰的颜色，没有渐变）、<strong>3D</strong>、<strong>素描</strong>、<strong>油画</strong> 或 <strong>漫画</strong>。</li>
+<li>检查 <strong>宽高比：</strong>（见下文），并在 <strong>变体：</strong> 下选择 AI 绘制多少张图像：2、3 或 4 张。</li>
+<li>单击 <strong>生成图像</strong>。<a href="09-ki.html#ai-progress">进度窗口</a>显示正在进行的操作；可以在那里取消请求。AI 通常需要半分钟到两分钟。</li>
+<li>在 <strong>变体</strong> 下单击最好的图像。<strong>生成更多变体</strong> 会再次请求 AI；已有的变体保留不变。</li>
+<li>用下方的某个按钮插入变体。双击变体的效果与粗体显示的按钮相同。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>宽高比</th>
+<th>预选条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>与框架相同</strong></td>
+<td>选中了照片框</td>
+</tr>
+<tr>
+<td><strong>与图像相同</strong></td>
+<td>选中了图像</td>
+</tr>
+<tr>
+<td><strong>与页面相同</strong>，例如“（A4 纵向）”</td>
+<td>以上都没有选中</td>
+</tr>
+<tr>
+<td><strong>方形（1:1）</strong>、<strong>横向（3:2）</strong>、<strong>纵向（2:3）</strong>、<strong>宽屏（16:9）</strong></td>
+<td>可自由选择</td>
+</tr>
+</tbody>
+</table>
+<p>OpenAI 绘制 1024 × 1024、1536 × 1024 或 1024 × 1536 像素的图像；TANGENTA 请求最接近的格式，并将其居中裁剪为所选的宽高比。Google Gemini 会直接收到宽高比。</p>
+<table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>插入</strong> 或 <strong>作为新图像插入</strong></td>
+<td>变体作为新图像放到页面中央：宽高比与页面相同时，与页面一样大，否则最多为页面的 60 %。</td>
+</tr>
+<tr>
+<td><strong>放入框架</strong>（选中了照片框）</td>
+<td>变体填满框架。双击框架会选中其中的图像，以便移动。</td>
+</tr>
+<tr>
+<td><strong>替换图像</strong>（选中了图像）</td>
+<td>变体替换图像的像素。位置、大小、框架和效果保持不变；宽高比不同时，TANGENTA 会居中裁剪。</td>
+</tr>
+</tbody>
+</table>
+<p>插入是一个撤销步骤。图像的名称（<strong>图层</strong> 选项卡或对象管理器）会注明来源，例如“AI 图像（OpenAI, gpt-image-2）：傍晚阳光下的向日葵田”。您的描述会成为图像的<a href="04-objekte.html#dlg-alt-text">替代文字</a>。</p>
+<h3 id="_11"><a name="_11"></a>用于印刷：提高分辨率</h3>
+<p>AI 生成的图像最多约 1500 像素。在 A4 纸上约为 125 dpi；印刷则需要约 300 dpi。因此，对于纸张格式，对话框会在按钮下方显示图像在所选尺寸下有多少 dpi，并提供 <strong>之后提高分辨率以便印刷</strong>（默认开启，TANGENTA 会记住您的选择）。如果勾选了该选项且图像低于 300 dpi，插入后会针对新图像打开<a href="#dlg-ai-upscale">用 AI 提高分辨率</a>。提高分辨率在您的计算机上运行，不产生费用。对于以像素为单位的屏幕格式（Instagram、演示文稿），不提供此选项，AI 生成的图像已经足够。</p>
+<h3 id="ai"><a name="ai"></a>AI 访问、数据和费用</h3>
+<ul>
+<li>该对话框需要一个使用 API 密钥访问 <strong>OpenAI</strong> 或 <strong>Google Gemini</strong> 的 <a href="09-ki.html#dlg-ai-accounts">AI 账户</a>，与<a href="#dlg-ai-image">用 AI 优化图像</a>相同。在 <strong>AI 访问：</strong> 下选择访问、图像模型，对于 OpenAI 还可选择质量（<strong>高</strong>、默认的 <strong>中</strong>、<strong>低</strong>）。如果没有合适的访问，对话框会显示一条提示和 <strong>设置 AI…</strong>。</li>
+<li><strong>生成图像</strong> 按钮上方说明描述会发送到哪里：您的描述（连同样式，以英文补充）会发送给所选的提供商并在那里处理。TANGENTA 不会发送文档中的任何图像。</li>
+<li>费用由提供商按用量计费，而不是由 TANGENTA 计费。每个变体都是一张单独的图像：4 个变体的费用约为 2 个变体的两倍。OpenAI 在一次请求中绘制所有变体，Gemini 则逐个绘制。</li>
+<li>除非描述中有要求，否则 AI 不会在图像中加入文字。标题和文本最好作为 TANGENTA 中的文本放在图像上方：这样它们保持清晰，也可以随时修改。</li>
+</ul>
+<blockquote>
+<p><strong>注意：</strong> 印刷前请仔细检查 AI 生成的图像，尤其是手、脸和文字。AI 生成的图像适用提供商的使用条款。</p>
+</blockquote>
 <h2 id="dlg-ai-image"><a name="dlg-ai-image"></a>用 AI 优化图像</h2>
 <p><strong>位图 &gt; 用 AI 优化图像…</strong> 使用 AI 服务改善所选照片。在 <strong>方法</strong> 下，您可以在两种方式之间选择：</p>
 <ul>
@@ -462,14 +535,14 @@ a { color: #1f5fae; }
 </ul>
 <p>两种方法都需要一个使用您自己 API 密钥的 <a href="09-ki.html#dlg-ai-accounts">AI 账户</a>。<strong>AI 访问</strong> 字段旁边的 <strong>设置…</strong> 直接打开 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong>。</p>
 <p><img alt="用 AI 优化图像对话框，方法“AI 编辑图像”" src="../img/en/dlg-ai-image.jpg" width="760" /></p>
-<h3 id="ai"><a name="ai"></a>为什么 AI 访问字段显示为灰色</h3>
+<h3 id="ai_1"><a name="ai_1"></a>为什么 AI 访问字段显示为灰色</h3>
 <p>如果没有设置合适的账户，该字段会被锁定。对话框随后会显示一条说明。</p>
 <ul>
 <li><strong>Claude（通过 Claude Code 订阅）</strong> 账户无法传递图像，因此从不出现在这里。</li>
 <li>对于 <strong>AI 编辑图像</strong>，只会出现 <strong>OpenAI</strong> 和 <strong>Google Gemini</strong> 账户，因为只有它们提供图像模型。</li>
 <li>对于 <strong>AI 建议滑块数值</strong>，使用 API 密钥的 Claude、DeepSeek、Ollama 和 LiteLLM 也适用，前提是所选模型能够识别图像。</li>
 </ul>
-<h3 id="ai_1"><a name="ai_1"></a>AI 编辑图像</h3>
+<h3 id="ai_2"><a name="ai_2"></a>AI 编辑图像</h3>
 <ol>
 <li>选择 <strong>AI 访问</strong>，并在 <strong>图像模型</strong> 下选择提供商的模型（例如 OpenAI 的 gpt-image-2、gpt-image-1.5、gpt-image-1-mini；Gemini 的 gemini-2.5-flash-image 或 gemini-3-pro-image-preview）。您也可以输入自己的模型名称。对于 OpenAI，您还可以选择质量 <strong>高</strong>、<strong>中</strong> 或 <strong>低</strong>：越高越精确，耗时越长，费用也越高。</li>
 <li>在 <strong>目标</strong> 下选择所需的效果：<strong>自然均衡</strong>、<strong>生动，色彩鲜明</strong>、<strong>暖色</strong>、<strong>冷色</strong>、<strong>明亮友好</strong>、<strong>富有氛围，偏暗</strong> 或 <strong>用于印刷</strong>。</li>
@@ -489,7 +562,7 @@ a { color: #1f5fae; }
 <li>在 <strong>应用</strong> 下选择结果如何进入图像（见下文）。</li>
 <li>单击 <strong>让 AI 编辑</strong>（在 <strong>要求</strong> 字段中按 Enter 效果相同）。响应通常需要半分钟到两分钟。</li>
 </ol>
-<h4 id="ai_2"><a name="ai_2"></a>应用：颜色和光线或 AI 图像</h4>
+<h4 id="ai_3"><a name="ai_3"></a>应用：颜色和光线或 AI 图像</h4>
 <ul>
 <li><strong>将颜色和光线应用到原图</strong>：原图保持其完整的分辨率、色深和清晰度。AI 的颜色、白平衡、曝光和大面积校正会被传递过来。这是默认设置。</li>
 <li><strong>应用 AI 图像</strong>：AI 的图像替换原图。它最多为 1536 像素，并会放大到原图大小；细节可能会发生变化。</li>
@@ -498,7 +571,7 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>提示：</strong> 如果 AI 移动或重新绘制了图像，对话框会报告这一情况。此时使用“颜色和光线”，主要传递的是整体颜色和亮度。</p>
 </blockquote>
-<h4 id="_11"><a name="_11"></a>变体、强度和微调</h4>
+<h4 id="_12"><a name="_12"></a>变体、强度和微调</h4>
 <p>每次再单击 <strong>再生成一个变体</strong> 都会发送一个新请求并创建另一个变体。在 <strong>变体</strong> 下可以比较所有结果。</p>
 <table>
 <thead>
@@ -527,15 +600,64 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p><strong>确定</strong> 将所选变体连同所有滑块设置应用到图像。</p>
-<h3 id="ai_3"><a name="ai_3"></a>AI 建议滑块数值</h3>
+<h3 id="ai_4"><a name="ai_4"></a>AI 建议滑块数值</h3>
 <ol>
 <li>选择 <strong>AI 访问</strong>、<strong>目标</strong>，并在 <strong>AI 可以更改</strong> 下选择允许的范围：<strong>偏色（温度、色调）</strong>、<strong>曝光与对比度</strong>、<strong>饱和度</strong>。</li>
 <li>如有需要，输入 <strong>要求</strong>。</li>
 <li>单击 <strong>询问 AI</strong>。AI 设置滑块；按钮下方会显示 AI 的说明。</li>
 <li>如有需要，调整滑块或单击 <strong>再次询问 AI</strong>。<strong>确定</strong> 应用这些数值。</li>
 </ol>
-<h3 id="_12"><a name="_12"></a>费用</h3>
+<h3 id="_13"><a name="_13"></a>费用</h3>
 <p>费用由提供商按使用量计费，而不是由 TANGENTA 计费。对于图像编辑，TANGENTA 发送的图像最大为 1536 像素；对于滑块建议，发送缩小的副本。</p>
+<h2 id="dlg-ai-upscale"><a name="dlg-ai-upscale"></a>用 AI 提高分辨率</h2>
+<blockquote>
+<p><strong>操作流程：</strong> 分步说明请参见<a href="18-ablaeufe.html#workflow-upscale">为印刷提高图像分辨率</a>。</p>
+</blockquote>
+<p>照片在印刷品上显示得越大，需要的像素就越多：按印刷尺寸约需 300 dpi。如果像素太少，照片就会显得模糊或出现像素颗粒。<strong>位图 &gt; 用 AI 提高分辨率…</strong> 将图像放大到更多像素。在此过程中，AI 会补充原图中缺少的细节；这比普通的放大效果更清晰。</p>
+<ul>
+<li>页面上的尺寸完全不变。只替换像素；框架、裁剪、旋转和效果都保持原样。</li>
+<li>所有计算都在您的计算机上进行。不会有任何图像离开计算机，也不会产生费用。</li>
+<li>JPEG 仍保存为 JPEG（高质量），带透明度的图像保存为 PNG。这样文件大小仍然合理。</li>
+</ul>
+<p>选择一张图像并打开对话框。在“简单”模式中，也可以使用上下文栏中或 <strong>AI</strong> 选项卡中的 <strong>提高分辨率</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>图像：</strong></td>
+<td>图像的像素以及它在页面上的尺寸（mm）</td>
+</tr>
+<tr>
+<td><strong>分辨率：</strong></td>
+<td>在此尺寸下的有效分辨率（dpi）</td>
+</tr>
+<tr>
+<td><strong>目标：</strong></td>
+<td><strong>用于打印：300 dpi</strong>（默认）、<strong>用于大幅打印：400 dpi</strong>、<strong>两倍尺寸（2 ×）</strong> 或 <strong>四倍尺寸（4 ×）</strong>。下方显示新的像素、倍数、新的分辨率和大致的文件大小。如果图像已达到目标，对话框会提示“无需处理”。TANGENTA 最多放大八倍。</td>
+</tr>
+<tr>
+<td><strong>质量：</strong></td>
+<td><strong>最佳质量（照片）</strong>：模型 Real-ESRGAN x4plus，适合照片。<strong>快速</strong>：模型 Real-ESRGAN General x4v3，约快十倍，效果稍柔和。下方显示大约需要多长时间，以及由处理器还是显卡计算。</td>
+</tr>
+<tr>
+<td><strong>图像：</strong></td>
+<td><strong>仅所选图像</strong> 或 <strong>所有低于 … dpi 的文档图像</strong>。阈值为 300 dpi；对话框会显示有多少张图像低于该值。统计范围包括所有页面、主页面以及多语言文档的所有语言，每张图像均按其在页面上的尺寸计算。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>预览：</strong> 对话框左侧以目标分辨率逐像素显示图像中心：左边未用 AI（仅放大），右边使用 AI。这样您在计算之前就能看到 AI 带来的效果。</p>
+<p><strong>提高分辨率</strong> 开始计算。进度窗口显示进度，处理多张图像时例如显示“正在用 AI 提高分辨率：第 2 张，共 5 张…”。单击 <strong>取消</strong> 后，所有图像保持原样。所有提高了分辨率的图像合起来只算一个撤销步骤。之后状态栏会报告有多少张图像提高了分辨率。</p>
+<p><strong>选择哪种质量？</strong> 如果由独立显卡计算（参见<a href="09-ki.html#ai-gpu">AI 模型使用的显卡</a>），则预选 <strong>最佳质量（照片）</strong>，否则预选 <strong>快速</strong>。在处理器上，用“最佳质量”处理一张大照片很容易需要半个小时；“快速”对于大多数印刷品已经足够。时间估计基于在您计算机上的测量，每运行一次都会更准确。</p>
+<p><strong>模型：</strong> 典型安装自带两个 Real-ESRGAN 模型（许可证 BSD-3-Clause）。如果缺少这些模型，对话框会显示 <strong>下载模型</strong>：TANGENTA 会从互联网下载一次，检查后放入模型文件夹。此过程中不会传输您的图像。</p>
+<blockquote>
+<p><strong>提示：</strong> <strong>共享为 PDF</strong> 的印前检查（CMYK 和 PDF/X 时：低于 150 dpi 的位图）和<a href="12-dateien.html#collect-output">收集输出</a>的报告（低于 200 dpi 的图像）也会指出哪些图像太小。两者都会建议使用 <strong>位图 &gt; 用 AI 提高分辨率…</strong> 作为解决办法。</p>
+<p><strong>注意：</strong> AI 会编造细节。对于图像中的文字、人脸和精细图案，它可能会出错。请在预览中并以 100 % 缩放检查结果。</p>
+</blockquote>
 <h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>用 AI 扩展图像</h2>
 <p><strong>位图 &gt; 用 AI 扩展图像 …</strong> 为照片绘制与图像相匹配的缺失边缘：更多天空、更多草地、墙壁的延续。这在排版工作中经常需要：竖幅照片需要填满横幅框，或者打印时页面边缘缺少几毫米出血。</p>
 <p>原图逐像素保留。只有在扩展的边缘处，原图才会在一条窄带内柔和地过渡到新边缘。图像按新边缘增大，并保持原位。</p>
@@ -593,7 +715,7 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>注意：</strong> 本地抠图需要 ONNX Runtime。它包含在 Windows、Linux 以及配备 Apple 芯片的 Mac 的软件包中；在配备 Intel 处理器的 Mac 上，需要自行安装（参见<a href="16-fragen.html">常见问题</a>）。手动抠图不需要它。</p>
 </blockquote>
-<h3 id="_13"><a name="_13"></a>手动操作步骤</h3>
+<h3 id="_14"><a name="_14"></a>手动操作步骤</h3>
 <ol>
 <li><strong>绘制边缘</strong>：沿对象边缘拖出一条带，一半在对象上，一半在背景上。对于头发和毛发，请画得宽一些，使所有细小的发丝都位于绿色带内。图像边缘会闭合这条带。</li>
 <li><strong>填充</strong>：在边缘内部（不要点在带上）单击以填充对象。如果之后几乎整幅图像都被填充，说明边缘有缺口：撤销这一步，用 <strong>绘制边缘</strong> 补上缺口，然后重新填充。</li>
@@ -601,7 +723,7 @@ a { color: #1f5fae; }
 <li>在不同背景上检查结果。如果缺少部分或残留背景，请在该处用 <strong>绘制边缘</strong> 和 <strong>橡皮擦</strong> 修正边缘，再用 <strong>填充</strong> 重新填充。</li>
 <li>选择 <strong>结果</strong> 并单击 <strong>OK</strong>。</li>
 </ol>
-<h3 id="_14"><a name="_14"></a>工具</h3>
+<h3 id="_15"><a name="_15"></a>工具</h3>
 <table>
 <thead>
 <tr>
@@ -629,13 +751,13 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>在 <strong>工具选项</strong> 下以像素为单位设置 <strong>笔尖大小</strong>；<code>[</code> 和 <code>]</code> 键可将其减小和增大。鼠标滚轮可缩放；图像上方的按钮可放大、缩小，以及以 <strong>原始大小 (1:1)</strong> 或 <strong>整个图像</strong> 显示图像。<strong>提示</strong> 区域说明当前所选的工具。</p>
-<h3 id="_15"><a name="_15"></a>预览</h3>
+<h3 id="_16"><a name="_16"></a>预览</h3>
 <ul>
 <li><strong>显示标记</strong>、<strong>显示填充</strong>：显示或隐藏带和填充。</li>
 <li><strong>显示原图</strong>：显示未更改的图像。</li>
 <li><strong>背景</strong>：<strong>棋盘格</strong>、<strong>白</strong>、<strong>黑</strong>、<strong>灰</strong> 或 <strong>绿</strong>。请在亮背景和暗背景下检查边缘：这样可以发现色边和残留。</li>
 </ul>
-<h3 id="_16"><a name="_16"></a>边缘</h3>
+<h3 id="_17"><a name="_17"></a>边缘</h3>
 <table>
 <thead>
 <tr>
@@ -662,11 +784,11 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="_17"><a name="_17"></a>结果</h3>
+<h3 id="_18"><a name="_18"></a>结果</h3>
 <ul>
 <li><strong>抠图区域</strong>：图像被抠出的主体替换。</li>
 <li><strong>抠图区域与原图</strong>：主体作为副本放在未更改的原图上方的相同位置。</li>
 </ul>
-<h3 id="_18"><a name="_18"></a>撤销</h3>
+<h3 id="_19"><a name="_19"></a>撤销</h3>
 <p>在助手中，<code>Ctrl+Z</code> 撤销上一步，<code>Ctrl+Y</code> 重做（也可以通过图像下方的按钮）。<strong>重置</strong> 删除所有标记。单击 <strong>确定</strong> 后，整个抠图在文档中是一个撤销步骤。</p>
 </body></html>

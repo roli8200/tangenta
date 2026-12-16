@@ -1,6 +1,7 @@
 #include "SetupWorker.h"
 
 #include "SetupSystem.h"
+#include "DirectMlDownload.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -297,6 +298,8 @@ Result Worker::perform(const Job& job)
     if (!job.legacyBundleKey.isEmpty())
         removeLegacyBundle(job);
     result.missingModels = placeModels(job, msiSpan, 1.0 - msiSpan);
+    if (!cancelRequested.load() && !placeDirectMl(job))
+        result.missingModels << QStringLiteral("DirectML");
     report(QStringLiteral("finish"), QString());
     if (!registerApps(job, &error))
         log(QStringLiteral("«Apps»-Eintrag: %1").arg(error));
@@ -510,6 +513,30 @@ QStringList Worker::placeModels(const Job& job, double base, double span)
     }
     delete network;
     return missing;
+}
+
+bool Worker::placeDirectMl(const Job& job)
+{
+    if (!job.directMl)
+        return true;
+    const directml::Source source = directml::source();
+    if (directml::present(job.folder, source)) {
+        log(QStringLiteral("DirectML %1 schon vorhanden").arg(source.version));
+        return true;
+    }
+    report(QStringLiteral("download"), QStringLiteral("DirectML"), 0, source.packed);
+    QNetworkProxyFactory::setUseSystemConfiguration(true);
+    QNetworkAccessManager network;
+    QString error;
+    QStringList lines;
+    const bool ok = directml::fetch(&network, job.folder, source,
+                                    [this](qint64 done, qint64 total) { report(QStringLiteral("download"), QStringLiteral("DirectML"), done, total); },
+                                    [this] { return cancelRequested.load(); }, &error, &lines);
+    for (const QString& line : std::as_const(lines))
+        log(line);
+    if (!ok)
+        log(QStringLiteral("DirectML nicht geladen: %1").arg(error));
+    return ok;
 }
 
 QList<QPair<QString, QVariant>> Worker::appsEntry(const AppsInfo& info)

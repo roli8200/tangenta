@@ -27,10 +27,16 @@ class Editor;
 //  - Während des Ziehens bleibt das Original stehen, die Vorschau erscheint blau. Erst beim
 //    Loslassen entsteht ein Undo-Schritt.
 //  - Verschieben und Skalieren rasten an Knoten, Mittelpunkten, Rändern, Hilfslinien und
-//    Seite ein; der Hinweis erscheint neben der Einrast-Stelle.
+//    Seite ein; der Hinweis erscheint neben der Einrast-Stelle. Gleiche Abstände zu den Nachbarn
+//    und die Seitenmitte rasten ebenfalls ein und erscheinen violett mit Mass (Perspektiven B3).
 //  - Kopie beim Ziehen: ein Rechtsklick während des Ziehens (Verschieben, Skalieren, Drehen,
 //    Neigen) lässt das Original stehen, beim Loslassen entsteht eine Kopie in der neuen Lage;
 //    die Leertaste stempelt sofort eine Kopie in der aktuellen Lage und zieht weiter.
+//  - Griffe für Einsteiger (Canvas::beginnerHandles, Perspektive «Einfach», ROKA 15.12.2026): runde Griffe, ein
+//    sichtbarer Drehgriff unter der Auswahl (rastet bei 45° ein, Umschalt = Winkelschritte), kein Dreh-/Neigemodus.
+//    Text wird nie gestreckt: Seitengriffe ändern die Breite eines Textes (Grafiktext wird dabei zum Textfeld mit
+//    Umbruch), Ecken skalieren samt Schrift; Griffe, die nur strecken würden, fehlen. Rechtsklick ins Leere zeigt das
+//    Kontextmenü auch ohne Auswahl.
 //  - Hilfslinien lassen sich anklicken, ziehen und mit Entf löschen; zurück ins Lineal
 //    gezogen verschwinden sie. Ein zweiter Klick auf die ausgewählte Hilfslinie zeigt
 //    Drehgriffe an ihren Enden und den Ankerpunkt (verschiebbar entlang der Linie).
@@ -67,10 +73,12 @@ public:
     // passieren soll (target = Objekt unter der Maus, 0 = keines; move = Verschiebung)
     enum class DropAction { Move, Copy, CopyFill, CopyOutline, CopyAll, SuperClipInside, CopyText };
     void rightDrop(DropAction action, NodeId target, const QTransform& move);
+    // Einrasten während des Ziehens (gleiche Abstände, Seitenmitte, Hinweis), für Tests
+    const SnapResult& snapResult() const { return m_snapResult; }
 
 private:
     enum class Mode { Scale, Rotate };
-    enum class Drag { None, Pending, Move, Handle, Center, Marquee, Guide, GuideRotate, GuideAnchor, Baseline, RightPending, RightMove };
+    enum class Drag { None, Pending, Move, Handle, Center, Marquee, Guide, GuideRotate, GuideAnchor, Baseline, RightPending, RightMove, Rotate };
     // Reihenfolge im Uhrzeigersinn ab oben links
     enum Handle { TopLeft, Top, TopRight, Right, BottomRight, Bottom, BottomLeft, Left, HandleCount, NoHandle = -1 };
 
@@ -96,6 +104,19 @@ private:
     QPointF guidePivot(const Guide& g) const;
     // Genau ein Mengentextrahmen ausgewählt: seine Kette (für Laschen und Verknüpfen), sonst leer
     QList<TextFrameGeometry> selectedTextChain() const;
+    // Griffe für Einsteiger («Einfach»)
+    bool beginner() const;
+    // Gilt dieser Griff? (Einsteiger: bei Text nur, was die Schrift nicht streckt)
+    bool handleShown(int handle) const;
+    // Einziger ausgewählter Text, dessen Breite sich am Seitengriff ändern lässt (sonst nullptr)
+    const TextObject* widthAdjustableText() const;
+    // Drehgriff unter der Auswahl (Bildschirm; über ihr, wenn unten kein Platz ist)
+    QPointF rotateHandlePoint(const QRectF& bounds) const;
+    bool hitsRotateHandle(const QPointF& screen) const;
+    void paintBeginnerHandles(QPainter& p, const QRectF& bounds) const;
+    // Einsteiger: Loslassen am Griff (Ecke: samt Schrift skalieren, Seite an Grafiktext: Textfeld); false = wie bisher
+    bool commitBeginnerHandle();
+    QPointF m_rotateCenter;
 
     Mode m_mode = Mode::Scale;
     Drag m_drag = Drag::None;

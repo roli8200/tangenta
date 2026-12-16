@@ -12,7 +12,14 @@
 //   PrepareLegacyFonts   (immediate)  Daten für RemoveLegacyFonts: Schriftdateien, die das MSI jetzt besitzt
 //   RemoveLegacyFonts    (deferred, SYSTEM)  vom alten Setup installierte Schriften, die das MSI nicht übernimmt,
 //                        entfernen; die Liste Software\TANGENTA\InstalledFonts leeren
-//   RemoveDownloadedModels (deferred, SYSTEM, nur beim Entfernen)  vom Setup geladene KI-Modelle in <Ziel>\models löschen
+//   RemoveDownloadedModels (deferred, SYSTEM, nur beim Entfernen)  vom Setup geladene KI-Modelle in <Ziel>\models löschen,
+//                        dazu die geladene DirectML.dll und ihre Lizenz im Zielordner
+//   DownloadDirectML     (deferred, SYSTEM, DIRECTML=1, Vorgabe; ROKA 16.12.2026)  DirectML.dll (Microsoft, nicht im
+//                        Paket) für die KI auf der Grafikkarte von nuget.org neben onnxruntime.dll legen: per
+//                        HTTP-Teilabruf nur den Eintrag aus dem NuGet-Paket (sonst das ganze Paket), Grösse und SHA-256
+//                        geprüft (generated/directml-source.h aus packaging/third-party-downloads.json). Nur mit
+//                        Grafikkarte; scheitert es, läuft die Installation weiter (TANGENTA rechnet dann mit WebGPU oder
+//                        dem Prozessor und bietet das Laden selbst an). Das eigene Setup lädt selbst und setzt DIRECTML=0.
 //   AnnounceFonts        (commit, als Benutzer, immer)  einmal WM_FONTCHANGE an alle Fenster: die Schriften sind Dateien
 //                        mit Registry-Eintrag (keine Font-Tabelle mehr, 15.12.2026); offene Programme lesen damit ihre
 //                        Schriftliste neu, auch bei msiexec /qn ohne Setup-Oberfläche. Nach dem Erfolg (commit), damit
@@ -21,12 +28,18 @@
 //                        Setup-Zwischenspeicher löschen. Nötig, wenn Windows Installer selbst entfernt («Apps» ohne
 //                        Setup-Kopie: MsiExec /X, ROKA 15.12.2026); nach dem Erfolg, damit ein Zurückrollen nichts verliert
 //
-// Bauen (mit template-language.cpp): g++ -O2 -s -shared -static template-language.cpp msi-actions.cpp
-//                                    -o tangenta-msi.dll -lmsi -ladvapi32 -lgdi32 -luser32
+// Bauen: tools/package-windows.ps1 (mit template-language.cpp, src/core/ZipRange.cpp, miniz und den Versionsangaben
+//        msi-actions.rc; -lmsi -ladvapi32 -lgdi32 -luser32 -lwinhttp -lbcrypt -ldxgi -ldxguid)
 
 #include <windows.h>
+#include <bcrypt.h>
+#include <dxgi.h>
 #include <msi.h>
 #include <msiquery.h>
+#include <winhttp.h>
+
+#include "ZipRange.h"
+#include "directml-source.h"
 
 #include <algorithm>
 #include <cwctype>
@@ -426,7 +439,324 @@ extern "C" __declspec(dllexport) UINT __stdcall RemoveDownloadedModels(MSIHANDLE
     // Den Programmordner hat RemoveFiles stehen lassen, weil die Modelle noch darin lagen: jetzt, falls leer
     // (RemoveDirectoryW entfernt nur leere Ordner; Test-VM 14.12.: leerer C:\Program Files\TANGENTA blieb zurück)
     folder.resize(folder.size() - wcslen(L"models\\"));
+    // DirectML.dll und Lizenz, vom Setup, vom MSI (DownloadDirectML) oder von Hand geladen
+    for (const wchar_t* name : {L"DirectML.dll", L"DirectML.dll.part", L"" VEK_DIRECTML_LICENSE_FILE, L"DirectML.nupkg.part"}) {
+        const std::wstring path = folder + name;
+        if (GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES && !DeleteFileW(path.c_str()))
+            MoveFileExW(path.c_str(), nullptr, MOVEFILE_DELAY_UNTIL_REBOOT);
+    }
     RemoveDirectoryW(folder.c_str());
     logLine(install, L"geladene KI-Modelle entfernt: " + std::to_wstring(removed));
+    return ERROR_SUCCESS;
+}
+
+// --- DirectML von nuget.org (DownloadDirectML) ---------------------------------------------------------------------
+
+namespace {
+
+std::wstring widen(const std::string& s)
+{
+    std::wstring out;
+    for (char c : s)
+        out += wchar_t(static_cast<unsigned char>(c));
+    return out;
+}
+
+std::string sha256Hex(const uint8_t* data, size_t size)
+{
+    BCRYPT_ALG_HANDLE alg = nullptr;
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    unsigned char digest[32] = {};
+    std::string out;
+    if (BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, nullptr, 0) == 0) {
+        if (BCryptCreateHash(alg, &hash, nullptr, 0, nullptr, 0, 0) == 0) {
+            if (BCryptHashData(hash, const_cast<PUCHAR>(data), ULONG(size), 0) == 0 && BCryptFinishHash(hash, digest, 32, 0) == 0) {
+                static const char* hex = "0123456789abcdef";
+                for (unsigned char b : digest) {
+                    out += hex[b >> 4];
+                    out += hex[b & 15];
+                }
+            }
+            BCryptDestroyHash(hash);
+        }
+        BCryptCloseAlgorithmProvider(alg, 0);
+    }
+    return out;
+}
+
+bool readFile(const std::wstring& path, std::vector<uint8_t>* data)
+{
+    HANDLE f = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (f == INVALID_HANDLE_VALUE)
+        return false;
+    LARGE_INTEGER size{};
+    bool ok = GetFileSizeEx(f, &size) && size.QuadPart < (1LL << 31);
+    if (ok) {
+        data->resize(size_t(size.QuadPart));
+        DWORD got = 0;
+        ok = data->empty() || (ReadFile(f, data->data(), DWORD(data->size()), &got, nullptr) && got == data->size());
+    }
+    CloseHandle(f);
+    return ok;
+}
+
+bool writeFile(const std::wstring& path, const std::vector<uint8_t>& data)
+{
+    HANDLE f = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (f == INVALID_HANDLE_VALUE)
+        return false;
+    DWORD written = 0;
+    const bool ok = data.empty() || (WriteFile(f, data.data(), DWORD(data.size()), &written, nullptr) && written == data.size());
+    CloseHandle(f);
+    return ok;
+}
+
+bool validDirectMl(const std::wstring& path)
+{
+    std::vector<uint8_t> data;
+    return readFile(path, &data) && int64_t(data.size()) == VEK_DIRECTML_DLL_BYTES
+           && sha256Hex(data.data(), data.size()) == VEK_DIRECTML_DLL_SHA256;
+}
+
+// Eine Grafikkarte (auch im Prozessor), keine Software-Grafik: sonst lohnt DirectML nicht
+bool hardwareGpu()
+{
+    IDXGIFactory1* factory = nullptr;
+    if (FAILED(CreateDXGIFactory1(IID_IDXGIFactory1, reinterpret_cast<void**>(&factory))))
+        return false;
+    bool found = false;
+    IDXGIAdapter1* adapter = nullptr;
+    for (UINT i = 0; !found && factory->EnumAdapters1(i, &adapter) != DXGI_ERROR_NOT_FOUND; ++i) {
+        DXGI_ADAPTER_DESC1 d{};
+        if (SUCCEEDED(adapter->GetDesc1(&d)) && !(d.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) && d.VendorId != 0x1414)
+            found = true;
+        adapter->Release();
+    }
+    factory->Release();
+    return found;
+}
+
+struct Http {
+    HINTERNET session = nullptr;
+    HINTERNET connection = nullptr;
+    std::wstring path;
+    bool https = true;
+    ~Http()
+    {
+        if (connection)
+            WinHttpCloseHandle(connection);
+        if (session)
+            WinHttpCloseHandle(session);
+    }
+    bool open(const std::wstring& url)
+    {
+        URL_COMPONENTS parts{};
+        parts.dwStructSize = sizeof(parts);
+        wchar_t host[256] = {}, file[2048] = {};
+        parts.lpszHostName = host;
+        parts.dwHostNameLength = 256;
+        parts.lpszUrlPath = file;
+        parts.dwUrlPathLength = 2048;
+        if (!WinHttpCrackUrl(url.c_str(), 0, 0, &parts))
+            return false;
+        https = parts.nScheme == INTERNET_SCHEME_HTTPS;
+        path = file;
+        // Proxy wie im System (Windows 8.1 und neuer), sonst die WinHTTP-Einstellung
+        session = WinHttpOpen(L"TANGENTA-MSI/" VEK_DIRECTML_VERSION, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
+                              WINHTTP_NO_PROXY_BYPASS, 0);
+        if (!session)
+            session = WinHttpOpen(L"TANGENTA-MSI", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+        if (!session)
+            return false;
+        WinHttpSetTimeouts(session, 15000, 15000, 30000, 60000);
+        connection = WinHttpConnect(session, host, parts.nPort, 0);
+        return connection != nullptr;
+    }
+    // GET, optional mit Bereich («bytes=-131072»); sink: in eine Datei statt in body. total aus Content-Range.
+    bool get(const std::wstring& range, int* status, std::vector<uint8_t>* body, uint64_t* total, HANDLE sink = INVALID_HANDLE_VALUE)
+    {
+        HINTERNET request = WinHttpOpenRequest(connection, L"GET", path.c_str(), nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES,
+                                               https ? WINHTTP_FLAG_SECURE : 0);
+        if (!request)
+            return false;
+        std::wstring headers;
+        if (!range.empty())
+            headers = L"Range: " + range + L"\r\n";
+        bool ok = WinHttpSendRequest(request, headers.empty() ? WINHTTP_NO_ADDITIONAL_HEADERS : headers.c_str(), DWORD(-1L),
+                                     WINHTTP_NO_REQUEST_DATA, 0, 0, 0)
+                  && WinHttpReceiveResponse(request, nullptr);
+        if (ok) {
+            DWORD code = 0, size = sizeof(code);
+            WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &code, &size,
+                                WINHTTP_NO_HEADER_INDEX);
+            *status = int(code);
+            wchar_t contentRange[128] = {};
+            size = sizeof(contentRange);
+            if (WinHttpQueryHeaders(request, WINHTTP_QUERY_CONTENT_RANGE, WINHTTP_HEADER_NAME_BY_INDEX, contentRange, &size,
+                                    WINHTTP_NO_HEADER_INDEX)) {
+                const wchar_t* slash = wcsrchr(contentRange, L'/');
+                if (slash)
+                    *total = _wcstoui64(slash + 1, nullptr, 10);
+            }
+            if (!range.empty() && code == 200) {
+                ok = false; // Server ohne Bereiche: nicht das ganze Paket in den Speicher
+            } else {
+                for (;;) {
+                    DWORD available = 0;
+                    if (!WinHttpQueryDataAvailable(request, &available)) {
+                        ok = false;
+                        break;
+                    }
+                    if (available == 0)
+                        break;
+                    std::vector<uint8_t> chunk(available);
+                    DWORD read = 0;
+                    if (!WinHttpReadData(request, chunk.data(), available, &read)) {
+                        ok = false;
+                        break;
+                    }
+                    chunk.resize(read);
+                    if (sink != INVALID_HANDLE_VALUE) {
+                        DWORD written = 0;
+                        if (!WriteFile(sink, chunk.data(), read, &written, nullptr) || written != read) {
+                            ok = false;
+                            break;
+                        }
+                    } else {
+                        body->insert(body->end(), chunk.begin(), chunk.end());
+                    }
+                }
+            }
+        }
+        WinHttpCloseHandle(request);
+        return ok;
+    }
+};
+
+std::wstring rangeHeader(uint64_t first, uint64_t last)
+{
+    return L"bytes=" + std::to_wstring(first) + L"-" + std::to_wstring(last);
+}
+
+// DLL und Lizenz aus dem Paket holen; read(first, last, data) liefert einen Bereich (Teilabruf oder Datei)
+template <typename Read>
+bool extractBoth(uint64_t size, std::vector<uint8_t> tail, Read read, std::vector<uint8_t>* dll, std::vector<uint8_t>* license,
+                 std::string* error)
+{
+    std::vector<vek::ziprange::Entry> entries;
+    for (int round = 0;; ++round) {
+        uint64_t needFrom = 0;
+        const auto st = vek::ziprange::readDirectory(tail.data(), tail.size(), size - tail.size(), size, &entries, &needFrom, error);
+        if (st == vek::ziprange::Status::Ok)
+            break;
+        if (st == vek::ziprange::Status::Error || round > 0 || !read(needFrom, size - 1, &tail))
+            return false;
+    }
+    const struct {
+        const char* name;
+        const char* sha;
+        long long bytes;
+        std::vector<uint8_t>* out;
+    } wanted[] = {{VEK_DIRECTML_DLL_ENTRY, VEK_DIRECTML_DLL_SHA256, VEK_DIRECTML_DLL_BYTES, dll},
+                  {VEK_DIRECTML_LICENSE_ENTRY, VEK_DIRECTML_LICENSE_SHA256, VEK_DIRECTML_LICENSE_BYTES, license}};
+    for (const auto& w : wanted) {
+        const vek::ziprange::Entry* e = vek::ziprange::find(entries, w.name);
+        if (!e) {
+            *error = std::string(w.name) + " fehlt im Paket";
+            return false;
+        }
+        uint64_t first = 0, last = 0;
+        vek::ziprange::span(*e, size, &first, &last);
+        std::vector<uint8_t> local;
+        if (!read(first, last, &local)) {
+            *error = std::string(w.name) + ": Laden fehlgeschlagen";
+            return false;
+        }
+        if (!vek::ziprange::extract(local.data(), local.size(), *e, w.out, error))
+            return false;
+        if (int64_t(w.out->size()) != w.bytes || sha256Hex(w.out->data(), w.out->size()) != w.sha) {
+            *error = std::string(w.name) + ": Prüfsumme stimmt nicht";
+            return false;
+        }
+    }
+    return true;
+}
+
+} // namespace
+
+extern "C" __declspec(dllexport) UINT __stdcall DownloadDirectML(MSIHANDLE install)
+{
+    std::wstring folder = getProperty(install, L"CustomActionData");
+    if (folder.empty())
+        return ERROR_SUCCESS;
+    if (folder.back() != L'\\')
+        folder += L'\\';
+    const std::wstring target = folder + L"DirectML.dll";
+    if (validDirectMl(target)) {
+        logLine(install, L"DirectML " VEK_DIRECTML_VERSION L" schon vorhanden");
+        return ERROR_SUCCESS;
+    }
+    if (!hardwareGpu()) {
+        logLine(install, L"DirectML: keine Grafikkarte, nicht geladen");
+        return ERROR_SUCCESS;
+    }
+    Http http;
+    if (!http.open(L"" VEK_DIRECTML_URL)) {
+        logLine(install, L"DirectML: keine Verbindung");
+        return ERROR_SUCCESS;
+    }
+    std::vector<uint8_t> dll, license;
+    std::string error;
+    // 1. Teilabruf: Ende des Pakets, dann nur DLL und Lizenz
+    int status = 0;
+    uint64_t total = 0;
+    std::vector<uint8_t> tail;
+    bool ok = false;
+    if (http.get(L"bytes=-" + std::to_wstring(vek::ziprange::kTailBytes), &status, &tail, &total) && status == 206 && total > 0) {
+        auto remote = [&http](uint64_t first, uint64_t last, std::vector<uint8_t>* data) {
+            int st = 0;
+            uint64_t t = 0;
+            data->clear();
+            return http.get(rangeHeader(first, last), &st, data, &t) && st == 206;
+        };
+        ok = extractBoth(total, tail, remote, &dll, &license, &error);
+        logLine(install, ok ? L"DirectML: Teilabruf" : L"DirectML: Teilabruf fehlgeschlagen: " + widen(error));
+    }
+    // 2. Rückfall: das ganze Paket in eine Datei im Zielordner, daraus die Einträge
+    if (!ok) {
+        const std::wstring part = folder + L"DirectML.nupkg.part";
+        HANDLE sink = CreateFileW(part.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (sink != INVALID_HANDLE_VALUE) {
+            const bool got = http.get(L"", &status, nullptr, &total, sink) && status == 200;
+            CloseHandle(sink);
+            std::vector<uint8_t> package;
+            if (got && readFile(part, &package)) {
+                const uint64_t size = package.size();
+                const size_t from = size > vek::ziprange::kTailBytes ? size_t(size - vek::ziprange::kTailBytes) : 0;
+                std::vector<uint8_t> end(package.begin() + std::ptrdiff_t(from), package.end());
+                auto local = [&package](uint64_t first, uint64_t last, std::vector<uint8_t>* data) {
+                    if (last >= package.size() || first > last)
+                        return false;
+                    data->assign(package.begin() + std::ptrdiff_t(first), package.begin() + std::ptrdiff_t(last + 1));
+                    return true;
+                };
+                ok = extractBoth(size, end, local, &dll, &license, &error);
+            } else {
+                error = "Paket nicht geladen (HTTP " + std::to_string(status) + ")";
+            }
+            DeleteFileW(part.c_str());
+        }
+        logLine(install, ok ? L"DirectML: ganzes Paket" : L"DirectML: nicht geladen: " + widen(error));
+    }
+    if (!ok)
+        return ERROR_SUCCESS; // Installation läuft weiter
+    const std::wstring partDll = target + L".part";
+    if (writeFile(partDll, dll) && MoveFileExW(partDll.c_str(), target.c_str(), MOVEFILE_REPLACE_EXISTING)) {
+        writeFile(folder + L"" VEK_DIRECTML_LICENSE_FILE, license);
+        logLine(install, L"DirectML " VEK_DIRECTML_VERSION L" abgelegt: " + target);
+    } else {
+        DeleteFileW(partDll.c_str());
+        logLine(install, L"DirectML: kann " + target + L" nicht schreiben");
+    }
     return ERROR_SUCCESS;
 }

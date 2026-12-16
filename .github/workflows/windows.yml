@@ -1,0 +1,262 @@
+# Windows-Fassung: Programm, MSI und Setups auf einem GitHub-Runner, auf Wunsch signiert über die SignPath Foundation
+# (kostenloses Code-Signing für Open Source, Zertifikat auf «SignPath Foundation»).
+#
+# Signieren ist aus, bis SignPath das Projekt aufgenommen hat: erst die Repository-Variable SIGNPATH_ENABLED = true
+# schaltet es ein. Zwei Signieranfragen, weil das Setup das MSI und die Programmdateien in einem eigenen Format enthält,
+# das SignPath nicht öffnen kann:
+#   1. «binaries»: die eigenen Programmdateien (tangenta.exe, tangenta-thumbs.dll, tangenta-setup.exe,
+#      tangenta-setup-helper.exe, tangenta-msi.dll), bevor sie ins MSI und ins Setup kommen
+#   2. «packages»: das fertige MSI und die beiden Setups
+# Einstellungen, Variablen und Ablauf: packaging/windows/signpath/README.md
+name: Windows
+
+on:
+  push:
+    branches: ['ci/**']
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      ai:
+        description: 'KI-Laufzeit: gpu = ONNX Runtime für die Grafikkarte ohne DirectML.dll (Setup/MSI/Programm laden sie von nuget.org), cpu = nur Prozessor'
+        type: choice
+        options: [gpu, cpu]
+        default: gpu
+      tests:
+        description: 'Tests: core = tst_core (und tst_setup als Bericht), all = alle'
+        type: choice
+        options: [core, all]
+        default: core
+
+permissions:
+  contents: read
+  actions: read # SignPath holt das Artefakt dieses Laufs bei GitHub ab
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  QT_VERSION: 6.10.3
+  # Feste Ordner auf dem Runner (Zwischenspeicher über mehrere Läufe)
+  VEK_QT_ROOT: C:\tg\Qt
+  VEK_DEPS_ROOT: C:\tg\deps
+  VEK_MODEL_CACHE: C:\tg\models
+  VEK_BUILD: C:\tg\build
+  # gpu (Vorgabe) oder cpu; bei Tags und Pushes aus der Variable TANGENTA_AI. Beide ohne DirectML.dll (Microsoft, nicht
+  # quelloffen, ROKA 16.12.2026): Setup, MSI (DIRECTML=1) und Programm laden sie bei Bedarf von nuget.org
+  TANGENTA_AI: ${{ inputs.ai || vars.TANGENTA_AI || 'gpu' }}
+  # Signieren: nur mit SIGNPATH_ENABLED = true; Tags mit der Freigabe-Richtlinie, sonst Testzertifikat
+  SIGN: ${{ vars.SIGNPATH_ENABLED == 'true' }}
+  RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
+  SIGNPATH_POLICY: ${{ startsWith(github.ref, 'refs/tags/v') && (vars.SIGNPATH_RELEASE_POLICY || 'release-signing') || (vars.SIGNPATH_TEST_POLICY || 'test-signing') }}
+
+jobs:
+  build:
+    # GitHub-gehosteter Runner: Bedingung von SignPath für Open-Source-Projekte (alle Schritte bis zur Signieranfrage)
+    runs-on: windows-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Python-Werkzeuge (feste Fassungen)
+        run: python -m pip install --disable-pip-version-check aqtinstall==3.3.0 cmake==4.4.4 ninja==1.13.2 pillow==12.3.0 fonttools==4.65.0 brotli==1.2.1
+
+      - name: Version aus CMakeLists.txt
+        id: version
+        run: |
+          $m = Select-String -Path CMakeLists.txt -Pattern 'project\(Tangenta VERSION ([0-9.]+)'
+          $v = $m.Matches[0].Groups[1].Value
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "TANGENTA $v, KI-Laufzeit $env:TANGENTA_AI, signieren: $env:SIGN ($env:SIGNPATH_POLICY)"
+          if ($env:GITHUB_REF -like 'refs/tags/v*' -and $env:GITHUB_REF_NAME -ne "v$v") {
+            throw "Tag $env:GITHUB_REF_NAME passt nicht zur Version $v in CMakeLists.txt"
+          }
+
+      - name: Qt-Cache
+        id: qt-cache
+        uses: actions/cache@v4
+        with:
+          path: C:\tg\Qt
+          key: qt-${{ env.QT_VERSION }}-win64_mingw-mingw1310-imageformats
+
+      - name: Qt und MinGW installieren (aqtinstall)
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        run: |
+          python -m aqt install-qt windows desktop $env:QT_VERSION win64_mingw -m qtimageformats -O $env:VEK_QT_ROOT
+          python -m aqt install-tool windows desktop tools_mingw1310 qt.tools.win64_mingw1310 -O $env:VEK_QT_ROOT
+
+      - name: Fremddateien-Cache (packaging/third-party-downloads.json)
+        uses: actions/cache@v4
+        with:
+          path: C:\tg\deps
+          key: deps-${{ hashFiles('packaging/third-party-downloads.json') }}
+
+      - name: KI-Modell-Cache (src/core/Matting.cpp)
+        uses: actions/cache@v4
+        with:
+          path: C:\tg\models
+          key: models-${{ hashFiles('src/core/Matting.cpp') }}
+          restore-keys: models-
+
+      - name: WiX 4.0.6
+        run: |
+          dotnet tool install --global wix --version 4.0.6
+          wix extension add -g WixToolset.UI.wixext/4.0.6
+          wix --version
+
+      - name: Bauen (Release, windeployqt, Ghostscript, ONNX Runtime)
+        run: |
+          $a = @('-ExecutionPolicy', 'Bypass', '-File', 'tools\build-windows.ps1', '-Target', 'build\dist\TANGENTA',
+                 '-Build', $env:VEK_BUILD, '-SkipTests')
+          # nie -BundleDirectML: DirectML.dll gehört nicht in die signierten Pakete
+          if ($env:TANGENTA_AI -eq 'cpu') { $a += '-CpuOnlyAi' }
+          & powershell @a
+          if ($LASTEXITCODE -ne 0) { throw 'Bau fehlgeschlagen' }
+
+      - name: Tests (tst_core, ohne Bildschirm)
+        run: |
+          $env:PATH = "$env:VEK_QT_ROOT\Tools\mingw1310_64\bin;$env:VEK_QT_ROOT\$env:QT_VERSION\mingw_64\bin;$env:PATH"
+          ctest --test-dir $env:VEK_BUILD -R '^tst_core$' --output-on-failure --timeout 1800
+          if ($LASTEXITCODE -ne 0) { throw 'tst_core fehlgeschlagen' }
+
+      - name: Tests (übrige, nur Bericht)
+        continue-on-error: true
+        run: |
+          $env:PATH = "$env:VEK_QT_ROOT\Tools\mingw1310_64\bin;$env:VEK_QT_ROOT\$env:QT_VERSION\mingw_64\bin;$env:PATH"
+          $pattern = if ('${{ inputs.tests }}' -eq 'all') { '^tst_(setup|render|tools|release)$' } else { '^tst_setup$' }
+          ctest --test-dir $env:VEK_BUILD -R $pattern --output-on-failure --timeout 3600
+          if ($LASTEXITCODE -ne 0) { throw 'Tests fehlgeschlagen' }
+
+      # --- Signieren, Stufe 1: eigene Programmdateien vor dem Einpacken ---------------------------------------
+      - name: Eigene Programmdateien zum Signieren
+        if: env.SIGN == 'true'
+        run: |
+          & powershell -ExecutionPolicy Bypass -File tools\package-windows.ps1 -SkipBuild -Dist build\dist\TANGENTA `
+            -BuildDir $env:VEK_BUILD -Out build\packages -Stage Binaries
+          if ($LASTEXITCODE -ne 0) { throw 'Programmdateien nicht bereitgestellt' }
+
+      - name: Hochladen (unsignierte Programmdateien)
+        if: env.SIGN == 'true'
+        id: upload-binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-binaries
+          path: build/packages/unsigned-binaries/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Signieren (SignPath, Programmdateien)
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'tangenta' }}
+          signing-policy-slug: ${{ env.SIGNPATH_POLICY }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_AC_BINARIES || 'binaries' }}
+          github-artifact-id: ${{ steps.upload-binaries.outputs.artifact-id }}
+          wait-for-completion: true
+          # Freigabe von Hand (SignPath: jede Veröffentlichung)
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: build/signed-binaries
+          parameters: |
+            version: "${{ steps.version.outputs.version }}"
+
+      # --- Pakete: MSI, Setup, Offline-Setup (mit den signierten Programmdateien, falls signiert) -------------
+      - name: Pakete bauen
+        run: |
+          $a = @('-ExecutionPolicy', 'Bypass', '-File', 'tools\package-windows.ps1', '-SkipBuild', '-Dist', 'build\dist\TANGENTA',
+                 '-BuildDir', $env:VEK_BUILD, '-Out', 'build\packages')
+          if ($env:SIGN -eq 'true') {
+            $a += @('-SignedBinaries', 'build\signed-binaries')
+            # ausserhalb von Tags signiert das Testzertifikat (nicht vertrauenswürdig, aber vorhanden)
+            if ($env:RELEASE -ne 'true') { $a += '-AllowTestSignature' }
+          }
+          & powershell @a
+          if ($LASTEXITCODE -ne 0) { throw 'Pakete nicht gebaut' }
+
+      - name: Platz schaffen (Zwischendateien)
+        run: |
+          # Runner-Platte ist begrenzt: WiX-Zwischendateien und Bauordner werden nicht mehr gebraucht
+          Remove-Item -Recurse -Force build\wix, $env:VEK_BUILD -ErrorAction SilentlyContinue
+          Get-PSDrive C | ForEach-Object { 'C: frei {0:N1} GB' -f ($_.Free / 1GB) }
+
+      # --- Signieren, Stufe 2: MSI und Setups --------------------------------------------------------------------
+      - name: Pakete zum Signieren
+        if: env.SIGN == 'true'
+        run: |
+          $v = '${{ steps.version.outputs.version }}'
+          New-Item -ItemType Directory -Force build\unsigned-packages | Out-Null
+          foreach ($f in "TANGENTA-$v-x64.msi", "TANGENTA-$v-x64-setup.exe", "TANGENTA-$v-x64-setup-offline.exe") {
+            Move-Item "build\packages\$f" build\unsigned-packages\
+          }
+
+      - name: Hochladen (unsignierte Pakete)
+        if: env.SIGN == 'true'
+        id: upload-packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-packages
+          path: build/unsigned-packages/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0 # MSI und Setups sind schon gepackt
+
+      - name: Signieren (SignPath, MSI und Setups)
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'tangenta' }}
+          signing-policy-slug: ${{ env.SIGNPATH_POLICY }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_AC_PACKAGES || 'packages' }}
+          github-artifact-id: ${{ steps.upload-packages.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 7200
+          download-signed-artifact-timeout-in-seconds: 1800
+          output-artifact-directory: build/signed-packages
+          parameters: |
+            version: "${{ steps.version.outputs.version }}"
+
+      - name: Signierte Pakete übernehmen und prüfen
+        if: env.SIGN == 'true'
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem build\signed-packages -File) {
+            $sig = Get-AuthenticodeSignature -LiteralPath $f.FullName
+            Write-Host "$($f.Name): $($sig.Status) $($sig.SignerCertificate.Subject)"
+            if (-not $sig.SignerCertificate -or ($env:RELEASE -eq 'true' -and $sig.Status -ne 'Valid')) { $bad++ }
+            Copy-Item $f.FullName build\packages\ -Force
+          }
+          if ($bad) { throw "$bad Paket(e) ohne Signatur" }
+          Remove-Item -Recurse -Force build\unsigned-packages
+
+      - name: Prüfsummen
+        run: |
+          $v = '${{ steps.version.outputs.version }}'
+          Get-ChildItem build\packages -File -Filter "TANGENTA-$v-x64*" | ForEach-Object {
+            '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
+          } | Set-Content -Encoding ascii "build\packages\SHA256SUMS-$v-windows.txt"
+          Get-Content "build\packages\SHA256SUMS-$v-windows.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TANGENTA-windows
+          path: |
+            build/packages/TANGENTA-*-x64.msi
+            build/packages/TANGENTA-*-x64-setup.exe
+            build/packages/TANGENTA-*-x64-setup-offline.exe
+            build/packages/SHA256SUMS-*-windows.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

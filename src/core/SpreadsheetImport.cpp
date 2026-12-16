@@ -1,4 +1,5 @@
 #include "SpreadsheetImport.h"
+#include "TableFormula.h"
 #include "TableObject.h"
 
 #include <QFile>
@@ -102,12 +103,12 @@ void put(Data& d, int row, int col, const QString& text)
     r[col] = text;
 }
 
-// Zahl aus Excel/Calc («0.1», «1.5E-3») kurz darstellen
+// Zahl aus Excel/Calc («0.1», «1.5E-3», immer mit Punkt) kurz darstellen, so dass die Region sie genau so zurückliest
 QString number(const QString& v)
 {
     bool ok = false;
     const double x = v.toDouble(&ok);
-    return ok ? QString::number(x, 'g', 15) : v;
+    return ok ? tablecalc::numberText(x) : v;
 }
 
 } // namespace

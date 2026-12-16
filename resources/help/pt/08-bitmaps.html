@@ -21,6 +21,7 @@ a { color: #1f5fae; }
 <li><strong>Arquivo &gt; Importar …</strong> (<code>Ctrl+I</code>) coloca uma ou mais imagens no documento atual.</li>
 <li><strong>Arquivo &gt; Abrir …</strong> (<code>Ctrl+O</code>) abre uma imagem como novo documento (tamanho de página A4).</li>
 <li><strong>Arquivo &gt; Pesquisa de imagens …</strong> ou <strong>Bitmaps &gt; Pesquisa de imagens …</strong> procura fotos e ícones gratuitos na internet, veja <a href="10-bildersuche.html#dlg-image-search">Pesquisa de imagens</a>.</li>
+<li><strong>Bitmaps &gt; Gerar imagem com IA …</strong> deixa uma IA criar uma imagem a partir da sua descrição, veja <a href="#dlg-ai-generate">Gerar imagem com IA</a>.</li>
 </ul>
 <p>O TANGENTA lê todos os formatos de imagem suportados pelo Qt (PNG, JPEG, TIFF inclusive 16 bits, WebP, GIF, BMP …), além de PSD e PCX.</p>
 <h3 id="arquivos-raw-de-c-mera"><a name="arquivos-raw-de-c-mera"></a>Arquivos raw de câmera</h3>
@@ -454,6 +455,78 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>A visualização mostra a imagem esmaecida com as linhas encontradas em vermelho. O resultado é colocado acima da imagem; os cruzamentos dividem as linhas em subcaminhos separados.</p>
+<h2 id="dlg-ai-generate"><a name="dlg-ai-generate"></a>Gerar imagem com IA</h2>
+<p><strong>Bitmaps &gt; Gerar imagem com IA …</strong> deixa um modelo de imagem criar uma imagem a partir da sua descrição: uma foto, uma ilustração, uma aquarela. Isso ajuda quando a <a href="10-bildersuche.html#dlg-image-search">Pesquisa de imagens</a> não encontra nenhuma foto gratuita adequada. Na perspectiva "Simples", a mesma caixa de diálogo é aberta pela aba <strong>Elementos</strong>, pela aba <strong>IA</strong> e por <strong>Imagem IA …</strong> na barra contextual de uma moldura de foto vazia, veja <a href="21-einfach.html#simple-elemente-ai">Gerar imagem com IA na perspectiva "Simples"</a>.</p>
+<ol>
+<li>Em <strong>O que a imagem deve mostrar?</strong>, descreva o motivo com suas próprias palavras, por exemplo "campo de girassóis ao entardecer, com montanhas ao fundo". Pode escrever em português. <code>Enter</code> gera as imagens, <code>Shift+Enter</code> inicia uma nova linha.</li>
+<li>Escolha o <strong>Estilo</strong>: <strong>Foto</strong>, <strong>Ilustração</strong>, <strong>Aquarela</strong>, <strong>Plano</strong> (formas simples em cores nítidas, sem gradientes), <strong>3D</strong>, <strong>Desenho</strong>, <strong>Pintura a óleo</strong> ou <strong>Quadrinhos</strong>.</li>
+<li>Verifique a <strong>Proporção:</strong> (veja abaixo) e escolha em <strong>Variantes:</strong> quantas imagens a IA cria: 2, 3 ou 4.</li>
+<li>Clique em <strong>Gerar imagens</strong>. O <a href="09-ki.html#ai-progress">indicador de progresso</a> mostra o que está acontecendo; nele é possível cancelar a solicitação. A IA costuma levar de meio minuto a dois minutos.</li>
+<li>Em <strong>Variantes</strong>, clique na melhor imagem. <strong>Gerar mais variantes</strong> pede novas imagens à IA; as variantes anteriores continuam lá.</li>
+<li>Insira a variante com um dos botões embaixo. Um clique duplo em uma variante equivale ao botão em negrito.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Proporção</th>
+<th>Pré-selecionada quando …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Como a moldura</strong></td>
+<td>uma moldura de foto está selecionada</td>
+</tr>
+<tr>
+<td><strong>Como a imagem</strong></td>
+<td>uma imagem está selecionada</td>
+</tr>
+<tr>
+<td><strong>Como a página</strong>, por exemplo "(A4 Retrato)"</td>
+<td>nada disso está selecionado</td>
+</tr>
+<tr>
+<td><strong>Quadrado (1:1)</strong>, <strong>Paisagem (3:2)</strong>, <strong>Retrato (2:3)</strong>, <strong>Widescreen (16:9)</strong></td>
+<td>livre escolha</td>
+</tr>
+</tbody>
+</table>
+<p>A OpenAI cria imagens com 1024 × 1024, 1536 × 1024 ou 1024 × 1536 pixels; o TANGENTA pede o formato mais próximo e o corta no centro na proporção escolhida. O Google Gemini recebe a proporção junto com a solicitação.</p>
+<table>
+<thead>
+<tr>
+<th>Botão</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inserir</strong> ou <strong>Inserir como nova imagem</strong></td>
+<td>A variante entra como nova imagem no centro da página: na proporção da página, do tamanho da página; caso contrário, com no máximo 60 % da página.</td>
+</tr>
+<tr>
+<td><strong>Colocar na moldura</strong> (uma moldura de foto está selecionada)</td>
+<td>A variante preenche a moldura. Um clique duplo na moldura seleciona a imagem dentro dela, para movê-la.</td>
+</tr>
+<tr>
+<td><strong>Substituir imagem</strong> (uma imagem está selecionada)</td>
+<td>A variante substitui os pixels da imagem. Posição, tamanho, moldura e efeitos permanecem; se a proporção for outra, o TANGENTA corta a imagem no centro.</td>
+</tr>
+</tbody>
+</table>
+<p>A inserção é uma etapa de desfazer. O nome da imagem (aba <strong>Camadas</strong> ou Gerenciador de objetos) indica a origem, por exemplo "Imagem IA (OpenAI, gpt-image-2): Campo de girassóis ao entardecer". A sua descrição vira o <a href="04-objekte.html#dlg-alt-text">texto alternativo</a> da imagem.</p>
+<h3 id="para-impress-o-aumentar-a-resolu-o"><a name="para-impress-o-aumentar-a-resolu-o"></a>Para impressão: aumentar a resolução</h3>
+<p>Uma imagem da IA tem no máximo cerca de 1500 pixels. Em uma folha A4, isso dá cerca de 125 dpi; para impressão são necessários cerca de 300 dpi. Por isso, em formatos de papel, a caixa de diálogo mostra abaixo do botão quantos dpi a imagem tem no tamanho escolhido e oferece <strong>Depois, aumentar a resolução para impressão</strong> (ativado; o TANGENTA memoriza a escolha). Se a opção estiver marcada e a imagem tiver menos de 300 dpi, depois da inserção abre-se <a href="#dlg-ai-upscale">Aumentar resolução com IA</a> com a nova imagem. O aumento de resolução é feito no seu computador e não custa nada. Em formatos de tela em pixels (Instagram, apresentação), essa opção não aparece; neles, a imagem da IA basta.</p>
+<h3 id="acesso-ia-dados-e-custos"><a name="acesso-ia-dados-e-custos"></a>Acesso à IA, dados e custos</h3>
+<ul>
+<li>A caixa de diálogo precisa de um <a href="09-ki.html#dlg-ai-accounts">acesso à IA</a> ao <strong>OpenAI</strong> ou ao <strong>Google Gemini</strong> com chave de API, como em <a href="#dlg-ai-image">Otimizar imagem com IA</a>. Em <strong>Acesso à IA:</strong>, escolha o acesso, o modelo de imagem e, na OpenAI, a qualidade (<strong>Alta</strong>, <strong>Média</strong> como padrão, <strong>Baixa</strong>). Sem um acesso adequado, a caixa de diálogo mostra uma observação com <strong>Configurar IA …</strong>.</li>
+<li>Acima do botão <strong>Gerar imagens</strong> aparece para onde vai a descrição: a sua descrição (com o estilo, complementada em inglês) é enviada ao provedor escolhido e processada lá. Nenhuma imagem do seu documento é enviada pelo TANGENTA nesse processo.</li>
+<li>A cobrança é feita pelo provedor, conforme o uso, e não pelo TANGENTA. Cada variante é uma imagem própria: 4 variantes custam cerca do dobro de 2. A OpenAI cria todas as variantes em uma única solicitação; o Gemini, uma após a outra.</li>
+<li>A IA não coloca texto na imagem, a menos que a descrição peça. Títulos e textos ficam melhores como texto do TANGENTA por cima da imagem: eles continuam nítidos e editáveis.</li>
+</ul>
+<blockquote>
+<p><strong>Atenção:</strong> Verifique bem as imagens da IA antes de imprimir, principalmente mãos, rostos e textos. Para as imagens da IA valem os termos de uso do provedor.</p>
+</blockquote>
 <h2 id="dlg-ai-image"><a name="dlg-ai-image"></a>Otimizar imagem com IA</h2>
 <p><strong>Bitmaps &gt; Otimizar imagem com IA …</strong> melhora uma foto selecionada com um serviço de IA. Em <strong>Método</strong>, você escolhe entre duas abordagens:</p>
 <ul>
@@ -471,7 +544,7 @@ a { color: #1f5fae; }
 </ul>
 <h3 id="a-ia-edita-a-imagem"><a name="a-ia-edita-a-imagem"></a>A IA edita a imagem</h3>
 <ol>
-<li>Escolha o <strong>Acesso à IA</strong> e, em <strong>Modelo de imagem</strong>, o modelo do provedor (para OpenAI, por exemplo, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; para Gemini, gemini-2.5-flash-image ou gemini-3-pro-image-preview). Você pode digitar nomes de modelo próprios. Para OpenAI, você também escolhe a qualidade <strong>Alta</strong>, <strong>Médio</strong> ou <strong>Baixa</strong>: mais alta é mais precisa, demora mais e custa mais.</li>
+<li>Escolha o <strong>Acesso à IA</strong> e, em <strong>Modelo de imagem</strong>, o modelo do provedor (para OpenAI, por exemplo, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; para Gemini, gemini-2.5-flash-image ou gemini-3-pro-image-preview). Você pode digitar nomes de modelo próprios. Para OpenAI, você também escolhe a qualidade <strong>Alta</strong>, <strong>Média</strong> ou <strong>Baixa</strong>: mais alta é mais precisa, demora mais e custa mais.</li>
 <li>Em <strong>Objetivo</strong>, escolha a aparência desejada: <strong>Natural e equilibrado</strong>, <strong>Vivo, cores intensas</strong>, <strong>Quente</strong>, <strong>Frio</strong>, <strong>Claro e agradável</strong>, <strong>Atmosférico, mais escuro</strong> ou <strong>Para impressão</strong>.</li>
 <li>Em <strong>Melhorar</strong>, marque as tarefas:<ul>
 <li><strong>Remover dominante de cor, balanço de branco</strong></li>
@@ -536,6 +609,55 @@ a { color: #1f5fae; }
 </ol>
 <h3 id="custos"><a name="custos"></a>Custos</h3>
 <p>A cobrança é feita pelo uso junto ao provedor, não pelo TANGENTA. Para a edição de imagens, o TANGENTA envia a imagem com no máximo 1536 pixels; para as sugestões de controles, uma cópia reduzida.</p>
+<h2 id="dlg-ai-upscale"><a name="dlg-ai-upscale"></a>Aumentar resolução com IA</h2>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-upscale">Aumentar a resolução de imagens para impressão</a>.</p>
+</blockquote>
+<p>Uma foto que aparece grande na impressão precisa de muitos pixels: cerca de 300 dpi no tamanho impresso. Se tiver poucos, ela parece borrada ou pixelada. <strong>Bitmaps &gt; Aumentar resolução com IA …</strong> recalcula a imagem com mais pixels. Nesse processo, uma IA acrescenta detalhes finos que faltam no original; o resultado parece mais nítido do que uma ampliação comum.</p>
+<ul>
+<li>O tamanho na página continua exatamente o mesmo. Apenas os pixels são substituídos; moldura, recorte, rotação e efeitos ficam como estão.</li>
+<li>Tudo é calculado no seu computador. Nenhuma imagem sai do computador e não há custos.</li>
+<li>Um JPEG continua sendo JPEG (alta qualidade), uma imagem com transparência é salva como PNG. Assim, os arquivos mantêm um tamanho razoável.</li>
+</ul>
+<p>Selecione uma imagem e abra a caixa de diálogo. Na perspectiva "Simples", também é possível usar <strong>Aumentar resolução</strong> na barra contextual ou na aba <strong>IA</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Imagem:</strong></td>
+<td>pixels da imagem e o tamanho dela na página em mm</td>
+</tr>
+<tr>
+<td><strong>Resolução:</strong></td>
+<td>a resolução efetiva em dpi nesse tamanho</td>
+</tr>
+<tr>
+<td><strong>Objetivo:</strong></td>
+<td><strong>Para impressão: 300 dpi</strong> (padrão), <strong>Para impressões grandes: 400 dpi</strong>, <strong>Tamanho duplo (2 ×)</strong> ou <strong>Tamanho quádruplo (4 ×)</strong>. Abaixo aparecem os novos pixels, o fator, a nova resolução e o tamanho aproximado do arquivo. Se a imagem já atingir o objetivo, a caixa de diálogo informa "não há nada a fazer". O TANGENTA não amplia mais de oito vezes.</td>
+</tr>
+<tr>
+<td><strong>Qualidade:</strong></td>
+<td><strong>Melhor qualidade (fotos)</strong>: modelo Real-ESRGAN x4plus, para fotos. <strong>Rápido</strong>: modelo Real-ESRGAN General x4v3, cerca de dez vezes mais rápido, um pouco mais suave. Abaixo aparece quanto tempo deve levar, aproximadamente, e se o cálculo é feito pelo processador ou pela placa gráfica.</td>
+</tr>
+<tr>
+<td><strong>Imagens:</strong></td>
+<td><strong>Somente a imagem selecionada</strong> ou <strong>Todas as imagens abaixo de … dpi</strong> no documento. O limite é 300 dpi; a caixa de diálogo informa quantas imagens estão abaixo dele. São contadas todas as páginas, a página mestre e todos os idiomas de um documento multilíngue, cada imagem com o seu tamanho na página.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Visualização:</strong> à esquerda, a caixa de diálogo mostra o centro da imagem na resolução de destino, pixel a pixel: à esquerda sem IA (apenas ampliado), à direita com IA. Assim você vê, antes do cálculo, o que a IA traz.</p>
+<p><strong>Aumentar resolução</strong> inicia o processo. Uma janela de progresso mostra o andamento, com várias imagens, por exemplo, "Aumentando a resolução com IA: imagem 2 de 5 …". Depois de <strong>Cancelar</strong>, todas as imagens ficam como estavam. Todas as imagens processadas juntas formam uma única etapa de desfazer. Em seguida, a barra de status informa quantas imagens foram processadas.</p>
+<p><strong>Qual qualidade?</strong> Se uma placa gráfica dedicada fizer o cálculo (veja <a href="09-ki.html#ai-gpu">Placa gráfica para os modelos de IA</a>), <strong>Melhor qualidade (fotos)</strong> vem pré-selecionada; caso contrário, <strong>Rápido</strong>. No processador, "Melhor qualidade" pode levar facilmente meia hora com uma foto grande; "Rápido" basta para a maioria dos impressos. A estimativa de tempo se baseia em medições feitas no seu computador e fica mais precisa a cada execução.</p>
+<p><strong>Modelos:</strong> a instalação típica traz os dois modelos Real-ESRGAN (licença BSD-3-Clause). Se eles estiverem faltando, a caixa de diálogo mostra <strong>Baixar modelos</strong>: o TANGENTA os baixa uma única vez da internet, verifica-os e os guarda na pasta de modelos. As suas imagens não são transmitidas nesse processo.</p>
+<blockquote>
+<p><strong>Dica:</strong> Quais imagens são pequenas demais também é indicado pela comprovação de <strong>Compartilhar como PDF</strong> (com CMYK e PDF/X: bitmaps abaixo de 150 dpi) e pelo relatório de <a href="12-dateien.html#collect-output">Reunir para saída</a> (imagens abaixo de 200 dpi). Ambos indicam <strong>Bitmaps &gt; Aumentar resolução com IA …</strong> como solução.</p>
+<p><strong>Atenção:</strong> A IA inventa detalhes. Com texto na imagem, rostos e padrões finos, ela pode errar. Verifique o resultado na visualização e com zoom de 100 %.</p>
+</blockquote>
 <h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>Expandir a imagem com IA</h2>
 <p><strong>Bitmaps &gt; Expandir a imagem com IA …</strong> pinta em uma foto uma borda que falta, combinando com a imagem: mais céu, mais prado, a continuação de uma parede. Isso é frequentemente necessário no trabalho de diagramação: uma foto em formato retrato precisa preencher uma moldura em formato paisagem, ou faltam alguns milímetros de sangria na borda da página para a impressão.</p>
 <p>O original é mantido pixel a pixel. Somente nas bordas expandidas ele se funde suavemente com a nova borda em uma faixa estreita. A imagem cresce com a nova borda e permanece no lugar.</p>

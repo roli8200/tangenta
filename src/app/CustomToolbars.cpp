@@ -1,4 +1,5 @@
 #include "CustomToolbars.h"
+#include "Perspective.h"
 #include "Theme.h"
 
 #include <QStyle>
@@ -480,7 +481,8 @@ void CustomToolbars::remove(CustomToolBar* b)
 QList<CustomToolbars::Command> CustomToolbars::commands() const
 {
     QList<Command> out;
-    const QList<QAction*> top = m_window->menuBar()->actions();
+    // Menüs von «Fortgeschritten» (alle Befehle, Index wie gewohnt), auch während «Einfach» die verkürzten zeigt
+    const QList<QAction*> top = perspective::commandMenus(m_window);
     for (int i = 0; i < top.size(); ++i)
         if (top[i]->menu())
             collect(top[i]->menu(), plainText(top[i]->text()), QString::number(i), out);

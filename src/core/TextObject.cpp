@@ -37,6 +37,28 @@ constexpr int kColorStyleProperty = QTextFormat::UserProperty + 8;
 constexpr int kFieldProperty = TextObject::kFieldFormatProperty; // Feld (Seitenzahl …) beim Bearbeiten
 constexpr int kVariableProperty = TextObject::kVariableFormatProperty; // Textvariable beim Bearbeiten (Angabe)
 constexpr double kPtToUnits = 25.4 / 72.0 * TextObject::kUnitsPerMm;
+// Mengentext mit automatischer Höhe: so hoch wird gesetzt, bevor die Höhe des Textes feststeht (mm)
+constexpr double kGrowingFrameHeight = 100000.0;
+
+QFont::Capitalization toQtCaps(CharFormat::Caps caps)
+{
+    switch (caps) {
+    case CharFormat::Caps::Upper: return QFont::AllUppercase;
+    case CharFormat::Caps::Lower: return QFont::AllLowercase;
+    case CharFormat::Caps::SmallCaps: return QFont::SmallCaps;
+    default: return QFont::MixedCase;
+    }
+}
+
+CharFormat::Caps fromQtCaps(QFont::Capitalization caps)
+{
+    switch (caps) {
+    case QFont::AllUppercase: return CharFormat::Caps::Upper;
+    case QFont::AllLowercase: return CharFormat::Caps::Lower;
+    case QFont::SmallCaps: return CharFormat::Caps::SmallCaps;
+    default: return CharFormat::Caps::Normal;
+    }
+}
 
 int pixelSize(double sizePt)
 {
@@ -110,6 +132,8 @@ QTextCharFormat toQtImpl(const CharFormat& f)
     font.setVariableAxis(QFont::Tag("wght"), float(weight));
     font.setItalic(f.italic || family.italic);
     font.setUnderline(f.underline);
+    font.setStrikeOut(f.strikeout);
+    font.setCapitalization(toQtCaps(f.caps));
     font.setHintingPreference(QFont::PreferNoHinting);
     font.setKerning(true);
     if (f.tracking != 0.0)
@@ -124,6 +148,10 @@ QTextCharFormat toQtImpl(const CharFormat& f)
         cf.setForeground(f.color->toQColor());
     if (!f.colorStyle.isEmpty())
         cf.setProperty(kColorStyleProperty, f.colorStyle + QLatin1Char('|') + (f.color ? f.color->toHex() : QString()));
+    if (!f.hyperlink.isEmpty()) {
+        cf.setAnchor(true);
+        cf.setAnchorHref(f.hyperlink);
+    }
     return cf;
 }
 
@@ -138,6 +166,8 @@ CharFormat fromQtImpl(const QTextCharFormat& cf)
     f.bold = font.bold();
     f.italic = font.italic();
     f.underline = cf.fontUnderline();
+    f.strikeout = cf.fontStrikeOut();
+    f.caps = fromQtCaps(cf.fontCapitalization());
     if (cf.hasProperty(QTextFormat::ForegroundBrush) && cf.foreground().style() != Qt::NoBrush)
         f.color = Color::fromQColor(cf.foreground().color());
     f.tracking = cf.doubleProperty(kTrackingProperty);
@@ -148,6 +178,8 @@ CharFormat fromQtImpl(const QTextCharFormat& cf)
         if (hex == (f.color ? f.color->toHex() : QString()))
             f.colorStyle = link.section(QLatin1Char('|'), 0, -2);
     }
+    if (cf.isAnchor())
+        f.hyperlink = cf.anchorHref();
     return f;
 }
 
@@ -192,6 +224,8 @@ QTextBlockFormat blockFormat(const TextParagraph& p)
     bf.setTabPositions(tabs);
     if (p.bullet)
         bf.setProperty(TextObject::kBulletProperty, true);
+    if (p.numbered)
+        bf.setProperty(TextObject::kNumberedProperty, true);
     if (p.dropCap > 0)
         bf.setProperty(TextObject::kDropCapProperty, p.dropCap);
     if (p.keepFirst > 1)
@@ -247,6 +281,12 @@ QJsonObject formatToJson(const CharFormat& f)
         o[QStringLiteral("italic")] = true;
     if (f.underline)
         o[QStringLiteral("underline")] = true;
+    if (f.strikeout)
+        o[QStringLiteral("strikeout")] = true;
+    if (f.caps != CharFormat::Caps::Normal)
+        o[QStringLiteral("caps")] = f.caps == CharFormat::Caps::Upper   ? QStringLiteral("upper")
+                                    : f.caps == CharFormat::Caps::Lower ? QStringLiteral("lower")
+                                                                        : QStringLiteral("smallcaps");
     if (f.color)
         o[QStringLiteral("color")] = f.color->toHex();
     if (f.tracking != 0.0)
@@ -255,6 +295,8 @@ QJsonObject formatToJson(const CharFormat& f)
         o[QStringLiteral("charStyle")] = f.style;
     if (!f.colorStyle.isEmpty())
         o[QStringLiteral("colorStyle")] = f.colorStyle;
+    if (!f.hyperlink.isEmpty())
+        o[QStringLiteral("hyperlink")] = f.hyperlink;
     return o;
 }
 
@@ -266,11 +308,20 @@ CharFormat formatFromJson(const QJsonObject& o)
     f.bold = o.value(QStringLiteral("bold")).toBool();
     f.italic = o.value(QStringLiteral("italic")).toBool();
     f.underline = o.value(QStringLiteral("underline")).toBool();
+    f.strikeout = o.value(QStringLiteral("strikeout")).toBool();
+    {
+        const QString caps = o.value(QStringLiteral("caps")).toString();
+        f.caps = caps == QLatin1String("upper")       ? CharFormat::Caps::Upper
+                 : caps == QLatin1String("lower")     ? CharFormat::Caps::Lower
+                 : caps == QLatin1String("smallcaps") ? CharFormat::Caps::SmallCaps
+                                                      : CharFormat::Caps::Normal;
+    }
     if (o.contains(QStringLiteral("color")))
         f.color = Color::fromHex(o.value(QStringLiteral("color")).toString());
     f.tracking = o.value(QStringLiteral("tracking")).toDouble();
     f.style = o.value(QStringLiteral("charStyle")).toString();
     f.colorStyle = o.value(QStringLiteral("colorStyle")).toString();
+    f.hyperlink = o.value(QStringLiteral("hyperlink")).toString();
     return f;
 }
 
@@ -283,6 +334,7 @@ TextParagraph TextObject::paragraphFormat(const QTextBlockFormat& bf)
     for (const QTextOption::Tab& t : bf.tabPositions())
         p.tabs << t.position / kUnitsPerMm;
     p.bullet = bf.property(kBulletProperty).toBool();
+    p.numbered = bf.property(kNumberedProperty).toBool();
     p.dropCap = bf.property(kDropCapProperty).toInt();
     readBlockFormat(bf, p);
     return p;
@@ -322,6 +374,28 @@ void TextObject::setFrameSize(const QSizeF& size)
 {
     m_frame = size;
     invalidate();
+}
+
+void TextObject::setAutoHeight(bool on)
+{
+    if (m_autoHeight == on)
+        return;
+    if (!on && growsWithText())
+        m_frame.setHeight(frameSize().height()); // fester Rahmen in der Höhe, die der Text gerade hat
+    m_autoHeight = on;
+    invalidate();
+}
+
+bool TextObject::growsWithText() const
+{
+    return m_kind == Kind::Paragraph && m_autoHeight && !m_chain && m_next == 0 && m_columns == 1;
+}
+
+QSizeF TextObject::frameSize() const
+{
+    if (growsWithText())
+        return QSizeF(m_frame.width(), cache().autoHeight);
+    return m_frame;
 }
 
 void TextObject::setParagraphs(const QList<TextParagraph>& paragraphs)
@@ -559,6 +633,7 @@ void TextObject::setFromDocument(const QTextDocument& doc)
         for (const QTextOption::Tab& t : bf.tabPositions())
             p.tabs << t.position / kUnitsPerMm;
         p.bullet = bf.property(kBulletProperty).toBool();
+        p.numbered = bf.property(kNumberedProperty).toBool();
         p.dropCap = bf.property(kDropCapProperty).toInt();
         readBlockFormat(bf, p);
         if (!p.anchor.isEmpty()) {
@@ -778,8 +853,9 @@ std::shared_ptr<const TextObject::Cache> TextObject::buildCache() const
         auto c = std::make_shared<Cache>();
         const std::unique_ptr<QTextDocument> doc = toDocument(true);
         QList<QSizeF> frames;
+        const bool grows = growsWithText();
         if (m_kind == Kind::Paragraph)
-            frames << m_frame << m_followerSizes;
+            frames << (grows ? QSizeF(m_frame.width(), kGrowingFrameHeight) : m_frame) << m_followerSizes;
         // Fussnoten (Mengentext): Nummern im Text finden, je Rahmen unten Platz für ihre Texte lassen und neu setzen,
         // bis die Verteilung stabil ist
         struct Note {
@@ -841,11 +917,14 @@ std::shared_ptr<const TextObject::Cache> TextObject::buildCache() const
             reserved = needed;
         }
         const TextFlow& flow = *flowPtr;
+        // Automatische Höhe: so hoch wie der gesetzte Text, die Fussnoten darunter
+        if (grows)
+            c->autoHeight = flow.extent().height() + (reserved.empty() ? 0.0 : reserved.front());
         for (int i = 0; i < flow.frameCount(); ++i) {
             FrameContent f;
             f.pieces = flow.pieces(i);
             if (std::size_t(i) < noteFlows.size() && noteFlows[std::size_t(i)] && reserved[std::size_t(i)] > 0.0) {
-                const double top = frames[i].height() - reserved[std::size_t(i)];
+                const double top = (grows && i == 0 ? c->autoHeight : frames[i].height()) - reserved[std::size_t(i)];
                 Piece rule;
                 rule.path.addRect(QRectF(0.0, top + 1.0, std::min(30.0, frames[i].width() * 0.3), 0.2));
                 rule.extras = rule.path;
@@ -918,7 +997,7 @@ QList<QList<TextParagraph>> TextObject::paragraphsByFrame() const
 {
     // Bereiche aus dem Satz mit Trennstellen, die weichen Trennstriche danach wieder entfernen
     const std::unique_ptr<QTextDocument> doc = toDocument(true);
-    QList<QSizeF> frames{m_frame};
+    QList<QSizeF> frames{frameSize()};
     frames << m_followerSizes;
     const TextFlow flow(*doc, frames, true, flowGrids(), flowOptions());
     QList<QList<TextParagraph>> result;
@@ -1012,7 +1091,7 @@ void TextObject::linkChains(std::vector<const TextObject*> texts)
 QRectF TextObject::frameRect() const
 {
     if (m_kind == Kind::Paragraph)
-        return QRectF(QPointF(0, 0), m_frame);
+        return QRectF(QPointF(0, 0), frameSize());
     return cache().extent;
 }
 
@@ -1133,7 +1212,7 @@ QList<QLineF> TextObject::baselines() const
     const std::unique_ptr<QTextDocument> doc = toDocument(true);
     QList<QSizeF> frames;
     if (m_kind == Kind::Paragraph)
-        frames << m_frame << m_followerSizes;
+        frames << frameSize() << m_followerSizes;
     const TextFlow flow(*doc, frames, m_kind == Kind::Paragraph, flowGrids(), flowOptions());
     const double width = frameRect().width();
     for (int pos = 0, n = 0; n < 1000; ++n) {
@@ -1170,11 +1249,22 @@ void TextObject::applyTransform(const QTransform& m)
     // Text an Pfad folgt nur dem Pfad
     if (m_pathId != 0)
         return;
+    const bool grows = growsWithText();
+    if (grows)
+        m_frame.setHeight(frameSize().height()); // die Höhe, die der Text jetzt hat (Strecken in der Höhe)
     DrawObject::applyTransform(m);
     if (m_kind == Kind::Paragraph) {
+        // Automatische Höhe: nur in der Höhe gestreckt (Griff oben oder unten) = fester Rahmen in der neuen Höhe;
+        // Breite (Seitengriffe) und gleichmässiges Skalieren behalten sie
+        const QTransform t = transform();
+        const double lx = std::hypot(t.m11(), t.m12());
+        const double ly = std::hypot(t.m21(), t.m22());
+        const bool sheared = std::abs(t.m11() * t.m21() + t.m12() * t.m22()) > 1e-9 * lx * ly;
         const QSizeF before = m_frame;
         absorbScale(m_frame);
-        if (before != m_frame)
+        if (grows && !sheared && std::abs(ly - 1.0) > 1e-6 && std::abs(ly - lx) > 1e-6)
+            m_autoHeight = false;
+        if (before != m_frame || grows)
             invalidate();
     }
 }
@@ -1184,8 +1274,11 @@ void TextObject::writeProperties(QJsonObject& out) const
     DrawObject::writeProperties(out);
     out[QStringLiteral("kind")] = m_kind == Kind::Paragraph ? QStringLiteral("paragraph") : QStringLiteral("artistic");
     if (m_kind == Kind::Paragraph) {
+        // Automatische Höhe: die gesetzte Höhe (ältere Versionen lesen einen festen Rahmen in dieser Grösse)
         out[QStringLiteral("width")] = m_frame.width();
-        out[QStringLiteral("height")] = m_frame.height();
+        out[QStringLiteral("height")] = growsWithText() ? frameSize().height() : m_frame.height();
+        if (m_autoHeight)
+            out[QStringLiteral("autoHeight")] = true;
         if (m_hyphenate)
             out[QStringLiteral("hyphenate")] = true;
         if (!m_generator.isEmpty())
@@ -1212,6 +1305,8 @@ void TextObject::writeProperties(QJsonObject& out) const
         }
         if (p.bullet)
             po[QStringLiteral("bullet")] = true;
+        if (p.numbered)
+            po[QStringLiteral("numbered")] = true;
         if (p.dropCap > 0)
             po[QStringLiteral("dropCap")] = p.dropCap;
         if (p.lineSpacing != 100.0)
@@ -1252,6 +1347,8 @@ void TextObject::writeProperties(QJsonObject& out) const
         paragraphs << po;
     }
     out[QStringLiteral("paragraphs")] = paragraphs;
+    if (!m_sampleText.isEmpty())
+        out[QStringLiteral("sampleText")] = m_sampleText;
     if (m_pathId != 0) {
         out[QStringLiteral("onPath")] = QString::number(m_pathId);
         out[QStringLiteral("pathOffset")] = m_pathOffset;
@@ -1267,12 +1364,14 @@ void TextObject::readProperties(const QJsonObject& in)
     m_kind = in.value(QStringLiteral("kind")).toString() == QLatin1String("paragraph") ? Kind::Paragraph : Kind::Artistic;
     m_frame = QSizeF(in.value(QStringLiteral("width")).toDouble(), in.value(QStringLiteral("height")).toDouble());
     m_hyphenate = in.value(QStringLiteral("hyphenate")).toBool();
+    m_autoHeight = m_kind == Kind::Paragraph && in.value(QStringLiteral("autoHeight")).toBool();
     m_generator = in.value(QStringLiteral("generator")).toObject();
     m_followGrid = in.value(QStringLiteral("baselineGrid")).toBool(true);
     m_columns = std::clamp(in.value(QStringLiteral("columns")).toInt(1), 1, 20);
     m_gutter = in.value(QStringLiteral("gutter")).toDouble(5.0);
     m_next = in.value(QStringLiteral("next")).toString().toULongLong();
     m_pathId = in.value(QStringLiteral("onPath")).toString().toULongLong();
+    m_sampleText = in.value(QStringLiteral("sampleText")).toString();
     m_pathOffset = in.value(QStringLiteral("pathOffset")).toDouble();
     m_pathDistance = in.value(QStringLiteral("pathDistance")).toDouble();
     m_pathFlip = in.value(QStringLiteral("pathFlip")).toBool();
@@ -1289,6 +1388,7 @@ void TextObject::readProperties(const QJsonObject& in)
         for (const QJsonValue& t : po.value(QStringLiteral("tabs")).toArray())
             p.tabs << t.toDouble();
         p.bullet = po.value(QStringLiteral("bullet")).toBool();
+        p.numbered = po.value(QStringLiteral("numbered")).toBool();
         p.dropCap = std::clamp(po.value(QStringLiteral("dropCap")).toInt(), 0, 10);
         p.lineSpacing = std::clamp(po.value(QStringLiteral("lineSpacing")).toDouble(100.0), 10.0, 1000.0);
         p.spaceBefore = po.value(QStringLiteral("spaceBefore")).toDouble();

@@ -191,6 +191,8 @@ void DrawObject::writeProperties(QJsonObject& out) const
         out[QStringLiteral("blend")] = blending::id(m_blendMode);
     if (m_locked)
         out[QStringLiteral("locked")] = true;
+    if (m_hidden)
+        out[QStringLiteral("hidden")] = true;
     if (!m_pathEffects.isEmpty())
         out[QStringLiteral("pathEffects")] = patheffects::toJson(m_pathEffects);
     if (m_effectSource != InvalidNodeId)
@@ -201,6 +203,10 @@ void DrawObject::writeProperties(QJsonObject& out) const
         out[QStringLiteral("fillColorStyle")] = m_fillColorStyle;
     if (!m_strokeColorStyle.isEmpty())
         out[QStringLiteral("strokeColorStyle")] = m_strokeColorStyle;
+    if (!m_hyperlink.isEmpty())
+        out[QStringLiteral("hyperlink")] = m_hyperlink;
+    if (!m_altText.isEmpty())
+        out[QStringLiteral("altText")] = m_altText;
     if (m_textWrap != TextWrap::None) {
         out[QStringLiteral("textWrap")] = m_textWrap == TextWrap::Box ? QStringLiteral("box") : QStringLiteral("contour");
         out[QStringLiteral("textWrapOffset")] = m_textWrapOffset;
@@ -249,11 +255,14 @@ void DrawObject::readProperties(const QJsonObject& in)
                                                                   : Ramp();
     m_blendMode = blending::fromId(in.value(QStringLiteral("blend")).toString()).value_or(BlendMode::Normal);
     m_locked = in.value(QStringLiteral("locked")).toBool(false);
+    m_hidden = in.value(QStringLiteral("hidden")).toBool(false);
     m_objectStyle = in.value(QStringLiteral("objectStyle")).toString();
     m_pathEffects = patheffects::fromJson(in.value(QStringLiteral("pathEffects")).toArray());
     m_effectSource = in.value(QStringLiteral("effectSource")).toString().toULongLong();
     m_fillColorStyle = in.value(QStringLiteral("fillColorStyle")).toString();
     m_strokeColorStyle = in.value(QStringLiteral("strokeColorStyle")).toString();
+    m_hyperlink = in.value(QStringLiteral("hyperlink")).toString();
+    m_altText = in.value(QStringLiteral("altText")).toString();
     {
         const QString wrap = in.value(QStringLiteral("textWrap")).toString();
         m_textWrap = wrap == QLatin1String("box") ? TextWrap::Box : wrap == QLatin1String("contour") ? TextWrap::Contour : TextWrap::None;

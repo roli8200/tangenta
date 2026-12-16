@@ -40,6 +40,10 @@ Establezca otro nivel en **Ver > Tamaño de la interfaz** (70% a 200%) o elija �
 
 **Ayuda > Buscar nueva versión …** consulta en GitHub la versión más reciente. Si la opción «Buscar nuevas versiones al iniciar» de **Herramientas > Opciones > Espacio de trabajo > General** está activada, TANGENTA lo comprueba cada vez que se inicia. Solo se consulta la lista pública de versiones, sin ninguna información sobre usted. **Ayuda > Acerca de TANGENTA …** muestra la versión instalada.
 
+### ¿Cómo cambio más adelante las fuentes, las plantillas o los modelos de IA? (Windows)
+
+Abra **Configuración > Aplicaciones > TANGENTA > Modificar** y elija **Cambiar** en el instalador. Las pestañas **Modelos IA**, **Fuentes** y **Plantillas** muestran lo que está instalado; marque o desmarque las casillas y haga clic en **Aplicar**. Si el instalador no guardó ninguna copia de sí mismo, pide el instalador de la versión instalada o lo descarga. Consulte [Cambiar, reparar o quitar más adelante](01-erste-schritte.md#setup-maintenance).
+
 ## IA
 
 ### El campo de acceso a IA aparece atenuado
@@ -95,6 +99,10 @@ La primera vez que utiliza el recorte local, TANGENTA descarga además una vez e
 
 Para los archivos EPS, PS y AI antiguos, TANGENTA utiliza el programa Ghostscript. Está incluido en los paquetes para Windows. En Linux y macOS, instale Ghostscript usted mismo, por ejemplo con `sudo apt install ghostscript` o mediante Homebrew. Si TANGENTA indica «No se pudo iniciar Ghostscript.», falta o no está en la ruta de búsqueda.
 
+### Quitar el fondo o aumentar la resolución tarda mucho
+
+Estos modelos de IA calculan en su equipo. En una tarjeta gráfica son muchas veces más rápidos que en el procesador. Compruebe en **Herramientas > Opciones > Global > IA** el campo **Tarjeta gráfica para los modelos de IA:**; **Automático** usa la tarjeta dedicada con más memoria (consulte [Tarjeta gráfica para los modelos de IA](09-ki.md#ai-gpu)). Si la barra de estado indica que un modelo sigue calculando en el procesador, la memoria de la tarjeta no basta para ese modelo. En **Aumentar resolución con IA**, sin tarjeta gráfica elija **Rápido**: es unas diez veces más rápido que **Máxima calidad (fotos)**.
+
 ### Una captura de pantalla pegada es más pequeña de lo esperado
 
 TANGENTA reduce al tamaño de la página las imágenes grandes del portapapeles al pegarlas. Escale después la imagen al tamaño que desee. Consulte [Portapapeles](02-oberflaeche.md#clipboard).
@@ -106,6 +114,10 @@ TANGENTA reduce al tamaño de la página las imágenes grandes del portapapeles 
 Estas teclas solo funcionan cuando el área de dibujo tiene el foco. Si el cursor está en un campo de la barra de propiedades o de una ventana acoplable, la tecla pertenece a ese campo. Haga clic una vez en el área de dibujo y vuelva a intentarlo.
 
 Mientras escribe texto, las teclas también pertenecen a la herramienta Texto. Cambie primero a la herramienta Selección.
+
+### Faltan menús, herramientas y ventanas acoplables
+
+Probablemente está trabajando en la perspectiva «Sencillo». Solo muestra menús cortos, la barra lateral y la barra contextual. Haga clic en el botón **Sencillo**, arriba a la derecha junto a los menús, y elija **Avanzado**, o haga clic en un menú en **Todos los comandos: cambiar a «Avanzado»**. Su documento no cambia. Por cierto, los atajos de teclado funcionan en ambas perspectivas. Consulte [Trabajar de forma sencilla](21-einfach.md#simple-perspectives).
 
 ### Ha desaparecido una ventana acoplable
 

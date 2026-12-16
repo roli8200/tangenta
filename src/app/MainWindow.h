@@ -3,11 +3,13 @@
 #include "Editor.h"
 
 #include "PdfSettings.h"
+#include "Perspective.h"
 #include "Project.h"
 
 #include <optional>
 
 #include <QHash>
+#include <QJsonObject>
 #include <QMainWindow>
 #include <QPointer>
 #include <QStringList>
@@ -51,6 +53,7 @@ class Scope;
 class DocumentWindow;
 class StartPanel;
 class PagesDocker;
+class SimpleImageTools;
 class Ruler;
 class RulerCorner;
 class StyleIndicator;
@@ -83,6 +86,9 @@ public:
     bool isDocumentless() const { return m_documentless; }
     // Hilfe > Nach neuer Version suchen (manual) bzw. beim Start (still, nur bei neuer Version)
     void checkForUpdates(bool manual);
+    // Beim Start (main.cpp): ohne Wahl beim Installieren einmal fragen «Automatisch nach neuen Versionen suchen?»
+    // (nicht über einem anderen Dialog, sonst später), dann suchen, wenn eingeschaltet (UpdateCheck.h)
+    void startupUpdateCheck();
     // Hilfe (F1): Kennung der Stelle, die zum Fenster mit dem Fokus passt (Dialog, Andockfenster, Werkzeug)
     QString helpTopic() const;
     void showHelp(const QString& topic);
@@ -97,7 +103,9 @@ public:
     static QString optionPageHelpTopic(const QString& translatedPath);
     // Neues Dokument mit Seitengrösse/Seitenzahl (Dialog "Neues Dokument erstellen" je nach Option)
     // multiPageView: Mehrseitenansicht (Dialog "Neues Dokument")
-    void createDocument(const QSizeF& pageSize, int pages, bool multiPageView = false, bool bookView = false);
+    // docOptions: Dokumentoptionen der Masterseite von Anfang an, ohne Rückgängig-Schritt (Startseite: Pixel als Einheit)
+    void createDocument(const QSizeF& pageSize, int pages, bool multiPageView = false, bool bookView = false,
+                        const QJsonObject& docOptions = {});
     // Bitmaps > Bild mit KI erweitern …
     void expandImageWithAi();
     // Bitmaps > Auflösung mit KI erhöhen … (QAction «bitmapUpscale»)
@@ -138,6 +146,39 @@ public:
     bool confirmCiBeforeExport();
     CiNoticeBar* ciNoticeBar() const { return m_ciNotice; }
     ProjectDocker* projectDocker() const { return m_projectDocker; }
+
+    // --- Perspektiven «Einfach» / «Fortgeschritten» (ROKA 14.12.2026, Perspective.h) -----------------------------
+    PerspectiveManager* perspectives() const { return m_perspectives; }
+    // Anlegen oder Öffnen durch den Benutzer (Datei › Neu/Öffnen, zuletzt geöffnete, Startseite, Ablegen): fn ausführen;
+    // kam dabei ein Dokument dazu, nach der Perspektive fragen. name leer = Name des neuen Dokuments.
+    void withPerspectiveQuestion(const std::function<void()>& fn, const QString& name = QString());
+    // «Wie möchten Sie an «<Name>» arbeiten?», wenn eingeschaltet (perspective::askEnabled() und die Option)
+    void askPerspective(const QString& name = QString());
+    // --- «Einfach»: Bild und KI (Stufe B4, SimpleImageTools.h) ------------------------------------------------------
+    // Die einfachen Bild- und KI-Werkzeuge (für SimpleImageBar und SimpleKiPanel), beim ersten Aufruf angelegt
+    SimpleImageTools* simpleImageTools();
+
+    // --- «Einfach», Etappe B2 (MainWindowSimple.cpp): obere Leiste, Kontextleiste, Seitenstreifen, Herunterladen,
+    // Grösse ändern ---------------------------------------------------------------------------------------------------
+    class SimpleTopBar* simpleTopBar() const { return m_simpleTopBar; }
+    class SimplePageStrip* simplePageStrip() const { return m_simplePageStrip; }
+    // Eigenschaftsleiste (in «Einfach» die kurze Stufe, PropertyBar::setCompact)
+    class PropertyBar* propertyBar() const;
+    // «Startseite» der oberen Leiste: Startseite über den offenen Dokumenten zeigen bzw. zurück zum Dokument
+    void showStartPage(bool show);
+    bool isStartPageShown() const { return m_startOverlay; }
+    // «Herunterladen»: Aufklapper unter dem Knopf (Zweck, Seiten), danach Datei wählen und schreiben
+    void showDownloadPanel();
+    // Ohne Aufklapper: purpose = download::Purpose, path leer = Dateidialog; liefert die geschriebenen Dateien.
+    // error gesetzt = keine Meldung im Fenster (Tests), sonst Meldung bei Fehlern
+    QStringList downloadFor(int purpose, const QList<int>& pages, const QString& path = QString(), QString* error = nullptr);
+    // «Grösse ändern …»: Dialog; resizeDocumentTo ohne Dialog (copy = neues Dokument im Format, sonst dieses ändern)
+    void resizeDocument();
+    bool resizeDocumentTo(const QSizeF& size, bool copy, const QString& formatName = QString());
+    // Seitenleiste von «Einfach» (Etappe B1, SimpleSidebar.h; Etappe C setzt dort das KI-Register ein)
+    class SimpleSidebar* simpleSidebar() const { return m_simpleSidebar; }
+    // Hinweise beim ersten Arbeiten in «Einfach» (SimpleHints.h)
+    class SimpleHints* simpleHints() const { return m_simpleHints; }
 
 protected:
     void closeEvent(QCloseEvent* e) override;
@@ -220,6 +261,16 @@ private:
     void openQrBillOptions(QWidget* parent);
     // Doppelklick auf QR-Code oder QR-Rechnung
     void editObject(NodeId id);
+public:
+    // Diagramme (ROKA 15.12.2026): eine Art mit Beispieldaten in die Mitte der sichtbaren Seite (ausgewählt, ein
+    // Rückgängig-Schritt), «Diagramm …» mit Auswahl der Art und den Daten, «Diagrammdaten bearbeiten …»
+    NodeId insertChart(int kind);
+    void insertChartDialog();
+    void editChart(NodeId id);
+    // Mitte des sichtbaren Teils der aktuellen Seite
+    QPointF visiblePageCenter() const;
+private:
+    QPointF chartCenter(const QSizeF& size) const;
     void blendAlongPath();
     class AlignDialog* m_alignDialog = nullptr;
     class TransformDocker* m_transformDocker = nullptr;
@@ -336,8 +387,25 @@ private:
     void deleteSelectionOrGuide();
     void showGuideContextMenu(int index, const QPoint& globalPos);
     void showBaselineContextMenu(int index, const QPoint& globalPos);
-    // Kontextmenü auf Objekten
+    // Kontextmenü auf Objekten (in «Einfach» das kurze, sonst das volle)
     void showObjectContextMenu(const QPoint& globalPos);
+    // Volles Kontextmenü wie in «Fortgeschritten»
+    void showAdvancedContextMenu(const QPoint& globalPos);
+public:
+    // Kontextmenü von «Einfach» (ROKA 15.12.2026, MainWindowSimpleMenu.cpp): nur was Einsteiger brauchen (Kopieren,
+    // Einfügen, Duplizieren, Löschen, Format übertragen, An Seite ausrichten ›, Ebene ›, Sperren, Gruppieren);
+    // «Alle Befehle …» öffnet danach das volle Menü. fill: Menü nur füllen, nicht zeigen (Tests); zurück kommt die
+    // Aktion für «Alle Befehle …»
+    QAction* fillSimpleContextMenu(QMenu& menu, const QPoint& globalPos);
+private:
+    void showSimpleContextMenu(const QPoint& globalPos);
+    // Links und Alternativtext (MainWindowLinks.cpp, ROKA 15.12.2026): «Link …» (Strg+H, auch beim
+    // Schreiben) und «Alternativtext …» im Menü Bearbeiten, Kontextmenü und Kontextmenü des Textwerkzeugs
+    void createLinkActions(QMenu* edit);
+    void editHyperlink();
+    void editAltText();
+    QAction* m_hyperlink = nullptr;
+    QAction* m_altText = nullptr;
     // Oberflächengrösse geändert: Neustart anbieten
     // Fragt nach einem Neustart; leer = Text für die Oberflächengrösse
     void offerRestart(const QString& title = QString(), const QString& question = QString());
@@ -465,6 +533,52 @@ private:
     QList<QAction*> m_outlineActions;
     QFileSystemWatcher* m_linkWatcher = nullptr;
     QFileSystemWatcher* m_placedWatcher = nullptr;
+    // Perspektiven: Wechsel, Lage je Perspektive, verkürzte Menüs; gezählte neue/geöffnete Dokumente (Frage)
+    PerspectiveManager* m_perspectives = nullptr;
+    quint64 m_documentsShown = 0;
+    bool m_perspectiveQuestion = false;
+    // Leisten nach den Optionen (Arbeitsbereich › Anpassung › Anwendung); in «Einfach» und eigenen Perspektiven gilt
+    // deren gespeicherte Lage
+    void applyBarOptions();
+    // «Einfach»: Bild und KI (Stufe B4) – benutzt die Bildbefehle dieses Fensters
+    friend class SimpleImageTools;
+    SimpleImageTools* m_simpleImageTools = nullptr;
+    // Bitmaps › Bild geraderichten … (tenths: Startwinkel in Zehntelgrad)
+    void straightenImage(int tenths = 0);
+    // «Einfach», Etappe B2 (MainWindowSimple.cpp)
+    void setupSimpleBars();
+    void fillSimpleMoreMenu(QMenu* menu, const QString& kind);
+    class SimpleTopBar* m_simpleTopBar = nullptr;
+    class SimplePageStrip* m_simplePageStrip = nullptr;
+    QDockWidget* m_simplePageDock = nullptr;
+    bool m_startOverlay = false; // Startseite über offenen Dokumenten («Startseite» in «Einfach»)
+    QWidget* m_pageNavigator = nullptr; // Seiten unter der Zeichenfläche; in «Einfach» ersetzt sie der Seitenstreifen
+    // «Einfach»: Seitenleiste (MainWindowSimple.cpp)
+    class SimpleSidebar* m_simpleSidebar = nullptr;
+    void createSimpleSidebar();
+    class SimpleHints* m_simpleHints = nullptr;
+    void setupSimpleHints();
+    // Für Umsteiger «Adobe® Illustrator®» und «Adobe® InDesign®»: Anordnung ab Werk und Kürzel (MainWindowSwitchers.cpp)
+    void setupSwitcherPerspectives();
+
+    // --- Lücken zum Online-Gestaltungsprogramm, Teil C (ROKA 15.12.2026) --------------------------------------------
+public:
+    // Befehlssuche (MainWindowCommandSearch.cpp): Hilfe › Befehlssuche … (Strg+F), in «Einfach» auch «/» und «Suchen»
+    // in der oberen Leiste; query: gleich danach suchen
+    class CommandSearchPopup* showCommandSearch(const QString& query = QString());
+    // Warum ein grauer Befehl gerade nicht geht (Eigenschaft «disabledReason» oder aus Dokument und Auswahl)
+    QString commandDisabledReason(const QAction* action) const;
+    // Vor dem Druck prüfen (MainWindowPrintCheck.cpp): Liste mit «Gehe zu» und «Beheben»; pages leer = alle Seiten
+    void showPrintCheck(const QList<int>& pages = {});
+    // Vor «PDF für die Druckerei»: bei Problemen die Liste zeigen; true = herunterladen
+    bool checkBeforePrint(const QList<int>& pages);
+    // «Spalten und Ränder …» (Hilfslinien in «Einfach»)
+    void showColumnGuides();
+
+private:
+    void createSearchAndCheck();
+    QStringList commandSuggestions() const;
+    bool m_printChecked = false; // eben geprüft («PDF für die Druckerei herunterladen …» aus der Liste)
 };
 
 } // namespace vek

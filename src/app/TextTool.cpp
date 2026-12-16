@@ -3,6 +3,7 @@
 #include "Canvas.h"
 #include "TableTool.h"
 
+#include "Hyperlink.h"
 #include "Options.h"
 #include "Serialization.h"
 
@@ -51,6 +52,27 @@ void plainAfterField(QTextCursor& cursor)
         cf.clearProperty(TextObject::kVariableFormatProperty);
         cursor.setCharFormat(cf);
     }
+    // Am Ende eines Links weitertippen (wie in der Textverarbeitung): der neue Text gehört nicht mehr zum Link
+    if (cf.isAnchor() && !cursor.hasSelection()) {
+        QTextCursor next(cursor);
+        next.clearSelection();
+        // Am Absatzanfang liefert charFormat() das Zeichen danach: davor getippt gehört nie zum Link
+        const bool inside = !cursor.atBlockStart() && next.movePosition(QTextCursor::Right) && next.charFormat().isAnchor()
+                            && next.charFormat().anchorHref() == cf.anchorHref();
+        if (!inside) {
+            // Unterstreichung, die nur zum Link gehört (Dialog «Link»), endet mit ihm; durchgehend unterstrichener Text bleibt es
+            QTextCursor start(cursor);
+            start.clearSelection();
+            while (!start.atBlockStart() && start.charFormat().isAnchor() && start.charFormat().anchorHref() == cf.anchorHref())
+                start.movePosition(QTextCursor::Left);
+            const bool underlinedBefore = !start.atBlockStart() && start.charFormat().fontUnderline();
+            cf.setAnchor(false);
+            cf.clearProperty(QTextFormat::AnchorHref);
+            if (!underlinedBefore)
+                cf.setFontUnderline(false);
+            cursor.setCharFormat(cf);
+        }
+    }
 }
 } // namespace
 
@@ -77,13 +99,17 @@ const TextFlow& TextTool::flow() const
         QList<QSizeF> sizes;
         QList<QList<double>> grids;
         QList<TextFlow::FrameOptions> options;
+        // Textfeld mit automatischer Höhe (ein Rahmen): erst hoch setzen, dann wird der Rahmen so hoch wie der Text
+        const bool grows = m_frames.size() == 1 && m_frames.first().autoHeight;
         for (const TextFrameGeometry& f : m_frames) {
-            sizes << f.size;
+            sizes << (grows ? QSizeF(f.size.width(), 100000.0) : f.size);
             grids << (m_proto->followsBaselineGrid() ? f.grid : QList<double>());
             options << f.options;
         }
         const bool paragraph = m_proto->kind() == TextObject::Kind::Paragraph;
         m_flow = std::make_unique<TextFlow>(*m_doc, paragraph ? sizes : QList<QSizeF>(), paragraph, grids, options);
+        if (grows && paragraph)
+            m_frames[0].size.setHeight(m_flow->extent().height());
         if (!paragraph && !m_frames.isEmpty()) {
             // Grafiktext zentriert/rechtsbündig wächst nach beiden Seiten bzw. nach links
             const QRectF extent = m_flow->extent();
@@ -178,6 +204,7 @@ void TextTool::stopEditing()
     m_anchorExtent.reset();
     m_anchorShift = 0.0;
     m_target = 0;
+    m_makeGrowing = false;
     m_canvas.setHiddenObjects({});
     changed();
 }
@@ -201,7 +228,12 @@ void TextTool::beginEditing(NodeId id, std::optional<QPointF> at)
         return;
     copy.release();
     m_selectAfter = id;
-    startEditing(std::unique_ptr<TextObject>(text), headId, m_canvas.textChainGeometry(headId));
+    QList<TextFrameGeometry> frames = m_canvas.textChainGeometry(headId);
+    m_makeGrowing = m_canvas.beginnerHandles() && text->kind() == TextObject::Kind::Paragraph && !text->autoHeight()
+                    && frames.size() == 1 && text->nextFrame() == 0 && text->columns() == 1;
+    if (m_makeGrowing)
+        frames[0].autoHeight = true;
+    startEditing(std::unique_ptr<TextObject>(text), headId, frames);
     if (at) {
         m_cursor.setPosition(positionAt(*at));
         changed();
@@ -223,7 +255,9 @@ void TextTool::finishEditing()
     const NodeId target = m_target;
     const NodeId select = m_selectAfter ? m_selectAfter : target;
     const bool chained = m_frames.size() > 1;
+    const bool makeGrowing = m_makeGrowing;
     m_selectAfter = 0;
+    m_makeGrowing = false;
     stopEditing();
 
     if (target == 0) {
@@ -249,9 +283,11 @@ void TextTool::finishEditing()
     if (original->paragraphs() != result->paragraphs() || original->hyphenate() != result->hyphenate()) {
         const QList<TextParagraph> paragraphs = result->paragraphs();
         const bool hyphenate = result->hyphenate();
-        ed.modifyText(target, [&paragraphs, hyphenate](TextObject& t) {
+        ed.modifyText(target, [&paragraphs, hyphenate, makeGrowing](TextObject& t) {
             t.setParagraphs(paragraphs);
             t.setHyphenate(hyphenate);
+            if (makeGrowing)
+                t.setAutoHeight(true); // «Einfach»: fester Rahmen wird zum Textfeld
         }, QObject::tr("Text bearbeiten"));
     }
     ed.setSelection({ed.document().find(select) ? select : target});
@@ -692,6 +728,10 @@ bool TextTool::keyPress(QKeyEvent* e)
         changed();
         return true;
     }
+    if (ctrl && e->key() == Qt::Key_H && !(e->modifiers() & Qt::AltModifier) && m_linkRequest) {
+        m_linkRequest();
+        return true;
+    }
     if (ctrl && (e->key() == Qt::Key_B || e->key() == Qt::Key_I || e->key() == Qt::Key_U)) {
         const CharFormat now = currentFormat();
         const int key = e->key();
@@ -906,6 +946,8 @@ void TextTool::typeText(const QString& text)
 {
     if (!editing())
         return;
+    if ((text == QLatin1String("\n") || (text.size() == 1 && text.at(0).isSpace())) && !m_cursor.hasSelection())
+        autoLinkBeforeCursor();
     plainAfterField(m_cursor);
     m_cursor.beginEditBlock();
     if (text.size() == 1 && !m_cursor.hasSelection()) {
@@ -993,13 +1035,22 @@ void TextTool::syncFrames()
         return;
     if (!now.isEmpty() && m_anchorShift != 0.0) // beim Tippen nachgeführter Anker des Grafiktexts
         now[0].transform = QTransform::fromTranslate(m_anchorShift, 0) * now[0].transform;
+    if (!now.isEmpty() && m_makeGrowing)
+        now[0].autoHeight = true; // wächst beim Tippen («Einfach»)
     bool moved = false, resized = false;
     for (int i = 0; i < now.size(); ++i) {
         moved = moved || now[i].transform != m_frames[i].transform || now[i].visible != m_frames[i].visible;
-        resized = resized || now[i].size != m_frames[i].size;
+        // Mitwachsender Rahmen: die Höhe kommt beim Tippen aus der Arbeitskopie, nur die Breite zählt
+        if (now[i].autoHeight && m_frames[i].autoHeight)
+            resized = resized || std::abs(now[i].size.width() - m_frames[i].size.width()) > 1e-9;
+        else
+            resized = resized || now[i].size != m_frames[i].size || now[i].autoHeight != m_frames[i].autoHeight;
     }
     if (!moved && !resized)
         return;
+    for (int i = 0; i < now.size(); ++i)
+        if (!resized && now[i].autoHeight)
+            now[i].size = m_frames[i].size;
     m_frames = now;
     if (resized)
         m_flow.reset();
@@ -1057,6 +1108,14 @@ void TextTool::paintOverlay(QPainter& p)
                     }
                 }
             }
+            // Links: feine gepunktete Linie darunter (nur am Bildschirm, nicht im Druck)
+            for (const auto& [from, to, url] : linkRanges()) {
+                p.setPen(QPen(QColor(0x2f, 0x6f, 0xcf), 1.0, Qt::DotLine));
+                for (const QPolygonF& poly : f.selection(i, from, to).toSubpathPolygons()) {
+                    const QRectF b = poly.boundingRect();
+                    p.drawLine(toScreen.map(QPointF(b.left(), b.bottom())), toScreen.map(QPointF(b.right(), b.bottom())));
+                }
+            }
             // Markierung
             if (m_cursor.hasSelection()) {
                 p.setPen(Qt::NoPen);
@@ -1076,6 +1135,80 @@ void TextTool::paintOverlay(QPainter& p)
     if (o.flag(QStringLiteral("ws/text/spell/auto")) && o.integer(QStringLiteral("ws/text/spell/visibility")) == 0)
         paintOtherSpelling(p);
     p.restore();
+}
+
+// --- Links im Text (ROKA 15.12.2026) -----------------------------------------------------------------------------
+
+QList<std::tuple<int, int, QString>> TextTool::linkRanges() const
+{
+    QList<std::tuple<int, int, QString>> out;
+    if (!editing())
+        return out;
+    for (QTextBlock block = m_doc->begin(); block.isValid(); block = block.next())
+        for (auto it = block.begin(); !it.atEnd(); ++it) {
+            const QTextFragment fr = it.fragment();
+            if (!fr.isValid() || !fr.charFormat().isAnchor() || fr.charFormat().anchorHref().isEmpty())
+                continue;
+            const QString url = fr.charFormat().anchorHref();
+            if (!out.isEmpty() && std::get<2>(out.last()) == url && std::get<1>(out.last()) == fr.position())
+                std::get<1>(out.last()) = fr.position() + fr.length();
+            else
+                out << std::tuple{fr.position(), fr.position() + fr.length(), url};
+        }
+    return out;
+}
+
+bool TextTool::selectForLink()
+{
+    if (!editing())
+        return false;
+    if (m_cursor.hasSelection())
+        return true;
+    const int pos = m_cursor.position();
+    // In einem Link (auch direkt dahinter): den ganzen Link
+    for (const auto& [from, to, url] : linkRanges())
+        if (pos >= from && pos <= to) {
+            m_cursor.setPosition(from);
+            m_cursor.setPosition(to, QTextCursor::KeepAnchor);
+            changed();
+            return true;
+        }
+    // Sonst das Wort bis zu den Leerzeichen (eine Webadresse ist ein Wort)
+    const QTextBlock block = m_cursor.block();
+    const QString line = block.text();
+    int a = m_cursor.positionInBlock(), b = a;
+    while (a > 0 && !line.at(a - 1).isSpace())
+        --a;
+    while (b < line.size() && !line.at(b).isSpace())
+        ++b;
+    if (a == b)
+        return false;
+    m_cursor.setPosition(block.position() + a);
+    m_cursor.setPosition(block.position() + b, QTextCursor::KeepAnchor);
+    changed();
+    return true;
+}
+
+void TextTool::autoLinkBeforeCursor()
+{
+    if (!Options::instance().flag(QStringLiteral("ws/text/autocorrect/hyperlink")))
+        return;
+    const QString before = m_cursor.block().text().left(m_cursor.positionInBlock());
+    const std::optional<hyperlink::Found> found = hyperlink::trailingAddress(before);
+    if (!found)
+        return;
+    QTextCursor c(m_doc.get());
+    c.setPosition(m_cursor.block().position() + found->start);
+    c.setPosition(m_cursor.block().position() + found->start + found->length, QTextCursor::KeepAnchor);
+    // Schon verlinkt (auch von Hand anders): so lassen
+    QTextCursor probe(c);
+    probe.setPosition(c.selectionStart() + 1);
+    if (probe.charFormat().isAnchor())
+        return;
+    QTextCharFormat link;
+    link.setAnchor(true);
+    link.setAnchorHref(found->url);
+    c.mergeCharFormat(link);
 }
 
 } // namespace vek

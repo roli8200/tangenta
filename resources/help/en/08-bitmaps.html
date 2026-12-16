@@ -21,6 +21,7 @@ a { color: #1f5fae; }
 <li><strong>File &gt; Import …</strong> (<code>Ctrl+I</code>) places one or more images in the current document.</li>
 <li><strong>File &gt; Open …</strong> (<code>Ctrl+O</code>) opens an image as a new document (page size A4).</li>
 <li><strong>File &gt; Image Search …</strong> or <strong>Bitmaps &gt; Image Search …</strong> searches the internet for free photos and icons, see <a href="10-bildersuche.html#dlg-image-search">Image Search</a>.</li>
+<li><strong>Bitmaps &gt; Generate Image with AI …</strong> lets an AI paint an image from your description, see <a href="#dlg-ai-generate">Generate Image with AI</a>.</li>
 </ul>
 <p>TANGENTA reads all image formats that Qt supports (PNG, JPEG, TIFF including 16-bit, WebP, GIF, BMP …), plus PSD and PCX.</p>
 <h3 id="camera-raw-files"><a name="camera-raw-files"></a>Camera raw files</h3>
@@ -454,6 +455,78 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>The preview shows the image faded with the lines found in red. The result is placed above the image; crossings split the lines into separate subpaths.</p>
+<h2 id="dlg-ai-generate"><a name="dlg-ai-generate"></a>Generate Image with AI</h2>
+<p><strong>Bitmaps &gt; Generate Image with AI …</strong> has an image model paint an image from your description: a photo, an illustration, a watercolor. This helps where the <a href="10-bildersuche.html#dlg-image-search">Image Search</a> finds no suitable free photo. In "Simple", the same dialog opens from the <strong>Elements</strong> tab, the <strong>AI</strong> tab and <strong>AI Image …</strong> in the context bar of an empty photo frame, see <a href="21-einfach.html#simple-elemente-ai">Generate Image with AI in "Simple"</a>.</p>
+<ol>
+<li>Under <strong>What should the image show?</strong>, describe the subject in your own words, for example "sunflower field in evening light, mountains in the background". <code>Enter</code> generates the images, <code>Shift+Enter</code> starts a new line.</li>
+<li>Choose the <strong>Style</strong>: <strong>Photo</strong>, <strong>Illustration</strong>, <strong>Watercolor</strong>, <strong>Flat</strong> (simple shapes in clear colors, without gradients), <strong>3D</strong>, <strong>Drawing</strong>, <strong>Oil Painting</strong> or <strong>Comic</strong>.</li>
+<li>Check the <strong>Aspect ratio:</strong> (see below) and, under <strong>Variants:</strong>, choose how many images the AI paints: 2, 3 or 4.</li>
+<li>Click <strong>Generate Images</strong>. The <a href="09-ki.html#ai-progress">progress window</a> shows what is happening; you can cancel the request there. The AI usually needs half a minute to two minutes.</li>
+<li>Under <strong>Variants</strong>, click the best image. <strong>Generate More Variants</strong> asks the AI again; the previous variants stay.</li>
+<li>Insert the variant with one of the buttons at the bottom. A double-click on a variant works like the button shown in bold.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Aspect ratio</th>
+<th>Preselected when …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Same as frame</strong></td>
+<td>a photo frame is selected</td>
+</tr>
+<tr>
+<td><strong>Same as image</strong></td>
+<td>an image is selected</td>
+</tr>
+<tr>
+<td><strong>Same as page</strong>, for example "(A4 Portrait)"</td>
+<td>none of these is selected</td>
+</tr>
+<tr>
+<td><strong>Square (1:1)</strong>, <strong>Landscape (3:2)</strong>, <strong>Portrait (2:3)</strong>, <strong>Widescreen (16:9)</strong></td>
+<td>free choice</td>
+</tr>
+</tbody>
+</table>
+<p>OpenAI paints images with 1024 × 1024, 1536 × 1024 or 1024 × 1536 pixels; TANGENTA orders the closest format and crops it centered to the chosen aspect ratio. Google Gemini receives the aspect ratio with the request.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insert</strong> or <strong>Insert as New Image</strong></td>
+<td>The variant is placed as a new image in the middle of the page: in the aspect ratio of the page as large as the page, otherwise at most 60% of the page.</td>
+</tr>
+<tr>
+<td><strong>Place in Frame</strong> (a photo frame is selected)</td>
+<td>The variant fills the frame. A double-click on the frame selects the image inside it, for moving it.</td>
+</tr>
+<tr>
+<td><strong>Replace Image</strong> (an image is selected)</td>
+<td>The variant replaces the pixels of the image. Position, size, frame and effects stay; TANGENTA crops a different aspect ratio centered.</td>
+</tr>
+</tbody>
+</table>
+<p>Inserting is one undo step. The name of the image (<strong>Layers</strong> tab or Object Manager) states its origin, for example "AI image (OpenAI, gpt-image-2): Sunflower field in evening light". Your description becomes the <a href="04-objekte.html#dlg-alt-text">alt text</a> of the image.</p>
+<h3 id="for-print-increasing-the-resolution"><a name="for-print-increasing-the-resolution"></a>For print: increasing the resolution</h3>
+<p>An image from the AI has at most about 1500 pixels. On an A4 sheet, that is about 125 dpi; print needs about 300 dpi. For paper formats, the dialog therefore shows below the button how many dpi the image has at the chosen size and offers <strong>Then increase the resolution for print</strong> (turned on; TANGENTA remembers your choice). If the checkbox is checked and the image is below 300 dpi, <a href="#dlg-ai-upscale">Increase Resolution with AI</a> opens with the new image after inserting. Upscaling runs on your computer and costs nothing. For screen formats in pixels (Instagram, presentation), this option is missing; there the AI's image is enough.</p>
+<h3 id="ai-account-data-and-costs"><a name="ai-account-data-and-costs"></a>AI account, data and costs</h3>
+<ul>
+<li>The dialog needs an <a href="09-ki.html#dlg-ai-accounts">AI account</a> for <strong>OpenAI</strong> or <strong>Google Gemini</strong> with an API key, like <a href="#dlg-ai-image">Optimize Image with AI</a>. Under <strong>AI access:</strong>, choose the account, the image model and, for OpenAI, the quality (<strong>High</strong>, <strong>Medium</strong> as the default, <strong>Low</strong>). Without a suitable account, the dialog shows a note with <strong>Set Up AI …</strong>.</li>
+<li>Above the <strong>Generate Images</strong> button, the dialog says where the description goes: your description (with the style, supplemented in English) is sent to the selected provider and processed there. TANGENTA does not send any images from your document.</li>
+<li>Billing is by usage with the provider, not by TANGENTA. Each variant is a separate image: 4 variants cost about twice as much as 2. OpenAI paints all variants in one request, Gemini one after the other.</li>
+<li>The AI does not put any lettering into the image unless the description asks for it. It is better to set titles and texts on top of it as text in TANGENTA: they stay sharp and editable.</li>
+</ul>
+<blockquote>
+<p><strong>Caution:</strong> Check images from the AI carefully before printing, especially hands, faces and lettering. The provider's terms of use apply to images from the AI.</p>
+</blockquote>
 <h2 id="dlg-ai-image"><a name="dlg-ai-image"></a>Optimize Image with AI</h2>
 <p><strong>Bitmaps &gt; Optimize Image with AI …</strong> improves a selected photo with an AI service. Under <strong>Method</strong>, you choose between two approaches:</p>
 <ul>
@@ -536,6 +609,55 @@ a { color: #1f5fae; }
 </ol>
 <h3 id="costs"><a name="costs"></a>Costs</h3>
 <p>Billing is by usage with the provider, not by TANGENTA. For image editing, TANGENTA sends the image at a maximum of 1536 pixels; for slider suggestions, a reduced copy.</p>
+<h2 id="dlg-ai-upscale"><a name="dlg-ai-upscale"></a>Increase Resolution with AI</h2>
+<blockquote>
+<p><strong>Workflow:</strong> Step by step under <a href="18-ablaeufe.html#workflow-upscale">Upscaling images for print</a>.</p>
+</blockquote>
+<p>A photo that appears large in print needs many pixels: about 300 dpi at the printed size. If it has too few, it looks blurry or pixelated. <strong>Bitmaps &gt; Increase Resolution with AI …</strong> upscales the image to more pixels. An AI adds fine details that are missing in the original; this looks sharper than ordinary enlarging.</p>
+<ul>
+<li>The size on the page stays exactly the same. Only the pixels are replaced; frame, cropping, rotation and effects stay as they are.</li>
+<li>Everything is computed on your computer. No image leaves the computer, and there are no costs.</li>
+<li>A JPEG stays a JPEG (high quality), an image with transparency is saved as PNG. This keeps the files reasonably small.</li>
+</ul>
+<p>Select an image and open the dialog. In "Simple", you can also use <strong>Increase Resolution</strong> in the context bar or in the <strong>AI</strong> tab.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Image:</strong></td>
+<td>the image's pixels and its size on the page in mm</td>
+</tr>
+<tr>
+<td><strong>Resolution:</strong></td>
+<td>the effective resolution in dpi at this size</td>
+</tr>
+<tr>
+<td><strong>Target:</strong></td>
+<td><strong>For print: 300 dpi</strong> (default), <strong>For large prints: 400 dpi</strong>, <strong>Double size (2 ×)</strong> or <strong>Quadruple size (4 ×)</strong>. Below it you see the new pixels, the factor, the new resolution and the approximate file size. If the image already meets the target, the dialog reports "nothing to do here". TANGENTA does not upscale by more than a factor of eight.</td>
+</tr>
+<tr>
+<td><strong>Quality:</strong></td>
+<td><strong>Best quality (photos)</strong>: model Real-ESRGAN x4plus, for photos. <strong>Fast</strong>: model Real-ESRGAN General x4v3, about ten times faster, slightly softer. Below it you see about how long it takes and whether the processor or the graphics card computes.</td>
+</tr>
+<tr>
+<td><strong>Images:</strong></td>
+<td><strong>Only the selected image</strong> or <strong>All images below … dpi</strong> in the document. The threshold is 300 dpi; the dialog states how many images are below it. All pages, the master page and all languages of a multilingual document are counted, each with its size on the page.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preview:</strong> On the left, the dialog shows the center of the image at the target resolution, pixel for pixel: on the left without AI (only enlarged), on the right with AI. This way you see what the AI brings before computing.</p>
+<p><strong>Increase Resolution</strong> starts. A progress window shows the status, with several images for example "Increasing resolution with AI: image 2 of 5 …". After <strong>Cancel</strong>, all images stay as they were. All upscaled images together are a single undo step. The status bar then reports how many images have been upscaled.</p>
+<p><strong>Which quality?</strong> If a dedicated graphics card computes (see <a href="09-ki.html#ai-gpu">Graphics card for AI models</a>), <strong>Best quality (photos)</strong> is preselected, otherwise <strong>Fast</strong>. On the processor, "Best quality" can easily take half an hour for a large photo; "Fast" is enough for most print jobs. The time estimate is based on measurements on your computer and becomes more accurate with every run.</p>
+<p><strong>Models:</strong> The typical installation includes the two Real-ESRGAN models (BSD-3-Clause license). If they are missing, the dialog shows <strong>Download Models</strong>: TANGENTA downloads them once from the internet, verifies them and places them in the model folder. Your images are not transferred.</p>
+<blockquote>
+<p><strong>Tip:</strong> Which images are too small is also revealed by the preflight of <strong>Share as PDF</strong> (with CMYK and PDF/X: bitmaps below 150 dpi) and the report of <a href="12-dateien.html#collect-output">Collect for output</a> (images below 200 dpi). Both name <strong>Bitmaps &gt; Increase Resolution with AI …</strong> as the remedy.</p>
+<p><strong>Caution:</strong> The AI invents details. With text in the image, faces and fine patterns, it can get things wrong. Check the result in the preview and at 100% zoom.</p>
+</blockquote>
 <h2 id="dlg-ai-expand"><a name="dlg-ai-expand"></a>Expand Image with AI</h2>
 <p><strong>Bitmaps &gt; Expand Image with AI …</strong> paints a missing border onto a photo, matching the image: more sky, more meadow, the continuation of a wall. This is often needed in layout work: a portrait photo has to fill a landscape frame, or a few millimetres of bleed are missing at the page edge for printing.</p>
 <p>The original is kept pixel for pixel. Only at the expanded edges does it blend softly into the new border in a narrow band. The image grows by the new border and stays in place.</p>

@@ -1,0 +1,165 @@
+#pragma once
+
+#include "Color.h"
+
+#include <QList>
+#include <QString>
+#include <QWidget>
+
+#include <array>
+#include <optional>
+
+class QGridLayout;
+class QLabel;
+class QPushButton;
+class QToolButton;
+class QVBoxLayout;
+
+namespace vek {
+
+class Document;
+class Editor;
+class SimpleSidebar;
+
+// Stil des ganzen Dokuments in «Einfach» (ROKA 16.12.2026, Lücken zum Online-Gestaltungsprogramm, Teil B, Punkt 3):
+// Farbrollen aus den Farben des Dokuments, eine Galerie von Farbpaletten und Schriftpaaren (ein Klick, ein Rückgängig-
+// Schritt fürs ganze Dokument), «Farbe überall ändern» und «Farben aus Fotos». CI-Verweise (Farbstile) bleiben, wie sie
+// sind; das CI bestimmt, ob fremde Farben und Schriften erlaubt sind. Oberfläche: StylesPane im Register «Marke» und
+// SimpleColorPopup (Fotofarben, «Überall ändern»).
+namespace simple::docstyle {
+
+// --- Farbrollen -----------------------------------------------------------------------------------------------------
+enum class Role { Main, Second, Accent, Background, Text };
+inline constexpr int RoleCount = 5;
+QString roleName(Role role);  // «Hauptfarbe» …
+QString roleShort(Role role); // kurz unter dem Farbfeld: «Haupt», «Zweit» …
+
+struct Roles {
+    std::array<std::optional<Color>, RoleCount> colors{};
+    std::optional<Color> at(Role role) const { return colors[std::size_t(role)]; }
+    bool isEmpty() const;
+};
+
+// Eine Farbgruppe des Dokuments: fast gleiche Farben (Schattierungen) zusammengefasst, die schwerste Farbe vorne.
+// Gewicht etwa die Fläche in mm² (Füllungen, Verläufe, Konturen, Text)
+struct ColorGroup {
+    Color color;
+    double weight = 0;
+    double textArea = 0;   // davon als Schriftfarbe
+    double chars = 0;      // Zeichen in dieser Farbe
+    double background = 0; // Fläche als Seitenhintergrund (Hintergrundfarbe der Seiten, Objekte auf «Hintergrund», ganzseitig)
+    QList<Color> members;  // alle Farben der Gruppe (ohne Deckkraft)
+    std::optional<Role> role;
+};
+struct Analysis {
+    QList<ColorGroup> groups; // schwerste zuerst
+    Roles roles;
+    bool pageBackground = false; // Hintergrund = Hintergrundfarbe der Seiten (Dokument › Hintergrund)
+};
+// Farben des Dokuments (alle Seiten und die Masterseite; ohne Bilder, Mockups, ausgeblendete Objekte und leere
+// Fotorahmen) und ihre Rollen: Hintergrund = meiste Fläche als Seitenhintergrund, Text = meiste Zeichen (überwiegend
+// Schrift), Hauptfarbe = schwerste bunte Gruppe, Zweitfarbe = die nächste, Akzent = die kräftigste übrige
+Analysis analyze(const Editor& editor);
+
+// --- Paletten und Schriftpaare ----------------------------------------------------------------------------------------
+struct Palette {
+    QString id;
+    QString name;
+    std::array<Color, RoleCount> colors{}; // Haupt, Zweit, Akzent, Hintergrund, Text
+};
+// Eigene Paletten von TANGENTA (rund 30), Namen in der Sprache der Oberfläche
+const QList<Palette>& palettes();
+const Palette* findPalette(const QString& id);
+// Palette aus den Hausfarben des CI (nur mit CI-Paket)
+std::optional<Palette> ciPalette(const Editor& editor);
+// Fotofarben: Hauptfarben der Bilder im Dokument (die der aktuellen Seite zuerst), ohne fast gleiche, höchstens max;
+// imageKey: nur dieses Bild (Bildspeicher)
+QList<Color> photoColors(const Editor& editor, int max = 8, const QString& imageKey = QString());
+// Palette «Farben aus Fotos»: hellste = Hintergrund (aufgehellt), dunkelste = Text, kräftigste = Haupt- und Zweitfarbe
+std::optional<Palette> photoPalette(const Editor& editor, const QString& imageKey = QString());
+
+struct FontPair {
+    QString id;
+    QString name;
+    QString heading; // Titel und Untertitel
+    QString body;    // Fliesstext
+    std::optional<bool> headingBold; // Titelschrift fett bzw. nicht fett (kräftige Plakatschriften); leer = wie bisher
+};
+// Schriftpaare aus den freigegebenen Schriften (packaging/fonts/fonts-approved.json), rund 20
+const QList<FontPair>& fontPairs();
+const FontPair* findFontPair(const QString& id);
+// Schriften des CI als Paar (Titelstil und Grundstil), nur mit CI-Paket
+std::optional<FontPair> ciFontPair(const Editor& editor);
+// Installiert oder mitgeliefert (dann für TANGENTA geladen)
+bool fontAvailable(const QString& family);
+bool pairAvailable(const FontPair& pair);
+// Ist das CI offen für fremde Farben bzw. Schriften (ohne CI: ja)?
+bool foreignColorsAllowed(const Editor& editor);
+bool foreignFontsAllowed(const Editor& editor);
+
+// --- Anwenden: je ein Rückgängig-Schritt, Rückgabe = Zahl der geänderten Objekte -------------------------------------
+// Farben des Dokuments nach Rollen auf die Palette (Schattierungen folgen ihrer Rolle), dazu Stile, Dokumentpalette und
+// Hintergrundfarbe der Seiten; gesperrte Objekte bleiben (ausser dem Seitenhintergrund), CI-Verweise ebenso. Die Palette
+// wird als Stil des Dokuments gespeichert: neue Elemente, Layouts und Texte nehmen ihre Farben.
+int applyPalette(Editor& editor, const Palette& palette);
+// Nur eine Rolle (Farbfeld unter «Farbrollen»)
+int applyRole(Editor& editor, Role role, const Color& color);
+// Titel (grosse Schrift, Titelstile) in heading, übriger Text in body; Absatzstile ebenso
+int applyFontPair(Editor& editor, const FontPair& pair);
+// Farbe überall ersetzen (gleicher Farbton, Deckkraft bleibt): Füllungen, Verläufe, Muster, Konturen, Text, Effekte, Stile
+struct Usage {
+    int objects = 0;  // Objekte mit dieser Farbe
+    int ciLinked = 0; // davon mit der Hausfarbe des CI verknüpft (Farbstil)
+};
+Usage colorUsage(const Editor& editor, const Color& color);
+int replaceColor(Editor& editor, const Color& from, const Color& to);
+// Mit Rückfrage, wenn Objekte die Farbe als Hausfarbe des CI tragen (objectName simpleReplaceCiQuestion): diese behalten
+// sie. false = abgebrochen oder nichts geändert; changed = Zahl der Objekte
+bool replaceColorAsking(Editor& editor, const Color& from, const Color& to, QWidget* parent, int* changed = nullptr);
+
+// --- Gespeicherter Stil (Optionen der Masterseite «simpleStyle») -------------------------------------------------------
+struct Stored {
+    std::optional<Palette> palette;
+    std::optional<FontPair> fonts;
+};
+Stored stored(const Document& doc);
+
+// Farbe c der Gruppe from auf to übertragen: Helligkeitsabstand und Buntheit relativ (eine helle Tönung von from wird
+// eine helle Tönung von to), Deckkraft bleibt
+Color mapTint(const Color& c, const Color& from, const Color& to);
+
+// --- Oberfläche: Abschnitt «Stil des Dokuments» im Register «Marke» ----------------------------------------------------
+// Farbrollen (Klick ändert die Rolle), «Farbe überall ändern …», Farbpaletten, Farben aus Fotos, Schriftpaare. Baut sich
+// nach Änderungen am Dokument neu auf (verborgen erst beim Zeigen)
+class StylesPane : public QWidget {
+    Q_OBJECT
+public:
+    explicit StylesPane(SimpleSidebar& bar, QWidget* parent = nullptr);
+    void rebuild();
+    // Für Tests: die Farbfelder der Rollen (objectName simpleStyleRole-<n>), Paletten (simpleStylePalette-<id>),
+    // Schriftpaare (simpleStyleFonts-<id>)
+    QList<QToolButton*> roleButtons() const { return m_roleButtons; }
+    QToolButton* paletteButton(const QString& id) const;
+    QToolButton* fontPairButton(const QString& id) const;
+    // «Alle anzeigen»: Paletten bzw. Schriftpaare ganz zeigen
+    void setShowAll(bool palettes, bool fonts);
+
+protected:
+    void showEvent(QShowEvent* event) override;
+
+private:
+    void refresh();
+    void chooseRole(int role, QToolButton* anchor);
+    void startReplace(QWidget* anchor);
+    void report(const QString& text) const;
+    SimpleSidebar& m_bar;
+    QVBoxLayout* m_box = nullptr;
+    QList<QToolButton*> m_roleButtons;
+    QByteArray m_key;
+    bool m_dirty = false;
+    bool m_allPalettes = false;
+    bool m_allFonts = false;
+};
+
+} // namespace simple::docstyle
+} // namespace vek

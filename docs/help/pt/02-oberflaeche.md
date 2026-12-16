@@ -2,6 +2,8 @@
 
 Este capítulo mostra onde fica cada coisa na janela principal: menus, barras, caixa de ferramentas, paleta de cores, janelas de encaixe, barra de status e réguas. Ele também trata do zoom e dos modos de exibição, de várias janelas de documento e da troca de conteúdo pela área de transferência.
 
+Aqui é descrita a perspectiva "Avançado", com todas as ferramentas. A perspectiva "Simples" mostra, em vez disso, uma barra lateral com modelos, elementos, texto e fotos, uma barra contextual enxuta e a faixa de páginas; ela tem um capítulo próprio: [Trabalhar na perspectiva Simples](21-einfach.md). Você alterna a qualquer momento com o botão no canto superior direito, ao lado dos menus, que mostra a perspectiva atual, ou em **Janela > Perspectiva**; o documento continua como está.
+
 ## A janela principal em resumo
 
 ![janela principal com as áreas identificadas (barra de menus, barra padrão, barra de propriedades, caixa de ferramentas, área de desenho com réguas, abas de página, janelas de encaixe, paleta de cores, barra de status)](img/main-window.png)
@@ -26,16 +28,16 @@ Para escolher quais barras ficam visíveis, use **Ferramentas > Opções > Área
 | Menu | Conteúdo |
 |---|---|
 | Arquivo | Novo, Abrir, Fechar, Salvar, Importar, Pesquisa de imagens, Exportar, Compartilhar como PDF, Imprimir, Visualizar impressão, Imposição, Sair |
-| Editar | Desfazer, Repetir, área de transferência, Símbolo, Inserir código QR, código de barras e fatura QR suíça, Duplicar, Clonar, Etapa e repetição, Selecionar tudo, Pesquisar e substituir, Propriedades do objeto |
+| Editar | Desfazer, Repetir, área de transferência, Símbolo, Inserir código QR, código de barras, fatura QR suíça e gráfico, Duplicar, Clonar, Etapa e repetição, Selecionar tudo, Pesquisar e substituir, Propriedades do objeto |
 | Exibir | modos de exibição, Exibição de várias páginas, Visualização em tela cheia, Zoom, Réguas, Linhas-guia, Grade, Ajustar a, Tamanho da interface, Idioma |
 | Layout | inserir, duplicar, renomear, excluir, mover e percorrer páginas, alternar a orientação |
 | Organizar | Transformações, Alinhar e distribuir, Ordem, Agrupar, Converter em curvas, Combinar, Modelagem, Bloquear, Espelhar, Preenchimento, Contorno |
 | Efeitos | Desfoque, Transparência, Ajustar, Correção, Mistura, Contorno, Envelope, Extrudar, Lente, Perspectiva, SuperClip e outros |
-| Bitmaps | Pesquisa de imagens, Otimizar imagem com IA, Assistente de recorte (também com IA), traçado, efeitos de bitmap |
+| Bitmaps | Pesquisa de imagens, Otimizar imagem com IA, Aumentar resolução com IA, Expandir a imagem com IA, Assistente de recorte (também com IA), traçado, efeitos de bitmap |
 | Texto | Ajustar texto ao caminho, Marcadores, Capitular, Quadros de texto de parágrafo, Verificação ortográfica |
 | Tabela | inserir, selecionar, excluir e distribuir tabelas, mesclar células |
 | Ferramentas | Opções, Assistente de IA, Scripts |
-| Janela | organizar e alternar janelas de documento, Janelas de encaixe |
+| Janela | organizar e alternar janelas de documento, Janelas de encaixe, Perspectiva |
 | Ajuda | Conteúdo da ajuda, TANGENTA na Web, Procurar nova versão, Sobre o TANGENTA |
 
 A maioria dos comandos de menu mostra um ícone e, se houver, o atalho. Quando você clica com o botão direito em objetos, o TANGENTA mostra um menu de contexto: Agrupar, Converter em curvas, Separar, Desfazer, Recortar, Copiar, Excluir, Bloquear objeto e Ordem.

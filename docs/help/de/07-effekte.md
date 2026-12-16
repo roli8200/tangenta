@@ -503,7 +503,7 @@ Weitere Einstellungen:
 | **Lichtrichtung:** | aus welcher Richtung das Licht fällt (0 bis 360°) |
 | **Lichthöhe:** | wie hoch das Licht steht (1 bis 89°) |
 
-## SuperClip
+## SuperClip {#superclip}
 
 Mit dem SuperClip setzen Sie Fotos, Muster oder Grafiken in einen Rahmen: in eine Form, einen Kreis oder sogar in Text. Sichtbar ist nur, was innerhalb des Rahmens liegt; der Inhalt bleibt verschiebbar und austauschbar.
 

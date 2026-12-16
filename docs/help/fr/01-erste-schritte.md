@@ -4,69 +4,122 @@ Ce chapitre vous accompagne de l'installation jusqu'à votre premier dessin enre
 
 ## Installation
 
-Vous trouverez les paquets d'installation sur la page de téléchargement (https://tangenta.ch/download.html) et sur GitHub (https://github.com/roli8200/tangenta/releases/latest). Dans les exemples suivants, `0.95` représente le numéro de version ; utilisez le numéro de votre fichier.
+Vous trouverez les paquets d'installation sur la page de téléchargement (https://tangenta.ch/download.html) et sur GitHub (https://github.com/roli8200/tangenta/releases/latest). Dans les exemples suivants, `0.96` représente le numéro de version ; utilisez le numéro de votre fichier.
 
 Sur chaque système, TANGENTA est livré avec trois compléments que vous pouvez installer ou laisser de côté :
 
 | Complément | Contenu |
 |---|---|
 | Modèles | 156 modèles de flyers, cartes, calendriers, lettres et plus encore, chacun en allemand, en anglais, en français et en italien ; vous installez une ou plusieurs langues (voir [Modèles](12-dateien.md#templates)) |
-| Polices | 226 familles de polices libres utilisées par les modèles ; sous Windows, vous choisissez après l'installation lesquelles sont installées |
-| Modèles d'IA | modèles pour « Détourer l'image » et les styles de dessin ; sans eux, TANGENTA les télécharge depuis Internet lors de leur première utilisation |
+| Polices | 226 familles de polices libres utilisées par les modèles ; sous Windows, vous les choisissez dès le setup, et le setup les installe directement dans Windows |
+| Modèles d'IA | modèles pour « Détourer l'image », les styles de dessin et « Augmenter la résolution avec l’IA » ; sans eux, TANGENTA les télécharge depuis Internet lors de leur première utilisation |
 
 Le transfert de style fait toujours partie du programme.
 
-### Windows 10 et 11
+### Windows 10 et 11 {#setup-windows}
 
 | Fichier | Utilisation |
 |---|---|
-| `TANGENTA-0.95-x64-setup.exe` | Installation avec un assistant ; télécharge les modèles d'IA pendant l'installation |
-| `TANGENTA-0.95-x64-setup-offline.exe` | la même chose avec les modèles d'IA intégrés, sans connexion Internet |
-| `TANGENTA-0.95-x64.msi` | Déploiement en réseau, par exemple via GPO, Intune ou un script ; contient les modèles d'IA |
+| `TANGENTA-0.96-x64-setup.exe` | Setup avec un assistant ; télécharge les modèles d'IA pendant l'installation |
+| `TANGENTA-0.96-x64-setup-offline.exe` | la même chose avec les modèles d'IA intégrés, sans connexion Internet |
+| `TANGENTA-0.96-x64.msi` | Déploiement en réseau, par exemple via GPO, Intune ou un script ; contient les modèles d'IA |
 
-1. Téléchargez `TANGENTA-0.95-x64-setup.exe`.
-2. Double-cliquez sur le fichier et suivez l'assistant.
-3. À la fin, le setup ouvre la sélection des polices fournies. Cochez les polices que vous souhaitez installer et cliquez sur **Appliquer** (voir [Installer les polices fournies](06-text.md#dlg-fonts)). Vous pouvez aussi fermer la sélection et la faire plus tard via **Outils > Installer des polices**.
-4. Lancez TANGENTA depuis le menu Démarrer.
-
-Le setup associe les dessins `.vek` et les modèles `.vte` à TANGENTA. L'Explorateur affiche les deux sous forme de **miniatures** et dans le **volet de visualisation** (dans l'Explorateur `Alt+P`) ; vous reconnaissez ainsi un dessin sans l'ouvrir.
-
-**Langue des modèles :** le setup installe les modèles dans la langue d'affichage de Windows : allemand, français ou italien, et anglais pour toute autre langue. Lors d'une mise à jour, les langues de la version installée sont conservées. Pour choisir d'autres langues ou plusieurs langues, utilisez `TemplateLang` (setup) ou `TEMPLATELANG` (MSI), voir ci-dessous. Les modèles se trouvent dans le dossier de modèles global sous `C:\ProgramData\Tangenta\Vorlagen\<langue>\<catégorie>` ; TANGENTA affiche les modèles dans la langue de l'interface.
+1. Téléchargez `TANGENTA-0.96-x64-setup.exe` et double-cliquez sur le fichier.
+2. Suivez les pages du setup (voir ci-dessous). Windows demande une fois les droits d'administrateur au début de l'installation.
+3. À la fin, laissez **Démarrer TANGENTA** activé, ou lancez TANGENTA plus tard depuis le menu Démarrer.
 
 Les paquets ne sont pas encore signés. Si Windows affiche le message « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires**, puis sur **Exécuter quand même**.
 
-Installation silencieuse pour les administrateurs :
+Le setup associe les dessins `.vek` et les modèles `.vte` à TANGENTA. L'Explorateur affiche les deux sous forme de **miniatures** et dans le **volet de visualisation** (dans l'Explorateur `Alt+P`) ; vous reconnaissez ainsi un dessin sans l'ouvrir.
+
+#### Les pages du setup
+
+1. **Licence :** TANGENTA est un logiciel libre sous licence GNU General Public License, version 3. Vous pouvez utiliser le programme à toutes fins, le redistribuer et le modifier. Cochez **J’ai lu les conditions de la licence** et cliquez sur **Suivant**. Vous n'avez rien à accepter : la GPL règle uniquement les conditions auxquelles vous pouvez redistribuer et modifier TANGENTA.
+2. **Comment souhaitez-vous installer TANGENTA ?** Choisissez **Installation standard** (recommandée) ou **Installation personnalisée …**. En dessous figurent l'espace nécessaire au programme, aux modèles d'IA, aux polices et aux modèles, ainsi que l'espace libre sur le lecteur.
+3. **Installation personnalisée** (uniquement si vous l'avez choisie) : les onglets **Modèles d’IA**, **Polices** et **Gabarits**, voir ci-dessous.
+4. **Dossier de destination et options :** **Installer dans :** (par défaut `C:\Program Files\TANGENTA` ; **Parcourir …** permet de choisir un autre dossier), **Raccourci sur le Bureau**, **Ouvrir les dessins (.vek) et gabarits (.vte) avec TANGENTA** et **Conserver les fichiers d'installation pour des modifications ultérieures** (avec la taille en Mo, voir ci-dessous).
+5. **Installation :** une série d'images montre ce que TANGENTA sait faire ; les points en dessous permettent de les faire défiler vous-même. Plus bas figurent le fichier en cours d'installation (« Installation : … », « Installation de la police : … », « Téléchargement : … ») et une barre avec le pourcentage. **Annuler** annule toutes les modifications.
+6. **Terminé :** **Démarrer TANGENTA** lance le programme avec vos droits normaux, **Voir les tutoriels vidéo** ouvre les tutoriels.
+
+L'**installation standard** comprend :
+
+| Élément | Ce qui est installé |
+|---|---|
+| Programme | dans `C:\Program Files\TANGENTA` |
+| Modèles d'IA | tous ; le setup les télécharge pendant l'installation (le setup « offline » les contient déjà) et vérifie chaque fichier à l'aide de sa somme de contrôle |
+| Polices | les 226 familles, dans Windows (`C:\Windows\Fonts`), pour tous les programmes, par exemple aussi pour Word |
+| Modèles | dans la langue d'affichage de Windows : allemand, français ou italien, et anglais pour toute autre langue ; pour tous les utilisateurs sous `C:\ProgramData\Tangenta\Vorlagen` |
+
+#### Installation personnalisée : modèles d'IA, polices, gabarits {#setup-custom}
+
+Dans le setup, les modèles de documents s'appellent « gabarits », pour les distinguer des modèles d'IA. Chaque onglet comporte en bas les boutons **Tout**, **Aucun** et **Recommandés**. En bas à droite figurent l'espace nécessaire à la sélection sur le lecteur de destination et l'espace libre. **Réinitialiser** (en bas à gauche) rétablit la sélection de l'installation standard ou, avec **Modifier**, la sélection actuellement installée.
+
+| Onglet | Contenu | Recommandés |
+|---|---|---|
+| **Modèles d’IA** | chaque modèle d'IA avec **Modèle**, **Usage**, **Licence** et **Taille**. Les modèles s'exécutent sur votre ordinateur sans envoyer de données. Le transfert de style est « toujours inclus ». | tous les modèles |
+| **Polices** | les familles de polices par groupes (Sans empattement, Avec empattement, Titres et affiches, Manuscrites et pinceau, Techniques et machine à écrire, Décoratives, Historiques). Chaque nom est affiché dans sa propre police ; l'info-bulle indique la licence et les styles. **Rechercher …** trouve une famille. | une trentaine de familles populaires de tous les groupes |
+| **Gabarits** | en haut les **Langues** (Deutsch, English, Français, Italiano), en dessous les **Catégories** avec leur nombre et leur taille | la langue de Windows, toutes les catégories |
+
+Le setup installe les polices choisies dans Windows ; elles sont disponibles pour tous les programmes. Les polices non choisies ne sont pas installées, pas même dans le dossier du programme. Si vous ouvrez un modèle qui utilise une telle police, TANGENTA affiche une police semblable. Le setup ne touche pas aux polices déjà présentes sur l'ordinateur par une autre source. Lors de la désinstallation de TANGENTA, ce sont exactement les polices installées par le setup qui sont supprimées.
+
+#### Modifier, réparer ou supprimer plus tard {#setup-maintenance}
+
+Relancez le setup, ou choisissez dans Windows **Paramètres > Applications > TANGENTA > Modifier**. Le setup reconnaît l'installation et demande « Que souhaitez-vous faire ? » :
+
+| Choix | Effet |
+|---|---|
+| **Mettre à jour vers la version …** | uniquement avec le setup d'une version plus récente : installe celle-ci avec votre sélection actuelle |
+| **Modifier** | ajouter ou supprimer des modèles d'IA, des polices et des gabarits, avec les mêmes onglets que pour l'installation personnalisée ; l'option « Conserver les fichiers d'installation » peut aussi être modifiée ici |
+| **Réparer** | rétablit les fichiers manquants ou endommagés, y compris les polices. Si Windows garde une police ouverte, le setup demande à la fin : « Veuillez redémarrer l’ordinateur avant d’utiliser TANGENTA. » |
+| **Supprimer** | supprime TANGENTA de l'ordinateur. Vos dessins et paramètres sont conservés. |
+
+Si une version plus récente est déjà installée, le setup l'indique et ne modifie rien.
+
+**Conserver les fichiers d'installation pour des modifications ultérieures :** activée (par défaut), cette option fait conserver au setup une copie de lui-même dans `C:\ProgramData\TANGENTA-Setup`. Désactivée, elle économise cet espace. Dans ce cas :
+
+- **Supprimer** fonctionne toujours, aussi via **Paramètres > Applications** ; Windows n'a pas besoin du setup pour cela.
+- **Modifier** et **Réparer** ont besoin du setup de la version installée. TANGENTA le demande : choisissez **Choisir le fichier d'installation …** (par exemple dans le dossier « Téléchargements ») ou laissez-le télécharger. Le fichier est vérifié à l'aide de sa somme de contrôle (SHA-256) ; TANGENTA refuse tout autre fichier.
+
+> **Astuce :** Vous modifiez aussi plus tard les polices que Windows met à disposition avec **Modifier**, onglet **Polices**. Dans le programme, **Outils > Installer des polices …** y mène directement avec **Ouvrir le programme d’installation**.
+
+#### Installation silencieuse pour les administrateurs {#setup-silent}
 
 | Tâche | Commande |
 |---|---|
-| Setup, sans questions | `TANGENTA-0.95-x64-setup.exe /quiet` |
-| Setup avec affichage de la progression | `TANGENTA-0.95-x64-setup.exe /passive` |
-| Dossier cible et raccourci sur le bureau | `TANGENTA-0.95-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1` |
-| Setup sans modèles de dessin ni de détourage | `TANGENTA-0.95-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
-| Setup avec certaines polices seulement | `TANGENTA-0.95-x64-setup.exe /quiet FONTS=Sans,Serif` |
-| Setup avec les modèles dans toutes les langues | `TANGENTA-0.95-x64-setup.exe /quiet TemplateLang=All` |
-| Désinstaller le setup | `TANGENTA-0.95-x64-setup.exe /uninstall /quiet` |
-| MSI, sans questions | `msiexec /i TANGENTA-0.95-x64.msi /qn` |
-| MSI avec dossier cible | `msiexec /i TANGENTA-0.95-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
-| MSI sans modèles d'IA | `msiexec /i TANGENTA-0.95-x64.msi /qn MODELS=None` |
-| MSI avec certaines polices seulement | `msiexec /i TANGENTA-0.95-x64.msi /qn FONTS=Sans,Serif` |
-| MSI avec les modèles français et italiens | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=fr,it` |
-| MSI sans modèles | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=None` |
-| MSI avec fichier journal | `msiexec /i TANGENTA-0.95-x64.msi /qn /l*v C:\Temp\tangenta.log` |
-| Désinstaller le MSI | `msiexec /x TANGENTA-0.95-x64.msi /qn` |
+| Setup, sans questions | `TANGENTA-0.96-x64-setup.exe /quiet` |
+| Setup avec affichage de la progression uniquement | `TANGENTA-0.96-x64-setup.exe /passive` |
+| Dossier cible et raccourci sur le bureau | `TANGENTA-0.96-x64-setup.exe /quiet INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
+| sans modèles de dessin ni de détourage | `TANGENTA-0.96-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
+| uniquement les polices recommandées | `TANGENTA-0.96-x64-setup.exe /quiet FONTS=Recommended` |
+| modèles dans toutes les langues | `TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All` |
+| pour une école : « Simple », sans question | `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
+| Désinstaller le setup | `TANGENTA-0.96-x64-setup.exe /uninstall /quiet` |
+| MSI, sans questions | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
+| MSI avec dossier cible | `msiexec /i TANGENTA-0.96-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
+| MSI sans modèles d'IA | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
+| MSI avec les modèles français et italiens | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI avec fichier journal | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
+| Désinstaller le MSI | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
 
-Valeurs pour **MODELS** : `All` (par défaut), `None`, `Drawing` (modèles de dessin), `Matting` (détourage) ou `Drawing,Matting`. Valeurs pour **FONTS** (également pour le setup) : `Default` (par défaut lors d'une installation silencieuse : toutes, tant qu'aucune sélection n'a jamais été faite sur l'ordinateur ; lors d'une mise à jour, la sélection précédente est conservée), `All`, `None`, `Ask` (sélection des polices après l'installation ; par défaut lorsque le setup ou le MSI s'exécute avec une interface) ou une liste des groupes `Sans`, `Serif`, `Display`, `Script`, `Mono`, `Decorative`, `Historic`. Tous les fichiers de police se trouvent dans le dossier du programme sous `fonts` ; seules les polices choisies sont installées, et ce pour tous les utilisateurs. TANGENTA ignore les polices déjà présentes sur l'ordinateur. Lors de la désinstallation de TANGENTA, les polices que TANGENTA a installées pour tous les utilisateurs sont supprimées.
+Autres options du setup : `/lang 1033` choisit la langue du setup (1031 allemand, 1033 anglais, 1036 français, 1040 italien, 3082 espagnol, 2070 portugais, 2052 chinois) ; `--modify`, `--repair` et `--uninstall` démarrent directement avec ce choix. Le setup accepte toutes les propriétés du tableau ci-dessous et transmet telle quelle au MSI toute autre `PROPRIETE=valeur`. Le setup comprend aussi les propriétés du tableau écrites en minuscules (`InstallFolder` = `INSTALLFOLDER`) ; écrivez en majuscules les propriétés que seul le MSI connaît.
 
-Valeurs pour **TEMPLATELANG** (MSI) ou **TemplateLang** (setup) :
+| Propriété | Valeurs | Par défaut |
+|---|---|---|
+| `INSTALLFOLDER` | dossier cible | `C:\Program Files\TANGENTA` |
+| `DESKTOPSHORTCUT` | `1` crée un raccourci sur le bureau | `0` |
+| `ASSOCIATE` | `0` : ne pas associer `.vek` et `.vte` à TANGENTA | `1` |
+| `FONTS` | `All`, `None`, `Recommended` (une trentaine de familles populaires), groupes `Sans`, `Serif`, `Display`, `Script`, `Mono`, `Decorative`, `Historic`, noms de familles (`Open Sans,Lora`, aussi mélangés avec des groupes, séparés par `,` ou `;`) ou `@C:\Chemin\polices.txt` (une entrée par ligne) | vide ou `Default` : lors d'une mise à jour, la sélection précédente, sinon toutes |
+| `MODELS` | `All`, `None` ou des groupes : `Drawing` (dessin, esquisse et profondeur), `Matting` (détourer l'image), `Upscale` (augmenter la résolution avec l'IA), aussi combinés, comme `Drawing,Matting`. Le transfert de style est toujours inclus. Avec le setup, `InstallDrawingModels=0`, `InstallMattingModel=0` et `InstallUpscaleModels=0` fonctionnent aussi. | `All` |
+| `TEMPLATELANG` | `de`, `en`, `fr`, `it`, une liste comme `de,fr`, `All` ou `None` | vide : lors d'une mise à jour, les langues de la version installée, sinon la langue d'affichage de Windows (`de`, `fr`, `it`, et `en` pour toute autre langue) |
+| `TEMPLATECATS` | catégories avec leurs noms de dossier anglais, par exemple `Flyers,Business-Cards,Calendars` ; existent aussi Brochures, Cards, Clubs, Household, Invitations, Labels, Menus, Office, Posters, School, Social-Media et Vouchers-and-Certificates | vide ou `All` : toutes (lors d'une mise à jour, les précédentes) |
+| `PERSPECTIVE` | `Simple`, `Advanced`, `Illustrator` ou `InDesign` : perspective dans laquelle TANGENTA démarre pour chaque utilisateur qui n'en a encore utilisé aucune (voir [Deux façons de travailler](21-einfach.md#simple-perspectives) et [Pour ceux qui changent](21-einfach.md#perspective-adobe)) | vide : aucun réglage par défaut |
+| `ASKPERSPECTIVE` | `0` ou `1` : valeur par défaut de « Demander la perspective lors de la création et de l’ouverture » | vide : demander |
+| `KEEPSETUP` | setup uniquement : `0` ne conserve aucune copie du setup ; **Modifier** demande alors le setup ou le télécharge | `1` |
+| `SETUPURL` | setup uniquement : adresse web (`https://…`) depuis laquelle **Modifier** télécharge le setup en l'absence de copie conservée, par exemple un serveur propre dans le réseau de l'entreprise | la publication de cette version sur GitHub |
 
-| Valeur | Effet |
-|---|---|
-| vide (par défaut) | lors d'une mise à jour, les langues de la version installée, sinon la langue d'affichage de Windows : `de`, `fr`, `it`, et `en` pour toute autre langue |
-| `de`, `en`, `fr` ou `it` | modèles dans cette langue |
-| liste, par exemple `de,fr` | modèles dans ces langues |
-| `All`, `None` | les quatre langues ou aucun modèle |
+Les valeurs choisies sont enregistrées dans `HKLM\Software\TANGENTA` (par exemple `TemplateLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`). Le journal du setup se trouve dans `C:\Windows\Logs\TANGENTA`.
 
-> **Attention :** Si l'installation s'exécute sous le compte système (Intune, stratégie de groupe), c'est la langue de ce compte qui s'applique, en général la langue dans laquelle Windows a été installé. Indiquez-y donc `TEMPLATELANG` explicitement. Les langues choisies sont enregistrées dans `HKLM\Software\TANGENTA` sous `TemplateLanguages`. Une mise à jour depuis la version 0.94 (modèles encore sans dossiers de langue) remplace les anciens modèles fournis ; les fichiers ajoutés par le service informatique sont conservés.
+> **Attention :** Si l'installation s'exécute sous le compte système (Intune, stratégie de groupe), c'est la langue de ce compte qui s'applique, en général la langue dans laquelle Windows a été installé. Indiquez-y donc `TEMPLATELANG` explicitement. Une mise à jour depuis la version 0.94 (modèles encore sans dossiers de langue) remplace les anciens modèles fournis ; les fichiers ajoutés par le service informatique sont conservés.
 
 ### macOS 13 ou version ultérieure
 
@@ -74,8 +127,8 @@ Les deux fichiers fonctionnent sur les Mac équipés d'une puce Apple et sur ceu
 
 | Fichier | Utilisation |
 |---|---|
-| `TANGENTA-0.95-macos.pkg` | Programme d'installation ; sous **Personnaliser**, vous choisissez les modèles, les polices et les modèles d'IA |
-| `TANGENTA-0.95-macos.dmg` | uniquement le programme, à glisser dans le dossier **Applications** |
+| `TANGENTA-0.96-macos.pkg` | Programme d'installation ; sous **Personnaliser**, vous choisissez les modèles, les polices et les modèles d'IA |
+| `TANGENTA-0.96-macos.dmg` | uniquement le programme, à glisser dans le dossier **Applications** |
 
 Avec le `.pkg`, double-cliquez sur le fichier et suivez le programme d'installation. Avec le `.dmg`, ouvrez l'image disque, glissez TANGENTA dans le dossier **Applications** et lancez-le depuis cet emplacement.
 
@@ -93,18 +146,18 @@ xattr -dr com.apple.quarantine /Applications/TANGENTA.app
 Installation silencieuse pour le service informatique, avec toutes les parties :
 
 ```sh
-sudo installer -pkg TANGENTA-0.95-macos.pkg -target /
+sudo installer -pkg TANGENTA-0.96-macos.pkg -target /
 ```
 
-La partie **Vorlagen** (les modèles) contient les quatre langues ; TANGENTA affiche les modèles dans la langue de l'interface. Pour une sélection, écrivez les parties dans un fichier avec `installer -showChoiceChangesXML -pkg TANGENTA-0.95-macos.pkg > choices.xml`, adaptez-le et installez avec `-applyChoiceChangesXML choices.xml`. Les polices sont placées dans `/Library/Fonts/TANGENTA`, les modèles de documents et les modèles d'IA dans `/Library/Application Support/Tangenta`.
+La partie **Vorlagen** (les modèles) contient les quatre langues ; TANGENTA affiche les modèles dans la langue de l'interface. Pour une sélection, écrivez les parties dans un fichier avec `installer -showChoiceChangesXML -pkg TANGENTA-0.96-macos.pkg > choices.xml`, adaptez-le et installez avec `-applyChoiceChangesXML choices.xml`. Les polices sont placées dans `/Library/Fonts/TANGENTA`, les modèles de documents et les modèles d'IA dans `/Library/Application Support/Tangenta`.
 
 ### Debian et Ubuntu
 
 Il existe un paquet programme pour chacune des versions Debian 12, Debian 13, Ubuntu 24.04 et Ubuntu 26.04, ainsi que des paquets complémentaires communs : les modèles par langue (`tangenta-templates-de`, `tangenta-templates-en`, `tangenta-templates-fr`, `tangenta-templates-it`), `tangenta-fonts` et `tangenta-models`. Qt 6.10 est inclus dans le paquet programme. Placez les paquets dans un même dossier et installez-les dans un terminal, par exemple avec les modèles allemands :
 
 ```sh
-sudo apt install ./tangenta_0.95-1~debian13_amd64.deb ./tangenta-templates-de_0.95-1_all.deb \
-     ./tangenta-fonts_0.95-1_all.deb ./tangenta-models_0.95-1_all.deb
+sudo apt install ./tangenta_0.96-1~debian13_amd64.deb ./tangenta-templates-de_0.96-1_all.deb \
+     ./tangenta-fonts_0.96-1_all.deb ./tangenta-models_0.96-1_all.deb
 ```
 
 Omettez les compléments dont vous ne voulez pas. Plusieurs langues de modèles peuvent être installées côte à côte ; TANGENTA affiche les modèles dans la langue de l'interface (sinon en anglais). Désinstaller : `sudo apt remove tangenta tangenta-templates-de tangenta-fonts tangenta-models`
@@ -116,8 +169,8 @@ Jusqu'à la version 0.94, il existait un seul paquet `tangenta-templates` avec l
 Il existe un paquet programme pour chacun des systèmes Fedora 43 (`fc43`), AlmaLinux, Rocky Linux et RHEL 9 et 10 (`el9`, `el10`), openSUSE Tumbleweed (`suse.tw`) et openSUSE Leap 16 (`suse.lp160`), ainsi que les mêmes paquets complémentaires que pour Debian (`tangenta-templates-de`, `-en`, `-fr`, `-it`, `tangenta-fonts`, `tangenta-models`) :
 
 ```sh
-sudo dnf install ./tangenta-0.95-1.fc43.x86_64.rpm ./tangenta-templates-de-0.95-1.noarch.rpm \
-     ./tangenta-fonts-0.95-1.noarch.rpm ./tangenta-models-0.95-1.noarch.rpm
+sudo dnf install ./tangenta-0.96-1.fc43.x86_64.rpm ./tangenta-templates-de-0.96-1.noarch.rpm \
+     ./tangenta-fonts-0.96-1.noarch.rpm ./tangenta-models-0.96-1.noarch.rpm
 ```
 
 Sous openSUSE, utilisez `sudo zypper install` avec les mêmes fichiers. Désinstaller : `sudo dnf remove tangenta` ou `sudo zypper remove tangenta` (et de même pour les paquets complémentaires).
@@ -130,19 +183,19 @@ Pour Arch, Mint et tous les autres systèmes disposant de Flatpak. Les modèles 
 
 | Fichier | Contenu |
 |---|---|
-| `TANGENTA-0.95-x86_64.flatpak` | télécharge les autres modèles d'IA depuis Internet en cas de besoin |
-| `TANGENTA-0.95-x86_64-models.flatpak` | avec tous les modèles d'IA, sans connexion Internet |
+| `TANGENTA-0.96-x86_64.flatpak` | télécharge les autres modèles d'IA depuis Internet en cas de besoin |
+| `TANGENTA-0.96-x86_64-models.flatpak` | avec tous les modèles d'IA, sans connexion Internet |
 
 Lors de l'installation, Flatpak récupère le runtime KDE (Qt 6.10) sur Flathub.
 
 ```sh
-flatpak install --user TANGENTA-0.95-x86_64.flatpak
+flatpak install --user TANGENTA-0.96-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 La façon dont le service informatique définit un dossier de modèles partagé sous Linux et macOS est décrite sous [Dossiers de modèles](12-dateien.md#template-folders-linux-mac).
 
-> **Astuce :** Pour vérifier que les fichiers téléchargés n'ont pas été modifiés, utilisez le fichier de sommes de contrôle `SHA256SUMS-0.95.txt` : `sha256sum --ignore-missing -c SHA256SUMS-0.95.txt`
+> **Astuce :** Pour vérifier que les fichiers téléchargés n'ont pas été modifiés, utilisez le fichier de sommes de contrôle `SHA256SUMS-0.96.txt` : `sha256sum --ignore-missing -c SHA256SUMS-0.96.txt`
 
 ## Le premier démarrage {#first-start}
 
@@ -162,13 +215,17 @@ Ce qui se passe au démarrage se règle sous **Outils > Options > Espace de trav
 
 Si vous ouvrez un fichier en double-cliquant dessus dans l'Explorateur, TANGENTA affiche le nom du fichier et la progression jusqu'à la fin du chargement, jamais une page vide.
 
+**Simple ou Avancé :** TANGENTA propose deux façons de travailler. « Simple » affiche à gauche une barre avec modèles, formes, texte et photos et, en haut, uniquement l'essentiel ; « Avancé » affiche tous les outils, menus et menus fixes. Vous changez à tout moment en haut à droite, à côté des menus. Lorsque vous créez ou ouvrez un document, TANGENTA demande comment vous souhaitez y travailler. Vous découvrez TANGENTA ? Commencez par « Simple » et lisez le chapitre [Travailler simplement](21-einfach.md).
+
 <!-- Image: main window right after the first start -->
 
 Pour une vue d'ensemble des menus, des barres et des menus fixes, voir le chapitre [L'interface](02-oberflaeche.md).
 
 ## Créer un nouveau document {#dlg-new-document}
 
-Choisissez **Fichier > Nouveau** (`Ctrl+N`). TANGENTA crée un nouveau document avec une page A4 dans sa propre fenêtre de document.
+Choisissez **Fichier > Nouveau** (`Ctrl+N`). TANGENTA crée un nouveau document avec une page A4 dans sa propre fenêtre de document. TANGENTA demande alors si vous souhaitez travailler en « Simple » ou en « Avancé » (voir [La question à la création et à l'ouverture](21-einfach.md#simple-perspectives)).
+
+Pour une affiche, un flyer, une carte de visite ou une publication pour les réseaux sociaux, vous pouvez aussi passer par la [page d'accueil](21-einfach.md#simple-start) : un clic sur un format ou un modèle crée directement le document à la bonne taille.
 
 Si vous souhaitez choisir le format et le nombre de pages lors de la création du document, activez l'option « Afficher la boîte de dialogue « Nouveau document » » sous **Outils > Options > Espace de travail > Général**. **Fichier > Nouveau** ouvre alors la boîte de dialogue « Créer un nouveau document » :
 

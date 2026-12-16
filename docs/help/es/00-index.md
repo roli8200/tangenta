@@ -6,10 +6,12 @@ Bienvenido a TANGENTA. Esta ayuda explica cómo dibujar, diseñar, editar imáge
 
 TANGENTA es un programa gratuito de gráficos vectoriales para Windows, macOS y Linux. Está pensado para todas las personas que trabajan con gráficos vectoriales clásicos: los menús, los atajos, las ventanas acoplables y las herramientas están donde usted espera encontrarlos. `F6` dibuja un rectángulo, `Ctrl+Q` convierte en curvas, `G` inicia el relleno interactivo.
 
-- **Dibujo y formas**: rectángulo, elipse, polígono, estrella, espiral, mano alzada, Bézier, medios artísticos, formas perfectas, tablas, cotas y conectores; edición de nodos, soldar, recortar, cuchillo y borrador.
+Si solo quiere diseñar rápidamente un folleto, una invitación o una publicación para redes sociales, elija la perspectiva **Sencillo**: plantillas, formas, texto y fotos con pocos clics y **Descargar** según la finalidad. La interfaz completa se llama **Avanzado**; puede cambiar en cualquier momento arriba a la derecha, junto a los menús (véase [Trabajar de forma sencilla](21-einfach.md)).
+
+- **Dibujo y formas**: rectángulo, elipse, polígono, estrella, espiral, mano alzada, Bézier, medios artísticos, formas perfectas, tablas, gráficos, cotas y conectores; edición de nodos, soldar, recortar, cuchillo y borrador.
 - **Relleno, contorno y efectos**: rellenos degradados, patrones, texturas, relleno de malla, mezcla, silueta, extrusión, envoltura, sombra, transparencia, lente y SuperClip.
 - **Texto**: texto artístico y de párrafo, marcos enlazados, texto en trayecto, cuadrícula de línea base y revisión ortográfica.
-- **Imágenes**: importación hasta datos RAW de cámara, correcciones de imagen, efectos de mapa de bits, SuperTrace (convertir mapas de bits en vectores), edición de imágenes con IA y recortes de fondo.
+- **Imágenes**: importación hasta datos RAW de cámara, correcciones de imagen, efectos de mapa de bits, SuperTrace (convertir mapas de bits en vectores), edición de imágenes con IA, aumento de resolución con IA y recortes de fondo.
 - **Asistente de IA**: describe, dibuja y maneja TANGENTA en su documento.
 - **Archivos**: formato propio `.vek`; abre CDR, CMX, PDF, AI, SVG, EPS y DXF; exporta PDF, SVG, EPS, DXF, CDR y los formatos de imagen habituales.
 
@@ -29,7 +31,7 @@ TANGENTA es software libre bajo la Licencia Pública General de GNU, versión 3.
 
 ## Cómo está organizada esta ayuda
 
-Los capítulos se basan unos en otros. Si es nuevo en el programa, empiece por los dos primeros. Si quiere realizar una tarea concreta, como imprimir un cuadernillo o crear un PDF para la imprenta, encontrará en el capítulo [Paso a paso](18-ablaeufe.md) los procedimientos de principio a fin.
+Los capítulos se basan unos en otros. Si es nuevo en el programa, empiece por los dos primeros o directamente por [Trabajar de forma sencilla](21-einfach.md). Si quiere realizar una tarea concreta, como imprimir un cuadernillo o crear un PDF para la imprenta, encontrará en el capítulo [Paso a paso](18-ablaeufe.md) los procedimientos de principio a fin.
 
 Esta ayuda está disponible en alemán, inglés, francés, italiano, español, portugués y chino. El idioma sigue el idioma de la interfaz que haya ajustado en **Ver > Idioma**.
 
@@ -38,7 +40,7 @@ Esta ayuda está disponible en alemán, inglés, francés, italiano, español, p
 | [Primeros pasos](01-erste-schritte.md) | Instalación, primer documento, tamaño de página, guardar, abrir, deshacer |
 | [La interfaz](02-oberflaeche.md) | Ventana principal, barras, ventanas acoplables, paleta de colores, vista, zoom, varios documentos, portapapeles |
 | [Herramientas](03-werkzeuge.md) | todas las herramientas de la caja de herramientas |
-| [Edición de objetos](04-objekte.md) | seleccionar, transformar, ordenar, alinear, agrupar, dar forma, editar curvas |
+| [Edición de objetos](04-objekte.md) | seleccionar, transformar, ordenar, alinear, agrupar, dar forma, editar curvas, gráficos |
 | [Relleno y contorno](05-fuellung-kontur.md) | rellenos, contornos, colores, paleta de colores |
 | [Texto](06-text.md) | texto artístico, texto de párrafo, cuadrícula de línea base, revisión ortográfica |
 | [Efectos](07-effekte.md) | mezcla, silueta, extrusión, envoltura, sombra, transparencia, lente, SuperClip y más |
@@ -52,9 +54,10 @@ Esta ayuda está disponible en alemán, inglés, francés, italiano, español, p
 | [Atajos de teclado](15-tastenkuerzel.md) | todos los atajos por áreas |
 | [Preguntas frecuentes](16-fragen.md) | respuestas a preguntas habituales y ayuda ante problemas |
 | [CI y proyectos](17-ci-projekte.md) | imagen corporativa como paquete de CI, cascada Cliente → Proyecto → Publicación, bloqueos, firma, proyectos, comprobación de CI |
-| [Paso a paso](18-ablaeufe.md) | procedimientos de la A a la Z: imprimir, PDF listo para la imprenta, cuadernillo e imposición, documentos multilingües, combinación de correspondencia, plantillas, libros, recortes de fondo, vectorización, entrega de archivos, web |
+| [Paso a paso](18-ablaeufe.md) | procedimientos de la A a la Z: imprimir, PDF listo para la imprenta, cuadernillo e imposición, documentos multilingües, combinación de correspondencia, plantillas, libros, recortes de fondo, vectorización, entrega de archivos, web, folleto en «Sencillo», aumentar la resolución de imágenes, gráfico a partir de Excel |
 | [Efectos de mapa de bits en detalle](19-bitmap-effekte.md) | cada cuadro de diálogo de efecto y de corrección con todos sus campos |
 | [Opciones en detalle](20-optionen.md) | cada página del cuadro de diálogo Opciones con todos sus campos |
+| [Trabajar de forma sencilla](21-einfach.md) | las perspectivas «Sencillo» y «Avanzado», página de inicio, barra lateral con plantillas, elementos, texto, fotos, marca, IA y capas, barra contextual, editar imágenes, páginas, cambiar tamaño, descargar |
 
 ### Abrir la ayuda
 

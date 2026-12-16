@@ -21,6 +21,13 @@ AI, MCP, 3D, Web Search).
   from Template, Open Document, Open Last Edited Document); [ ] Show 'New Document' dialog box;
   [x] Check for new versions at startup (asks GitHub for the latest public release); note: Welcome Screen
   and Nothing start without a document, showing the start page (New, Open, recent files).
+  Perspective: "Perspective at startup:" Simple (Einfach) / Advanced (Fortgeschritten) / (•) Last used / Adobe®
+  Illustrator® / Adobe® InDesign® (key `ws/general/startPerspective`, index 0/1/2/3/4: the two perspectives for switchers
+  are appended so stored values stay valid); [x] Ask for the perspective when creating and opening
+  (`ws/general/askPerspective`; the question's "Don't ask again" clears it; default from the machine value
+  `AskPerspective`); note on the two perspectives and where to switch (top right next to the menus, Window ›
+  Perspective); note on the perspectives for switchers (all commands of Advanced, arrangement and shortcuts like the
+  model program).
   Undo levels: Regular 150, Bitmap effects 2 (grayed out).
   User interface: Language: Same as system / Deutsch / English / Français / Italiano / Español / Português /
   简体中文 (takes effect at the next start); Color scheme: Same as system / (•) Light / Dark (key
@@ -249,6 +256,21 @@ AI, MCP, 3D, Web Search).
   ends).
 - Web Search: note. Search service: (•) SearXNG (own server) / ( ) Brave Search API; SearXNG address
   http://127.0.0.1:8888; SearXNG key (if required) (masked); Brave key (masked); Test + result line.
+
+## Machine policies (perspective)
+
+Schools and clubs can preset the perspective for everyone on a computer, in the same three places as the global
+template folder: Windows `HKLM\Software\TANGENTA` (MSI properties `PERSPECTIVE=Simple|Advanced|Illustrator|InDesign` and
+`ASKPERSPECTIVE=0|1`, also as Setup.exe variables `Perspective` and `AskPerspective`); Linux
+`/etc/tangenta/tangenta.ini`, section `[Perspective]` (Flatpak reads `/run/host/etc/tangenta/tangenta.ini`); macOS:
+profile or plist `ch.tangenta.Tangenta` (keys at the top level). `VEK_SYSTEM_CONFIG` replaces the file (tests).
+
+| Key | Type | Meaning |
+|---|---|---|
+| `DefaultPerspective` | text `Simple` / `Advanced` / `Illustrator` / `InDesign` | perspective while the user has not used one yet (with "Last used") |
+| `AskPerspective` | DWORD / `0`, `1` | default of "Ask for the perspective when creating and opening" |
+
+The user's own choices (option values, last perspective) take precedence.
 
 ## Machine policies (CI)
 

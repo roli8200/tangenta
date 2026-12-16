@@ -27,6 +27,16 @@ While you type, these keys apply:
 
 > **Tip:** While you are typing, all keys belong to the text. Letter shortcuts such as `F` or `T` do not switch tools then.
 
+### Text fields with automatic height {#text-autoheight}
+
+Texts you insert in "Simple" are **text fields**: paragraph text frames whose height follows the text. The text wraps at the width of the frame; if you write more, the frame becomes taller; if you delete text, it becomes shorter. This way, text never overflows, and no empty space remains below the text.
+
+- The handles on the left and right change the width; the frame keeps its automatic height.
+- If you drag the top or bottom handle in "Advanced", the text field becomes an ordinary paragraph text frame with this fixed height.
+- If you link a text field to another frame, the fixed heights of the chain apply.
+
+Older versions of TANGENTA read a text field as a paragraph text frame with the height it had when it was saved. More about working with text fields in "Simple": [The text field](21-einfach.md#simple-textfeld).
+
 <!-- Image: artistic text and paragraph text with a dashed frame side by side -->
 
 ## Formatting characters and paragraphs
@@ -70,6 +80,8 @@ In the **Text** menu, you turn two paragraph formats on and off:
 
 - **Text > Bullets**: puts a bullet in front of the paragraph.
 - **Text > Drop Cap**: enlarges the first letter of the paragraph across three lines.
+
+In "Simple", you set numbered lists (1., 2., 3. …), strikethrough and capitalization in the context bar, see [Formatting text](21-einfach.md#simple-context-text). They are kept in "Advanced".
 
 While you type, both commands apply to the paragraph containing the cursor or to all selected paragraphs; if a text object is only selected, they apply to the entire text.
 
@@ -264,20 +276,24 @@ QuickCorrect improves text as you type. You set it up under **Tools > Options �
 
 ## Installing bundled fonts {#dlg-fonts}
 
-On Windows, TANGENTA comes with 226 free font families (licenses OFL, Apache and similar). The setup places them in the program folder and opens this dialog at the end; later you reach it under **Tools > Install fonts**. Installed fonts are available in all programs, for example in Word too.
+TANGENTA comes with 226 free font families (licenses OFL, Apache and similar). Installed fonts are available in all programs, for example in Word too.
+
+**Windows:** You choose the fonts already in the setup, and the setup installs them directly in Windows: all of them with the typical installation, the selected ones with the custom installation (**Fonts** tab, see [Installation](01-erste-schritte.md#setup-custom)). Later you change the selection under **Settings > Apps > TANGENTA > Modify**, **Fonts** tab. **Tools > Install fonts …** explains this way; if the setup has kept a copy of itself, **Open Setup** opens it directly at **Change**.
+
+The **Install fonts** dialog appears only if the fonts are in the program folder, for example in an installation created by an older version of TANGENTA:
 
 | Part | Purpose |
 |---|---|
 | List on the left | fonts by group (sans-serif, serif, display, handwriting, technical, decorative, historic); for each family the number of styles, the license and the status |
 | **Search** | shows only families whose name, group or license contains the search text |
 | Preview on the right | all styles of the selected family with your own sample text and in a size you choose; the preview comes directly from the font file, nothing is installed for it |
-| **All**, **None**, **As installed** | checks all boxes, clears all of them or restores the current state |
+| **All**, **None**, **Recommended**, **As installed** | checks all boxes, clears all of them, selects about 30 popular families from all categories or restores the current state |
 | **For all users of this computer** | installs to `C:\Windows\Fonts`; Windows asks for administrator rights |
 | **Only for me** | installs only for the signed-in user, without administrator rights |
 
 A check mark means: install or keep installed. If you clear the check mark of an installed family, **Apply** removes it again. The **Status** column shows beforehand what will happen ("will be installed", "will be removed"), the line at the bottom shows the total. Families that are already on the computer from another source are shown in the list as "already on the system"; TANGENTA does not change them.
 
-Even without installing them, templates and documents with bundled fonts look right in TANGENTA: when opening, TANGENTA loads the missing fonts for its own use. You only need to install them if you also need them in other programs or want to see them in the font list at all times.
+If the fonts are in the program folder, templates and documents with bundled fonts look right in TANGENTA even without installing them: when opening, TANGENTA loads the missing fonts for its own use. If a font is missing entirely (on Windows: not selected in the setup), TANGENTA shows a similar one. You only need to install them if you also need them in other programs or want to see them in the font list at all times.
 
 On macOS you choose the fonts in the installer (**Customize**), on Linux with the package `tangenta-fonts`.
 

@@ -1,5 +1,4 @@
 #include "Language.h"
-#include "TableFormula.h"
 #include "TemplateFields.h"
 
 #include <QApplication>
@@ -102,6 +101,13 @@ QString activeLanguage()
     return QStringLiteral("en");
 }
 
+QLocale uiLocale()
+{
+    QLocale locale(activeLanguage());
+    locale.setNumberOptions(QLocale::OmitGroupSeparator);
+    return locale;
+}
+
 void applyLanguageFont(const QString& code)
 {
     static const QFont original = QApplication::font();
@@ -127,10 +133,7 @@ void installTranslations()
     const QString code = activeLanguage();
     applyLanguageFont(code);
     templatefields::setFallbackLanguage(code);
-    // Zahlen in Tabellen: Tausendertrennung der Sprache (Video 61: Schweizer Apostroph auch bei englischer Oberfläche)
-    tablecalc::setGroupSeparator(code == QLatin1String("de") ? QChar(0x2019)
-                                 : (code == QLatin1String("en") || code == QLatin1String("zh")) ? QChar(u',')
-                                                                                                : QChar(0x202f));
+    // Zahlen in Tabellen folgen der Region des Systems, nicht der Oberflächensprache (tablecalc, ROKA 16.12.2026)
     // Deutsch steht im Quelltext, braucht also nur die Mehrzahl und Qts eigene Texte
     if (code != QLatin1String("de")) {
         static QTranslator app;

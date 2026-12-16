@@ -81,6 +81,18 @@ a { color: #1f5fae; }
 <td>creare immagini per un sito web o per i social media</td>
 <td><a href="#workflow-web">Esportare per il web e i social media</a></td>
 </tr>
+<tr>
+<td>creare in fretta un volantino, senza i tanti strumenti</td>
+<td><a href="#workflow-flyer-simple">Creare un volantino in «Semplice»</a></td>
+</tr>
+<tr>
+<td>rendere più nitide per la stampa le foto troppo piccole</td>
+<td><a href="#workflow-upscale">Aumentare la risoluzione delle immagini per la stampa</a></td>
+</tr>
+<tr>
+<td>mostrare come grafico i numeri di Excel o Calc</td>
+<td><a href="#workflow-chart">Grafico da una tabella Excel o Calc</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="workflow-print"><a name="workflow-print"></a>Stampare con la propria stampante</h2>
@@ -103,7 +115,7 @@ a { color: #1f5fae; }
 <li>Creare il documento direttamente nel <strong>formato finito</strong> (ad esempio A4 o 85 x 55 mm), con <strong>File &gt; Nuovo</strong> oppure nella barra delle proprietà quando nessun oggetto è selezionato.</li>
 <li>Chiedere alla tipografia l'<strong>abbondanza</strong> (spesso 2 o 3 mm). Inserirla sotto <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Dimensioni pagina</strong> in <strong>Abbondanza:</strong> e attivare <strong>Mostra l'area di abbondanza</strong>: una linea rossa tratteggiata mostra ora fin dove immagini e aree devono sporgere oltre il bordo della pagina.</li>
 <li>Trascinare le immagini di sfondo e le aree colorate che devono arrivare fino al bordo <strong>fino alla linea tratteggiata</strong>. I testi e i loghi importanti, invece, restano a qualche millimetro dal bordo della pagina.</li>
-<li>Controllare le immagini: in stampa richiedono circa 300 dpi nella dimensione stampata. Un'immagine ingrandita molto diventa sfocata.</li>
+<li>Controllare le immagini: in stampa richiedono circa 300 dpi nella dimensione stampata. Un'immagine ingrandita molto diventa sfocata. Per le immagini troppo piccole aumentare la risoluzione con <a href="#workflow-upscale">Aumentare la risoluzione delle immagini per la stampa</a>.</li>
 </ol>
 <p><strong>Scrivere il PDF</strong></p>
 <p>Ci sono due modi; chiedere alla tipografia che cosa richiede.</p>
@@ -343,7 +355,7 @@ a { color: #1f5fae; }
 <li>Salvare il documento.</li>
 <li>Scegliere <strong>File &gt; Raccogli per l’output …</strong> e una cartella di destinazione. TANGENTA vi crea la cartella «‹Nome› – Output».</li>
 <li>Al suo interno si trovano: una copia del documento (<code>.vek</code>), un PDF di tutte le pagine, le cartelle «Caratteri» (tutti i file dei font usati), «Immagini» (le immagini nella loro forma originale), in presenza di pagine collocate «Documenti collegati» e il rapporto «Info-output.txt».</li>
-<li>Leggere il messaggio finale: indica i font senza file di font e le immagini con risoluzione bassa (sotto i 200 dpi). Sostituire tali immagini o chiarire la cosa con il destinatario.</li>
+<li>Leggere il messaggio finale: indica i font senza file di font e le immagini con risoluzione bassa (sotto i 200 dpi). Sostituire tali immagini, aumentarne la risoluzione con <a href="#workflow-upscale">Aumentare la risoluzione delle immagini per la stampa</a> o chiarire la cosa con il destinatario.</li>
 <li>Comprimere la cartella (ad esempio come ZIP) e inviarla.</li>
 </ol>
 <blockquote>
@@ -367,8 +379,61 @@ a { color: #1f5fae; }
 </ol>
 <blockquote>
 <p><strong>Suggerimento:</strong> Più pagine come piccolo sito web si scrivono con <strong>File &gt; Pubblica sul Web: HTML …</strong>.</p>
+<p><strong>Suggerimento:</strong> In «Semplice» si fa prima: <strong>Ridimensiona …</strong> trasforma ad esempio un manifesto in un post Instagram (1080 × 1350 px), <strong>Scarica &gt; Immagine PNG</strong> scrive ogni pagina esattamente in questi pixel. Vedere <a href="21-einfach.html#simple-resize">Ridimensiona</a> e <a href="21-einfach.html#simple-download">Scarica</a>.</p>
 </blockquote>
 <p>Per saperne di più: <a href="12-dateien.html#dlg-export">Esportare</a>.</p>
+<h2 id="workflow-flyer-simple"><a name="workflow-flyer-simple"></a>Creare un volantino in «Semplice»</h2>
+<p>Si vuole creare in fretta un volantino, ad esempio per la festa di un'associazione, e consegnarlo come PDF alla tipografia. Basta la prospettiva «Semplice».</p>
+<ol>
+<li><strong>Iniziare:</strong> in alto a destra accanto ai menu fare clic sul pulsante con la prospettiva attuale e scegliere <strong>Semplice</strong>. Se non è aperto alcun documento compare la pagina iniziale; altrimenti la apre il pulsante <strong>Home</strong> nella barra superiore.</li>
+<li><strong>Scegliere un modello o un formato:</strong> digitare «volantino» nel campo di ricerca della pagina iniziale. Fare clic su un modello che piace oppure sul formato <strong>Volantino A5</strong> per una pagina vuota. Se TANGENTA chiede come si vuole lavorare, fare clic su <strong>Semplice</strong>.</li>
+<li><strong>Portare un modello su una pagina vuota (se si è partiti da una pagina vuota):</strong> aprire a sinistra la scheda <strong>Modelli</strong>, fare clic su un modello e scegliere <strong>Applica a questa pagina</strong>.</li>
+<li><strong>Modificare i testi:</strong> fare doppio clic su un testo del modello e digitare il proprio testo. Carattere, dimensione, colore e allineamento si cambiano in alto nella barra contestuale. Un altro testo si inserisce dalla scheda <strong>Testo</strong> oppure con il tasto <code>T</code>.</li>
+<li><strong>Inserire le foto:</strong> aprire la scheda <strong>Foto</strong>, cercare un soggetto e trascinare la foto su una cornice foto del modello o in un punto libero. Le proprie foto si trascinano da Esplora file sulla pagina oppure si inseriscono con <strong>Inserisci immagine …</strong>. Un doppio clic sulla cornice seleziona la foto al suo interno; spostarla o ingrandirla finché l'inquadratura è giusta.</li>
+<li><strong>Decorare (se si vuole):</strong> nella scheda <strong>Elementi</strong> si trovano adesivi come «Nuovo» o «Inaugurazione», icone e sfondi. Un clic li inserisce, il colore si cambia nella barra contestuale.</li>
+<li><strong>Controllare l'abbondanza:</strong> fare clic in un punto vuoto accanto alla pagina, in modo che non sia selezionato nulla. La barra contestuale mostra <strong>Abbondanza:</strong>; inserire il valore indicato dalla tipografia (di solito 3 mm). Sfondi e foto che arrivano fino al bordo devono sporgere oltre il bordo della pagina.</li>
+<li><strong>Scaricare:</strong> fare clic su <strong>Scarica</strong> in alto a destra, poi su <strong>PDF per la tipografia</strong>. Lasciare selezionate <strong>Tutte</strong> le pagine e fare clic su <strong>Scarica</strong>. Salvare il file; TANGENTA propone «Nome – pronto-per-la-stampa.pdf».</li>
+<li><strong>Salvare:</strong> salvare il volantino anche con <strong>File &gt; Salva</strong> (<code>Ctrl+S</code>) come file <code>.vek</code>. Solo così lo si potrà modificare in seguito.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Testi e loghi importanti devono stare a qualche millimetro dal bordo della pagina, altrimenti la tipografia potrebbe tagliarli.</p>
+<p><strong>Attenzione:</strong> Per la stampa le foto richiedono circa 300 dpi nella dimensione stampata. Le foto troppo piccole si ingrandiscono con <a href="#workflow-upscale">Aumentare la risoluzione delle immagini per la stampa</a>. Molte foto libere richiedono l'attribuzione dell'autore: scrivere la fonte in piccolo sul volantino.</p>
+</blockquote>
+<p>Per saperne di più: <a href="21-einfach.html">Lavorare in modo semplice</a>, <a href="21-einfach.html#simple-start">La pagina iniziale</a>, <a href="21-einfach.html#simple-download">Scarica</a>, <a href="#workflow-print-pdf">PDF pronto per la stampa per la tipografia</a>.</p>
+<h2 id="workflow-upscale"><a name="workflow-upscale"></a>Aumentare la risoluzione delle immagini per la stampa</h2>
+<p>Si vuole far stampare un documento, ma alcune foto hanno troppo pochi pixel per la loro dimensione sulla pagina. In stampa risulterebbero sfocate. Con l'IA si aumenta la risoluzione di tutte le foto troppo piccole in una volta, senza che l'impaginazione cambi.</p>
+<ol>
+<li><strong>Trovare le immagini troppo piccole:</strong> scegliere <strong>File &gt; Condividi come PDF …</strong>, sotto <strong>Predef. PDF:</strong> <strong>Prestampa</strong> e fare clic su <strong>Impostazioni …</strong>. L'ultima scheda (<strong>Nessun problema</strong> o <strong>Problemi</strong>) segnala ad esempio «2 bitmap con meno di 150 dpi» e indica la risoluzione più bassa. <strong>File &gt; Raccogli per l’output …</strong> elenca nel rapporto le immagini sotto i 200 dpi. Il quadro preciso lo dà la finestra di dialogo del passaggio successivo.</li>
+<li><strong>Aprire la finestra di dialogo:</strong> selezionare una foto qualsiasi del documento e aprire <strong>Bitmap &gt; Aumenta risoluzione con IA …</strong>. In «Semplice» fare clic su <strong>Aumenta risoluzione</strong> nella barra contestuale.</li>
+<li><strong>Scegliere l'obiettivo:</strong> lasciare <strong>Per la stampa: 300 dpi</strong>. Per stampe grandi che si guardano da vicino, scegliere <strong>Per stampe grandi: 400 dpi</strong>.</li>
+<li><strong>Tutte le immagini troppo piccole:</strong> sotto <strong>Immagini:</strong> scegliere <strong>Tutte le immagini sotto 300 dpi</strong>. La finestra di dialogo indica quante immagini sono (tutte le pagine, pagina master e lingue) e quanto saranno grandi all'incirca i file.</li>
+<li><strong>Scegliere la qualità:</strong> con una scheda grafica dedicata è preselezionata <strong>Qualità migliore (foto)</strong>, altrimenti <strong>Veloce</strong>. La riga sotto indica la durata approssimativa. Nell'anteprima a sinistra si vede che cosa fa l'IA con il centro dell'immagine (a sinistra senza, a destra con l'IA).</li>
+<li><strong>Avviare:</strong> fare clic su <strong>Aumenta risoluzione</strong>. Se mancano i modelli, scaricarli prima con <strong>Scarica i modelli</strong> (una sola volta). Mentre TANGENTA calcola, una finestra mostra lo stato; <strong>Annulla</strong> lascia tutte le immagini come erano.</li>
+<li><strong>Controllare e salvare:</strong> impostare lo zoom al 100 % e controllare le foto, in particolare volti e scritte nell'immagine. Se qualcosa non piace, <code>Ctrl+Z</code> annulla tutte le immagini in un solo passaggio. Salvare il documento e scrivere il PDF per la tipografia (vedere <a href="#workflow-print-pdf">PDF pronto per la stampa per la tipografia</a>); la verifica preliminare non segnala più le immagini.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Se si hanno le foto in una risoluzione migliore (ad esempio l'originale della fotocamera invece di un'immagine ridotta ricevuta per e-mail), inserire prima quelle. L'IA aggiunge dettagli che inventa; una vera foto più grande è sempre migliore.</p>
+<p><strong>Suggerimento:</strong> Sul processore «Qualità migliore» richiede molto tempo con foto grandi. Calcolare prima con <strong>Veloce</strong> e controllare il risultato; per la maggior parte degli stampati è sufficiente. La scheda grafica si imposta in <a href="09-ki.html#ai-gpu">Scheda grafica per i modelli IA</a>.</p>
+</blockquote>
+<p>Per saperne di più: <a href="08-bitmaps.html#dlg-ai-upscale">Aumenta risoluzione con IA</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>, <a href="12-dateien.html#collect-output">Raccogli per l'output</a>.</p>
+<h2 id="workflow-chart"><a name="workflow-chart"></a>Grafico da una tabella Excel o Calc</h2>
+<p>Si hanno dei numeri in Microsoft Excel o LibreOffice Calc, ad esempio il fatturato per trimestre, e se ne vuole fare un grafico per un rapporto o un manifesto.</p>
+<ol>
+<li><strong>Preparare la tabella:</strong> nella prima riga scrivere i nomi delle serie (ad esempio «2025», «2026») e nella prima colonna le categorie (ad esempio da «Q1» a «Q4»). Nelle celle ci sono solo numeri, senza unità come «CHF».</li>
+<li><strong>Copiare:</strong> in Excel o Calc selezionare l'intera tabella insieme alla prima riga e alla prima colonna e copiarla (<code>Ctrl+C</code>).</li>
+<li><strong>Aprire la finestra di dialogo:</strong> in TANGENTA scegliere <strong>Modifica &gt; Grafico &gt; Grafico …</strong>. In «Semplice» inserire un tipo dalla scheda <strong>Elementi</strong>, sezione <strong>Grafici</strong>, e poi fare clic su <strong>Modifica dati …</strong> nella barra contestuale.</li>
+<li><strong>Scegliere il tipo:</strong> fare clic in alto sul tipo, ad esempio <strong>Grafico a colonne</strong>.</li>
+<li><strong>Incollare:</strong> fare clic nella tabella della finestra di dialogo e premere <code>Ctrl+V</code> (oppure il pulsante <strong>Prendi la tabella dagli appunti (Excel, LibreOffice Calc)</strong>). L'anteprima mostra subito il grafico. Sotto la tabella è indicato quante categorie e serie sono state riconosciute. Le celle rosse non contengono un numero.</li>
+<li><strong>Invece di copiare, leggere un file:</strong> <strong>Importa tabella (CSV, Excel, Calc) …</strong> legge direttamente un file <code>.xlsx</code>, <code>.ods</code> o <code>.csv</code>.</li>
+<li><strong>Impostare l'aspetto:</strong> nella scheda <strong>Aspetto</strong> inserire il <strong>Titolo:</strong>, scegliere la <strong>Legenda:</strong> e attivare <strong>Mostra valori</strong>; sotto <strong>Unità:</strong> scegliere ad esempio CHF o %. Nella scheda <strong>Colori e carattere</strong> scegliere la <strong>Serie di colori:</strong>; se è collegato un pacchetto CI, lì si trovano i colori del marchio.</li>
+<li><strong>Inserire:</strong> fare clic su <strong>Inserisci</strong> (o <strong>OK</strong>). Spostare e ridimensionare il grafico come qualsiasi oggetto.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Il grafico riprende i numeri, ma non resta collegato al file Excel o Calc. Se i numeri cambiano, fare doppio clic sul grafico e incollare di nuovo la tabella.</p>
+<p><strong>Attenzione:</strong> I grafici a torta e ad anello mostrano solo la prima serie. Per confrontare più anni usare colonne o barre.</p>
+<p><strong>Suggerimento:</strong> Se il documento deve aprirsi anche con una versione precedente di TANGENTA (fino alla 0.95) o se si vogliono modellare liberamente singole colonne, alla fine convertire il grafico in forme e testi con <strong>Disponi &gt; Converti in curve</strong> (<code>Ctrl+Q</code>).</p>
+</blockquote>
+<p>Per saperne di più: <a href="04-objekte.html#charts">Grafici</a>, <a href="04-objekte.html#dlg-chart">Dati del grafico</a>.</p>
 <h2 id="workflow-more"><a name="workflow-more"></a>Altre procedure</h2>
 <ul>
 <li><strong>Creare una QR-fattura:</strong> come creare una fattura con sezione pagamento QR svizzera e collegarla a una tabella è descritto in <a href="07-effekte.html#dlg-qrbill">QR-fattura svizzera</a>.</li>

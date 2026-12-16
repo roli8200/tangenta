@@ -299,6 +299,7 @@ Das Werkzeug **Text** (`F8`):
 - `Umschalt`+Klick oder Ziehen über Zellen markiert einen Bereich.
 - Eine Palettenfarbe (Linksklick) färbt den Hintergrund der aktuellen Zelle.
 - `Esc` oder ein Klick ausserhalb beendet die Bearbeitung.
+- **Tabellenstil** in der Eigenschaftsleiste gestaltet die ganze Tabelle aus einer Akzentfarbe: Stil (Linien, Streifen, Abgerundet, Rahmen, Gitter, Nur Kopflinie, Schlicht), Titel-, Kopf- und Summenzeile, erste Spalte und **Akzentfarbe …**. Neue Zeilen nehmen den Stil an, eigene Zellfarben gehen vor (siehe [Tabellen in «Einfach»](21-einfach.md#simple-elemente-tables)).
 
 ### Aus Excel oder Calc einfügen {#table-paste}
 

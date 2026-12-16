@@ -20,6 +20,9 @@ Algumas tarefas exigem vários comandos na ordem certa: imprimir um livreto, cri
 | transformar um logotipo digitalizado em vetores | [Vetorizar um logotipo ou esboço](#workflow-trace) |
 | reunir todos os arquivos para a gráfica ou para colegas | [Reunir arquivos para envio](#workflow-collect) |
 | gerar imagens para um site ou para redes sociais | [Exportar para a web e para redes sociais](#workflow-web) |
+| criar rapidamente um folheto, sem as muitas ferramentas | [Criar um folheto na perspectiva "Simples"](#workflow-flyer-simple) |
+| deixar mais nítidas fotos pequenas demais para a impressão | [Aumentar a resolução de imagens para impressão](#workflow-upscale) |
+| mostrar números do Excel ou do Calc como gráfico | [Gráfico a partir de uma tabela do Excel ou do Calc](#workflow-chart) |
 
 ## Imprimir na sua própria impressora {#workflow-print}
 
@@ -48,7 +51,7 @@ Você quer mandar imprimir profissionalmente um cartaz, um folheto ou um calend�
 1. Crie o documento já no **formato final** (por exemplo, A4 ou 85 x 55 mm), com **Arquivo > Novo** ou na barra de propriedades, sem nenhum objeto selecionado.
 2. Pergunte à gráfica qual é a **sangria** (muitas vezes 2 ou 3 mm). Informe-a em **Ferramentas > Opções … > Documento > Tamanho da página**, no campo **Sangria:**, e ative **Mostrar área de sangria**: uma linha vermelha tracejada mostra agora até onde imagens e áreas precisam ultrapassar a borda da página.
 3. Estenda as imagens de fundo e as áreas de cor que devem ir até a borda **até a linha tracejada**. Textos e logotipos importantes, ao contrário, ficam a alguns milímetros da borda da página.
-4. Verifique as imagens: na impressão, elas precisam de cerca de 300 dpi no tamanho impresso. Uma imagem muito ampliada fica desfocada.
+4. Verifique as imagens: na impressão, elas precisam de cerca de 300 dpi no tamanho impresso. Uma imagem muito ampliada fica desfocada. Para imagens pequenas demais, aumente a resolução com [Aumentar a resolução de imagens para impressão](#workflow-upscale).
 
 **Gravar o PDF**
 
@@ -264,7 +267,7 @@ Você quer entregar um documento a uma gráfica, a uma agência ou a outro compu
 1. Salve o documento.
 2. Escolha **Arquivo > Reunir para saída …** e uma pasta de destino. O TANGENTA cria nela a pasta "‹Nome› – Saída".
 3. Nela ficam: uma cópia do documento (`.vek`), um PDF de todas as páginas, as pastas "Fontes" (todos os arquivos de fonte usados), "Imagens" (as imagens em sua forma original), no caso de páginas colocadas "Documentos vinculados", e o relatório "Info-saida.txt".
-4. Leia a mensagem no final: ela indica fontes cujo arquivo não foi encontrado e imagens com baixa resolução (abaixo de 200 dpi). Substitua essas imagens ou combine com o destinatário.
+4. Leia a mensagem no final: ela indica fontes cujo arquivo não foi encontrado e imagens com baixa resolução (abaixo de 200 dpi). Substitua essas imagens, aumente a resolução delas com [Aumentar a resolução de imagens para impressão](#workflow-upscale) ou combine com o destinatário.
 5. Compacte a pasta (por exemplo, como ZIP) e envie-a.
 
 > **Atenção:** Verifique a licença das fontes antes de repassar arquivos de fonte. Muitas vezes basta um PDF sem os arquivos de fonte: no [PDF pronto para impressão](#workflow-print-pdf), as fontes estão incorporadas.
@@ -287,7 +290,68 @@ Você quer gerar um gráfico, uma publicação ou um banner como imagem para um 
 
 > **Dica:** Várias páginas como um pequeno site são gravadas por **Arquivo > Publicar na web: HTML …**.
 
+> **Dica:** Na perspectiva "Simples" é mais rápido: **Redimensionar …** transforma, por exemplo, um cartaz em um post do Instagram (1080 × 1350 px), e **Baixar > Imagem PNG** grava cada página exatamente com esses pixels. Veja [Redimensionar](21-einfach.md#simple-resize) e [Baixar](21-einfach.md#simple-download).
+
 Saiba mais: [Exportando](12-dateien.md#dlg-export).
+
+## Criar um folheto na perspectiva "Simples" {#workflow-flyer-simple}
+
+Você quer criar rapidamente um folheto, por exemplo para a festa de uma associação, e mandá-lo como PDF para a gráfica. Para isso, basta a perspectiva "Simples".
+
+1. **Começar:** clique no botão com a perspectiva atual no canto superior direito, ao lado dos menus, e escolha **Simples**. Se nenhum documento estiver aberto, você vê a página inicial; caso contrário, **Início** na barra superior a abre.
+2. **Escolher um modelo ou um formato:** digite "folheto" no campo de pesquisa da página inicial. Clique em um modelo de que goste ou no formato **Panfleto A5** para uma página vazia. Se o TANGENTA perguntar como você quer trabalhar, clique em **Simples**.
+3. **Levar um modelo para uma página vazia (se você começou com uma página vazia):** abra a aba **Modelos** à esquerda, clique em um modelo e escolha **Aplicar a esta página**.
+4. **Alterar os textos:** clique duas vezes em um texto do modelo e digite o seu texto. Fonte, tamanho, cor e alinhamento são alterados em cima, na barra contextual. Para inserir mais um texto, use a aba **Texto** ou a tecla `T`.
+5. **Inserir fotos:** abra a aba **Fotos**, pesquise um motivo e arraste a foto para uma moldura de foto do modelo ou para um espaço livre. As suas próprias fotos você arrasta do Explorer para a página ou insere com **Inserir imagem …**. Um clique duplo na moldura seleciona a foto dentro dela; mova-a ou amplie-a até o enquadramento ficar certo.
+6. **Decorar (se quiser):** na aba **Elementos** você encontra adesivos como "Novo" ou "Inauguração", ícones e fundos. Um clique insere o elemento; a cor é alterada na barra contextual.
+7. **Verificar a sangria:** clique em um lugar vazio ao lado da página, para que nada fique selecionado. A barra contextual mostra **Sangria:**; digite o valor da gráfica (geralmente 3 mm). Fundos e fotos que vão até a borda precisam ultrapassar a borda da página.
+8. **Baixar:** clique em **Baixar** no canto superior direito e depois em **PDF para a gráfica**. Deixe **Todas** as páginas selecionadas e clique em **Baixar**. Salve o arquivo; o TANGENTA sugere "Nome – pronto-para-impressao.pdf".
+9. **Salvar:** salve também o folheto com **Arquivo > Salvar** (`Ctrl+S`) como arquivo `.vek`. Só assim você poderá alterá-lo depois.
+
+> **Atenção:** Textos e logotipos importantes precisam de alguns milímetros de distância da borda da página; caso contrário, a gráfica pode cortá-los.
+
+> **Atenção:** Para impressão, as fotos precisam de cerca de 300 dpi no tamanho impresso. Para fotos pequenas demais, aumente a resolução com [Aumentar a resolução de imagens para impressão](#workflow-upscale). Muitas fotos gratuitas exigem a atribuição de autoria: escreva o crédito em letras pequenas no folheto.
+
+Saiba mais: [Trabalhar na perspectiva Simples](21-einfach.md), [A página inicial](21-einfach.md#simple-start), [Baixar](21-einfach.md#simple-download), [PDF pronto para impressão na gráfica](#workflow-print-pdf).
+
+## Aumentar a resolução de imagens para impressão {#workflow-upscale}
+
+Você quer mandar imprimir um documento, mas algumas fotos têm poucos pixels para o tamanho delas na página. Na impressão, elas ficariam borradas. Com a IA, você aumenta a resolução de todas as fotos pequenas demais de uma só vez, sem que o layout mude.
+
+1. **Encontrar as imagens pequenas demais:** escolha **Arquivo > Compartilhar como PDF …**, em **Predefinição de PDF:** escolha **Pré-impressão** e clique em **Configurações …**. A última guia (**Nenhum problema** ou **Problemas**) informa, por exemplo, "2 bitmaps abaixo de 150 dpi" e indica a resolução mais baixa. **Arquivo > Reunir para saída …** lista no relatório as imagens abaixo de 200 dpi. A visão geral exata é dada pela caixa de diálogo do próximo passo.
+2. **Abrir a caixa de diálogo:** selecione qualquer foto do documento e abra **Bitmaps > Aumentar resolução com IA …**. Na perspectiva "Simples", clique em **Aumentar resolução** na barra contextual.
+3. **Escolher o objetivo:** deixe **Para impressão: 300 dpi**. Para impressões grandes, que são vistas de perto, escolha **Para impressões grandes: 400 dpi**.
+4. **Todas as imagens pequenas demais:** em **Imagens:**, escolha **Todas as imagens abaixo de 300 dpi**. A caixa de diálogo informa quantas imagens são (todas as páginas, página mestre e idiomas) e o tamanho aproximado que os arquivos terão depois.
+5. **Escolher a qualidade:** com uma placa gráfica dedicada, **Melhor qualidade (fotos)** vem pré-selecionada; caso contrário, **Rápido**. A linha abaixo indica a duração aproximada. Veja na visualização à esquerda o que a IA faz com o centro da imagem (à esquerda sem IA, à direita com IA).
+6. **Iniciar:** clique em **Aumentar resolução**. Se os modelos estiverem faltando, baixe-os antes com **Baixar modelos** (uma única vez). Enquanto o TANGENTA calcula, uma janela mostra o andamento; **Cancelar** deixa todas as imagens como estavam.
+7. **Verificar e salvar:** aplique zoom de 100 % e verifique as fotos, principalmente rostos e texto na imagem. Se algo não agradar, `Ctrl+Z` desfaz todas as imagens em uma única etapa. Salve o documento e grave o PDF para a gráfica (veja [PDF pronto para impressão na gráfica](#workflow-print-pdf)); a comprovação não informa mais essas imagens.
+
+> **Atenção:** Se você tiver as fotos em uma resolução melhor (por exemplo, o original da câmera em vez de uma imagem reduzida recebida por e-mail), insira essas primeiro. A IA acrescenta detalhes que ela inventa; uma foto realmente maior é sempre melhor.
+
+> **Dica:** No processador, "Melhor qualidade" demora bastante com fotos grandes. Calcule primeiro com **Rápido** e verifique o resultado; para a maioria dos impressos, ele basta. Uma placa gráfica é configurada em [Placa gráfica para os modelos de IA](09-ki.md#ai-gpu).
+
+Saiba mais: [Aumentar resolução com IA](08-bitmaps.md#dlg-ai-upscale), [PDF](12-dateien.md#dlg-pdf), [Reunir para saída](12-dateien.md#collect-output).
+
+## Gráfico a partir de uma tabela do Excel ou do Calc {#workflow-chart}
+
+Você tem números no Microsoft Excel ou no LibreOffice Calc, por exemplo o faturamento por trimestre, e quer transformá-los em um gráfico para um relatório ou um cartaz.
+
+1. **Preparar a tabela:** escreva na primeira linha os nomes das séries (por exemplo "2025", "2026") e na primeira coluna as categorias (por exemplo "T1" a "T4"). As células contêm apenas números, sem unidade como "CHF".
+2. **Copiar:** no Excel ou no Calc, selecione a tabela inteira, incluindo a primeira linha e a primeira coluna, e copie-a (`Ctrl+C`).
+3. **Abrir a caixa de diálogo:** no TANGENTA, escolha **Editar > Gráfico > Gráfico …**. Na perspectiva "Simples", insira um tipo na aba **Elementos**, em **Gráficos**, e depois clique em **Editar dados …** na barra contextual.
+4. **Escolher o tipo:** clique no tipo em cima, por exemplo **Gráfico de colunas**.
+5. **Colar:** clique na tabela da caixa de diálogo e pressione `Ctrl+V` (ou o botão **Usar a tabela da área de transferência (Excel, LibreOffice Calc)**). A visualização mostra o gráfico imediatamente. Abaixo da tabela aparece quantas categorias e séries foram reconhecidas. Células vermelhas não contêm número.
+6. **Em vez de copiar, ler o arquivo:** **Importar tabela (CSV, Excel, Calc) …** lê diretamente um arquivo `.xlsx`, `.ods` ou `.csv`.
+7. **Formatar:** na guia **Aparência**, digite o **Título:**, escolha a **Legenda:** e ative **Mostrar valores**; em **Unidade:**, escolha, por exemplo, CHF ou %. Na guia **Cores e fonte**, escolha a **Paleta:**; se houver um pacote de CI vinculado, as cores da marca aparecem ali.
+8. **Inserir:** clique em **Inserir** (ou **OK**). Mova e dimensione o gráfico como qualquer objeto.
+
+> **Atenção:** O gráfico copia os números; ele não fica vinculado ao arquivo do Excel ou do Calc. Se os números mudarem, clique duas vezes no gráfico e cole a tabela novamente.
+
+> **Atenção:** Os gráficos de pizza e de rosca mostram apenas a primeira série. Para comparar vários anos, use colunas ou barras.
+
+> **Dica:** Se o documento também tiver de abrir em uma versão mais antiga do TANGENTA (até a 0.95) ou se você quiser formatar colunas individuais livremente, converta no final o gráfico em formas e textos com **Organizar > Converter em curvas** (`Ctrl+Q`).
+
+Saiba mais: [Gráficos](04-objekte.md#charts), [Dados do gráfico](04-objekte.md#dlg-chart).
 
 ## Outros procedimentos {#workflow-more}
 

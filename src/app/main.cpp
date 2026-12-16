@@ -1,9 +1,12 @@
 #include "BundledFonts.h"
+#include "DirectMlOffer.h"
 #include "FontBox.h"
 #include "FontInstallDialog.h"
 #include "Language.h"
 #include "MainWindow.h"
 #include "Options.h"
+#include "Perspective.h"
+#include "SimpleHints.h"
 #include "Splash.h"
 #include "TangentaStyle.h"
 #include "TemplateRefresh.h"
@@ -89,6 +92,11 @@ int main(int argc, char* argv[])
         return dialog.exec() == QDialog::Accepted ? 0 : 1;
     }
 
+    // Beim Anlegen und Öffnen nach der Perspektive fragen: nur im Programm selbst (nie in Werkzeugen ohne Fenster, Tests)
+    vek::perspective::setAskEnabled(true);
+    // Hinweise beim ersten Arbeiten in «Einfach»: ebenso nur im Programm mit Bildschirm
+    vek::SimpleHints::setEnabled(QGuiApplication::platformName() != QLatin1String("offscreen"));
+
     // Startbild, solange das Hauptfenster aufgebaut wird (mindestens kurz, damit es nicht nur aufblitzt)
     QElapsedTimer started;
     started.start();
@@ -118,11 +126,10 @@ int main(int argc, char* argv[])
         splash.setStatus(QObject::tr("Öffne %1 …").arg(QFileInfo(initialFile).fileName()));
     window.show();
     QTimer::singleShot(std::max<qint64>(0, 1200 - started.elapsed()), &splash, [&splash, &window] { splash.finish(&window); });
-    // Neue Version? Erst nach dem Start nachfragen, still und nur wenn eingeschaltet
-    QTimer::singleShot(6000, &window, [&window] {
-        if (vek::Options::instance().flag(QStringLiteral("ws/general/updateCheck")))
-            window.checkForUpdates(false);
-    });
+    // Neue Version? Erst nach dem Start: ohne Wahl beim Installieren einmal fragen, dann still und nur wenn eingeschaltet
+    QTimer::singleShot(6000, &window, [&window] { window.startupUpdateCheck(); });
+    // DirectML fehlt (nicht im Paket): beim ersten Rechnen mit der Grafikkarte einmal das Laden anbieten
+    vek::directml::installOffer(&window);
 #ifdef Q_OS_MACOS
     // Finder übergibt Dateien (Doppelklick, aufs Dock-Symbol ziehen) als Ereignis statt als Argument
     struct FileOpenFilter : QObject {
@@ -135,7 +142,8 @@ int main(int argc, char* argv[])
             opened = true;
             // Dateien als Pfad, Links (tangenta:ofe|u|…) als Adresse
             const auto* open = static_cast<QFileOpenEvent*>(event);
-            window->openFile(open->file().isEmpty() ? open->url().toString() : open->file());
+            const QString file = open->file().isEmpty() ? open->url().toString() : open->file();
+            window->withPerspectiveQuestion([this, file] { window->openFile(file); });
             return true;
         }
     } fileOpen;
@@ -144,7 +152,10 @@ int main(int argc, char* argv[])
 #endif
     // Schriftliste im Hintergrund vorbereiten: das erste Umschalten aufs Textwerkzeug ist dann sofort bereit
     vek::FontBox::prepareFamilies();
-    if (!initialFile.isEmpty())
+    // Datei aus dem Explorer (Doppelklick) fragt nach der Perspektive; «Letztes Dokument öffnen» nicht
+    if (!initialFile.isEmpty() && args.size() > 1)
+        window.withPerspectiveQuestion([&window, &initialFile] { window.openFile(initialFile); });
+    else if (!initialFile.isEmpty())
         window.openFile(initialFile);
     else
         QTimer::singleShot(0, &window, [&] {

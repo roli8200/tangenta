@@ -22,6 +22,9 @@ struct Issue {
     Severity severity = Severity::Warning;
     QString title;
     QString detail;
+    // Art für Aufrufer, die einzelne Befunde selbst genauer prüfen (Prüfen vor dem Druck): «lowres», «overhang»,
+    // «ghostscript», «rgb»; sonst leer
+    QString id;
 };
 
 // Vorabkontrolle: Bitmaps mit zu wenig Auflösung, Haarlinien, Objekte über den

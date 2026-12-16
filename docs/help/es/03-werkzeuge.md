@@ -299,6 +299,7 @@ La herramienta **Texto** (`F8`):
 - `Shift`+clic o arrastrar sobre varias celdas selecciona un rango.
 - Un color de la paleta (clic izquierdo) colorea el fondo de la celda actual.
 - `Esc` o un clic fuera termina la edición.
+- **Estilo de tabla**, en la barra de propiedades, diseña toda la tabla a partir de un color de énfasis: estilo (Líneas, Bandas, Redondeada, Marco, Cuadrícula, Solo línea de encabezado, Sencilla), fila de título, de encabezado y de totales, primera columna y **Color de énfasis …**. Las filas nuevas adoptan el estilo; los colores propios de las celdas tienen prioridad (véase [Tablas en «Sencillo»](21-einfach.md#simple-elemente-tables)).
 
 ### Pegar desde Excel o Calc {#table-paste}
 

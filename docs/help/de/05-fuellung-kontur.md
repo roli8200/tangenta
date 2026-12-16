@@ -207,6 +207,8 @@ Oben steht, was ausgewählt ist (ein Objekt mit seiner Art oder die Anzahl der O
 | **Mischmodus:** | wie das Objekt mit dem Untergrund verrechnet wird, siehe [Effekte](07-effekte.md) |
 | **Unschärfe:** | Gausssche Unschärfe in mm |
 | **Gesperrt** | sperrt das Objekt gegen Auswählen und Verändern |
+| **Link:** | Webadresse, Mailadresse, Telefonnummer oder `#seite-N`; ungültige Adressen bleiben rot umrandet und ändern nichts. **…** öffnet den Dialog [Link](04-objekte.md#dlg-link) |
+| **Alternativtext:** | kurze Beschreibung für Bildschirmleser; **…** öffnet den Dialog [Alternativtext](04-objekte.md#dlg-alt-text) |
 
 ## Farben aufnehmen mit der Pipette
 

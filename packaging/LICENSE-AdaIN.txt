@@ -2,7 +2,11 @@ Stiltransfer in TANGENTA (Bitmaps > Künstlerische Striche > Impressionismus, St
 
 Verfahren: X. Huang, S. Belongie, «Arbitrary Style Transfer in Real-time with Adaptive Instance Normalization», ICCV 2017.
 Modelle: Encoder (VGG-19 bis relu4_1) und Decoder aus https://github.com/naoto0804/pytorch-AdaIN (Release v0.0.0),
-nach ONNX umgewandelt (models/adain-encoder.onnx, models/adain-decoder.onnx).
+nach ONNX umgewandelt (models/adain-encoder.onnx, models/adain-decoder.onnx; Skript tools/models/adain-export.py im
+Quellcode von TANGENTA). Original-Implementierung: https://github.com/xunhuang1995/AdaIN-style (MIT).
+Der Encoder enthält die Gewichte von VGG-19: K. Simonyan, A. Zisserman, «Very Deep Convolutional Networks for
+Large-Scale Image Recognition», Visual Geometry Group, University of Oxford, https://www.robots.ox.ac.uk/~vgg/research/very_deep/,
+veröffentlicht unter einer Creative-Commons-Namensnennungslizenz (Creative Commons Attribution).
 Stilvorlagen (alle gemeinfrei, über Wikimedia Commons):
   Claude Monet, «Impression, soleil levant» (1872), Öl auf Leinwand
   Iwan Schischkin, «Waldlichtung» (1860er), Bleistift

@@ -503,7 +503,7 @@ Autres réglages :
 | **Direction de la lumière :** | direction d'où vient la lumière (0 à 360°) |
 | **Hauteur de la lumière :** | hauteur de la lumière (1 à 89°) |
 
-## SuperClip
+## SuperClip {#superclip}
 
 Avec le SuperClip, vous placez des photos, des motifs ou des graphiques dans un cadre : dans une forme, un cercle ou même dans un texte. Seul ce qui se trouve à l'intérieur du cadre est visible ; le contenu reste déplaçable et remplaçable.
 

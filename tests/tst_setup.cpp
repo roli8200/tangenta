@@ -3,6 +3,7 @@
 // Bildschirmfotos aller Seiten (de, en, zh) mit VEK_SCREENSHOT_DIR=<ordner>.
 
 #include "BundledFontIndex.h"
+#include "DirectMlDownload.h"
 #include "SetupEngine.h"
 #include "SetupManifest.h"
 #include "SetupPlan.h"
@@ -12,7 +13,10 @@
 #include "SetupWorker.h"
 #include "setup-payload.h"
 
+#include <miniz.h>
+
 #include <QCheckBox>
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QFontDatabase>
@@ -21,17 +25,22 @@
 #include <QJsonObject>
 #include <QLabel>
 #include <QLineEdit>
+#include <QNetworkAccessManager>
+#include <QNetworkProxy>
 #include <QPainter>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QScopeGuard>
 #include <QSignalSpy>
 #include <QTabWidget>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTreeWidget>
 
 using namespace vek::setup;
+namespace directml = vek::directml;
 
 namespace {
 
@@ -105,6 +114,70 @@ QString msiProp(const SetupPlan& plan, const QString& key)
             return p.second;
     return QStringLiteral("<fehlt>");
 }
+
+// Kleiner HTTP-Server nur auf 127.0.0.1 (Tests laden nie aus dem Internet): liefert «file», mit Bereichen (206,
+// Content-Range) oder wie ein Server ohne Bereiche (immer 200 und die ganze Datei); merkt sich die Range-Kopfzeilen
+class FakeHttp : public QObject {
+public:
+    QByteArray file;
+    bool ranges = true;
+    QList<QByteArray> requests; // Range-Kopfzeile je Anfrage (leer = ohne)
+    qint64 served = 0;
+
+    FakeHttp()
+    {
+        connect(&m_server, &QTcpServer::newConnection, this, [this] {
+            while (QTcpSocket* socket = m_server.nextPendingConnection()) {
+                connect(socket, &QTcpSocket::readyRead, this, [this, socket] { handle(socket); });
+                connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+            }
+        });
+    }
+    bool listen() { return m_server.listen(QHostAddress::LocalHost); }
+    QString url() const { return QStringLiteral("http://127.0.0.1:%1/microsoft.ai.directml.nupkg").arg(m_server.serverPort()); }
+
+private:
+    QTcpServer m_server;
+    QHash<QTcpSocket*, QByteArray> m_buffers;
+
+    void handle(QTcpSocket* socket)
+    {
+        QByteArray& buffer = m_buffers[socket];
+        buffer += socket->readAll();
+        const qsizetype end = buffer.indexOf("\r\n\r\n");
+        if (end < 0)
+            return;
+        const QByteArray head = buffer.left(end);
+        m_buffers.remove(socket);
+        QByteArray range;
+        for (const QByteArray& line : head.split('\n'))
+            if (line.trimmed().toLower().startsWith("range:"))
+                range = line.trimmed().mid(6).trimmed();
+        requests << range;
+        qint64 first = 0, last = file.size() - 1;
+        const bool partial = ranges && range.startsWith("bytes=");
+        if (partial) {
+            const QByteArray spec = range.mid(6);
+            const qsizetype dash = spec.indexOf('-');
+            if (dash == 0) {
+                first = std::max<qint64>(0, file.size() - spec.mid(1).toLongLong());
+            } else {
+                first = spec.left(dash).toLongLong();
+                if (dash + 1 < spec.size())
+                    last = std::min<qint64>(last, spec.mid(dash + 1).toLongLong());
+            }
+        }
+        const QByteArray body = file.mid(first, last - first + 1);
+        QByteArray response = partial ? "HTTP/1.1 206 Partial Content\r\n" : "HTTP/1.1 200 OK\r\n";
+        if (partial)
+            response += "Content-Range: bytes " + QByteArray::number(first) + '-' + QByteArray::number(last) + '/' + QByteArray::number(file.size()) + "\r\n";
+        response += "Content-Length: " + QByteArray::number(body.size()) + "\r\nContent-Type: application/octet-stream\r\nConnection: close\r\n\r\n";
+        socket->write(response);
+        socket->write(body);
+        served += body.size();
+        socket->disconnectFromHost();
+    }
+};
 
 } // namespace
 
@@ -787,8 +860,9 @@ private slots:
             QVERIFY(!w.plan().keepSetup);
             QVERIFY(!Job::fromPlan(w.plan()).keepSetup);
         }
-        // Ältere Version: Aktualisieren mit Lizenz
-        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.94");
+        // Ältere Version: Aktualisieren mit Lizenz (Wahl «nach neuen Versionen suchen» gespeichert, sonst kommen die
+        // Optionen dazu: updateCheckAndDirectMlPages)
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.94;update1");
         {
             SetupPlan plan(m);
             plan.setInstalled(sys::detect(m));
@@ -838,6 +912,328 @@ private slots:
             for (const QString& f : files)
                 QVERIFY(QImage(f).width() >= 760);
         }
+    }
+    // --- Automatisch nach neuen Versionen suchen und DirectML (ROKA 16.12.2026): Plan, MSI-Eigenschaften, Befehlszeile ---
+    void updateCheckAndDirectMlPlan()
+    {
+        const Manifest m = Manifest::fromJson(QJsonDocument(fixtureManifest()).toJson());
+        // Neu, ohne Grafikkarte: Update-Prüfung ja (Vorgabe), DirectML nicht
+        SetupPlan plan(m);
+        plan.setUiLanguage(QStringLiteral("de"));
+        plan.setInstalled({});
+        QVERIFY(plan.updateCheck);
+        QVERIFY(!plan.directMlAvailable());
+        QVERIFY(!plan.directMl);
+        QCOMPARE(msiProp(plan, QStringLiteral("UPDATECHECK")), QStringLiteral("1"));
+        QCOMPARE(msiProp(plan, QStringLiteral("DIRECTML")), QStringLiteral("0")); // nie die Custom Action des MSI
+        QVERIFY(!Job::fromPlan(plan).directMl);
+        // Mit Grafikkarte: DirectML vorgewählt; das Setup lädt selbst, das MSI bekommt DIRECTML=0
+        InstalledState gpu;
+        gpu.gpu = true;
+        plan.setInstalled(gpu);
+        QVERIFY(plan.directMlAvailable());
+        QVERIFY(plan.directMl);
+        QCOMPARE(msiProp(plan, QStringLiteral("DIRECTML")), QStringLiteral("0"));
+        const Job back = Job::fromJson(QJsonDocument::fromJson(message(Job::fromPlan(plan).toJson())).object());
+        QVERIFY(back.directMl);
+        // Befehlszeile, auch klein geschrieben
+        QStringList errors;
+        QVERIFY2(plan.applyCommandLine({QStringLiteral("/quiet"), QStringLiteral("UPDATECHECK=0"), QStringLiteral("directml=0")}, &errors),
+                 qPrintable(errors.join(QLatin1Char('\n'))));
+        QVERIFY(!plan.updateCheck);
+        QVERIFY(!plan.directMl);
+        QCOMPARE(msiProp(plan, QStringLiteral("UPDATECHECK")), QStringLiteral("0"));
+        QVERIFY(!Job::fromPlan(plan).directMl);
+        QVERIFY(plan.applyCommandLine({QStringLiteral("UpdateCheck=1"), QStringLiteral("DIRECTML=1")}));
+        QVERIFY(plan.updateCheck);
+        QVERIFY(plan.directMl);
+        QCOMPARE(msiProp(plan, QStringLiteral("UPDATECHECK")), QStringLiteral("1"));
+        // «Zurücksetzen» bzw. typisch: DirectML wieder dabei
+        plan.directMl = false;
+        plan.reset();
+        QVERIFY(plan.directMl);
+        // Entfernen: nichts laden, keine Wahl ans MSI
+        plan.action = Action::Uninstall;
+        QVERIFY(!Job::fromPlan(plan).directMl);
+        QCOMPARE(msiProp(plan, QStringLiteral("UPDATECHECK")), QStringLiteral("<fehlt>"));
+        // Offline-Setup: lädt nichts aus dem Internet, auch nicht DirectML
+        QJsonObject offline = fixtureManifest();
+        offline.insert(QStringLiteral("variant"), QStringLiteral("offline"));
+        SetupPlan off(Manifest::fromJson(QJsonDocument(offline).toJson()));
+        off.setInstalled(gpu);
+        QVERIFY(!off.directMlAvailable());
+        QVERIFY(!off.directMl);
+        // Aktualisieren: die bisherige Wahl; nie gefragt (bis 0.95): Vorgabe ja
+        InstalledState s;
+        s.installed = true;
+        s.version = QStringLiteral("0.94");
+        s.productCode = QStringLiteral("{11111111-1111-1111-1111-111111111111}");
+        s.folder = QStringLiteral("D:\\TANGENTA");
+        s.updateCheck = 0;
+        SetupPlan up(m);
+        up.setInstalled(s);
+        QCOMPARE(up.action, Action::Upgrade);
+        QVERIFY(!up.updateCheck);
+        QCOMPARE(msiProp(up, QStringLiteral("UPDATECHECK")), QStringLiteral("0"));
+        s.updateCheck = -1;
+        SetupPlan never(m);
+        never.setInstalled(s);
+        QVERIFY(never.updateCheck);
+        // Erkennen im Probelauf: gespeicherte Wahl (update0/update1) und Grafikkarte
+        const auto restore = qScopeGuard([] {
+            qunsetenv("TANGENTA_SETUP_FAKE_INSTALLED");
+            qunsetenv("TANGENTA_SETUP_FAKE_GPU");
+        });
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.94;update0");
+        qputenv("TANGENTA_SETUP_FAKE_GPU", "1");
+        InstalledState detected = sys::detect(m);
+        QCOMPARE(detected.updateCheck, 0);
+        QVERIFY(detected.gpu);
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.94;update1");
+        QCOMPARE(sys::detect(m).updateCheck, 1);
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.94");
+        qunsetenv("TANGENTA_SETUP_FAKE_GPU");
+        detected = sys::detect(m);
+        QCOMPARE(detected.updateCheck, -1);
+        QVERIFY(!detected.gpu);
+    }
+
+    // Seiten: Option «Automatisch nach neuen Versionen suchen» mit Satz zum Datenschutz, DirectML in Zusammenfassung und
+    // Register «Modelle», Laden im Probelauf; Aktualisieren ohne gespeicherte Wahl zeigt die Optionen einmal
+    void updateCheckAndDirectMlPages()
+    {
+        setLanguage(QStringLiteral("de"));
+        const Manifest m = Manifest::load(m_ui + QStringLiteral("/setup-manifest.json"));
+        SetupWindow::Options options;
+        options.uiFolder = m_ui;
+        options.dryRun = true;
+        options.dryRunMs = 400;
+        {
+            SetupPlan plan(m);
+            plan.setUiLanguage(QStringLiteral("de"));
+            InstalledState gpu;
+            gpu.gpu = true;
+            plan.setInstalled(gpu);
+            SetupWindow w(plan, options);
+            w.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&w));
+            w.licenseCheck()->setChecked(true);
+            w.next();
+            QCOMPARE(w.page(), SetupWindow::Type);
+            auto* parts = w.findChild<QLabel*>(QStringLiteral("typicalParts"));
+            QVERIFY(parts);
+            QVERIFY2(parts->text().contains(QStringLiteral("DirectML für die Grafikkarte")), qPrintable(parts->text()));
+            QVERIFY(parts->text().contains(QStringLiteral("nuget.org")));
+            w.chooseTypical(false);
+            w.next();
+            QCOMPARE(w.page(), SetupWindow::Custom);
+            auto* dml = w.findChild<QCheckBox*>(QStringLiteral("directMl"));
+            QVERIFY(dml);
+            QVERIFY(dml->isVisible());
+            QVERIFY(dml->isChecked());
+            QVERIFY2(dml->text().contains(QStringLiteral("nuget.org")) && dml->text().contains(QStringLiteral("Microsoft")), qPrintable(dml->text()));
+            auto* dmlNote = w.findChild<QLabel*>(QStringLiteral("directMlNote"));
+            QVERIFY(dmlNote && dmlNote->isVisible());
+            QVERIFY(dmlNote->text().contains(QStringLiteral("nicht quelloffen")));
+            QTest::mouseClick(dml, Qt::LeftButton, {}, QPoint(8, dml->height() / 2));
+            QVERIFY(!w.plan().directMl);
+            QTest::mouseClick(dml, Qt::LeftButton, {}, QPoint(8, dml->height() / 2));
+            QVERIFY(w.plan().directMl);
+            // Zurücksetzen: Haken folgt dem Plan
+            dml->setChecked(false);
+            QTest::mouseClick(w.findChild<QPushButton*>(QStringLiteral("resetButton")), Qt::LeftButton);
+            QVERIFY(dml->isChecked());
+            QVERIFY(w.plan().directMl);
+            w.next();
+            QCOMPARE(w.page(), SetupWindow::Folder);
+            auto* update = w.findChild<QCheckBox*>(QStringLiteral("updateCheck"));
+            QVERIFY(update);
+            QVERIFY(update->isVisible());
+            QVERIFY(update->isChecked());
+            QCOMPARE(update->text(), QStringLiteral("Automatisch nach neuen Versionen suchen"));
+            auto* updateNote = w.findChild<QLabel*>(QStringLiteral("updateCheckNote"));
+            QVERIFY(updateNote && updateNote->isVisible());
+            QVERIFY2(updateNote->text().contains(QStringLiteral("nur die Programmversion an api.github.com")), qPrintable(updateNote->text()));
+            QTest::mouseClick(update, Qt::LeftButton, {}, QPoint(8, update->height() / 2));
+            QVERIFY(!w.plan().updateCheck);
+            QCOMPARE(msiProp(w.plan(), QStringLiteral("UPDATECHECK")), QStringLiteral("0"));
+            w.folderEdit()->setText(QDir::toNativeSeparators(m_tmp.filePath(QStringLiteral("ZielDml"))));
+            QSignalSpy done(&w, &SetupWindow::installationFinished);
+            QStringList statuses;
+            w.next();
+            QCOMPARE(w.page(), SetupWindow::Progress);
+            connect(w.engine(), &Engine::status, this, [&statuses](const QString& kind, const QString& detail) { statuses << kind + QLatin1Char(':') + detail; });
+            QVERIFY(done.wait(10000));
+            QCOMPARE(done.first().first().toInt(), 0);
+            QVERIFY2(statuses.contains(QStringLiteral("download:DirectML")), qPrintable(statuses.join(QLatin1Char(' '))));
+        }
+        // Ohne Grafikkarte: kein DirectML-Haken, keine Zeile in der Zusammenfassung
+        {
+            SetupPlan plan(m);
+            plan.setUiLanguage(QStringLiteral("de"));
+            plan.setInstalled({});
+            SetupWindow w(plan, options);
+            w.show();
+            w.licenseCheck()->setChecked(true);
+            w.next();
+            QVERIFY(!w.findChild<QLabel*>(QStringLiteral("typicalParts"))->text().contains(QStringLiteral("DirectML")));
+            w.chooseTypical(false);
+            w.next();
+            QVERIFY(!w.findChild<QCheckBox*>(QStringLiteral("directMl"))->isVisible());
+        }
+        // Aktualisieren von einer Fassung ohne gespeicherte Wahl: einmal die Seite mit den Optionen
+        const auto restore = qScopeGuard([] { qunsetenv("TANGENTA_SETUP_FAKE_INSTALLED"); });
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.94");
+        {
+            SetupPlan plan(m);
+            plan.setInstalled(sys::detect(m));
+            SetupWindow w(plan, options);
+            w.show();
+            QCOMPARE(w.plan().action, Action::Upgrade);
+            w.next();
+            QCOMPARE(w.page(), SetupWindow::License);
+            w.licenseCheck()->setChecked(true);
+            QCOMPARE(w.nextButton()->text(), QStringLiteral("Weiter"));
+            w.next();
+            QCOMPARE(w.page(), SetupWindow::Folder);
+            QVERIFY(w.findChild<QCheckBox*>(QStringLiteral("updateCheck"))->isChecked());
+            QCOMPARE(w.nextButton()->text(), QStringLiteral("Installieren"));
+        }
+        // mit gespeicherter Wahl: wie bisher direkt installieren, die Wahl bleibt
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.94;update0");
+        {
+            SetupPlan plan(m);
+            plan.setInstalled(sys::detect(m));
+            QVERIFY(!plan.updateCheck);
+            SetupWindow w(plan, options);
+            w.show();
+            w.next();
+            w.licenseCheck()->setChecked(true);
+            QCOMPARE(w.nextButton()->text(), QStringLiteral("Installieren"));
+        }
+    }
+
+    // DirectML aus dem NuGet-Paket über einen lokalen Server (nie ein echter Download): Teilabruf nur von Verzeichnis,
+    // DLL und Lizenz; Server ohne Bereiche: das ganze Paket; falsche Prüfsumme und Abbruch legen nichts ab
+    void directMlRangeDownload()
+    {
+        // Paket wie Microsoft.AI.DirectML: die gesuchte DLL gepackt, eine grosse andere (ungepackt), die Lizenz
+        QByteArray dll(400000, Qt::Uninitialized);
+        quint32 x = 4711;
+        for (char& c : dll) {
+            x = x * 1103515245u + 12345u;
+            c = char((x >> 16) % 11);
+        }
+        QByteArray other(3000000, Qt::Uninitialized);
+        for (char& c : other) {
+            x = x * 1103515245u + 12345u;
+            c = char(x >> 24);
+        }
+        const QByteArray license = "MICROSOFT SOFTWARE LICENSE TERMS (Probe)\n";
+        mz_zip_archive zip{};
+        QVERIFY(mz_zip_writer_init_heap(&zip, 0, 0));
+        QVERIFY(mz_zip_writer_add_mem(&zip, "bin/arm64-win/DirectML.dll", other.constData(), size_t(other.size()), MZ_NO_COMPRESSION));
+        QVERIFY(mz_zip_writer_add_mem(&zip, "bin/x64-win/DirectML.dll", dll.constData(), size_t(dll.size()), MZ_BEST_COMPRESSION));
+        QVERIFY(mz_zip_writer_add_mem(&zip, "LICENSE.txt", license.constData(), size_t(license.size()), MZ_BEST_COMPRESSION));
+        for (int i = 0; i < 40; ++i) {
+            const QByteArray name = QByteArray("include/padding-") + QByteArray::number(i) + ".h";
+            QVERIFY(mz_zip_writer_add_mem(&zip, name.constData(), "x", 1, MZ_NO_COMPRESSION));
+        }
+        void* buffer = nullptr;
+        size_t size = 0;
+        QVERIFY(mz_zip_writer_finalize_heap_archive(&zip, &buffer, &size));
+        FakeHttp server;
+        server.file = QByteArray(static_cast<const char*>(buffer), qsizetype(size));
+        mz_zip_writer_end(&zip);
+        mz_free(buffer);
+        QVERIFY(server.listen());
+
+        directml::Source source;
+        source.version = QStringLiteral("1.15.4");
+        source.url = server.url();
+        source.packageBytes = server.file.size();
+        source.entry = QStringLiteral("bin/x64-win/DirectML.dll");
+        source.sha256 = QCryptographicHash::hash(dll, QCryptographicHash::Sha256).toHex();
+        source.bytes = dll.size();
+        source.packed = dll.size() / 2;
+        source.licenseEntry = QStringLiteral("LICENSE.txt");
+        source.licenseSha256 = QCryptographicHash::hash(license, QCryptographicHash::Sha256).toHex();
+        source.licenseBytes = license.size();
+        source.licenseFile = QStringLiteral("DirectML-LICENSE.txt");
+        // Die festen Angaben (packaging/third-party-downloads.json → directml-source.h)
+        const directml::Source fixed = directml::source();
+        QVERIFY(fixed.url.startsWith(QStringLiteral("https://api.nuget.org/")));
+        QCOMPARE(fixed.entry, QStringLiteral("bin/x64-win/DirectML.dll"));
+        QCOMPARE(fixed.sha256.size(), 64);
+        QVERIFY(fixed.packed > 0 && fixed.packed < fixed.bytes && fixed.bytes < fixed.packageBytes);
+
+        QNetworkAccessManager net;
+        net.setProxy(QNetworkProxy::NoProxy);
+        QTemporaryDir dir;
+        QString error;
+        QStringList log;
+        qint64 lastDone = 0, lastTotal = 0;
+        const auto progress = [&lastDone, &lastTotal](qint64 done, qint64 total) {
+            lastDone = done;
+            lastTotal = total;
+        };
+        // 1. Teilabruf: nur Ende, DLL und Lizenz, weit weniger als das Paket
+        QVERIFY2(directml::fetch(&net, dir.path(), source, progress, {}, &error, &log), qPrintable(error + QLatin1Char('|') + log.join(QLatin1Char('|'))));
+        QVERIFY2(log.join(QLatin1Char('|')).contains(QStringLiteral("Teilabruf")), qPrintable(log.join(QLatin1Char('|'))));
+        QVERIFY(directml::present(dir.path(), source));
+        QFile placed(dir.filePath(QStringLiteral("DirectML.dll")));
+        QVERIFY(placed.open(QIODevice::ReadOnly));
+        QCOMPARE(placed.readAll(), dll);
+        placed.close();
+        QFile lic(dir.filePath(QStringLiteral("DirectML-LICENSE.txt")));
+        QVERIFY(lic.open(QIODevice::ReadOnly));
+        QCOMPARE(lic.readAll(), license);
+        lic.close();
+        QVERIFY(!QFileInfo::exists(dir.filePath(QStringLiteral("DirectML.dll.part"))));
+        QVERIFY(server.requests.size() >= 3);
+        for (const QByteArray& range : std::as_const(server.requests))
+            QVERIFY2(range.startsWith("bytes="), range.constData());
+        QVERIFY2(server.served < server.file.size() / 2, qPrintable(QString::number(server.served)));
+        QVERIFY(lastTotal > 0 && lastDone <= lastTotal);
+
+        // 2. Server ohne Bereiche: Abbruch nach dem Kopf, dann das ganze Paket
+        QTemporaryDir dir2;
+        server.ranges = false;
+        server.requests.clear();
+        log.clear();
+        QVERIFY2(directml::fetch(&net, dir2.path(), source, {}, {}, &error, &log), qPrintable(error));
+        QVERIFY2(log.join(QLatin1Char('|')).contains(QStringLiteral("ganzes Paket")), qPrintable(log.join(QLatin1Char('|'))));
+        QVERIFY(directml::present(dir2.path(), source));
+        QVERIFY(!QFileInfo::exists(dir2.filePath(QStringLiteral("DirectML.nupkg.part"))));
+        QCOMPARE(server.requests.size(), 2);
+        QVERIFY(server.requests.at(0).startsWith("bytes="));
+        QVERIFY(server.requests.at(1).isEmpty());
+
+        // 3. Falsche Prüfsumme: nichts abgelegt; eine veränderte Datei gilt nicht als vorhanden
+        server.ranges = true;
+        QTemporaryDir dir3;
+        directml::Source wrong = source;
+        wrong.sha256 = QByteArray(64, 'a');
+        error.clear();
+        QVERIFY(!directml::fetch(&net, dir3.path(), wrong, {}, {}, &error));
+        QVERIFY2(error.contains(QStringLiteral("Prüfsumme")), qPrintable(error));
+        QVERIFY(!QFileInfo::exists(dir3.filePath(QStringLiteral("DirectML.dll"))));
+        QVERIFY(!directml::present(dir.path(), wrong));
+
+        // 4. Abgebrochen: nichts abgelegt
+        QTemporaryDir dir4;
+        error.clear();
+        QVERIFY(!directml::fetch(&net, dir4.path(), source, {}, [] { return true; }, &error));
+        QCOMPARE(error, QStringLiteral("abgebrochen"));
+        QVERIFY(!QFileInfo::exists(dir4.filePath(QStringLiteral("DirectML.dll"))));
+
+        // 5. Kein Server: Fehler, kein Absturz
+        directml::Source gone = source;
+        gone.url = QStringLiteral("http://127.0.0.1:1/nichts.nupkg");
+        QTemporaryDir dir5;
+        error.clear();
+        QVERIFY(!directml::fetch(&net, dir5.path(), gone, {}, {}, &error));
+        QVERIFY(!error.isEmpty());
     }
 };
 

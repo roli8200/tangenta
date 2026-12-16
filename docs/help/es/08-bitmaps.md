@@ -7,6 +7,7 @@ Este capítulo describe cómo incorporar fotos y otras imágenes de píxeles a T
 - **Archivo > Importar …** (`Ctrl+I`) coloca una o varias imágenes en el documento actual.
 - **Archivo > Abrir …** (`Ctrl+O`) abre una imagen como documento nuevo (tamaño de página A4).
 - **Archivo > Búsqueda de imágenes …** o **Mapas de bits > Búsqueda de imágenes …** busca en internet fotos e iconos gratuitos, consulte [Búsqueda de imágenes](10-bildersuche.md#dlg-image-search).
+- **Mapas de bits > Generar imagen con IA …** hace que una IA pinte una imagen según su descripción, consulte [Generar imagen con IA](#dlg-ai-generate).
 
 TANGENTA lee todos los formatos de imagen que admite Qt (PNG, JPEG, TIFF incluido de 16 bits, WebP, GIF, BMP …), además de PSD y PCX.
 
@@ -244,6 +245,47 @@ En **Número de colores** establece cuántos colores se usan para el calco; **Or
 
 La vista previa muestra la imagen atenuada con las líneas encontradas en rojo. El resultado se coloca sobre la imagen; los cruces dividen las líneas en subtrayectos separados.
 
+## Generar imagen con IA {#dlg-ai-generate}
+
+**Mapas de bits > Generar imagen con IA …** hace que un modelo de imagen pinte una imagen según su descripción: una foto, una ilustración, una acuarela. Es útil cuando la [Búsqueda de imágenes](10-bildersuche.md#dlg-image-search) no encuentra ninguna foto libre adecuada. En «Sencillo», el mismo cuadro de diálogo se abre desde la pestaña **Elementos**, la pestaña **IA** y **Imagen IA …** en la barra contextual de un marco de foto vacío, consulte [Generar imagen con IA en «Sencillo»](21-einfach.md#simple-elemente-ai).
+
+1. En **¿Qué debe mostrar la imagen?**, describa el motivo con sus propias palabras, por ejemplo «campo de girasoles con luz de atardecer, montañas al fondo». Puede escribir en español. `Enter` genera las imágenes y `Shift+Enter` empieza una línea nueva.
+2. Elija el **Estilo**: **Foto**, **Ilustración**, **Acuarela**, **Plano** (formas sencillas en colores nítidos, sin degradados), **3D**, **Dibujo**, **Óleo** o **Cómic**.
+3. Compruebe la **Relación de aspecto:** (consulte más abajo) y elija en **Variantes:** cuántas imágenes pinta la IA: 2, 3 o 4.
+4. Haga clic en **Generar imágenes**. El [indicador de progreso](09-ki.md#ai-progress) muestra lo que ocurre; allí puede cancelar la solicitud. La IA suele tardar entre medio minuto y dos minutos.
+5. En **Variantes**, haga clic en la mejor imagen. **Generar más variantes** vuelve a preguntar a la IA; las variantes anteriores se conservan.
+6. Inserte la variante con uno de los botones de abajo. Un doble clic en una variante equivale al botón en negrita.
+
+| Relación de aspecto | Preseleccionada si … |
+|---|---|
+| **Como el marco** | hay un marco de foto seleccionado |
+| **Como la imagen** | hay una imagen seleccionada |
+| **Como la página**, por ejemplo «(A4 vertical)» | no hay nada de eso seleccionado |
+| **Cuadrado (1:1)**, **Horizontal (3:2)**, **Vertical (2:3)**, **Panorámico (16:9)** | para elegir libremente |
+
+OpenAI pinta imágenes de 1024 × 1024, 1536 × 1024 o 1024 × 1536 píxeles; TANGENTA pide el formato más próximo y lo recorta centrado a la relación de aspecto elegida. A Google Gemini se le transmite la relación de aspecto.
+
+| Botón | Efecto |
+|---|---|
+| **Insertar** o **Insertar como imagen nueva** | La variante se coloca como imagen nueva en el centro de la página: con la relación de aspecto de la página, tan grande como la página; si no, como máximo el 60 % de la página. |
+| **Colocar en el marco** (hay un marco de foto seleccionado) | La variante rellena el marco. Un doble clic en el marco selecciona la imagen que contiene, para moverla. |
+| **Sustituir imagen** (hay una imagen seleccionada) | La variante sustituye los píxeles de la imagen. La posición, el tamaño, el marco y los efectos se mantienen; si la relación de aspecto es otra, TANGENTA recorta centrado. |
+
+Insertar es un paso de deshacer. El nombre de la imagen (pestaña **Capas** o Administrador de objetos) indica su origen, por ejemplo «Imagen IA (OpenAI, gpt-image-2): Campo de girasoles con luz de atardecer». Su descripción se convierte en el [texto alternativo](04-objekte.md#dlg-alt-text) de la imagen.
+
+### Para imprimir: aumentar la resolución
+
+Una imagen de la IA tiene como máximo unos 1500 píxeles. En una hoja A4 son unos 125 ppp; para imprimir hacen falta unos 300 ppp. Por eso, en los formatos de papel el cuadro de diálogo indica debajo del botón cuántos ppp tiene la imagen con el tamaño elegido y ofrece **Después, aumentar la resolución para imprimir** (activado; TANGENTA recuerda la elección). Si la casilla está marcada y la imagen queda por debajo de 300 ppp, tras insertarla se abre [Aumentar resolución con IA](#dlg-ai-upscale) con la imagen nueva. El aumento de resolución se calcula en su equipo y no cuesta nada. En los formatos de pantalla en píxeles (Instagram, presentación) no aparece esta opción; ahí basta la imagen de la IA.
+
+### Acceso a IA, datos y costes
+
+- El cuadro de diálogo necesita un [acceso a IA](09-ki.md#dlg-ai-accounts) a **OpenAI** o **Google Gemini** con clave de API, como [Optimizar imagen con IA](#dlg-ai-image). En **Acceso IA:** elija el acceso, el modelo de imagen y, para OpenAI, la calidad (**Alta**, **Media** como valor predeterminado, **Baja**). Si no hay ningún acceso adecuado, el cuadro de diálogo muestra un aviso con **Configurar IA …**.
+- Encima del botón **Generar imágenes** se indica adónde va la descripción: su descripción (con el estilo, completada en inglés) se envía al proveedor elegido y se procesa allí. TANGENTA no envía ninguna imagen de su documento.
+- La facturación se realiza según el uso con el proveedor, no a través de TANGENTA. Cada variante es una imagen propia: 4 variantes cuestan aproximadamente el doble que 2. OpenAI pinta todas las variantes en una sola solicitud; Gemini, una tras otra.
+- La IA no pone texto en la imagen, salvo que la descripción lo pida. Es mejor colocar los títulos y los textos encima como texto de TANGENTA: se mantienen nítidos y editables.
+
+> **Atención:** Revise con atención las imágenes de la IA antes de imprimir, sobre todo las manos, las caras y el texto. Para las imágenes de la IA rigen las condiciones de uso del proveedor.
+
 ## Optimizar imagen con IA {#dlg-ai-image}
 
 **Mapas de bits > Optimizar imagen con IA …** mejora una foto seleccionada con un servicio de IA. En **Método**, elija entre dos enfoques:
@@ -313,6 +355,38 @@ Cada clic adicional en **Otra variante** envía una nueva solicitud y crea otra 
 ### Costes
 
 La facturación se realiza según el uso con el proveedor, no a través de TANGENTA. Para la edición de imágenes, TANGENTA envía la imagen con un máximo de 1536 píxeles; para las sugerencias de los controles deslizantes, una copia reducida.
+
+## Aumentar resolución con IA {#dlg-ai-upscale}
+
+> **Procedimiento:** paso a paso en [Aumentar la resolución de las imágenes para imprimir](18-ablaeufe.md#workflow-upscale).
+
+Una foto que aparece grande en la impresión necesita muchos píxeles: unos 300 ppp en el tamaño impreso. Si tiene muy pocos, se ve borrosa o pixelada. **Mapas de bits > Aumentar resolución con IA …** recalcula la imagen con más píxeles. Una IA añade detalles finos que faltan en el original; el resultado se ve más nítido que una ampliación normal.
+
+- El tamaño en la página sigue siendo exactamente el mismo. Solo se sustituyen los píxeles; el marco, el recorte, el giro y los efectos se quedan como están.
+- Todo se calcula en su equipo. Ninguna imagen sale del equipo y no hay ningún coste.
+- Un JPEG sigue siendo un JPEG (alta calidad); una imagen con transparencia se guarda como PNG. Así los archivos mantienen un tamaño razonable.
+
+Seleccione una imagen y abra el cuadro de diálogo. En «Sencillo» también puede usar **Aumentar resolución** en la barra contextual o en la pestaña **IA**.
+
+| Campo | Significado |
+|---|---|
+| **Imagen:** | píxeles de la imagen y su tamaño en la página en mm |
+| **Resolución:** | la resolución efectiva en ppp con ese tamaño |
+| **Objetivo:** | **Para imprimir: 300 dpi** (predeterminado), **Para impresiones grandes: 400 dpi**, **Tamaño doble (2 ×)** o **Tamaño cuádruple (4 ×)**. Debajo aparecen los píxeles nuevos, el factor, la resolución nueva y el tamaño aproximado del archivo. Si la imagen ya alcanza el objetivo, el cuadro de diálogo indica «no hay nada que hacer». TANGENTA no amplía más de ocho veces. |
+| **Calidad:** | **Máxima calidad (fotos)**: modelo Real-ESRGAN x4plus, para fotos. **Rápido**: modelo Real-ESRGAN General x4v3, unas diez veces más rápido y algo más suave. Debajo se indica cuánto tardará aproximadamente y si calcula el procesador o la tarjeta gráfica. |
+| **Imágenes:** | **Solo la imagen seleccionada** o **Todas las imágenes por debajo de … dpi** del documento. El umbral es 300 ppp; el cuadro de diálogo indica cuántas imágenes quedan por debajo. Se cuentan todas las páginas, la página maestra y todos los idiomas de un documento multilingüe, cada una con su tamaño en la página. |
+
+**Vista previa:** a la izquierda, el cuadro de diálogo muestra el centro de la imagen en la resolución de destino, píxel a píxel: a la izquierda sin IA (solo ampliado), a la derecha con IA. Así ve antes de calcular lo que aporta la IA.
+
+**Aumentar resolución** lo inicia. Una ventana de progreso muestra el estado; con varias imágenes, por ejemplo «Aumentando la resolución con IA: imagen 2 de 5 …». Con **Cancelar**, todas las imágenes se quedan como estaban. Todas las imágenes recalculadas juntas forman un solo paso de deshacer. Después, la barra de estado indica en cuántas imágenes se ha aumentado la resolución.
+
+**¿Qué calidad?** Si calcula una tarjeta gráfica dedicada (véase [Tarjeta gráfica para los modelos de IA](09-ki.md#ai-gpu)), está preseleccionada **Máxima calidad (fotos)**; si no, **Rápido**. En el procesador, «Máxima calidad» puede tardar fácilmente media hora con una foto grande; «Rápido» basta para la mayoría de los impresos. La estimación de tiempo se basa en mediciones en su equipo y es más precisa con cada ejecución.
+
+**Modelos:** la instalación típica incluye los dos modelos Real-ESRGAN (licencia BSD-3-Clause). Si faltan, el cuadro de diálogo muestra **Descargar modelos**: TANGENTA los descarga una vez de Internet, los comprueba y los guarda en la carpeta de modelos. Sus imágenes no se transmiten.
+
+> **Consejo:** Qué imágenes son demasiado pequeñas también lo indican la comprobación previa de **Compartir como PDF** (con CMYK y PDF/X: mapas de bits por debajo de 150 ppp) y el informe de [Recopilar para salida](12-dateien.md#collect-output) (imágenes por debajo de 200 ppp). Ambos proponen **Mapas de bits > Aumentar resolución con IA …** como solución.
+
+> **Atención:** La IA inventa detalles. En el texto dentro de la imagen, en las caras y en los patrones finos puede equivocarse. Compruebe el resultado en la vista previa y con un zoom del 100 %.
 
 ## Ampliar la imagen con IA {#dlg-ai-expand}
 
