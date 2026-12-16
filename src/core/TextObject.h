@@ -179,6 +179,11 @@ public:
     // Erzeugter Inhalt (Inhaltsverzeichnis …): Einstellungen, aus denen der Text neu aufgebaut wird; leer = gewöhnlicher Text
     QJsonObject generator() const { return m_generator; }
     void setGenerator(const QJsonObject& spec) { m_generator = spec; }
+    // Mustertext (ROKA 16.12.2026, Schriftkombinationen in «Einfach»): der Text, mit dem das Objekt eingefügt wurde. Solange
+    // plainText() gleich ist, meldet «Vor dem Druck prüfen» ihn als Mustertext; leer = eigener Text
+    const QString& sampleText() const { return m_sampleText; }
+    void setSampleText(const QString& text) { m_sampleText = text; }
+    bool isUnchangedSample() const { return !m_sampleText.isEmpty() && plainText() == m_sampleText; }
     void setHyphenate(bool on);
     // Mengentext: Zeilen am Grundlinienraster ausrichten, wenn das Dokument es verlangt (Vorgabe ja)
     bool followsBaselineGrid() const { return m_followGrid; }
@@ -374,6 +379,7 @@ private:
     bool m_hyphenate = false;
     bool m_autoHeight = false;
     QJsonObject m_generator;
+    QString m_sampleText;
     bool m_followGrid = true;
     mutable QList<double> m_grid;
     mutable QString m_hyphenLanguage;

@@ -20,10 +20,12 @@
 #include "PolygonObject.h"
 #include "RectangleObject.h"
 #include "SimpleElementsRegister.h"
+#include "SimpleFontCombos.h"
 #include "SimpleSidebar.h"
 #include "SimpleWidgets.h"
 #include "TemplatePages.h"
 #include "SimpleUsage.h"
+#include "SimpleStyles.h"
 #include "SimpleTemplateDetail.h"
 #include "StyleSheet.h"
 #include "SuperClipObject.h"
@@ -364,6 +366,18 @@ std::unique_ptr<TextObject> makeText(const QString& level, const Editor& editor,
     const QString style = styleName.isEmpty() ? ciStyleFor(level, editor) : styleName;
     if (!styleName.isEmpty())
         content = styleName;
+    // Stil des Dokuments (Register «Marke», SimpleStyles.h): Titel in der Titelschrift, sonst die Textschrift; Textfarbe der
+    // Palette. Ein Absatzstil des CI geht vor
+    if (const docstyle::Stored stored = docstyle::stored(editor.document()); style.isEmpty()) {
+        const bool title = level == QLatin1String("heading") || level == QLatin1String("subtitle");
+        if (stored.fonts) {
+            f.family = title ? stored.fonts->heading : stored.fonts->body;
+            if (title && stored.fonts->headingBold)
+                f.bold = *stored.fonts->headingBold;
+        }
+        if (stored.palette && !editor.hasCi())
+            f.color = stored.palette->colors[std::size_t(docstyle::Role::Text)];
+    }
     auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
     text->setPlainText(content, f);
     const StyleSheet sheet = editor.styles();
@@ -1203,6 +1217,9 @@ public:
         m_samples = new QVBoxLayout;
         m_samples->setSpacing(2);
         box->addLayout(m_samples);
+        // Schriftkombinationen: fertige Textgestaltungen (SimpleFontCombos.h, ROKA 16.12.2026)
+        box->addWidget(sectionLabel(SimpleSidebar::tr("Schriftkombinationen"), this));
+        box->addWidget(new combos::CombosPane(m_bar, this));
         box->addStretch(1);
         // Nur sichtbar nachführen (in «Fortgeschritten» ruht die Leiste)
         connect(&m_bar.editor(), &Editor::documentChanged, this, [this] { refresh(); });
@@ -1569,7 +1586,13 @@ public:
         : m_bar(bar)
     {
         setObjectName(QStringLiteral("simpleBrand"));
-        m_box = registerLayout(this);
+        QVBoxLayout* outer = registerLayout(this);
+        m_box = new QVBoxLayout;
+        m_box->setSpacing(8);
+        outer->addLayout(m_box);
+        // Stil des Dokuments (Farbrollen, Paletten, Schriftpaare; SimpleStyles.h): bleibt beim Neuaufbau des CI-Teils stehen
+        outer->addWidget(new docstyle::StylesPane(m_bar, this));
+        outer->addStretch(1);
         connect(&m_bar.editor(), &Editor::documentChanged, this, [this] { refresh(); });
         connect(&m_bar.editor(), &Editor::documentReplaced, this, [this] { refresh(); });
         rebuild();
@@ -1650,7 +1673,6 @@ private:
                 flow->addWidget(none);
             }
             m_box->addWidget(colors);
-            m_box->addStretch(1);
             return;
         }
         auto* title = new QLabel(SimpleSidebar::tr("CI-Paket «%1»").arg(link.name), this);
@@ -1739,7 +1761,6 @@ private:
                 m_box->addWidget(b);
             }
         }
-        m_box->addStretch(1);
     }
 
     // Füllung der Auswahl: CI-Farbe als Verweis auf den Farbstil (wenn es ihn gibt), sonst als Wert

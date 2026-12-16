@@ -8,6 +8,7 @@
 #include <QAction>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QKeySequence>
 #include <QLabel>
 #include <QToolButton>
 
@@ -97,6 +98,11 @@ SimpleTopBar::SimpleTopBar(Editor& editor, QAction* undo, QAction* redo, QWidget
                           tr("Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst"), QStringLiteral("simpleResize"));
     connect(m_resize, &QToolButton::clicked, this, &SimpleTopBar::resizeRequested);
     layout->addStretch(1);
+    // Befehlssuche (Teil C): alle Befehle beider Perspektiven und die Hilfe; «/» und Strg+F öffnen sie auch
+    m_search = textButton(QStringLiteral("edit-find"), tr("Suchen"),
+                          tr("Befehle und Hilfe suchen (/ oder %1)").arg(QKeySequence(Qt::CTRL | Qt::Key_F).toString(QKeySequence::NativeText)),
+                          QStringLiteral("simpleSearch"));
+    connect(m_search, &QToolButton::clicked, this, &SimpleTopBar::searchRequested);
     m_download = textButton(QStringLiteral("download"), tr("Herunterladen"),
                             tr("PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG"), QStringLiteral("simpleDownload"));
     m_download->setAutoRaise(false);

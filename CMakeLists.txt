@@ -371,12 +371,24 @@ if(VEK_BUILD_APP)
         src/app/EditorSimpleText.cpp
         src/app/SimpleContext.cpp
         src/app/PropertyBarCompactExtras.cpp
+        # Stil des Dokuments, Texteffekte, Schriftkombinationen (Teil B, ROKA 16.12.2026)
+        src/app/SimpleStyles.cpp
+        src/app/SimpleStylesPane.cpp
+        src/app/SimpleTextEffects.cpp
+        src/app/SimpleFontCombos.cpp
         src/app/MainWindowSimpleMenu.cpp
         # Links und Alternativtext (Teil D, ROKA 15.12.2026)
         src/app/EditorLinks.cpp
         src/app/LinkDialog.cpp
         src/app/MainWindowLinks.cpp
         src/app/OutputLinks.cpp
+        # Befehlssuche, Vor dem Druck prüfen, Sicherheitsabstand und Spalten (Teil C, ROKA 15.12.2026)
+        src/app/CommandSearch.cpp
+        src/app/MainWindowCommandSearch.cpp
+        src/app/PrintCheck.cpp
+        src/app/PrintCheckDialog.cpp
+        src/app/SimpleColumnsDialog.cpp
+        src/app/MainWindowPrintCheck.cpp
         src/app/MainWindowSimple.cpp
         src/app/MainWindowSwitchers.cpp
         src/app/ShadowTool.cpp

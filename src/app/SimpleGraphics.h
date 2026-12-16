@@ -110,6 +110,14 @@ QList<Color> mainColors(const DrawObject& object, int max = 8);
 // Alle Farben, die zur Hauptfarbe from gehören, nach to verschieben (Helligkeitsstufen und Verläufe bleiben erhalten);
 // false = nichts geändert
 bool recolor(DrawObject& object, const Color& from, const Color& to, int max = 8);
+// Farben in CIE Lab (D65), dieselbe Rechnung wie beim Zusammenfassen oben; auch für die Stile des Dokuments
+// (SimpleStyles.h): L 0 … 100, a und b etwa −128 … 127. labDistance zählt die Helligkeit halb wie das Zusammenfassen
+struct LabColor {
+    double L = 0, a = 0, b = 0;
+};
+LabColor labOf(const Color& c);
+Color colorOfLab(const LabColor& lab, std::uint8_t alpha = 255);
+double labDistance(const Color& a, const Color& b);
 // Gilt für die Auswahl: genau eine Gruppe ohne Hauptfarbe (keine Sticker) mit mindestens zwei Hauptfarben
 bool colorsApplicable(const Editor& editor);
 // Knopf «Farben ändern» der Kontextleiste: zeigt die Hauptfarben, Klick öffnet sie zum Ersetzen (ein Rückgängig-Schritt

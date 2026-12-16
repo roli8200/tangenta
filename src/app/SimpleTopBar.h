@@ -33,6 +33,8 @@ public:
     QToolButton* redoButton() const { return m_redo; }
     QToolButton* resizeButton() const { return m_resize; }
     QToolButton* downloadButton() const { return m_download; }
+    // «Suchen»: Befehlssuche (Teil C, ROKA 15.12.2026)
+    QToolButton* searchButton() const { return m_search; }
     QLabel* nameLabel() const { return m_name; }
     QLabel* formatLabel() const { return m_format; }
 
@@ -40,6 +42,7 @@ signals:
     void startPageRequested(bool show);
     void resizeRequested();
     void downloadRequested();
+    void searchRequested();
 
 private:
     Editor& m_editor;
@@ -49,6 +52,7 @@ private:
     QToolButton* m_redo = nullptr;
     QToolButton* m_resize = nullptr;
     QToolButton* m_download = nullptr;
+    QToolButton* m_search = nullptr;
     QLabel* m_name = nullptr;
     QLabel* m_format = nullptr;
 };

@@ -28,6 +28,8 @@ public:
     void showTopic(const QString& topic);
     // Suche: Seiten (Dateinamen), die alle Wörter enthalten, nach Treffern geordnet
     QStringList search(const QString& text) const;
+    // Suchfeld füllen und die Treffer zeigen (Befehlssuche: «In der ganzen Hilfe suchen»)
+    void setSearchText(const QString& text);
     QString currentPage() const;
     QTextBrowser* browser() const { return m_browser; }
 

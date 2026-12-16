@@ -1347,6 +1347,8 @@ void TextObject::writeProperties(QJsonObject& out) const
         paragraphs << po;
     }
     out[QStringLiteral("paragraphs")] = paragraphs;
+    if (!m_sampleText.isEmpty())
+        out[QStringLiteral("sampleText")] = m_sampleText;
     if (m_pathId != 0) {
         out[QStringLiteral("onPath")] = QString::number(m_pathId);
         out[QStringLiteral("pathOffset")] = m_pathOffset;
@@ -1369,6 +1371,7 @@ void TextObject::readProperties(const QJsonObject& in)
     m_gutter = in.value(QStringLiteral("gutter")).toDouble(5.0);
     m_next = in.value(QStringLiteral("next")).toString().toULongLong();
     m_pathId = in.value(QStringLiteral("onPath")).toString().toULongLong();
+    m_sampleText = in.value(QStringLiteral("sampleText")).toString();
     m_pathOffset = in.value(QStringLiteral("pathOffset")).toDouble();
     m_pathDistance = in.value(QStringLiteral("pathDistance")).toDouble();
     m_pathFlip = in.value(QStringLiteral("pathFlip")).toBool();

@@ -181,14 +181,16 @@ Die Menüs in «Einfach» zeigen nur die wichtigsten Befehle:
 
 | Menü | Befehle |
 |---|---|
-| **Datei** | Neu, Neu aus Vorlage, Öffnen, Zuletzt geöffnete, Speichern, Speichern unter, Als Vorlage speichern, **Grösse ändern …**, **Herunterladen …**, Als PDF freigeben, Exportieren, Drucken, Beenden |
+| **Datei** | Neu, Neu aus Vorlage, Öffnen, Zuletzt geöffnete, Speichern, Speichern unter, Als Vorlage speichern, **Grösse ändern …**, **Herunterladen …**, **Vor dem Druck prüfen …**, Als PDF freigeben, Exportieren, Drucken, Beenden |
 | **Bearbeiten** | Rückgängig, Wiederholen, Ausschneiden, Kopieren, Einfügen, Duplizieren, Löschen, Alles auswählen, **Link …** (`Strg+H`), **Alternativtext …** |
-| **Ansicht** | Vergrössern, Verkleinern, Seite einpassen, Buchansicht, Sprache |
+| **Ansicht** | Vergrössern, Verkleinern, Seite einpassen, Buchansicht, **Sicherheitsabstand anzeigen**, Hilfslinien, **Spalten und Ränder …**, Sprache |
 | **Anordnen** | nach vorn und nach hinten, Gruppieren, Gruppierung aufheben |
 | **Fenster** | Perspektive |
-| **Hilfe** | wie in «Fortgeschritten», dazu **Hinweise wieder anzeigen** |
+| **Hilfe** | wie in «Fortgeschritten» (zuoberst die **Befehlssuche …**), dazu **Hinweise wieder anzeigen** |
 
 Alle Tastenkürzel gelten in beiden Perspektiven, auch die der Befehle, die in den kurzen Menüs fehlen: `Strg+Z` macht rückgängig, `F6` wählt das Rechteck-Werkzeug, `Strg+Q` wandelt in Kurven um. Dazu kommen in «Einfach» die [Buchstaben T, R, C und L](#simple-letters).
+
+Was die kurzen Menüs nicht zeigen, finden Sie mit der [Befehlssuche](#simple-command-search): `/` oder `Strg+F` drücken und tippen, was Sie tun möchten.
 
 ## Die Startseite {#simple-start}
 
@@ -232,6 +234,7 @@ Die obere Leiste gibt es nur in «Einfach». Von links nach rechts:
 | Rückgängig, Wiederholen | wie `Strg+Z` und `Strg+Umschalt+Z` |
 | Name und Format | Name des Dokuments und Format der aktuellen Seite, zum Beispiel «A3 Hochformat · 297 × 420 mm» |
 | **Grösse ändern …** | dasselbe Dokument in einem anderen Format, siehe [Grösse ändern](#simple-resize) |
+| **Suchen** | öffnet die [Befehlssuche](#simple-command-search): jeden Befehl und die Hilfe finden, auch mit `/` |
 | **Herunterladen** | PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG, siehe [Herunterladen](#simple-download) |
 
 ## Die Seitenleiste {#simple-sidebar}
@@ -243,10 +246,10 @@ Die Seitenleiste links enthält alles, was Sie auf die Seite bringen. Sie besteh
 | [Vorlagen](#simple-vorlagen) | fertige Gestaltungen für die Seite, als neue Seite oder als neues Dokument |
 | [Layouts](#simple-layouts) | Grundlayouts mit Fotofeldern, Texten und Farbflächen für die aktuelle Seite |
 | [Elemente](#simple-elemente) | Formen, Linien, Symbole, Sticker, Fotorahmen, Raster, Diagramme, Hintergründe, Tabelle, QR-Code |
-| [Text](#simple-text) | Überschrift, Untertitel, Fliesstext und die Absatzstile des Dokuments |
+| [Text](#simple-text) | Überschrift, Untertitel, Fliesstext, die Absatzstile des Dokuments und fertige [Schriftkombinationen](#simple-text-combos) |
 | [Fotos](#simple-fotos) | eigene Bilder und die Bilder, die schon im Dokument sind |
 | [Bildersuche](#simple-bildersuche) | freie Fotos und Symbole aus dem Internet, mit Urheber und Lizenz |
-| [Marke](#simple-marke) | Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket |
+| [Marke](#simple-marke) | Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; [Farbpaletten und Schriftpaare](#simple-marke-styles) fürs ganze Dokument |
 | [KI](#simple-ki) | Bilder mit KI zeichnen, verbessern, erweitern, freistellen, Texte übersetzen |
 | [Ebenen](#simple-ebenen) | die Objekte der Seite als Liste: auswählen, ordnen, ausblenden, sperren |
 
@@ -590,6 +593,17 @@ Hat das Dokument ein CI-Paket, nehmen die Texte dessen Absatzstile (Titel, Unter
 
 > **Tipp:** Die Taste `T` fügt sofort einen Text ein, siehe [Buchstaben T, R, C und L](#simple-letters).
 
+### Schriftkombinationen {#simple-text-combos}
+
+Unter **Schriftkombinationen** stehen rund 40 fertige Textgestaltungen: Titel mit Unterzeile, Zitat, Preis, Rabatt, «Sale» dreifach, Eröffnung, Einladung, Save the Date, Konzert, Flohmarkt, Öffnungszeiten, Gutschein, Datum, Kapitel, Jubiläum und weitere. Jede ist eine Gruppe aus Texten in zwei oder drei abgestimmten Schriften, manchmal mit einer Linie oder einem Farbband.
+
+- **Anklicken** fügt die Gestaltung in die Mitte der Seite ein, höchstens drei Fünftel so breit wie die Seite. **Ziehen** legt sie an die Stelle, an der Sie loslassen. Beides ist ein Rückgängig-Schritt.
+- **Text ändern:** Doppelklicken Sie auf einen Text in der Gruppe und tippen Sie Ihren eigenen.
+- **Farben:** Die Gestaltungen kommen in den Farben des Dokuments (CI-Paket oder [Farbpalette](#simple-marke-styles)); ändern Sie sie danach mit **Farben ändern** in der Kontextleiste.
+- **Schriften:** Ab Werk nimmt jede Gestaltung freie Schriften, die mit TANGENTA kommen. Hat das Dokument ein CI-Paket oder ein [Schriftpaar](#simple-marke-fonts), erscheint darüber der Schalter **In den Schriften des CI** bzw. **In den Schriften des Dokuments**: Eingeschaltet kommen die Titel in der Titelschrift, die übrigen Texte in der Textschrift. Erlaubt das CI keine fremden Schriften, ist der Schalter immer an.
+
+Fehlt eine der vorgesehenen Schriften auf Ihrem Rechner, nimmt TANGENTA eine ähnliche, die installiert ist. Unter **Extras > Schriften installieren** holen Sie die mitgelieferten Schriften nach.
+
 ## Fotos {#simple-fotos}
 
 Das Register **Fotos** ist für Ihre eigenen Bilder:
@@ -625,6 +639,58 @@ Das Register **Marke** zeigt das Erscheinungsbild Ihrer Firma oder Ihres Vereins
 | **Absatzstile** | die Stile des CI, wie im Register Text |
 
 Ist das Dokument mit keinem CI-Paket verknüpft, sagt das Register das und bietet **CI-Paket verknüpfen …** an (siehe [Dokument mit einem CI verknüpfen](17-ci-projekte.md#dlg-ci-link)). Darunter stehen die **Farben des Dokuments** zum Anklicken.
+
+### Stil des Dokuments {#simple-marke-styles}
+
+Unter **Stil des Dokuments** ändern Sie Farben und Schriften für das ganze Dokument auf einmal: alle Seiten, ein Klick, ein Rückgängig-Schritt. So bringen Sie eine Vorlage in Sekunden in die Farben Ihres Vereins oder Ihrer Firma, auch ohne CI-Paket.
+
+#### Farbrollen {#simple-marke-roles}
+
+TANGENTA ordnet die Farben des Dokuments fünf Rollen zu und zeigt sie als runde Felder:
+
+| Rolle | Unter dem Feld | Was dazu gehört |
+|---|---|---|
+| **Hauptfarbe** | Haupt | die bunte Farbe mit der meisten Fläche, zum Beispiel ein Farbband oder der Titel |
+| **Zweitfarbe** | Zweit | die nächste bunte Farbe |
+| **Akzent** | Akzent | die kräftigste übrige Farbe, oft kleine Hingucker |
+| **Hintergrund** | Grund | die Hintergrundfarbe der Seiten bzw. der [Hintergrund](#simple-elemente-backgrounds) |
+| **Text** | Text | die Farbe des meisten Textes |
+
+Ein Klick auf ein Feld öffnet die Farbwahl; die neue Farbe ersetzt die Rolle im ganzen Dokument. Hellere und dunklere Töne derselben Farbe gehen mit: Eine zarte Tönung der Hauptfarbe wird eine zarte Tönung der neuen. Ein gestricheltes Feld heisst, dass die Rolle im Dokument noch fehlt; beim Hintergrund setzt ein Klick dann die Hintergrundfarbe der Seiten.
+
+#### Farbpaletten {#simple-marke-palettes}
+
+Rund 30 Paletten aus je fünf Farben, eine für jede Rolle. Ein Klick färbt das Dokument um: Flächen, Verläufe, Muster, Konturen, Text, Blockschatten, Tabellen und Diagramme, dazu die Absatzstile, die [Dokumentpalette](05-fuellung-kontur.md) und die Hintergrundfarbe der Seiten. Hat das Dokument noch keinen Hintergrund und ist der Grund der Palette nicht weiss, bekommen die Seiten ihn als Hintergrundfarbe, damit zum Beispiel helle Schrift einer dunklen Palette lesbar bleibt. Ist der Grund dagegen dunkel oder kräftig farbig (etwa ein rotes Plakat mit weisser Schrift) und die Palette hell, bleiben hell und dunkel, wie sie sind: Der Grund nimmt die Hauptfarbe der Palette (bzw. ihre dunkle Textfarbe), die Schrift ihren hellen Grund. **Alle … Paletten anzeigen ›** zeigt alle. Die gewählte Palette ist umrandet.
+
+Die Palette gilt danach als Stil des Dokuments und wird mit ihm gespeichert: Neue Formen, Sticker, Layouts, Texte und Schriftkombinationen kommen in ihren Farben.
+
+#### Schriftpaare {#simple-marke-fonts}
+
+Rund 20 Paare aus einer Titelschrift und einer Textschrift, zum Beispiel **Klassisch**, **Modern**, **Plakat**, **Elegant** oder **Handschrift**. Ein Klick setzt alle Titel in die Titelschrift und den übrigen Text in die Textschrift. Als Titel gilt, was deutlich grösser ist als der Fliesstext (mindestens ein Viertel), Absätze mit einem Titelstil und die Texte «Überschrift» und «Untertitel» aus dem Register Text. Die Absatzstile ändern sich mit. Neue Texte kommen danach im Schriftpaar. Ein grau dargestelltes Paar braucht eine Schrift, die auf Ihrem Rechner fehlt; ihre Kurzinfo nennt sie.
+
+#### Was bleibt {#simple-marke-keep}
+
+Gesperrte Objekte und Ebenen behalten Farben und Schriften (der gesperrte Hintergrund auf der Ebene «Hintergrund» färbt sich mit), ebenso Fotos und Mockups. Farben, die mit einer Hausfarbe des CI verknüpft sind, bleiben mit dem CI verbunden.
+
+Mit CI-Paket stehen zuerst die **Hausfarben** als Palette und die **Schriften** des CI als Paar. Erlaubt das CI keine fremden Farben bzw. Schriften, gibt es nur diese.
+
+### Farben aus Fotos {#simple-photo-colors}
+
+Hat das Dokument Fotos, zeigt der Abschnitt **Farben aus Fotos** ihre Hauptfarben (die Fotos der aktuellen Seite zuerst). Ein Klick auf eine Farbe färbt das markierte Objekt. **Als Farbpalette anwenden** macht daraus eine Palette: die kräftigsten Farben werden Haupt- und Zweitfarbe, die hellste (aufgehellt) der Hintergrund, die dunkelste die Textfarbe. Dieselben Fotofarben stehen in der Farbwahl der Kontextleiste unter **Fotofarben**. Die Farben eines einzelnen Fotos übernehmen Sie mit der rechten Maustaste auf das Foto: **Farben des Fotos übernehmen**.
+
+### Farbe überall ändern {#simple-color-replace}
+
+Eine Farbe des Dokuments auf allen Seiten durch eine andere ersetzen:
+
+1. Klicken Sie im Register **Marke** auf **Farbe überall ändern …**.
+2. Wählen Sie unter **Welche Farbe ersetzen?** eine Farbe des Dokuments.
+3. Wählen Sie die neue Farbe.
+
+Ersetzt wird genau diese Farbe, überall, wo sie vorkommt: Füllungen, Verlaufsstufen, Muster, Konturen, Text, Effekte und Stile. Die Deckkraft bleibt. Gesperrte Objekte und Fotos bleiben, wie sie sind. Das Ganze ist ein Rückgängig-Schritt.
+
+Schneller geht es aus der Kontextleiste: Öffnen Sie bei einem markierten Objekt die Farbwahl, schalten Sie unten **Überall ändern** ein und klicken Sie die neue Farbe. Dann bekommt nicht nur das Objekt die neue Farbe, sondern jede Stelle im Dokument, die die bisherige Farbe hatte.
+
+Tragen Objekte die Farbe als verknüpfte Hausfarbe des CI, fragt TANGENTA im Fenster **Farbe überall ändern**: Diese Objekte bleiben mit dem CI verbunden und behalten ihre Farbe; **Übrige ändern** ersetzt die Farbe an allen anderen Stellen.
 
 ## KI {#simple-ki}
 
@@ -668,6 +734,30 @@ In «Einfach» fügt ein einzelner Buchstabe sofort ein Objekt in die Mitte der 
 
 Die Buchstaben wirken nur, wenn Sie gerade keinen Text bearbeiten und kein Eingabefeld den Cursor hat. Beim Tippen in einen Text oder in ein Feld schreiben sie wie gewohnt. In «Fortgeschritten» haben diese Buchstaben keine solche Wirkung.
 
+## Befehlssuche {#simple-command-search}
+
+Die **Befehlssuche** findet jeden Befehl von TANGENTA, auch die, die in den kurzen Menüs von «Einfach» fehlen, und dazu die passenden Stellen der Hilfe. So holen Sie zum Beispiel «Text an Pfad», «Seriendruck» oder «Ausschiessen», ohne nach «Fortgeschritten» zu wechseln.
+
+So öffnen Sie sie:
+
+- `/` drücken (nur in «Einfach», nicht beim Schreiben in einen Text oder in ein Feld),
+- `Strg+F` drücken (in jeder Perspektive ausser «Adobe® InDesign®»: dort sucht `Strg+F` wie gewohnt Text),
+- **Suchen** in der [oberen Leiste](#simple-topbar) anklicken oder
+- **Hilfe > Befehlssuche …** wählen.
+
+Tippen Sie, was Sie tun möchten, zum Beispiel «Kurven», «Anschnitt» oder «Seite einfügen». Die Treffer erscheinen schon beim Tippen, auch ohne Umlaute («groesse» findet «Grösse») und mit englischen Wörtern («export»).
+
+| Teil der Liste | Bedeutung |
+|---|---|
+| **Befehle** | der Name des Befehls, darunter sein Menü (zum Beispiel **Bitmaps**), rechts das Tastenkürzel; Schalter zeigen **ein** oder **aus** |
+| graue Befehle | gehen gerade nicht; darunter steht der Grund, zum Beispiel «Erst ein Bild auswählen.» |
+| **Hilfe** | Abschnitte der Hilfe; ein Klick öffnet die Hilfe an dieser Stelle |
+| **In der ganzen Hilfe suchen: «…»** | öffnet die Hilfe mit allen Seiten, die diese Wörter enthalten |
+
+Ohne Suchwort zeigt die Liste **Zuletzt verwendet** und **Vorschläge** passend zur Auswahl, bei einem Bild zum Beispiel **Auflösung mit KI erhöhen …**.
+
+Mit `↑` und `↓` wählen Sie einen Treffer, `Eingabe` führt ihn aus, `Esc` schliesst die Suche; ein Klick auf einen Treffer wirkt wie `Eingabe`. Der Befehl wirkt genau so wie aus dem Menü, mit seinem eigenen Rückgängig-Schritt. In «Fortgeschritten» gibt es die Befehlssuche ebenso (`Strg+F`, **Hilfe > Befehlssuche …**).
+
 ## Die Kontextleiste {#simple-context}
 
 Die Kontextleiste oben zeigt nur das Nötigste für das, was Sie ausgewählt haben. Es ist die Eigenschaftsleiste von «Fortgeschritten» in einer kurzen Form mit grossen Knöpfen.
@@ -675,7 +765,7 @@ Die Kontextleiste oben zeigt nur das Nötigste für das, was Sie ausgewählt hab
 | Ausgewählt | Knöpfe |
 |---|---|
 | nichts | **Seitenformat** (mit **Eigene Grösse**), Breite und Höhe, **Hochformat** und **Querformat**, **Hintergrund** (Farbe der Seiten), **Anschnitt:** |
-| Text | **Schrift**, **Kleiner**, Schriftgrösse, **Grösser**, **Farbe**, **Fett**, **Kursiv**, **Ausrichtung** (linksbündig, zentriert, rechtsbündig, Blocksatz), **Unterstrichen**, **Durchgestrichen**, **Gross- und Kleinschreibung**, **Liste**, **Abstände**, **Transparenz**, siehe [Text gestalten](#simple-context-text) |
+| Text | **Schrift**, **Kleiner**, Schriftgrösse, **Grösser**, **Farbe**, **Fett**, **Kursiv**, **Ausrichtung** (linksbündig, zentriert, rechtsbündig, Blocksatz), **Unterstrichen**, **Durchgestrichen**, **Gross- und Kleinschreibung**, **Liste**, **Abstände**, **Effekte**, **Transparenz**, siehe [Text gestalten](#simple-context-text) und [Texteffekte](#simple-text-effects) |
 | Form, Gruppe, Fotorahmen | **Füllung**, **Kontur** (Stärke und Farbe, **Keine Kontur**), **Ecken** (bei Rechtecken), **Transparenz**, **Spiegeln**; bei einem leeren Fotorahmen zuerst **KI-Bild …** (siehe [Bild mit KI erzeugen](#simple-elemente-ai)) |
 | Grafik (mehrfarbig) | **Farben ändern** statt **Füllung**, siehe [Farben ändern](#simple-graphics-colors), dazu **Kontur**, **Transparenz** und **Spiegeln** |
 | Linie | **Farbe**, **Stärke**, **Strichart**, **Linienenden** (auch **Anfang** und **Ende** einzeln, siehe [Linien](#simple-elemente-lines)), **Transparenz**, **Spiegeln** |
@@ -689,7 +779,7 @@ Ist das Fenster schmal, zeigen die Knöpfe nur ihr Symbol (der Name steht dann i
 
 **Mehr …** öffnet die vollen Dialoge wie in «Fortgeschritten», je nach Auswahl zum Beispiel **Zeichen und Absatz …**, **Stile …**, **Füllung …**, **Farbverlauf …**, **Konturstift …**, **Ecken …**, **Transformieren …** und **Objekteigenschaften …**. Ist nichts ausgewählt, bietet es **Seite einrichten …**, **Hintergrund …** und **Seiten verwalten …**; bei einem Bild alle Befehle des Menüs **Bitmaps**.
 
-**Farben wählen:** Ein Farbknopf öffnet eine Auswahl mit den **Hausfarben** des CI, den **Dokumentfarben** und den **Grundfarben**; **Keine** entfernt die Farbe, **Weitere Farben …** öffnet den vollen Farbdialog. Eine Hausfarbe bleibt mit dem CI verbunden.
+**Farben wählen:** Ein Farbknopf öffnet eine Auswahl mit den **Hausfarben** des CI, den **Dokumentfarben**, den **Fotofarben** (Hauptfarben der Fotos im Dokument, siehe [Farben aus Fotos](#simple-photo-colors)) und den **Grundfarben**; **Keine** entfernt die Farbe, **Weitere Farben …** öffnet den vollen Farbdialog. Eine Hausfarbe bleibt mit dem CI verbunden. Kommt die bisherige Farbe auch anderswo im Dokument vor, steht unten der Schalter **Überall ändern**: Eingeschaltet ersetzt die gewählte Farbe sie auf allen Seiten, siehe [Farbe überall ändern](#simple-color-replace).
 
 **Anschnitt:** So weit dürfen Hintergründe und Bilder über den Seitenrand ragen. Druckereien verlangen meist 3 mm. Der Wert gilt auch für **PDF für die Druckerei**.
 
@@ -704,6 +794,33 @@ Bearbeiten Sie gerade einen Text, wirken die Knöpfe auf die Markierung bzw. auf
 | **Liste** | **Keine Liste**, **Aufzählung** (•) oder **Nummerierung** (1., 2., 3. …). Die Nummern zählen über die aufeinander folgenden nummerierten Absätze; jeder Absatz (`Enter`) ist ein Punkt der Liste |
 | **Abstände** | **Zeichenabstand** (in Tausendstel der Schriftgrösse, −200 bis 800; 0 = normal) und **Zeilenabstand** (50 bis 300 %; 100 % = normal), je mit einem Regler. Während Sie ziehen, sehen Sie die Wirkung; das Ganze ist ein Rückgängig-Schritt |
 | **Transparenz** | wie bei Formen, 0 % = deckend |
+
+### Texteffekte {#simple-text-effects}
+
+**Effekte** in der Kontextleiste öffnet bei einem markierten Text eine Auswahl mit Vorschaubildern: Jede Kachel zeigt die ersten Zeichen Ihres Textes in seiner Schrift und Farbe mit dem Effekt. Ein Klick legt den Effekt auf alle markierten Texte; darunter stellen Sie mit dem Regler **Stärke** ein, wie kräftig er wirkt.
+
+| Gruppe | Effekt | Wirkung |
+|---|---|---|
+| **Stil** | **Keiner** | nimmt den Stil-Effekt weg; hohler Text wird wieder gefüllt |
+| | **Schatten** | Schatten schräg unter dem Text; Stärke = Abstand und Weichheit |
+| | **Anheben** | weicher Schatten direkt darunter: der Text schwebt über der Seite |
+| | **Hohl** | nur der Umriss der Buchstaben in der Textfarbe; Stärke = Strichstärke |
+| | **Kontur** | farbiger Rand um die Buchstaben, die Füllung bleibt; Stärke = Randbreite |
+| | **Leuchten** | weicher Schein in der Farbe des Textes (bei schwarzer oder grauer Schrift in der Hauptfarbe des Dokuments) |
+| | **Versetzt** | hohle Buchstaben über einer versetzten Farbfläche |
+| | **Hintergrund** | Farbfläche hinter dem Text zum Hervorheben; Stärke = wie weit sie über den Text reicht |
+| | **Block** | massiver Schatten wie aus einem Block geschnitten |
+| **Form** | **Gerade** | nimmt die Verformung weg |
+| | **Bogen** | Text im Bogen; Regler nach rechts = oben herum, nach links = unten herum |
+| | **Welle** | Text in einer Welle |
+| | **Wölbung** | Text in der Mitte höher |
+| | **Perspektive** | Text läuft nach hinten weg |
+
+- Ein Stil und eine Form lassen sich kombinieren, zum Beispiel **Schatten** mit **Bogen**. Der Regler wirkt auf den Effekt, den Sie zuletzt angeklickt haben; die Beschriftung links davon nennt ihn.
+- Jeder Klick ist ein Rückgängig-Schritt, ebenso jedes Ziehen am Regler.
+- Kontur, Hintergrund, Versetzt und Block nehmen eine Farbe des Dokuments, die sich deutlich von der Schrift abhebt (meist die Zweitfarbe).
+- Der Text bleibt Text: Sie ändern ihn weiter mit einem Doppelklick. Ändern Sie danach Text oder Breite stark, klicken Sie die Form noch einmal an, damit sie wieder passt.
+- Die Effekte sind die von «Fortgeschritten»: [Hinterlegter Schatten und Blockschatten](07-effekte.md), Kontur des Textes und [Hülle](07-effekte.md#docker-envelope). Dort stellen Sie Farbe, Richtung und alles Weitere genau ein. Im PDF und beim Drucken sehen sie aus wie auf der Seite.
 
 ### Linien, Rand und Spiegeln {#simple-context-lines}
 
@@ -770,6 +887,7 @@ Ein Klick mit der rechten Maustaste auf ein Objekt öffnet in «Einfach» ein ku
 | **An Seite ausrichten ›** | **Links**, **Zentriert**, **Rechts**, **Oben**, **Mitte**, **Unten**, wie unter [Position](#simple-position) |
 | **Ebene ›** | **Ganz nach vorne**, **Nach vorne**, **Nach hinten**, **Ganz nach hinten** |
 | **Link …**, **Alternativtext …** | eine Verknüpfung bzw. eine Beschreibung für Bildschirmleser am Objekt |
+| **Farben des Fotos übernehmen** | nur bei einem Foto: seine Hauptfarben als Farbpalette auf das ganze Dokument, siehe [Farben aus Fotos](#simple-photo-colors) |
 | **Objekt sperren** bzw. **Objekt entsperren** | ein gesperrtes Objekt lässt sich nicht mehr verschieben oder ändern |
 | **Gruppieren** bzw. **Gruppierung aufheben** | fasst mehrere ausgewählte Objekte zu einer Gruppe zusammen bzw. löst sie wieder |
 | **Alle Befehle …** | öffnet an derselben Stelle das volle Kontextmenü wie in «Fortgeschritten» |
@@ -919,11 +1037,61 @@ Der Inhalt wird gleichmässig skaliert und mittig gesetzt, nichts wird verzerrt.
 
 Die Statusleiste meldet danach, wo die Datei liegt. Bilder von mehreren Seiten bekommen eine Nummer im Namen, zum Beispiel `Plakat-1.png`, `Plakat-2.png`. Papierformate werden als Bild mit 150 dpi geschrieben, Bildschirmformate genau in ihren Pixeln.
 
-Ist das Dokument mit einem CI verknüpft, prüft TANGENTA vor einem PDF wie bei **Als PDF freigeben** die Regeln des CI. CMYK braucht Ghostscript; fehlt es, entsteht das PDF trotzdem, und die Statusleiste nennt, was fehlt.
+Vor einem **PDF für die Druckerei** prüft TANGENTA die gewählten Seiten, siehe [Vor dem Druck prüfen](#simple-print-check); dazu gehören die Regeln eines verknüpften CI. Vor einem **PDF zum Verschicken** prüft es nur die Regeln des CI, wie bei **Als PDF freigeben**. CMYK braucht Ghostscript; fehlt es, entsteht das PDF trotzdem, und die Statusleiste nennt, was fehlt.
 
 > **Achtung:** Für den Druck brauchen Fotos rund 300 dpi in der gedruckten Grösse. Wie Sie zu kleine Fotos finden und hochrechnen, zeigt [Bilder für den Druck hochrechnen](18-ablaeufe.md#workflow-upscale).
 
 Mehr dazu: [Für den Druck vorbereiten](12-dateien.md#print-ready), [PDF](12-dateien.md#dlg-pdf), [Exportieren](12-dateien.md#dlg-export).
+
+### Vor dem Druck prüfen {#simple-print-check}
+
+Bevor TANGENTA ein **PDF für die Druckerei** schreibt, prüft es die gewählten Seiten auf die häufigsten Fehler im Druck. Findet es nichts, lädt es gleich herunter. Sonst zeigt es die Liste **Vor dem Druck prüfen**:
+
+- Jeder Punkt nennt das Problem, die Seite und was zu tun ist.
+- **Gehe zu** zeigt die Seite und wählt das Objekt aus. Das Herunterladen unterbleibt dann; korrigieren Sie das Objekt und klicken Sie danach wieder **Herunterladen**.
+- **Beheben** korrigiert das Problem mit einem Klick, wo das geht; danach prüft TANGENTA neu. Jedes **Beheben** ist ein Rückgängig-Schritt.
+- **Trotzdem herunterladen** schreibt das PDF, wie es ist; **Abbrechen** schreibt nichts.
+
+Die Liste öffnen Sie auch ohne herunterzuladen: **Vor dem Druck prüfen …** im Aufklapper **Herunterladen** unter **PDF für die Druckerei** oder **Datei > Vor dem Druck prüfen …**. Dort lädt **PDF für die Druckerei herunterladen …** danach ohne weitere Prüfung herunter.
+
+| Geprüft wird | Warum | **Beheben** |
+|---|---|---|
+| Text, QR-Code, Strichcode, Tabelle oder Diagramm im [Sicherheitsabstand](#simple-guides) (4 mm vom Schnitt) | die Druckerei schneidet auf etwa 1 mm genau; was so nah am Rand liegt, wirkt schief oder wird angeschnitten | rückt es in den sicheren Bereich, wenn es hineinpasst |
+| Text, der über den Seitenrand ragt | ein Teil fällt beim Schneiden weg | rückt ihn in den sicheren Bereich |
+| kleine Formen und Bilder knapp am Rand | wie beim Text | rückt sie nach innen |
+| Flächen, Fotos und Rahmen, die an den Rand reichen, aber nicht ganz in den Anschnitt, oder die knapp davor enden | nach dem Schneiden bleibt ein weisser Streifen, oder der gespiegelte Anschnitt fällt auf | zieht sie bis an den Rand des Anschnitts: Flächen gestreckt, Fotos, Rahmen und Gruppen gleichmässig vergrössert |
+| Bilder unter 300 dpi in der gedruckten Grösse | sie wirken im Druck unscharf | öffnet [Auflösung mit KI erhöhen](08-bitmaps.md#dlg-ai-upscale) für dieses Bild (auf Wunsch für alle Bilder) |
+| leere Fotorahmen («Foto hierher ziehen») und leere Bildzellen von Tabellen | sie bleiben im Druck leer | entfernt den leeren Fotorahmen |
+| Mustertext aus den Layouts und dem Register **Text**, zum Beispiel «Titel», «Hier steht Ihr Text …» oder «Lorem ipsum» | er käme so in den Druck | löscht den Mustertext |
+| Schrift unter 6 pt | gedruckt kaum lesbar | vergrössert die kleinen Stellen auf 6 pt |
+| schwacher Kontrast zwischen Schrift und Hintergrund (unter 3 : 1) | gedruckt wirkt die Schrift noch blasser | setzt die Schrift auf Schwarz oder Weiss, je nachdem, was besser lesbar ist |
+| Farben und Schriften, die nicht zum verknüpften CI gehören | das Erscheinungsbild stimmt nicht | – (Hausfarbe oder Schrift im Register [Marke](#simple-marke) wählen) |
+| weitere Punkte der PDF-Vorabkontrolle: fehlende Schriften, ungültige QR-Rechnung, Haarlinien, RGB-Farben … | siehe [PDF](12-dateien.md#dlg-pdf) | – |
+
+Rote Punkte sind Fehler, orange Warnungen. Punkte mit einem blauen **i** sind Hinweise und halten das Herunterladen nicht auf. Zum Beispiel ergänzt TANGENTA bei einer einfarbigen Fläche, die genau bis an den Rand reicht, den Anschnitt beim Herunterladen gespiegelt; das sieht man nicht.
+
+> **Tipp:** Setzen Sie oben in der Liste den Haken **Sicherheitsabstand auf der Seite anzeigen**. Dann sehen Sie die Linie, innerhalb der Text und Wichtiges stehen sollten, schon beim Gestalten.
+
+## Sicherheitsabstand, Hilfslinien und Spalten {#simple-guides}
+
+Im Menü **Ansicht** von «Einfach» stehen drei Hilfen fürs saubere Ausrichten. Sie erscheinen nur am Bildschirm, nie im Druck, im PDF oder in Bildern.
+
+| Befehl | Wirkung |
+|---|---|
+| **Sicherheitsabstand anzeigen** | eine orange gestrichelte Linie 4 mm innerhalb des Seitenrands. Text, Logos und alles Wichtige gehören innerhalb dieser Linie; was darüber hinausgeht, kann beim Schneiden angeschnitten werden. Ein zweiter Klick blendet sie aus |
+| **Hilfslinien** | blendet die Hilfslinien ein und aus |
+| **Spalten und Ränder …** | setzt Hilfslinien für einen Rand rundum und gleich breite Spalten, siehe [Spalten und Ränder](#simple-columns) |
+
+Die rot gestrichelte Linie ausserhalb der Seite ist der Anschnitt: So weit sollen randabfallende Fotos und Flächen über den Rand reichen. Sie stellen ihn in der [Kontextleiste](#simple-context) bei **Anschnitt:** ein.
+
+### Spalten und Ränder {#simple-columns}
+
+1. Wählen Sie **Ansicht > Spalten und Ränder …**.
+2. Stellen Sie **Rand:**, **Spalten:** und **Abstand zwischen den Spalten:** ein. Die Vorschau rechts zeigt die Seite mit den Spalten.
+3. Mit **Auf allen Seiten** kommen die Linien auf jede Seite, sonst nur auf die aktuelle.
+4. Klicken Sie **Hilfslinien setzen**.
+
+Die Linien erscheinen in der Farbe der Voreinstellungen (grün). Ein erneutes **Hilfslinien setzen** ersetzt sie, **Spalten und Ränder entfernen** nimmt sie wieder weg; Hilfslinien, die Sie selbst gezogen haben, bleiben dabei. Beides ist ein Rückgängig-Schritt. Mehr Möglichkeiten (Raster, einzelne Linien, Farben) bieten die [Hilfslinien](11-seiten-ebenen.md#guides) in «Fortgeschritten».
 
 ## Hinweise beim ersten Mal {#simple-hinweise}
 

@@ -444,6 +444,7 @@ MainWindow::MainWindow(QWidget* parent)
     registerThumbnailHandler();
     setupCi();
     createSimpleSidebar(); // «Einfach»: Seitenleiste (Etappe B1), vor den Vorgaben der Perspektiven
+    createSearchAndCheck(); // Befehlssuche, Vor dem Druck prüfen, Sicherheitsabstand, Spalten (Teil C)
 
     // Farbpalette ganz rechts, ausserhalb der Andockfenster: als feste Leiste im
     // rechten Leistenbereich, der immer rechts vom Andockbereich liegt. Andockfenster bilden davor
@@ -6386,6 +6387,8 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("vek::AiImageDialog"), QStringLiteral("dlg-ai-image")},
         {QStringLiteral("vek::AiGenerateDialog"), QStringLiteral("dlg-ai-generate")},
         {QStringLiteral("vek::UpscaleDialog"), QStringLiteral("dlg-ai-upscale")},
+        {QStringLiteral("vek::PrintCheckDialog"), QStringLiteral("simple-print-check")},
+        {QStringLiteral("vek::SimpleColumnsDialog"), QStringLiteral("simple-columns")},
         {QStringLiteral("vek::AiProgressWindow"), QStringLiteral("ai-progress")},
         {QStringLiteral("vek::OptionsDialog"), QStringLiteral("dlg-options")},
         {QStringLiteral("vek::FontInstallDialog"), QStringLiteral("dlg-fonts")},

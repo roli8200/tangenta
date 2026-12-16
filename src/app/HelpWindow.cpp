@@ -255,6 +255,12 @@ QStringList HelpWindow::search(const QString& text) const
     return out;
 }
 
+void HelpWindow::setSearchText(const QString& text)
+{
+    m_search->setText(text);
+    runSearch();
+}
+
 void HelpWindow::runSearch()
 {
     const QString text = m_search->text().trimmed();

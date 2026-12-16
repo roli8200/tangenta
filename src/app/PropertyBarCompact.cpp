@@ -19,6 +19,7 @@
 #include "TableObject.h"
 #include "SimpleColorPopup.h"
 #include "SimpleGraphics.h"
+#include "SimpleTextEffects.h"
 #include "TextTool.h"
 #include "Theme.h"
 
@@ -328,8 +329,12 @@ QToolButton* PropertyBar::addCompactColorButton(const QString& label, const QStr
         return stroke ? objects.first()->style().stroke : objects.first()->style().fill.representativeColor();
     };
     m_refreshers.append([b, current, forText] { b->setIcon(colorIcon(current(), forText)); });
-    connect(b, &QToolButton::clicked, this, [this, b, stroke, forText, label] {
+    connect(b, &QToolButton::clicked, this, [this, b, stroke, forText, label, current] {
         auto* popup = new SimpleColorPopup(m_editor, label, !forText, b);
+        // «Überall ändern»: die bisherige Farbe der Auswahl auf allen Seiten ersetzen (SimpleStyles.h)
+        if (!m_editor.selection().isEmpty() || m_canvas.textTool().editing())
+            popup->setReplaceSource(current());
+        connect(popup, &SimpleColorPopup::replacedEverywhere, this, [this] { refresh(); });
         connect(popup, &SimpleColorPopup::colorChosen, this, [this, stroke, forText](std::optional<Color> c, const QString& ciName) {
             const bool reference = hasColorStyle(m_editor, ciName);
             if (forText) {
@@ -428,6 +433,10 @@ void PropertyBar::buildCompactSections()
     if (kind == QLatin1String("text")) {
         buildCompactText();
         buildCompactTextExtras(); // PropertyBarCompactExtras.cpp
+        // Texteffekte mit Vorschau und Regler «Stärke» (SimpleTextEffects.h, ROKA 16.12.2026)
+        QToolButton* effects = simple::texteffects::button(m_editor, m_host, [this] { refresh(); });
+        m_row->addWidget(effects);
+        m_refreshers.append([this, effects] { simple::texteffects::refreshButton(effects, m_editor); });
         buildCompactTransparency();
     } else if (kind == QLatin1String("image")) {
         buildCompactImage();

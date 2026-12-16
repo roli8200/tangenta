@@ -1049,6 +1049,22 @@ bool recolor(DrawObject& object, const Color& from, const Color& to, int max)
     return changed;
 }
 
+LabColor labOf(const Color& c)
+{
+    const Lab l = toLab(c);
+    return {l.L, l.a, l.b};
+}
+
+Color colorOfLab(const LabColor& lab, std::uint8_t alpha)
+{
+    return fromLab(Lab{lab.L, lab.a, lab.b}, alpha);
+}
+
+double labDistance(const Color& a, const Color& b)
+{
+    return distance(toLab(a), toLab(b));
+}
+
 bool colorsApplicable(const Editor& editor)
 {
     const GroupObject* group = selectedGroup(editor);

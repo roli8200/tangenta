@@ -727,6 +727,17 @@ void Canvas::paintEvent(QPaintEvent*)
         p.setBrush(Qt::NoBrush);
         p.drawRect(pageRect.adjusted(-bleed * m_zoom, -bleed * m_zoom, bleed * m_zoom, bleed * m_zoom));
     }
+    // Sicherheitsabstand (ROKA 15.12.2026, «Einfach»): gestrichelte Linie innen; was wichtig ist, gehört innerhalb davon
+    if (opt.flag(QStringLiteral("ws/display/safetyMargin"))) {
+        const double safety = std::max(0.0, opt.number(QStringLiteral("ws/display/safetyDistance"))) * m_zoom;
+        if (safety > 0 && pageRect.width() > 2 * safety && pageRect.height() > 2 * safety) {
+            QPen pen(QColor(0xe0, 0x7a, 0x10), 1, Qt::DashLine);
+            pen.setDashPattern({6, 4});
+            p.setPen(pen);
+            p.setBrush(Qt::NoBrush);
+            p.drawRect(pageRect.adjusted(safety, safety, -safety, -safety));
+        }
+    }
 
     if (border && !book) {
         p.setPen(QPen(pageBorderColor(), 1));

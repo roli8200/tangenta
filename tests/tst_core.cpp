@@ -11527,6 +11527,65 @@ private slots:
         }
     }
 
+    // Hauptfarben von Bildern (Teil B, «Farben aus Fotos»): dasselbe k-Means wie SuperTrace, nach Pixelanzahl, durchsichtige
+    // Pixel zählen nicht, grosse Bilder werden verkleinert
+    void dominantColorsOfImages()
+    {
+        QImage a(200, 100, QImage::Format_ARGB32);
+        a.fill(QColor(0xe0, 0x40, 0x20));
+        {
+            QPainter p(&a);
+            p.fillRect(QRect(150, 0, 50, 100), QColor(0x20, 0x60, 0xc0));
+        }
+        QImage b(40, 40, QImage::Format_ARGB32);
+        b.fill(Qt::transparent);
+        b.setPixelColor(0, 0, QColor(0x20, 0x60, 0xc0)); // ein deckender Punkt; der Rest ist durchsichtig
+        const QList<trace::PaletteEntry> colors = trace::dominantColors({a, b}, 4, 50);
+        QVERIFY(colors.size() >= 2);
+        QCOMPARE(colors.first().color, QColor(0xe0, 0x40, 0x20)); // die grösste Fläche zuerst
+        QCOMPARE(colors.at(1).color, QColor(0x20, 0x60, 0xc0));
+        QVERIFY(colors.first().pixels > colors.at(1).pixels * 2);
+        int total = 0;
+        for (const trace::PaletteEntry& e : colors)
+            total += e.pixels;
+        QCOMPARE(total, 50 * 25 + 1); // verkleinert auf höchstens 50 Pixel, ohne durchsichtige
+        QVERIFY(trace::dominantColors({QImage()}, 4).isEmpty());
+    }
+    // Marke «Mustertext» (Schriftkombinationen, Vor dem Druck prüfen): gespeichert, nur solange der Text gleich ist; ältere
+    // Dateien ohne Marke
+    void textSampleMarkerRoundTrip()
+    {
+        Document doc;
+        NodeId id = InvalidNodeId;
+        {
+            auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            text->setPlainText(QStringLiteral("GROSSE NEUIGKEITEN"));
+            text->setSampleText(text->plainText());
+            QVERIFY(text->isUnchangedSample());
+            Transaction tx(doc, QStringLiteral("Text"));
+            id = tx.insert(firstLayer(doc, 0), -1, std::move(text));
+            tx.commit();
+        }
+        auto loaded = io::loadFromBytes(io::saveToBytes(doc));
+        const auto* back = loaded->findAs<TextObject>(id);
+        QVERIFY(back);
+        QCOMPARE(back->sampleText(), QStringLiteral("GROSSE NEUIGKEITEN"));
+        QVERIFY(back->isUnchangedSample());
+        // geändert: kein Mustertext mehr, die Marke bleibt
+        {
+            Transaction tx(*loaded, QStringLiteral("Tippen"));
+            tx.modify<TextObject>(id, [](TextObject& t) { t.setPlainText(QStringLiteral("Unser Sommerfest")); });
+            tx.commit();
+        }
+        QVERIFY(!loaded->findAs<TextObject>(id)->isUnchangedSample());
+        // ohne Marke (gewöhnlicher Text, ältere Datei): nie Mustertext, nichts Zusätzliches gespeichert
+        TextObject plain(TextObject::Kind::Artistic);
+        plain.setPlainText(QStringLiteral("GROSSE NEUIGKEITEN"));
+        QVERIFY(!plain.isUnchangedSample());
+        QJsonObject json;
+        plain.writeProperties(json);
+        QVERIFY(!json.contains(QStringLiteral("sampleText")));
+    }
 };
 
 QTEST_MAIN(TestCore)

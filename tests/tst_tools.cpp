@@ -89,6 +89,9 @@
 #include "PageFormats.h"
 #include "ResizeDocumentDialog.h"
 #include "SimpleColorPopup.h"
+#include "SimpleFontCombos.h"
+#include "SimpleStyles.h"
+#include "SimpleTextEffects.h"
 #include "SimpleDownload.h"
 #include "SimplePageStrip.h"
 #include "SimpleTopBar.h"
@@ -219,6 +222,12 @@
 #include "SimpleRegisters.h"
 #include "SimpleSidebar.h"
 #include "SimpleWidgets.h"
+#include "CommandSearch.h"
+#include "PrintCheck.h"
+#include "PrintCheckDialog.h"
+#include "SimpleColumnsDialog.h"
+#include <QStatusBar>
+#include <QTimer>
 #include "ImageSearchSamples.h"
 #include <QTabWidget>
 #include <QSettings>
@@ -37164,6 +37173,1623 @@ private slots:
         simpleCleanUp(window);
     }
 
+    // --- Lücken zum Online-Gestaltungsprogramm, Teil C (ROKA 15.12.2026): Befehlssuche, Vor dem Druck prüfen,
+    // Sicherheitsabstand und Spalten -------------------------------------------------------------------------------
+
+private:
+    // Text, dessen Glyphen oben links bei inkTopLeft beginnen (mm)
+    static NodeId canvaCText(Editor& ed, const QString& text, double pt, const QPointF& inkTopLeft, const QColor& color = Qt::black,
+                             const QString& family = QString())
+    {
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        CharFormat f(family.isEmpty() ? simpleTestFamily() : family, pt);
+        f.color = Color::fromQColor(color);
+        t->setPlainText(text, f);
+        const QRectF ink = t->path().boundingRect();
+        t->setTransform(QTransform::fromTranslate(inkTopLeft.x() - ink.left(), inkTopLeft.y() - ink.top()));
+        return ed.addObject(std::move(t), QStringLiteral("Text"));
+    }
+    static QList<printcheck::Finding> canvaCFindingsFor(const QList<printcheck::Finding>& all, NodeId id)
+    {
+        QList<printcheck::Finding> out;
+        for (const printcheck::Finding& f : all)
+            if (f.object == id)
+                out << f;
+        return out;
+    }
+    static int canvaCEntry(const QList<commandsearch::Entry>& entries, const QString& key)
+    {
+        for (int i = 0; i < entries.size(); ++i)
+            if (entries.at(i).key == key || (entries.at(i).action && entries.at(i).action->objectName() == key))
+                return i;
+        return -1;
+    }
+    // Hauptfenster samt Aufklapper bzw. Dialog (eigene Fenster, bei at im Fenster) hell und dunkel: canva-c-<name>-hell.png
+    static void canvaCShots(MainWindow& window, const QString& name, QWidget* overlay = nullptr, QPoint at = {})
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            return;
+        for (const bool dark : {false, true}) {
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            QTest::qWait(80);
+            QPixmap shot = window.grab();
+            if (overlay && overlay->isVisible()) {
+                QPainter p(&shot);
+                p.drawPixmap(at, overlay->grab());
+            }
+            shot.save(dir + QStringLiteral("/canva-c-") + name + (dark ? QStringLiteral("-dunkel.png") : QStringLiteral("-hell.png")));
+        }
+        theme::apply(theme::Scheme::Light);
+        QTest::qWait(20);
+    }
+    // Wartet auf den modalen Dialog der Klasse T und ruft fn damit auf (danach schliesst er ihn, falls er noch offen ist)
+    template <class T>
+    static std::unique_ptr<QTimer> canvaCOnModal(const std::function<void(T*)>& fn, bool* seen)
+    {
+        auto timer = std::make_unique<QTimer>();
+        timer->setInterval(30);
+        QTimer* raw = timer.get();
+        QObject::connect(raw, &QTimer::timeout, raw, [raw, fn, seen] {
+            auto* dialog = qobject_cast<T*>(QApplication::activeModalWidget());
+            if (!dialog || !dialog->isVisible())
+                return;
+            raw->stop();
+            *seen = true;
+            fn(dialog);
+            if (dialog->isVisible())
+                dialog->reject();
+        });
+        timer->start();
+        return timer;
+    }
+
+private slots:
+    // Befehlssuche ohne Oberfläche: alle Befehle beider Perspektiven samt Menüpfad und Kürzel, auch die nur in «Einfach»
+    // (Herunterladen) und die Werkzeuge; grau mit Grund; Suche mit Umlaut-Faltung und englischen Wörtern; Hilfeabschnitte
+    void commandSearchListsAllCommands()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        const QList<commandsearch::Entry> all =
+            commandsearch::commands(&window, [&window](const QAction* a) { return window.commandDisabledReason(a); });
+        QVERIFY2(all.size() > 400, qPrintable(QString::number(all.size())));
+        // nur in «Einfach» (Datei-Menü), nur in «Fortgeschritten» (Anordnen), Werkzeuge
+        const int download = canvaCEntry(all, QStringLiteral("fileDownload"));
+        QVERIFY(download >= 0);
+        QCOMPARE(all.at(download).path, QStringLiteral("Datei"));
+        const int curves = canvaCEntry(all, QStringLiteral("arrangeToCurves"));
+        QVERIFY(curves >= 0);
+        QCOMPARE(all.at(curves).shortcut, QKeySequence(Qt::CTRL | Qt::Key_Q).toString(QKeySequence::NativeText));
+        QVERIFY(all.at(curves).path.startsWith(QStringLiteral("Anordnen")));
+        const int rectangle = canvaCEntry(all, QStringLiteral("tool:rectangle"));
+        QVERIFY(rectangle >= 0);
+        QCOMPARE(all.at(rectangle).path, QStringLiteral("Hilfsmittel"));
+        QVERIFY(canvaCEntry(all, QStringLiteral("filePrintCheck")) >= 0 && canvaCEntry(all, QStringLiteral("viewSafetyMargin")) >= 0
+                && canvaCEntry(all, QStringLiteral("viewColumnGuides")) >= 0);
+        QCOMPARE(canvaCEntry(all, QStringLiteral("helpCommandSearch")), -1); // sich selbst nicht
+        // grau mit Grund
+        const int upscale = canvaCEntry(all, QStringLiteral("bitmapUpscale"));
+        QVERIFY(upscale >= 0);
+        QCOMPARE(all.at(upscale).path, QStringLiteral("Bitmaps"));
+        QVERIFY(!all.at(upscale).enabled);
+        QCOMPARE(all.at(upscale).reason, QStringLiteral("Erst ein Bild auswählen."));
+        const int undo = canvaCEntry(all, QStringLiteral("editUndo"));
+        QVERIFY(undo >= 0 && !all.at(undo).enabled && all.at(undo).reason == QStringLiteral("Es gibt nichts rückgängig zu machen."));
+        // Untermenüs: Pfad mit ›
+        bool nested = false;
+        for (const commandsearch::Entry& e : all)
+            nested = nested || e.path.contains(QStringLiteral(" › "));
+        QVERIFY(nested);
+
+        // Suche: Wortanfang im Namen zuerst, ohne Umlaute, englisch über die Kennung
+        QCOMPARE(commandsearch::match(all, QStringLiteral("in kurven"), 5).value(0).key, QStringLiteral("arrangeToCurves"));
+        QCOMPARE(commandsearch::match(all, QStringLiteral("groesse aendern"), 5).value(0).key, QStringLiteral("fileResizeDocument"));
+        bool exportFound = false;
+        for (const commandsearch::Entry& e : commandsearch::match(all, QStringLiteral("export"), 8))
+            exportFound = exportFound || e.key == QStringLiteral("fileExport");
+        QVERIFY(exportFound);
+        QVERIFY(commandsearch::match(all, QStringLiteral("xyzzy quux"), 5).isEmpty());
+        QVERIFY(commandsearch::match(all, QString(), 5).isEmpty());
+        // mit Auswahl ausführbar
+        const NodeId rect = ed.addObject(std::make_unique<RectangleObject>(QSizeF(30, 20)), QStringLiteral("R"));
+        ed.setSelection({rect});
+        const QList<commandsearch::Entry> withSelection = commandsearch::commands(&window);
+        QVERIFY(withSelection.at(canvaCEntry(withSelection, QStringLiteral("arrangeToCurves"))).enabled);
+
+        // Hilfe: Abschnitte mit Kennung und Kapitel
+        const QList<commandsearch::Entry>& help = commandsearch::helpSections();
+        QVERIFY2(help.size() > 300, qPrintable(QString::number(help.size())));
+        const QList<commandsearch::Entry> found = commandsearch::match(help, QStringLiteral("Befehlssuche"), 5);
+        QVERIFY(!found.isEmpty());
+        QCOMPARE(found.first().topic, QStringLiteral("simple-command-search"));
+        QCOMPARE(found.first().path, QStringLiteral("Einfach arbeiten"));
+        QVERIFY(!found.first().excerpt.isEmpty());
+        const QSet<QString> anchors = germanHelpAnchors();
+        for (const char* id : {"simple-command-search", "simple-print-check", "simple-guides", "simple-columns"})
+            QVERIFY2(anchors.contains(QString::fromLatin1(id)), id);
+        // Zuletzt verwendet: neueste zuerst, ohne Doppel, höchstens acht
+        QSettings().remove(QStringLiteral("commandSearch/recent"));
+        for (int i = 0; i < 10; ++i)
+            commandsearch::remember(QStringLiteral("k%1").arg(i));
+        commandsearch::remember(QStringLiteral("k5"));
+        QCOMPARE(commandsearch::recent().size(), 8);
+        QCOMPARE(commandsearch::recent().first(), QStringLiteral("k5"));
+        QSettings().remove(QStringLiteral("commandSearch/recent"));
+        QCOMPARE(commandsearch::plainText(QStringLiteral("&Bild && Text\tStrg+B")), QStringLiteral("Bild & Text"));
+        simpleCleanUp(window);
+    }
+
+    // Befehlssuche mit echten Tasten: «/» in «Einfach» (nicht beim Schreiben), Strg+F in jeder Perspektive, «Suchen» in der
+    // oberen Leiste; Eingabe führt aus, grauer Befehl nennt den Grund, Hilfe-Treffer öffnen die Hilfe
+    void commandSearchPopupRunsCommands()
+    {
+        PerspectiveScope scope;
+        QSettings().remove(QStringLiteral("commandSearch/recent"));
+        const auto cleanRecent = qScopeGuard([] { QSettings().remove(QStringLiteral("commandSearch/recent")); });
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        auto rectangle = std::make_unique<RectangleObject>(QSizeF(40, 30));
+        rectangle->setTransform(QTransform::fromTranslate(60, 80));
+        const NodeId rect = ed.addObject(std::move(rectangle), QStringLiteral("R"));
+        ed.setSelection({rect});
+        auto openPopup = [&window]() -> CommandSearchPopup* {
+            for (CommandSearchPopup* p : window.findChildren<CommandSearchPopup*>())
+                if (p->isVisible())
+                    return p;
+            return nullptr;
+        };
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_Slash);
+        QPointer<CommandSearchPopup> popup;
+        QTRY_VERIFY((popup = openPopup()) != nullptr);
+        QCOMPARE(MainWindow::windowHelpTopic(popup), QStringLiteral("simple-command-search"));
+        QTRY_VERIFY(popup->field()->hasFocus());
+        // ohne Suchwort: Vorschläge zur Auswahl
+        QVERIFY(canvaCEntry(popup->shownEntries(), QStringLiteral("arrangeAlignDialog")) >= 0);
+        QVERIFY(canvaCEntry(popup->shownEntries(), QStringLiteral("fileDownload")) >= 0);
+        QTest::keyClicks(popup->field(), QStringLiteral("in kurven"));
+        QCOMPARE(popup->shownEntries().value(0).key, QStringLiteral("arrangeToCurves"));
+        QCOMPARE(popup->currentEntry(), 0);
+        QVERIFY(popup->shownEntries().first().enabled);
+        // Pfeil nach unten und wieder hinauf
+        QTest::keyClick(popup->field(), Qt::Key_Down);
+        QVERIFY(popup->currentEntry() >= 1 || popup->shownEntries().size() == 1);
+        QTest::keyClick(popup->field(), Qt::Key_Up);
+        QCOMPARE(popup->currentEntry(), 0);
+        QTest::keyClick(popup->field(), Qt::Key_Return);
+        QTRY_VERIFY(openPopup() == nullptr);
+        QTRY_VERIFY(node_cast<CurveObject>(ed.selectedObjects().value(0)) != nullptr);
+        QCOMPARE(commandsearch::recent().value(0), QStringLiteral("arrangeToCurves"));
+        ed.document().undo();
+        QTRY_VERIFY(node_cast<RectangleObject>(ed.document().find(rect)) != nullptr);
+
+        // Grauer Befehl: der Grund unten, die Suche bleibt offen
+        ed.clearSelection();
+        popup = window.showCommandSearch(QStringLiteral("Auflösung mit KI"));
+        QVERIFY(popup && popup->isVisible());
+        const int upscale = canvaCEntry(popup->shownEntries(), QStringLiteral("bitmapUpscale"));
+        QVERIFY(upscale >= 0);
+        QVERIFY(!popup->shownEntries().at(upscale).enabled);
+        popup->setCurrentEntry(upscale);
+        QTest::keyClick(popup->field(), Qt::Key_Return);
+        QCOMPARE(popup->status()->text(), QStringLiteral("Erst ein Bild auswählen."));
+        QVERIFY(popup->isVisible());
+        // Zuletzt verwendet erscheint ohne Suchwort zuoberst
+        popup->setQuery(QString());
+        QCOMPARE(popup->shownEntries().value(0).key, QStringLiteral("arrangeToCurves"));
+        QTest::keyClick(popup->field(), Qt::Key_Escape);
+        QTRY_VERIFY(openPopup() == nullptr);
+
+        // Hilfe-Treffer: öffnet die Hilfe an diesem Abschnitt
+        popup = window.showCommandSearch(QStringLiteral("Vor dem Druck prüfen"));
+        int helpRow = -1;
+        for (int i = 0; i < popup->shownEntries().size(); ++i)
+            if (popup->shownEntries().at(i).topic == QStringLiteral("simple-print-check"))
+                helpRow = i;
+        QVERIFY(helpRow >= 0);
+        QVERIFY(canvaCEntry(popup->shownEntries(), QStringLiteral("filePrintCheck")) >= 0);
+        QVERIFY(popup->activate(helpRow));
+        HelpWindow* help = nullptr;
+        QTRY_VERIFY((help = window.findChild<HelpWindow*>()) && help->isVisible());
+        QCOMPARE(help->currentPage(), QStringLiteral("21-einfach"));
+        help->close();
+        // Volltext: die letzte Zeile sucht in der ganzen Hilfe
+        popup = window.showCommandSearch(QStringLiteral("Anschnitt"));
+        const QList<commandsearch::Entry> rows = popup->shownEntries();
+        QCOMPARE(rows.last().key, QStringLiteral("help-search"));
+        QVERIFY(popup->activate(int(rows.size()) - 1));
+        QTRY_VERIFY((help = window.findChild<HelpWindow*>()) && help->isVisible());
+        QCOMPARE(help->findChild<QLineEdit*>(QStringLiteral("helpSearch"))->text(), QStringLiteral("Anschnitt"));
+        help->close();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+
+        // «/» beim Schreiben bleibt im Text
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        t->setPlainText(QStringLiteral("A"), CharFormat(simpleTestFamily(), 24));
+        t->setTransform(QTransform::fromTranslate(40, 40));
+        const NodeId text = ed.addObject(std::move(t), QStringLiteral("T"));
+        canvas->setTool(ToolId::Text);
+        canvas->textTool().beginEditing(text);
+        canvas->setFocus();
+        QTRY_VERIFY(QApplication::activeWindow() == &window); // sonst griffe das Kürzel ohnehin nicht
+        QTest::keyClick(canvas, Qt::Key_Slash, Qt::NoModifier);
+        QTest::qWait(50);
+        QVERIFY(openPopup() == nullptr);
+        canvas->textTool().finishEditing();
+        QVERIFY2(ed.document().findAs<TextObject>(text)->plainText().contains(QLatin1Char('/')),
+                 qPrintable(ed.document().findAs<TextObject>(text)->plainText()));
+        canvas->setTool(ToolId::Pick);
+
+        // «Suchen» in der oberen Leiste
+        QToolButton* search = window.simpleTopBar()->searchButton();
+        QVERIFY(search && search->isVisible());
+        QTest::mouseClick(search, Qt::LeftButton);
+        QTRY_VERIFY((popup = openPopup()) != nullptr);
+        popup->close();
+
+        // Fortgeschritten: «/» wirkt nicht, Strg+F schon (offscreen: nach dem Aufklapper das Fenster wieder aktivieren)
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_Slash);
+        QTest::qWait(50);
+        QVERIFY(openPopup() == nullptr);
+        QTest::keyClick(canvas, Qt::Key_F, Qt::ControlModifier);
+        QTRY_VERIFY((popup = openPopup()) != nullptr);
+        // aus «Fortgeschritten» auch Befehle, die nur «Einfach» im Menü hat
+        popup->setQuery(QStringLiteral("Spalten und Ränder"));
+        QCOMPARE(popup->shownEntries().value(0).key, QStringLiteral("viewColumnGuides"));
+        popup->close();
+        window.perspectives()->setCurrent(Perspective::Simple);
+
+        // Bilder: 1366 × 768 und 1920 × 1080, hell und dunkel; ohne Suchwort, mit Treffern, mit grauen Befehlen. Der Aufklapper
+        // wird je Bild neu geöffnet und gleich gezeichnet (offscreen schliesst Qt ihn nach dem Umstellen des Fensters wieder)
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        auto popupShots = [&](const QString& name, const QString& query, bool selection) {
+            for (const bool dark : {false, true}) {
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                QTest::qWait(80);
+                if (selection)
+                    ed.setSelection({rect});
+                else
+                    ed.clearSelection();
+                CommandSearchPopup* p = window.showCommandSearch(query);
+                QVERIFY(p);
+                const bool simple = window.perspectives()->current() == Perspective::Simple;
+                const QPoint at = simple ? search->mapTo(&window, QPoint(search->width() - p->width(), search->height() + 4))
+                                         : QPoint((window.width() - p->width()) / 2, window.menuBar()->height() + 48);
+                QPixmap shot = window.grab();
+                {
+                    QPainter painter(&shot);
+                    painter.drawPixmap(at, p->grab());
+                }
+                shot.save(dir + QStringLiteral("/canva-c-") + name + (dark ? QStringLiteral("-dunkel.png") : QStringLiteral("-hell.png")));
+                p->close();
+            }
+            theme::apply(theme::Scheme::Light);
+            QTest::qWait(20);
+        };
+        if (!dir.isEmpty())
+            for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+                window.resize(size);
+                QTRY_COMPARE(window.size(), size);
+                const QString suffix = QStringLiteral("%1x%2").arg(size.width()).arg(size.height());
+                popupShots(QStringLiteral("befehlssuche-leer-") + suffix, QString(), true);
+                popupShots(QStringLiteral("befehlssuche-bild-") + suffix, QStringLiteral("bild"), true);
+                popupShots(QStringLiteral("befehlssuche-anschnitt-") + suffix, QStringLiteral("anschnitt"), false);
+                window.perspectives()->setCurrent(Perspective::Advanced);
+                popupShots(QStringLiteral("befehlssuche-fortgeschritten-") + suffix, QStringLiteral("text an pfad"), false);
+                window.perspectives()->setCurrent(Perspective::Simple);
+            }
+        simpleCleanUp(window);
+    }
+
+    // Kürzel der Befehlssuche in allen vier Perspektiven: Strg+F gehört ihr (in «Adobe® InDesign®» Suchen/Ersetzen wie
+    // dort), «/» nur in «Einfach», nie Strg+K (ROKA) und nie Strg+H (Link)
+    void commandSearchShortcutsFree()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        for (const Perspective p : {Perspective::Simple, Perspective::Advanced, Perspective::Illustrator, Perspective::InDesign}) {
+            window.perspectives()->setCurrent(p);
+            QHash<QString, QStringList> owners;
+            for (QAction* a : window.findChildren<QAction*>())
+                for (const QKeySequence& k : a->shortcuts())
+                    owners[k.toString(QKeySequence::PortableText)] << (a->objectName().isEmpty() ? a->text() : a->objectName());
+            const QString name = perspective::key(p);
+            const QStringList ctrlF = owners.value(QStringLiteral("Ctrl+F"));
+            const QStringList wanted{p == Perspective::InDesign ? QStringLiteral("editReplaceText") : QStringLiteral("helpCommandSearch")};
+            QVERIFY2(ctrlF == wanted, qPrintable(name + QStringLiteral(": ") + ctrlF.join(QLatin1Char(','))));
+            const QStringList slash = owners.value(QStringLiteral("/"));
+            if (p == Perspective::Simple)
+                QVERIFY2(slash == QStringList{QStringLiteral("simpleSlashSearch")}, qPrintable(slash.join(QLatin1Char(','))));
+            else
+                QVERIFY2(slash.isEmpty(), qPrintable(name + QStringLiteral(": ") + slash.join(QLatin1Char(','))));
+            for (const QString& key : {QStringLiteral("Ctrl+K"), QStringLiteral("Ctrl+H")})
+                QVERIFY(!owners.value(key).contains(QStringLiteral("helpCommandSearch")) && !owners.value(key).contains(QStringLiteral("simpleSlashSearch")));
+        }
+        // Menü Hilfe zuoberst, mit Kürzel; geht auch ohne Dokument
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QMenu* help = window.findChild<QMenu*>(QStringLiteral("menu-help"));
+        QVERIFY(help);
+        QCOMPARE(help->actions().value(0)->objectName(), QStringLiteral("helpCommandSearch"));
+        QVERIFY(help->actions().value(0)->property("withoutDocument").toBool());
+        window.canvas()->editor().document().setClean();
+    }
+
+    // Vor dem Druck prüfen ohne Oberfläche: je Befund das Objekt, die Schwere und was «Beheben» tut; Beheben je ein
+    // Rückgängig-Schritt; gesperrt nur «Gehe zu»; Mustertext; Befunde der PDF-Vorabkontrolle; nur die gewählten Seiten
+    void printCheckFindings()
+    {
+        Editor& ed = *m_editor;
+        ed.setDocument(std::make_unique<Document>(), QString());
+        ed.setPageSize(QSizeF(148, 210), true);
+        const NodeId nearEdge = canvaCText(ed, QStringLiteral("Sommerfest"), 14, QPointF(2, 40));
+        const NodeId cut = canvaCText(ed, QStringLiteral("Eintritt frei"), 14, QPointF(125, 195));
+        const NodeId fine = canvaCText(ed, QStringLiteral("Mitten auf der Seite"), 12, QPointF(30, 100));
+        const NodeId sample = canvaCText(ed, QStringLiteral("Titel"), 20, QPointF(30, 120));
+        const NodeId tiny = canvaCText(ed, QStringLiteral("Kleingedrucktes"), 4, QPointF(30, 140));
+        const NodeId pale = canvaCText(ed, QStringLiteral("Kaum lesbar"), 14, QPointF(30, 155), QColor(0xe4, 0xe4, 0xe4));
+        canvaCText(ed, QStringLiteral("Fremde Schrift"), 12, QPointF(30, 85), Qt::black, QStringLiteral("Gibt Es Nicht Sans"));
+        // Bild: 300 × 200 Pixel auf 60 mm = 127 dpi
+        QImage pixels(300, 200, QImage::Format_RGB32);
+        pixels.fill(QColor(90, 140, 200));
+        auto img = std::make_unique<ImageObject>(imagepool::addImage(pixels), QSizeF(60, 40));
+        img->setTransform(QTransform::fromTranslate(60, 16));
+        const NodeId image = ed.addObject(std::move(img), QStringLiteral("Foto"));
+        auto frameShape = std::make_unique<RectangleObject>(QSizeF(40, 30));
+        frameShape->setTransform(QTransform::fromTranslate(60, 170));
+        const NodeId frame = ed.addObject(simple::makePhotoFrame(std::move(frameShape), QStringLiteral("Rahmen")), QStringLiteral("Rahmen"));
+        Style solid;
+        solid.fill = Fill::solid(Color(255, 233, 168));
+        solid.stroke.reset();
+        auto band = std::make_unique<RectangleObject>(QSizeF(148, 12)); // oben über die ganze Breite, bis an den Rand
+        band->setStyle(solid);
+        const NodeId top = ed.addObject(std::move(band), QStringLiteral("Band"));
+        auto side = std::make_unique<RectangleObject>(QSizeF(10, 150)); // rechts, endet 1 mm vor dem Rand
+        side->setStyle(solid);
+        side->setTransform(QTransform::fromTranslate(137, 30));
+        const NodeId gap = ed.addObject(std::move(side), QStringLiteral("Streifen"));
+
+        printcheck::Settings s;
+        s.bleed = 3.0;
+        s.safety = 4.0;
+        auto run = [this, &s] { return printcheck::run(*m_canvas, s); };
+        QList<printcheck::Finding> findings = run();
+        auto only = [&findings](NodeId id) {
+            const QList<printcheck::Finding> f = canvaCFindingsFor(findings, id);
+            return f.size() == 1 ? f.first() : printcheck::Finding{};
+        };
+        using K = printcheck::Kind;
+        using F = printcheck::Fix;
+        using S = printcheck::Severity;
+        QVERIFY(canvaCFindingsFor(findings, fine).isEmpty());
+        QCOMPARE(int(only(nearEdge).kind), int(K::SafetyMargin));
+        QCOMPARE(int(only(nearEdge).fix), int(F::MoveInside));
+        QVERIFY(only(nearEdge).title.contains(QStringLiteral("Sommerfest")));
+        QCOMPARE(int(only(cut).kind), int(K::CutOff));
+        QCOMPARE(int(only(cut).severity), int(S::Error));
+        QCOMPARE(int(only(sample).kind), int(K::SampleText));
+        QCOMPARE(int(only(sample).fix), int(F::Remove));
+        QCOMPARE(int(only(tiny).kind), int(K::SmallText));
+        QCOMPARE(int(only(pale).kind), int(K::WeakContrast));
+        QCOMPARE(only(pale).color, QColor(Qt::black));
+        QCOMPARE(int(only(image).kind), int(K::LowResolution));
+        QVERIFY2(std::abs(only(image).value - 127.0) < 1.0, qPrintable(QString::number(only(image).value)));
+        QVERIFY(only(image).title.contains(QStringLiteral("127 dpi")));
+        QCOMPARE(int(only(image).fix), int(F::Upscale));
+        QCOMPARE(int(only(frame).kind), int(K::EmptyFrame));
+        QCOMPARE(int(only(top).kind), int(K::MissingBleed));
+        QCOMPARE(int(only(top).severity), int(S::Info)); // einfarbig bis an den Rand: gespiegelt ohne Unterschied
+        QCOMPARE(int(only(gap).kind), int(K::MissingBleed));
+        QCOMPARE(int(only(gap).severity), int(S::Warning));
+        QVERIFY(only(gap).title.contains(QStringLiteral("endet knapp vor dem Rand")));
+        bool fontIssue = false;
+        for (const printcheck::Finding& f : findings)
+            fontIssue = fontIssue || (f.kind == K::General && f.title.contains(QStringLiteral("Gibt Es Nicht Sans")));
+        QVERIFY(fontIssue);
+        QVERIFY(printcheck::problemCount(findings) >= 9);
+        QCOMPARE(int(findings.first().severity), int(S::Error)); // Fehler zuerst
+
+        // Beheben: nach innen, in den Anschnitt, grösser, dunkler, entfernen; je ein Schritt
+        const int steps = ed.document().undoCount();
+        QVERIFY(printcheck::apply(ed, only(nearEdge)));
+        QVERIFY(ed.document().findAs<TextObject>(nearEdge)->path().boundingRect().left() >= 4.0 - 0.01);
+        QVERIFY(printcheck::apply(ed, only(gap)));
+        const QRectF stretched = ed.document().findAs<DrawObject>(gap)->boundingRect();
+        QVERIFY2(std::abs(stretched.right() - 151.0) < 0.01 && std::abs(stretched.left() - 137.0) < 0.01
+                     && std::abs(stretched.top() - 30.0) < 0.01,
+                 qPrintable(QStringLiteral("%1 %2 %3").arg(stretched.left()).arg(stretched.top()).arg(stretched.right())));
+        QVERIFY(printcheck::apply(ed, only(tiny)));
+        for (const TextParagraph& p : ed.document().findAs<TextObject>(tiny)->paragraphs())
+            for (const TextRun& r : p.runs)
+                QVERIFY(std::abs(r.format.sizePt - 6.0) < 0.01);
+        QVERIFY(printcheck::apply(ed, only(pale)));
+        QCOMPARE(ed.document().findAs<TextObject>(pale)->paragraphs().first().runs.first().format.color->toQColor(), QColor(Qt::black));
+        QVERIFY(printcheck::apply(ed, only(frame)));
+        QVERIFY(!ed.document().find(frame));
+        QVERIFY(!printcheck::apply(ed, only(image))); // Auflösung: den Dialog öffnet der Aufrufer
+        QCOMPARE(ed.document().undoCount(), steps + 5);
+        findings = run();
+        for (const NodeId id : {nearEdge, gap, tiny, pale})
+            QVERIFY2(canvaCFindingsFor(findings, id).isEmpty(), qPrintable(canvaCFindingsFor(findings, id).value(0).title));
+        ed.document().undo(); // Rahmen wieder da
+        QVERIFY(ed.document().find(frame));
+        // Gesperrt: «Gehe zu» ja, «Beheben» nein
+        ed.setSelection({sample});
+        ed.setSelectionLocked(true);
+        findings = run();
+        QCOMPARE(int(only(sample).fix), int(F::None));
+        QVERIFY(!printcheck::apply(ed, canvaCFindingsFor(findings, sample).value(0)));
+
+        // Mustertext
+        QVERIFY(printcheck::isSampleText(QStringLiteral("Titel")));
+        QVERIFY(printcheck::isSampleText(QStringLiteral("Erster Punkt\nZweiter Punkt\n")));
+        QVERIFY(printcheck::isSampleText(QStringLiteral("Hier steht Ihr Text. Ein Doppelklick wählt ihn aus, dann einfach lostippen. Mehr")));
+        QVERIFY(printcheck::isSampleText(QStringLiteral("Lorem ipsum dolor sit amet")));
+        QVERIFY(!printcheck::isSampleText(QStringLiteral("Sommerfest 2027")));
+        QVERIFY(!printcheck::isSampleText(QStringLiteral("Erster Punkt\nMein eigener Punkt")));
+        QVERIFY(!printcheck::isSampleText(QString()));
+        // Seiten: nur die gewählten
+        ed.insertPage(1);
+        s.pages = {1};
+        QVERIFY(canvaCFindingsFor(printcheck::run(*m_canvas, s), cut).isEmpty());
+        ed.document().setClean();
+    }
+
+    // «Herunterladen» › PDF für die Druckerei mit echten Klicks: die Liste erscheint bei Problemen; «Beheben» rückt den
+    // Text nach innen, «Gehe zu» wählt das Bild und bricht das Herunterladen ab; ohne Probleme kein Halt; allein aufgerufen
+    // lädt «PDF für die Druckerei herunterladen …» danach ohne weitere Frage herunter. Sicherheitsabstand ein und aus.
+    void printCheckInDownload()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir dir;
+        download::setPathProvider([&dir](QWidget*, download::Purpose, const QString&) { return dir.filePath(QStringLiteral("flyer.pdf")); });
+        const auto reset = qScopeGuard([] {
+            download::setPathProvider({});
+            QSettings().remove(QStringLiteral("simple/downloadPurpose"));
+            Options::instance().set(QStringLiteral("ws/display/safetyMargin"), false);
+        });
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(148, 210), true);
+        const NodeId text = canvaCText(ed, QStringLiteral("Sommerfest"), 16, QPointF(2, 60));
+        QImage pixels(300, 200, QImage::Format_RGB32);
+        pixels.fill(QColor(200, 120, 60));
+        auto img = std::make_unique<ImageObject>(imagepool::addImage(pixels), QSizeF(60, 40));
+        img->setTransform(QTransform::fromTranslate(44, 100));
+        const NodeId image = ed.addObject(std::move(img), QStringLiteral("Foto"));
+        const QString pdf = dir.filePath(QStringLiteral("flyer.pdf"));
+
+        bool seen = false;
+        auto timer = canvaCOnModal<PrintCheckDialog>(
+            [&](PrintCheckDialog* dialog) {
+                QCOMPARE(MainWindow::windowHelpTopic(dialog), QStringLiteral("simple-print-check"));
+                QCOMPARE(dialog->proceedButton()->text(), QStringLiteral("Trotzdem herunterladen"));
+                QVERIFY2(dialog->summary()->text().contains(QStringLiteral("2 Punkte")), qPrintable(dialog->summary()->text()));
+                int textRow = -1, imageRow = -1;
+                for (int i = 0; i < dialog->findings().size(); ++i) {
+                    if (dialog->findings().at(i).object == text)
+                        textRow = i;
+                    if (dialog->findings().at(i).object == image)
+                        imageRow = i;
+                }
+                QVERIFY(textRow >= 0 && imageRow >= 0);
+                QVERIFY(dialog->goToButton(textRow) && dialog->fixButton(textRow));
+                QVERIFY(dialog->fixButton(imageRow)->toolTip().contains(QStringLiteral("Auflösung mit KI erhöhen")));
+                // Bilder: Fenster mit der Liste, zwei Grössen, hell und dunkel
+                for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+                    window.resize(size);
+                    QTest::qWait(60);
+                    const QPoint at((window.width() - dialog->width()) / 2, (window.height() - dialog->height()) / 2);
+                    canvaCShots(window, QStringLiteral("pruefen-%1x%2").arg(size.width()).arg(size.height()), dialog, at);
+                }
+                QTest::mouseClick(dialog->fixButton(textRow), Qt::LeftButton);
+                QVERIFY(ed.document().findAs<TextObject>(text)->path().boundingRect().left() >= 4.0 - 0.01);
+                QVERIFY(canvaCFindingsFor(dialog->findings(), text).isEmpty()); // neu geprüft
+                for (int i = 0; i < dialog->findings().size(); ++i)
+                    if (dialog->findings().at(i).object == image)
+                        imageRow = i;
+                QTest::mouseClick(dialog->goToButton(imageRow), Qt::LeftButton);
+                QVERIFY(dialog->cancelledByGoTo());
+            },
+            &seen);
+        window.resize(1280, 860);
+        QTest::mouseClick(window.simpleTopBar()->downloadButton(), Qt::LeftButton);
+        DownloadPanel* panel = nullptr;
+        QTRY_VERIFY((panel = window.findChild<DownloadPanel*>()) && panel->isVisible());
+        QVERIFY(panel->checkButton() && panel->checkButton()->isVisible());
+        simpleShots(*panel, QStringLiteral("herunterladen-pruefen"));
+        QTest::mouseClick(panel->purposeButton(download::Purpose::PrintPdf), Qt::LeftButton);
+        QTest::mouseClick(panel->downloadButton(), Qt::LeftButton);
+        QTRY_VERIFY(seen);
+        QVERIFY(!QFileInfo::exists(pdf));
+        QCOMPARE(ed.selection(), QList<NodeId>{image});
+        QVERIFY(window.statusBar()->currentMessage().contains(QStringLiteral("Herunterladen abgebrochen")));
+
+        // Allein über den Aufklapper: «PDF für die Druckerei herunterladen …» lädt herunter, ohne noch einmal zu fragen
+        seen = false;
+        timer = canvaCOnModal<PrintCheckDialog>(
+            [&](PrintCheckDialog* dialog) {
+                QCOMPARE(dialog->proceedButton()->text(), QStringLiteral("PDF für die Druckerei herunterladen …"));
+                QCOMPARE(printcheck::problemCount(dialog->findings()), 1); // das Bild
+                // Sicherheitsabstand: der Haken schaltet die Linie und den Menüeintrag
+                QVERIFY(!dialog->safetyBox()->isChecked());
+                dialog->safetyBox()->click();
+                QVERIFY(Options::instance().flag(QStringLiteral("ws/display/safetyMargin")));
+                QVERIFY(window.findChild<QAction*>(QStringLiteral("viewSafetyMargin"))->isChecked());
+                QTest::mouseClick(dialog->proceedButton(), Qt::LeftButton);
+            },
+            &seen);
+        QTest::mouseClick(window.simpleTopBar()->downloadButton(), Qt::LeftButton);
+        QTRY_VERIFY((panel = window.findChild<DownloadPanel*>()) && panel->isVisible());
+        QTest::mouseClick(panel->checkButton(), Qt::LeftButton);
+        QTRY_VERIFY(seen);
+        QTRY_VERIFY(QFileInfo::exists(pdf));
+        QFile::remove(pdf);
+
+        // Ohne Probleme: kein Halt
+        ed.setSelection({image});
+        ed.deleteSelection();
+        seen = false;
+        timer = canvaCOnModal<PrintCheckDialog>([](PrintCheckDialog*) {}, &seen);
+        QCOMPARE(window.downloadFor(int(download::Purpose::PrintPdf), {0}), QStringList{pdf});
+        QVERIFY(!seen);
+        timer->stop();
+
+        // Linie des Sicherheitsabstands auf der Zeichenfläche (orange, 4 mm innen), aus mit dem Menüeintrag
+        window.canvas()->fitPage();
+        QTest::qWait(30);
+        auto orangeNear = [&window](const QPointF& mm) {
+            const QImage shot = window.canvas()->grab().toImage();
+            const QPoint at = window.canvas()->toScreen(mm).toPoint();
+            for (int dx = -2; dx <= 2; ++dx)
+                for (int dy = -12; dy <= 12; ++dy) {
+                    const QColor c = shot.pixelColor(at + QPoint(dx, dy));
+                    if (c.red() > 200 && c.green() > 90 && c.green() < 150 && c.blue() < 70)
+                        return true;
+                }
+            return false;
+        };
+        QVERIFY(orangeNear(QPointF(4, 105)));
+        canvaCShots(window, QStringLiteral("sicherheitsabstand"));
+        window.findChild<QAction*>(QStringLiteral("viewSafetyMargin"))->trigger();
+        QVERIFY(!Options::instance().flag(QStringLiteral("ws/display/safetyMargin")));
+        QTest::qWait(30);
+        QVERIFY(!orangeNear(QPointF(4, 105)));
+        simpleCleanUp(window);
+    }
+
+    // «Spalten und Ränder …»: Hilfslinien wie die benutzerdefinierte Voreinstellung, eigene bleiben, ein Rückgängig-Schritt,
+    // entfernen; die Einträge in den Menüs Ansicht und Datei von «Einfach», nicht in «Fortgeschritten»
+    void simpleColumnGuides()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        QMenu* view = window.menuBar()->findChild<QMenu*>(QStringLiteral("simple-menu-view"));
+        QMenu* file = window.menuBar()->findChild<QMenu*>(QStringLiteral("simple-menu-file"));
+        QVERIFY(view && file);
+        QStringList ids;
+        for (QMenu* m : {view, file})
+            for (QAction* a : m->actions())
+                ids << a->objectName();
+        for (const char* id : {"viewSafetyMargin", "viewGuides", "viewColumnGuides", "filePrintCheck"})
+            QVERIFY2(ids.contains(QString::fromLatin1(id)), id);
+        std::function<void(QMenu*)> noNewEntries = [&noNewEntries](QMenu* menu) {
+            for (QAction* a : menu->actions()) {
+                if (a->menu())
+                    noNewEntries(a->menu());
+                QVERIFY2(a->objectName() != QLatin1String("viewSafetyMargin") && a->objectName() != QLatin1String("filePrintCheck")
+                             && a->objectName() != QLatin1String("viewColumnGuides"),
+                         qPrintable(a->objectName()));
+            }
+        };
+        for (QAction* top : perspective::commandMenus(&window))
+            if (top->menu())
+                noNewEntries(top->menu());
+
+        ed.addGuide(Guide::vertical(50, 0)); // eigene
+        SimpleColumnsDialog dialog(ed.currentPage().size(), &window);
+        QCOMPARE(MainWindow::windowHelpTopic(&dialog), QStringLiteral("simple-columns"));
+        dialog.setMargin(10);
+        dialog.setColumns(3);
+        dialog.setGutter(5);
+        dialog.setAllPages(true);
+        const QList<Guide> guides = dialog.guides();
+        QCOMPARE(guides.size(), 8);
+        QList<double> xs;
+        for (const Guide& g : guides)
+            if (g.isVertical())
+                xs << g.anchor.x();
+        std::sort(xs.begin(), xs.end());
+        const double column = (190.0 - 10.0) / 3.0;
+        const QList<double> expected{10.0, 10.0 + column, 15.0 + column, 15.0 + 2 * column, 20.0 + 2 * column, 200.0};
+        QCOMPARE(xs.size(), expected.size());
+        for (int i = 0; i < xs.size(); ++i)
+            QVERIFY2(std::abs(xs[i] - expected[i]) < 0.01, qPrintable(QString::number(xs[i])));
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+            window.resize(size);
+            QTest::qWait(60);
+            canvaCShots(window, QStringLiteral("spalten-%1x%2").arg(size.width()).arg(size.height()), &dialog,
+                        QPoint((window.width() - dialog.width()) / 2, (window.height() - dialog.height()) / 2));
+        }
+        dialog.hide();
+
+        const int steps = ed.document().undoCount();
+        SimpleColumnsDialog::apply(ed, guides, true);
+        QCOMPARE(ed.document().undoCount(), steps + 1);
+        QCOMPARE(ed.guides().size(), 9);
+        QCOMPARE(ed.document().masterPage().guides().first(), Guide::vertical(50, 0));
+        canvaCShots(window, QStringLiteral("spalten-gesetzt"));
+        // erneut nur auf dieser Seite: die auf allen Seiten bleiben
+        dialog.setColumns(2);
+        SimpleColumnsDialog::apply(ed, dialog.guides(), false);
+        QCOMPARE(ed.document().masterPage().guides().size(), 9);
+        QCOMPARE(int(ed.currentPage().guides().size()), int(dialog.guides().size()));
+        ed.document().undo();
+        QCOMPARE(ed.guides().size(), 9);
+        SimpleColumnsDialog::remove(ed);
+        QCOMPARE(ed.guides().size(), 1);
+        QVERIFY(!ed.guides().first().preset);
+        ed.document().undo();
+        QCOMPARE(ed.guides().size(), 9);
+        // Über das Menü: Dialog, «Hilfslinien setzen»
+        SimpleColumnsDialog::remove(ed);
+        bool seen = false;
+        auto timer = canvaCOnModal<SimpleColumnsDialog>(
+            [](SimpleColumnsDialog* d) {
+                d->setColumns(4);
+                d->setMargin(12);
+                QTest::mouseClick(d->findChild<QPushButton*>(QStringLiteral("simpleColumnsApply")), Qt::LeftButton);
+            },
+            &seen);
+        window.findChild<QAction*>(QStringLiteral("viewColumnGuides"))->trigger();
+        QTRY_VERIFY(seen);
+        QCOMPARE(ed.guides().size(), 1 + 4 + 6);
+        QSettings().remove(QStringLiteral("simple/columns"));
+        simpleCleanUp(window);
+    }
+
+    // --- Lücken zum Online-Gestaltungsprogramm, Teil B (ROKA 16.12.2026): Stil des Dokuments (Farbrollen, Paletten,
+    // Schriftpaare, Farbe überall ändern, Farben aus Fotos), Texteffekte, Schriftkombinationen ------------------------
+private:
+    static std::unique_ptr<RectangleObject> canvaRect(const QRectF& r, const Color& fill)
+    {
+        auto o = std::make_unique<RectangleObject>(r.size());
+        o->setTransform(QTransform::fromTranslate(r.left(), r.top()));
+        Style s;
+        s.fill = Fill::solid(fill);
+        s.stroke.reset();
+        o->setStyle(s);
+        return o;
+    }
+    static std::unique_ptr<TextObject> canvaText(const QString& text, double pt, const Color& color, const QPointF& at)
+    {
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        CharFormat f(simpleTestFamily(), pt);
+        f.color = color;
+        t->setPlainText(text, f);
+        t->setTransform(QTransform::fromTranslate(at.x(), at.y()));
+        return t;
+    }
+    static QStringList approvedFamilies()
+    {
+        QFile f(QStringLiteral(VEK_SOURCE_DIR "/packaging/fonts/fonts-approved.json"));
+        if (!f.open(QIODevice::ReadOnly))
+            return {};
+        QStringList out;
+        for (const QJsonValue& v : QJsonDocument::fromJson(f.readAll()).array())
+            out << v.toObject().value(QStringLiteral("family")).toString();
+        return out;
+    }
+    // Hauptfenster in 1366 × 768 und 1920 × 1080, hell und dunkel (VEK_SCREENSHOT_DIR); prepare vor jedem Bild
+    static void canvaBWindowShots(MainWindow& window, const QString& name, const std::function<void()>& prepare = {})
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            return;
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const QSize before = window.size();
+        for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+            window.resize(size);
+            QTest::qWait(80);
+            for (const bool dark : {false, true}) {
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                QTest::qWait(60);
+                if (prepare)
+                    prepare();
+                QTest::qWait(120);
+                window.grab().save(dir + QStringLiteral("/canva-b-%1-%2x%3-%4.png").arg(name).arg(size.width()).arg(size.height())
+                                             .arg(dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+            }
+        }
+        Options::instance().set(schemeKey, 1);
+        theme::apply(theme::Scheme::Light);
+        window.resize(before);
+        QTest::qWait(60);
+    }
+    // Aufklapper (QFrame) hell und dunkel; open baut ihn jeweils neu auf
+    static void canvaBPopupShots(const std::function<QWidget*()>& open, const QString& name)
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            return;
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        for (const bool dark : {false, true}) {
+            Options::instance().set(schemeKey, dark ? 2 : 1);
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            QTest::qWait(40);
+            QWidget* popup = open();
+            if (!popup)
+                continue;
+            QTest::qWait(120);
+            popup->grab().save(dir + QStringLiteral("/canva-b-%1-%2.png").arg(name, dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+            popup->close();
+            QTest::qWait(20);
+        }
+        Options::instance().set(schemeKey, 1);
+        theme::apply(theme::Scheme::Light);
+        QTest::qWait(20);
+    }
+    // Rückfrage «Farbe überall ändern» bei Hausfarben: wartet auf die Box und klickt «Übrige ändern» (optional mit Bild)
+    static void canvaAnswerReplaceQuestion(QObject* context, bool* asked, bool shot)
+    {
+        auto* timer = new QTimer(context);
+        timer->setInterval(20);
+        auto tries = std::make_shared<int>(0);
+        QObject::connect(timer, &QTimer::timeout, timer, [timer, asked, shot, tries] {
+            for (QWidget* w : QApplication::topLevelWidgets())
+                if (auto* box = qobject_cast<QMessageBox*>(w); box && box->isVisible() && box->objectName() == QLatin1String("simpleReplaceCiQuestion")) {
+                    if (asked)
+                        *asked = true;
+                    if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); shot && !dir.isEmpty())
+                        box->grab().save(dir + QStringLiteral("/canva-b-farbe-ci-frage.png"));
+                    if (auto* b = box->findChild<QPushButton*>(QStringLiteral("simpleReplaceOthers")))
+                        b->click();
+                    timer->deleteLater();
+                    return;
+                }
+            if (++*tries > 250)
+                timer->deleteLater();
+        });
+        timer->start();
+    }
+    // Beispielseite für den Stil: Hintergrund, Farbband, Titel, Fliesstext, Akzente
+    struct CanvaSample {
+        NodeId background, band, pale, star, dot, title, body, gradient, locked;
+    };
+    static CanvaSample canvaSample(Editor& ed)
+    {
+        using simple::mixColor;
+        const Color cream(0xfa, 0xf3, 0xe6), petrol(0x13, 0x8d, 0x90), amber(0xf6, 0xb9, 0x3b), coral(0xff, 0x5a, 0x4f), ink(0x22, 0x22, 0x22);
+        CanvaSample s;
+        s.background = ed.setPageBackground(canvaRect(QRectF(-3, -3, 216, 303), cream), QStringLiteral("Hintergrund"));
+        s.band = ed.addObject(canvaRect(QRectF(0, 0, 210, 60), petrol), QStringLiteral("Band"));
+        s.pale = ed.addObject(canvaRect(QRectF(20, 200, 80, 40), mixColor(petrol, Color(255, 255, 255), 0.7)), QStringLiteral("Zart"));
+        s.star = ed.addObject(canvaRect(QRectF(150, 150, 30, 30), amber), QStringLiteral("Stern"));
+        s.dot = ed.addObject(canvaRect(QRectF(10, 280, 6, 6), coral), QStringLiteral("Punkt"));
+        s.title = ed.addObject(canvaText(QStringLiteral("Sommerfest"), 48, petrol, QPointF(20, 80)), QStringLiteral("Titel"));
+        s.body = ed.addObject(canvaText(QStringLiteral("Am Samstag feiern wir im Garten des Vereinshauses. Es gibt Musik, "
+                                                       "Essen vom Grill, Spiele für Kinder und am Abend ein Konzert der Jugendband."),
+                                        11, ink, QPointF(20, 120)),
+                              QStringLiteral("Text"));
+        auto grad = canvaRect(QRectF(20, 250, 60, 20), petrol);
+        Style g = grad->style();
+        g.fill = Fill::gradient(Fill::Type::Linear, petrol, amber);
+        g.stroke = ink;
+        g.strokeWidth = 0.5;
+        grad->setStyle(g);
+        s.gradient = ed.addObject(std::move(grad), QStringLiteral("Verlauf"));
+        auto locked = canvaRect(QRectF(180, 280, 10, 10), coral);
+        locked->setLocked(true);
+        s.locked = ed.addObject(std::move(locked), QStringLiteral("Gesperrt"));
+        return s;
+    }
+    static Color canvaFill(const Editor& ed, NodeId id)
+    {
+        const auto* o = ed.document().findAs<DrawObject>(id);
+        return o && o->style().fill.representativeColor() ? Color(o->style().fill.representativeColor()->r, o->style().fill.representativeColor()->g,
+                                                                  o->style().fill.representativeColor()->b)
+                                                          : Color(1, 2, 3);
+    }
+    static Color canvaRunColor(const Editor& ed, NodeId id)
+    {
+        const auto* t = ed.document().findAs<TextObject>(id);
+        return t && t->paragraphs().first().runs.first().format.color ? *t->paragraphs().first().runs.first().format.color : Color(1, 2, 3);
+    }
+
+private slots:
+    // Farbrollen aus den Farben des Dokuments; Palette fürs ganze Dokument in einem Rückgängig-Schritt: Rollen,
+    // Schattierungen, Verläufe, Konturen, Text, Seitenhintergrund (gesperrte Ebene), Dokumentpalette; gesperrte Objekte
+    // bleiben; der Stil wird gespeichert und gilt für neue Elemente
+    void canvaStyleRolesAndPalette()
+    {
+        namespace ds = simple::docstyle;
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
+        Editor& ed = *m_editor;
+        const CanvaSample s = canvaSample(ed);
+        const Color petrol(0x13, 0x8d, 0x90), amber(0xf6, 0xb9, 0x3b), coral(0xff, 0x5a, 0x4f), cream(0xfa, 0xf3, 0xe6), ink(0x22, 0x22, 0x22);
+        ed.setPaletteColors({petrol, Color(0x11, 0x22, 0x33)}, QStringLiteral("Palette"));
+        const ds::Analysis a = ds::analyze(ed);
+        QCOMPARE(a.roles.at(ds::Role::Background), std::optional<Color>(cream));
+        QCOMPARE(a.roles.at(ds::Role::Text), std::optional<Color>(ink));
+        QCOMPARE(a.roles.at(ds::Role::Main), std::optional<Color>(petrol));
+        QCOMPARE(a.roles.at(ds::Role::Second), std::optional<Color>(amber));
+        QCOMPARE(a.roles.at(ds::Role::Accent), std::optional<Color>(coral));
+        QVERIFY(!a.pageBackground);
+
+        // Paletten: rund 30, Kennungen eindeutig, Text auf Hintergrund gut lesbar
+        QVERIFY2(ds::palettes().size() >= 30, qPrintable(QString::number(ds::palettes().size())));
+        QSet<QString> ids;
+        for (const ds::Palette& p : ds::palettes()) {
+            QVERIFY(!p.name.isEmpty());
+            QVERIFY(!ids.contains(p.id));
+            ids.insert(p.id);
+            const double contrast = theme::contrast(p.colors[std::size_t(ds::Role::Text)].toQColor(), p.colors[std::size_t(ds::Role::Background)].toQColor());
+            QVERIFY2(contrast >= 7.0, qPrintable(p.id + QStringLiteral(": ") + QString::number(contrast)));
+        }
+
+        const ds::Palette* lake = ds::findPalette(QStringLiteral("bergsee"));
+        QVERIFY(lake);
+        auto role = [lake](ds::Role r) { return lake->colors[std::size_t(r)]; };
+        const int undo = ed.document().undoCount();
+        const Color paleBefore = canvaFill(ed, s.pale);
+        const int changed = ds::applyPalette(ed, *lake);
+        QVERIFY2(changed >= 8, qPrintable(QString::number(changed)));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Farbpalette «%1»").arg(lake->name));
+        QCOMPARE(canvaFill(ed, s.band), role(ds::Role::Main));
+        QCOMPARE(canvaFill(ed, s.star), role(ds::Role::Second));
+        QCOMPARE(canvaFill(ed, s.dot), role(ds::Role::Accent));
+        QCOMPARE(canvaFill(ed, s.background), role(ds::Role::Background)); // auf der gesperrten Ebene «Hintergrund»
+        QCOMPARE(canvaRunColor(ed, s.body), role(ds::Role::Text));
+        QCOMPARE(canvaRunColor(ed, s.title), role(ds::Role::Main));
+        QCOMPARE(canvaFill(ed, s.locked), coral); // gesperrt: bleibt
+        // Die zarte Tönung bleibt eine zarte Tönung, jetzt im Ton der neuen Hauptfarbe
+        const Color pale = canvaFill(ed, s.pale);
+        QVERIFY(!(pale == paleBefore));
+        QVERIFY2(QColor(pale.r, pale.g, pale.b).lightnessF() > role(ds::Role::Main).toQColor().lightnessF() + 0.2, qPrintable(pale.toHex()));
+        QVERIFY(simple::graphics::labDistance(pale, simple::mixColor(role(ds::Role::Main), Color(255, 255, 255), 0.7)) < 12.0);
+        // Verlauf und Kontur
+        const auto* grad = ed.document().findAs<DrawObject>(s.gradient);
+        QCOMPARE(grad->style().fill.stops.first().color, role(ds::Role::Main));
+        QCOMPARE(grad->style().fill.stops.last().color, role(ds::Role::Second));
+        QCOMPARE(*grad->style().stroke, role(ds::Role::Text));
+        // Dokumentpalette nachgeführt (fremde Farben bleiben)
+        QCOMPARE(ed.document().paletteColors(), (QList<Color>{role(ds::Role::Main), Color(0x11, 0x22, 0x33)}));
+        // Gespeicherter Stil: neue Elemente nehmen ihn
+        QCOMPARE(ds::stored(ed.document()).palette->id, QStringLiteral("bergsee"));
+        QCOMPARE(simple::elementColors(ed).primary, role(ds::Role::Main));
+        QCOMPARE(simple::elementColors(ed).second, role(ds::Role::Second));
+        // … auch nach Speichern und Laden
+        QString error;
+        const std::unique_ptr<Document> loaded = io::loadFromBytes(io::saveToBytes(ed.document(), &error), &error);
+        QVERIFY2(loaded, qPrintable(error));
+        QCOMPARE(ds::stored(*loaded).palette->colors, lake->colors);
+        // Ein Rückgängig-Schritt holt alles zurück
+        ed.document().undo();
+        QCOMPARE(canvaFill(ed, s.band), petrol);
+        QCOMPARE(canvaFill(ed, s.background), cream);
+        QCOMPARE(canvaRunColor(ed, s.body), ink);
+        QVERIFY(!ds::stored(ed.document()).palette);
+        ed.document().redo();
+        QCOMPARE(canvaFill(ed, s.band), role(ds::Role::Main));
+
+        // Eine Rolle: die Hauptfarbe samt Tönung, sonst nichts
+        const Color red(0xc0, 0x20, 0x30);
+        QVERIFY(ds::applyRole(ed, ds::Role::Main, red) >= 3);
+        QCOMPARE(canvaFill(ed, s.band), red);
+        QCOMPARE(canvaRunColor(ed, s.title), red);
+        QCOMPARE(canvaFill(ed, s.star), role(ds::Role::Second));
+        QVERIFY2(simple::graphics::labDistance(canvaFill(ed, s.pale), simple::mixColor(red, Color(255, 255, 255), 0.7)) < 14.0,
+                 qPrintable(canvaFill(ed, s.pale).toHex()));
+        QCOMPARE(ds::stored(ed.document()).palette->colors[0], red);
+
+        // Dunkle Palette ohne Hintergrund im Dokument: die Seiten bekommen die Hintergrundfarbe (helle Schrift bleibt lesbar)
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
+        const NodeId text = ed.addObject(canvaText(QStringLiteral("Nacht"), 20, ink, QPointF(20, 20)), QStringLiteral("T"));
+        const ds::Palette* night = ds::findPalette(QStringLiteral("nachtblau"));
+        QVERIFY(night);
+        ds::applyPalette(ed, *night);
+        const QJsonObject options = ed.document().masterPage().options();
+        QCOMPARE(options.value(QStringLiteral("doc/background/type")).toInt(), 1);
+        QCOMPARE(Color::fromHex(options.value(QStringLiteral("doc/background/color")).toString()), std::optional<Color>(night->colors[std::size_t(ds::Role::Background)]));
+        QCOMPARE(canvaRunColor(ed, text), night->colors[std::size_t(ds::Role::Text)]);
+        QVERIFY(ds::analyze(ed).pageBackground);
+        // Neuer Text bekommt die Textfarbe der Palette
+        const std::unique_ptr<TextObject> fresh = simple::makeText(QStringLiteral("body"), ed);
+        QCOMPARE(fresh->paragraphs().first().runs.first().format.color, std::optional<Color>(night->colors[std::size_t(ds::Role::Text)]));
+
+        // Rotes Plakat mit weisser Schrift und eine helle Palette: der Grund bleibt kräftig, die Schrift hell
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
+        const NodeId ground = ed.addObject(canvaRect(QRectF(0, 0, 210, 297), Color(0xc8, 0x20, 0x30)), QStringLiteral("Grund"));
+        const NodeId white = ed.addObject(canvaText(QStringLiteral("Grosser Ausverkauf nur heute"), 30, Color(255, 255, 255), QPointF(20, 40)), QStringLiteral("W"));
+        QCOMPARE(ds::analyze(ed).roles.at(ds::Role::Background), std::optional<Color>(Color(0xc8, 0x20, 0x30)));
+        ds::applyPalette(ed, *lake);
+        QCOMPARE(canvaFill(ed, ground), role(ds::Role::Main));
+        QCOMPARE(canvaRunColor(ed, white), role(ds::Role::Background));
+        QVERIFY(theme::contrast(canvaFill(ed, ground).toQColor(), canvaRunColor(ed, white).toQColor()) > 4.5);
+    }
+
+    // Schriftpaare: Titel (gross, Titelstile, «Überschrift») in der Titelschrift, übriger Text in der Textschrift, Absatzstile
+    // ebenso, ein Rückgängig-Schritt; neue Texte nehmen das Paar; alle Schriften freigegeben
+    void canvaStyleFontPairs()
+    {
+        namespace ds = simple::docstyle;
+        const QStringList approved = approvedFamilies();
+        QVERIFY(approved.size() > 200);
+        QVERIFY2(ds::fontPairs().size() >= 20, qPrintable(QString::number(ds::fontPairs().size())));
+        QSet<QString> ids;
+        for (const ds::FontPair& p : ds::fontPairs()) {
+            QVERIFY(!ids.contains(p.id));
+            ids.insert(p.id);
+            QVERIFY2(approved.contains(p.heading), qPrintable(p.heading));
+            QVERIFY2(approved.contains(p.body), qPrintable(p.body));
+            QVERIFY(!p.name.isEmpty());
+        }
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(148, 210)), QString());
+        Editor& ed = *m_editor;
+        const NodeId title = ed.addObject(canvaText(QStringLiteral("Konzert"), 40, Color(0, 0, 0), QPointF(10, 20)), QStringLiteral("T"));
+        const NodeId sub = ed.addObject(canvaText(QStringLiteral("im Park"), 18, Color(0, 0, 0), QPointF(10, 40)), QStringLiteral("U"));
+        const NodeId body = ed.addObject(canvaText(QStringLiteral("Eintritt frei, Kollekte am Ausgang. Bei Regen in der Kirche."), 10, Color(0, 0, 0), QPointF(10, 60)),
+                                         QStringLiteral("B"));
+        const NodeId body2 = ed.addObject(canvaText(QStringLiteral("Programm folgt."), 10, Color(0, 0, 0), QPointF(10, 80)), QStringLiteral("B2"));
+        StyleSheet sheet;
+        sheet.paragraphs << ParagraphStyle{QStringLiteral("Titel"), CharFormat(simpleTestFamily(), 30, true), {}, {}}
+                         << ParagraphStyle{QStringLiteral("Grundtext"), CharFormat(simpleTestFamily(), 10), {}, {}};
+        ed.setStyles(sheet, QStringLiteral("Stile"));
+        const ds::FontPair* poster = ds::findFontPair(QStringLiteral("plakat"));
+        QVERIFY(poster);
+        const int undo = ed.document().undoCount();
+        QCOMPARE(ds::applyFontPair(ed, *poster), 4);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        auto run = [&ed](NodeId id) { return ed.document().findAs<TextObject>(id)->paragraphs().first().runs.first().format; };
+        QCOMPARE(run(title).family, poster->heading);
+        QCOMPARE(run(title).bold, false); // Plakatschrift ist schon kräftig
+        QCOMPARE(run(sub).family, poster->heading);
+        QCOMPARE(run(body).family, poster->body);
+        QCOMPARE(run(body2).family, poster->body);
+        QCOMPARE(ed.styles().paragraph(QStringLiteral("Titel"))->chars.family, poster->heading);
+        QCOMPARE(ed.styles().paragraph(QStringLiteral("Grundtext"))->chars.family, poster->body);
+        QCOMPARE(ds::stored(ed.document()).fonts->id, QStringLiteral("plakat"));
+        // Neue Texte im Schriftpaar
+        QCOMPARE(simple::makeText(QStringLiteral("heading"), ed)->paragraphs().first().runs.first().format.family, poster->heading);
+        QCOMPARE(simple::makeText(QStringLiteral("body"), ed)->paragraphs().first().runs.first().format.family, poster->body);
+        ed.document().undo();
+        QCOMPARE(run(title).family, simpleTestFamily());
+        QVERIFY(!ds::stored(ed.document()).fonts);
+        // Nur ein grosser Titel im Dokument: er gilt als Titel
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(148, 210)), QString());
+        const NodeId only = ed.addObject(canvaText(QStringLiteral("Willkommen"), 36, Color(0, 0, 0), QPointF(10, 20)), QStringLiteral("T"));
+        ds::applyFontPair(ed, *poster);
+        QCOMPARE(run(only).family, poster->heading);
+    }
+
+    // Farbe überall ändern: alle Seiten, Füllung, Verlauf, Kontur, Text, ein Rückgängig-Schritt; Hausfarben des CI bleiben
+    // (mit Rückfrage); im Farb-Aufklapper der Schalter «Überall ändern»; Fotofarben im Aufklapper
+    void canvaColorReplaceEverywhere()
+    {
+        namespace ds = simple::docstyle;
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(148, 210), true);
+        ci::Package customer = ciCustomerPackage(false);
+        ed.applyCi(ci::merge({customer}), {}, QStringLiteral("CI"));
+        QVERIFY(ed.hasCi());
+        const Color red(0xc8, 0x10, 0x2e), green(0x2f, 0x8a, 0x4c);
+        const NodeId plain = ed.addObject(canvaRect(QRectF(10, 10, 40, 20), red), QStringLiteral("A"));
+        const NodeId linked = ed.addObject(canvaRect(QRectF(60, 10, 40, 20), Color(0, 0, 0)), QStringLiteral("B"));
+        ed.setSelection({linked});
+        ed.applyStyle(QStringLiteral("color"), QStringLiteral("Hausrot"), true);
+        QCOMPARE(ed.document().findAs<DrawObject>(linked)->fillColorStyle(), QStringLiteral("Hausrot"));
+        const NodeId text = ed.addObject(canvaText(QStringLiteral("Rot"), 20, red, QPointF(10, 50)), QStringLiteral("T"));
+        auto grad = canvaRect(QRectF(10, 80, 60, 20), red);
+        Style g = grad->style();
+        g.fill = Fill::gradient(Fill::Type::Linear, Color(255, 255, 255), Color(red.r, red.g, red.b, 128));
+        g.stroke = red;
+        g.strokeWidth = 0.5;
+        grad->setStyle(g);
+        const NodeId gradient = ed.addObject(std::move(grad), QStringLiteral("V"));
+        ed.insertPage(1);
+        ed.setCurrentPageIndex(1);
+        const NodeId other = ed.addObject(canvaRect(QRectF(10, 10, 20, 20), red), QStringLiteral("C"));
+        ed.setCurrentPageIndex(0);
+        const ds::Usage usage = ds::colorUsage(ed, red);
+        QCOMPARE(usage.objects, 5);
+        QCOMPARE(usage.ciLinked, 1);
+        // Rückfrage wegen der Hausfarbe: «Übrige ändern»
+        bool asked = false;
+        canvaAnswerReplaceQuestion(&window, &asked, true);
+        const int undo = ed.document().undoCount();
+        int changed = 0;
+        QVERIFY(ds::replaceColorAsking(ed, red, green, &window, &changed));
+        QVERIFY(asked);
+        QCOMPARE(changed, 4);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(canvaFill(ed, plain), green);
+        QCOMPARE(canvaFill(ed, other), green);
+        QCOMPARE(canvaRunColor(ed, text), green);
+        QCOMPARE(canvaFill(ed, linked), red); // Hausfarbe bleibt mit dem CI verbunden
+        const auto* v = ed.document().findAs<DrawObject>(gradient);
+        QCOMPARE(v->style().fill.stops.last().color, Color(green.r, green.g, green.b, 128)); // Deckkraft bleibt
+        QCOMPARE(v->style().fill.stops.first().color, Color(255, 255, 255));
+        QCOMPARE(*v->style().stroke, green);
+        ed.document().undo();
+        QCOMPARE(canvaFill(ed, plain), red);
+        QCOMPARE(canvaFill(ed, other), red);
+
+        // Im Aufklapper der Kontextleiste: Schalter «Überall ändern», dann eine Farbe
+        ed.setSelection({plain});
+        QCoreApplication::processEvents();
+        auto* fill = window.findChild<QToolButton*>(QStringLiteral("compactFillColor"));
+        QVERIFY(fill && fill->isVisible());
+        auto openPopup = [fill]() -> SimpleColorPopup* {
+            QTest::mouseClick(fill, Qt::LeftButton);
+            return qobject_cast<SimpleColorPopup*>(QApplication::activePopupWidget());
+        };
+        SimpleColorPopup* popup = openPopup();
+        QVERIFY(popup);
+        auto* replace = popup->findChild<QToolButton*>(QStringLiteral("replaceEverywhere"));
+        QVERIFY(replace && replace->isVisible());
+        popup->setReplaceEverywhere(true);
+        QVERIFY(popup->replaceEverywhere());
+        QToolButton* blueSwatch = nullptr;
+        for (QToolButton* b : popup->findChildren<QToolButton*>(QStringLiteral("color")))
+            if (b->property("color").toString() == QLatin1String("#2f7fd8"))
+                blueSwatch = b;
+        QVERIFY(blueSwatch);
+        canvaAnswerReplaceQuestion(&window, nullptr, false);
+        QTest::mouseClick(blueSwatch, Qt::LeftButton);
+        QTRY_COMPARE(canvaFill(ed, other), Color(47, 127, 216));
+        QCOMPARE(canvaFill(ed, plain), Color(47, 127, 216));
+        QCOMPARE(canvaFill(ed, linked), red);
+        // Ohne den Schalter färbt der Aufklapper nur die Auswahl
+        ed.document().undo();
+        popup = openPopup();
+        QVERIFY(popup && !popup->replaceEverywhere());
+        for (QToolButton* b : popup->findChildren<QToolButton*>(QStringLiteral("color")))
+            if (b->property("color").toString() == QLatin1String("#2f7fd8")) {
+                QTest::mouseClick(b, Qt::LeftButton);
+                break;
+            }
+        QCOMPARE(canvaFill(ed, plain), Color(47, 127, 216));
+        QCOMPARE(canvaFill(ed, other), red);
+
+        // Fotofarben: Hauptfarben der Bilder im Dokument
+        QImage photo(80, 40, QImage::Format_RGB32);
+        photo.fill(QColor(0xe0, 0x40, 0x20));
+        {
+            QPainter p(&photo);
+            p.fillRect(QRect(40, 0, 40, 40), QColor(0x20, 0x60, 0xc0));
+        }
+        QByteArray png;
+        QBuffer buffer(&png);
+        buffer.open(QIODevice::WriteOnly);
+        photo.save(&buffer, "PNG");
+        QVERIFY(ed.importImage(png, QPointF(100, 150), QStringLiteral("Foto")) != InvalidNodeId);
+        const QList<Color> photos = ds::photoColors(ed, 6);
+        QVERIFY2(photos.size() >= 2, qPrintable(QString::number(photos.size())));
+        auto near = [&photos](const Color& c) {
+            return std::any_of(photos.cbegin(), photos.cend(), [&c](const Color& p) { return simple::graphics::labDistance(p, c) < 6.0; });
+        };
+        QVERIFY(near(Color(0xe0, 0x40, 0x20)));
+        QVERIFY(near(Color(0x20, 0x60, 0xc0)));
+        QVERIFY(ds::photoPalette(ed).has_value());
+        ed.setSelection({plain});
+        QCoreApplication::processEvents();
+        popup = openPopup();
+        QVERIFY(popup);
+        QVERIFY(!popup->photoColors().isEmpty());
+        popup->close();
+        canvaBPopupShots([&]() -> QWidget* {
+            SimpleColorPopup* p = openPopup();
+            if (p)
+                p->setReplaceEverywhere(true);
+            return p;
+        }, QStringLiteral("farbe-aufklapper"));
+        cleanDocuments(window);
+    }
+
+    // Register «Marke» › Stil des Dokuments: Farbrollen (Klick ändert die Rolle), Paletten, Farben aus Fotos, Schriftpaare;
+    // mit CI zuerst die Hausfarben, ein CI ohne fremde Farben zeigt nur diese
+    void canvaStylesPaneUi()
+    {
+        namespace ds = simple::docstyle;
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        window.canvas()->fitPage();
+        const CanvaSample s = canvaSample(ed);
+        bar->setCurrent(QStringLiteral("marke"));
+        auto* pane = bar->registerWidget(QStringLiteral("marke"))->findChild<ds::StylesPane*>();
+        QVERIFY(pane);
+        QTRY_VERIFY(pane->isVisible());
+        QCOMPARE(pane->roleButtons().size(), 5);
+        QTRY_COMPARE(pane->roleButtons().first()->property("color").toString(), QStringLiteral("#138d90"));
+        QVERIFY(pane->paletteButton(QStringLiteral("bergsee")));
+        QVERIFY(!pane->paletteButton(QStringLiteral("koenigsblau"))); // erst mit «Alle anzeigen»
+        auto* all = pane->findChild<QToolButton*>(QStringLiteral("simpleStylePalettesAll"));
+        QVERIFY(all);
+        QTest::mouseClick(all, Qt::LeftButton);
+        QTRY_VERIFY(pane->paletteButton(QStringLiteral("koenigsblau")));
+        // Klick auf eine Palette färbt das Dokument
+        QToolButton* mustard = pane->paletteButton(QStringLiteral("senf-petrol"));
+        QVERIFY(mustard);
+        QTest::mouseClick(mustard, Qt::LeftButton);
+        QCOMPARE(canvaFill(ed, s.band), ds::findPalette(QStringLiteral("senf-petrol"))->colors[0]);
+        QTRY_VERIFY(pane->paletteButton(QStringLiteral("senf-petrol")) && pane->paletteButton(QStringLiteral("senf-petrol"))->isChecked());
+        // Farbrolle: Klick öffnet die Farbwahl, die Farbe ersetzt die Rolle
+        QTest::mouseClick(pane->roleButtons().at(int(ds::Role::Second)), Qt::LeftButton);
+        auto* popup = qobject_cast<SimpleColorPopup*>(QApplication::activePopupWidget());
+        QVERIFY(popup);
+        QToolButton* swatch = nullptr;
+        for (QToolButton* b : popup->findChildren<QToolButton*>(QStringLiteral("color")))
+            if (b->property("color").toString() == QLatin1String("#6e3a78"))
+                swatch = b;
+        QVERIFY(swatch);
+        QTest::mouseClick(swatch, Qt::LeftButton);
+        QCOMPARE(canvaFill(ed, s.star), Color(0x6e, 0x3a, 0x78));
+        // Schriftpaar
+        pane->setShowAll(false, true);
+        QToolButton* pair = nullptr;
+        for (const ds::FontPair& p : ds::fontPairs())
+            if (QToolButton* b = pane->fontPairButton(p.id); b && b->isEnabled()) {
+                pair = b;
+                break;
+            }
+        if (pair) {
+            QTest::mouseClick(pair, Qt::LeftButton);
+            QVERIFY(ds::stored(ed.document()).fonts.has_value());
+        }
+        // Farbe überall ändern …: erst die Farbe des Dokuments, dann die neue
+        QPushButton* replace = pane->findChild<QPushButton*>(QStringLiteral("simpleStyleReplace"));
+        QVERIFY(replace && replace->isEnabled());
+        QTest::mouseClick(replace, Qt::LeftButton);
+        QWidget* picker = QApplication::activePopupWidget();
+        QVERIFY(picker && picker->objectName() == QLatin1String("simpleReplacePicker"));
+        QToolButton* source = nullptr;
+        for (QToolButton* b : picker->findChildren<QToolButton*>(QStringLiteral("simpleReplaceSource")))
+            if (Color::fromHex(b->property("color").toString()) == std::optional<Color>(Color(0x6e, 0x3a, 0x78)))
+                source = b;
+        QVERIFY(source);
+        QTest::mouseClick(source, Qt::LeftButton);
+        popup = qobject_cast<SimpleColorPopup*>(QApplication::activePopupWidget());
+        QVERIFY(popup);
+        for (QToolButton* b : popup->findChildren<QToolButton*>(QStringLiteral("color")))
+            if (b->property("color").toString() == QLatin1String("#2f8a4c")) {
+                QTest::mouseClick(b, Qt::LeftButton);
+                break;
+            }
+        QCOMPARE(canvaFill(ed, s.star), Color(0x2f, 0x8a, 0x4c));
+        // Fotofarben: mit einem Foto erscheinen sie samt «Als Farbpalette anwenden»
+        QImage photo(60, 40, QImage::Format_RGB32);
+        photo.fill(QColor(0xd8, 0x8c, 0x3a));
+        {
+            QPainter p(&photo);
+            p.fillRect(QRect(0, 20, 60, 20), QColor(0x2a, 0x55, 0x40));
+        }
+        const NodeId photoId = ed.importImage(photo, QPointF(150, 230));
+        QVERIFY(photoId != InvalidNodeId);
+        QTRY_VERIFY(!pane->findChildren<QToolButton*>(QStringLiteral("simpleStylePhotoColor")).isEmpty());
+        QVERIFY(pane->paletteButton(QStringLiteral("photos")));
+        // Kontextmenü eines Fotos: «Farben des Fotos übernehmen» (ein Rückgängig-Schritt)
+        ed.setSelection({photoId});
+        {
+            QMenu menu;
+            window.fillSimpleContextMenu(menu, QPoint());
+            QAction* take = nullptr;
+            for (QAction* a : menu.actions())
+                if (a->objectName() == QLatin1String("simpleMenuPhotoColors"))
+                    take = a;
+            QVERIFY(take && take->isEnabled());
+            const int before = ed.document().undoCount();
+            take->trigger();
+            QCOMPARE(ed.document().undoCount(), before + 1);
+            QCOMPARE(ds::stored(ed.document()).palette->id, QStringLiteral("photos"));
+            ed.document().undo();
+        }
+        ed.clearSelection();
+        pane->setShowAll(false, false);
+        canvaBWindowShots(window, QStringLiteral("marke-stil"), [bar] { bar->setCurrent(QStringLiteral("marke")); });
+        // Ganz nach unten gerollt: Fotofarben und Schriftpaare
+        canvaBWindowShots(window, QStringLiteral("marke-stil-unten"), [bar, pane] {
+            bar->setCurrent(QStringLiteral("marke"));
+            QCoreApplication::processEvents();
+            for (QWidget* w = pane->parentWidget(); w; w = w->parentWidget())
+                if (auto* area = qobject_cast<QScrollArea*>(w)) {
+                    area->verticalScrollBar()->setValue(area->verticalScrollBar()->maximum());
+                    break;
+                }
+        });
+
+        // CI ohne fremde Farben und Schriften: nur die Hausfarben bzw. die Schriften des CI
+        ci::Package strict = ciCustomerPackage(true);
+        ed.applyCi(ci::merge({strict}), {}, QStringLiteral("CI"));
+        QTRY_VERIFY(pane->paletteButton(QStringLiteral("ci")));
+        QVERIFY(!pane->paletteButton(QStringLiteral("bergsee")));
+        QVERIFY(pane->fontPairButton(QStringLiteral("ci")));
+        QVERIFY(!pane->fontPairButton(QStringLiteral("klassisch")));
+        QVERIFY(!pane->findChild<QPushButton*>(QStringLiteral("simpleStyleReplace"))->isEnabled());
+        canvaBWindowShots(window, QStringLiteral("marke-stil-ci"), [bar, pane] {
+            bar->setCurrent(QStringLiteral("marke"));
+            QCoreApplication::processEvents();
+            for (QWidget* w = pane->parentWidget(); w; w = w->parentWidget())
+                if (auto* area = qobject_cast<QScrollArea*>(w)) {
+                    area->verticalScrollBar()->setValue(pane->mapTo(area->widget(), QPoint(0, 0)).y());
+                    break;
+                }
+        });
+        cleanDocuments(window);
+    }
+
+    // Texteffekte: jeder Effekt aus den vorhandenen Effekten, erkannt mit seiner Stärke; Stil und Form kombinierbar;
+    // «Keiner» bzw. «Gerade» nehmen sie weg (hohler Text wird wieder gefüllt); ein Rückgängig-Schritt
+    void canvaTextEffectsApply()
+    {
+        namespace fx = simple::texteffects;
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
+        Editor& ed = *m_editor;
+        const Color petrol(0x13, 0x8d, 0x90);
+        const NodeId id = ed.addObject(canvaText(QStringLiteral("Sommerfest"), 48, petrol, QPointF(20, 40)), QStringLiteral("T"));
+        ed.setSelection({id});
+        auto text = [&ed, id] { return ed.document().findAs<TextObject>(id); };
+        QCOMPARE(fx::effects().size(), 14);
+        for (const fx::Effect& e : fx::effects())
+            QVERIFY(!e.name.isEmpty() && !e.tip.isEmpty());
+        for (const fx::Effect& e : fx::effects()) {
+            if (!e.adjustable())
+                continue;
+            for (const int amount : {e.minimum < 0 ? -60 : 20, 80}) {
+                const int undo = ed.document().undoCount();
+                QVERIFY(fx::applyToSelection(ed, e.id, amount));
+                QCOMPARE(ed.document().undoCount(), undo + 1);
+                const fx::State st = fx::stateOf(*text());
+                const QString got = e.kind == fx::Kind::Style ? st.style : st.shape;
+                const int value = e.kind == fx::Kind::Style ? st.styleAmount : st.shapeAmount;
+                QVERIFY2(got == e.id, qPrintable(e.id + QStringLiteral(" -> ") + got));
+                QVERIFY2(std::abs(value - amount) <= 3, qPrintable(QStringLiteral("%1 %2 -> %3").arg(e.id).arg(amount).arg(value)));
+            }
+        }
+        // Stil und Form zusammen
+        fx::applyToSelection(ed, QStringLiteral("straight"), 0);
+        fx::applyToSelection(ed, QStringLiteral("shadow"), 50);
+        fx::applyToSelection(ed, QStringLiteral("arc"), 40);
+        fx::State st = fx::stateOf(*text());
+        QCOMPARE(st.style, QStringLiteral("shadow"));
+        QCOMPARE(st.shape, QStringLiteral("arc"));
+        QVERIFY(text()->shadow().active && text()->hasEnvelope());
+        // Bogen: der Text wird höher als gerade, die Mitte bleibt
+        QVERIFY(text()->path().boundingRect().height() > text()->localPath().boundingRect().height() * 1.3);
+        fx::applyToSelection(ed, QStringLiteral("straight"), 0);
+        QVERIFY(!text()->hasEnvelope());
+        QVERIFY(text()->shadow().active); // der Stil bleibt
+        // Hohl und zurück: die Farbe kommt wieder
+        fx::applyToSelection(ed, QStringLiteral("hollow"), 40);
+        QVERIFY(text()->style().fill.isNone());
+        QCOMPARE(*text()->style().stroke, petrol);
+        QVERIFY(!text()->paragraphs().first().runs.first().format.color);
+        QVERIFY(!text()->shadow().active);
+        fx::applyToSelection(ed, QStringLiteral("none"), 0);
+        QCOMPARE(canvaRunColor(ed, id), petrol);
+        QVERIFY(!text()->style().stroke);
+        QCOMPARE(fx::stateOf(*text()).style, QStringLiteral("none"));
+        // Hintergrund: Blockschatten ohne Versatz in einer anderen Farbe, auf der Seite sichtbar
+        fx::applyToSelection(ed, QStringLiteral("highlight"), 60);
+        QVERIFY(text()->blockShadow().active);
+        QVERIFY(simple::graphics::labDistance(text()->blockShadow().color, petrol) > 30.0);
+        Canvas canvas(ed);
+        QImage page(int(210 * 2), int(297 * 2), QImage::Format_ARGB32_Premultiplied);
+        page.fill(Qt::white);
+        {
+            QPainter p(&page);
+            canvas.renderPage(p, 0, 2.0, QPointF(0, 0), false);
+        }
+        // Um die Buchstaben herum: die Farbfläche
+        const QRect ink = QRectF(text()->path().boundingRect().topLeft() * 2.0, text()->path().boundingRect().bottomRight() * 2.0).toAlignedRect();
+        int hits = 0;
+        for (int y = ink.top(); y <= ink.bottom(); ++y)
+            for (int x = ink.left(); x <= ink.right(); ++x)
+                hits += simple::graphics::labDistance(Color::fromQColor(page.pixelColor(x, y)), text()->blockShadow().color) < 8.0 ? 1 : 0;
+        QVERIFY2(hits > ink.width() * ink.height() / 5, qPrintable(QStringLiteral("%1 von %2").arg(hits).arg(ink.width() * ink.height())));
+        // Gesperrter Text bleibt
+        ed.setSelectionLocked(true);
+        QVERIFY(!fx::applyToSelection(ed, QStringLiteral("shadow"), 50));
+    }
+
+    // Kontextleiste: Knopf «Effekte» bei Text, Aufklapper mit Vorschaubildern und Regler; Ziehen am Regler = ein Schritt
+    void canvaTextEffectsPopup()
+    {
+        namespace fx = simple::texteffects;
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        window.canvas()->fitPage();
+        const NodeId id = bar->insertText(QStringLiteral("heading"));
+        QVERIFY(id != InvalidNodeId);
+        QCoreApplication::processEvents();
+        auto* button = window.findChild<QToolButton*>(QStringLiteral("compactTextEffects"));
+        QVERIFY(button);
+        QTRY_VERIFY(button->isVisible() && button->isEnabled());
+        auto open = [button]() -> fx::EffectsPopup* {
+            QTest::mouseClick(button, Qt::LeftButton);
+            return qobject_cast<fx::EffectsPopup*>(QApplication::activePopupWidget());
+        };
+        fx::EffectsPopup* popup = open();
+        QVERIFY(popup);
+        for (const fx::Effect& e : fx::effects()) {
+            QToolButton* tile = popup->tile(e.id);
+            QVERIFY2(tile && !tile->icon().isNull(), qPrintable(e.id));
+        }
+        QVERIFY(popup->tile(QStringLiteral("none"))->isChecked());
+        QVERIFY(popup->tile(QStringLiteral("straight"))->isChecked());
+        QVERIFY(!popup->strength()->isEnabled());
+        // Klick auf «Leuchten»: angewendet, Regler darauf
+        const int undo = ed.document().undoCount();
+        QTest::mouseClick(popup->tile(QStringLiteral("glow")), Qt::LeftButton);
+        QCOMPARE(fx::stateOf(*ed.document().findAs<TextObject>(id)).style, QStringLiteral("glow"));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(popup->tile(QStringLiteral("glow"))->isChecked());
+        QCOMPARE(popup->focusEffect(), QStringLiteral("glow"));
+        QVERIFY(popup->strength()->isEnabled());
+        // Ziehen am Regler: laufend sichtbar, ein Rückgängig-Schritt
+        QSlider* slider = popup->strength();
+        slider->setSliderDown(true);
+        for (int v : {60, 70, 85})
+            slider->setValue(v);
+        slider->setSliderDown(false);
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        QVERIFY(std::abs(fx::stateOf(*ed.document().findAs<TextObject>(id)).styleAmount - 85) <= 3);
+        // Bogen dazu; der Regler geht nach links (unten herum)
+        QTest::mouseClick(popup->tile(QStringLiteral("arc")), Qt::LeftButton);
+        QCOMPARE(popup->strength()->minimum(), -100);
+        popup->strength()->setValue(-50);
+        const fx::State st = fx::stateOf(*ed.document().findAs<TextObject>(id));
+        QCOMPARE(st.style, QStringLiteral("glow"));
+        QCOMPARE(st.shape, QStringLiteral("arc"));
+        QVERIFY(st.shapeAmount < -40);
+        popup->close();
+        // Wieder öffnen: der Zustand steht in den Kacheln, der Regler auf dem Stil
+        popup = open();
+        QVERIFY(popup && popup->tile(QStringLiteral("glow"))->isChecked() && popup->tile(QStringLiteral("arc"))->isChecked());
+        QCOMPARE(popup->focusEffect(), QStringLiteral("glow"));
+        popup->choose(QStringLiteral("highlight"));
+        popup->close();
+        // Bildschirmfotos: Aufklapper und Seite mit Effekt
+        canvaBPopupShots([&open] { return static_cast<QWidget*>(open()); }, QStringLiteral("texteffekte"));
+        canvaBWindowShots(window, QStringLiteral("texteffekte"));
+        // Nicht bei Formen
+        ed.setSelection({bar->insertElement(QStringLiteral("rect"))});
+        QCoreApplication::processEvents();
+        auto* again = window.findChild<QToolButton*>(QStringLiteral("compactTextEffects"));
+        QVERIFY(!again || !again->isVisible());
+        cleanDocuments(window);
+    }
+
+    // Schriftkombinationen: 30–50 eigene Gestaltungen, Texte aus tr(), nur freigegebene Schriften; Klick und Ziehen fügen
+    // ein (ein Rückgängig-Schritt); «In den Schriften des Dokuments» nimmt Titel- und Textschrift des Schriftpaars
+    void canvaFontCombinations()
+    {
+        namespace combos = simple::combos;
+        const QStringList approved = approvedFamilies();
+        const QStringList ids = combos::ids();
+        QVERIFY2(ids.size() >= 30 && ids.size() <= 50, qPrintable(QString::number(ids.size())));
+        QCOMPARE(QSet<QString>(ids.cbegin(), ids.cend()).size(), ids.size());
+        for (const QString& f : combos::wantedFamilies())
+            QVERIFY2(approved.contains(f), qPrintable(f));
+        simple::ElementColors colors;
+        colors.primary = Color(0x13, 0x8d, 0x90);
+        colors.second = Color(0xf6, 0xb9, 0x3b);
+        colors.text = Color(0x22, 0x22, 0x22);
+        colors.dark = colors.text;
+        colors.light = Color(255, 255, 255);
+        const QStringList installed = QFontDatabase::families();
+        for (const QString& id : ids) {
+            QVERIFY(!combos::name(id).isEmpty());
+            const QStringList texts = combos::texts(id);
+            QVERIFY2(!texts.isEmpty(), qPrintable(id));
+            std::unique_ptr<GroupObject> group = combos::make(id, 100.0, colors);
+            QVERIFY2(group && group->childCount() >= 2, qPrintable(id));
+            QCOMPARE(group->name(), combos::name(id));
+            int count = 0;
+            for (int i = 0; i < group->childCount(); ++i)
+                if (const auto* t = node_cast<TextObject>(group->child(i))) {
+                    ++count;
+                    const QString family = t->paragraphs().first().runs.first().format.family;
+                    // freigegeben, sonst eine installierte Ersatzschrift
+                    QVERIFY2(approved.contains(family) || installed.contains(family) || family == QLatin1String("Serif"), qPrintable(id + QStringLiteral(": ") + family));
+                }
+            QVERIFY(count >= 1);
+            const QRectF bounds = group->boundingRect();
+            QVERIFY2(bounds.width() <= 104.0 && bounds.width() > 30.0, qPrintable(id + QStringLiteral(" %1").arg(bounds.width())));
+        }
+        // Mit Schriften des Dokuments: Titel- und Textschriften
+        std::unique_ptr<GroupObject> withFonts = combos::make(QStringLiteral("combo-workshop"), 100.0, colors, combos::Fonts{QStringLiteral("Titelschrift"), QStringLiteral("Textschrift")});
+        QStringList families;
+        for (int i = 0; i < withFonts->childCount(); ++i)
+            if (const auto* t = node_cast<TextObject>(withFonts->child(i)))
+                families << t->paragraphs().first().runs.first().format.family;
+        QCOMPARE(families, (QStringList{QStringLiteral("Textschrift"), QStringLiteral("Titelschrift"), QStringLiteral("Textschrift")}));
+
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(148, 210), true);
+        window.canvas()->fitPage();
+        bar->setCurrent(QStringLiteral("text"));
+        auto* pane = bar->registerWidget(QStringLiteral("text"))->findChild<combos::CombosPane*>();
+        QVERIFY(pane);
+        QTRY_VERIFY(pane->isVisible());
+        pane->flushThumbnails();
+        QCOMPARE(pane->tiles()->items().size(), ids.size());
+        QVERIFY(pane->documentFontsBox()->isHidden());
+        // Klick auf eine Kachel: Gruppe mitten auf der Seite, ein Rückgängig-Schritt
+        const int undo = ed.document().undoCount();
+        const QRect tile = pane->tiles()->tileRect(1);
+        QTest::mouseClick(pane->tiles()->viewport(), Qt::LeftButton, {}, tile.center());
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* group = node_cast<GroupObject>(ed.selectedObjects().value(0));
+        QVERIFY(group);
+        QCOMPARE(group->name(), combos::name(ids.at(1)));
+        QVERIFY2(group->boundingRect().width() <= 148 * 0.6 * 1.05 && group->boundingRect().width() > 20, qPrintable(QString::number(group->boundingRect().width())));
+        // Ziehen: Ziehdaten text:combo-…, Ablegen an der Stelle
+        QCOMPARE(pane->tileDragData(0), QStringLiteral("text:") + ids.first());
+        const NodeId dropped = bar->insertText(ids.first(), QPointF(40, 150));
+        QVERIFY(dropped != InvalidNodeId);
+        QVERIFY(QLineF(ed.document().findAs<DrawObject>(dropped)->boundingRect().center(), QPointF(40, 150)).length() < 0.5);
+        // Schriftpaar im Dokument: Schalter «In den Schriften des Dokuments»
+        const simple::docstyle::FontPair pair{QStringLiteral("test"), QStringLiteral("Test"), simpleTestFamily(), simpleTestFamily(), std::nullopt};
+        simple::docstyle::applyFontPair(ed, pair);
+        QTRY_VERIFY(!pane->documentFontsBox()->isHidden());
+        QCOMPARE(pane->documentFontsBox()->text(), QStringLiteral("In den Schriften des Dokuments"));
+        pane->documentFontsBox()->setChecked(true);
+        const NodeId withPair = pane->insert(QStringLiteral("combo-quote"));
+        const auto* quote = ed.document().findAs<GroupObject>(withPair);
+        QVERIFY(quote);
+        for (int i = 0; i < quote->childCount(); ++i)
+            if (const auto* t = node_cast<TextObject>(quote->child(i)))
+                QCOMPARE(t->paragraphs().first().runs.first().format.family, simpleTestFamily());
+        pane->documentFontsBox()->setChecked(false);
+        ed.clearSelection();
+        canvaBWindowShots(window, QStringLiteral("text-kombinationen"), [bar, pane] {
+            bar->setCurrent(QStringLiteral("text"));
+            pane->flushThumbnails();
+            for (QWidget* w = pane->parentWidget(); w; w = w->parentWidget())
+                if (auto* area = qobject_cast<QScrollArea*>(w)) {
+                    area->verticalScrollBar()->setValue(pane->y());
+                    break;
+                }
+            QCoreApplication::processEvents();
+            pane->flushThumbnails();
+        });
+        // Alle Kombinationen als Bogen (Bildschirmfoto zum Prüfen der Gestaltung)
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            const int columns = 4;
+            const QSize cell(300, 190);
+            QImage sheet(columns * cell.width(), int((ids.size() + columns - 1) / columns) * cell.height(), QImage::Format_ARGB32);
+            sheet.fill(QColor(0xe8, 0xea, 0xed));
+            QPainter p(&sheet);
+            for (int i = 0; i < ids.size(); ++i) {
+                const QPixmap pm = pane->tileThumbnail(i, cell - QSize(12, 12), 1.0);
+                p.drawPixmap(QPoint((i % columns) * cell.width() + 6, (i / columns) * cell.height() + 6), pm.isNull() ? QPixmap() : pm);
+            }
+            p.end();
+            pane->flushThumbnails();
+            QPainter q(&sheet);
+            for (int i = 0; i < ids.size(); ++i)
+                q.drawPixmap(QPoint((i % columns) * cell.width() + 6, (i / columns) * cell.height() + 6), pane->tileThumbnail(i, cell - QSize(12, 12), 1.0));
+            q.end();
+            sheet.save(dir + QStringLiteral("/canva-b-kombinationen-bogen.png"));
+        }
+        cleanDocuments(window);
+    }
+    // Vor dem Druck prüfen: die Texte der Schriftkombinationen sind Mustertext, solange sie unverändert sind (Marke am Text,
+    // unabhängig von der Sprache); «Beheben» löscht wie bei den übrigen Mustertexten; gleicher Text ohne Marke und Sticker
+    // nicht; die Marke übersteht Speichern und Laden
+    void printCheckFontCombinations()
+    {
+        Editor& ed = *m_editor;
+        ed.setDocument(std::make_unique<Document>(), QString());
+        ed.setPageSize(QSizeF(148, 210), true);
+        simple::ElementColors colors;
+        colors.primary = Color(0x13, 0x8d, 0x90);
+        colors.second = Color(0xf6, 0xb9, 0x3b);
+        colors.text = Color(0x22, 0x22, 0x22);
+        colors.dark = colors.text;
+        colors.light = Color(255, 255, 255);
+        std::unique_ptr<GroupObject> combo = simple::combos::make(QStringLiteral("combo-price"), 80.0, colors);
+        QVERIFY(combo);
+        combo->applyTransform(QTransform::fromTranslate(34, 40));
+        const NodeId group = ed.addObject(std::move(combo), QStringLiteral("Preis"));
+        QList<NodeId> texts;
+        for (int i = 0; i < ed.document().findAs<GroupObject>(group)->childCount(); ++i)
+            if (const auto* t = node_cast<TextObject>(ed.document().findAs<GroupObject>(group)->child(i))) {
+                QVERIFY(t->isUnchangedSample());
+                QCOMPARE(t->sampleText(), t->plainText());
+                texts << t->id();
+            }
+        QVERIFY(texts.size() >= 2);
+        // Derselbe Preis von Hand getippt (ohne Marke) und ein Sticker: kein Mustertext
+        const NodeId typed = canvaCText(ed, simple::combos::texts(QStringLiteral("combo-price")).value(1), 14, QPointF(30, 120));
+        std::unique_ptr<GroupObject> sticker = simple::makeSticker(simple::stickerIds().first(), 40.0, colors);
+        QVERIFY(sticker);
+        sticker->applyTransform(QTransform::fromTranslate(54, 150));
+        const NodeId badge = ed.addObject(std::move(sticker), QStringLiteral("Sticker"));
+
+        printcheck::Settings s;
+        s.preflight = false;
+        auto run = [this, &s] { return printcheck::run(*m_canvas, s); };
+        auto samples = [](const QList<printcheck::Finding>& all) {
+            QList<NodeId> ids;
+            for (const printcheck::Finding& f : all)
+                if (f.kind == printcheck::Kind::SampleText) {
+                    ids << f.object;
+                    if (f.fix != printcheck::Fix::Remove)
+                        return QList<NodeId>{InvalidNodeId};
+                }
+            return ids;
+        };
+        QList<printcheck::Finding> findings = run();
+        QList<NodeId> found = samples(findings);
+        std::sort(found.begin(), found.end());
+        QList<NodeId> expected = texts;
+        std::sort(expected.begin(), expected.end());
+        QCOMPARE(found, expected);
+        QVERIFY(!found.contains(typed));
+        for (int i = 0; i < ed.document().findAs<GroupObject>(badge)->childCount(); ++i)
+            QVERIFY(!found.contains(ed.document().findAs<GroupObject>(badge)->child(i)->id()));
+
+        // Geändert: kein Mustertext mehr
+        ed.modifyText(texts.first(), [](TextObject& t) { t.setPlainText(QStringLiteral("Unser Angebot")); }, QStringLiteral("Tippen"));
+        QVERIFY(!samples(run()).contains(texts.first()));
+        // Beheben: löscht den Mustertext aus der Gruppe, ein Rückgängig-Schritt
+        findings = run();
+        const NodeId target = texts.last();
+        printcheck::Finding fix;
+        for (const printcheck::Finding& f : findings)
+            if (f.object == target)
+                fix = f;
+        QCOMPARE(int(fix.kind), int(printcheck::Kind::SampleText));
+        const int steps = ed.document().undoCount();
+        QVERIFY(printcheck::apply(ed, fix));
+        QVERIFY(!ed.document().find(target));
+        QVERIFY(ed.document().find(group));
+        QCOMPARE(ed.document().undoCount(), steps + 1);
+        ed.document().undo();
+        QVERIFY(ed.document().findAs<TextObject>(target)->isUnchangedSample());
+
+        // Speichern und Laden: die Marke bleibt, also auch in einer anderen Sprache der Oberfläche
+        auto loaded = io::loadFromBytes(io::saveToBytes(ed.document()));
+        QVERIFY(loaded && loaded->findAs<TextObject>(target) && loaded->findAs<TextObject>(target)->isUnchangedSample());
+        QVERIFY(!loaded->findAs<TextObject>(texts.first())->isUnchangedSample());
+        ed.document().setClean();
+    }
 };
 
 QTEST_MAIN(TestTools)

@@ -5,7 +5,9 @@
 #include "Canvas.h"
 #include "ChartObject.h"
 #include "Icons.h"
+#include "ImageObject.h"
 #include "SimpleContext.h"
+#include "SimpleStyles.h"
 
 #include <QMenu>
 #include <QStatusBar>
@@ -61,6 +63,20 @@ QAction* MainWindow::fillSimpleContextMenu(QMenu& menu, const QPoint&)
         for (QAction* a : {m_hyperlink, m_altText})
             if (a)
                 menu.addAction(a);
+        // Foto: seine Farben als Palette aufs ganze Dokument (Teil B, SimpleStyles.h)
+        if (const QList<const DrawObject*> sel = m_editor.selectedObjects(); sel.size() == 1)
+            if (const auto* image = node_cast<ImageObject>(sel.first())) {
+                const std::optional<simple::docstyle::Palette> palette = simple::docstyle::photoPalette(m_editor, image->key());
+                QAction* colors = menu.addAction(icon(QStringLiteral("color-palettes")), tr("Farben des Fotos übernehmen"), this, [this, palette] {
+                    if (!palette)
+                        return;
+                    const int n = simple::docstyle::applyPalette(m_editor, *palette);
+                    statusBar()->showMessage(tr("Farben des Fotos: %n Objekt(e) umgefärbt.", nullptr, n), 10000);
+                });
+                colors->setObjectName(QStringLiteral("simpleMenuPhotoColors"));
+                colors->setStatusTip(tr("Die Hauptfarben des Fotos als Farbpalette auf das ganze Dokument"));
+                colors->setEnabled(palette.has_value() && simple::docstyle::foreignColorsAllowed(m_editor));
+            }
         menu.addSeparator();
         // Wie gewohnt nur der passende der beiden Einträge
         menu.addAction(m_editor.selectionHasUnlocked() ? m_lock : m_unlock);

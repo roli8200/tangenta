@@ -10,6 +10,7 @@
 #include "Perspective.h"
 #include "SimpleChartGallery.h"
 #include "SimpleElements.h"
+#include "SimpleFontCombos.h"
 #include "SimpleLayouts.h"
 #include "SimpleMockups.h"
 #include "SimpleRegisters.h"
@@ -592,6 +593,12 @@ NodeId SimpleSidebar::insertElement(const QString& id, std::optional<QPointF> at
 
 NodeId SimpleSidebar::insertText(const QString& level, std::optional<QPointF> at, const QString& styleName)
 {
+    // Schriftkombinationen (Register «Text», SimpleFontCombos.h): Ziehdaten text:combo-…
+    if (level.startsWith(QLatin1String("combo-"))) {
+        QWidget* text = registerWidget(QStringLiteral("text"));
+        auto* combos = text ? text->findChild<simple::combos::CombosPane*>() : nullptr;
+        return combos ? combos->insert(level, at) : InvalidNodeId;
+    }
     std::unique_ptr<TextObject> text = simple::makeText(level, m_editor, styleName);
     if (!text)
         return InvalidNodeId;

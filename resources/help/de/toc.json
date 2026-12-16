@@ -1127,6 +1127,10 @@
      "title": "Buchstaben T, R, C und L"
     },
     {
+     "id": "simple-command-search",
+     "title": "Befehlssuche"
+    },
+    {
      "id": "simple-context",
      "title": "Die Kontextleiste"
     },
@@ -1153,6 +1157,10 @@
     {
      "id": "simple-download",
      "title": "Herunterladen"
+    },
+    {
+     "id": "simple-guides",
+     "title": "Sicherheitsabstand, Hilfslinien und Spalten"
     },
     {
      "id": "simple-hinweise",
@@ -1790,14 +1798,24 @@
   "simple-elemente-more": "21-einfach",
   "simple-text": "21-einfach",
   "simple-textfeld": "21-einfach",
+  "simple-text-combos": "21-einfach",
   "simple-fotos": "21-einfach",
   "simple-bildersuche": "21-einfach",
   "simple-marke": "21-einfach",
+  "simple-marke-styles": "21-einfach",
+  "simple-marke-roles": "21-einfach",
+  "simple-marke-palettes": "21-einfach",
+  "simple-marke-fonts": "21-einfach",
+  "simple-marke-keep": "21-einfach",
+  "simple-photo-colors": "21-einfach",
+  "simple-color-replace": "21-einfach",
   "simple-ki": "21-einfach",
   "simple-ebenen": "21-einfach",
   "simple-letters": "21-einfach",
+  "simple-command-search": "21-einfach",
   "simple-context": "21-einfach",
   "simple-context-text": "21-einfach",
+  "simple-text-effects": "21-einfach",
   "simple-context-lines": "21-einfach",
   "simple-position": "21-einfach",
   "simple-format-painter": "21-einfach",
@@ -1816,6 +1834,9 @@
   "simple-pages": "21-einfach",
   "simple-resize": "21-einfach",
   "simple-download": "21-einfach",
+  "simple-print-check": "21-einfach",
+  "simple-guides": "21-einfach",
+  "simple-columns": "21-einfach",
   "simple-hinweise": "21-einfach"
  }
 }

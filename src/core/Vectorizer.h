@@ -118,4 +118,9 @@ Result centerline(const QImage& image, const CenterlineSettings& settings);
 // alphamax und tolerance wie bei Potrace (Ecken bzw. Abweichung beim Zusammenfassen in Pixeln).
 QPainterPath maskOutline(const std::vector<char>& mask, int w, int h, double alphamax = 1.0, double tolerance = 0.2);
 
+// Hauptfarben einer Reihe von Bildern (ROKA 16.12.2026, «Farben aus Fotos» in «Einfach»): jedes Bild auf höchstens maxSide
+// Pixel verkleinert, durchsichtige Pixel ausgenommen, dann dasselbe k-Means wie Schritt 1 oben mit k Farben. Nach
+// Pixelanzahl, grösste zuerst; leer, wenn kein deckender Pixel da ist
+QList<PaletteEntry> dominantColors(const QList<QImage>& images, int k, int maxSide = 96);
+
 } // namespace vek::trace

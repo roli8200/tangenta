@@ -86,6 +86,7 @@ void MainWindow::setupSimpleBars()
     connect(m_simpleTopBar, &SimpleTopBar::startPageRequested, this, &MainWindow::showStartPage);
     connect(m_simpleTopBar, &SimpleTopBar::resizeRequested, this, &MainWindow::resizeDocument);
     connect(m_simpleTopBar, &SimpleTopBar::downloadRequested, this, &MainWindow::showDownloadPanel);
+    connect(m_simpleTopBar, &SimpleTopBar::searchRequested, this, [this] { showCommandSearch(); });
     m_perspectives->registerWidget(m_simpleTopBar, Perspective::Simple);
 
     // Seitenstreifen unten
@@ -290,6 +291,7 @@ void MainWindow::showDownloadPanel()
     auto* panel = new DownloadPanel(m_editor.document().pageCount(), m_editor.currentPageIndex(), this);
     connect(panel, &DownloadPanel::downloadRequested, this,
             [this](download::Purpose purpose, const QList<int>& pages) { downloadFor(int(purpose), pages); });
+    connect(panel, &DownloadPanel::checkRequested, this, [this](const QList<int>& pages) { showPrintCheck(pages); });
     QWidget* anchor = m_simpleTopBar && m_simpleTopBar->isVisible() ? static_cast<QWidget*>(m_simpleTopBar->downloadButton()) : m_canvas;
     panel->popup(anchor);
 }
@@ -298,8 +300,13 @@ QStringList MainWindow::downloadFor(int purposeId, const QList<int>& pages, cons
 {
     const auto purpose = download::Purpose(purposeId);
     const bool pdf = purpose == download::Purpose::PrintPdf || purpose == download::Purpose::SendPdf;
-    if (pdf && !errorOut && !confirmCiBeforeExport()) // CI-Prüfung wie bei «Als PDF freigeben»
+    if (purpose == download::Purpose::PrintPdf && !errorOut) {
+        // Vor dem Druck prüfen: Ränder, Anschnitt, Bilder, Platzhalter, Schrift und das CI (PrintCheck.h)
+        if (!checkBeforePrint(pages))
+            return {};
+    } else if (pdf && !errorOut && !confirmCiBeforeExport()) { // CI-Prüfung wie bei «Als PDF freigeben»
         return {};
+    }
     QString path = givenPath;
     if (path.isEmpty()) {
         // Name wie beim Speichern; zur Druckerei mit dem Zusatz «druckfertig»

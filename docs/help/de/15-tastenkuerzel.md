@@ -139,6 +139,7 @@ Solange Sie Text eingeben, gehören die Tasten dem Textwerkzeug. `Strg+B`, `Strg
 |---|---|
 | `Strg+J` | **Extras > Optionen …** |
 | `Strg+Alt+K` | **Extras > KI-Assistent** |
+| `Strg+F` | **Hilfe > [Befehlssuche …](21-einfach.md#simple-command-search)**: jeden Befehl und die Hilfe finden (in «Adobe® InDesign®» sucht `Strg+F` Text) |
 | `Strg+F6` | **Fenster > Nächstes Fenster** |
 | `Strg+Umschalt+F6` | **Fenster > Vorheriges Fenster** |
 
@@ -173,6 +174,8 @@ In der Perspektive «Einfach» fügt ein einzelner Buchstabe sofort ein Objekt i
 | `R` | Rechteck |
 | `C` | Kreis |
 | `L` | Linie |
+
+`/` öffnet in «Einfach» die [Befehlssuche](21-einfach.md#simple-command-search), ebenfalls nur, wenn Sie gerade nicht schreiben.
 
 Mehr dazu: [Buchstaben T, R, C und L](21-einfach.md#simple-letters).
 

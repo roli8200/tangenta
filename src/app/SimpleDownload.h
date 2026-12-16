@@ -85,11 +85,14 @@ public:
     QRadioButton* somePagesButton() const { return m_some; }
     QLineEdit* pagesField() const { return m_pages; }
     QPushButton* downloadButton() const { return m_go; }
+    // «Vor dem Druck prüfen …» unter «PDF für die Druckerei» (Teil C)
+    QPushButton* checkButton() const { return m_check; }
     // Unter anchor aufklappen, rechtsbündig
     void popup(QWidget* anchor);
 
 signals:
     void downloadRequested(vek::download::Purpose purpose, const QList<int>& pages);
+    void checkRequested(const QList<int>& pages);
 
 private:
     void updateState();
@@ -101,6 +104,7 @@ private:
     QLineEdit* m_pages = nullptr;
     QLabel* m_problem = nullptr;
     QPushButton* m_go = nullptr;
+    QPushButton* m_check = nullptr;
 };
 
 } // namespace vek

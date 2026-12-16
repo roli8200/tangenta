@@ -4,6 +4,7 @@
 #include "DocumentPalette.h"
 #include "Editor.h"
 #include "Icons.h"
+#include "SimpleStyles.h"
 #include "Theme.h"
 
 #include <QApplication>
@@ -50,6 +51,9 @@ SimpleColorPopup::SimpleColorPopup(Editor& editor, const QString& title, bool al
         QFrame#simpleColorPopup QLabel { color: @mutedText; }
         QFrame#simpleColorPopup QToolButton { border: 1px solid transparent; border-radius: 4px; padding: 1px; background: transparent; }
         QFrame#simpleColorPopup QToolButton:hover { border-color: @accent; background: @hover; }
+        QFrame#simpleColorPopup QToolButton#replaceEverywhere { padding: 2px 6px; color: @menuText; }
+        QFrame#simpleColorPopup QToolButton#replaceEverywhere:checked { border-color: @accent; background: @checked; }
+        QFrame#simpleColorPopup QLabel#replaceEverywhereHint { color: @accent; font-size: 11px; }
     )");
     theme::bind(this, [this] { setStyleSheet(theme::css(kSheet)); });
     rebuild();
@@ -90,20 +94,31 @@ void SimpleColorPopup::rebuild()
             named.append({c.toHex(), c});
         addSwatches(layout, tr("Dokumentfarben"), named, false);
     }
+    // Fotofarben: Hauptfarben der Bilder im Dokument (ROKA 16.12.2026, Teil B)
+    m_photos = simple::docstyle::photoColors(m_editor, kColumns);
+    if (!m_photos.isEmpty()) {
+        QList<std::pair<QString, Color>> named;
+        for (const Color& c : std::as_const(m_photos))
+            named.append({c.toHex(), c});
+        addSwatches(layout, tr("Fotofarben"), named, false);
+    }
     QList<std::pair<QString, Color>> basic;
     for (const Color& c : basicColors())
         basic.append({c.toHex(), c});
     addSwatches(layout, tr("Grundfarben"), basic, false);
+    // «Überall ändern»: Hinweis über den Knöpfen, sichtbar, solange der Schalter an ist
+    m_replaceHint = new QLabel(this);
+    m_replaceHint->setObjectName(QStringLiteral("replaceEverywhereHint"));
+    m_replaceHint->setWordWrap(true);
+    m_replaceHint->hide();
+    layout->addWidget(m_replaceHint);
 
     auto* row = new QHBoxLayout;
     row->setSpacing(6);
     if (m_allowNone) {
         auto* none = new QPushButton(icon(QStringLiteral("fill-none")), tr("Keine"), this);
         none->setObjectName(QStringLiteral("noColor"));
-        connect(none, &QPushButton::clicked, this, [this] {
-            close();
-            emit colorChosen(std::nullopt, QString());
-        });
+        connect(none, &QPushButton::clicked, this, [this] { choose(std::nullopt, QString()); });
         row->addWidget(none);
     }
     auto* more = new QPushButton(icon(QStringLiteral("color-models")), tr("Weitere Farben …"), this);
@@ -118,14 +133,75 @@ void SimpleColorPopup::rebuild()
         if (!sel.isEmpty())
             if (const std::optional<Color> c = sel.first()->style().fill.representativeColor())
                 initial = *c;
+        if (m_replaceFrom)
+            initial = *m_replaceFrom;
         hide();
         if (const std::optional<Color> c = ColorDialog::getColor(owner, title, initial))
-            emit colorChosen(*c, QString());
+            choose(*c, QString());
         close();
     });
     row->addWidget(more);
     row->addStretch(1);
+    // «Überall ändern»: erst sichtbar, wenn die bisherige Farbe im Dokument vorkommt (setReplaceSource)
+    m_replace = new QToolButton(this);
+    m_replace->setObjectName(QStringLiteral("replaceEverywhere"));
+    m_replace->setIcon(icon(QStringLiteral("fx-adjust-replacecolors")));
+    m_replace->setText(tr("Überall ändern"));
+    m_replace->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    m_replace->setCheckable(true);
+    m_replace->hide();
+    connect(m_replace, &QToolButton::toggled, this, [this](bool on) {
+        if (m_replaceFrom)
+            m_replaceHint->setText(tr("Die gewählte Farbe ersetzt %1 überall im Dokument: alle Seiten, Flächen, Konturen, Verläufe und Text.")
+                                       .arg(m_replaceFrom->toHex().toUpper()));
+        m_replaceHint->setVisible(on);
+        adjustSize();
+    });
+    row->addWidget(m_replace);
     layout->addLayout(row);
+}
+
+void SimpleColorPopup::setReplaceSource(const std::optional<Color>& from)
+{
+    m_replaceFrom = from ? std::optional<Color>(Color(from->r, from->g, from->b)) : std::nullopt;
+    const bool usable = m_replaceFrom && simple::docstyle::foreignColorsAllowed(m_editor)
+                        && simple::docstyle::colorUsage(m_editor, *m_replaceFrom).objects > 0;
+    m_replace->setVisible(usable);
+    m_replace->setToolTip(usable ? tr("%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen").arg(m_replaceFrom->toHex().toUpper())
+                                 : QString());
+    if (!usable)
+        m_replace->setChecked(false);
+    adjustSize();
+}
+
+bool SimpleColorPopup::replaceEverywhere() const
+{
+    return m_replace && m_replace->isVisible() && m_replace->isChecked();
+}
+
+void SimpleColorPopup::setReplaceEverywhere(bool on)
+{
+    if (m_replace && m_replace->isVisible())
+        m_replace->setChecked(on);
+}
+
+void SimpleColorPopup::choose(const std::optional<Color>& color, const QString& ciName)
+{
+    // Überall ändern: die bisherige Farbe auf allen Seiten ersetzen (fragt bei Hausfarben des CI); «Keine» gibt es dort nicht
+    if (replaceEverywhere() && color && m_replaceFrom) {
+        const Color from = *m_replaceFrom;
+        QWidget* owner = parentWidget() ? parentWidget()->window() : nullptr;
+        Editor* editor = &m_editor;
+        hide();
+        int changed = 0;
+        const bool done = simple::docstyle::replaceColorAsking(*editor, from, *color, owner, &changed);
+        if (done)
+            emit replacedEverywhere(changed);
+        close();
+        return;
+    }
+    close();
+    emit colorChosen(color, ciName);
 }
 
 void SimpleColorPopup::addSwatches(QVBoxLayout* into, const QString& heading, const QList<std::pair<QString, Color>>& colors, bool ci)
@@ -148,10 +224,7 @@ void SimpleColorPopup::addSwatches(QVBoxLayout* into, const QString& heading, co
         b->setFixedSize(kSwatch + 4, kSwatch + 4);
         b->setToolTip(ci ? tr("%1 (Hausfarbe, %2)").arg(name, color.toHex()) : color.toHex());
         b->setAccessibleName(ci ? name : color.toHex());
-        connect(b, &QToolButton::clicked, this, [this, color, name, ci] {
-            close();
-            emit colorChosen(color, ci ? name : QString());
-        });
+        connect(b, &QToolButton::clicked, this, [this, color, name, ci] { choose(color, ci ? name : QString()); });
         grid->addWidget(b, i / kColumns, i % kColumns);
     }
     grid->setColumnStretch(kColumns, 1); // linksbündig, auch mit wenigen Farben

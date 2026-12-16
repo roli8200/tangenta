@@ -19,6 +19,7 @@
 #include "SimpleLibrary.h"
 #include "SimpleMockups.h"
 #include "SimpleSidebar.h"
+#include "SimpleStyles.h"
 #include "SuperClipObject.h"
 #include "SimpleChartGallery.h"
 #include "SimpleTables.h"
@@ -679,8 +680,24 @@ ElementColors elementColors(const Editor& editor)
     c.text = editor.newTextStyle().fill.representativeColor().value_or(Color(0, 0, 0));
     c.font = displayFont();
     const ci::Link link = editor.ciLink();
-    if (link.isEmpty())
+    if (link.isEmpty()) {
+        // Stil des Dokuments (Register «Marke» › Farbpalette, Schriftpaar; SimpleStyles.h): neue Elemente in seinen Farben
+        const docstyle::Stored style = docstyle::stored(editor.document());
+        if (style.palette) {
+            using docstyle::Role;
+            const auto role = [&style](Role r) { return style.palette->colors[std::size_t(r)]; };
+            c.primary = role(Role::Main);
+            c.second = role(Role::Second);
+            c.text = role(Role::Text);
+            if (lightness(role(Role::Text)) < 0.45)
+                c.dark = role(Role::Text);
+            if (lightness(role(Role::Background)) > 0.85)
+                c.light = role(Role::Background);
+        }
+        if (style.fonts && docstyle::fontAvailable(style.fonts->heading))
+            c.font = style.fonts->heading;
         return c;
+    }
     c.ci = true;
     QList<Color> colorful;
     for (const Color& col : link.colors())

@@ -557,6 +557,25 @@ private:
     void setupSimpleHints();
     // Für Umsteiger «Adobe® Illustrator®» und «Adobe® InDesign®»: Anordnung ab Werk und Kürzel (MainWindowSwitchers.cpp)
     void setupSwitcherPerspectives();
+
+    // --- Lücken zum Online-Gestaltungsprogramm, Teil C (ROKA 15.12.2026) --------------------------------------------
+public:
+    // Befehlssuche (MainWindowCommandSearch.cpp): Hilfe › Befehlssuche … (Strg+F), in «Einfach» auch «/» und «Suchen»
+    // in der oberen Leiste; query: gleich danach suchen
+    class CommandSearchPopup* showCommandSearch(const QString& query = QString());
+    // Warum ein grauer Befehl gerade nicht geht (Eigenschaft «disabledReason» oder aus Dokument und Auswahl)
+    QString commandDisabledReason(const QAction* action) const;
+    // Vor dem Druck prüfen (MainWindowPrintCheck.cpp): Liste mit «Gehe zu» und «Beheben»; pages leer = alle Seiten
+    void showPrintCheck(const QList<int>& pages = {});
+    // Vor «PDF für die Druckerei»: bei Problemen die Liste zeigen; true = herunterladen
+    bool checkBeforePrint(const QList<int>& pages);
+    // «Spalten und Ränder …» (Hilfslinien in «Einfach»)
+    void showColumnGuides();
+
+private:
+    void createSearchAndCheck();
+    QStringList commandSuggestions() const;
+    bool m_printChecked = false; // eben geprüft («PDF für die Druckerei herunterladen …» aus der Liste)
 };
 
 } // namespace vek

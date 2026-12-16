@@ -245,7 +245,7 @@ const QList<SimpleMenu>& simpleMenus()
          {QStringLiteral("fileNew"), QStringLiteral("fileNewFromTemplate"), QStringLiteral("fileOpen"), QStringLiteral("menu-recent"),
           QStringLiteral("-"), QStringLiteral("fileSave"), QStringLiteral("fileSaveAs"), QStringLiteral("fileSaveAsTemplate"),
           QStringLiteral("-"), QStringLiteral("fileResizeDocument"), QStringLiteral("-"), QStringLiteral("fileDownload"),
-          QStringLiteral("fileSharePdf"), QStringLiteral("fileExport"), QStringLiteral("filePrint"), QStringLiteral("-"),
+          QStringLiteral("filePrintCheck"), QStringLiteral("fileSharePdf"), QStringLiteral("fileExport"), QStringLiteral("filePrint"), QStringLiteral("-"),
           QStringLiteral("fileQuit")}},
         {QStringLiteral("menu-edit"),
          {QStringLiteral("editUndo"), QStringLiteral("editRedo"), QStringLiteral("-"), QStringLiteral("editCut"), QStringLiteral("editCopy"),
@@ -253,7 +253,8 @@ const QList<SimpleMenu>& simpleMenus()
           QStringLiteral("editSelectAll"), QStringLiteral("-"), QStringLiteral("objectLink"), QStringLiteral("objectAltText")}},
         {QStringLiteral("menu-view"),
          {QStringLiteral("viewZoomIn"), QStringLiteral("viewZoomOut"), QStringLiteral("viewFitPage"), QStringLiteral("-"),
-          QStringLiteral("bookView"), QStringLiteral("-"), QStringLiteral("menu-ui-language")}},
+          QStringLiteral("bookView"), QStringLiteral("-"), QStringLiteral("viewSafetyMargin"), QStringLiteral("viewGuides"),
+          QStringLiteral("viewColumnGuides"), QStringLiteral("-"), QStringLiteral("menu-ui-language")}},
         {QStringLiteral("menu-arrange"),
          {QStringLiteral("arrangeForward"), QStringLiteral("arrangeBackward"), QStringLiteral("arrangeToFront"),
           QStringLiteral("arrangeToBack"), QStringLiteral("-"), QStringLiteral("arrangeGroup"), QStringLiteral("arrangeUngroup")}},
@@ -1056,8 +1057,12 @@ bool PerspectiveManager::eventFilter(QObject* watched, QEvent* event)
     if (event->type() == QEvent::ShortcutOverride && watched == QApplication::focusWidget()) {
         const auto* key = static_cast<QKeyEvent*>(event);
         const QKeySequence pressed(key->keyCombination());
+        // Zeichen, die Umschalt brauchen («/» ist auf der Schweizer Tastatur Umschalt+7), lösen das Kürzel auch ohne aus
+        Qt::KeyboardModifiers withoutShift = key->modifiers();
+        withoutShift.setFlag(Qt::ShiftModifier, false);
+        const QKeySequence unshifted(QKeyCombination(withoutShift, Qt::Key(key->key())));
         for (const Shortcut& s : std::as_const(m_shortcuts)) {
-            if (s.action && s.perspective == m_current && s.keys.contains(pressed) && typingNow()) {
+            if (s.action && s.perspective == m_current && (s.keys.contains(pressed) || s.keys.contains(unshifted)) && typingNow()) {
                 event->accept();
                 return true;
             }

@@ -49,6 +49,9 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("ws/display/postscript"), true},
         {QStringLiteral("ws/display/antialiasBitmaps"), true},
         {QStringLiteral("ws/display/hideCurveBox"), false},
+        // Sicherheitsabstand (ROKA 15.12.2026, «Einfach»): Linie innen auf der Seite; dieselbe Strecke prüft «Vor dem Druck prüfen»
+        {QStringLiteral("ws/display/safetyMargin"), false},
+        {QStringLiteral("ws/display/safetyDistance"), 4.0},
         {QStringLiteral("ws/display/highlightOutline"), false},
         {QStringLiteral("ws/display/fullPreview"), 1},
         {QStringLiteral("ws/display/gradientSteps"), 256},

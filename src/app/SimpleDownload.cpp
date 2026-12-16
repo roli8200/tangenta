@@ -269,6 +269,8 @@ DownloadPanel::DownloadPanel(int pageCount, int currentPage, QWidget* parent)
         QFrame#simpleDownloadPanel QPushButton#downloadGo { background: @accent; color: #ffffff; border: 1px solid @accent;
             border-radius: 5px; padding: 6px 16px; font-weight: 600; }
         QFrame#simpleDownloadPanel QPushButton#downloadGo:disabled { background: @barSeparator; border-color: @barSeparator; color: @disabledText; }
+        QFrame#simpleDownloadPanel QPushButton#downloadCheck { color: @blue; background: transparent; border: none; padding: 2px 4px; text-align: left; }
+        QFrame#simpleDownloadPanel QPushButton#downloadCheck:hover { text-decoration: underline; }
     )");
     theme::bind(this, [this] { setStyleSheet(theme::css(kSheet) + simplestyle::radioSheet()); });
 
@@ -297,6 +299,19 @@ DownloadPanel::DownloadPanel(int pageCount, int currentPage, QWidget* parent)
         hint->setWordWrap(true);
         hint->setIndent(26);
         layout->addWidget(hint);
+        if (p == download::Purpose::PrintPdf) {
+            // Prüfen vor dem Druck (Teil C): «Herunterladen» prüft von selbst, hier geht es auch vorher
+            m_check = new QPushButton(icon(QStringLiteral("print-check")), tr("Vor dem Druck prüfen …"), this);
+            m_check->setObjectName(QStringLiteral("downloadCheck"));
+            m_check->setCursor(Qt::PointingHandCursor);
+            m_check->setToolTip(tr("Ränder, Anschnitt, Bilder, Platzhalter und Schrift prüfen, mit «Gehe zu» und «Beheben». "
+                                   "«Herunterladen» prüft das auch von selbst."));
+            auto* row = new QHBoxLayout;
+            row->setContentsMargins(22, 0, 0, 2);
+            row->addWidget(m_check);
+            row->addStretch(1);
+            layout->addLayout(row);
+        }
     }
     layout->addSpacing(8);
 
@@ -340,6 +355,13 @@ DownloadPanel::DownloadPanel(int pageCount, int currentPage, QWidget* parent)
         updateState();
     });
     connect(pageChoice, &QButtonGroup::buttonClicked, this, [this] { updateState(); });
+    connect(m_check, &QPushButton::clicked, this, [this] {
+        const QList<int> chosen = pages();
+        if (chosen.isEmpty())
+            return;
+        close();
+        emit checkRequested(chosen);
+    });
     connect(m_go, &QPushButton::clicked, this, [this] {
         const QList<int> chosen = pages();
         if (chosen.isEmpty())
@@ -395,6 +417,7 @@ void DownloadPanel::updateState()
     m_problem->setText(ok ? QString() : tr("Bitte Seiten angeben, z. B. 1-3"));
     m_problem->setVisible(!ok);
     m_go->setEnabled(ok);
+    m_check->setEnabled(ok);
 }
 
 void DownloadPanel::popup(QWidget* anchor)

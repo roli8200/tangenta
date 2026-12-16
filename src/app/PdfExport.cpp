@@ -307,7 +307,8 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
         const QStringList missing = needsGhostscript(s);
         if (!missing.isEmpty())
             issues << Issue{S::Warning, QObject::tr("Ghostscript fehlt"),
-                            QObject::tr("Ohne Ghostscript (gsdll64.dll im Programmordner) entfällt: %1.").arg(missing.join(QStringLiteral(", ")))};
+                            QObject::tr("Ohne Ghostscript (gsdll64.dll im Programmordner) entfällt: %1.").arg(missing.join(QStringLiteral(", "))),
+                            QStringLiteral("ghostscript")};
     }
     if (s.textAsCurves)
         issues << Issue{S::Info, QObject::tr("Text als Kurven"), QObject::tr("Der Text lässt sich im PDF weder suchen noch kopieren.")};
@@ -376,14 +377,16 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
         issues << Issue{S::Warning, QObject::tr("%n Bitmap(s) mit weniger als 150 dpi", nullptr, lowRes),
                         QObject::tr("Die niedrigste wirksame Auflösung ist %1 dpi; im Druck wirken solche Bilder unscharf.").arg(int(minDpi))
                             + QLatin1Char(' ')
-                            + QObject::tr("Abhilfe: Bild wählen und «Bitmaps › Auflösung mit KI erhöhen …» (auch für alle Bilder des Dokuments).")};
+                            + QObject::tr("Abhilfe: Bild wählen und «Bitmaps › Auflösung mit KI erhöhen …» (auch für alle Bilder des Dokuments)."),
+                        QStringLiteral("lowres")};
     if (hairlines > 0 && printing)
         issues << Issue{S::Warning, QObject::tr("%n Haarlinie(n)", nullptr, hairlines),
                         QObject::tr("Konturen unter 0,1 mm verschwinden im Offsetdruck fast ganz.")};
     if (overhang > 0)
         issues << Issue{S::Warning, QObject::tr("%n Objekt(e) über den Seitenrand", nullptr, overhang),
                         QObject::tr("Die Randanschnittgrenze ist aus: Was über die Seite ragt, wird am Seitenrand abgeschnitten. "
-                                    "Für randabfallenden Druck unter Druckvorstufe die Randanschnittgrenze einschalten.")};
+                                    "Für randabfallenden Druck unter Druckvorstufe die Randanschnittgrenze einschalten."),
+                        QStringLiteral("overhang")};
     if (transparent > 0 && (s.compatibility == PdfSettings::Compatibility::PdfX1a || s.compatibility == PdfSettings::Compatibility::PdfA1b))
         issues << Issue{S::Warning, QObject::tr("Transparenz bei %1", nullptr).arg(s.compatibility == PdfSettings::Compatibility::PdfX1a ? QStringLiteral("PDF/X-1a")
                                                                                                                                  : QStringLiteral("PDF/A-1b")),
@@ -391,7 +394,7 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
                                     transparent)};
     if (rgb > 0 && s.colors == PdfSettings::Colors::Cmyk)
         issues << Issue{S::Info, QObject::tr("RGB-Farben werden in CMYK umgerechnet"),
-                        QObject::tr("Leuchtende RGB-Farben können im Druck matter wirken.")};
+                        QObject::tr("Leuchtende RGB-Farben können im Druck matter wirken."), QStringLiteral("rgb")};
     // Platzierte Seiten ohne Quelle (Datei oder Seite fehlt, Selbstbezug)
     int placedMissing = 0, placedBroken = 0;
     for (const OutPage& page : pages)
