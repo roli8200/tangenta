@@ -9,6 +9,7 @@
 #include "GroupObject.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
+#include "ImageShrink.h"
 #include "Options.h"
 #include "Page.h"
 #include "PageFormats.h"
@@ -181,16 +182,11 @@ double textScale(const DrawObject& o)
     return std::sqrt(std::abs(o.transform().determinant()));
 }
 
-// Wirksame Auflösung eines Bildes in dpi (die kleinere Richtung), 0 = unbekannt
+// Wirksame Auflösung eines Bildes in dpi (die kleinere Richtung), 0 = unbekannt; dieselbe Rechnung wie beim
+// Verkleinern der Vorlagenbilder
 double imageDpi(const ImageObject& image)
 {
-    const QSize pixels = imagepool::size(image.key());
-    const QTransform& m = image.transform();
-    const double widthMm = image.size().width() * std::hypot(m.m11(), m.m12());
-    const double heightMm = image.size().height() * std::hypot(m.m21(), m.m22());
-    if (pixels.isEmpty() || widthMm <= 0 || heightMm <= 0)
-        return 0.0;
-    return std::min(pixels.width() / (widthMm / 25.4), pixels.height() / (heightMm / 25.4));
+    return imageshrink::effectiveDpi(image);
 }
 
 // Mittlere Farbe unter rect, gezeichnet ohne den Text selbst und alles darüber (below: Objekte darunter)

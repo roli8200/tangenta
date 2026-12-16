@@ -331,7 +331,12 @@ bleed.
   [--report file] [--compare reference.vte] [--fonts dir] [--no-save]` (`TemplateRefresh.h`, no
   window) re-renders the embedded thumbnail and reports overflowing text and table cells, text
   outside the page and bleed, missing fonts and the width/height ratio of each text against the
-  reference.
+  reference. `tangenta --template-shrink-images <dir|file.vte …> [--dpi 300] [--report file]
+  [--pages dir] [--no-save]` brings the images to print resolution (`ImageShrink.h`): an image above
+  1.2 × dpi in its largest placement (same dpi as the print check) is resampled to dpi, opaque photos
+  become JPEG 90, transparency stays PNG; images also used as patterns, textures, table cells, in
+  clones or placed pages, distorted ones and small icons stay untouched. Thumbnail and manifest are
+  kept; the print check counts images under 300 dpi before and after.
 
 ## Corporate design (CI) and projects
 

@@ -34,6 +34,7 @@
 #include "ImageAdjust.h"
 #include "ImageObject.h"
 #include "ImageExpand.h"
+#include "ImageShrink.h"
 #include "ImagePool.h"
 #include <QScopeGuard>
 #include <QThreadPool>
@@ -11666,6 +11667,142 @@ private slots:
                                          &entries, &needFrom, &error),
                  ziprange::Status::Error);
         mz_free(buffer);
+    }
+
+    // Vorlagenbilder auf Druckauflösung (ROKA 16.12.2026): wirksame dpi aus Pixeln, Grösse und Transformation, die
+    // grösste Platzierung zählt; deckende Fotos werden JPEG, Transparenz bleibt PNG, Kleines und anders Verwendetes bleibt
+    void imageShrinkToPrintResolution()
+    {
+        auto encoded = [](const QImage& image, const char* format) {
+            QByteArray bytes;
+            QBuffer buffer(&bytes);
+            buffer.open(QIODevice::WriteOnly);
+            image.save(&buffer, format, format == QByteArrayLiteral("png") ? 100 : 95);
+            return bytes;
+        };
+        // Foto mit Rauschen (PNG schlecht packbar): 2400 × 1600 Pixel
+        QImage photo(2400, 1600, QImage::Format_RGB32);
+        quint32 seed = 7;
+        for (int y = 0; y < photo.height(); ++y) {
+            auto* line = reinterpret_cast<QRgb*>(photo.scanLine(y));
+            for (int x = 0; x < photo.width(); ++x) {
+                seed = seed * 1103515245u + 12345u;
+                const int n = int((seed >> 16) % 24);
+                line[x] = qRgb((x / 10 + n) % 256, (y / 7 + n) % 256, ((x + y) / 20 + n) % 256);
+            }
+        }
+        const QString photoKey = imagepool::add(encoded(photo, "png"));
+        // Logo mit Transparenz: 1500 × 1500
+        QImage logo(1500, 1500, QImage::Format_ARGB32);
+        logo.fill(Qt::transparent);
+        {
+            QPainter p(&logo);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.setPen(Qt::NoPen);
+            p.setBrush(QColor(200, 30, 40));
+            p.drawEllipse(100, 100, 1300, 1300);
+        }
+        const QString logoKey = imagepool::add(encoded(logo, "png"));
+        // JPEG mit passender Auflösung, Symbol, Bild, das auch ein Muster füllt
+        const QString jpegKey = imagepool::add(encoded(photo.copy(0, 0, 900, 600), "jpeg"));
+        const QString iconKey = imagepool::add(encoded(logo.scaled(64, 64), "png"));
+        const QString patternKey = imagepool::add(encoded(photo.copy(0, 0, 1800, 1200), "png"));
+        QVERIFY(!photoKey.isEmpty() && !logoKey.isEmpty() && !jpegKey.isEmpty() && !iconKey.isEmpty() && !patternKey.isEmpty());
+
+        Document doc;
+        NodeId big = 0, small = 0, rotated = 0, logoId = 0, jpegId = 0, iconId = 0, patternImage = 0;
+        {
+            Transaction tx(doc, QStringLiteral("Bilder"));
+            const NodeId layer = firstLayer(doc, 0);
+            // 2400 px auf 50.8 mm = 1200 dpi; mit Faktor 2 skaliert 101.6 mm = 600 dpi (massgebend)
+            big = tx.insert(layer, -1, std::make_unique<ImageObject>(photoKey, QSizeF(50.8, 50.8 * 1600 / 2400)));
+            tx.modify<ImageObject>(big, [](ImageObject& o) { o.setTransform(QTransform::fromScale(2, 2)); });
+            small = tx.insert(layer, -1, std::make_unique<ImageObject>(photoKey, QSizeF(50.8, 50.8 * 1600 / 2400)));
+            // Gedreht ändert die Auflösung nicht
+            rotated = tx.insert(layer, -1, std::make_unique<ImageObject>(photoKey, QSizeF(50.8, 50.8 * 1600 / 2400)));
+            tx.modify<ImageObject>(rotated, [](ImageObject& o) { o.setTransform(QTransform().rotate(30)); });
+            logoId = tx.insert(layer, -1, std::make_unique<ImageObject>(logoKey, QSizeF(50.8, 50.8))); // 750 dpi
+            jpegId = tx.insert(layer, -1, std::make_unique<ImageObject>(jpegKey, QSizeF(76.2, 50.8)));  // 300 dpi
+            iconId = tx.insert(layer, -1, std::make_unique<ImageObject>(iconKey, QSizeF(2, 2)));        // 813 dpi, klein
+            patternImage = tx.insert(layer, -1, std::make_unique<ImageObject>(patternKey, QSizeF(25.4, 25.4 * 1200 / 1800)));
+            auto rect = makeRect(0, 0, 50, 50);
+            Style style = rect->style();
+            style.fill.type = Fill::Type::Pattern;
+            style.fill.pattern.kind = PatternFill::Kind::Bitmap;
+            style.fill.pattern.imageKey = patternKey;
+            rect->setStyle(style);
+            tx.insert(layer, -1, std::move(rect));
+            tx.commit();
+        }
+        QCOMPARE(std::round(imageshrink::effectiveDpi(*doc.findAs<ImageObject>(big))), 600.0);
+        QCOMPARE(std::round(imageshrink::effectiveDpi(*doc.findAs<ImageObject>(small))), 1200.0);
+        QCOMPARE(std::round(imageshrink::effectiveDpi(*doc.findAs<ImageObject>(rotated))), 1200.0);
+        QCOMPARE(std::round(imageshrink::effectiveDpi(*doc.findAs<ImageObject>(jpegId))), 300.0);
+
+        const QList<imageshrink::Entry> result = imageshrink::shrink(doc);
+        QCOMPARE(int(result.size()), 5);
+        auto entry = [&result](const QString& key) {
+            for (const imageshrink::Entry& e : result)
+                if (e.oldKey == key)
+                    return e;
+            return imageshrink::Entry{};
+        };
+        const imageshrink::Entry p = entry(photoKey);
+        QCOMPARE(p.action, QStringLiteral("resampled"));
+        QCOMPARE(p.uses, 3);
+        QCOMPARE(std::round(p.dpi), 600.0);
+        QCOMPARE(p.newPixels, QSize(1200, 800));
+        QCOMPARE(p.newFormat, QStringLiteral("jpg"));
+        QVERIFY(p.newBytes < p.oldBytes / 4);
+        QCOMPARE(imagepool::suffix(p.newKey), QStringLiteral("jpg"));
+        QCOMPARE(imagepool::size(p.newKey), QSize(1200, 800));
+        for (NodeId id : {big, small, rotated})
+            QCOMPARE(doc.findAs<ImageObject>(id)->key(), p.newKey);
+        // Grösse und Lage bleiben; in der grössten Platzierung genau 300 dpi, kein Hinweis der Druckprüfung
+        QCOMPARE(doc.findAs<ImageObject>(big)->size(), QSizeF(50.8, 50.8 * 1600 / 2400));
+        QCOMPARE(std::round(imageshrink::effectiveDpi(*doc.findAs<ImageObject>(big))), 300.0);
+        QVERIFY(imageshrink::effectiveDpi(*doc.findAs<ImageObject>(big)) >= 299.5);
+        // Bildinhalt: verkleinert und wieder vergrössert praktisch gleich (mittlere Abweichung klein)
+        {
+            const QImage shrunk = imagepool::image(p.newKey).convertToFormat(QImage::Format_RGB32);
+            const QImage reference = photo.scaled(1200, 800, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+            double diff = 0;
+            for (int y = 0; y < 800; y += 7)
+                for (int x = 0; x < 1200; x += 7) {
+                    const QRgb a = shrunk.pixel(x, y), b = reference.pixel(x, y);
+                    diff += std::abs(qRed(a) - qRed(b)) + std::abs(qGreen(a) - qGreen(b)) + std::abs(qBlue(a) - qBlue(b));
+                }
+            diff /= 3.0 * (800 / 7 + 1) * (1200 / 7 + 1);
+            QVERIFY2(diff < 8.0, qPrintable(QString::number(diff)));
+        }
+        const imageshrink::Entry l = entry(logoKey);
+        QCOMPARE(l.action, QStringLiteral("resampled"));
+        QCOMPARE(l.newPixels, QSize(600, 600));
+        QCOMPARE(l.newFormat, QStringLiteral("png"));
+        const QImage logoAfter = imagepool::image(l.newKey);
+        QVERIFY(logoAfter.hasAlphaChannel());
+        QCOMPARE(qAlpha(logoAfter.convertToFormat(QImage::Format_ARGB32).pixel(5, 5)), 0);
+        QCOMPARE(qAlpha(logoAfter.convertToFormat(QImage::Format_ARGB32).pixel(300, 300)), 255);
+        QCOMPARE(doc.findAs<ImageObject>(logoId)->key(), l.newKey);
+        // Unberührt
+        QCOMPARE(entry(jpegKey).action, QStringLiteral("fine"));
+        QCOMPARE(entry(iconKey).action, QStringLiteral("small"));
+        QCOMPARE(entry(patternKey).action, QStringLiteral("other-use"));
+        QCOMPARE(doc.findAs<ImageObject>(jpegId)->key(), jpegKey);
+        QCOMPARE(doc.findAs<ImageObject>(iconId)->key(), iconKey);
+        QCOMPARE(doc.findAs<ImageObject>(patternImage)->key(), patternKey);
+
+        // Speichern: nur noch die neuen Bilder im Container (und das Muster), Laden ergibt dasselbe
+        const QByteArray saved = io::saveToBytes(doc);
+        QVERIFY(!saved.contains(photoKey.toLatin1()));
+        QVERIFY(saved.contains("images/" + p.newKey.toLatin1() + ".jpg"));
+        QVERIFY(saved.contains("images/" + patternKey.toLatin1() + ".png"));
+        const std::unique_ptr<Document> loaded = io::loadFromBytes(saved);
+        QVERIFY(loaded);
+        QCOMPARE(loaded->findAs<ImageObject>(big)->key(), p.newKey);
+        // Zweiter Lauf: nichts mehr zu tun
+        for (const imageshrink::Entry& e : imageshrink::shrink(*loaded))
+            QVERIFY2(e.newKey.isEmpty(), qPrintable(e.action));
     }
 };
 
