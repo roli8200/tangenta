@@ -37,7 +37,7 @@
 1. **许可证：** TANGENTA 是依据 GNU General Public License 第 3 版发布的自由软件。您可以出于任何目的使用、分发和修改本程序。勾选 **我已阅读许可条款**，然后单击 **下一步**。您无需接受任何条款：GPL 只规定在什么条件下可以分发和修改 TANGENTA。
 2. **您希望如何安装 TANGENTA？** 选择 **典型安装**（推荐）或 **自定义安装…**。下方显示程序、AI 模型、字体和模板需要多少空间，以及驱动器上还有多少可用空间。
 3. **自定义安装**（仅在选择时出现）：**AI 模型**、**字体** 和 **模板** 选项卡，见下文。
-4. **目标文件夹和选项：** **安装到：**（默认为 `C:\Program Files\TANGENTA`，**浏览…** 可选择其他文件夹）、**桌面快捷方式**、**用 TANGENTA 打开绘图 (.vek) 和模板 (.vte)** 以及 **保留安装文件以便日后更改**（附有以 MB 为单位的大小，见下文）。
+4. **目标文件夹和选项：** **安装到：**（默认为 `C:\Program Files\TANGENTA`，**浏览…** 可选择其他文件夹）、**桌面快捷方式**、**用 TANGENTA 打开绘图 (.vek) 和模板 (.vte)**、**保留安装文件以便日后更改**（附有以 MB 为单位的大小，见下文）以及 **自动检查新版本**（默认开启，见 [新版本](#setup-updatecheck)）。
 5. **安装：** 一组幻灯片展示 TANGENTA 的功能；您可以用下方的圆点自行翻页。再下方显示当前正在安装的文件（“正在安装：…”“正在安装字体：…”“正在下载：…”）以及带百分比的进度条。**取消** 会撤销所有更改。
 6. **完成：** **启动 TANGENTA** 以您的普通权限启动程序，**观看视频教程** 打开教程。
 
@@ -49,6 +49,7 @@
 | AI 模型 | 全部；安装程序在安装过程中下载它们（“offline”安装程序自带这些模型），并通过校验和检查每个文件 |
 | 字体 | 全部 226 个字体系列，安装到 Windows（`C:\Windows\Fonts`），可供所有程序使用，例如也可在 Word 中使用 |
 | 模板 | 采用 Windows 的显示语言：德语、法语或意大利语，其他任何语言则为英语；为所有用户安装到 `C:\ProgramData\Tangenta\Vorlagen` |
+| 用于显卡的 DirectML | 仅限有显卡时：安装程序从 nuget.org 下载 Microsoft 的 `DirectML.dll`（约 9 MB），见 [DirectML](#setup-directml) |
 
 #### 自定义安装：AI 模型、字体、模板 {#setup-custom}
 
@@ -56,7 +57,7 @@
 
 | 选项卡 | 内容 | 推荐 |
 |---|---|---|
-| **AI 模型** | 每个 AI 模型及其 **模型**、**用途**、**许可证** 和 **大小**。这些模型在您的计算机上运行，不会发送任何数据。风格迁移“始终包含”。 | 所有模型 |
+| **AI 模型** | 每个 AI 模型及其 **模型**、**用途**、**许可证** 和 **大小**。这些模型在您的计算机上运行，不会发送任何数据。风格迁移“始终包含”。有显卡时，下方还会显示 **使用显卡：下载 Microsoft 的 DirectML**（见 [DirectML](#setup-directml)）。 | 所有模型 |
 | **字体** | 按分组列出的字体系列（无衬线体、衬线体、标题与海报字体、手写与笔刷体、等宽与技术字体、装饰字体、历史字体）。每个名称都以其自身的字体显示；工具提示显示许可证和字形。**搜索…** 可查找字体系列。 | 所有分组中约 30 个常用字体系列 |
 | **模板** | 顶部为 **语言**（Deutsch、English、Français、Italiano），下方为 **类别**，带有数量和大小 | Windows 的语言，所有类别 |
 
@@ -82,6 +83,18 @@
 
 > **提示：** Windows 提供哪些字体，以后同样可以通过 **更改** 的 **字体** 选项卡更改。程序中的 **工具 > 安装字体…** 会通过 **打开安装程序** 直接转到那里。
 
+#### 新版本 {#setup-updatecheck}
+
+只有在您希望时，TANGENTA 才会自行检查新版本。安装程序在 **目标文件夹和选项** 页面上询问：**自动检查新版本**（默认开启）。开启后，TANGENTA 每次启动后都会向 GitHub（`api.github.com`）查询是否有更新的版本；只发送程序版本号。以后可在 **工具 > 选项 > 工作区 > 常规** 中更改（“启动时检查新版本”）。使用 MSI 时，用 `UPDATECHECK=0` 或 `1` 来选择。
+
+如果没有做出这一选择（便携版、macOS、Linux 或 0.96 之前的安装），TANGENTA 会在首次启动后询问一次：“自动检查新版本？”，可选 **是** 和 **否**。在您回答之前，TANGENTA 不会检查。**帮助 > 检查新版本…** 始终可用。
+
+#### 用于显卡的 DirectML {#setup-directml}
+
+在 Windows 上，AI 模型使用 Microsoft 的 **DirectML** 运行最快。`DirectML.dll` 采用 Microsoft 的许可证，并非开源，因此不包含在安装包中。有显卡时，安装程序会在安装过程中从 nuget.org 的软件包“Microsoft.AI.DirectML” 1.15.4 下载它：只下载该文件本身（约 9 MB），按其校验和（SHA-256）核对，并连同 Microsoft 的许可证文本（`DirectML-LICENSE.txt`）一起放到程序旁边。如果下载失败，安装仍会继续。
+
+没有 DirectML 时，模型使用显卡上的 **WebGPU** 或在处理器上运行。如果缺少 DirectML（“offline”安装程序、没有网络的 MSI），TANGENTA 会在首次使用显卡计算时提供一次下载，并事先说明要下载什么以及从哪里下载。MSI 在 `DIRECTML=1`（默认）时会自行下载 DirectML；`DIRECTML=0` 则不下载。卸载 TANGENTA 时，下载的文件也会被删除。
+
 #### 面向管理员的静默安装 {#setup-silent}
 
 | 任务 | 命令 |
@@ -97,6 +110,7 @@
 | MSI，无提示 | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
 | MSI，指定目标文件夹 | `msiexec /i TANGENTA-0.96-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
 | MSI，不含 AI 模型 | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
+| MSI，不检查新版本且不含 DirectML | `msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
 | MSI，含法语和意大利语模板 | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
 | MSI，生成日志文件 | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
 | 卸载（MSI） | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
@@ -114,10 +128,12 @@
 | `TEMPLATECATS` | 用英文文件夹名称表示的类别，例如 `Flyers,Business-Cards,Calendars`；此外还有 Brochures、Cards、Clubs、Household、Invitations、Labels、Menus、Office、Posters、School、Social-Media 和 Vouchers-and-Certificates | 空或 `All`：全部（更新时为之前的类别） |
 | `PERSPECTIVE` | `Simple`、`Advanced`、`Illustrator` 或 `InDesign`：尚未使用过任何界面模式的每个用户启动 TANGENTA 时所用的界面模式（参见[两种工作方式](21-einfach.md#simple-perspectives)和[面向转换用户](21-einfach.md#perspective-adobe)） | 空：无预设 |
 | `ASKPERSPECTIVE` | `0` 或 `1`：“新建和打开文档时询问界面模式”的默认设置 | 空：询问 |
+| `UPDATECHECK` | `1` 或 `0`：TANGENTA 启动后自动检查新版本（只向 `api.github.com` 发送程序版本号）或不检查；TANGENTA 之后不再询问（见 [新版本](#setup-updatecheck)） | `1`，更新时沿用之前的选择 |
+| `DIRECTML` | `1` 或 `0`：是否从 nuget.org 下载用于显卡的 `DirectML.dll`（见 [DirectML](#setup-directml)）；仅限有显卡时，出错不会中止安装 | `1` |
 | `KEEPSETUP` | 仅限安装程序：`0` 表示不保留安装程序的副本；此时 **更改** 会要求提供安装程序，或将其下载 | `1` |
 | `SETUPURL` | 仅限安装程序：在没有保留副本时，**更改** 从哪个网址（`https://…`）下载安装程序，例如公司网络中自己的服务器 | 此版本在 GitHub 上的发布页面 |
 
-所选的值保存在 `HKLM\Software\TANGENTA` 中（例如 `TemplateLanguages`、`TemplateCategories`、`DefaultPerspective`、`AskPerspective`）。安装程序的日志位于 `C:\Windows\Logs\TANGENTA`。
+所选的值保存在 `HKLM\Software\TANGENTA` 中（例如 `TemplateLanguages`、`TemplateCategories`、`DefaultPerspective`、`AskPerspective`、`UpdateCheck`）。安装程序的日志位于 `C:\Windows\Logs\TANGENTA`。
 
 > **注意：** 如果安装在系统账户下运行（Intune、组策略），则以该账户的语言为准，通常是安装 Windows 时所用的语言。因此请在这种情况下明确指定 `TEMPLATELANG`。从 0.94（模板尚无语言文件夹）更新时，会替换旧的附带模板；IT 部门另外放入的文件会保留。
 

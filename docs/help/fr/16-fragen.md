@@ -38,7 +38,7 @@ Réglez un autre niveau sous **Affichage > Taille de l'interface** (70% à 200%)
 
 ### Comment être informé des nouvelles versions ?
 
-**Aide > Rechercher une nouvelle version …** interroge GitHub sur la dernière version publiée. Si l'option « Rechercher les nouvelles versions au démarrage » est activée sous **Outils > Options > Espace de travail > Général**, TANGENTA effectue cette vérification à chaque démarrage. Seule la liste publique des versions est consultée, sans aucune information vous concernant. **Aide > À propos de TANGENTA …** affiche la version installée.
+**Aide > Rechercher une nouvelle version …** interroge GitHub (`api.github.com`) sur la dernière version publiée. Si l'option « Rechercher les nouvelles versions au démarrage » est activée sous **Outils > Options > Espace de travail > Général**, TANGENTA effectue cette vérification à chaque démarrage. Seule la version du programme est envoyée ; comme pour toute requête, GitHub voit votre adresse IP. Vous choisissez dans le setup si TANGENTA recherche de lui-même ; sans ce choix, TANGENTA pose la question une fois après le premier démarrage (voir [Nouvelles versions](01-erste-schritte.md#setup-updatecheck)). **Aide > À propos de TANGENTA …** affiche la version installée.
 
 ### Comment modifier plus tard les polices, les modèles de documents ou les modèles d'IA ? (Windows)
 

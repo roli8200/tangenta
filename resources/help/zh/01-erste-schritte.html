@@ -77,7 +77,7 @@ a { color: #1f5fae; }
 <li><strong>许可证：</strong> TANGENTA 是依据 GNU General Public License 第 3 版发布的自由软件。您可以出于任何目的使用、分发和修改本程序。勾选 <strong>我已阅读许可条款</strong>，然后单击 <strong>下一步</strong>。您无需接受任何条款：GPL 只规定在什么条件下可以分发和修改 TANGENTA。</li>
 <li><strong>您希望如何安装 TANGENTA？</strong> 选择 <strong>典型安装</strong>（推荐）或 <strong>自定义安装…</strong>。下方显示程序、AI 模型、字体和模板需要多少空间，以及驱动器上还有多少可用空间。</li>
 <li><strong>自定义安装</strong>（仅在选择时出现）：<strong>AI 模型</strong>、<strong>字体</strong> 和 <strong>模板</strong> 选项卡，见下文。</li>
-<li><strong>目标文件夹和选项：</strong> <strong>安装到：</strong>（默认为 <code>C:\Program Files\TANGENTA</code>，<strong>浏览…</strong> 可选择其他文件夹）、<strong>桌面快捷方式</strong>、<strong>用 TANGENTA 打开绘图 (.vek) 和模板 (.vte)</strong> 以及 <strong>保留安装文件以便日后更改</strong>（附有以 MB 为单位的大小，见下文）。</li>
+<li><strong>目标文件夹和选项：</strong> <strong>安装到：</strong>（默认为 <code>C:\Program Files\TANGENTA</code>，<strong>浏览…</strong> 可选择其他文件夹）、<strong>桌面快捷方式</strong>、<strong>用 TANGENTA 打开绘图 (.vek) 和模板 (.vte)</strong>、<strong>保留安装文件以便日后更改</strong>（附有以 MB 为单位的大小，见下文）以及 <strong>自动检查新版本</strong>（默认开启，见 <a href="#setup-updatecheck">新版本</a>）。</li>
 <li><strong>安装：</strong> 一组幻灯片展示 TANGENTA 的功能；您可以用下方的圆点自行翻页。再下方显示当前正在安装的文件（“正在安装：…”“正在安装字体：…”“正在下载：…”）以及带百分比的进度条。<strong>取消</strong> 会撤销所有更改。</li>
 <li><strong>完成：</strong> <strong>启动 TANGENTA</strong> 以您的普通权限启动程序，<strong>观看视频教程</strong> 打开教程。</li>
 </ol>
@@ -106,6 +106,10 @@ a { color: #1f5fae; }
 <td>模板</td>
 <td>采用 Windows 的显示语言：德语、法语或意大利语，其他任何语言则为英语；为所有用户安装到 <code>C:\ProgramData\Tangenta\Vorlagen</code></td>
 </tr>
+<tr>
+<td>用于显卡的 DirectML</td>
+<td>仅限有显卡时：安装程序从 nuget.org 下载 Microsoft 的 <code>DirectML.dll</code>（约 9 MB），见 <a href="#setup-directml">DirectML</a></td>
+</tr>
 </tbody>
 </table>
 <h4 id="setup-custom"><a name="setup-custom"></a>自定义安装：AI 模型、字体、模板</h4>
@@ -121,7 +125,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td><strong>AI 模型</strong></td>
-<td>每个 AI 模型及其 <strong>模型</strong>、<strong>用途</strong>、<strong>许可证</strong> 和 <strong>大小</strong>。这些模型在您的计算机上运行，不会发送任何数据。风格迁移“始终包含”。</td>
+<td>每个 AI 模型及其 <strong>模型</strong>、<strong>用途</strong>、<strong>许可证</strong> 和 <strong>大小</strong>。这些模型在您的计算机上运行，不会发送任何数据。风格迁移“始终包含”。有显卡时，下方还会显示 <strong>使用显卡：下载 Microsoft 的 DirectML</strong>（见 <a href="#setup-directml">DirectML</a>）。</td>
 <td>所有模型</td>
 </tr>
 <tr>
@@ -174,6 +178,12 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>提示：</strong> Windows 提供哪些字体，以后同样可以通过 <strong>更改</strong> 的 <strong>字体</strong> 选项卡更改。程序中的 <strong>工具 &gt; 安装字体…</strong> 会通过 <strong>打开安装程序</strong> 直接转到那里。</p>
 </blockquote>
+<h4 id="setup-updatecheck"><a name="setup-updatecheck"></a>新版本</h4>
+<p>只有在您希望时，TANGENTA 才会自行检查新版本。安装程序在 <strong>目标文件夹和选项</strong> 页面上询问：<strong>自动检查新版本</strong>（默认开启）。开启后，TANGENTA 每次启动后都会向 GitHub（<code>api.github.com</code>）查询是否有更新的版本；只发送程序版本号。以后可在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 常规</strong> 中更改（“启动时检查新版本”）。使用 MSI 时，用 <code>UPDATECHECK=0</code> 或 <code>1</code> 来选择。</p>
+<p>如果没有做出这一选择（便携版、macOS、Linux 或 0.96 之前的安装），TANGENTA 会在首次启动后询问一次：“自动检查新版本？”，可选 <strong>是</strong> 和 <strong>否</strong>。在您回答之前，TANGENTA 不会检查。<strong>帮助 &gt; 检查新版本…</strong> 始终可用。</p>
+<h4 id="setup-directml"><a name="setup-directml"></a>用于显卡的 DirectML</h4>
+<p>在 Windows 上，AI 模型使用 Microsoft 的 <strong>DirectML</strong> 运行最快。<code>DirectML.dll</code> 采用 Microsoft 的许可证，并非开源，因此不包含在安装包中。有显卡时，安装程序会在安装过程中从 nuget.org 的软件包“Microsoft.AI.DirectML” 1.15.4 下载它：只下载该文件本身（约 9 MB），按其校验和（SHA-256）核对，并连同 Microsoft 的许可证文本（<code>DirectML-LICENSE.txt</code>）一起放到程序旁边。如果下载失败，安装仍会继续。</p>
+<p>没有 DirectML 时，模型使用显卡上的 <strong>WebGPU</strong> 或在处理器上运行。如果缺少 DirectML（“offline”安装程序、没有网络的 MSI），TANGENTA 会在首次使用显卡计算时提供一次下载，并事先说明要下载什么以及从哪里下载。MSI 在 <code>DIRECTML=1</code>（默认）时会自行下载 DirectML；<code>DIRECTML=0</code> 则不下载。卸载 TANGENTA 时，下载的文件也会被删除。</p>
 <h4 id="setup-silent"><a name="setup-silent"></a>面向管理员的静默安装</h4>
 <table>
 <thead>
@@ -226,6 +236,10 @@ a { color: #1f5fae; }
 <tr>
 <td>MSI，不含 AI 模型</td>
 <td><code>msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None</code></td>
+</tr>
+<tr>
+<td>MSI，不检查新版本且不含 DirectML</td>
+<td><code>msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0</code></td>
 </tr>
 <tr>
 <td>MSI，含法语和意大利语模板</td>
@@ -297,6 +311,16 @@ a { color: #1f5fae; }
 <td>空：询问</td>
 </tr>
 <tr>
+<td><code>UPDATECHECK</code></td>
+<td><code>1</code> 或 <code>0</code>：TANGENTA 启动后自动检查新版本（只向 <code>api.github.com</code> 发送程序版本号）或不检查；TANGENTA 之后不再询问（见 <a href="#setup-updatecheck">新版本</a>）</td>
+<td><code>1</code>，更新时沿用之前的选择</td>
+</tr>
+<tr>
+<td><code>DIRECTML</code></td>
+<td><code>1</code> 或 <code>0</code>：是否从 nuget.org 下载用于显卡的 <code>DirectML.dll</code>（见 <a href="#setup-directml">DirectML</a>）；仅限有显卡时，出错不会中止安装</td>
+<td><code>1</code></td>
+</tr>
+<tr>
 <td><code>KEEPSETUP</code></td>
 <td>仅限安装程序：<code>0</code> 表示不保留安装程序的副本；此时 <strong>更改</strong> 会要求提供安装程序，或将其下载</td>
 <td><code>1</code></td>
@@ -308,7 +332,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>所选的值保存在 <code>HKLM\Software\TANGENTA</code> 中（例如 <code>TemplateLanguages</code>、<code>TemplateCategories</code>、<code>DefaultPerspective</code>、<code>AskPerspective</code>）。安装程序的日志位于 <code>C:\Windows\Logs\TANGENTA</code>。</p>
+<p>所选的值保存在 <code>HKLM\Software\TANGENTA</code> 中（例如 <code>TemplateLanguages</code>、<code>TemplateCategories</code>、<code>DefaultPerspective</code>、<code>AskPerspective</code>、<code>UpdateCheck</code>）。安装程序的日志位于 <code>C:\Windows\Logs\TANGENTA</code>。</p>
 <blockquote>
 <p><strong>注意：</strong> 如果安装在系统账户下运行（Intune、组策略），则以该账户的语言为准，通常是安装 Windows 时所用的语言。因此请在这种情况下明确指定 <code>TEMPLATELANG</code>。从 0.94（模板尚无语言文件夹）更新时，会替换旧的附带模板；IT 部门另外放入的文件会保留。</p>
 </blockquote>

@@ -187,6 +187,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>列表显示 TANGENTA 在这台计算机上找到的显卡。在 Windows 上通过 <strong>DirectML</strong> 或 <strong>WebGPU</strong> 运行，在 Linux 上通过 <strong>WebGPU</strong>（Vulkan）运行，如果安装了 CUDA 和 cuDNN，也可通过 <strong>CUDA</strong> 运行。在 macOS 上，模型目前在处理器上运行。如果 TANGENTA 找不到合适的显卡，字段下方会注明。</p>
+<p><strong>Windows 上的 DirectML：</strong> Microsoft 的 <code>DirectML.dll</code> 并非开源，因此不包含在安装包中；有显卡时，安装程序会从 nuget.org 下载它（见 <a href="01-erste-schritte.html#setup-directml">用于显卡的 DirectML</a>）。如果缺少它（例如使用“offline”安装程序之后），模型会使用 <strong>WebGPU</strong> 或在处理器上运行。首次在显卡上计算时，TANGENTA 会询问一次“为显卡下载 DirectML？”，并说明版本、来源（nuget.org）、大小、许可证以及文件存放的文件夹。选择 <strong>是</strong>，TANGENTA 只从 Microsoft 的软件包中下载该文件，核对其校验和并立即启用；不需要管理员权限。选择 <strong>否</strong>，TANGENTA 不再询问；如果下载失败，TANGENTA 会在下次启动时再次询问。如果该字段设为 <strong>关闭（仅用处理器）</strong>，TANGENTA 不会询问。</p>
 <p><strong>回退到处理器：</strong> 如果某块显卡的显存不足以运行某个模型，或者显卡运行失败（驱动程序、缺少所需的运算类型），该模型会改在处理器上继续运行。结果完全相同，只是耗时更长。TANGENTA 会针对这个模型和这块显卡记住这一点，并在状态栏中提示一次。如果您在此处重新选择，TANGENTA 会再次尝试使用显卡。</p>
 <p><strong>处理器内置的显卡：</strong> 许多处理器中内置的显卡（例如 Intel UHD Graphics）与系统共享内存，运行速度几乎不比处理器本身快。TANGENTA 只在值得使用的模型上使用它。因此，在 <strong>用 AI 提高分辨率</strong> 中，只有在有独立显卡时才预选 <strong>最佳质量（照片）</strong>，否则预选 <strong>快速</strong>（参见<a href="08-bitmaps.html#dlg-ai-upscale">用 AI 提高分辨率</a>）。</p>
 <h2 id="dlg-mcp"><a name="dlg-mcp"></a>面向外部程序的 MCP 接口</h2>

@@ -37,7 +37,7 @@ El instalador asocia los dibujos `.vek` y las plantillas `.vte` con TANGENTA. El
 1. **Licencia:** TANGENTA es software libre bajo la GNU General Public License, versión 3. Puede usar el programa para cualquier fin, distribuirlo y modificarlo. Marque la casilla **He leído las condiciones de la licencia** y haga clic en **Siguiente**. No tiene que aceptar nada: la GPL solo regula en qué condiciones puede distribuir y modificar TANGENTA.
 2. **¿Cómo desea instalar TANGENTA?** Elija **Instalación típica** (recomendada) o **Instalación personalizada …**. Debajo se indica cuánto espacio necesitan el programa, los modelos de IA, las fuentes y las plantillas, y cuánto queda libre en la unidad.
 3. **Instalación personalizada** (solo si la ha elegido): las pestañas **Modelos IA**, **Fuentes** y **Plantillas**; véase más abajo.
-4. **Carpeta de destino y opciones:** **Instalar en:** (predeterminado `C:\Program Files\TANGENTA`; **Examinar …** elige otra carpeta), **Acceso directo en el escritorio**, **Abrir dibujos (.vek) y plantillas (.vte) con TANGENTA** y **Conservar los archivos de instalación para cambios posteriores** (con el tamaño en MB; véase más abajo).
+4. **Carpeta de destino y opciones:** **Instalar en:** (predeterminado `C:\Program Files\TANGENTA`; **Examinar …** elige otra carpeta), **Acceso directo en el escritorio**, **Abrir dibujos (.vek) y plantillas (.vte) con TANGENTA**, **Conservar los archivos de instalación para cambios posteriores** (con el tamaño en MB; véase más abajo) y **Buscar nuevas versiones automáticamente** (activado de forma predeterminada; véase [Nuevas versiones](#setup-updatecheck)).
 5. **Instalación:** una serie de imágenes muestra lo que puede hacer TANGENTA; con los puntos de debajo puede pasarlas usted mismo. Debajo aparecen el archivo que se está instalando («Instalando: …», «Instalando fuente: …», «Descargando: …») y una barra con el porcentaje. **Cancelar** deshace todos los cambios.
 6. **Fin:** **Iniciar TANGENTA** inicia el programa con sus derechos normales y **Ver los vídeos tutoriales** abre los tutoriales.
 
@@ -49,6 +49,7 @@ El instalador asocia los dibujos `.vek` y las plantillas `.vte` con TANGENTA. El
 | Modelos de IA | todos; el instalador los descarga durante la instalación (el instalador «offline» ya los incluye) y comprueba cada archivo mediante su suma de verificación |
 | Fuentes | las 226 familias, en Windows (`C:\Windows\Fonts`) para todos los programas, por ejemplo también para Word |
 | Plantillas | en el idioma de visualización de Windows: alemán, francés o italiano; con cualquier otro idioma, inglés; para todos los usuarios en `C:\ProgramData\Tangenta\Vorlagen` |
+| DirectML para la tarjeta gráfica | solo con tarjeta gráfica: el instalador descarga `DirectML.dll` de Microsoft (unos 9 MB) desde nuget.org; véase [DirectML](#setup-directml) |
 
 #### Instalación personalizada: modelos, fuentes, plantillas {#setup-custom}
 
@@ -56,7 +57,7 @@ Cada pestaña tiene abajo los botones **Todos**, **Ninguno** y **Recomendados**.
 
 | Pestaña | Contenido | Recomendados |
 |---|---|---|
-| **Modelos IA** | cada modelo de IA con **Modelo**, **Uso**, **Licencia** y **Tamaño**. Los modelos se ejecutan en su equipo sin enviar datos. La transferencia de estilo aparece como «siempre incluido». | todos los modelos |
+| **Modelos IA** | cada modelo de IA con **Modelo**, **Uso**, **Licencia** y **Tamaño**. Los modelos se ejecutan en su equipo sin enviar datos. La transferencia de estilo aparece como «siempre incluido». Con tarjeta gráfica, debajo aparece **Usar la tarjeta gráfica: descargar DirectML de Microsoft** (véase [DirectML](#setup-directml)). | todos los modelos |
 | **Fuentes** | las familias de fuentes por grupos (Sin serifa, Con serifa, Títulos y carteles, Manuscritas y pincel, Técnicas y máquina de escribir, Decorativas, Históricas). Cada nombre aparece en su propia fuente; la información sobre herramientas indica la licencia y los estilos. **Buscar …** encuentra una familia. | unas 30 familias populares de todos los grupos |
 | **Plantillas** | arriba, los **Idiomas** (Deutsch, English, Français, Italiano); debajo, las **Categorías** con número y tamaño | el idioma de Windows, todas las categorías |
 
@@ -82,6 +83,18 @@ Si ya está instalada una versión más reciente, el instalador lo indica y no c
 
 > **Consejo:** Qué fuentes pone Windows a disposición también se cambia más adelante con **Cambiar**, pestaña **Fuentes**. **Herramientas > Instalar fuentes …**, dentro del programa, lleva directamente allí con **Abrir el programa de instalación**.
 
+#### Nuevas versiones {#setup-updatecheck}
+
+TANGENTA solo busca nuevas versiones por sí mismo si usted lo desea. El instalador lo pregunta en la página **Carpeta de destino y opciones**: **Buscar nuevas versiones automáticamente** (activado de forma predeterminada). Si está activado, TANGENTA consulta a GitHub (`api.github.com`) tras cada inicio si hay una versión más reciente; solo se envía la versión del programa. Puede cambiarlo más adelante en **Herramientas > Opciones > Espacio de trabajo > General** («Buscar nuevas versiones al iniciar»). Con el MSI se elige con `UPDATECHECK=0` o `1`.
+
+Sin esta elección (versión portátil, macOS, Linux o una instalación anterior a la 0.96), TANGENTA pregunta una vez tras el primer inicio: «¿Buscar nuevas versiones automáticamente?» con **Sí** y **No**. Hasta que usted responda, TANGENTA no busca. **Ayuda > Buscar nueva versión …** funciona siempre.
+
+#### DirectML para la tarjeta gráfica {#setup-directml}
+
+En Windows, los modelos de IA calculan más rápido con **DirectML** de Microsoft. `DirectML.dll` está sujeto a una licencia de Microsoft y no es de código abierto; por eso no se incluye en el paquete. Con tarjeta gráfica, el instalador lo descarga durante la instalación desde nuget.org, del paquete «Microsoft.AI.DirectML» 1.15.4: solo el archivo en sí (unos 9 MB), comprobado mediante su suma de verificación (SHA-256), y lo coloca junto al programa con el texto de licencia de Microsoft (`DirectML-LICENSE.txt`). Si esto falla, la instalación continúa igualmente.
+
+Sin DirectML, los modelos calculan con **WebGPU** en la tarjeta gráfica o en el procesador. Si falta DirectML (instalador «offline», MSI sin Internet), TANGENTA ofrece una vez descargarlo la primera vez que calcula en la tarjeta gráfica e indica antes qué descarga y de dónde. El MSI descarga DirectML por sí mismo con `DIRECTML=1` (predeterminado); `DIRECTML=0` lo omite. Al desinstalar TANGENTA, el archivo descargado también se elimina.
+
 #### Instalación silenciosa para administradores {#setup-silent}
 
 | Tarea | Comando |
@@ -97,6 +110,7 @@ Si ya está instalada una versión más reciente, el instalador lo indica y no c
 | MSI, sin preguntas | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
 | MSI con carpeta de destino | `msiexec /i TANGENTA-0.96-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
 | MSI sin modelos de IA | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
+| MSI sin búsqueda de nuevas versiones y sin DirectML | `msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
 | MSI con plantillas en francés e italiano | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
 | MSI con archivo de registro | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
 | Desinstalar el MSI | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
@@ -114,10 +128,12 @@ Otros modificadores del instalador: `/lang 1033` elige el idioma del instalador 
 | `TEMPLATECATS` | categorías con sus nombres de carpeta en inglés, por ejemplo `Flyers,Business-Cards,Calendars`; además existen Brochures, Cards, Clubs, Household, Invitations, Labels, Menus, Office, Posters, School, Social-Media y Vouchers-and-Certificates | vacío o `All`: todas (en una actualización, las anteriores) |
 | `PERSPECTIVE` | `Simple`, `Advanced`, `Illustrator` o `InDesign`: perspectiva con la que se inicia TANGENTA para cada usuario que todavía no haya usado ninguna (véase [Dos formas de trabajar](21-einfach.md#simple-perspectives) y [Para quienes cambian](21-einfach.md#perspective-adobe)) | vacío: sin valor predeterminado |
 | `ASKPERSPECTIVE` | `0` o `1`: valor predeterminado de «Preguntar por la perspectiva al crear y abrir» | vacío: preguntar |
+| `UPDATECHECK` | `1` o `0`: TANGENTA busca o no automáticamente nuevas versiones tras el inicio (solo la versión del programa va a `api.github.com`); TANGENTA ya no pregunta (véase [Nuevas versiones](#setup-updatecheck)) | `1`; en una actualización, la elección anterior |
+| `DIRECTML` | `1` o `0`: descargar o no `DirectML.dll` para la tarjeta gráfica desde nuget.org (véase [DirectML](#setup-directml)); solo con tarjeta gráfica, un error no interrumpe la instalación | `1` |
 | `KEEPSETUP` | solo el instalador: `0` no guarda ninguna copia del instalador; **Cambiar** pide entonces el instalador o lo descarga | `1` |
 | `SETUPURL` | solo el instalador: dirección web (`https://…`) desde la que **Cambiar** descarga el instalador si no hay ninguna copia guardada, por ejemplo un servidor propio de la red de la empresa | la publicación de esta versión en GitHub |
 
-Los valores elegidos se guardan en `HKLM\Software\TANGENTA` (por ejemplo, `TemplateLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`). El registro del instalador está en `C:\Windows\Logs\TANGENTA`.
+Los valores elegidos se guardan en `HKLM\Software\TANGENTA` (por ejemplo, `TemplateLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`, `UpdateCheck`). El registro del instalador está en `C:\Windows\Logs\TANGENTA`.
 
 > **Atención:** Si la instalación se ejecuta con la cuenta del sistema (Intune, directiva de grupo), se aplica el idioma de esa cuenta, normalmente el idioma con el que se instaló Windows. En ese caso, indique `TEMPLATELANG` de forma explícita. Una actualización desde la 0.94 (plantillas todavía sin carpetas de idioma) sustituye las plantillas incluidas antiguas; los archivos añadidos por el departamento de TI se conservan.
 
