@@ -137,7 +137,7 @@ jobs:
       - name: Tests (tst_core, ohne Bildschirm)
         run: |
           $env:PATH = "$env:VEK_QT_ROOT\Tools\mingw1310_64\bin;$env:VEK_QT_ROOT\$env:QT_VERSION\mingw_64\bin;$env:PATH"
-          $env:QT_QPA_PLATFORM = 'offscreen'; $env:QT_QPA_FONTDIR = 'C:\Windows\Fonts'
+          $env:QT_QPA_PLATFORM = 'offscreen'; $env:QT_QPA_FONTDIR = 'C:\Windows\Fonts'; $env:VEK_NO_TIMING = '1'
           $out = Join-Path $env:VEK_BUILD 'tst_core.txt'
           $p = Start-Process -FilePath (Join-Path $env:VEK_BUILD 'tst_core.exe') -ArgumentList '-o', "$out,txt" -WorkingDirectory $env:VEK_BUILD -NoNewWindow -Wait -PassThru
           if (Test-Path $out) { Select-String -Path $out -Pattern '^(FAIL!|XPASS|QFATAL)|^Totals|failure location' -Context 0,2 | ForEach-Object { $_.ToString() } }
@@ -147,7 +147,7 @@ jobs:
         continue-on-error: true
         run: |
           $env:PATH = "$env:VEK_QT_ROOT\Tools\mingw1310_64\bin;$env:VEK_QT_ROOT\$env:QT_VERSION\mingw_64\bin;$env:PATH"
-          $env:QT_QPA_PLATFORM = 'offscreen'; $env:QT_QPA_FONTDIR = 'C:\Windows\Fonts'
+          $env:QT_QPA_PLATFORM = 'offscreen'; $env:QT_QPA_FONTDIR = 'C:\Windows\Fonts'; $env:VEK_NO_TIMING = '1'
           $names = if ('${{ inputs.tests }}' -eq 'all') { @('tst_setup','tst_render','tst_tools','tst_release') } else { @('tst_setup') }
           $failed = 0
           foreach ($n in $names) {
