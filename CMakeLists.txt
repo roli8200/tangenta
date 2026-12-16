@@ -427,6 +427,8 @@ if(VEK_BUILD_APP)
         src/app/AiExpandDialog.cpp
         src/app/AiImageJob.cpp
         src/app/AiArtDialog.cpp
+        src/app/AiGenerate.cpp
+        src/app/AiGenerateDialog.cpp
         src/app/TocDialog.cpp
         src/app/CrossRefDialog.cpp
         src/app/StyleDialog.cpp

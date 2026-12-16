@@ -2,6 +2,7 @@
 // und nur dem Nötigsten je Auswahl. «Fortgeschritten» bleibt unverändert (PropertyBar.cpp).
 #include "PropertyBar.h"
 
+#include "AiGenerate.h"
 #include "Canvas.h"
 #include "ChartObject.h"
 #include "MockupObject.h"
@@ -711,6 +712,12 @@ void PropertyBar::buildCompactShape(bool line, bool rectangle)
         // Linien: Farbe der Linie und Stärke
         addCompactColorButton(tr("Farbe"), tr("Farbe der Linie"), true, false);
     } else {
+        // Leerer Fotorahmen: zuerst «KI-Bild …» (Bild mit KI erzeugen im Seitenverhältnis des Rahmens, AiGenerate.h)
+        QToolButton* aiImage = addCompactButton(QStringLiteral("bitmap-ai"), tr("KI-Bild …"),
+                                                tr("Bild mit KI erzeugen: die KI malt ein Bild im Seitenverhältnis dieses Rahmens"),
+                                                [this] { aigen::trigger(this); });
+        aiImage->setObjectName(QStringLiteral("compactAiImage"));
+        m_refreshers.append([this, aiImage] { aiImage->setVisible(aigen::emptyPhotoFrame(m_editor) != InvalidNodeId); });
         QToolButton* fill = addCompactColorButton(tr("Füllung"), tr("Füllfarbe"), false, false);
         // Mehrfarbige Grafiken und Gruppen: «Farben ändern» (die Hauptfarben einzeln) statt einer Füllfarbe für alles
         QToolButton* colors = simple::graphics::colorsButton(m_editor, m_host, [this] { refresh(); });

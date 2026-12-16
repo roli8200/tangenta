@@ -100,6 +100,7 @@
 #include "SpellDialog.h"
 #include "AiArtDialog.h"
 #include "AiExpandDialog.h"
+#include "AiGenerate.h"
 #include "UpscaleDialog.h"
 #include "AiImageDialog.h"
 #include "MenuIcons.h"
@@ -1929,6 +1930,16 @@ void MainWindow::createMenusAndToolbars()
     bitmaps->setObjectName(QStringLiteral("menu-bitmaps"));
     // Bildersuche auch hier, wo man Bilder bearbeitet (zusätzlich zu Datei)
     bitmaps->addAction(imageSearch);
+    // Bild aus einer Beschreibung (ROKA 16.12.2026, AiGenerate.h); «Einfach» löst den Befehl über seinen Namen aus,
+    // wahlweise mit einer Beschreibung in der Eigenschaft «description»
+    QAction* generateImage = bitmaps->addAction(icon(QStringLiteral("bitmap-ai")), tr("Bild mit KI e&rzeugen …"));
+    generateImage->setObjectName(QLatin1String(aigen::kActionName));
+    generateImage->setStatusTip(tr("Ein Bild nach Ihrer Beschreibung von einer KI malen lassen, im Seitenverhältnis von Rahmen, Bild oder Seite"));
+    connect(generateImage, &QAction::triggered, this, [this, generateImage] {
+        const QString description = generateImage->property("description").toString();
+        generateImage->setProperty("description", QVariant());
+        aigen::run(*this, description);
+    });
     bitmaps->addSeparator();
     addBitmapEffectAction(bitmaps, QStringLiteral("adjust.auto"));
     m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-ai")), tr("Bild mit &KI optimieren …"), this, [this] {
@@ -6373,6 +6384,7 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("vek::AiArtDialog"), QStringLiteral("dlg-ai-art")},
         {QStringLiteral("vek::AiExpandDialog"), QStringLiteral("dlg-ai-expand")},
         {QStringLiteral("vek::AiImageDialog"), QStringLiteral("dlg-ai-image")},
+        {QStringLiteral("vek::AiGenerateDialog"), QStringLiteral("dlg-ai-generate")},
         {QStringLiteral("vek::UpscaleDialog"), QStringLiteral("dlg-ai-upscale")},
         {QStringLiteral("vek::AiProgressWindow"), QStringLiteral("ai-progress")},
         {QStringLiteral("vek::OptionsDialog"), QStringLiteral("dlg-options")},

@@ -521,6 +521,10 @@
      "title": "Mittellinienvektorisierung"
     },
     {
+     "id": "dlg-ai-generate",
+     "title": "Bild mit KI erzeugen"
+    },
+    {
      "id": "dlg-ai-image",
      "title": "Bild mit KI optimieren"
     },
@@ -1401,6 +1405,9 @@
   "register-farben": "08-bitmaps",
   "ergebnis": "08-bitmaps",
   "trace-centerline": "08-bitmaps",
+  "dlg-ai-generate": "08-bitmaps",
+  "f-r-den-druck-aufl-sung-erh-hen": "08-bitmaps",
+  "ki-zugang-daten-und-kosten": "08-bitmaps",
   "dlg-ai-image": "08-bitmaps",
   "warum-das-feld-ki-zugang-grau-ist": "08-bitmaps",
   "ki-bearbeitet-das-bild": "08-bitmaps",
@@ -1771,6 +1778,7 @@
   "simple-elemente-strokes": "21-einfach",
   "simple-elemente-graphics": "21-einfach",
   "simple-graphics-colors": "21-einfach",
+  "simple-elemente-ai": "21-einfach",
   "simple-elemente-icons": "21-einfach",
   "simple-elemente-stickers": "21-einfach",
   "simple-elemente-frames": "21-einfach",

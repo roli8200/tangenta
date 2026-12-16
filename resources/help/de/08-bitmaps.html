@@ -21,6 +21,7 @@ a { color: #1f5fae; }
 <li><strong>Datei &gt; Importieren …</strong> (<code>Strg+I</code>) setzt ein oder mehrere Bilder in das aktuelle Dokument.</li>
 <li><strong>Datei &gt; Öffnen …</strong> (<code>Strg+O</code>) öffnet ein Bild als neues Dokument (Seitengrösse A4).</li>
 <li><strong>Datei &gt; Bildersuche …</strong> oder <strong>Bitmaps &gt; Bildersuche …</strong> sucht freie Fotos und Symbole im Internet, siehe <a href="10-bildersuche.html#dlg-image-search">Bildersuche</a>.</li>
+<li><strong>Bitmaps &gt; Bild mit KI erzeugen …</strong> lässt ein Bild nach Ihrer Beschreibung von einer KI malen, siehe <a href="#dlg-ai-generate">Bild mit KI erzeugen</a>.</li>
 </ul>
 <p>TANGENTA liest alle Bildformate, die Qt kennt (PNG, JPEG, TIFF auch mit 16 Bit, WebP, GIF, BMP …), dazu PSD und PCX.</p>
 <h3 id="kamera-rohdaten"><a name="kamera-rohdaten"></a>Kamera-Rohdaten</h3>
@@ -454,6 +455,78 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Die Vorschau zeigt das Bild blass mit den gefundenen Linien in Rot. Das Ergebnis liegt über dem Bild; Kreuzungen teilen die Linien in einzelne Teilpfade.</p>
+<h2 id="dlg-ai-generate"><a name="dlg-ai-generate"></a>Bild mit KI erzeugen</h2>
+<p><strong>Bitmaps &gt; Bild mit KI erzeugen …</strong> lässt ein Bild nach Ihrer Beschreibung von einem Bildmodell malen: ein Foto, eine Illustration, ein Aquarell. Das hilft dort, wo die <a href="10-bildersuche.html#dlg-image-search">Bildersuche</a> kein passendes freies Foto findet. In «Einfach» öffnen denselben Dialog das Register <strong>Elemente</strong>, das Register <strong>KI</strong> und <strong>KI-Bild …</strong> in der Kontextleiste eines leeren Fotorahmens, siehe <a href="21-einfach.html#simple-elemente-ai">Bild mit KI erzeugen in «Einfach»</a>.</p>
+<ol>
+<li>Beschreiben Sie unter <strong>Was soll das Bild zeigen?</strong> das Motiv in eigenen Worten, zum Beispiel «Sonnenblumenfeld im Abendlicht, im Hintergrund Berge». Deutsch genügt. <code>Eingabe</code> erzeugt die Bilder, <code>Umschalt+Eingabe</code> beginnt eine neue Zeile.</li>
+<li>Wählen Sie den <strong>Stil</strong>: <strong>Foto</strong>, <strong>Illustration</strong>, <strong>Aquarell</strong>, <strong>Flach</strong> (einfache Formen in klaren Farben, ohne Verläufe), <strong>3D</strong>, <strong>Zeichnung</strong>, <strong>Ölgemälde</strong> oder <strong>Comic</strong>.</li>
+<li>Prüfen Sie das <strong>Seitenverhältnis:</strong> (siehe unten) und wählen Sie unter <strong>Varianten:</strong>, wie viele Bilder die KI malt: 2, 3 oder 4.</li>
+<li>Klicken Sie <strong>Bilder erzeugen</strong>. Das <a href="09-ki.html#ai-progress">Fortschrittsfenster</a> zeigt, was geschieht; dort lässt sich die Anfrage abbrechen. Die KI braucht meist eine halbe bis zwei Minuten.</li>
+<li>Klicken Sie unter <strong>Varianten</strong> das beste Bild an. <strong>Weitere Varianten erzeugen</strong> fragt die KI noch einmal; die bisherigen Varianten bleiben stehen.</li>
+<li>Setzen Sie die Variante mit einem der Knöpfe unten ein. Ein Doppelklick auf eine Variante wirkt wie der fett gedruckte Knopf.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Seitenverhältnis</th>
+<th>Vorgewählt, wenn …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wie der Rahmen</strong></td>
+<td>ein Fotorahmen ausgewählt ist</td>
+</tr>
+<tr>
+<td><strong>Wie das Bild</strong></td>
+<td>ein Bild ausgewählt ist</td>
+</tr>
+<tr>
+<td><strong>Wie die Seite</strong>, zum Beispiel «(A4 Hochformat)»</td>
+<td>nichts davon ausgewählt ist</td>
+</tr>
+<tr>
+<td><strong>Quadratisch (1:1)</strong>, <strong>Querformat (3:2)</strong>, <strong>Hochformat (2:3)</strong>, <strong>Breitbild (16:9)</strong></td>
+<td>zur freien Wahl</td>
+</tr>
+</tbody>
+</table>
+<p>OpenAI malt Bilder mit 1024 × 1024, 1536 × 1024 oder 1024 × 1536 Pixeln; TANGENTA bestellt das nächstliegende Format und schneidet es mittig auf das gewählte Seitenverhältnis zu. Google Gemini bekommt das Seitenverhältnis mit.</p>
+<table>
+<thead>
+<tr>
+<th>Knopf</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Einfügen</strong> bzw. <strong>Als neues Bild einfügen</strong></td>
+<td>Die Variante kommt als neues Bild mitten auf die Seite: im Seitenverhältnis der Seite so gross wie die Seite, sonst höchstens 60 % der Seite.</td>
+</tr>
+<tr>
+<td><strong>In den Rahmen setzen</strong> (ein Fotorahmen ist ausgewählt)</td>
+<td>Die Variante füllt den Rahmen. Ein Doppelklick auf den Rahmen wählt das Bild darin, zum Verschieben.</td>
+</tr>
+<tr>
+<td><strong>Bild ersetzen</strong> (ein Bild ist ausgewählt)</td>
+<td>Die Variante ersetzt die Pixel des Bildes. Lage, Grösse, Rahmen und Effekte bleiben; ein anderes Seitenverhältnis schneidet TANGENTA mittig zu.</td>
+</tr>
+</tbody>
+</table>
+<p>Das Einsetzen ist ein Rückgängig-Schritt. Der Name des Bildes (Register <strong>Ebenen</strong> oder Objekt-Manager) nennt die Herkunft, zum Beispiel «KI-Bild (OpenAI, gpt-image-2): Sonnenblumenfeld im Abendlicht». Ihre Beschreibung wird zum <a href="04-objekte.html#dlg-alt-text">Alternativtext</a> des Bildes.</p>
+<h3 id="f-r-den-druck-aufl-sung-erh-hen"><a name="f-r-den-druck-aufl-sung-erh-hen"></a>Für den Druck: Auflösung erhöhen</h3>
+<p>Ein Bild der KI hat höchstens rund 1500 Pixel. Auf einem A4-Blatt sind das etwa 125 dpi; für den Druck braucht es rund 300 dpi. Auf Papierformaten zeigt der Dialog darum unter dem Knopf, wie viele dpi das Bild in der gewählten Grösse hat, und bietet <strong>Danach die Auflösung für den Druck erhöhen</strong> an (eingeschaltet, TANGENTA merkt sich die Wahl). Ist der Haken gesetzt und das Bild unter 300 dpi, öffnet sich nach dem Einsetzen <a href="#dlg-ai-upscale">Auflösung mit KI erhöhen</a> mit dem neuen Bild. Das Hochrechnen läuft auf Ihrem Rechner und kostet nichts. Bei Bildschirmformaten in Pixeln (Instagram, Präsentation) fehlt das Angebot, dort genügt das Bild der KI.</p>
+<h3 id="ki-zugang-daten-und-kosten"><a name="ki-zugang-daten-und-kosten"></a>KI-Zugang, Daten und Kosten</h3>
+<ul>
+<li>Der Dialog braucht einen <a href="09-ki.html#dlg-ai-accounts">KI-Zugang</a> zu <strong>OpenAI</strong> oder <strong>Google Gemini</strong> mit API-Schlüssel, wie <a href="#dlg-ai-image">Bild mit KI optimieren</a>. Unter <strong>KI-Zugang:</strong> wählen Sie Zugang, Bildmodell und bei OpenAI die Qualität (<strong>Hoch</strong>, <strong>Mittel</strong> als Vorgabe, <strong>Niedrig</strong>). Ohne passenden Zugang zeigt der Dialog einen Hinweis mit <strong>KI einrichten …</strong>.</li>
+<li>Über dem Knopf <strong>Bilder erzeugen</strong> steht, wohin die Beschreibung geht: Ihre Beschreibung (mit dem Stil, englisch ergänzt) wird an den gewählten Anbieter geschickt und dort verarbeitet. Bilder aus Ihrem Dokument schickt TANGENTA dabei keine.</li>
+<li>Abgerechnet wird beim Anbieter nach Verbrauch, nicht von TANGENTA. Jede Variante ist ein eigenes Bild: 4 Varianten kosten etwa doppelt so viel wie 2. OpenAI malt alle Varianten in einer Anfrage, Gemini nacheinander.</li>
+<li>Die KI setzt keine Schrift ins Bild, ausser die Beschreibung verlangt es. Titel und Texte setzen Sie besser als Text in TANGENTA darüber: Sie bleiben scharf und änderbar.</li>
+</ul>
+<blockquote>
+<p><strong>Achtung:</strong> Prüfen Sie Bilder der KI vor dem Druck genau, besonders Hände, Gesichter und Schrift. Für Bilder der KI gelten die Nutzungsbedingungen des Anbieters.</p>
+</blockquote>
 <h2 id="dlg-ai-image"><a name="dlg-ai-image"></a>Bild mit KI optimieren</h2>
 <p><strong>Bitmaps &gt; Bild mit KI optimieren …</strong> verbessert ein ausgewähltes Foto mit einem KI-Dienst. Unter <strong>Verfahren</strong> wählen Sie zwischen zwei Arten:</p>
 <ul>

@@ -112,7 +112,8 @@ public:
 
     // Was geht gerade? reason: warum nicht (für Tooltips), leer wenn es geht
     // Upscale: Bitmaps › Auflösung mit KI erhöhen (QAction «bitmapUpscale», kommt aus einem anderen Zweig)
-    enum class Need { Image, AiImage, AiText, Document, Upscale };
+    // AiGenerate: Zugang mit Bildmodell und ein Dokument, kein Bild nötig («Bild mit KI erzeugen», AiGenerate.h)
+    enum class Need { Image, AiImage, AiText, Document, Upscale, AiGenerate };
     bool available(Need need, QString* reason = nullptr) const;
 
     // --- Einstiege (Kontextleiste, Register KI) ---

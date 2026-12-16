@@ -49,6 +49,8 @@
 #include "Icons.h"
 #include "ImageObject.h"
 #include "AiArtDialog.h"
+#include "AiGenerate.h"
+#include "AiGenerateDialog.h"
 #include "AiExpandDialog.h"
 #include "ImageAdjust.h"
 #include "DocumentIO.h"
@@ -25838,7 +25840,7 @@ private slots:
         QCOMPARE(bar->ids(), QStringList({QStringLiteral("enhance"), QStringLiteral("expand"), QStringLiteral("cutout"), QStringLiteral("effects"),
                                           QStringLiteral("crop"), QStringLiteral("straighten"), QStringLiteral("trace"), QStringLiteral("upscale"),
                                           QStringLiteral("more")}));
-        QCOMPARE(panel->ids(), QStringList({QStringLiteral("draw"), QStringLiteral("enhance"), QStringLiteral("expand"), QStringLiteral("upscale"),
+        QCOMPARE(panel->ids(), QStringList({QStringLiteral("generate"), QStringLiteral("draw"), QStringLiteral("enhance"), QStringLiteral("expand"), QStringLiteral("upscale"),
                                             QStringLiteral("cutout"), QStringLiteral("art"), QStringLiteral("translate"), QStringLiteral("assistant")}));
         auto barEnabled = [bar](bool on) {
             for (const QString& id : bar->ids())
@@ -36528,6 +36530,638 @@ private slots:
         QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
         QCOMPARE(t->displayText(0, 0), QStringLiteral("1’234.50"));
         QCOMPARE(t->value(2, 0).number, 2.5);
+    }
+
+    // --- Bild mit KI erzeugen (Teil E, ROKA 16.12.2026) ---------------------------------------------------------------
+private:
+    // OpenAI images/generations und Gemini generateContent zum Schein (127.0.0.1, nie ein bezahlter Dienst): OpenAI
+    // liefert n Bilder in der verlangten Grösse (je Bild eine eigene Farbe), Gemini ein Bild 1024 × 1024 je Anfrage
+    static void fakeGenerateServer(QTcpServer& fake, QList<QByteArray>& requests, QStringList& paths)
+    {
+        QObject::connect(&fake, &QTcpServer::newConnection, &fake, [&fake, &requests, &paths] {
+            QTcpSocket* socket = fake.nextPendingConnection();
+            auto buffer = std::make_shared<QByteArray>();
+            QObject::connect(socket, &QTcpSocket::readyRead, socket, [&requests, &paths, socket, buffer] {
+                *buffer += socket->readAll();
+                const qsizetype head = buffer->indexOf("\r\n\r\n");
+                if (head < 0)
+                    return;
+                const QByteArray headers = buffer->left(head);
+                const QByteArray lower = headers.toLower();
+                const qsizetype at = lower.indexOf("content-length:");
+                const int length = at < 0 ? 0 : lower.mid(at + 15, lower.indexOf('\r', at) - at - 15).trimmed().toInt();
+                if (buffer->size() < head + 4 + length)
+                    return;
+                const QByteArray body = buffer->mid(head + 4, length);
+                const QByteArray path = headers.left(headers.indexOf('\r')).split(' ').value(1);
+                buffer->clear();
+                const int index = int(requests.size());
+                requests << body;
+                paths << QString::fromLatin1(path);
+                auto png = [](const QSize& size, const QColor& c) {
+                    QImage img(size, QImage::Format_RGB32);
+                    img.fill(c);
+                    QByteArray bytes;
+                    QBuffer out(&bytes);
+                    out.open(QIODevice::WriteOnly);
+                    img.save(&out, "PNG");
+                    return bytes.toBase64();
+                };
+                const QJsonObject json = QJsonDocument::fromJson(body).object();
+                QByteArray answer;
+                QByteArray type = "application/json";
+                if (path.contains(":generateContent")) {
+                    answer = QByteArray("{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"Bitte sehr.\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"")
+                             + png(QSize(1024, 1024), QColor::fromHsv((index * 70) % 360, 180, 220)) + "\"}}]}}]}";
+                } else {
+                    const QStringList wh = json.value(QStringLiteral("size")).toString().split(QLatin1Char('x'));
+                    const QSize size(wh.value(0).toInt(), wh.value(1).toInt());
+                    const int n = json.value(QStringLiteral("n")).toInt(1);
+                    if (json.value(QStringLiteral("stream")).toBool()) {
+                        type = "text/event-stream";
+                        answer = "event: image_generation.completed\ndata: {\"type\":\"image_generation.completed\",\"b64_json\":\""
+                                 + png(size, QColor(200, 80, 60)) + "\",\"usage\":{\"input_tokens\":50,\"output_tokens\":4000}}\n\n";
+                    } else {
+                        QByteArray data;
+                        for (int i = 0; i < n; ++i)
+                            data += (i ? QByteArray(",") : QByteArray()) + "{\"b64_json\":\"" + png(size, QColor::fromHsv(i * 80, 180, 220)) + "\"}";
+                        answer = "{\"data\":[" + data + "],\"usage\":{\"input_tokens\":60,\"output_tokens\":" + QByteArray::number(4000 * n) + "}}";
+                    }
+                }
+                socket->write("HTTP/1.1 200 OK\r\nContent-Type: " + type + "\r\nContent-Length: " + QByteArray::number(answer.size())
+                              + "\r\nConnection: close\r\n\r\n" + answer);
+                socket->disconnectFromHost();
+            });
+        });
+    }
+    static ai::Account aiGenAccount(const QString& kind, quint16 port)
+    {
+        const QString base = kind == QLatin1String("gemini") ? QStringLiteral("http://127.0.0.1:%1/v1beta").arg(port)
+                                                             : QStringLiteral("http://127.0.0.1:%1/v1").arg(port);
+        return ai::Account{QStringLiteral("gen-") + kind, kind, QString(), base, QStringLiteral("sk-test"), QString()};
+    }
+    // Bildschirmfotos (VEK_SCREENSHOT_DIR): hell und dunkel
+    static void aiGenShot(QWidget* w, const QString& name)
+    {
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty() && w)
+            w->grab().save(dir + QStringLiteral("/ki-erzeugen-") + name + (theme::isDark() ? QStringLiteral("-dunkel") : QStringLiteral("-hell"))
+                           + QStringLiteral(".png"));
+    }
+    static void aiGenShots(QWidget* w, const QString& name)
+    {
+        if (qEnvironmentVariableIsEmpty("VEK_SCREENSHOT_DIR"))
+            return;
+        QTest::qWait(40);
+        aiGenShot(w, name);
+        theme::apply(theme::Scheme::Dark);
+        QTest::qWait(80);
+        aiGenShot(w, name);
+        theme::apply(theme::Scheme::Light);
+        QTest::qWait(40);
+    }
+    static void aiGenReset()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QSettings().remove(QStringLiteral("aiGenerate"));
+        QSettings().remove(QStringLiteral("aiOptimize"));
+    }
+    // Dialog «Bild mit KI erzeugen» öffnen (über den Befehl des Hauptfensters), act prüft und schliesst ihn
+    static bool aiGenOpen(QWidget* window, const std::function<void()>& open, const std::function<bool(AiGenerateDialog*)>& act)
+    {
+        bool failed = false, seen = false;
+        pollUntil(window, [&] {
+            auto* dialog = visibleWindow<AiGenerateDialog>();
+            if (!dialog)
+                return false;
+            seen = true;
+            return act(dialog);
+        }, &failed, 30000);
+        open();
+        return seen && !failed;
+    }
+
+private slots:
+    // Reine Bausteine: Stile, Formate der Anbieter, Zuschnitt, Auftrag, Herkunft, Grösse beim Einfügen
+    void aiGenerateHelpers()
+    {
+        QStringList keys, names;
+        for (const aigen::Style& s : aigen::styles()) {
+            keys << s.key;
+            names << aigen::styleName(s);
+        }
+        for (const char* k : {"photo", "illustration", "watercolor", "flat", "3d"})
+            QVERIFY2(keys.contains(QString::fromLatin1(k)), k);
+        QCOMPARE(names.mid(0, 5), (QStringList{QStringLiteral("Foto"), QStringLiteral("Illustration"), QStringLiteral("Aquarell"),
+                                               QStringLiteral("Flach"), QStringLiteral("3D")}));
+        QCOMPARE(aigen::openAiSize(1.0), QSize(1024, 1024));
+        QCOMPARE(aigen::openAiSize(1.5), QSize(1536, 1024));
+        QCOMPARE(aigen::openAiSize(16.0 / 9.0), QSize(1536, 1024));
+        QCOMPARE(aigen::openAiSize(210.0 / 297.0), QSize(1024, 1536));
+        QCOMPARE(aigen::geminiAspect(1.0), QStringLiteral("1:1"));
+        QCOMPARE(aigen::geminiAspect(16.0 / 9.0), QStringLiteral("16:9"));
+        QCOMPARE(aigen::geminiAspect(0.8), QStringLiteral("4:5"));
+        QCOMPARE(aigen::geminiAspect(2.4), QStringLiteral("21:9"));
+        QCOMPARE(aigen::cropSize(QSize(1536, 1024), 16.0 / 9.0), QSize(1536, 864));
+        QCOMPARE(aigen::cropSize(QSize(1024, 1536), 210.0 / 297.0), QSize(1024, 1448));
+        QCOMPARE(aigen::cropSize(QSize(1024, 1024), 1.0), QSize(1024, 1024));
+        // Zuschnitt mittig: links und rechts je ein roter Streifen fällt weg
+        QImage wide(300, 100, QImage::Format_RGB32);
+        wide.fill(Qt::red);
+        QPainter(&wide).fillRect(QRect(100, 0, 100, 100), Qt::blue);
+        const QImage square = aigen::cropToRatio(wide, 1.0);
+        QCOMPARE(square.size(), QSize(100, 100));
+        QCOMPARE(QColor(square.pixel(0, 50)), QColor(Qt::blue));
+        QCOMPARE(QColor(square.pixel(99, 50)), QColor(Qt::blue));
+        QCOMPARE(aigen::ratioText(1.5), QStringLiteral("3:2"));
+        QCOMPARE(aigen::ratioText(210.0 / 297.0), QStringLiteral("A-Format hoch"));
+        QCOMPARE(aigen::ratioText(1.0), QStringLiteral("1:1"));
+        // Auftrag: Beschreibung wörtlich, Stil, Format, ohne Schrift
+        const QString p = aigen::prompt(QStringLiteral("Sonnenblumenfeld im Abendlicht"), QStringLiteral("watercolor"), 1.5);
+        QVERIFY(p.contains(QStringLiteral("Sonnenblumenfeld im Abendlicht")));
+        QVERIFY(p.contains(QStringLiteral("watercolour")));
+        QVERIFY(p.contains(QStringLiteral("landscape")));
+        QVERIFY(p.contains(QStringLiteral("Do not add any text")));
+        QVERIFY(aigen::prompt(QStringLiteral("Katze"), QStringLiteral("photo"), 0.7).contains(QStringLiteral("portrait")));
+        QVERIFY(aigen::prompt(QStringLiteral("Katze"), QStringLiteral("3d"), 1.0).contains(QStringLiteral("square")));
+        // Herkunft im Objektnamen, lange Beschreibung an der Wortgrenze gekürzt
+        QCOMPARE(aigen::objectName(QStringLiteral("Bergsee"), QStringLiteral("OpenAI"), QStringLiteral("gpt-image-2")),
+                 QStringLiteral("KI-Bild (OpenAI, gpt-image-2): Bergsee"));
+        const QString longName = aigen::objectName(QStringLiteral("Ein sehr langer Satz über einen Bergsee mit Alpenpanorama im goldenen Herbst bei Sonnenaufgang"),
+                                                   QStringLiteral("Google Gemini"), QStringLiteral("gemini-2.5-flash-image"));
+        QVERIFY2(longName.endsWith(QStringLiteral(" …")) && longName.size() < 120, qPrintable(longName));
+        // Grösse beim Einfügen: Seitenformat füllt die Seite, sonst höchstens 60 %
+        const QSizeF a4(210, 297);
+        QCOMPARE(aigen::insertSize(a4, 210.0 / 297.0, true), a4);
+        QCOMPARE(aigen::insertSize(a4, 1.0, false), QSizeF(126, 126));
+        const QSizeF wideSize = aigen::insertSize(a4, 16.0 / 9.0, false);
+        QVERIFY(std::abs(wideSize.width() - 126) < 1e-9 && std::abs(wideSize.height() - 126 * 9.0 / 16.0) < 1e-9);
+        QVERIFY(std::abs(aigen::dpiFor(QSize(1024, 1448), a4) - 1024 / (210 / 25.4)) < 1e-9);
+    }
+
+    // Anfragen beim Erzeugen: OpenAI images/generations (n, Grösse, Qualität, Zwischenbilder nur bei einem Bild), Gemini
+    // nur Text mit dem Seitenverhältnis
+    void aiGenerateRequestBodies()
+    {
+        AiImageJob::Request r;
+        r.prompt = QStringLiteral("Bergsee");
+        r.count = 3;
+        r.size = QSize(1536, 1024);
+        r.quality = QStringLiteral("medium");
+        r.aspect = QStringLiteral("16:9");
+        QJsonObject o = QJsonDocument::fromJson(AiImageJob::openAiGenerateBody(r, QStringLiteral("gpt-image-2"), false)).object();
+        QCOMPARE(o.value(QStringLiteral("model")).toString(), QStringLiteral("gpt-image-2"));
+        QCOMPARE(o.value(QStringLiteral("prompt")).toString(), QStringLiteral("Bergsee"));
+        QCOMPARE(o.value(QStringLiteral("n")).toInt(), 3);
+        QCOMPARE(o.value(QStringLiteral("size")).toString(), QStringLiteral("1536x1024"));
+        QCOMPARE(o.value(QStringLiteral("quality")).toString(), QStringLiteral("medium"));
+        QCOMPARE(o.value(QStringLiteral("output_format")).toString(), QStringLiteral("png"));
+        QVERIFY(!o.contains(QStringLiteral("stream")));
+        r.count = 1;
+        r.quality.clear();
+        o = QJsonDocument::fromJson(AiImageJob::openAiGenerateBody(r, QStringLiteral("gpt-image-1.5"), true)).object();
+        QVERIFY(o.value(QStringLiteral("stream")).toBool());
+        QCOMPARE(o.value(QStringLiteral("partial_images")).toInt(), 1);
+        QVERIFY(!o.contains(QStringLiteral("quality")));
+        const QJsonObject g = QJsonDocument::fromJson(AiImageJob::geminiGenerateBody(r)).object();
+        const QJsonArray parts = g.value(QStringLiteral("contents")).toArray().first().toObject().value(QStringLiteral("parts")).toArray();
+        QCOMPARE(parts.size(), 1);
+        QCOMPARE(parts.first().toObject().value(QStringLiteral("text")).toString(), QStringLiteral("Bergsee"));
+        QCOMPARE(g.value(QStringLiteral("generationConfig")).toObject().value(QStringLiteral("imageConfig")).toObject().value(QStringLiteral("aspectRatio")).toString(),
+                 QStringLiteral("16:9"));
+    }
+
+    // Ziel und Seitenverhältnis: leerer Fotorahmen, Bild, gesperrtes Bild, nichts gewählt
+    void aiGenerateTargets()
+    {
+        aiGenReset();
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        const QSizeF page = ed.currentPage().size();
+        ed.setSelection({});
+        aigen::Target t = aigen::target(ed);
+        QCOMPARE(int(t.kind), int(aigen::TargetKind::Page));
+        QCOMPARE(t.size, page);
+        QList<aigen::Ratio> ratios = aigen::ratios(t, page, pageformat::name(page));
+        QCOMPARE(ratios.first().key, QStringLiteral("page"));
+        QVERIFY2(ratios.first().label.startsWith(QStringLiteral("Wie die Seite")), qPrintable(ratios.first().label));
+        QCOMPARE(ratios.size(), 5);
+        // leerer Fotorahmen
+        const NodeId frame = window.simpleSidebar()->insertElement(QStringLiteral("frame-rounded"));
+        QVERIFY(frame != InvalidNodeId);
+        ed.setSelection({frame});
+        t = aigen::target(ed);
+        QCOMPARE(int(t.kind), int(aigen::TargetKind::Frame));
+        QCOMPARE(t.id, frame);
+        QCOMPARE(aigen::emptyPhotoFrame(ed), frame);
+        ratios = aigen::ratios(t, page, QString());
+        QCOMPARE(ratios.first().key, QStringLiteral("frame"));
+        QVERIFY(ratios.first().label.startsWith(QStringLiteral("Wie der Rahmen")));
+        // Bild: Seitenverhältnis des Bildes
+        const NodeId photo = addSimplePhoto(ed);
+        t = aigen::target(ed);
+        QCOMPARE(int(t.kind), int(aigen::TargetKind::Image));
+        QCOMPARE(t.id, photo);
+        QCOMPARE(aigen::emptyPhotoFrame(ed), InvalidNodeId);
+        ratios = aigen::ratios(t, page, QString());
+        QCOMPARE(ratios.first().label, QStringLiteral("Wie das Bild (3:2)"));
+        // gesperrt: kein Ziel, die Seite
+        ed.setSelectionLocked(true);
+        QCOMPARE(int(aigen::target(ed).kind), int(aigen::TargetKind::Page));
+        ed.setSelectionLocked(false);
+        ed.document().setClean();
+    }
+
+    // Ganzer Ablauf mit OpenAI zum Schein: Beschreibung tippen, Stil und drei Varianten wählen, erzeugen, Variante 2
+    // anklicken, einfügen (ganze Seite, ein Rückgängig-Schritt, Herkunft im Namen, Beschreibung als Alternativtext),
+    // danach öffnet sich «Auflösung mit KI erhöhen» mit dem neuen Bild
+    void aiGenerateOpenAiFlow()
+    {
+        aiGenReset();
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        QTcpServer fake;
+        QVERIFY(fake.listen(QHostAddress::LocalHost, 0));
+        QList<QByteArray> requests;
+        QStringList paths;
+        fakeGenerateServer(fake, requests, paths);
+        ai::saveAccounts({aiGenAccount(QStringLiteral("openai"), fake.serverPort())});
+        auto cleanup = qScopeGuard([] { ai::saveAccounts({}); });
+        ed.setSelection({});
+        const int undo = ed.document().undoCount();
+        const QSizeF page = ed.currentPage().size();
+        QStringList problems;
+        int step = 0;
+        QSize upscalePixels;
+        bool failed = false;
+        pollUntil(&window, [&] {
+            if (step == 3) {
+                auto* up = visibleWindow<UpscaleDialog>();
+                if (!up)
+                    return false;
+                upscalePixels = up->pixels();
+                up->reject();
+                return true;
+            }
+            auto* dialog = visibleWindow<AiGenerateDialog>();
+            if (!dialog)
+                return false;
+            if (step == 0) {
+                if (dialog->ratioKey() != QLatin1String("page") || dialog->placeButton() || dialog->insertButton()->text() != QStringLiteral("Einfügen"))
+                    problems << QStringLiteral("Ziel Seite");
+                if (dialog->generateButton()->isEnabled() || dialog->insertButton()->isEnabled())
+                    problems << QStringLiteral("ohne Beschreibung bereit");
+                if (!dialog->upscaleBox()->isVisible() || !dialog->upscaleBox()->isChecked())
+                    problems << QStringLiteral("Angebot Auflösung");
+                if (!dialog->notice()->isVisible() || !dialog->notice()->text().contains(QStringLiteral("OpenAI")) || dialog->accessHint()->isVisible())
+                    problems << QStringLiteral("Hinweis Anbieter");
+                aiGenShots(dialog, QStringLiteral("dialog-leer"));
+                dialog->descriptionField()->setFocus();
+                QTest::keyClicks(dialog->descriptionField(), QStringLiteral("Sonnenblumenfeld im Abendlicht"));
+                for (QToolButton* b : dialog->styleChips())
+                    if (b->objectName() == QLatin1String("aiGenerateStyle-watercolor"))
+                        QTest::mouseClick(b, Qt::LeftButton);
+                QTest::mouseClick(dialog->countChips().value(1), Qt::LeftButton);
+                if (dialog->styleKey() != QLatin1String("watercolor") || dialog->count() != 3)
+                    problems << QStringLiteral("Stil oder Anzahl");
+                if (!dialog->notice()->text().contains(QStringLiteral("3 Bilder")))
+                    problems << QStringLiteral("Kosten: ") + dialog->notice()->text();
+                aiGenShots(dialog, QStringLiteral("dialog-beschrieben"));
+                QTest::mouseClick(dialog->generateButton(), Qt::LeftButton);
+                step = 1;
+                return false;
+            }
+            if (step == 1) {
+                if (dialog->busy() || dialog->variantCount() < 3)
+                    return false;
+                if (dialog->currentVariant() != 0 || !dialog->insertButton()->isEnabled())
+                    problems << QStringLiteral("erste Variante gewählt");
+                aiGenShots(dialog, QStringLiteral("dialog-varianten"));
+                QListWidget* list = dialog->variantList();
+                QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(1)).center());
+                if (dialog->currentVariant() != 1)
+                    problems << QStringLiteral("Variante 2 anklicken");
+                step = 2;
+                QTest::mouseClick(dialog->insertButton(), Qt::LeftButton);
+                step = 3;
+                return false;
+            }
+            return false;
+        }, &failed, 60000);
+        QVERIFY(aigen::trigger(&window));
+        QVERIFY(!failed);
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral(", "))));
+        // Anfrage: eine an images/generations mit drei Bildern im Hochformat, Beschreibung und Stil im Auftrag
+        QCOMPARE(requests.size(), 1);
+        QCOMPARE(paths.first(), QStringLiteral("/v1/images/generations"));
+        const QJsonObject sent = QJsonDocument::fromJson(requests.first()).object();
+        QCOMPARE(sent.value(QStringLiteral("n")).toInt(), 3);
+        QCOMPARE(sent.value(QStringLiteral("size")).toString(), QStringLiteral("1024x1536"));
+        QCOMPARE(sent.value(QStringLiteral("quality")).toString(), QStringLiteral("medium"));
+        QCOMPARE(sent.value(QStringLiteral("model")).toString(), QStringLiteral("gpt-image-2"));
+        QVERIFY(sent.value(QStringLiteral("prompt")).toString().contains(QStringLiteral("Sonnenblumenfeld im Abendlicht")));
+        QVERIFY(sent.value(QStringLiteral("prompt")).toString().contains(QStringLiteral("watercolour")));
+        // Ergebnis: ein Bild so gross wie die Seite, Variante 2 (grün), zugeschnitten auf das Seitenverhältnis
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Bild mit KI erzeugen"));
+        const ImageObject* image = ed.selectedImage();
+        QVERIFY(image);
+        QCOMPARE(image->name(), QStringLiteral("KI-Bild (OpenAI, gpt-image-2): Sonnenblumenfeld im Abendlicht"));
+        QCOMPARE(image->altText(), QStringLiteral("Sonnenblumenfeld im Abendlicht"));
+        QVERIFY(std::abs(image->size().width() - page.width()) < 1e-6 && std::abs(image->size().height() - page.height()) < 1e-6);
+        QCOMPARE(image->pixelSize(), aigen::cropSize(QSize(1024, 1536), page.width() / page.height()));
+        QCOMPARE(QColor(image->image().pixel(10, 10)).rgb(), QColor::fromHsv(80, 180, 220).rgb());
+        QVERIFY(image->boundingRect().contains(QRectF(QPointF(0, 0), page).adjusted(1, 1, -1, -1)));
+        // «Auflösung mit KI erhöhen» bot sich mit dem neuen Bild an
+        QCOMPARE(upscalePixels, image->pixelSize());
+        // Ein Schritt zurück: das Bild ist weg
+        const NodeId inserted = image->id();
+        ed.document().undo();
+        QVERIFY(!ed.document().findAs<ImageObject>(inserted));
+        QCOMPARE(ed.document().undoCount(), undo);
+        ed.document().setClean();
+    }
+
+    // In den gewählten Fotorahmen bzw. anstelle des gewählten Bildes; ohne Anfrage (Varianten direkt eingesetzt)
+    void aiGenerateFrameAndReplace()
+    {
+        aiGenReset();
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        ai::saveAccounts({aiGenAccount(QStringLiteral("openai"), 9)});
+        auto cleanup = qScopeGuard([] { ai::saveAccounts({}); });
+        // Rahmen
+        const NodeId frame = window.simpleSidebar()->insertElement(QStringLiteral("frame-rounded"));
+        ed.setSelection({frame});
+        int undo = ed.document().undoCount();
+        QStringList problems;
+        QImage blue(1536, 1024, QImage::Format_RGB32);
+        blue.fill(QColor(40, 90, 200));
+        QVERIFY(aiGenOpen(&window, [&] { aigen::trigger(&window); }, [&](AiGenerateDialog* dialog) {
+            if (dialog->ratioKey() != QLatin1String("frame") || !dialog->placeButton()
+                || dialog->placeButton()->text() != QStringLiteral("In den Rahmen setzen") || dialog->insertButton()->text() != QStringLiteral("Als neues Bild einfügen"))
+                problems << QStringLiteral("Knöpfe Rahmen");
+            dialog->setDescription(QStringLiteral("Bergsee"));
+            dialog->upscaleBox()->setChecked(false);
+            dialog->addResults({blue}, QStringLiteral("OpenAI"), QStringLiteral("gpt-image-2"));
+            if (std::abs(double(dialog->resultImage().width()) / dialog->resultImage().height() - dialog->ratio()) > 0.01)
+                problems << QStringLiteral("Zuschnitt auf den Rahmen");
+            aiGenShots(dialog, QStringLiteral("dialog-rahmen"));
+            QTest::mouseClick(dialog->placeButton(), Qt::LeftButton);
+            return true;
+        }));
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral(", "))));
+        const auto* clip = ed.document().findAs<SuperClipObject>(frame);
+        QVERIFY(clip);
+        QCOMPARE(clip->contents().size(), 1);
+        const auto* inside = node_cast<ImageObject>(clip->contents().first());
+        QVERIFY(inside);
+        QCOMPARE(inside->altText(), QStringLiteral("Bergsee"));
+        QCOMPARE(inside->name(), QStringLiteral("KI-Bild (OpenAI, gpt-image-2): Bergsee"));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Bild mit KI erzeugen"));
+        ed.document().undo();
+        QVERIFY(ed.document().findAs<SuperClipObject>(frame)->contents().isEmpty());
+
+        // Bild ersetzen: Lage und Grösse bleiben, die Pixel bekommen das Seitenverhältnis des Bildes (Haken «Auflösung
+        // erhöhen» aus: 1024 Pixel auf 120 mm sind rund 217 dpi)
+        const NodeId photo = addSimplePhoto(ed);
+        const QString oldKey = ed.document().findAs<ImageObject>(photo)->key();
+        const QTransform oldTransform = ed.document().findAs<ImageObject>(photo)->transform();
+        undo = ed.document().undoCount();
+        QImage square(1024, 1024, QImage::Format_RGB32);
+        square.fill(QColor(230, 160, 40));
+        QVERIFY(aiGenOpen(&window, [&] { aigen::trigger(&window, QStringLiteral("Herbstwald")); }, [&](AiGenerateDialog* dialog) {
+            if (dialog->description() != QLatin1String("Herbstwald") || dialog->ratioKey() != QLatin1String("image")
+                || dialog->placeButton()->text() != QStringLiteral("Bild ersetzen"))
+                problems << QStringLiteral("Bild ersetzen");
+            dialog->upscaleBox()->setChecked(false);
+            dialog->addResults({square}, QStringLiteral("Google Gemini"), QStringLiteral("gemini-2.5-flash-image"));
+            QTest::mouseClick(dialog->placeButton(), Qt::LeftButton);
+            return true;
+        }));
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral(", "))));
+        const auto* replaced = ed.document().findAs<ImageObject>(photo);
+        QVERIFY(replaced->key() != oldKey);
+        QCOMPARE(replaced->size(), QSizeF(120, 80));
+        QCOMPARE(replaced->transform(), oldTransform);
+        QCOMPARE(replaced->pixelSize(), QSize(1024, 683));
+        QCOMPARE(replaced->altText(), QStringLiteral("Herbstwald"));
+        QCOMPARE(replaced->name(), QStringLiteral("KI-Bild (Google Gemini, gemini-2.5-flash-image): Herbstwald"));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        ed.document().undo();
+        QCOMPARE(ed.document().findAs<ImageObject>(photo)->key(), oldKey);
+        ed.document().setClean();
+    }
+
+    // Google Gemini zum Schein: je Variante eine Anfrage nacheinander, nur Text mit dem Seitenverhältnis
+    void aiGenerateGemini()
+    {
+        aiGenReset();
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        QTcpServer fake;
+        QVERIFY(fake.listen(QHostAddress::LocalHost, 0));
+        QList<QByteArray> requests;
+        QStringList paths;
+        fakeGenerateServer(fake, requests, paths);
+        ai::saveAccounts({aiGenAccount(QStringLiteral("gemini"), fake.serverPort())});
+        auto cleanup = qScopeGuard([] { ai::saveAccounts({}); });
+        ed.setSelection({});
+        QStringList problems;
+        int step = 0;
+        int variants = 0;
+        QSize first;
+        QVERIFY(aiGenOpen(&window, [&] { aigen::trigger(&window, QStringLiteral("Bergsee mit Alpenpanorama")); }, [&](AiGenerateDialog* dialog) {
+            if (step == 0) {
+                if (!dialog->notice()->text().contains(QStringLiteral("Google Gemini")))
+                    problems << QStringLiteral("Hinweis Gemini");
+                dialog->setStyle(QStringLiteral("photo"));
+                dialog->setCount(2);
+                QTest::mouseClick(dialog->generateButton(), Qt::LeftButton);
+                step = 1;
+                return false;
+            }
+            if (dialog->busy() || dialog->variantCount() < 2)
+                return false;
+            variants = dialog->variantCount();
+            first = dialog->resultImage().size();
+            dialog->reject();
+            return true;
+        }));
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QStringLiteral(", "))));
+        QCOMPARE(variants, 2);
+        QCOMPARE(requests.size(), 2);
+        for (int i = 0; i < 2; ++i) {
+            QVERIFY2(paths[i].endsWith(QStringLiteral("/models/gemini-2.5-flash-image:generateContent")), qPrintable(paths[i]));
+            const QJsonObject body = QJsonDocument::fromJson(requests[i]).object();
+            QCOMPARE(body.value(QStringLiteral("generationConfig")).toObject().value(QStringLiteral("imageConfig")).toObject()
+                         .value(QStringLiteral("aspectRatio")).toString(),
+                     aigen::geminiAspect(ed.currentPage().size().width() / ed.currentPage().size().height()));
+            QVERIFY(!requests[i].contains("inline_data"));
+            QVERIFY(requests[i].contains("Bergsee mit Alpenpanorama"));
+        }
+        // 1024 × 1024 auf das Seitenverhältnis der Seite zugeschnitten
+        QCOMPARE(first, aigen::cropSize(QSize(1024, 1024), ed.currentPage().size().width() / ed.currentPage().size().height()));
+        QCOMPARE(ed.document().undoCount(), 0);
+    }
+
+    // Ohne KI-Zugang: Hinweis mit «KI einrichten …», kein Erzeugen; Hilfe-Kennung des Dialogs
+    void aiGenerateNoAccess()
+    {
+        aiGenReset();
+        ai::saveAccounts({});
+        aigen::Target t;
+        t.size = QSizeF(210, 297);
+        AiGenerateDialog dialog(t, QSizeF(210, 297), QStringLiteral("A4 Hochformat"), true);
+        dialog.setDescription(QStringLiteral("Katze auf dem Sofa"));
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QVERIFY(dialog.accessHint()->isVisible());
+        QVERIFY(!dialog.notice()->isVisible());
+        QVERIFY(!dialog.generateButton()->isEnabled());
+        QSignalSpy setup(&dialog, &AiGenerateDialog::accountSetupRequested);
+        QTest::mouseClick(dialog.findChild<QPushButton*>(QStringLiteral("aiGenerateSetup")), Qt::LeftButton);
+        QCOMPARE(setup.count(), 1);
+        aiGenShots(&dialog, QStringLiteral("dialog-ohne-zugang"));
+        QCOMPARE(MainWindow::windowHelpTopic(&dialog), QStringLiteral("dlg-ai-generate"));
+        QVERIFY(germanHelpAnchors().contains(QStringLiteral("dlg-ai-generate")));
+        QVERIFY(germanHelpAnchors().contains(QStringLiteral("simple-elemente-ai")));
+        // Bildschirmformat: kein Angebot «Auflösung erhöhen»
+        AiGenerateDialog screen(t, QSizeF(285.75, 357.19), QStringLiteral("Instagram-Beitrag"), false);
+        QVERIFY(!screen.upscaleBox()->isVisibleTo(&screen));
+        QVERIFY(!screen.upscaleAfter());
+    }
+
+    // Einstiege: Bitmaps-Menü, Register Elemente (Abschnitt, Beispiele, Vorschlag bei leerer Suche), Register KI und die
+    // Kontextleiste eines leeren Fotorahmens; Bildschirmfotos 1366 × 768 und 1920 × 1080, hell und dunkel
+    void aiGenerateEntryPoints()
+    {
+        aiGenReset();
+        MainWindow window;
+        ai::saveAccounts({});
+        auto cleanup = qScopeGuard([] { ai::saveAccounts({}); });
+        // Bitmaps › gleich nach «Bildersuche …»
+        auto* bitmaps = window.findChild<QMenu*>(QStringLiteral("menu-bitmaps"));
+        QVERIFY(bitmaps);
+        auto* action = window.findChild<QAction*>(QLatin1String(aigen::kActionName));
+        QVERIFY(action);
+        QCOMPARE(action->text(), QStringLiteral("Bild mit KI e&rzeugen …"));
+        const QList<QAction*> entries = bitmaps->actions();
+        const qsizetype at = entries.indexOf(action);
+        QVERIFY(at > 0);
+        QCOMPARE(entries.at(at - 1)->text(), QStringLiteral("&Bildersuche …"));
+
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        SimpleSidebar* bar = window.simpleSidebar();
+        // Abschnitt nach den Grafiken
+        auto* block = reg->findChild<QWidget*>(QStringLiteral("simpleAiBlock"));
+        QVERIFY(block);
+        if (simple::TileView* graphics = reg->overviewView(simple::Section::Graphics))
+            QVERIFY(block->geometry().top() >= graphics->geometry().bottom());
+        auto* open = block->findChild<QPushButton*>(QStringLiteral("simpleAiGenerate"));
+        QVERIFY(open);
+        const QList<QLabel*> examples = block->findChildren<QLabel*>(QStringLiteral("simpleAiExample"));
+        QCOMPARE(examples.size(), 2);
+        for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+            window.resize(size);
+            QTest::qWait(80);
+            if (auto* scroll = reg->findChild<QScrollArea*>(QStringLiteral("simpleElementsOverview")))
+                scroll->ensureWidgetVisible(block, 10, 120);
+            aiGenShots(&window, QStringLiteral("elemente-%1").arg(size.width()));
+        }
+        QString seen;
+        QVERIFY(aiGenOpen(&window, [&] { QTest::mouseClick(open, Qt::LeftButton); }, [&](AiGenerateDialog* dialog) {
+            seen = QStringLiteral("[") + dialog->description() + QStringLiteral("]");
+            dialog->reject();
+            return true;
+        }));
+        QCOMPARE(seen, QStringLiteral("[]"));
+        QVERIFY(aiGenOpen(&window, [&] { QTest::mouseClick(examples.first(), Qt::LeftButton, {}, QPoint(14, examples.first()->height() / 2)); },
+                          [&](AiGenerateDialog* dialog) {
+            seen = dialog->description();
+            dialog->reject();
+            return true;
+        }));
+        QCOMPARE(seen, QStringLiteral("Sonnenblumenfeld im Abendlicht, im Hintergrund Berge"));
+        // Suche ohne Treffer: Vorschlag mit dem Suchwort
+        reg->setSearchText(QStringLiteral("xyzqwv"));
+        QCOMPARE(reg->currentPage(), QStringLiteral("results"));
+        QWidget* suggestion = nullptr;
+        QTRY_VERIFY((suggestion = simpleVisible(reg, QStringLiteral("simpleAiSuggestion"))));
+        QVERIFY(suggestion->findChild<QLabel*>(QStringLiteral("simpleBigButtonTitle"))->text().contains(QStringLiteral("«xyzqwv»")));
+        window.resize(1366, 768);
+        aiGenShots(&window, QStringLiteral("suche-ohne-treffer"));
+        // das Schema baut die Treffer neu: den Vorschlag neu suchen
+        QTRY_VERIFY((suggestion = simpleVisible(reg, QStringLiteral("simpleAiSuggestion"))));
+        QVERIFY(aiGenOpen(&window, [&] { QTest::mouseClick(suggestion, Qt::LeftButton); }, [&](AiGenerateDialog* dialog) {
+            seen = dialog->description();
+            dialog->reject();
+            return true;
+        }));
+        QCOMPARE(seen, QStringLiteral("xyzqwv"));
+        // Mit Treffern kein Vorschlag
+        reg->setSearchText(QStringLiteral("Herz"));
+        QVERIFY(!simpleVisible(reg, QStringLiteral("simpleAiSuggestion")));
+        reg->setSearchText(QString());
+
+        // Register KI: ohne Zugang grau mit Grund, mit Zugang bereit
+        bar->setCurrent(QStringLiteral("ki"));
+        auto* panel = qobject_cast<SimpleKiPanel*>(bar->registerWidget(QStringLiteral("ki")));
+        QVERIFY(panel);
+        QPushButton* card = panel->button(QStringLiteral("generate"));
+        QVERIFY(card);
+        QCOMPARE(panel->ids().first(), QStringLiteral("generate"));
+        panel->refresh();
+        QVERIFY(!card->isEnabled());
+        QVERIFY(panel->reason(QStringLiteral("generate")).contains(QStringLiteral("Optionen › Global › KI")));
+        ai::saveAccounts({aiGenAccount(QStringLiteral("openai"), 9)});
+        panel->refresh();
+        QTRY_VERIFY(card->isEnabled());
+        for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+            window.resize(size);
+            QTest::qWait(80);
+            aiGenShots(&window, QStringLiteral("register-ki-%1").arg(size.width()));
+        }
+        QVERIFY(aiGenOpen(&window, [&] { QTest::mouseClick(card, Qt::LeftButton); }, [&](AiGenerateDialog* dialog) {
+            seen = dialog->ratioKey();
+            dialog->reject();
+            return true;
+        }));
+        QCOMPARE(seen, QStringLiteral("page"));
+
+        // Kontextleiste: «KI-Bild …» nur für einen leeren Fotorahmen
+        bar->setCurrent(QStringLiteral("elemente"));
+        const NodeId frame = bar->insertElement(QStringLiteral("frame-circle"));
+        ed.setSelection({frame});
+        PropertyBar* context = window.propertyBar();
+        QToolButton* aiButton = nullptr;
+        QTRY_VERIFY((aiButton = qobject_cast<QToolButton*>(simpleVisible(context, QStringLiteral("compactAiImage")))));
+        for (const QSize size : {QSize(1366, 768), QSize(1920, 1080)}) {
+            window.resize(size);
+            QTest::qWait(120);
+            aiGenShots(&window, QStringLiteral("kontextleiste-rahmen-%1").arg(size.width()));
+        }
+        QVERIFY(aiGenOpen(&window, [&] { QTest::mouseClick(aiButton, Qt::LeftButton); }, [&](AiGenerateDialog* dialog) {
+            seen = dialog->ratioKey() + QLatin1Char('|') + dialog->placeButton()->text();
+            dialog->reject();
+            return true;
+        }));
+        QCOMPARE(seen, QStringLiteral("frame|In den Rahmen setzen"));
+        const NodeId rect = ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 30)), QStringLiteral("Rechteck"));
+        ed.setSelection({rect});
+        QTRY_VERIFY(!simpleVisible(context, QStringLiteral("compactAiImage")));
+        simpleCleanUp(window);
     }
 
 };

@@ -1,5 +1,6 @@
 #include "SimpleImageWidgets.h"
 
+#include "AiGenerate.h"
 #include "Icons.h"
 #include "Matting.h"
 #include "Theme.h"
@@ -216,6 +217,10 @@ SimpleKiPanel::SimpleKiPanel(SimpleImageTools& tools, QWidget* parent) : QWidget
     column->addWidget(m_hint);
     connect(setup, &QPushButton::clicked, &tools, &SimpleImageTools::setupAi);
     using N = SimpleImageTools::Need;
+    // Neues Bild aus einer Beschreibung (AiGenerate.h), gleich wie Elemente › Bild mit KI erzeugen
+    add(QStringLiteral("generate"), QStringLiteral("bitmap-ai"), tr("Bild mit KI erzeugen"),
+        tr("Beschreiben, was das Bild zeigen soll: die KI malt 2 bis 4 Varianten"), N::AiGenerate,
+        [&tools] { aigen::run(tools.window(), QString()); });
     add(QStringLiteral("draw"), QStringLiteral("bitmap-ai"), tr("Mit KI zeichnen lassen"),
         tr("Ein Bildmodell zeichnet das Foto als Bleistift-, Kohle- oder Aquarellbild"), N::AiImage, [&tools] { tools.drawWithAi(); });
     add(QStringLiteral("enhance"), QStringLiteral("bitmap-edit"), tr("Bild verbessern"), tr("Farben und Licht mit KI optimieren"),
@@ -270,7 +275,7 @@ void SimpleKiPanel::refresh()
         // ausgegraut: statt der Beschreibung steht der Grund da; fehlt nur der KI-Zugang, sagt das schon der Hinweis oben
         // (sonst stünde derselbe Satz auf jeder Karte)
         using N = SimpleImageTools::Need;
-        const bool explainedAbove = !images && (need == N::AiImage || (need == N::AiText && !any));
+        const bool explainedAbove = !images && (need == N::AiImage || need == N::AiGenerate || (need == N::AiText && !any));
         b->setText(on || explainedAbove ? m_texts.value(id) : reason);
         b->setToolTip(on ? m_texts.value(id) : reason);
         m_reasons.insert(id, on ? QString() : reason);

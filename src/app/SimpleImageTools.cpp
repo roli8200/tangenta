@@ -426,6 +426,13 @@ bool SimpleImageTools::available(Need need, QString* reason) const
         else
             image(&why);
         break;
+    case Need::AiGenerate:
+        if (!simpleimage::hasImageAccess())
+            why = tr("Noch kein KI-Zugang mit Bildmodell (OpenAI oder Google Gemini). Einrichten unter Extras › Optionen › "
+                     "Global › KI.");
+        else if (m_window.isDocumentless())
+            why = tr("Zuerst ein Dokument anlegen oder öffnen.");
+        break;
     }
     if (reason)
         *reason = why;

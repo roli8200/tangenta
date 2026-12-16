@@ -4,6 +4,7 @@
 #include "SimpleGraphics.h"
 #include "SimpleGraphicsPane.h"
 
+#include "AiGenerate.h"
 #include "Canvas.h"
 #include "CurveObject.h"
 #include "CiCascade.h"
@@ -919,6 +920,9 @@ void ElementsRegister::buildOverview()
         view->setObjectName(QStringLiteral("simpleOverview-") + sectionKey(section));
         view->setItems(overviewItems(section));
         m_overview.insert(s, view);
+        // Nach den Grafiken: Bild mit KI erzeugen (AiGenerate.h)
+        if (section == Section::Graphics)
+            box->addWidget(aigen::elementsBlock(body));
     }
     auto* hint = new QLabel(SimpleSidebar::tr("Klick fügt mitten auf der Seite ein, Ziehen legt es an die Stelle. Ein Foto auf einen Rahmen "
                                               "ziehen füllt ihn; die Farbe ändern Sie oben in der Kontextleiste."),
@@ -999,6 +1003,9 @@ void ElementsRegister::runSearch()
         none->setWordWrap(true);
         theme::bind(none, [none] { none->setStyleSheet(theme::hintStyle()); });
         m_resultsBox->addWidget(none);
+        // Vorschlag: das Gesuchte von der KI malen lassen (AiGenerate.h)
+        m_resultsBox->addSpacing(6);
+        m_resultsBox->addWidget(aigen::searchSuggestion(query, m_resultsBody));
     }
     m_resultsBox->addStretch(1);
     m_pages->setCurrentWidget(m_resultsPage);

@@ -1,9 +1,11 @@
 #include "ImageSearchDialog.h"
+#include "AiGenerate.h"
 #include "Theme.h"
 
 #include "Options.h"
 #include "SimpleWidgets.h"
 
+#include <QAction>
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
@@ -685,6 +687,7 @@ void ImageSearchPanel::search(bool more)
 
 void ImageSearchPanel::showResults(const QList<Hit>& hits, const QStringList& complaints, bool append)
 {
+    delete findChild<QWidget*>(QStringLiteral("simpleAiSuggestion")); // Vorschlag ohne Treffer (showNoHits)
     if (!append) {
         m_hits.clear();
         m_list->clear();
@@ -726,6 +729,11 @@ void ImageSearchPanel::showNoHits()
     m_details->setText(QCoreApplication::translate("vek::ImageSearchDialog", "Keine Treffer.") +
                            (m_onlyFree->isChecked() ? QLatin1Char(' ') + QCoreApplication::translate("vek::ImageSearchDialog", "Vielleicht hilft es, „nur frei verwendbare“ abzuschalten.") : QString()) +
                            QLatin1Char(' ') + QCoreApplication::translate("vek::ImageSearchDialog", "Englische Begriffe bringen oft mehr Treffer."));
+    // Im Hauptfenster (Register «Bildersuche» in «Einfach»): das Motiv von der KI malen lassen (AiGenerate.h)
+    delete findChild<QWidget*>(QStringLiteral("simpleAiSuggestion"));
+    auto* box = qobject_cast<QBoxLayout*>(layout());
+    if (box && box->indexOf(m_details) >= 0 && window()->findChild<QAction*>(QLatin1String(aigen::kActionName)))
+        box->insertWidget(box->indexOf(m_details) + 1, aigen::searchSuggestion(m_lastTerm, this));
 }
 
 void ImageSearchPanel::showComplaint(const QString& text)

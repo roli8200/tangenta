@@ -328,13 +328,13 @@ Layouts mit einer Fläche in der Hauptfarbe des Dokuments (mit CI-Paket dessen H
 
 ## Elemente {#simple-elemente}
 
-Das Register **Elemente** enthält alles, was Sie zum Gestalten brauchen. Oben steht ein Suchfeld, darunter folgen die Abschnitte **Formen**, **Linien**, **Striche und Akzente**, **Grafiken**, **Symbole**, **Abzeichen und Sticker**, **Rahmen und Raster**, **Tabellen**, **Diagramme**, **Hintergründe**, **Mockups** und **Mehr**. Jeder Abschnitt zeigt die wichtigsten Elemente; **Alle anzeigen ›** öffnet den ganzen Abschnitt, **‹ Elemente** führt zurück zur Übersicht.
+Das Register **Elemente** enthält alles, was Sie zum Gestalten brauchen. Oben steht ein Suchfeld, darunter folgen die Abschnitte **Formen**, **Linien**, **Striche und Akzente**, **Grafiken**, **KI-Bilder** (siehe [Bild mit KI erzeugen](#simple-elemente-ai)), **Symbole**, **Abzeichen und Sticker**, **Rahmen und Raster**, **Tabellen**, **Diagramme**, **Hintergründe**, **Mockups** und **Mehr**. Jeder Abschnitt zeigt die wichtigsten Elemente; **Alle anzeigen ›** öffnet den ganzen Abschnitt, **‹ Elemente** führt zurück zur Übersicht.
 
 Klicken Sie ein Element an, kommt es in die Mitte der sichtbaren Seite; ziehen Sie es, kommt es an die Stelle, an der Sie loslassen. Die Farben richten sich nach dem Dokument: Ist ein CI-Paket verknüpft, nimmt TANGENTA dessen Hauptfarbe. Ändern Sie die Farbe danach in der [Kontextleiste](#simple-context).
 
 **Favoriten und zuletzt verwendet:** Der Stern, der beim Überfahren oben rechts auf einer Kachel erscheint, nimmt das Element in die **Favoriten** auf; sie stehen zuoberst im Register. Darunter zeigt **Zuletzt verwendet** die Elemente, die Sie zuletzt eingefügt haben.
 
-**Suchen:** Tippen Sie ins Feld **Formen, Symbole, Sticker … suchen**. Die Treffer kommen nach Art geordnet, die besten zuerst. Gesucht wird in den Namen auf Deutsch und auf Englisch, auch ohne Umlaute: «Telefon», «phone», «Pfeil», «Herz» oder «Sale». In einem geöffneten Abschnitt sucht das Feld **In «…» suchen** nur dort.
+**Suchen:** Tippen Sie ins Feld **Formen, Symbole, Sticker … suchen**. Die Treffer kommen nach Art geordnet, die besten zuerst. Gesucht wird in den Namen auf Deutsch und auf Englisch, auch ohne Umlaute: «Telefon», «phone», «Pfeil», «Herz» oder «Sale». In einem geöffneten Abschnitt sucht das Feld **In «…» suchen** nur dort. Findet die Suche nichts, schlägt das Register **Bild mit KI erzeugen: «…»** vor: Ein Klick öffnet den Dialog mit dem Suchwort als Beschreibung (siehe [Bild mit KI erzeugen](#simple-elemente-ai)).
 
 ### Formen {#simple-elemente-shapes}
 
@@ -387,6 +387,31 @@ Wählen Sie eine mehrfarbige Grafik aus, zeigt die Kontextleiste statt **Füllun
 > **Hinweis zu den Lizenzen:** Die Grafiken dürfen Sie frei verwenden, auch für Verkaufsdrucksachen. Wer eine Grafik von OpenMoji weitergibt, nennt die Quelle, zum Beispiel «Grafik: OpenMoji, CC BY-SA 4.0». Logos sind Marken ihrer Inhaber: Verwenden Sie sie nur, wo die Marke gemeint ist (etwa «Folgen Sie uns auf Instagram»), und beachten Sie die Richtlinien der Marke. Die Lizenztexte liegen beim Programm (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt).
 
 Die Grafiken stehen in einer eigenen Datei neben dem Programm (graphics/graphics.pack, rund 11 MB). Fehlt sie, zeigt der Abschnitt einen Hinweis; reparieren Sie dann die Installation.
+
+### Bild mit KI erzeugen {#simple-elemente-ai}
+
+Findet sich kein passendes Foto und keine Grafik, malt eine KI ein Bild nach Ihrer Beschreibung: ein Foto, eine Illustration, ein Aquarell oder eine flache Grafik.
+
+So öffnen Sie den Dialog **Bild mit KI erzeugen**:
+
+| Wo | Was |
+|---|---|
+| Register **Elemente**, Abschnitt **KI-Bilder** (nach den Grafiken) | der grosse Knopf **Bild mit KI erzeugen …**; die beiden Beispiele darunter öffnen den Dialog mit diesem Satz |
+| Suche im Register **Elemente** oder [Bildersuche](#simple-bildersuche) ohne Treffer | **Bild mit KI erzeugen: «…»** mit dem Suchwort als Beschreibung |
+| Register [KI](#simple-ki) | **Bild mit KI erzeugen** |
+| [Kontextleiste](#simple-context) eines leeren Fotorahmens | **KI-Bild …**: das Bild entsteht gleich im Seitenverhältnis des Rahmens |
+
+1. Beschreiben Sie, was das Bild zeigen soll, zum Beispiel «Bergsee mit Alpenpanorama im Herbst». Deutsch genügt.
+2. Klicken Sie einen **Stil** an: **Foto**, **Illustration**, **Aquarell**, **Flach**, **3D**, **Zeichnung**, **Ölgemälde** oder **Comic**.
+3. Das **Seitenverhältnis** ist schon passend gewählt: wie der ausgewählte Fotorahmen, wie das ausgewählte Bild, sonst wie die Seite. Unter **Varianten** wählen Sie 2, 3 oder 4 Bilder.
+4. Klicken Sie **Bilder erzeugen** und dann die beste Variante.
+5. **Einfügen** setzt sie mitten auf die Seite (im Seitenverhältnis der Seite seitenfüllend), **In den Rahmen setzen** in den ausgewählten Fotorahmen, **Bild ersetzen** anstelle des ausgewählten Bildes. Das ist ein Rückgängig-Schritt.
+
+Über dem Knopf steht, an welchen Anbieter Ihre Beschreibung geht; abgerechnet wird dort nach Verbrauch, jede Variante ist ein eigenes Bild. Dafür braucht es einen KI-Zugang zu OpenAI oder Google Gemini mit API-Schlüssel; fehlt er, führt **KI einrichten …** zu den Optionen.
+
+> **Für den Druck:** Ein Bild der KI hat rund 1000 bis 1500 Pixel, auf einem A4-Flyer etwa 125 dpi. Lassen Sie den Haken **Danach die Auflösung für den Druck erhöhen** gesetzt: Nach dem Einsetzen öffnet sich [Auflösung erhöhen](08-bitmaps.md#dlg-ai-upscale) mit dem neuen Bild, das auf Ihrem Rechner und ohne Kosten auf 300 dpi hochrechnet.
+
+Herkunft und Beschreibung stehen danach im Namen des Bildes (Register **Ebenen**), die Beschreibung auch als Alternativtext. Alle Einstellungen im Einzelnen: [Bild mit KI erzeugen](08-bitmaps.md#dlg-ai-generate).
 
 ### Symbole {#simple-elemente-icons}
 
@@ -582,6 +607,8 @@ Das Register **Bildersuche** enthält die ganze [Bildersuche](10-bildersuche.md#
 2. Klicken Sie ein Foto an: Es kommt in die Mitte der Seite. Oder ziehen Sie es an die gewünschte Stelle oder auf einen Fotorahmen.
 3. Ist ein Fotorahmen ausgewählt, kommt das angeklickte Foto in den Rahmen. Ein Doppelklick zeigt das Foto gross.
 
+Findet die Suche nichts, steht unter dem Hinweis **Bild mit KI erzeugen: «…»**: Die KI malt das Gesuchte (siehe [Bild mit KI erzeugen](#simple-elemente-ai)).
+
 Unter **Fotos und Symbole** wählen Sie, was gesucht wird; **Quellen und Lizenzen** zeigt die Archive, den Schalter **nur frei verwendbare** und die Schlüssel. **Anzeigen:** blendet Treffer einzelner Archive aus, **Mehr laden** holt weitere Treffer, **Auflösung:** bestimmt, welche Fassung eingefügt wird. Urheber und Lizenz stehen danach im Namen des Bildes (Register **Ebenen** oder Objekt-Manager) und kurz in der Statusleiste. Einige Archive brauchen einen Schlüssel; wie Sie ihn eintragen, steht unter [Bildersuche](10-bildersuche.md#dlg-image-search).
 
 > **Achtung:** Viele freie Lizenzen verlangen eine Namensnennung. Schreiben Sie den Nachweis auf Ihr fertiges Werk, wie es die Lizenz verlangt.
@@ -605,6 +632,7 @@ Das Register **KI** fasst die KI-Funktionen in grossen Knöpfen zusammen. Ein Kn
 
 | Knopf | Wirkung | Braucht |
 |---|---|---|
+| **Bild mit KI erzeugen** | ein neues Bild nach Ihrer Beschreibung, 2 bis 4 Varianten (siehe [Bild mit KI erzeugen](#simple-elemente-ai)) | KI-Zugang mit Bildmodell |
 | **Mit KI zeichnen lassen** | ein Bildmodell zeichnet das Foto als Bleistift-, Kohle- oder Aquarellbild | KI-Zugang mit Bildmodell |
 | **Bild verbessern** | Farben und Licht mit KI optimieren | KI-Zugang mit Bildmodell |
 | **Bild erweitern** | ergänzt fehlendes Bild bis an den Seitenrand mit Anschnitt | KI-Zugang mit Bildmodell |
@@ -648,7 +676,7 @@ Die Kontextleiste oben zeigt nur das Nötigste für das, was Sie ausgewählt hab
 |---|---|
 | nichts | **Seitenformat** (mit **Eigene Grösse**), Breite und Höhe, **Hochformat** und **Querformat**, **Hintergrund** (Farbe der Seiten), **Anschnitt:** |
 | Text | **Schrift**, **Kleiner**, Schriftgrösse, **Grösser**, **Farbe**, **Fett**, **Kursiv**, **Ausrichtung** (linksbündig, zentriert, rechtsbündig, Blocksatz), **Unterstrichen**, **Durchgestrichen**, **Gross- und Kleinschreibung**, **Liste**, **Abstände**, **Transparenz**, siehe [Text gestalten](#simple-context-text) |
-| Form, Gruppe, Fotorahmen | **Füllung**, **Kontur** (Stärke und Farbe, **Keine Kontur**), **Ecken** (bei Rechtecken), **Transparenz**, **Spiegeln** |
+| Form, Gruppe, Fotorahmen | **Füllung**, **Kontur** (Stärke und Farbe, **Keine Kontur**), **Ecken** (bei Rechtecken), **Transparenz**, **Spiegeln**; bei einem leeren Fotorahmen zuerst **KI-Bild …** (siehe [Bild mit KI erzeugen](#simple-elemente-ai)) |
 | Grafik (mehrfarbig) | **Farben ändern** statt **Füllung**, siehe [Farben ändern](#simple-graphics-colors), dazu **Kontur**, **Transparenz** und **Spiegeln** |
 | Linie | **Farbe**, **Stärke**, **Strichart**, **Linienenden** (auch **Anfang** und **Ende** einzeln, siehe [Linien](#simple-elemente-lines)), **Transparenz**, **Spiegeln** |
 | Bild | die Bildwerkzeuge, siehe [Bilder bearbeiten](#simple-image); dazu **Rand**, **Transparenz** und **Spiegeln** |
