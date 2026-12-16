@@ -3752,7 +3752,13 @@ private slots:
     // gespeicherte Ergebnisse für Formeln, die TANGENTA nicht rechnen kann
     void spreadsheetLooksLikeExcel()
     {
-        auto zip = [](const QList<std::pair<const char*, QByteArray>>& files) {
+        // Zahlen folgen der Region (16.12.2026): dieser Test erwartet die Schweizer Schreibweise, unabhängig vom Rechner
+        struct LocaleBack {
+            QLocale before;
+            ~LocaleBack() { QLocale::setDefault(before); }
+        } localeBack{QLocale()};
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+        auto zip =[](const QList<std::pair<const char*, QByteArray>>& files) {
             mz_zip_archive z;
             mz_zip_zero_struct(&z);
             mz_zip_writer_init_heap(&z, 0, 4096);
@@ -11277,10 +11283,12 @@ private slots:
             // Kette: der Link steht im zweiten Rahmen
             auto a = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(50, 6.5));
             auto b = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(50, 30));
-            TextParagraph chained;
-            chained.runs << TextRun{QStringLiteral("Erste Zeile füllt den Rahmen ganz und gar aus. "), normal}
-                         << TextRun{QStringLiteral("Webseite"), linked};
-            a->setParagraphs({chained});
+            // Link als eigener Absatz: mit anderen Schriften (z. B. auf dem GitHub-Rechner) bricht der erste Absatz
+            // anders um; im eigenen Absatz bleibt «Webseite» sicher auf einer Zeile im zweiten Rahmen
+            TextParagraph chained, linkPar;
+            chained.runs << TextRun{QStringLiteral("Erste Zeile füllt den Rahmen ganz und gar aus."), normal};
+            linkPar.runs << TextRun{QStringLiteral("Webseite"), linked};
+            a->setParagraphs({chained, linkPar});
             a->setTransform(QTransform::fromTranslate(120, 200));
             b->setTransform(QTransform::fromTranslate(120, 240));
             first = tx.insert(layer, -1, std::move(a));
