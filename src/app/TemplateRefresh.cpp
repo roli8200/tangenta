@@ -5,7 +5,9 @@
 #include "DocumentIO.h"
 #include "Editor.h"
 #include "FontMatch.h"
+#include "ImageShrink.h"
 #include "Page.h"
+#include "PrintCheck.h"
 #include "QrBill.h"
 #include "TableObject.h"
 #include "TemplateFields.h"
@@ -471,6 +473,213 @@ int run(const QStringList& args)
         std::fflush(stdout);
     } else {
         QFile out(a.report);
+        if (!out.open(QIODevice::WriteOnly | QIODevice::Truncate) || out.write(json) != json.size()) {
+            message(QStringLiteral("--report: %1").arg(out.errorString()));
+            return 1;
+        }
+    }
+    return exitCode;
+}
+
+namespace {
+
+// Druckprüfung: Bilder unter der Druckauflösung (wie «Bild unter 300 dpi» im Dialog)
+int lowResolutionCount(const Canvas& canvas)
+{
+    printcheck::Settings settings;
+    settings.ci = false;
+    settings.preflight = false;
+    const QList<printcheck::Finding> findings = printcheck::run(canvas, settings);
+    return int(std::count_if(findings.begin(), findings.end(),
+                             [](const printcheck::Finding& f) { return f.kind == printcheck::Kind::LowResolution; }));
+}
+
+// Seitenbilder einer Kopie (Datumsfelder gefüllt wie beim Öffnen) und die Druckprüfung dazu; -1 bei Fehler
+int checkCopy(const Document& doc, const QString& path, const QString& pagesDir, const QString& suffix, QJsonArray& written)
+{
+    std::unique_ptr<Document> shown = shownCopy(doc);
+    if (!shown)
+        return -1;
+    Editor editor;
+    editor.setDocument(std::move(shown), path);
+    Canvas canvas(editor);
+    if (!pagesDir.isEmpty()) {
+        const QString base = QFileInfo(path).completeBaseName();
+        for (int i = 0; i < editor.document().pageCount(); ++i) {
+            const QString file = QDir(pagesDir).filePath(QStringLiteral("%1-s%2-%3.png").arg(base).arg(i + 1).arg(suffix));
+            QFile out(file);
+            if (out.open(QIODevice::WriteOnly) && out.write(templates::renderThumbnail(canvas, i, kPageSide)) > 0)
+                written << QDir::fromNativeSeparators(file);
+        }
+    }
+    return lowResolutionCount(canvas);
+}
+
+} // namespace
+
+int runShrinkImages(const QStringList& args)
+{
+    QStringList inputs;
+    QString report, pagesDir;
+    imageshrink::Settings settings;
+    bool save = true;
+    QString error;
+    const int start = int(args.indexOf(QStringLiteral("--template-shrink-images")));
+    for (int i = start + 1; i < args.size() && error.isEmpty(); ++i) {
+        const QString& arg = args.at(i);
+        const bool hasValue = i + 1 < args.size() && !args.at(i + 1).startsWith(QLatin1String("--"));
+        if (arg == QLatin1String("--dpi") && hasValue) {
+            bool ok = false;
+            settings.dpi = args.at(++i).toDouble(&ok);
+            if (!ok || settings.dpi < 72.0 || settings.dpi > 2400.0)
+                error = QStringLiteral("--dpi braucht eine Zahl zwischen 72 und 2400");
+        } else if (arg == QLatin1String("--report") && hasValue)
+            report = args.at(++i);
+        else if (arg == QLatin1String("--pages") && hasValue)
+            pagesDir = args.at(++i);
+        else if (arg == QLatin1String("--no-save"))
+            save = false;
+        else if (arg.startsWith(QLatin1String("--")))
+            error = QStringLiteral("Unbekannte oder unvollständige Angabe %1").arg(arg);
+        else
+            inputs << arg;
+    }
+    QStringList files;
+    for (const QString& input : std::as_const(inputs)) {
+        if (QFileInfo(input).isDir()) {
+            QStringList found;
+            QDirIterator it(input, {QStringLiteral("*.vte")}, QDir::Files, QDirIterator::Subdirectories);
+            while (it.hasNext())
+                found << it.next();
+            found.sort();
+            files << found;
+        } else
+            files << input;
+    }
+    if (error.isEmpty() && files.isEmpty())
+        error = QStringLiteral("Keine Vorlage angegeben");
+    if (!error.isEmpty()) {
+        message(QStringLiteral("--template-shrink-images: %1").arg(error));
+        message(QStringLiteral("Aufruf: tangenta --template-shrink-images <ordner|datei.vte> [weitere] [--dpi 300] "
+                               "[--report <bericht.json>] [--pages <ordner>] [--no-save]"));
+        return 2;
+    }
+    if (!pagesDir.isEmpty() && !QDir().mkpath(pagesDir)) {
+        message(QStringLiteral("--pages: Ordner %1 lässt sich nicht anlegen").arg(pagesDir));
+        return 2;
+    }
+    // Wie run: ohne Benutzerdaten rechnen
+    const qrbill::Creditor creditor = qrbill::optionsCreditor();
+    const bool available = qrbill::optionsAvailable();
+    qrbill::setOptionsCreditor({});
+    qrbill::setOptionsAvailable(false);
+    const auto restore = qScopeGuard([creditor, available] {
+        qrbill::setOptionsCreditor(creditor);
+        qrbill::setOptionsAvailable(available);
+    });
+
+    int exitCode = 0;
+    qint64 totalBefore = 0, totalAfter = 0;
+    int lowBeforeTotal = 0, lowAfterTotal = 0;
+    QHash<QString, QString> unique; // Bild im Pool -> Ergebnis (dieselben Fotos in allen Sprachen)
+    QJsonArray entries;
+    for (const QString& path : std::as_const(files)) {
+        QJsonObject entry;
+        entry[QStringLiteral("file")] = QDir::fromNativeSeparators(path);
+        const qint64 before = QFileInfo(path).size();
+        std::unique_ptr<Document> doc = io::load(path, &error);
+        if (!doc) {
+            entry[QStringLiteral("error")] = error;
+            entries << entry;
+            message(QStringLiteral("%1: %2").arg(path, error));
+            exitCode = 1;
+            continue;
+        }
+        QTranslator translator;
+        if (loadTranslation(translator, doc->templateLanguage()))
+            QCoreApplication::installTranslator(&translator);
+        if (!missingFonts(*doc).isEmpty())
+            loadUserFonts(); // Seitenbilder wie bei --template-refresh
+        QJsonArray pageImages;
+        const int lowBefore =checkCopy(*doc, path, pagesDir, QStringLiteral("vor"), pageImages);
+        const QList<imageshrink::Entry> result = imageshrink::shrink(*doc, settings);
+        QJsonArray images;
+        bool changed = false;
+        for (const imageshrink::Entry& e : result) {
+            changed = changed || !e.newKey.isEmpty();
+            unique.insert(e.oldKey, e.action);
+            QJsonObject i;
+            i[QStringLiteral("key")] = e.oldKey.left(12);
+            i[QStringLiteral("action")] = e.action;
+            i[QStringLiteral("uses")] = e.uses;
+            i[QStringLiteral("dpi")] = std::round(e.dpi);
+            i[QStringLiteral("pixels")] = QStringLiteral("%1x%2").arg(e.oldPixels.width()).arg(e.oldPixels.height());
+            i[QStringLiteral("format")] = e.oldFormat;
+            i[QStringLiteral("bytes")] = double(e.oldBytes);
+            if (!e.newKey.isEmpty()) {
+                i[QStringLiteral("newDpi")] = std::round(e.newDpi);
+                i[QStringLiteral("newPixels")] = QStringLiteral("%1x%2").arg(e.newPixels.width()).arg(e.newPixels.height());
+                i[QStringLiteral("newFormat")] = e.newFormat;
+                i[QStringLiteral("newBytes")] = double(e.newBytes);
+            }
+            images << i;
+        }
+        const int lowAfter = checkCopy(*doc, path, pagesDir, QStringLiteral("nach"), pageImages);
+        entry[QStringLiteral("images")] = images;
+        entry[QStringLiteral("lowBefore")] = lowBefore;
+        entry[QStringLiteral("lowAfter")] = lowAfter;
+        if (!pageImages.isEmpty())
+            entry[QStringLiteral("pageImages")] = pageImages;
+        lowBeforeTotal += std::max(0, lowBefore);
+        lowAfterTotal += std::max(0, lowAfter);
+        if (lowAfter > lowBefore)
+            message(QStringLiteral("%1: Druckprüfung meldet nachher mehr Bilder unter %2 dpi (%3 statt %4)")
+                        .arg(path).arg(settings.dpi).arg(lowAfter).arg(lowBefore));
+        // Vorschaubild und Manifest bleiben; gespeichert wird nur, wenn sich ein Bild geändert hat
+        if (save && changed && !io::save(*doc, path, &error, io::thumbnailPng(path))) {
+            entry[QStringLiteral("error")] = error;
+            message(QStringLiteral("%1: %2").arg(path, error));
+            exitCode = 1;
+        }
+        const qint64 after = QFileInfo(path).size();
+        entry[QStringLiteral("bytesBefore")] = double(before);
+        entry[QStringLiteral("bytesAfter")] = double(after);
+        totalBefore += before;
+        totalAfter += after;
+        entries << entry;
+    }
+    QHash<QString, int> actions;
+    for (const QString& action : std::as_const(unique))
+        ++actions[action];
+    QJsonObject summary;
+    for (auto it = actions.cbegin(); it != actions.cend(); ++it)
+        summary[it.key()] = it.value();
+    QJsonObject result;
+    result[QStringLiteral("files")] = entries;
+    result[QStringLiteral("dpi")] = settings.dpi;
+    result[QStringLiteral("bytesBefore")] = double(totalBefore);
+    result[QStringLiteral("bytesAfter")] = double(totalAfter);
+    result[QStringLiteral("lowBefore")] = lowBeforeTotal;
+    result[QStringLiteral("lowAfter")] = lowAfterTotal;
+    result[QStringLiteral("uniqueImages")] = summary;
+    QStringList parts;
+    for (auto it = actions.cbegin(); it != actions.cend(); ++it)
+        parts << QStringLiteral("%1 %2").arg(it.key()).arg(it.value());
+    parts.sort();
+    message(QStringLiteral("%1 Vorlagen: %2 MB -> %3 MB; Bilder: %4; unter %5 dpi vorher %6, nachher %7")
+                .arg(files.size())
+                .arg(totalBefore / 1e6, 0, 'f', 1)
+                .arg(totalAfter / 1e6, 0, 'f', 1)
+                .arg(parts.join(QStringLiteral(", ")))
+                .arg(settings.dpi)
+                .arg(lowBeforeTotal)
+                .arg(lowAfterTotal));
+    const QByteArray json = QJsonDocument(result).toJson(QJsonDocument::Indented);
+    if (report.isEmpty()) {
+        std::fwrite(json.constData(), 1, size_t(json.size()), stdout);
+        std::fflush(stdout);
+    } else {
+        QFile out(report);
         if (!out.open(QIODevice::WriteOnly | QIODevice::Truncate) || out.write(json) != json.size()) {
             message(QStringLiteral("--report: %1").arg(out.errorString()));
             return 1;

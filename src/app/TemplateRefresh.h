@@ -45,5 +45,16 @@ QStringList missingFonts(const Document& doc);
 // es keine gibt
 bool loadTranslation(QTranslator& translator, const QString& language);
 
+// Bilder auf Druckauflösung (ROKA 16.12.2026, Release 0.95: Setup rund 1 GB wegen der KI-Fotos in den Vorlagen):
+//
+//   tangenta --template-shrink-images <ordner|datei.vte> [weitere …] [--dpi 300] [--report <bericht.json>]
+//            [--pages <ordner>] [--no-save]
+//
+// Je Vorlage (Ordner: alle .vte darunter) imageshrink::shrink: Bilder über 1.2 × dpi in ihrer grössten Platzierung
+// werden auf dpi verkleinert, deckende Fotos JPEG (Qualität 90), Transparenz bleibt PNG. Gespeichert wird mit dem
+// unveränderten Vorschaubild und Manifest. Die Druckprüfung zählt «Bild unter 300 dpi» vorher und nachher (lowBefore,
+// lowAfter). --pages: Seitenbilder <Name>-s<N>-vor.png und -nach.png zur Sichtprüfung. Rückgabe wie run.
+int runShrinkImages(const QStringList& args);
+
 } // namespace templaterefresh
 } // namespace vek

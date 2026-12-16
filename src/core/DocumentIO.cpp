@@ -87,9 +87,9 @@ void collectMeshes(const Node& node, QStringList& keys)
 }
 
 // Schlüssel aller Bilder im Baum, jeder nur einmal
-void collectImages(const Node& node, QStringList& keys)
+void collectImages(const Node& node, QStringList& keys, bool imageObjects = true)
 {
-    if (const auto* image = node_cast<ImageObject>(&node); image && !keys.contains(image->key()))
+    if (const auto* image = node_cast<ImageObject>(&node); imageObjects && image && !keys.contains(image->key()))
         keys << image->key();
     // Bitmap-Muster (Füllung, Mustertransparenz)
     if (const auto* o = node_cast<DrawObject>(&node)) {
@@ -131,7 +131,7 @@ void collectImages(const Node& node, QStringList& keys)
             keys << bg.mid(5);
     }
     for (int i = 0; i < node.childCount(); ++i)
-        collectImages(*node.child(i), keys);
+        collectImages(*node.child(i), keys, imageObjects);
 }
 
 QString tr(const char* text)
@@ -432,13 +432,26 @@ bool save(const Document& doc, const QString& path, QString* error, const QByteA
     return true;
 }
 
-QImage thumbnail(const QString& path)
+QByteArray thumbnailPng(const QString& path)
 {
     FileZipReader zip(path);
     QByteArray png;
     if (!zip.read(kThumbnailEntry, png))
         return {};
-    return QImage::fromData(png, "PNG");
+    return png;
+}
+
+QImage thumbnail(const QString& path)
+{
+    const QByteArray png = thumbnailPng(path);
+    return png.isEmpty() ? QImage() : QImage::fromData(png, "PNG");
+}
+
+QStringList imageKeys(const Node& root, bool imageObjects)
+{
+    QStringList keys;
+    collectImages(root, keys, imageObjects);
+    return keys;
 }
 
 QJsonObject manifest(const QString& path)

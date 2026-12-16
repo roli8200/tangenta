@@ -230,6 +230,7 @@ add_library(vekcore STATIC
     src/core/Hyphenator.cpp
     src/core/ImageObject.cpp
     src/core/ImageExpand.cpp
+    src/core/ImageShrink.cpp
     src/core/ImageAdjust.cpp
     src/core/ImageCorrect.cpp
     src/core/ImagePool.cpp

@@ -33,12 +33,14 @@ int main(int argc, char* argv[])
         // Hilfe und unbekannte Optionen: Text ausgeben, nie ein Fenster (früher galt «--help» als Dateiname und das
         // Hauptfenster ging auf)
         static const QList<QByteArray> known = {"--install-fonts", "--remove-fonts", "--apply-fonts", "--template-refresh",
+                                                "--template-shrink-images",
                                                 "--fonts-dialog", "--mcp"};
         if (a == "--help" || a == "-h" || a == "/?" || a == "--version") {
             std::fputs("TANGENTA " VEK_VERSION "\n"
                        "  tangenta [Datei …]                 Dateien oder tangenta:-Links öffnen\n"
                        "  tangenta --mcp[=PORT]              MCP-Schnittstelle einschalten\n"
                        "  tangenta --template-refresh …      Vorlagen-Werkzeug (Vorschaubild, Bericht; ohne Fenster)\n"
+                       "  tangenta --template-shrink-images … Vorlagenbilder auf Druckauflösung (ohne Fenster)\n"
                        "  tangenta --install-fonts|--remove-fonts|--apply-fonts …   Schriften (Setup)\n",
                        stdout);
             return 0;
@@ -52,13 +54,14 @@ int main(int argc, char* argv[])
             return vek::bundledfonts::runCommandLine(QCoreApplication::arguments());
         }
         // Vorlagen-Werkzeug (ROKA 07.12.2026, TemplateRefresh.h): Vorschaubild neu, Seitenbilder, Bericht; nie ein Fenster
-        if (a == "--template-refresh") {
+        if (a == "--template-refresh" || a == "--template-shrink-images") {
             vek::templaterefresh::prepareEnvironment();
             QApplication::setOrganizationName(QStringLiteral("Tangenta"));
             QApplication::setApplicationName(QStringLiteral("Tangenta"));
             QApplication tool(argc, argv);
             QApplication::setApplicationVersion(QStringLiteral(VEK_VERSION));
-            return vek::templaterefresh::run(QApplication::arguments());
+            return a == "--template-refresh" ? vek::templaterefresh::run(QApplication::arguments())
+                                             : vek::templaterefresh::runShrinkImages(QApplication::arguments());
         }
     }
     QApplication::setOrganizationName(QStringLiteral("Tangenta"));

@@ -30,6 +30,11 @@ inline constexpr char TemplateSuffix[] = "vte";
 bool save(const Document& doc, const QString& path, QString* error = nullptr, const QByteArray& thumbnailPng = {});
 // Vorschaubild aus einer gespeicherten Datei, ohne das Dokument zu laden; leer, wenn keines drin ist
 QImage thumbnail(const QString& path);
+// Dasselbe als unveränderte PNG-Datei (Vorlagen-Werkzeug: Vorschaubild beim erneuten Speichern behalten)
+QByteArray thumbnailPng(const QString& path);
+// Schlüssel aller Bilder, die das Speichern unter root mitnimmt (Bildobjekte, Muster, 3D, Tabellen, platzierte
+// Seiten …); imageObjects = false: ohne die Bildobjekte des Baums selbst (die platzierter Seiten zählen weiter)
+QStringList imageKeys(const Node& root, bool imageObjects = true);
 // manifest.json einer gespeicherten Datei (Vorlagen-Dialog: Titel und Sprache). Liest nur das Inhaltsverzeichnis des
 // Containers und den kleinen Eintrag, nicht das ganze Dokument (Netzlaufwerke); leer bei Fehler
 QJsonObject manifest(const QString& path);
