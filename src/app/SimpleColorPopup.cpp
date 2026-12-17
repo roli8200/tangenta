@@ -61,9 +61,19 @@ SimpleColorPopup::SimpleColorPopup(Editor& editor, const QString& title, bool al
 
 QList<Color> SimpleColorPopup::basicColors()
 {
-    return {Color(255, 255, 255), Color(0, 0, 0),     Color(77, 77, 77),    Color(153, 153, 153), Color(214, 58, 38),
-            Color(242, 121, 58),  Color(255, 209, 102), Color(47, 138, 76), Color(47, 127, 216),  Color(36, 27, 70),
-            Color(110, 58, 120),  Color(255, 153, 204)};
+    // Je Spalte ein Farbton (Rot, Orange, Gelb, Grün, Türkis, Blau, Violett, Rosa), je Zeile eine Stufe; zuoberst Grautöne
+    // (ROKA 17.12.2026: dreimal so viele wie die früheren zwölf, die alle dabei sind)
+    static const quint32 values[] = {
+        0xffffff, 0xf2f2f2, 0xd9d9d9, 0x999999, 0x4d4d4d, 0x262626, 0x000000, 0xf4f1ea, // Grautöne
+        0xfbd3cf, 0xfde2c8, 0xfff2c2, 0xd5ecd9, 0xcfeeee, 0xd3e5f8, 0xe2d8f0, 0xffd6ea, // hell
+        0xd63a26, 0xf2793a, 0xffd166, 0x2f8a4c, 0x1a9e9a, 0x2f7fd8, 0x6e3a78, 0xff99cc, // kräftig
+        0x9b2418, 0xb2531c, 0xc99a1d, 0x1f5c33, 0x0f6664, 0x1d4f8c, 0x4a2560, 0xb0416f, // tief
+        0x5a1610, 0x6b3410, 0x6e5410, 0x13361f, 0x0b3b3a, 0x0f2a4d, 0x241b46, 0x5e1f3c, // dunkel
+    };
+    QList<Color> out;
+    for (const quint32 v : values)
+        out << Color(std::uint8_t(v >> 16), std::uint8_t(v >> 8), std::uint8_t(v));
+    return out;
 }
 
 void SimpleColorPopup::rebuild()

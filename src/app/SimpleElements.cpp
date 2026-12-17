@@ -239,6 +239,35 @@ const QList<GradientSpec>& gradients()
         {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Lavendel"), 0xe0c3fc, 0x8ec5fc, 1},
         {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Lichtkreis"), 0xffffff, 0xd7e1ec, 3},
         {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Lichtkreis Blau"), 0xfff1eb, 0xace0f9, 3},
+        // Dreimal so viele (ROKA 17.12.2026)
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Morgenrot"), 0xffd6c0, 0xf79d84, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Abendrot"), 0xf9b16e, 0xd9455f, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Polarlicht"), 0x43c6ac, 0x191654, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Gletschersee"), 0xe0f7fa, 0x7fc8d6, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Aprikose"), 0xfff1e0, 0xffc49b, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Flieder"), 0xf3e7ff, 0xc7a8e8, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Salbei"), 0xeef3ea, 0xb5c9a8, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Ozean"), 0x4facfe, 0x0b3d91, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Glut"), 0xff9a44, 0xfc6076, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Zitrone"), 0xfffbd5, 0xf9e27d, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Beere"), 0xc1447d, 0x5f2c82, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Tannenwald"), 0x5a8f5c, 0x1f3d2b, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Stahl"), 0xdfe4ea, 0x8e9eab, 2},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Champagner"), 0xfdf6e9, 0xe8d3a9, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Koralle"), 0xffc3a0, 0xff7a7a, 2},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Lagune"), 0xa8edea, 0x3fb8af, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Dämmerung"), 0x7f7fd5, 0x2c2c54, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Rosé"), 0xfde2e4, 0xf4acb7, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Herbstlaub"), 0xf4c06b, 0xb5562b, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Eisberg"), 0xffffff, 0xbfd7ea, 2},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Mokka"), 0xd7b899, 0x6f4e37, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Smaragd"), 0x7ee8c5, 0x0f7a5a, 1},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Graphit"), 0x4b5563, 0x111827, 0},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Pistazie"), 0xf1f8e4, 0xc5e1a5, 2},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Lichtkreis Gold"), 0xfff8e1, 0xf2c56b, 3},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Lichtkreis Rosa"), 0xfff5f7, 0xf6b6c8, 3},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Lichtkreis Mint"), 0xf4fffb, 0x9fe3cc, 3},
+        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Lichtkreis Nacht"), 0x3a4a6b, 0x0d1424, 3},
     };
     return list;
 }
@@ -246,14 +275,42 @@ const QList<GradientSpec>& gradients()
 constexpr int kDocumentGradients = 2;
 
 // Zweifarbige Muster (Patterns.h) für Hintergründe, mit Kachelgrösse in mm
+// Ohne Farbwelt (way) in den Farben des Dokuments, sonst fest in zwei abgestimmten Tönen
 struct PatternSpec {
     int index;
     double tile;
+    const char* way = nullptr; // Name der Farbwelt (tr)
+    quint32 fg = 0;
+    quint32 bg = 0;
 };
 const QList<PatternSpec>& patternSpecs()
 {
+    // Farbwelten (ROKA 17.12.2026: dreimal so viele Muster), je zwei Muster
+    struct Way {
+        const char* name;
+        quint32 fg, bg;
+    };
+    static const Way sand{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Sand"), 0xe3d5bf, 0xf8f3ea};
+    static const Way sage{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Salbei"), 0xc3d3bd, 0xf1f5ee};
+    static const Way sky{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Himmel"), 0xbcd8f0, 0xf0f7fd};
+    static const Way rose{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Rosé"), 0xf3c4cc, 0xfdf1f3};
+    static const Way lemon{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Zitrone"), 0xf3e08a, 0xfffbe6};
+    static const Way lilac{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Flieder"), 0xd4c5ec, 0xf6f2fc};
+    static const Way night{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Nacht"), 0x2e3a55, 0x1b2335};
+    static const Way ink{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Tinte"), 0x35547d, 0x1f3a5f};
+    static const Way clay{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Terrakotta"), 0xe8a383, 0xfbeee6};
+    static const Way mint{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Mint"), 0xa9e2cf, 0xeefaf5};
+    static const Way graphite{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Graphit"), 0x3c4350, 0x272c35};
+    static const Way chalk{QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Kreide"), 0xe4e4e4, 0xffffff};
+    auto w = [](int index, double tile, const Way& way) { return PatternSpec{index, tile, way.name, way.fg, way.bg}; };
     static const QList<PatternSpec> list{{7, 8.0},  {8, 10.0}, {1, 10.0}, {3, 8.0},  {0, 16.0}, {5, 8.0},
-                                         {10, 10.0}, {11, 8.0}, {12, 10.0}, {13, 8.0}, {15, 10.0}, {9, 12.0}};
+                                         {10, 10.0}, {11, 8.0}, {12, 10.0}, {13, 8.0}, {15, 10.0}, {9, 12.0},
+                                         w(2, 10.0, sand),     w(7, 8.0, sand),       w(4, 8.0, sage),      w(13, 10.0, sage),
+                                         w(14, 10.0, sky),     w(10, 12.0, sky),      w(6, 8.0, rose),      w(15, 10.0, rose),
+                                         w(1, 8.0, lemon),     w(8, 12.0, lemon),     w(12, 10.0, lilac),   w(11, 8.0, lilac),
+                                         w(5, 8.0, night),     w(7, 6.0, night),      w(9, 14.0, ink),      w(3, 6.0, ink),
+                                         w(0, 12.0, clay),     w(12, 12.0, clay),     w(10, 10.0, mint),    w(14, 12.0, mint),
+                                         w(13, 8.0, graphite), w(15, 12.0, graphite), w(5, 10.0, chalk),    w(6, 6.0, chalk)};
     return list;
 }
 
@@ -797,6 +854,14 @@ Catalog::Catalog()
     };
     addLibrary(Section::Shapes, library::shapes());
     addLibrary(Section::Lines, library::lines());
+    // Handgezeichnete Linien (ROKA 17.12.2026): die linienartigen Striche auch unter «Linien», als Verweis hand-stroke-…
+    {
+        const QString group = SimpleSidebar::tr("Handgezeichnete Linien");
+        for (const QString& id : lineStrokeIds()) {
+            add(QStringLiteral("hand-") + id, Section::Lines, group, strokeName(id), strokeKeywords(id) + QStringLiteral(" linie line handgezeichnet"));
+            m_elements.last().english = strokeEnglish(id);
+        }
+    }
     // Striche und Akzente (von Hand): die Übersicht zeigt eine Auswahl, «Alle anzeigen» die Gruppen
     {
         const QStringList all = strokeIds();
@@ -901,7 +966,9 @@ Catalog::Catalog()
             gradients()[i].kind == 3 ? QStringLiteral("radial gradient glow") : QStringLiteral("gradient"));
     const QString patternGroup = SimpleSidebar::tr("Muster");
     for (int i = 0; i < patternSpecs().size(); ++i)
-        add(QStringLiteral("bg-pattern-%1").arg(i), Section::Backgrounds, patternGroup, patterns::twoColorName(patternSpecs()[i].index),
+        add(QStringLiteral("bg-pattern-%1").arg(i), Section::Backgrounds, patternGroup,
+            patternSpecs()[i].way ? SimpleSidebar::tr("%1 %2").arg(patterns::twoColorName(patternSpecs()[i].index), trs(patternSpecs()[i].way))
+                                  : patterns::twoColorName(patternSpecs()[i].index),
             QStringLiteral("pattern texture"));
     // Mockups (SimpleMockups.cpp): nur, wenn die Fotos da sind
     for (const mockups::Info& m : mockups::catalog()) {
@@ -940,9 +1007,13 @@ QList<int> Catalog::section(Section section) const
 
 bool Catalog::setBackgroundColors(const QList<Color>& documentColors)
 {
-    // Dokument- bzw. CI-Farben zuerst, dann angenehme Grundfarben; höchstens 16
+    // Dokument- bzw. CI-Farben zuerst, dann angenehme Grundfarben (helle, mittlere, dunkle); höchstens 48
     static const QList<quint32> defaults{0xffffff, 0xf4f1ea, 0xfdf0e6, 0xe8f1fb, 0xe6f4ef, 0xfde8ec, 0xf1ecfa, 0xfff6d6,
-                                         0x1f2937, 0x13474f, 0x7a2e3b, 0xd9b48f};
+                                         0x1f2937, 0x13474f, 0x7a2e3b, 0xd9b48f,
+                                         0xf7f7f5, 0xeef2f5, 0xfaf3e3, 0xe9f5e1, 0xe0f4f7, 0xfbe4d8, 0xf6e1f0, 0xece6dc,
+                                         0xf2c6a0, 0xa9c8b5, 0x9cc3e0, 0xe8b4bc, 0xc8b6e2, 0xf4d06f, 0x8fb8b2, 0xd98c6c,
+                                         0x0f172a, 0x2d3a2e, 0x3b2f4a, 0x5a3e2b, 0x0b3c5d, 0x4a1c2b, 0x264653, 0x343a40};
+    constexpr int kMaxColors = 48;
     QList<Color> colors;
     for (const Color& c : documentColors) {
         const Color opaque(c.r, c.g, c.b);
@@ -950,9 +1021,9 @@ bool Catalog::setBackgroundColors(const QList<Color>& documentColors)
             colors << opaque;
     }
     for (quint32 v : defaults)
-        if (colors.size() < 16 && !colors.contains(rgb(v)))
+        if (colors.size() < kMaxColors && !colors.contains(rgb(v)))
             colors << rgb(v);
-    while (colors.size() > 16)
+    while (colors.size() > kMaxColors)
         colors.removeLast();
     if (colors == m_backgroundColors && !m_elements.isEmpty() && indexOf(QStringLiteral("bg-solid-") + colors.value(0).toHex().mid(1)) >= 0)
         return false;
@@ -1043,6 +1114,8 @@ QList<Catalog::Group> Catalog::search(const QString& query, std::optional<Sectio
         const Element& e = m_elements[i];
         if (within && e.section != *within)
             continue;
+        if (!within && e.id.startsWith(QLatin1String("hand-stroke-")))
+            continue; // die handgezeichneten Linien stehen in der Suche über alles schon bei den Strichen
         if (e.section == Section::Backgrounds && e.id.startsWith(QLatin1String("bg-solid-")))
             continue; // Farben finden sich über die Übersicht, nicht über Namen wie «#F4F1EA»
         if (int s = templates::matchScore(words, m_fields[i]); s > 0) {
@@ -1100,6 +1173,8 @@ QString elementName(const QString& id)
         return stickerName(id);
     if (id.startsWith(QLatin1String("stroke-")))
         return strokeName(id);
+    if (id.startsWith(QLatin1String("hand-stroke-")))
+        return strokeName(id.mid(5));
     if (id.startsWith(QLatin1String("gfx-"))) {
         const int i = graphics::indexOfId(id);
         return i >= 0 ? graphics::displayName(i) : id;
@@ -1233,9 +1308,10 @@ std::optional<Fill> backgroundFill(const QString& id, const ElementColors& color
         PatternFill p;
         p.kind = PatternFill::Kind::TwoColor;
         p.index = patternSpecs()[i].index;
-        // Zart: Hauptfarbe aufgehellt auf fast weissem Grund (Text darauf bleibt lesbar)
-        p.fg = mix(colors.primary, Color(255, 255, 255), i % 3 == 2 ? 0.55 : 0.72);
-        p.bg = mix(colors.primary, Color(255, 255, 255), 0.95);
+        // Zart: Hauptfarbe aufgehellt auf fast weissem Grund (Text darauf bleibt lesbar); Farbwelten fest
+        const PatternSpec& spec = patternSpecs()[i];
+        p.fg = spec.way ? rgb(spec.fg) : mix(colors.primary, Color(255, 255, 255), i % 3 == 2 ? 0.55 : 0.72);
+        p.bg = spec.way ? rgb(spec.bg) : mix(colors.primary, Color(255, 255, 255), 0.95);
         p.tile = patternSpecs()[i].tile;
         return Fill::patternFill(p);
     }
@@ -1283,6 +1359,8 @@ std::unique_ptr<DrawObject> makeElement(const QString& id, const Editor& editor,
         return makeSticker(id, w, colors);
     if (id.startsWith(QLatin1String("stroke-")))
         return makeStroke(id, w, colors);
+    if (id.startsWith(QLatin1String("hand-stroke-")))
+        return makeStroke(id.mid(5), w, colors);
     if (id.startsWith(QLatin1String("gfx-"))) {
         // Grafik mit ihren eigenen Farben; Logos etwas kleiner (wie die Symbole)
         const int i = graphics::indexOfId(id);

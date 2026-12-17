@@ -1556,7 +1556,15 @@ QStringList overviewIds(Section section)
         return {QStringLiteral("rect"), QStringLiteral("roundrect"), QStringLiteral("circle"), QStringLiteral("triangle"),
                 QStringLiteral("star"), QStringLiteral("heart"),     QStringLiteral("arrow"),  QStringLiteral("callout")};
     case Section::Lines:
-        return {QStringLiteral("line"), QStringLiteral("line-arrow"), QStringLiteral("line-dashed"), QStringLiteral("line-dots")};
+        // zweite Reihe: handgezeichnete Linien (Verweise auf die Striche, ROKA 17.12.2026)
+        return {QStringLiteral("line"),
+                QStringLiteral("line-arrow"),
+                QStringLiteral("line-dashed"),
+                QStringLiteral("line-dots"),
+                QStringLiteral("hand-stroke-u-brush-1"),
+                QStringLiteral("hand-stroke-sw-arc-2"),
+                QStringLiteral("hand-stroke-u-coil-1"),
+                QStringLiteral("hand-stroke-d-curl-1")};
     case Section::Frames:
         return {QStringLiteral("frame-circle"), QStringLiteral("frame-device-phone"), QStringLiteral("frame-polaroid-tilt"),
                 QStringLiteral("grid-2h"),      QStringLiteral("grid-3l"),            QStringLiteral("grid-4")};

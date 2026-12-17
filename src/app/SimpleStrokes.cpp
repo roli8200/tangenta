@@ -554,6 +554,45 @@ const QList<Spec>& specs()
              QList<QPointF> pts{QPointF(0, 2.5), QPointF(35, 3.6), QPointF(75, 2.2), QPointF(96, -2.5), QPointF(99, -6.5 - v)};
              ink.stroke(spline(pts, 30), [v](double t) { return 4.4 * (0.08 + 0.92 * smoothstep(t / 0.25)) * std::pow(1 - t, 0.9 + 0.2 * v) + 0.2; });
          }},
+        // Weitere Linien (ROKA 17.12.2026): Haarlinie, Kringellinie, Aufschwung, gestaffelt
+        {"u-hair", G::Underline, QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Feine Haarlinie"), "fein haarlinie dünn feder linie unterstreichen fine hairline thin pen line underline", 3, 1.0, false,
+         [](Ink& ink, Rng& r, int v) {
+             // Dünn mit spitzen Enden, wie mit der Feder in einem Zug; v = 1 mit einer kürzeren zweiten Linie
+             ink.stroke(wobble(easyLine(r, 0, 100, 1.2, v == 2 ? 2.6 : 0.8), 0.15, 2, quint32(v + 91)), tapered(r.range(1.1, 1.4), 0.3, 0.4, 0.04));
+             if (v == 1)
+                 ink.stroke(translated(wobble(easyLine(r, 14, 86, 1.0, 0.6), 0.15, 2, quint32(v + 93)), 0, 3.4), tapered(0.9, 0.3, 0.4, 0.04));
+         }},
+        {"u-coil", G::Underline, QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Kringellinie"), "kringel schlaufen kringellinie telefonschnur unterstreichen coil loops curly loop line underline", 2, 1.0, false,
+         [](Ink& ink, Rng& r, int v) {
+             // Viele kleine Schlaufen in einem Zug (wie eine Telefonschnur), gegen das Ende etwas flacher
+             const int loops = 8 + 4 * v;
+             const double s = 92.0 / (2 * kPi * loops), rad = s * r.range(1.7, 2.0);
+             const QPolygonF line = sampled([&](double t) {
+                 const double a = 2 * kPi * loops * t;
+                 const double fade = 1.0 - 0.25 * t;
+                 return QPointF(4 + s * a + rad * fade * std::sin(a), -rad * 1.25 * fade * (1 - std::cos(a)) + 0.4 * noise(t * 7, quint32(v + 3)));
+             }, 60 * loops);
+             ink.stroke(line, tapered(r.range(1.3, 1.6), 0.04, 0.1, 0.3));
+         }},
+        {"u-flick", G::Underline, QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Strich mit Aufschwung"), "aufschwung haken schwung ende unterstreichen flick hook tick underline", 2, 1.0, false,
+         [](Ink& ink, Rng& r, int v) {
+             // Fast gerade, am Ende ein kurzer Haken nach oben (v = 1 flacher und länger auslaufend)
+             const QList<QPointF> pts = v ? QList<QPointF>{QPointF(0, 0.8), QPointF(45, 0.4), QPointF(85, 0.9), QPointF(95, -1.5), QPointF(99, -4.5)}
+                                          : QList<QPointF>{QPointF(0, 0.5), QPointF(40, 1.2), QPointF(80, 1.0), QPointF(93, 0.2), QPointF(97, -3.5), QPointF(98.5, -7)};
+             const double w = r.range(2.6, 3.0);
+             ink.stroke(wobble(spline(pts, 30), 0.2, 3, quint32(v + 101)),
+                        [w](double t) { return w * (0.25 + 0.75 * smoothstep(t / 0.1)) * (1.0 - 0.75 * smoothstep((t - 0.75) / 0.25)) + 0.15; });
+         }},
+        {"u-stack", G::Underline, QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Gestaffelte Striche"), "gestaffelt mehrere striche parallel unterstreichen stacked strokes lines underline", 2, 1.0, false,
+         [](Ink& ink, Rng& r, int v) {
+             // Drei (v = 1: zwei) Striche untereinander, jeder etwas kürzer und versetzt
+             const int n = 3 - v;
+             for (int i = 0; i < n; ++i) {
+                 const double s = i * r.range(6, 10), e = 100 - i * r.range(14, 20);
+                 ink.stroke(translated(wobble(easyLine(r, s, e, 1.2, 0.8), 0.25, 3, quint32(v * 5 + i + 111)), 0, i * 4.4),
+                            tapered(r.range(2.2, 2.6) - i * 0.4, 0.1, 0.35));
+             }
+         }},
         // --- Pinselstriche und Swooshes -------------------------------------------------------------------------------
         {"sw-arc", G::Brush, QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Bogen-Swoosh"), "swoosh schwung bogen pinsel arc brush curve", 4, 1.0, false,
          [](Ink& ink, Rng& r, int v) {
@@ -699,6 +738,22 @@ const QList<Spec>& specs()
          [](Ink& ink, Rng&, int v) {
              ink.stroke(spline({QPointF(0, -1.6), QPointF(100, -1.6)}, 20), tapered(v ? 1.8 : 1.2, 0.06, 0.06, 0.2));
              ink.stroke(spline({QPointF(v ? 8 : 0, 1.6), QPointF(v ? 92 : 100, 1.6)}, 20), tapered(v ? 0.8 : 1.2, 0.06, 0.06, 0.2));
+         }},
+        {"d-curl", G::Divider, QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Linie mit Kringel"), "kringel schlaufe mitte trenner zierlinie curl loop middle divider", 2, 1.0, false,
+         [](Ink& ink, Rng& r, int v) {
+             // Ein Zug von links nach rechts, in der Mitte eine (v = 1: drei) Schlaufe nach oben
+             const int loops = v ? 3 : 1;
+             const double rad = v ? 2.9 : 3.4, s = rad * 0.55;
+             const double x0 = 50 - kPi * loops * s;
+             QPolygonF line = spline({QPointF(0, 0.6), QPointF(x0 * 0.5, -0.4), QPointF(x0, 0)}, 24);
+             for (int i = 1; i <= 50 * loops; ++i) {
+                 const double a = 2 * kPi * loops * i / (50.0 * loops);
+                 line << QPointF(x0 + s * a + rad * std::sin(a), -rad * 1.1 * (1 - std::cos(a)));
+             }
+             const QPolygonF rest = spline({line.last(), QPointF((line.last().x() + 100) / 2, 0.5), QPointF(100, -0.5)}, 24);
+             for (int i = 1; i < rest.size(); ++i)
+                 line << rest[i];
+             ink.stroke(wobble(line, 0.15, 3, quint32(v + 121)), tapered(v ? 1.4 : r.range(1.6, 1.9), 0.15, 0.2, 0.2));
          }},
         // --- Handgezeichnete Pfeile ------------------------------------------------------------------------------------
         {"a-straight", G::Arrow, QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Gezeichneter Pfeil"), "pfeil gerade hand arrow straight drawn", 3, 0.8, false,
@@ -1141,6 +1196,18 @@ QString strokeEnglish(const QString& id)
     };
     const Spec* s = specFor(id, nullptr);
     return s ? QString::fromLatin1(names.value(QString::fromLatin1(s->type), "")) : QString();
+}
+
+QStringList lineStrokeIds()
+{
+    // Unterstreichungen, Swooshes ohne Kreis und Tupfer, Trennlinien (ohne die drei Punkte)
+    static const QStringList skip{QStringLiteral("sw-circle"), QStringLiteral("sw-dab"), QStringLiteral("d-threedots")};
+    QStringList out;
+    for (const Spec& s : specs())
+        if ((s.group == Group::Underline || s.group == Group::Brush || s.group == Group::Divider) && !skip.contains(QLatin1String(s.type)))
+            for (int v = 1; v <= s.variants; ++v)
+                out << QStringLiteral("stroke-%1-%2").arg(QLatin1String(s.type)).arg(v);
+    return out;
 }
 
 QString strokeKeywords(const QString& id)

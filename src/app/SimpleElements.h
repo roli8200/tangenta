@@ -131,6 +131,9 @@ QStringList strokeIds();
 QString strokeName(const QString& id);
 QString strokeGroup(const QString& id);
 QStringList strokeGroups();
+// Die linienartigen Striche (Unterstreichungen, Swooshes, Trennlinien) für Elemente › Linien › «Handgezeichnete Linien»;
+// dort mit der Kennung hand-<Strich-Kennung> (Verweis auf den Strich, keine Kopie)
+QStringList lineStrokeIds();
 QString strokeKeywords(const QString& id);
 QString strokeEnglish(const QString& id); // englischer Name (Suche)
 std::unique_ptr<DrawObject> makeStroke(const QString& id, double width, const ElementColors& colors);

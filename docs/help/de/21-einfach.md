@@ -364,12 +364,15 @@ Formen bleiben bearbeitbar. Polygone und Sterne behalten ihre Ecken und Zacken, 
 | **Linien mit Pfeil** | gefüllte und offene Spitzen, schlanke Spitze, Widerhaken, Doppelspitze, halbe Spitze, gestrichelte und gepunktete Pfeile |
 | **Linienenden** | Punkte, Ringe, Quadrate und Rauten (gefüllt und offen), Masslinie, Punkt und Pfeil |
 | **Geschwungen und gewinkelt** | geschwungene Linie und geschwungener Pfeil, Bogen, Winkel- und Stufenpfeil, Wellen- und Zickzacklinie, Schleifenpfeil |
+| **Handgezeichnete Linien** | Pinsel-Unterstriche, feine Haarlinien, Bleistift- und Kreidestriche, Kringellinien, Striche mit Aufschwung, gestaffelte Striche, Swooshes, Trenn- und Zierlinien (auch mit Kringel in der Mitte) |
+
+Die handgezeichneten Linien sind dieselben wie unter [Striche und Akzente](#simple-elemente-strokes); die Übersicht der Linien zeigt in der zweiten Reihe vier davon.
 
 Ist eine Linie ausgewählt, zeigt die [Kontextleiste](#simple-context) neben **Farbe** und **Stärke** die Knöpfe **Strichart** (durchgezogen, gestrichelt, gepunktet) und **Linienenden**. Diese bieten oben die schnelle Wahl (ohne Pfeil, Pfeil am Ende, am Anfang, an beiden Enden), darunter für **Anfang** und **Ende** einzeln alle Linienenden: Pfeile offen und gefüllt, Kreis, Ring, Quadrat, Raute (gefüllt und offen), Querstrich und Punkt. Das gilt für jede Linie, auch für eine selbst gezeichnete.
 
 ### Striche und Akzente {#simple-elemente-strokes}
 
-Rund 130 Striche, die aussehen wie von Hand gezogen: **Unterstreichungen**, **Pinselstriche und Swooshes**, **Trennlinien und Zierlinien**, **Handgezeichnete Pfeile**, **Kreise und Markierungen** (eingekreist, abgehakt, Ausrufezeichen, Funken) sowie **Klammern und Rahmen**. Dazu die Pinselstriche mit künstlerischem Strich: Pinselstrich, Unterstreichung, Schwung, Eingekreist, Textmarker und Pinselwelle.
+Rund 135 Striche, die aussehen wie von Hand gezogen: **Unterstreichungen** (darunter feine Haarlinien, Kringellinien, Striche mit Aufschwung und gestaffelte Striche), **Pinselstriche und Swooshes**, **Trennlinien und Zierlinien**, **Handgezeichnete Pfeile**, **Kreise und Markierungen** (eingekreist, abgehakt, Ausrufezeichen, Funken) sowie **Klammern und Rahmen**. Dazu die Pinselstriche mit künstlerischem Strich: Pinselstrich, Unterstreichung, Schwung, Eingekreist, Textmarker und Pinselwelle.
 
 Ein Strich ist eine gefüllte Fläche: Er färbt sich in der Kontextleiste unter **Füllung** um und wächst beim Vergrössern mit.
 
@@ -514,7 +517,7 @@ Alles Weitere steht unter [Diagramme](04-objekte.md#charts) und [Diagrammdaten](
 
 ### Hintergründe {#simple-elemente-backgrounds}
 
-Ein Klick legt einen Hintergrund auf die aktuelle Seite: **Farben** (zuerst die Farben des Dokuments bzw. des CI), **Farbverläufe** (darunter «Verlauf in der Hauptfarbe» und «Verlauf Haupt- und Zweitfarbe») und **Muster** wie Punkte, Streifen, Karos und Wellen.
+Ein Klick legt einen Hintergrund auf die aktuelle Seite: **Farben** (zuerst die Farben des Dokuments bzw. des CI, dann 36 helle, mittlere und dunkle Grundtöne), **Farbverläufe** (darunter «Verlauf in der Hauptfarbe» und «Verlauf Haupt- und Zweitfarbe», dazu über 40 abgestimmte Verläufe und Lichtkreise) und 36 **Muster** wie Punkte, Streifen, Karos, Rauten und Wellen: die einen zart in der Hauptfarbe des Dokuments, die anderen in festen Farbwelten wie Sand, Salbei, Himmel, Rosé, Nacht oder Kreide.
 
 - Der Hintergrund bedeckt die ganze Seite samt Anschnitt.
 - Er liegt zuunterst auf der Ebene «Hintergrund» und ist gesperrt. So verschieben Sie ihn nicht aus Versehen, wenn Sie auf der Seite klicken.
@@ -564,6 +567,8 @@ In der Eigenschaftsleiste eines Mockups stehen dieselben Einstellungen wie in de
 
 ### Mehr {#simple-elemente-more}
 
+Die vier Elemente stehen als Kacheln mit einer echten Vorschau und ihrem Namen darunter. Ein Klick wirkt wie folgt:
+
 | Element | Wirkung |
 |---|---|
 | **Tabelle** | 3 × 3 Zellen in der Mitte der Seite, siehe [Tabelle](03-werkzeuge.md#tool-table) |
@@ -604,7 +609,22 @@ Hat das Dokument ein CI-Paket, nehmen die Texte dessen Absatzstile (Titel, Unter
 
 ### Schriftkombinationen {#simple-text-combos}
 
-Unter **Schriftkombinationen** stehen rund 40 fertige Textgestaltungen: Schlagzeile mit Unterzeile, Zitat, Preis, Rabatt, «Sale dreifach», Eröffnung, Einladung, Save the Date, Konzert, Flohmarkt, Öffnungszeiten, Gutschein, Datum, Kapitel, Jubiläum und weitere. Jede ist eine Gruppe aus Texten in zwei oder drei abgestimmten Schriften, manchmal mit einer Linie oder einem Farbband.
+Unter **Schriftkombinationen** stehen rund 100 fertige Textgestaltungen. Jede ist eine Gruppe aus Texten in zwei oder drei abgestimmten Schriften, manchmal mit einer Linie, einem Rahmen, einem Etikett oder einem Farbband. Sie sind nach Rubriken geordnet; jede Rubrik zeigt vier Gestaltungen, **Alle anzeigen ›** zeigt die ganze Rubrik, **‹ Alle Kombinationen** führt zurück.
+
+| Rubrik | Beispiele |
+|---|---|
+| **Titel und Unterzeilen** | Schlagzeile mit Unterzeile, Titel mit Balken, Etikett oder Leuchtmarker, Kapitel, grosse Zahl |
+| **Sale und Rabatte** | Sale dreifach, Prozent gross, Sale-Button, Sale-Band, Black Week, Ausverkauf, Rabatt-Etikett |
+| **Preise und Angebote** | Preis, Preisschild, Preis im Kreis, 2 für 1, Neue Kollektion, Gratis-Lieferung, Gutschein |
+| **Anlässe und Events** | Sommerfest, Festival, Eröffnung, Konzert, Wochenmarkt, Poolparty, Spieleabend, Lesung |
+| **Einladungen und Save the Date** | Einladung, Du bist eingeladen, Save the Date mit Rahmen oder Datum, Abendessen, Geburtstag, Hochzeit |
+| **Zitate und Hinweise** | Zitat, Zitat im Rahmen, Spruch, Wussten Sie?, Fakt in Zahlen, Wichtiger Hinweis, Notiz von Hand |
+| **Speisekarten** | Tagesmenü, Kaffeekarte, Gerichte mit Preis, Mittagsmenü, Brunch, Happy Hour, Pizza, Desserts |
+| **Öffnungszeiten und Infos** | Öffnungszeiten (auch als Tabelle), Geöffnet, Betriebsferien, Kontakt, Adresse, Reservation, WLAN, Wir stellen ein |
+| **Etiketten** | Hausgemacht, Glasetikett, Natürlich-Siegel, Handgemacht, Neu, Manufaktur, Limitiert, Geschenkanhänger, Vegan |
+| **Grüsse und Feiertage** | Willkommen, Danke, Frohe Weihnachten, Gutes neues Jahr |
+
+Alle Texte sind Mustertexte: Solange Sie einen nicht ändern, meldet ihn [Vor dem Druck prüfen](#simple-print-check).
 
 - **Anklicken** fügt die Gestaltung in die Mitte der Seite ein, höchstens drei Fünftel so breit wie die Seite. **Ziehen** legt sie an die Stelle, an der Sie loslassen. Beides ist ein Rückgängig-Schritt.
 - **Text ändern:** Doppelklicken Sie auf einen Text in der Gruppe und tippen Sie Ihren eigenen.
@@ -669,7 +689,7 @@ Ein Klick auf ein Feld öffnet die Farbwahl; die neue Farbe ersetzt die Rolle im
 
 #### Farbpaletten {#simple-marke-palettes}
 
-Rund 30 Paletten aus je fünf Farben, eine für jede Rolle. Ein Klick färbt das Dokument um: Flächen, Verläufe, Muster, Konturen, Text, Blockschatten, Tabellen und Diagramme, dazu die Absatzstile, die [Dokumentpalette](05-fuellung-kontur.md) und die Hintergrundfarbe der Seiten. Hat das Dokument noch keinen Hintergrund und ist der Grund der Palette nicht weiss, bekommen die Seiten ihn als Hintergrundfarbe, damit zum Beispiel helle Schrift einer dunklen Palette lesbar bleibt. Ist der Grund dagegen dunkel oder kräftig farbig (etwa ein rotes Plakat mit weisser Schrift) und die Palette hell, bleiben hell und dunkel, wie sie sind: Der Grund nimmt die Hauptfarbe der Palette (bzw. ihre dunkle Textfarbe), die Schrift ihren hellen Grund. **Alle … Paletten anzeigen ›** zeigt alle. Die gewählte Palette ist umrandet.
+Fast 100 Paletten aus je fünf Farben, eine für jede Rolle; die Schrift hebt sich in jeder Palette deutlich vom Grund ab. Ein Klick färbt das Dokument um: Flächen, Verläufe, Muster, Konturen, Text, Blockschatten, Tabellen und Diagramme, dazu die Absatzstile, die [Dokumentpalette](05-fuellung-kontur.md) und die Hintergrundfarbe der Seiten. Hat das Dokument noch keinen Hintergrund und ist der Grund der Palette nicht weiss, bekommen die Seiten ihn als Hintergrundfarbe, damit zum Beispiel helle Schrift einer dunklen Palette lesbar bleibt. Ist der Grund dagegen dunkel oder kräftig farbig (etwa ein rotes Plakat mit weisser Schrift) und die Palette hell, bleiben hell und dunkel, wie sie sind: Der Grund nimmt die Hauptfarbe der Palette (bzw. ihre dunkle Textfarbe), die Schrift ihren hellen Grund. **Alle … Paletten anzeigen ›** zeigt alle. Die gewählte Palette ist umrandet.
 
 Die Palette gilt danach als Stil des Dokuments und wird mit ihm gespeichert: Neue Formen, Sticker, Layouts, Texte und Schriftkombinationen kommen in ihren Farben.
 
@@ -788,7 +808,7 @@ Ist das Fenster schmal, zeigen die Knöpfe nur ihr Symbol (der Name steht dann i
 
 **Mehr …** öffnet die vollen Dialoge wie in «Fortgeschritten», je nach Auswahl zum Beispiel **Zeichen und Absatz …**, **Stile …**, **Füllung …**, **Farbverlauf …**, **Konturstift …**, **Ecken …**, **Transformieren …** und **Objekteigenschaften …**. Ist nichts ausgewählt, bietet es **Seite einrichten …**, **Hintergrund …** und **Seiten verwalten …**; bei einem Bild alle Befehle des Menüs **Bitmaps**.
 
-**Farben wählen:** Ein Farbknopf öffnet eine Auswahl mit den **Hausfarben** des CI, den **Dokumentfarben**, den **Fotofarben** (Hauptfarben der Fotos im Dokument, siehe [Farben aus Fotos](#simple-photo-colors)) und den **Grundfarben**; **Keine** entfernt die Farbe, **Weitere Farben …** öffnet den vollen Farbdialog. Eine Hausfarbe bleibt mit dem CI verbunden. Kommt die bisherige Farbe auch anderswo im Dokument vor, steht unten der Schalter **Überall ändern**: Eingeschaltet ersetzt die gewählte Farbe sie auf allen Seiten, siehe [Farbe überall ändern](#simple-color-replace).
+**Farben wählen:** Ein Farbknopf öffnet eine Auswahl mit den **Hausfarben** des CI, den **Dokumentfarben**, den **Fotofarben** (Hauptfarben der Fotos im Dokument, siehe [Farben aus Fotos](#simple-photo-colors)) und den **Grundfarben** (40 Farben: Grautöne, dann je Spalte ein Farbton in den Stufen hell, kräftig, tief und dunkel); **Keine** entfernt die Farbe, **Weitere Farben …** öffnet den vollen Farbdialog. Eine Hausfarbe bleibt mit dem CI verbunden. Kommt die bisherige Farbe auch anderswo im Dokument vor, steht unten der Schalter **Überall ändern**: Eingeschaltet ersetzt die gewählte Farbe sie auf allen Seiten, siehe [Farbe überall ändern](#simple-color-replace).
 
 **Anschnitt:** So weit dürfen Hintergründe und Bilder über den Seitenrand ragen. Druckereien verlangen meist 3 mm. Der Wert gilt auch für **PDF für die Druckerei**.
 
