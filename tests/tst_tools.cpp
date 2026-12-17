@@ -91,6 +91,8 @@
 #include "ResizeDocumentDialog.h"
 #include "SimpleColorPopup.h"
 #include "SimpleFontCombos.h"
+#include "ElementData.h"
+#include "ElementExport.h"
 #include "SimpleStyles.h"
 #include "SimpleTextEffects.h"
 #include "SimpleDownload.h"
@@ -31927,17 +31929,6 @@ private slots:
         QVERIFY(perGroup.value(SimpleSidebar::tr("Geräte")) >= 10);
         QVERIFY(perGroup.value(SimpleSidebar::tr("Papier")) >= 8);
         QVERIFY(perGroup.value(SimpleSidebar::tr("Retro")) >= 8);
-        // Eigene fette Schrift: Versalhöhe genau, Löcher in A, B, O, 8
-        for (const QChar c : QStringLiteral("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")) {
-            const QPainterPath p = simple::library::glyphOutline(c, 50.0);
-            QVERIFY2(!p.isEmpty(), qPrintable(QString(c)));
-            QVERIFY2(std::abs(p.boundingRect().height() - 50.0) < 0.6, qPrintable(QStringLiteral("%1: %2").arg(c).arg(p.boundingRect().height())));
-            QVERIFY2(p.boundingRect().width() > 10.0, qPrintable(QString(c)));
-        }
-        QVERIFY(simple::library::glyphOutline(QLatin1Char('#'), 50).isEmpty());
-        for (const auto& [c, n] : {std::pair{'A', 2}, std::pair{'B', 3}, std::pair{'O', 2}, std::pair{'8', 3}, std::pair{'L', 1}, std::pair{'X', 1}})
-            QVERIFY2(simple::library::glyphOutline(QLatin1Char(c), 50).toSubpathPolygons().size() == n,
-                     qPrintable(QStringLiteral("%1: %2").arg(QLatin1Char(c)).arg(simple::library::glyphOutline(QLatin1Char(c), 50).toSubpathPolygons().size())));
         simple::ElementColors colors;
         colors.primary = Color(20, 120, 140);
         colors.second = Color(250, 190, 60);
@@ -39680,6 +39671,92 @@ private slots:
                 QTest::qWait(25);
         });
         cleanDocuments(window);
+    }
+
+    // --- Elementdaten neben dem Programm (ROKA 17.12.2026) --------------------------------------------------------------
+private:
+    static const TextObject* firstText(const DrawObject& o)
+    {
+        if (auto* t = dynamic_cast<const TextObject*>(&o))
+            return t;
+        for (int i = 0; i < o.childCount(); ++i)
+            if (auto* c = dynamic_cast<const DrawObject*>(o.child(i)))
+                if (const TextObject* t = firstText(*c))
+                    return t;
+        return nullptr;
+    }
+private slots:
+    void elementDataRoundTrip()
+    {
+        // Exporter: resources/elements neu schreiben, beide Fassungen laden: gleiche Einträge (Namen, Gruppen) und Objekte
+        QTemporaryDir work;
+        QVERIFY(work.isValid());
+        QString where;
+        QCOMPARE(simple::elementexport::roundTrip(QStringLiteral(VEK_SOURCE_DIR "/resources/elements"), work.path(), &where), 0);
+        // Die Pakete im Bauordner (data/elements-<abschnitt>.rcc) enthalten dieselben Einträge
+        for (const QString& key : simple::elementexport::dataSections()) {
+            const QByteArray packed = QJsonDocument(simple::elementdata::readJson(key, QStringLiteral("index.json"))).toJson();
+            simple::elementdata::setSourceDirectory(work.path());
+            const QByteArray written = QJsonDocument(simple::elementdata::readJson(key, QStringLiteral("index.json"))).toJson();
+            simple::elementdata::setSourceDirectory(QString());
+            QVERIFY2(!packed.isEmpty() && packed == written, qPrintable(key));
+        }
+        QCOMPARE(simple::elementdata::entries(QStringLiteral("shapes")).size(), 295);
+        QCOMPARE(simple::elementdata::entries(QStringLiteral("textdesigns")).size(), 102);
+        QCOMPARE(simple::docstyle::palettes().size(), 96);
+        QCOMPARE(simple::docstyle::fontPairs().size(), 22);
+        // Platzhalter: Farben, Breite und Schrift kommen an; Texte der Textdesigns bleiben Mustertext (Vor dem Druck prüfen)
+        simple::ElementColors c;
+        c.primary = Color(10, 90, 160);
+        c.second = Color(240, 160, 20);
+        c.text = Color(20, 20, 20);
+        c.dark = Color(5, 5, 5);
+        c.light = Color(255, 255, 255);
+        c.font = QStringLiteral("Arial");
+        std::unique_ptr<GroupObject> sticker = simple::makeSticker(QStringLiteral("sticker-new"), 50.0, c);
+        QVERIFY(sticker);
+        QVERIFY(sticker->accent() && sticker->accent()->toHex() == c.primary.toHex());
+        QVERIFY2(sticker->boundingRect().width() > 40 && sticker->boundingRect().width() < 55, qPrintable(QString::number(sticker->boundingRect().width())));
+        const TextObject* label = firstText(*sticker);
+        QVERIFY(label);
+        QCOMPARE(label->paragraphs().first().runs.first().format.family, QStringLiteral("Arial"));
+        QCOMPARE(label->plainText(), SimpleSidebar::tr("NEU"));
+        std::unique_ptr<GroupObject> combo = simple::combos::make(QStringLiteral("combo-headline"), 80.0, c, simple::combos::Fonts{QStringLiteral("Georgia"), QStringLiteral("Arial")});
+        QVERIFY(combo);
+        const TextObject* title = firstText(*combo);
+        QVERIFY(title && title->isUnchangedSample());
+        QCOMPARE(title->paragraphs().first().runs.first().format.family, QStringLiteral("Georgia"));
+        // Breite wächst mit, feste Werte bleiben
+        std::unique_ptr<DrawObject> a = simple::library::makeShape(QStringLiteral("shape-heart-round"), 40.0, c);
+        std::unique_ptr<DrawObject> b = simple::library::makeShape(QStringLiteral("shape-heart-round"), 80.0, c);
+        QVERIFY(a && b);
+        QVERIFY(std::abs(b->boundingRect().width() - 2 * a->boundingRect().width()) < 0.01);
+        QCOMPARE(a->style().fill.color.toHex(), c.primary.toHex());
+    }
+    void elementDataMissingPack()
+    {
+        // Fehlt ein Paket, zeigt der Abschnitt einen Hinweis statt leerer Kacheln
+        QTemporaryDir empty;
+        QVERIFY(empty.isValid());
+        simple::elementdata::setSourceDirectory(empty.path());
+        QVERIFY(!simple::elementdata::available(QStringLiteral("shapes")));
+        QVERIFY(simple::elementdata::missingHint(QStringLiteral("Formen"), QStringLiteral("shapes")).contains(QStringLiteral("data/elements-shapes.rcc")));
+        QVERIFY(!simple::library::makeShape(QStringLiteral("shape-heart-round"), 40.0, simple::ElementColors()));
+        {
+            PerspectiveScope scope;
+            MainWindow window;
+            simple::ElementsRegister* reg = openElements(window);
+            QVERIFY(reg);
+            QVERIFY(reg->catalog().section(simple::Section::Shapes).isEmpty());
+            auto* hint = reg->findChild<QLabel*>(QStringLiteral("simpleDataMissing-shapes"));
+            QVERIFY(hint);
+            QVERIFY(hint->text().contains(QStringLiteral("elements-shapes.rcc")));
+            // Symbole und Grafiken haben eigene Pakete und bleiben
+            QVERIFY(!reg->catalog().section(simple::Section::Icons).isEmpty());
+        }
+        simple::elementdata::setSourceDirectory(QString());
+        QVERIFY(simple::elementdata::available(QStringLiteral("shapes")));
+        QVERIFY(simple::library::makeShape(QStringLiteral("shape-heart-round"), 40.0, simple::ElementColors()));
     }
 };
 

@@ -1,5 +1,8 @@
 #include "BundledFontIndex.h"
 
+#ifdef VEK_RESOURCE_PACKS
+#include "ResourcePacks.h"
+#endif
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -76,6 +79,9 @@ QString categoryKey(const QString& category)
 QStringList recommended()
 {
     QStringList out;
+#ifdef VEK_RESOURCE_PACKS
+    resourcepacks::ensure(QStringLiteral("data/fonts.rcc")); // im Programm neben der exe, im Setup eingebettet
+#endif
     QFile file(QStringLiteral(":/fonts/fonts-recommended.json"));
     if (!file.open(QIODevice::ReadOnly))
         return out;

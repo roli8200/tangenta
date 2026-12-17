@@ -147,7 +147,10 @@ foreach ($gfx in 'LICENSE-FluentEmoji.txt', 'LICENSE-OpenMoji.txt', 'LICENSE-Sim
 if (-not (Test-Path (Join-Path $dist 'mockups\mockups.tgm'))) { Write-Warning 'Mockup-Fotos fehlen (resources\mockups\mockups.tgm): Paket ohne Mockups' }
 # Sprachpakete und Daten für «Einfach» (lang\*.rcc, data\*.rcc; build-windows.ps1 aus dem Bauordner): das MSI nimmt die
 # Ordner mit, je Sprache eine Datei (später als Komponente wählbar)
-foreach ($pack in 'lang\de.rcc', 'lang\help-images.rcc', 'data\elements.rcc', 'data\styles.rcc', 'data\rt.rcc') {
+# Elemente, Layouts und Paletten je Abschnitt (data\elements-<abschnitt>.rcc), Trennmuster, Schriftlisten, Exportvorlagen
+$elementPacks = 'shapes', 'lines', 'strokes', 'stickers', 'frames', 'backgrounds', 'more', 'textdesigns', 'layouts', 'palettes' | ForEach-Object { "data\elements-$_.rcc" }
+foreach ($pack in @('lang\de.rcc', 'lang\help-images.rcc', 'data\elements.rcc', 'data\styles.rcc', 'data\rt.rcc', 'data\hyphenation.rcc',
+                    'data\fonts.rcc', 'data\export-templates.rcc') + $elementPacks) {
     if (-not (Test-Path (Join-Path $dist $pack))) { throw "$pack fehlt im Programmordner (build-windows.ps1)" }
 }
 # Ed25519-Signatur der CI-Pakete: TweetNaCl (gemeinfrei), fest im Programm

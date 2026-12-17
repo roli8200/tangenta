@@ -2802,16 +2802,56 @@
         <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – Gráficos vectoriales, maquetación y edición de imágenes.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Software libre bajo la GNU General Public License, versión 3.&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Código fuente en GitHub&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Grafiken: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, MIT-Lizenz, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; die Logos sind Marken ihrer Inhaber (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt beim Programm)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Ilustraciones: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, licencia MIT, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; los logotipos son marcas de sus titulares (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt junto al programa)&lt;/p&gt;</translation>
+        <source>Bestandteil</source>
+        <translation>Componente</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Versión</translation>
+    </message>
+    <message>
+        <source>Lizenz</source>
+        <translation>Licencia</translation>
+    </message>
+    <message>
+        <source>Verwendet für</source>
+        <translation>Se usa para</translation>
+    </message>
+    <message>
+        <source>Programmoberfläche</source>
+        <translation>Interfaz del programa</translation>
+    </message>
+    <message>
+        <source>Symbole, © Paweł Kuna</source>
+        <translation>Iconos, © Paweł Kuna</translation>
+    </message>
+    <message>
+        <source>Grafiken, © Microsoft Corporation</source>
+        <translation>Gráficos, © Microsoft Corporation</translation>
+    </message>
+    <message>
+        <source>Markenlogos; die Logos sind Marken ihrer Inhaber</source>
+        <translation>Logotipos de marcas; los logotipos son marcas de sus titulares</translation>
+    </message>
+    <message>
+        <source>KI-Modelle</source>
+        <translation>Modelos de IA</translation>
+    </message>
+    <message>
+        <source>Rauschminderung</source>
+        <translation>Reducción de ruido</translation>
+    </message>
+    <message>
+        <source>EPS- und PostScript-Import</source>
+        <translation>Importación de EPS y PostScript</translation>
+    </message>
+    <message>
+        <source>Die Lizenztexte liegen als LICENSE-*.txt im Programmordner.</source>
+        <translation>Los textos de las licencias están en la carpeta del programa como LICENSE-*.txt.</translation>
     </message>
     <message>
         <source>Über TANGENTA</source>
         <translation>Acerca de TANGENTA</translation>
-    </message>
-    <message>
-        <source>&lt;p&gt;Symbole: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, MIT-Lizenz, © Paweł Kuna (LICENSE-TablerIcons.txt beim Programm)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Iconos: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, licencia MIT, © Paweł Kuna (LICENSE-TablerIcons.txt incluido con el programa)&lt;/p&gt;</translation>
     </message>
     <message>
         <source>%1 lässt sich nicht lesen.</source>
@@ -25667,6 +25707,46 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
         <translation>Tres Polaroid</translation>
     </message>
     <message>
+        <source>Gross rechts, zwei links</source>
+        <translation>Grande a la derecha, dos a la izquierda</translation>
+    </message>
+    <message>
+        <source>Gross oben, Streifen unten</source>
+        <translation>Grande arriba, franja abajo</translation>
+    </message>
+    <message>
+        <source>Gross mit kleinen ringsum</source>
+        <translation>Grande con pequeñas alrededor</translation>
+    </message>
+    <message>
+        <source>Mosaik</source>
+        <translation>Mosaico</translation>
+    </message>
+    <message>
+        <source>Sechs in drei Spalten</source>
+        <translation>Seis en tres columnas</translation>
+    </message>
+    <message>
+        <source>Acht im Raster</source>
+        <translation>Ocho en cuadrícula</translation>
+    </message>
+    <message>
+        <source>Neun im Raster</source>
+        <translation>Nueve en cuadrícula</translation>
+    </message>
+    <message>
+        <source>Neun randlos</source>
+        <translation>Nueve a sangre</translation>
+    </message>
+    <message>
+        <source>Zwölf im Raster</source>
+        <translation>Doce en cuadrícula</translation>
+    </message>
+    <message>
+        <source>Sechzehn im Raster</source>
+        <translation>Dieciséis en cuadrícula</translation>
+    </message>
+    <message>
         <source>Foto oben, Text unten</source>
         <translation>Foto arriba, texto abajo</translation>
     </message>
@@ -25767,8 +25847,812 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
         <translation>Cita entre fotos</translation>
     </message>
     <message>
-        <source>Nur Fotos</source>
-        <translation>Solo fotos</translation>
+        <source>Firmenname
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>Nombre de la empresa
+Calle y número
+C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>Telefon 000 000 00 00
+name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>Teléfono 000 00 00 00
+nombre@ejemplo.es
+www.ejemplo.es</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00
+name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>+34 000 00 00 00
+nombre@ejemplo.es
+www.ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Bank: Name der Bank · IBAN CH00 0000 0000 0000 0000 0 · MWST-Nr. CHE-000.000.000</source>
+        <translation>Banco: nombre del banco · IBAN CH00 0000 0000 0000 0000 0 · N.º IVA CHE-000.000.000</translation>
+    </message>
+    <message>
+        <source>Ort, Datum</source>
+        <translation>Lugar, fecha</translation>
+    </message>
+    <message>
+        <source>Vorname Name</source>
+        <translation>Nombre Apellido</translation>
+    </message>
+    <message>
+        <source>Absender</source>
+        <translation>Remitente</translation>
+    </message>
+    <message>
+        <source>Fusszeile</source>
+        <translation>Pie de página</translation>
+    </message>
+    <message>
+        <source>Antwort</source>
+        <translation>Respuesta</translation>
+    </message>
+    <message>
+        <source>Gruss</source>
+        <translation>Saludo</translation>
+    </message>
+    <message>
+        <source>Hinweis</source>
+        <translation>Nota</translation>
+    </message>
+    <message>
+        <source>Alle Preise in CHF inkl. MWST</source>
+        <translation>Todos los precios en euros, IVA incluido</translation>
+    </message>
+    <message>
+        <source>Flyer A5 oder A4 hoch</source>
+        <translation>Folleto A5 o A4 vertical</translation>
+    </message>
+    <message>
+        <source>Foto oben, Angebot unten</source>
+        <translation>Foto arriba, oferta abajo</translation>
+    </message>
+    <message>
+        <source>Ihr Angebot</source>
+        <translation>Tu oferta</translation>
+    </message>
+    <message>
+        <source>Kurz und klar: was, wann und für wen</source>
+        <translation>Breve y claro: qué, cuándo y para quién</translation>
+    </message>
+    <message>
+        <source>www.beispiel.ch · Telefon 000 000 00 00</source>
+        <translation>www.ejemplo.es · Teléfono 000 00 00 00</translation>
+    </message>
+    <message>
+        <source>Farbband mit Titel</source>
+        <translation>Franja de color con título</translation>
+    </message>
+    <message>
+        <source>Neu in der Stadt</source>
+        <translation>Nuevo en la ciudad</translation>
+    </message>
+    <message>
+        <source>Grosse Eröffnung</source>
+        <translation>Gran inauguración</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+10 bis 17 Uhr
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>Sábado, 12 de junio
+de 10:00 a 17:00
+Calle y número
+C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>Foto ganzseitig mit Textkasten</source>
+        <translation>Foto a página completa con cuadro de texto</translation>
+    </message>
+    <message>
+        <source>Sommerkonzert</source>
+        <translation>Concierto de verano</translation>
+    </message>
+    <message>
+        <source>Freitag, 2. Juli · 19.30 Uhr</source>
+        <translation>Viernes, 2 de julio · 19:30</translation>
+    </message>
+    <message>
+        <source>Eintritt frei
+Stadtpark, PLZ Ort</source>
+        <translation>Entrada libre
+Parque municipal, C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>Angebot mit rundem Foto</source>
+        <translation>Oferta con foto redonda</translation>
+    </message>
+    <message>
+        <source>Herbstaktion</source>
+        <translation>Oferta de otoño</translation>
+    </message>
+    <message>
+        <source>Nur bis Ende Monat</source>
+        <translation>Solo hasta fin de mes</translation>
+    </message>
+    <message>
+        <source>Vier Fotos und Text</source>
+        <translation>Cuatro fotos y texto</translation>
+    </message>
+    <message>
+        <source>Unsere Arbeit</source>
+        <translation>Nuestro trabajo</translation>
+    </message>
+    <message>
+        <source>Firmenname · Strasse und Nr. · PLZ Ort · www.beispiel.ch</source>
+        <translation>Nombre de la empresa · Calle y número · C.P. Localidad · www.ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Grosser Titel, Foto unten</source>
+        <translation>Título grande, foto abajo</translation>
+    </message>
+    <message>
+        <source>Kurs</source>
+        <translation>Curso</translation>
+    </message>
+    <message>
+        <source>Gestalten lernen</source>
+        <translation>Aprender a diseñar</translation>
+    </message>
+    <message>
+        <source>Jeden Dienstag
+18 bis 20 Uhr
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>Todos los martes
+de 18:00 a 20:00
+Calle y número
+C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>Plakat A3, A2 oder A1 hoch</source>
+        <translation>Cartel A3, A2 o A1 vertical</translation>
+    </message>
+    <message>
+        <source>Grosses Foto, Titel unten</source>
+        <translation>Foto grande, título abajo</translation>
+    </message>
+    <message>
+        <source>Stadtfest</source>
+        <translation>Fiesta de la ciudad</translation>
+    </message>
+    <message>
+        <source>12. bis 14. Juni · Altstadt</source>
+        <translation>Del 12 al 14 de junio · Casco antiguo</translation>
+    </message>
+    <message>
+        <source>Eintritt frei · www.beispiel.ch</source>
+        <translation>Entrada libre · www.ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Schriftplakat auf Farbe</source>
+        <translation>Cartel tipográfico sobre color</translation>
+    </message>
+    <message>
+        <source>Vortrag</source>
+        <translation>Conferencia</translation>
+    </message>
+    <message>
+        <source>Die Zukunft der Stadt</source>
+        <translation>El futuro de la ciudad</translation>
+    </message>
+    <message>
+        <source>Donnerstag, 18. März, 19 Uhr
+Aula, Strasse und Nr., PLZ Ort</source>
+        <translation>Jueves, 18 de marzo, 19:00
+Aula magna, Calle y número, C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>Eintritt frei · Anmeldung unter www.beispiel.ch</source>
+        <translation>Entrada libre · Inscripción en www.ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Foto auf zartem Grund</source>
+        <translation>Foto sobre fondo suave</translation>
+    </message>
+    <message>
+        <source>Ausstellung</source>
+        <translation>Exposición</translation>
+    </message>
+    <message>
+        <source>1. bis 30. April</source>
+        <translation>Del 1 al 30 de abril</translation>
+    </message>
+    <message>
+        <source>Galerie am Markt
+Dienstag bis Sonntag, 10 bis 18 Uhr</source>
+        <translation>Galería del Mercado
+De martes a domingo, de 10:00 a 18:00</translation>
+    </message>
+    <message>
+        <source>Farbe oben, Foto unten</source>
+        <translation>Color arriba, foto abajo</translation>
+    </message>
+    <message>
+        <source>Kino im Park</source>
+        <translation>Cine en el parque</translation>
+    </message>
+    <message>
+        <source>Jeden Freitag im August</source>
+        <translation>Todos los viernes de agosto</translation>
+    </message>
+    <message>
+        <source>Karte A6, A5 oder quadratisch</source>
+        <translation>Tarjeta A6, A5 o cuadrada</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+ab 18 Uhr
+Strasse und Nr., PLZ Ort</source>
+        <translation>Sábado, 12 de junio
+desde las 18:00
+Calle y número, C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>Um Antwort wird gebeten bis 1. Juni</source>
+        <translation>Se ruega confirmar antes del 1 de junio</translation>
+    </message>
+    <message>
+        <source>Klassisch zentriert</source>
+        <translation>Clásico centrado</translation>
+    </message>
+    <message>
+        <source>Foto und Einladung</source>
+        <translation>Foto e invitación</translation>
+    </message>
+    <message>
+        <source>Wir laden Sie ein</source>
+        <translation>Le invitamos</translation>
+    </message>
+    <message>
+        <source>Festlich dunkel</source>
+        <translation>Festivo oscuro</translation>
+    </message>
+    <message>
+        <source>Einladung zum</source>
+        <translation>Invitación a la</translation>
+    </message>
+    <message>
+        <source>Galaabend</source>
+        <translation>Velada de gala</translation>
+    </message>
+    <message>
+        <source>Abendgarderobe · Antwort bis 1. Juni</source>
+        <translation>Traje de etiqueta · Respuesta antes del 1 de junio</translation>
+    </message>
+    <message>
+        <source>Einladung mit Programm</source>
+        <translation>Invitación con programa</translation>
+    </message>
+    <message>
+        <source>Tag der offenen Tür</source>
+        <translation>Puertas abiertas</translation>
+    </message>
+    <message>
+        <source>Samstag, 5. September
+Strasse und Nr., PLZ Ort</source>
+        <translation>Sábado, 5 de septiembre
+Calle y número, C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>A5 oder A4 hoch</source>
+        <translation>A5 o A4 vertical</translation>
+    </message>
+    <message>
+        <source>Foto links, Einladung rechts</source>
+        <translation>Foto a la izquierda, invitación a la derecha</translation>
+    </message>
+    <message>
+        <source>Geburtstagsfest</source>
+        <translation>Fiesta de cumpleaños</translation>
+    </message>
+    <message>
+        <source>Karte A6 oder A5 quer</source>
+        <translation>Tarjeta A6 o A5 horizontal</translation>
+    </message>
+    <message>
+        <source>Foto und Glückwunsch</source>
+        <translation>Foto y felicitación</translation>
+    </message>
+    <message>
+        <source>Herzlichen Glückwunsch</source>
+        <translation>Muchas felicidades</translation>
+    </message>
+    <message>
+        <source>zum Geburtstag</source>
+        <translation>en tu cumpleaños</translation>
+    </message>
+    <message>
+        <source>Alles Liebe, Vorname</source>
+        <translation>Con cariño, Nombre</translation>
+    </message>
+    <message>
+        <source>Rundes Foto auf zartem Grund</source>
+        <translation>Foto redonda sobre fondo suave</translation>
+    </message>
+    <message>
+        <source>Alles Gute!</source>
+        <translation>¡Felicidades!</translation>
+    </message>
+    <message>
+        <source>Von Herzen zu deinem Tag</source>
+        <translation>De corazón en tu día</translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation>Nombre</translation>
+    </message>
+    <message>
+        <source>Schrift zwischen zwei Linien</source>
+        <translation>Texto entre dos líneas</translation>
+    </message>
+    <message>
+        <source>für alles</source>
+        <translation>por todo</translation>
+    </message>
+    <message>
+        <source>Ein paar persönliche Worte
+und ein herzlicher Gruss</source>
+        <translation>Unas palabras personales
+y un cordial saludo</translation>
+    </message>
+    <message>
+        <source>Zwei Polaroids mit Gruss</source>
+        <translation>Dos polaroids con saludo</translation>
+    </message>
+    <message>
+        <source>Frohe Festtage</source>
+        <translation>Felices fiestas</translation>
+    </message>
+    <message>
+        <source>und ein gutes neues Jahr</source>
+        <translation>y feliz año nuevo</translation>
+    </message>
+    <message>
+        <source>Visitenkarte 85 × 55 mm</source>
+        <translation>Tarjeta de visita 85 × 55 mm</translation>
+    </message>
+    <message>
+        <source>Firmenname</source>
+        <translation>Nombre de la empresa</translation>
+    </message>
+    <message>
+        <source>Visitenkarte klassisch</source>
+        <translation>Tarjeta de visita clásica</translation>
+    </message>
+    <message>
+        <source>Farbband links</source>
+        <translation>Franja de color a la izquierda</translation>
+    </message>
+    <message>
+        <source>Visitenkarte mit Foto</source>
+        <translation>Tarjeta de visita con foto</translation>
+    </message>
+    <message>
+        <source>Farbig zentriert</source>
+        <translation>Centrado en color</translation>
+    </message>
+    <message>
+        <source>Hochformat mit rundem Foto</source>
+        <translation>Vertical con foto redonda</translation>
+    </message>
+    <message>
+        <source>Visitenkarte 55 × 85 mm hoch</source>
+        <translation>Tarjeta de visita 55 × 85 mm vertical</translation>
+    </message>
+    <message>
+        <source>A4 hoch, Fenstercouvert C5/C6 rechts</source>
+        <translation>A4 vertical, sobre con ventana C5/C6 a la derecha</translation>
+    </message>
+    <message>
+        <source>Geschäftsbrief</source>
+        <translation>Carta comercial</translation>
+    </message>
+    <message>
+        <source>Briefpapier mit Farbband</source>
+        <translation>Papel de carta con franja de color</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr. · PLZ Ort
+name@beispiel.ch · www.beispiel.ch</source>
+        <translation>Calle y número · C.P. Localidad
+nombre@ejemplo.es · www.ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Brief mit Kopf in der Mitte</source>
+        <translation>Carta con encabezado centrado</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr. · PLZ Ort · www.beispiel.ch</source>
+        <translation>Calle y número · C.P. Localidad · www.ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Ihr Kontakt
+Vorname Name
+Telefon 000 000 00 00
+name@beispiel.ch</source>
+        <translation>Su contacto
+Nombre Apellido
+Teléfono 000 00 00 00
+nombre@ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Rechnung mit QR-Rechnung</source>
+        <translation>Factura con factura QR</translation>
+    </message>
+    <message>
+        <source>Rechnung Nr. 0001</source>
+        <translation>Factura n.º 0001</translation>
+    </message>
+    <message>
+        <source>Zahlbar innert 30 Tagen
+mit dem Zahlteil unten</source>
+        <translation>Pagadero en un plazo de 30 días
+con la parte de pago de abajo</translation>
+    </message>
+    <message>
+        <source>Rechnung</source>
+        <translation>Factura</translation>
+    </message>
+    <message>
+        <source>Kundennummer 0000 · Leistungszeitraum Januar</source>
+        <translation>N.º de cliente 0000 · Periodo de servicio enero</translation>
+    </message>
+    <message>
+        <source>Zahlbar innert 30 Tagen.
+Besten Dank für Ihren Auftrag.</source>
+        <translation>Pagadero en un plazo de 30 días.
+Muchas gracias por su pedido.</translation>
+    </message>
+    <message>
+        <source>Offerte</source>
+        <translation>Presupuesto</translation>
+    </message>
+    <message>
+        <source>Offerte Nr. 0001</source>
+        <translation>Presupuesto n.º 0001</translation>
+    </message>
+    <message>
+        <source>Sehr geehrte Damen und Herren
+Gerne unterbreiten wir Ihnen folgendes Angebot:</source>
+        <translation>Estimados señores:
+Nos complace presentarles el siguiente presupuesto:</translation>
+    </message>
+    <message>
+        <source>Gültig bis 31. März
+Lieferfrist nach Absprache</source>
+        <translation>Válido hasta el 31 de marzo
+Plazo de entrega a convenir</translation>
+    </message>
+    <message>
+        <source>Freundliche Grüsse
+Vorname Name</source>
+        <translation>Atentamente
+Nombre Apellido</translation>
+    </message>
+    <message>
+        <source>Menükarte A4, A5 oder DL hoch</source>
+        <translation>Carta A4, A5 o DL vertical</translation>
+    </message>
+    <message>
+        <source>Getränke</source>
+        <translation>Bebidas</translation>
+    </message>
+    <message>
+        <source>Blattsalat	12.50	mit gerösteten Kernen und Hausdressing
+Kürbissuppe	11.00	mit Ingwer und Kokosmilch</source>
+        <translation>Ensalada verde	12,50	con semillas tostadas y aliño de la casa
+Crema de calabaza	11,00	con jengibre y leche de coco</translation>
+    </message>
+    <message>
+        <source>Gemüserisotto	26.00	mit Bergkäse und Kräutern
+Zanderfilet	34.00	auf Linsen mit Zitronenbutter
+Rindsgeschnetzeltes	38.00	mit Rösti und Marktgemüse</source>
+        <translation>Risotto de verduras	26,00	con queso de montaña y hierbas
+Filete de lucioperca	34,00	sobre lentejas con mantequilla de limón
+Tiras de ternera	38,00	con rösti y verduras del mercado</translation>
+    </message>
+    <message>
+        <source>Schokoladenmousse	12.00	mit Beeren
+Sorbet	9.50	zwei Kugeln nach Saison</source>
+        <translation>Mousse de chocolate	12,00	con frutos rojos
+Sorbete	9,50	dos bolas de temporada</translation>
+    </message>
+    <message>
+        <source>Speisekarte klassisch</source>
+        <translation>Carta clásica</translation>
+    </message>
+    <message>
+        <source>Restaurant</source>
+        <translation>Restaurante</translation>
+    </message>
+    <message>
+        <source>Speisekarte</source>
+        <translation>Carta</translation>
+    </message>
+    <message>
+        <source>Vorspeisen</source>
+        <translation>Entrantes</translation>
+    </message>
+    <message>
+        <source>Hauptgänge</source>
+        <translation>Platos principales</translation>
+    </message>
+    <message>
+        <source>Desserts</source>
+        <translation>Postres</translation>
+    </message>
+    <message>
+        <source>Tagesmenü mit Foto</source>
+        <translation>Menú del día con foto</translation>
+    </message>
+    <message>
+        <source>Mittagsmenü</source>
+        <translation>Menú de mediodía</translation>
+    </message>
+    <message>
+        <source>Montag bis Freitag, 11.30 bis 14 Uhr</source>
+        <translation>De lunes a viernes, de 11:30 a 14:00</translation>
+    </message>
+    <message>
+        <source>Abendkarte dunkel</source>
+        <translation>Carta de noche oscura</translation>
+    </message>
+    <message>
+        <source>Abendkarte</source>
+        <translation>Carta de noche</translation>
+    </message>
+    <message>
+        <source>Getränkekarte zweispaltig</source>
+        <translation>Carta de bebidas a dos columnas</translation>
+    </message>
+    <message>
+        <source>Ohne Alkohol</source>
+        <translation>Sin alcohol</translation>
+    </message>
+    <message>
+        <source>Mineralwasser 5 dl	5.50
+Apfelschorle 3 dl	4.80
+Hausgemachter Eistee	5.00
+Orangensaft	5.20</source>
+        <translation>Agua mineral 50 cl	5,50
+Zumo de manzana con gas 30 cl	4,80
+Té helado casero	5,00
+Zumo de naranja	5,20</translation>
+    </message>
+    <message>
+        <source>Kaffee und Tee</source>
+        <translation>Café y té</translation>
+    </message>
+    <message>
+        <source>Espresso	4.20
+Cappuccino	5.20
+Tee nach Wahl	4.50
+Heisse Schokolade	5.50</source>
+        <translation>Espresso	4,20
+Capuchino	5,20
+Té a elegir	4,50
+Chocolate caliente	5,50</translation>
+    </message>
+    <message>
+        <source>Wein</source>
+        <translation>Vino</translation>
+    </message>
+    <message>
+        <source>Weisswein 1 dl	7.00
+Rotwein 1 dl	7.50
+Rosé 1 dl	7.00</source>
+        <translation>Vino blanco 10 cl	7,00
+Vino tinto 10 cl	7,50
+Rosado 10 cl	7,00</translation>
+    </message>
+    <message>
+        <source>Bier</source>
+        <translation>Cerveza</translation>
+    </message>
+    <message>
+        <source>Lager 3 dl	5.00
+Weizen 5 dl	7.50
+Alkoholfrei 3 dl	5.00</source>
+        <translation>Rubia 30 cl	5,00
+De trigo 50 cl	7,50
+Sin alcohol 30 cl	5,00</translation>
+    </message>
+    <message>
+        <source>Beitrag 1:1, z.B. 1080 × 1080 px</source>
+        <translation>Publicación 1:1, p. ej. 1080 × 1080 px</translation>
+    </message>
+    <message>
+        <source>Zitat auf Farbe</source>
+        <translation>Cita sobre color</translation>
+    </message>
+    <message>
+        <source>Foto mit Titelband</source>
+        <translation>Foto con franja de título</translation>
+    </message>
+    <message>
+        <source>Neu im Sortiment</source>
+        <translation>Novedad en tienda</translation>
+    </message>
+    <message>
+        <source>Mehr unter www.beispiel.ch</source>
+        <translation>Más en www.ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Ankündigung</source>
+        <translation>Anuncio</translation>
+    </message>
+    <message>
+        <source>Jetzt vormerken</source>
+        <translation>Apunta la fecha</translation>
+    </message>
+    <message>
+        <source>Herbstmarkt</source>
+        <translation>Mercado de otoño</translation>
+    </message>
+    <message>
+        <source>Samstag, 9. Oktober
+Altstadt, PLZ Ort</source>
+        <translation>Sábado, 9 de octubre
+Casco antiguo, C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>@konto</source>
+        <translation>@cuenta</translation>
+    </message>
+    <message>
+        <source>Drei Fotos und Titel</source>
+        <translation>Tres fotos y título</translation>
+    </message>
+    <message>
+        <source>Unser Wochenende</source>
+        <translation>Nuestro fin de semana</translation>
+    </message>
+    <message>
+        <source>#stichwort · @konto</source>
+        <translation>#palabraclave · @cuenta</translation>
+    </message>
+    <message>
+        <source>Story mit Foto</source>
+        <translation>Historia con foto</translation>
+    </message>
+    <message>
+        <source>Heute neu</source>
+        <translation>Nuevo hoy</translation>
+    </message>
+    <message>
+        <source>Frisch aus der Backstube</source>
+        <translation>Recién salido del horno</translation>
+    </message>
+    <message>
+        <source>Mehr im Profil</source>
+        <translation>Más en el perfil</translation>
+    </message>
+    <message>
+        <source>Story 9:16, z.B. 1080 × 1920 px</source>
+        <translation>Historia 9:16, p. ej. 1080 × 1920 px</translation>
+    </message>
+    <message>
+        <source>Folie 16:9 oder 4:3</source>
+        <translation>Diapositiva 16:9 o 4:3</translation>
+    </message>
+    <message>
+        <source>Vorname Name · Datum</source>
+        <translation>Nombre Apellido · Fecha</translation>
+    </message>
+    <message>
+        <source>Referent</source>
+        <translation>Ponente</translation>
+    </message>
+    <message>
+        <source>Folientitel</source>
+        <translation>Título de la diapositiva</translation>
+    </message>
+    <message>
+        <source>Titelfolie</source>
+        <translation>Diapositiva de título</translation>
+    </message>
+    <message>
+        <source>Titel der Präsentation</source>
+        <translation>Título de la presentación</translation>
+    </message>
+    <message>
+        <source>Untertitel oder Thema</source>
+        <translation>Subtítulo o tema</translation>
+    </message>
+    <message>
+        <source>Titelfolie mit Foto</source>
+        <translation>Diapositiva de título con foto</translation>
+    </message>
+    <message>
+        <source>Titel, Liste und Foto</source>
+        <translation>Título, lista y foto</translation>
+    </message>
+    <message>
+        <source>Zwei Spalten</source>
+        <translation>Dos columnas</translation>
+    </message>
+    <message>
+        <source>Ausgangslage</source>
+        <translation>Situación inicial</translation>
+    </message>
+    <message>
+        <source>Lösung</source>
+        <translation>Solución</translation>
+    </message>
+    <message>
+        <source>Kapitelfolie</source>
+        <translation>Diapositiva de capítulo</translation>
+    </message>
+    <message>
+        <source>Kapitel 1</source>
+        <translation>Capítulo 1</translation>
+    </message>
+    <message>
+        <source>Kapiteltitel</source>
+        <translation>Título del capítulo</translation>
+    </message>
+    <message>
+        <source>Schlussfolie</source>
+        <translation>Diapositiva final</translation>
+    </message>
+    <message>
+        <source>Vielen Dank</source>
+        <translation>Muchas gracias</translation>
+    </message>
+    <message>
+        <source>Fragen und Diskussion</source>
+        <translation>Preguntas y debate</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+name@beispiel.ch</source>
+        <translation>Nombre Apellido
+nombre@ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Fotocollage und Raster</source>
+        <translation>Collage de fotos y cuadrícula</translation>
+    </message>
+    <message>
+        <source>Flyer</source>
+        <translation>Folleto</translation>
+    </message>
+    <message>
+        <source>Glückwunschkarte</source>
+        <translation>Tarjeta de felicitación</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>Tarjeta de visita</translation>
+    </message>
+    <message>
+        <source>Brief</source>
+        <translation>Carta</translation>
+    </message>
+    <message>
+        <source>Rechnung und Offerte</source>
+        <translation>Factura y presupuesto</translation>
+    </message>
+    <message>
+        <source>Menükarte</source>
+        <translation>Menú</translation>
+    </message>
+    <message>
+        <source>Social Media</source>
+        <translation>Redes sociales</translation>
+    </message>
+    <message>
+        <source>Präsentation</source>
+        <translation>Presentación</translation>
     </message>
     <message>
         <source>Foto und Text</source>
@@ -26418,6 +27302,150 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
         <translation>Halo de luz azul</translation>
     </message>
     <message>
+        <source>Verlauf Morgenrot</source>
+        <translation>Degradado alba</translation>
+    </message>
+    <message>
+        <source>Verlauf Abendrot</source>
+        <translation>Degradado atardecer</translation>
+    </message>
+    <message>
+        <source>Verlauf Polarlicht</source>
+        <translation>Degradado aurora boreal</translation>
+    </message>
+    <message>
+        <source>Verlauf Gletschersee</source>
+        <translation>Degradado lago glaciar</translation>
+    </message>
+    <message>
+        <source>Verlauf Aprikose</source>
+        <translation>Degradado albaricoque</translation>
+    </message>
+    <message>
+        <source>Verlauf Flieder</source>
+        <translation>Degradado lila</translation>
+    </message>
+    <message>
+        <source>Verlauf Salbei</source>
+        <translation>Degradado salvia</translation>
+    </message>
+    <message>
+        <source>Verlauf Ozean</source>
+        <translation>Degradado océano</translation>
+    </message>
+    <message>
+        <source>Verlauf Glut</source>
+        <translation>Degradado brasa</translation>
+    </message>
+    <message>
+        <source>Verlauf Zitrone</source>
+        <translation>Degradado limón</translation>
+    </message>
+    <message>
+        <source>Verlauf Beere</source>
+        <translation>Degradado frutos rojos</translation>
+    </message>
+    <message>
+        <source>Verlauf Tannenwald</source>
+        <translation>Degradado bosque de abetos</translation>
+    </message>
+    <message>
+        <source>Verlauf Stahl</source>
+        <translation>Degradado acero</translation>
+    </message>
+    <message>
+        <source>Verlauf Champagner</source>
+        <translation>Degradado champán</translation>
+    </message>
+    <message>
+        <source>Verlauf Koralle</source>
+        <translation>Degradado coral</translation>
+    </message>
+    <message>
+        <source>Verlauf Lagune</source>
+        <translation>Degradado laguna</translation>
+    </message>
+    <message>
+        <source>Verlauf Dämmerung</source>
+        <translation>Degradado crepúsculo</translation>
+    </message>
+    <message>
+        <source>Verlauf Rosé</source>
+        <translation>Degradado rosado</translation>
+    </message>
+    <message>
+        <source>Verlauf Herbstlaub</source>
+        <translation>Degradado hojas de otoño</translation>
+    </message>
+    <message>
+        <source>Verlauf Eisberg</source>
+        <translation>Degradado iceberg</translation>
+    </message>
+    <message>
+        <source>Verlauf Mokka</source>
+        <translation>Degradado moca</translation>
+    </message>
+    <message>
+        <source>Verlauf Smaragd</source>
+        <translation>Degradado esmeralda</translation>
+    </message>
+    <message>
+        <source>Verlauf Graphit</source>
+        <translation>Degradado grafito</translation>
+    </message>
+    <message>
+        <source>Verlauf Pistazie</source>
+        <translation>Degradado pistacho</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Gold</source>
+        <translation>Halo de luz dorado</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Rosa</source>
+        <translation>Halo de luz rosa</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Mint</source>
+        <translation>Halo de luz menta</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Nacht</source>
+        <translation>Halo de luz nocturno</translation>
+    </message>
+    <message>
+        <source>Himmel</source>
+        <translation>Cielo</translation>
+    </message>
+    <message>
+        <source>Rosé</source>
+        <translation>Rosado</translation>
+    </message>
+    <message>
+        <source>Zitrone</source>
+        <translation>Limón</translation>
+    </message>
+    <message>
+        <source>Flieder</source>
+        <translation>Lila</translation>
+    </message>
+    <message>
+        <source>Nacht</source>
+        <translation>Noche</translation>
+    </message>
+    <message>
+        <source>Tinte</source>
+        <translation>Tinta</translation>
+    </message>
+    <message>
+        <source>Mint</source>
+        <translation>Menta</translation>
+    </message>
+    <message>
+        <source>Kreide</source>
+        <translation>Tiza</translation>
+    </message>
+    <message>
         <source>Rahmen</source>
         <translation>Marco</translation>
     </message>
@@ -26489,6 +27517,10 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
         <translation>Más</translation>
     </message>
     <message>
+        <source>Handgezeichnete Linien</source>
+        <translation>Líneas dibujadas a mano</translation>
+    </message>
+    <message>
         <source>Farbverläufe</source>
         <translation>Degradados</translation>
     </message>
@@ -26503,6 +27535,10 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     <message>
         <source>Muster</source>
         <translation>Patrones</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
     </message>
     <message>
         <source>Farben</source>
@@ -26927,22 +27963,6 @@ Navidad!</translation>
         <translation>Ver todo: %1</translation>
     </message>
     <message>
-        <source>3 × 3 Zellen in der Mitte der Seite</source>
-        <translation>3 × 3 celdas en el centro de la página</translation>
-    </message>
-    <message>
-        <source>Webadresse, Kontakt oder Text als QR-Code</source>
-        <translation>Dirección web, contacto o texto como código QR</translation>
-    </message>
-    <message>
-        <source>Schweizer Einzahlungsschein mit QR-Code</source>
-        <translation>Recibo de pago suizo con código QR</translation>
-    </message>
-    <message>
-        <source>EAN-13 und andere; Inhalt in der Kontextleiste</source>
-        <translation>EAN-13 y otros; contenido en la barra contextual</translation>
-    </message>
-    <message>
         <source>Die Grafiken sind nicht installiert (Datei «graphics/graphics.pack» fehlt).</source>
         <translation>Las ilustraciones no están instaladas (falta el archivo «graphics/graphics.pack»).</translation>
     </message>
@@ -27044,6 +28064,22 @@ Un clic establece el fondo de la página</translation>
         <translation>Subrayado con floritura</translation>
     </message>
     <message>
+        <source>Feine Haarlinie</source>
+        <translation>Línea fina</translation>
+    </message>
+    <message>
+        <source>Kringellinie</source>
+        <translation>Línea de rizos</translation>
+    </message>
+    <message>
+        <source>Strich mit Aufschwung</source>
+        <translation>Trazo ascendente</translation>
+    </message>
+    <message>
+        <source>Gestaffelte Striche</source>
+        <translation>Trazos escalonados</translation>
+    </message>
+    <message>
         <source>Bogen-Swoosh</source>
         <translation>Trazo curvo en arco</translation>
     </message>
@@ -27114,6 +28150,10 @@ Un clic establece el fondo de la página</translation>
     <message>
         <source>Doppellinie</source>
         <translation>Línea doble</translation>
+    </message>
+    <message>
+        <source>Linie mit Kringel</source>
+        <translation>Línea con rizo</translation>
     </message>
     <message>
         <source>Gezeichneter Pfeil</source>
@@ -29281,6 +30321,10 @@ Un clic establece el fondo de la página</translation>
         <translation>Arrastre fotos desde las pestañas «Fotos» y «Búsqueda de imágenes» a las zonas grises.</translation>
     </message>
     <message>
+        <source>Betreff</source>
+        <translation>Asunto</translation>
+    </message>
+    <message>
         <source>Titel</source>
         <translation>Título</translation>
     </message>
@@ -29289,12 +30333,76 @@ Un clic establece el fondo de la página</translation>
         <translation>Fecha y lugar</translation>
     </message>
     <message>
+        <source>Strasse und Nr.</source>
+        <translation>Calle y número</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation>C.P. Localidad</translation>
+    </message>
+    <message>
+        <source>Pos.	Beschreibung	Menge	Preis	Betrag</source>
+        <translation>Pos.	Descripción	Cant.	Precio	Importe</translation>
+    </message>
+    <message>
+        <source>1	Beratung und Konzept	4 Std.	150.00	600.00</source>
+        <translation>1	Asesoramiento y concepto	4 h	150.00	600.00</translation>
+    </message>
+    <message>
+        <source>2	Gestaltung und Satz	6 Std.	120.00	720.00</source>
+        <translation>2	Diseño y maquetación	6 h	120.00	720.00</translation>
+    </message>
+    <message>
+        <source>3	Druckvorbereitung	1 Pauschale	180.00	180.00</source>
+        <translation>3	Preimpresión	1 tarifa fija	180.00	180.00</translation>
+    </message>
+    <message>
+        <source>Zwischensumme	1’500.00</source>
+        <translation>Subtotal	1’500.00</translation>
+    </message>
+    <message>
+        <source>MWST 8,1 %	121.50</source>
+        <translation>IVA 8,1 %	121.50</translation>
+    </message>
+    <message>
+        <source>Total CHF	1’621.50</source>
+        <translation>Total CHF	1’621.50</translation>
+    </message>
+    <message>
+        <source>Empfänger</source>
+        <translation>Destinatario</translation>
+    </message>
+    <message>
+        <source>Brieftext</source>
+        <translation>Texto de la carta</translation>
+    </message>
+    <message>
+        <source>Positionen</source>
+        <translation>Partidas</translation>
+    </message>
+    <message>
+        <source>Gerichte</source>
+        <translation>Platos</translation>
+    </message>
+    <message>
+        <source>Angaben</source>
+        <translation>Datos</translation>
+    </message>
+    <message>
         <source>1 Foto</source>
         <translation>1 foto</translation>
     </message>
     <message>
         <source>%1 Fotos</source>
         <translation>%1 fotos</translation>
+    </message>
+    <message>
+        <source>Sehr geehrte Damen und Herren</source>
+        <translation>Estimados señores:</translation>
+    </message>
+    <message>
+        <source>Freundliche Grüsse</source>
+        <translation>Atentamente</translation>
     </message>
     <message>
         <source>„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“</source>
@@ -29373,6 +30481,46 @@ Un clic establece el fondo de la página</translation>
         <translation>color bloque franja fondo</translation>
     </message>
     <message>
+        <source>Handzettel Prospekt Werbung Angebot</source>
+        <translation>octavilla folleto publicidad oferta</translation>
+    </message>
+    <message>
+        <source>Poster Aushang Anschlag Veranstaltung</source>
+        <translation>póster cartel aviso evento</translation>
+    </message>
+    <message>
+        <source>Fest Feier Anlass Party Hochzeit</source>
+        <translation>fiesta celebración ocasión party boda</translation>
+    </message>
+    <message>
+        <source>Karte Geburtstag Gratulation Dank Weihnachten</source>
+        <translation>tarjeta cumpleaños felicitación agradecimiento navidad</translation>
+    </message>
+    <message>
+        <source>Karte Kontakt Adresse Geschäftskarte</source>
+        <translation>tarjeta contacto dirección tarjeta comercial</translation>
+    </message>
+    <message>
+        <source>Geschäftsbrief Briefpapier Fenstercouvert Adresse</source>
+        <translation>carta comercial papel de carta sobre con ventana dirección</translation>
+    </message>
+    <message>
+        <source>Rechnung Offerte Angebot QR-Rechnung Einzahlungsschein Zahlteil</source>
+        <translation>factura presupuesto oferta factura qr boleta de pago parte de pago</translation>
+    </message>
+    <message>
+        <source>Speisekarte Getränkekarte Restaurant Menü</source>
+        <translation>carta bebidas restaurante menú</translation>
+    </message>
+    <message>
+        <source>Beitrag Post Instagram Story quadratisch</source>
+        <translation>publicación post instagram historia cuadrado</translation>
+    </message>
+    <message>
+        <source>Folie Vortrag Titelfolie Bildschirm</source>
+        <translation>diapositiva conferencia portada pantalla</translation>
+    </message>
+    <message>
         <source>randlos Anschnitt</source>
         <translation>a sangre sangrado</translation>
     </message>
@@ -29419,6 +30567,10 @@ Un clic establece el fondo de la página</translation>
     <message>
         <source>, randlos</source>
         <translation>, a sangre</translation>
+    </message>
+    <message>
+        <source>Gedacht für: %1</source>
+        <translation>Pensado para: %1</translation>
     </message>
     <message>
         <source>Klick richtet die Seite damit ein</source>
@@ -30948,6 +32100,11 @@ Un clic establece el fondo de la página</translation>
         <translation>Salvia</translation>
     </message>
     <message>
+        <source>MARKT</source>
+        <comment>Wochenmarkt</comment>
+        <translation>SEMANAL</translation>
+    </message>
+    <message>
         <source>Signalrot</source>
         <translation>Rojo señal</translation>
     </message>
@@ -30962,6 +32119,262 @@ Un clic establece el fondo de la página</translation>
     <message>
         <source>Königsblau</source>
         <translation>Azul real</translation>
+    </message>
+    <message>
+        <source>Alpenrose</source>
+        <translation>Rosa alpina</translation>
+    </message>
+    <message>
+        <source>Seegras</source>
+        <translation>Hierba marina</translation>
+    </message>
+    <message>
+        <source>Bernstein</source>
+        <translation>Ámbar</translation>
+    </message>
+    <message>
+        <source>Tiefsee</source>
+        <translation>Mar profundo</translation>
+    </message>
+    <message>
+        <source>Heidelbeere</source>
+        <translation>Arándano</translation>
+    </message>
+    <message>
+        <source>Kupfer</source>
+        <translation>Cobre</translation>
+    </message>
+    <message>
+        <source>Morgentau</source>
+        <translation>Rocío</translation>
+    </message>
+    <message>
+        <source>Feldblume</source>
+        <translation>Flor silvestre</translation>
+    </message>
+    <message>
+        <source>Espresso</source>
+        <translation>Espresso</translation>
+    </message>
+    <message>
+        <source>Zitrus</source>
+        <translation>Cítricos</translation>
+    </message>
+    <message>
+        <source>Polarnacht</source>
+        <translation>Noche polar</translation>
+    </message>
+    <message>
+        <source>Marine</source>
+        <translation>Azul marino</translation>
+    </message>
+    <message>
+        <source>Rosenholz</source>
+        <translation>Palo de rosa</translation>
+    </message>
+    <message>
+        <source>Limette</source>
+        <translation>Lima</translation>
+    </message>
+    <message>
+        <source>Kakao</source>
+        <translation>Cacao</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>Acuarela</translation>
+    </message>
+    <message>
+        <source>Vulkan</source>
+        <translation>Volcán</translation>
+    </message>
+    <message>
+        <source>Pinie</source>
+        <translation>Pinar</translation>
+    </message>
+    <message>
+        <source>Magnolie</source>
+        <translation>Magnolia</translation>
+    </message>
+    <message>
+        <source>Indigo</source>
+        <translation>Índigo</translation>
+    </message>
+    <message>
+        <source>Safran</source>
+        <translation>Azafrán</translation>
+    </message>
+    <message>
+        <source>Nebel</source>
+        <translation>Niebla</translation>
+    </message>
+    <message>
+        <source>Paprika</source>
+        <translation>Pimentón</translation>
+    </message>
+    <message>
+        <source>Lagune</source>
+        <translation>Laguna</translation>
+    </message>
+    <message>
+        <source>Granit</source>
+        <translation>Granito</translation>
+    </message>
+    <message>
+        <source>Mohn</source>
+        <translation>Amapola</translation>
+    </message>
+    <message>
+        <source>Rhabarber</source>
+        <translation>Ruibarbo</translation>
+    </message>
+    <message>
+        <source>Ozeanwind</source>
+        <translation>Brisa marina</translation>
+    </message>
+    <message>
+        <source>Malve</source>
+        <translation>Malva</translation>
+    </message>
+    <message>
+        <source>Moos</source>
+        <translation>Musgo</translation>
+    </message>
+    <message>
+        <source>Sternennacht</source>
+        <translation>Noche estrellada</translation>
+    </message>
+    <message>
+        <source>Tulpe</source>
+        <translation>Tulipán</translation>
+    </message>
+    <message>
+        <source>Kiesel</source>
+        <translation>Guijarro</translation>
+    </message>
+    <message>
+        <source>Petrol</source>
+        <translation>Petróleo</translation>
+    </message>
+    <message>
+        <source>Wildkirsche</source>
+        <translation>Cereza silvestre</translation>
+    </message>
+    <message>
+        <source>Sonnenblume</source>
+        <translation>Girasol</translation>
+    </message>
+    <message>
+        <source>Arktis</source>
+        <translation>Ártico</translation>
+    </message>
+    <message>
+        <source>Zimt</source>
+        <translation>Canela</translation>
+    </message>
+    <message>
+        <source>Jade</source>
+        <translation>Jade</translation>
+    </message>
+    <message>
+        <source>Aubergine</source>
+        <translation>Berenjena</translation>
+    </message>
+    <message>
+        <source>Pfingstrose</source>
+        <translation>Peonía</translation>
+    </message>
+    <message>
+        <source>Savanne</source>
+        <translation>Sabana</translation>
+    </message>
+    <message>
+        <source>Kobalt</source>
+        <translation>Cobalto</translation>
+    </message>
+    <message>
+        <source>Papaya</source>
+        <translation>Papaya</translation>
+    </message>
+    <message>
+        <source>Schilf</source>
+        <translation>Junco</translation>
+    </message>
+    <message>
+        <source>Grapefruit</source>
+        <translation>Pomelo</translation>
+    </message>
+    <message>
+        <source>Dunkelwald</source>
+        <translation>Bosque oscuro</translation>
+    </message>
+    <message>
+        <source>Gewitter</source>
+        <translation>Tormenta</translation>
+    </message>
+    <message>
+        <source>Aprikose</source>
+        <translation>Albaricoque</translation>
+    </message>
+    <message>
+        <source>Lagerfeuer</source>
+        <translation>Fogata</translation>
+    </message>
+    <message>
+        <source>Blaubeere und Joghurt</source>
+        <translation>Arándano y yogur</translation>
+    </message>
+    <message>
+        <source>Bambus</source>
+        <translation>Bambú</translation>
+    </message>
+    <message>
+        <source>Lehm</source>
+        <translation>Arcilla</translation>
+    </message>
+    <message>
+        <source>Ultramarin</source>
+        <translation>Ultramar</translation>
+    </message>
+    <message>
+        <source>Regenwald</source>
+        <translation>Selva tropical</translation>
+    </message>
+    <message>
+        <source>Schneeberg</source>
+        <translation>Cumbre nevada</translation>
+    </message>
+    <message>
+        <source>Bonbon</source>
+        <translation>Caramelo</translation>
+    </message>
+    <message>
+        <source>Tabak</source>
+        <translation>Tabaco</translation>
+    </message>
+    <message>
+        <source>Seerose</source>
+        <translation>Nenúfar</translation>
+    </message>
+    <message>
+        <source>Nordlicht</source>
+        <translation>Aurora boreal</translation>
+    </message>
+    <message>
+        <source>Gerste</source>
+        <translation>Cebada</translation>
+    </message>
+    <message>
+        <source>Burgund</source>
+        <translation>Borgoña</translation>
+    </message>
+    <message>
+        <source>Türkis</source>
+        <translation>Turquesa</translation>
+    </message>
+    <message>
+        <source>Kaminrot</source>
+        <translation>Rojo chimenea</translation>
     </message>
     <message>
         <source>Hausfarben «%1»</source>
@@ -31810,6 +33223,938 @@ quieran saber más</translation>
         <translation>MÁS?</translation>
     </message>
     <message>
+        <source>Titel mit Balken</source>
+        <translation>Título con barra</translation>
+    </message>
+    <message>
+        <source>NEUE SAISON</source>
+        <translation>NUEVA TEMPORADA</translation>
+    </message>
+    <message>
+        <source>Ideen, die bleiben</source>
+        <translation>Ideas que perduran</translation>
+    </message>
+    <message>
+        <source>FRÜHLING 2027</source>
+        <translation>PRIMAVERA 2027</translation>
+    </message>
+    <message>
+        <source>Titel mit Etikett</source>
+        <translation>Título con etiqueta</translation>
+    </message>
+    <message>
+        <source>Jahresbericht</source>
+        <translation>Informe anual</translation>
+    </message>
+    <message>
+        <source>AUSGABE 2027</source>
+        <translation>EDICIÓN 2027</translation>
+    </message>
+    <message>
+        <source>Das Wesentliche</source>
+        <translation>Lo esencial</translation>
+    </message>
+    <message>
+        <source>DAS</source>
+        <translation>LO</translation>
+    </message>
+    <message>
+        <source>Wesentliche</source>
+        <translation>Esencial</translation>
+    </message>
+    <message>
+        <source>IN DREI MINUTEN ERKLÄRT</source>
+        <translation>EXPLICADO EN TRES MINUTOS</translation>
+    </message>
+    <message>
+        <source>Titel mit Leuchtmarker</source>
+        <translation>Título resaltado</translation>
+    </message>
+    <message>
+        <source>Einfach erklärt</source>
+        <translation>Explicado fácil</translation>
+    </message>
+    <message>
+        <source>SCHRITT FÜR SCHRITT</source>
+        <translation>PASO A PASO</translation>
+    </message>
+    <message>
+        <source>Titel linksbündig</source>
+        <translation>Título alineado a la izquierda</translation>
+    </message>
+    <message>
+        <source>Ideen</source>
+        <translation>Ideas</translation>
+    </message>
+    <message>
+        <source>für morgen</source>
+        <translation>para mañana</translation>
+    </message>
+    <message>
+        <source>Forum 2027 · Halle 3</source>
+        <translation>Foro 2027 · Pabellón 3</translation>
+    </message>
+    <message>
+        <source>Technik-Titel</source>
+        <translation>Título técnico</translation>
+    </message>
+    <message>
+        <source>&gt; neu im Programm_</source>
+        <translation>&gt; nuevo en el programa_</translation>
+    </message>
+    <message>
+        <source>Digital denken</source>
+        <translation>Pensar en digital</translation>
+    </message>
+    <message>
+        <source>WORKSHOP FÜR DEN EINSTIEG</source>
+        <translation>TALLER DE INICIACIÓN</translation>
+    </message>
+    <message>
+        <source>Zitat mit grossem Zeichen</source>
+        <translation>Cita con comillas grandes</translation>
+    </message>
+    <message>
+        <source>Gute Gestaltung
+fällt nicht auf –
+sie wirkt.</source>
+        <translation>El buen diseño
+no se nota –
+funciona.</translation>
+    </message>
+    <message>
+        <source>MARA KELLER, ATELIER NORD</source>
+        <translation>MARA KELLER, ESTUDIO NORTE</translation>
+    </message>
+    <message>
+        <source>Spruch in Schreibschrift</source>
+        <translation>Frase en caligrafía</translation>
+    </message>
+    <message>
+        <source>MACH HEUTE</source>
+        <translation>HAZ HOY</translation>
+    </message>
+    <message>
+        <source>etwas Schönes</source>
+        <translation>algo bonito</translation>
+    </message>
+    <message>
+        <source>FÜR DICH SELBST</source>
+        <translation>SOLO PARA TI</translation>
+    </message>
+    <message>
+        <source>Zitat im Rahmen</source>
+        <translation>Cita enmarcada</translation>
+    </message>
+    <message>
+        <source>Kleine Schritte
+führen weit.</source>
+        <translation>Los pequeños pasos
+llevan lejos.</translation>
+    </message>
+    <message>
+        <source>– Notiz am Kühlschrank</source>
+        <translation>– Nota en la nevera</translation>
+    </message>
+    <message>
+        <source>Wichtiger Hinweis</source>
+        <translation>Aviso importante</translation>
+    </message>
+    <message>
+        <source>WICHTIG</source>
+        <translation>IMPORTANTE</translation>
+    </message>
+    <message>
+        <source>Bitte hier nicht parkieren.</source>
+        <translation>Por favor, no aparcar aquí.</translation>
+    </message>
+    <message>
+        <source>Danke für Ihr Verständnis</source>
+        <translation>Gracias por su comprensión</translation>
+    </message>
+    <message>
+        <source>Notiz von Hand</source>
+        <translation>Nota a mano</translation>
+    </message>
+    <message>
+        <source>P.S.</source>
+        <translation>P. D.</translation>
+    </message>
+    <message>
+        <source>Vergiss nicht,
+dich zu freuen!</source>
+        <translation>¡No olvides
+alegrarte!</translation>
+    </message>
+    <message>
+        <source>Fakt in Zahlen</source>
+        <translation>Dato en cifras</translation>
+    </message>
+    <message>
+        <source>9 von 10</source>
+        <translation>9 de cada 10</translation>
+    </message>
+    <message>
+        <source>Gästen kommen wieder</source>
+        <translation>clientes vuelven</translation>
+    </message>
+    <message>
+        <source>UMFRAGE 2026</source>
+        <translation>ENCUESTA 2026</translation>
+    </message>
+    <message>
+        <source>19.90</source>
+        <translation>19,90 €</translation>
+    </message>
+    <message>
+        <source>CHF PRO STÜCK</source>
+        <translation>POR UNIDAD</translation>
+    </message>
+    <message>
+        <source>Preis im Kreis</source>
+        <translation>Precio en círculo</translation>
+    </message>
+    <message>
+        <source>9.–</source>
+        <translation>9 €</translation>
+    </message>
+    <message>
+        <source>STATT 14.–</source>
+        <translation>ANTES 14 €</translation>
+    </message>
+    <message>
+        <source>2 für 1</source>
+        <translation>2 por 1</translation>
+    </message>
+    <message>
+        <source>für</source>
+        <translation>por</translation>
+    </message>
+    <message>
+        <source>AUF ALLE GETRÄNKE · 17–19 UHR</source>
+        <translation>EN TODAS LAS BEBIDAS · 17–19 H</translation>
+    </message>
+    <message>
+        <source>Neue Kollektion</source>
+        <translation>Nueva colección</translation>
+    </message>
+    <message>
+        <source>Kollektion</source>
+        <translation>Colección</translation>
+    </message>
+    <message>
+        <source>Herbst / Winter 2027</source>
+        <translation>Otoño / Invierno 2027</translation>
+    </message>
+    <message>
+        <source>Gratis-Lieferung</source>
+        <translation>Envío gratis</translation>
+    </message>
+    <message>
+        <source>LIEFERUNG AB CHF 50.–</source>
+        <translation>ENVÍO DESDE 50 €</translation>
+    </message>
+    <message>
+        <source>Paketpreis</source>
+        <translation>Precio de paquete</translation>
+    </message>
+    <message>
+        <source>Alles drin</source>
+        <translation>Todo incluido</translation>
+    </message>
+    <message>
+        <source>3 Gänge · 1 Glas Wein</source>
+        <translation>3 platos · 1 copa de vino</translation>
+    </message>
+    <message>
+        <source>CHF 59.–</source>
+        <translation>59 €</translation>
+    </message>
+    <message>
+        <source>Tipp der Woche</source>
+        <translation>Consejo de la semana</translation>
+    </message>
+    <message>
+        <source>der Woche</source>
+        <translation>de la semana</translation>
+    </message>
+    <message>
+        <source>Unsere Empfehlung für Sie</source>
+        <translation>Nuestra recomendación para usted</translation>
+    </message>
+    <message>
+        <source>Prozent gross</source>
+        <translation>Porcentaje grande</translation>
+    </message>
+    <message>
+        <source>auf die ganze Kollektion</source>
+        <translation>en toda la colección</translation>
+    </message>
+    <message>
+        <source>Sale-Button</source>
+        <translation>Botón rebajas</translation>
+    </message>
+    <message>
+        <source>bis −40 %</source>
+        <translation>hasta −40 %</translation>
+    </message>
+    <message>
+        <source>Sale-Band</source>
+        <translation>Cinta de rebajas</translation>
+    </message>
+    <message>
+        <source>SOMMER-SALE</source>
+        <translation>REBAJAS DE VERANO</translation>
+    </message>
+    <message>
+        <source>nur solange Vorrat</source>
+        <translation>hasta agotar stock</translation>
+    </message>
+    <message>
+        <source>Black Week</source>
+        <translation>Black Week</translation>
+    </message>
+    <message>
+        <source>BLACK</source>
+        <translation>BLACK</translation>
+    </message>
+    <message>
+        <source>WEEK</source>
+        <translation>WEEK</translation>
+    </message>
+    <message>
+        <source>−20 % AUF ALLES</source>
+        <translation>−20 % EN TODO</translation>
+    </message>
+    <message>
+        <source>Ausverkauf</source>
+        <translation>Liquidación</translation>
+    </message>
+    <message>
+        <source>Alles muss</source>
+        <translation>¡Todo debe</translation>
+    </message>
+    <message>
+        <source>RAUS!</source>
+        <translation>IRSE!</translation>
+    </message>
+    <message>
+        <source>TOTALAUSVERKAUF BIS 31. MÄRZ</source>
+        <translation>LIQUIDACIÓN HASTA EL 31 DE MARZO</translation>
+    </message>
+    <message>
+        <source>Rabatt-Etikett</source>
+        <translation>Etiqueta de descuento</translation>
+    </message>
+    <message>
+        <source>−25 %</source>
+        <translation>−25 %</translation>
+    </message>
+    <message>
+        <source>auf Ihren
+nächsten Einkauf</source>
+        <translation>en su
+próxima compra</translation>
+    </message>
+    <message>
+        <source>Wochenend-Rabatt</source>
+        <translation>Descuento de fin de semana</translation>
+    </message>
+    <message>
+        <source>NUR AM</source>
+        <translation>SOLO ESTE</translation>
+    </message>
+    <message>
+        <source>Wochenende</source>
+        <translation>fin de semana</translation>
+    </message>
+    <message>
+        <source>−15 %</source>
+        <translation>−15 %</translation>
+    </message>
+    <message>
+        <source>Halbzeit-Sale</source>
+        <translation>Rebajas de media temporada</translation>
+    </message>
+    <message>
+        <source>HALBZEIT</source>
+        <translation>MEDIA TEMPORADA</translation>
+    </message>
+    <message>
+        <source>bis zu 50 % auf Ausgewähltes</source>
+        <translation>hasta un 50 % en una selección</translation>
+    </message>
+    <message>
+        <source>Festival</source>
+        <translation>Festival</translation>
+    </message>
+    <message>
+        <source>OPEN AIR</source>
+        <translation>AL AIRE LIBRE</translation>
+    </message>
+    <message>
+        <source>FESTIVAL</source>
+        <translation>FESTIVAL</translation>
+    </message>
+    <message>
+        <source>12.–14. AUGUST · SEEWIESE</source>
+        <translation>12–14 DE AGOSTO · PRADO DEL LAGO</translation>
+    </message>
+    <message>
+        <source>Poolparty</source>
+        <translation>Fiesta en la piscina</translation>
+    </message>
+    <message>
+        <source>Pool</source>
+        <translation>Pool</translation>
+    </message>
+    <message>
+        <source>PARTY</source>
+        <translation>PARTY</translation>
+    </message>
+    <message>
+        <source>Sa, 5. Juli ab 13 Uhr · Freibad</source>
+        <translation>Sáb. 5 de julio, 13:00 · Piscina</translation>
+    </message>
+    <message>
+        <source>Spieleabend</source>
+        <translation>Noche de juegos</translation>
+    </message>
+    <message>
+        <source>LEVEL UP</source>
+        <translation>LEVEL UP</translation>
+    </message>
+    <message>
+        <source>jeden Freitag · 19 Uhr</source>
+        <translation>todos los viernes · 19:00</translation>
+    </message>
+    <message>
+        <source>Wochenmarkt</source>
+        <translation>Mercado semanal</translation>
+    </message>
+    <message>
+        <source>Wochen</source>
+        <translation>Mercado</translation>
+    </message>
+    <message>
+        <source>SAMSTAGS 8–12 UHR · DORFPLATZ</source>
+        <translation>SÁBADOS 8–12 H · PLAZA DEL PUEBLO</translation>
+    </message>
+    <message>
+        <source>Du bist eingeladen</source>
+        <translation>Estás invitado</translation>
+    </message>
+    <message>
+        <source>Du bist</source>
+        <translation>¡Estás</translation>
+    </message>
+    <message>
+        <source>eingeladen!</source>
+        <translation>invitado!</translation>
+    </message>
+    <message>
+        <source>ZU UNSEREM SOMMERFEST</source>
+        <translation>A NUESTRA FIESTA DE VERANO</translation>
+    </message>
+    <message>
+        <source>Save the Date mit Rahmen</source>
+        <translation>Save the Date con marco</translation>
+    </message>
+    <message>
+        <source>SAVE THE DATE</source>
+        <translation>RESERVA LA FECHA</translation>
+    </message>
+    <message>
+        <source>SEPTEMBER 2027</source>
+        <translation>SEPTIEMBRE 2027</translation>
+    </message>
+    <message>
+        <source>Save the Date mit Datum</source>
+        <translation>Save the Date con fecha</translation>
+    </message>
+    <message>
+        <source>09.10.27</source>
+        <translation>09/10/27</translation>
+    </message>
+    <message>
+        <source>Einladung folgt</source>
+        <translation>Invitación en breve</translation>
+    </message>
+    <message>
+        <source>Einladung zum Essen</source>
+        <translation>Invitación a cenar</translation>
+    </message>
+    <message>
+        <source>HERZLICHE EINLADUNG</source>
+        <translation>CORDIAL INVITACIÓN</translation>
+    </message>
+    <message>
+        <source>zum Abendessen</source>
+        <translation>a cenar</translation>
+    </message>
+    <message>
+        <source>Freitag, 20. März · 19.30 Uhr</source>
+        <translation>Viernes, 20 de marzo · 19:30</translation>
+    </message>
+    <message>
+        <source>Runder Geburtstag</source>
+        <translation>Cumpleaños redondo</translation>
+    </message>
+    <message>
+        <source>Lea feiert</source>
+        <translation>Lea celebra</translation>
+    </message>
+    <message>
+        <source>SAMSTAG, 4. MAI · 18 UHR</source>
+        <translation>SÁBADO, 4 DE MAYO · 18:00</translation>
+    </message>
+    <message>
+        <source>Babyparty</source>
+        <translation>Baby shower</translation>
+    </message>
+    <message>
+        <source>Hallo</source>
+        <translation>Hola</translation>
+    </message>
+    <message>
+        <source>kleiner Stern</source>
+        <translation>pequeña estrella</translation>
+    </message>
+    <message>
+        <source>BABYPARTY · 12. JUNI</source>
+        <translation>BABY SHOWER · 12 DE JUNIO</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten-Tabelle</source>
+        <translation>Tabla de horario</translation>
+    </message>
+    <message>
+        <source>Montag – Freitag</source>
+        <translation>Lunes – viernes</translation>
+    </message>
+    <message>
+        <source>Samstag</source>
+        <translation>Sábado</translation>
+    </message>
+    <message>
+        <source>Sonntag</source>
+        <translation>Domingo</translation>
+    </message>
+    <message>
+        <source>8.00 – 18.30</source>
+        <translation>8:00 – 18:30</translation>
+    </message>
+    <message>
+        <source>8.00 – 16.00</source>
+        <translation>8:00 – 16:00</translation>
+    </message>
+    <message>
+        <source>geschlossen</source>
+        <translation>cerrado</translation>
+    </message>
+    <message>
+        <source>Betriebsferien</source>
+        <translation>Cerrado por vacaciones</translation>
+    </message>
+    <message>
+        <source>Wir machen</source>
+        <translation>Estamos de</translation>
+    </message>
+    <message>
+        <source>Ferien</source>
+        <translation>vacaciones</translation>
+    </message>
+    <message>
+        <source>VOM 20. JULI BIS 9. AUGUST</source>
+        <translation>DEL 20 DE JULIO AL 9 DE AGOSTO</translation>
+    </message>
+    <message>
+        <source>Geöffnet</source>
+        <translation>Abierto</translation>
+    </message>
+    <message>
+        <source>GEÖFFNET</source>
+        <translation>ABIERTO</translation>
+    </message>
+    <message>
+        <source>Kommen Sie herein!</source>
+        <translation>¡Adelante, pase!</translation>
+    </message>
+    <message>
+        <source>WLAN</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Gratis-WLAN</source>
+        <translation>Wi-Fi gratis</translation>
+    </message>
+    <message>
+        <source>Netzwerk: Gäste</source>
+        <translation>Red: Invitados</translation>
+    </message>
+    <message>
+        <source>Passwort: sonnenschein</source>
+        <translation>Contraseña: solecito</translation>
+    </message>
+    <message>
+        <source>Wir stellen ein</source>
+        <translation>Buscamos personal</translation>
+    </message>
+    <message>
+        <source>Wir stellen ein!</source>
+        <translation>¡Te buscamos!</translation>
+    </message>
+    <message>
+        <source>Verstärkung für unser Küchenteam</source>
+        <translation>Refuerzo para nuestro equipo de cocina</translation>
+    </message>
+    <message>
+        <source>jobs@beispiel.ch</source>
+        <translation>jobs@ejemplo.es</translation>
+    </message>
+    <message>
+        <source>Reservation</source>
+        <translation>Reserva</translation>
+    </message>
+    <message>
+        <source>Bitte reservieren</source>
+        <translation>Reserve, por favor</translation>
+    </message>
+    <message>
+        <source>044 123 45 67</source>
+        <translation>912 34 56 78</translation>
+    </message>
+    <message>
+        <source>ODER ONLINE: BEISPIEL.CH</source>
+        <translation>O EN LÍNEA: EJEMPLO.ES</translation>
+    </message>
+    <message>
+        <source>Adresse</source>
+        <translation>Dirección</translation>
+    </message>
+    <message>
+        <source>So finden Sie uns</source>
+        <translation>Cómo llegar</translation>
+    </message>
+    <message>
+        <source>Seestrasse 12</source>
+        <translation>Calle del Lago 12</translation>
+    </message>
+    <message>
+        <source>1234 Musterhausen</source>
+        <translation>28000 Villaejemplo</translation>
+    </message>
+    <message>
+        <source>2 Minuten ab Bahnhof</source>
+        <translation>A 2 minutos de la estación</translation>
+    </message>
+    <message>
+        <source>Kaffeekarte</source>
+        <translation>Carta de cafés</translation>
+    </message>
+    <message>
+        <source>KAFFEE</source>
+        <translation>CAFÉ</translation>
+    </message>
+    <message>
+        <source>&amp; KUCHEN</source>
+        <translation>&amp; PASTELES</translation>
+    </message>
+    <message>
+        <source>Gerichte mit Preis</source>
+        <translation>Platos con precio</translation>
+    </message>
+    <message>
+        <source>Risotto mit Steinpilzen</source>
+        <translation>Risotto de boletus</translation>
+    </message>
+    <message>
+        <source>Apfelkuchen</source>
+        <translation>Tarta de manzana</translation>
+    </message>
+    <message>
+        <source>Parmesan, Thymian, Zitrone</source>
+        <translation>Parmesano, tomillo, limón</translation>
+    </message>
+    <message>
+        <source>mit Vanilleglace</source>
+        <translation>con helado de vainilla</translation>
+    </message>
+    <message>
+        <source>24.–</source>
+        <translation>24 €</translation>
+    </message>
+    <message>
+        <source>9.50</source>
+        <translation>9,50 €</translation>
+    </message>
+    <message>
+        <source>MITTAGSMENÜ</source>
+        <translation>MENÚ DEL DÍA</translation>
+    </message>
+    <message>
+        <source>Suppe · Hauptgang · Dessert</source>
+        <translation>Sopa · Principal · Postre</translation>
+    </message>
+    <message>
+        <source>CHF 24.50</source>
+        <translation>24,50 €</translation>
+    </message>
+    <message>
+        <source>Brunch</source>
+        <translation>Brunch</translation>
+    </message>
+    <message>
+        <source>Sonntags-</source>
+        <translation>Domingo de</translation>
+    </message>
+    <message>
+        <source>BRUNCH</source>
+        <translation>BRUNCH</translation>
+    </message>
+    <message>
+        <source>10–14 Uhr · à discrétion</source>
+        <translation>10–14 h · libre</translation>
+    </message>
+    <message>
+        <source>Happy Hour</source>
+        <translation>Happy Hour</translation>
+    </message>
+    <message>
+        <source>Happy</source>
+        <translation>Happy</translation>
+    </message>
+    <message>
+        <source>HOUR</source>
+        <translation>HOUR</translation>
+    </message>
+    <message>
+        <source>17–19 Uhr · alle Cocktails 10.–</source>
+        <translation>17–19 h · todos los cócteles a 10 €</translation>
+    </message>
+    <message>
+        <source>Tagesempfehlung</source>
+        <translation>Sugerencia del día</translation>
+    </message>
+    <message>
+        <source>Heute</source>
+        <translation>Hoy</translation>
+    </message>
+    <message>
+        <source>frisch gekocht</source>
+        <translation>recién hecho</translation>
+    </message>
+    <message>
+        <source>Kürbissuppe mit Kernöl</source>
+        <translation>Crema de calabaza con pipas</translation>
+    </message>
+    <message>
+        <source>PIZZA</source>
+        <translation>PIZZA</translation>
+    </message>
+    <message>
+        <source>aus dem Holzofen</source>
+        <translation>al horno de leña</translation>
+    </message>
+    <message>
+        <source>AB CHF 16.–</source>
+        <translation>DESDE 16 €</translation>
+    </message>
+    <message>
+        <source>Dessertkarte</source>
+        <translation>Carta de postres</translation>
+    </message>
+    <message>
+        <source>Süsses</source>
+        <translation>Dulces</translation>
+    </message>
+    <message>
+        <source>ZUM SCHLUSS</source>
+        <translation>PARA TERMINAR</translation>
+    </message>
+    <message>
+        <source>Hausgemacht</source>
+        <translation>Casero</translation>
+    </message>
+    <message>
+        <source>HAUSGEMACHT</source>
+        <translation>CASERO</translation>
+    </message>
+    <message>
+        <source>Erdbeer-Konfitüre</source>
+        <translation>Mermelada de fresa</translation>
+    </message>
+    <message>
+        <source>Juni 2027</source>
+        <translation>Junio 2027</translation>
+    </message>
+    <message>
+        <source>Glasetikett</source>
+        <translation>Etiqueta de tarro</translation>
+    </message>
+    <message>
+        <source>Apfel</source>
+        <translation>Manzana</translation>
+    </message>
+    <message>
+        <source>&amp; ZIMT</source>
+        <translation>&amp; CANELA</translation>
+    </message>
+    <message>
+        <source>Natürlich-Siegel</source>
+        <translation>Sello natural</translation>
+    </message>
+    <message>
+        <source>100 %</source>
+        <translation>100 %</translation>
+    </message>
+    <message>
+        <source>NATÜRLICH</source>
+        <translation>NATURAL</translation>
+    </message>
+    <message>
+        <source>aus der Region</source>
+        <translation>de la región</translation>
+    </message>
+    <message>
+        <source>Handgemacht</source>
+        <translation>Hecho a mano</translation>
+    </message>
+    <message>
+        <source>Mit Liebe</source>
+        <translation>Con cariño</translation>
+    </message>
+    <message>
+        <source>Atelier Lindenhof</source>
+        <translation>Atelier Lindenhof</translation>
+    </message>
+    <message>
+        <source>Neu-Etikett</source>
+        <translation>Etiqueta de novedad</translation>
+    </message>
+    <message>
+        <source>jetzt
+probieren!</source>
+        <translation>¡pruébalo
+ya!</translation>
+    </message>
+    <message>
+        <source>Manufaktur-Etikett</source>
+        <translation>Etiqueta artesanal</translation>
+    </message>
+    <message>
+        <source>SEIT 1987</source>
+        <translation>DESDE 1987</translation>
+    </message>
+    <message>
+        <source>Rösterei</source>
+        <translation>Tostadero</translation>
+    </message>
+    <message>
+        <source>MANUFAKTUR</source>
+        <translation>ARTESANAL</translation>
+    </message>
+    <message>
+        <source>Limitiert</source>
+        <translation>Limitado</translation>
+    </message>
+    <message>
+        <source>Edition</source>
+        <translation>Edición</translation>
+    </message>
+    <message>
+        <source>Nr. 0427 / 500</source>
+        <translation>N.º 0427 / 500</translation>
+    </message>
+    <message>
+        <source>Geschenkanhänger</source>
+        <translation>Etiqueta de regalo</translation>
+    </message>
+    <message>
+        <source>Für dich</source>
+        <translation>Para ti</translation>
+    </message>
+    <message>
+        <source>VON HERZEN</source>
+        <translation>CON CARIÑO</translation>
+    </message>
+    <message>
+        <source>Vegan</source>
+        <translation>Vegano</translation>
+    </message>
+    <message>
+        <source>100 % pflanzlich</source>
+        <translation>100 % vegetal</translation>
+    </message>
+    <message>
+        <source>Zerbrechlich</source>
+        <translation>Frágil</translation>
+    </message>
+    <message>
+        <source>VORSICHT</source>
+        <translation>CUIDADO</translation>
+    </message>
+    <message>
+        <source>zerbrechlich – bitte sorgfältig tragen</source>
+        <translation>frágil – manipular con cuidado</translation>
+    </message>
+    <message>
+        <source>Titel und Unterzeilen</source>
+        <translation>Títulos y subtítulos</translation>
+    </message>
+    <message>
+        <source>Sale und Rabatte</source>
+        <translation>Rebajas y descuentos</translation>
+    </message>
+    <message>
+        <source>Preise und Angebote</source>
+        <translation>Precios y ofertas</translation>
+    </message>
+    <message>
+        <source>Anlässe und Events</source>
+        <translation>Ocasiones y eventos</translation>
+    </message>
+    <message>
+        <source>Einladungen und Save the Date</source>
+        <translation>Invitaciones y Save the Date</translation>
+    </message>
+    <message>
+        <source>Zitate und Hinweise</source>
+        <translation>Citas y avisos</translation>
+    </message>
+    <message>
+        <source>Speisekarten</source>
+        <translation>Cartas y menús</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten und Infos</source>
+        <translation>Horarios e información</translation>
+    </message>
+    <message>
+        <source>Etiketten</source>
+        <translation>Etiquetas</translation>
+    </message>
+    <message>
+        <source>Grüsse und Feiertage</source>
+        <translation>Saludos y festividades</translation>
+    </message>
+    <message>
+        <source>Textdesigns</source>
+        <translation>Diseños de texto</translation>
+    </message>
+    <message>
+        <source>Alle %1 Kombinationen «%2» zeigen</source>
+        <translation>Mostrar las %1 combinaciones «%2»</translation>
+    </message>
+    <message>
+        <source>‹ Alle Kombinationen</source>
+        <translation>‹ Todas las combinaciones</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Schriftkombinationen</source>
+        <translation>Volver a la vista general de combinaciones de fuentes</translation>
+    </message>
+    <message>
         <source>In den Schriften des CI</source>
         <translation>Con las fuentes del CI</translation>
     </message>
@@ -31824,6 +34169,10 @@ quieran saber más</translation>
     <message>
         <source>%1 – klicken fügt ein, Doppelklick auf einen Text ändert ihn</source>
         <translation>%1 – haga clic para insertar; doble clic en un texto para cambiarlo</translation>
+    </message>
+    <message>
+        <source>«%1» ist nicht installiert: Die Datei %2 fehlt neben dem Programm. Installieren Sie TANGENTA neu, dann sind die Elemente wieder da.</source>
+        <translation>«%1» no está instalado: falta el archivo %2 junto al programa. Vuelva a instalar TANGENTA para recuperar los elementos.</translation>
     </message>
 </context>
 <context>
@@ -32119,10 +34468,6 @@ quieran saber más</translation>
     <message>
         <source>Farbe:</source>
         <translation>Color:</translation>
-    </message>
-    <message>
-        <source>nicht mehr vorhanden</source>
-        <translation>ya no existe</translation>
     </message>
     <message>
         <source>Öffnen …</source>

@@ -45,6 +45,9 @@ QString name(const QString& id);
 std::unique_ptr<GroupObject> make(const QString& id, double width, const ElementColors& colors, const std::optional<Fonts>& fonts = std::nullopt);
 // Für Tests: alle Texte (aus tr()) und die gewünschten Schriften (Vorzugslisten) einer Kombination
 QStringList texts(const QString& id);
+// Daten (ElementData.h): Farbrollen der Textdesigns (ink, muted, onInk) und Bausteine (Texte, Flächen nach dem Text)
+QHash<QString, Color> roles(const ElementColors& colors);
+std::unique_ptr<DrawObject> part(const QJsonObject& op, double width, const ElementColors& colors, const std::optional<Fonts>& fonts);
 QStringList wantedFamilies();
 // Rubriken (titles, sale, offers, events, invitations, quotes, menus, info, labels, greetings), ihr Name in der Sprache der
 // Oberfläche, ihre Kombinationen und die Rubrik einer Kombination

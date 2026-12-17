@@ -2788,16 +2788,56 @@
         <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – 矢量图形、版面设计与图像编辑。&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;依据 GNU General Public License 第 3 版发布的自由软件。&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;GitHub 上的源代码&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Grafiken: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, MIT-Lizenz, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; die Logos sind Marken ihrer Inhaber (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt beim Programm)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;图形：&lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;，MIT 许可证，© Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1，CC0；各徽标为其所有者的商标（程序目录中的 LICENSE-FluentEmoji.txt、LICENSE-OpenMoji.txt、LICENSE-SimpleIcons.txt）&lt;/p&gt;</translation>
+        <source>Bestandteil</source>
+        <translation>组件</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>版本</translation>
+    </message>
+    <message>
+        <source>Lizenz</source>
+        <translation>许可证</translation>
+    </message>
+    <message>
+        <source>Verwendet für</source>
+        <translation>用途</translation>
+    </message>
+    <message>
+        <source>Programmoberfläche</source>
+        <translation>程序界面</translation>
+    </message>
+    <message>
+        <source>Symbole, © Paweł Kuna</source>
+        <translation>图标，© Paweł Kuna</translation>
+    </message>
+    <message>
+        <source>Grafiken, © Microsoft Corporation</source>
+        <translation>图形，© Microsoft Corporation</translation>
+    </message>
+    <message>
+        <source>Markenlogos; die Logos sind Marken ihrer Inhaber</source>
+        <translation>品牌标志；这些标志是其所有者的商标</translation>
+    </message>
+    <message>
+        <source>KI-Modelle</source>
+        <translation>AI 模型</translation>
+    </message>
+    <message>
+        <source>Rauschminderung</source>
+        <translation>降噪</translation>
+    </message>
+    <message>
+        <source>EPS- und PostScript-Import</source>
+        <translation>EPS 和 PostScript 导入</translation>
+    </message>
+    <message>
+        <source>Die Lizenztexte liegen als LICENSE-*.txt im Programmordner.</source>
+        <translation>许可证文本以 LICENSE-*.txt 的形式位于程序文件夹中。</translation>
     </message>
     <message>
         <source>Über TANGENTA</source>
         <translation>关于 TANGENTA</translation>
-    </message>
-    <message>
-        <source>&lt;p&gt;Symbole: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, MIT-Lizenz, © Paweł Kuna (LICENSE-TablerIcons.txt beim Programm)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;图标：&lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1，MIT 许可证，© Paweł Kuna（程序附带 LICENSE-TablerIcons.txt）&lt;/p&gt;</translation>
     </message>
     <message>
         <source>%1 lässt sich nicht lesen.</source>
@@ -25621,6 +25661,46 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>三张拍立得</translation>
     </message>
     <message>
+        <source>Gross rechts, zwei links</source>
+        <translation>右大左二</translation>
+    </message>
+    <message>
+        <source>Gross oben, Streifen unten</source>
+        <translation>上方大图，下方条带</translation>
+    </message>
+    <message>
+        <source>Gross mit kleinen ringsum</source>
+        <translation>大图环绕小图</translation>
+    </message>
+    <message>
+        <source>Mosaik</source>
+        <translation>马赛克</translation>
+    </message>
+    <message>
+        <source>Sechs in drei Spalten</source>
+        <translation>三栏六图</translation>
+    </message>
+    <message>
+        <source>Acht im Raster</source>
+        <translation>八宫格</translation>
+    </message>
+    <message>
+        <source>Neun im Raster</source>
+        <translation>九宫格</translation>
+    </message>
+    <message>
+        <source>Neun randlos</source>
+        <translation>九张满版</translation>
+    </message>
+    <message>
+        <source>Zwölf im Raster</source>
+        <translation>十二宫格</translation>
+    </message>
+    <message>
+        <source>Sechzehn im Raster</source>
+        <translation>十六宫格</translation>
+    </message>
+    <message>
         <source>Foto oben, Text unten</source>
         <translation>上图下文</translation>
     </message>
@@ -25721,8 +25801,812 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>照片间的引言</translation>
     </message>
     <message>
-        <source>Nur Fotos</source>
-        <translation>仅照片</translation>
+        <source>Firmenname
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>公司名称
+街道和门牌号
+邮编 城市</translation>
+    </message>
+    <message>
+        <source>Telefon 000 000 00 00
+name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>电话 000 0000 0000
+name@example.com
+www.example.com</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00
+name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>+86 000 0000 0000
+name@example.com
+www.example.com</translation>
+    </message>
+    <message>
+        <source>Bank: Name der Bank · IBAN CH00 0000 0000 0000 0000 0 · MWST-Nr. CHE-000.000.000</source>
+        <translation>银行：银行名称 · IBAN CH00 0000 0000 0000 0000 0 · 增值税号 CHE-000.000.000</translation>
+    </message>
+    <message>
+        <source>Ort, Datum</source>
+        <translation>地点，日期</translation>
+    </message>
+    <message>
+        <source>Vorname Name</source>
+        <translation>姓名</translation>
+    </message>
+    <message>
+        <source>Absender</source>
+        <translation>寄件人</translation>
+    </message>
+    <message>
+        <source>Fusszeile</source>
+        <translation>页脚</translation>
+    </message>
+    <message>
+        <source>Antwort</source>
+        <translation>回复</translation>
+    </message>
+    <message>
+        <source>Gruss</source>
+        <translation>问候</translation>
+    </message>
+    <message>
+        <source>Hinweis</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>Alle Preise in CHF inkl. MWST</source>
+        <translation>所有价格以人民币计，含税</translation>
+    </message>
+    <message>
+        <source>Flyer A5 oder A4 hoch</source>
+        <translation>传单 A5 或 A4 纵向</translation>
+    </message>
+    <message>
+        <source>Foto oben, Angebot unten</source>
+        <translation>上方照片，下方优惠</translation>
+    </message>
+    <message>
+        <source>Ihr Angebot</source>
+        <translation>您的优惠</translation>
+    </message>
+    <message>
+        <source>Kurz und klar: was, wann und für wen</source>
+        <translation>简明扼要：内容、时间和对象</translation>
+    </message>
+    <message>
+        <source>www.beispiel.ch · Telefon 000 000 00 00</source>
+        <translation>www.example.com · 电话 000 0000 0000</translation>
+    </message>
+    <message>
+        <source>Farbband mit Titel</source>
+        <translation>色带配标题</translation>
+    </message>
+    <message>
+        <source>Neu in der Stadt</source>
+        <translation>城中新店</translation>
+    </message>
+    <message>
+        <source>Grosse Eröffnung</source>
+        <translation>盛大开业</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+10 bis 17 Uhr
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>6月12日 星期六
+10:00–17:00
+街道和门牌号
+邮编 城市</translation>
+    </message>
+    <message>
+        <source>Foto ganzseitig mit Textkasten</source>
+        <translation>整页照片配文本框</translation>
+    </message>
+    <message>
+        <source>Sommerkonzert</source>
+        <translation>夏日音乐会</translation>
+    </message>
+    <message>
+        <source>Freitag, 2. Juli · 19.30 Uhr</source>
+        <translation>7月2日 星期五 · 19:30</translation>
+    </message>
+    <message>
+        <source>Eintritt frei
+Stadtpark, PLZ Ort</source>
+        <translation>免费入场
+城市公园，邮编 城市</translation>
+    </message>
+    <message>
+        <source>Angebot mit rundem Foto</source>
+        <translation>圆形照片促销</translation>
+    </message>
+    <message>
+        <source>Herbstaktion</source>
+        <translation>秋季特惠</translation>
+    </message>
+    <message>
+        <source>Nur bis Ende Monat</source>
+        <translation>仅限本月底前</translation>
+    </message>
+    <message>
+        <source>Vier Fotos und Text</source>
+        <translation>四张照片配文字</translation>
+    </message>
+    <message>
+        <source>Unsere Arbeit</source>
+        <translation>我们的作品</translation>
+    </message>
+    <message>
+        <source>Firmenname · Strasse und Nr. · PLZ Ort · www.beispiel.ch</source>
+        <translation>公司名称 · 街道和门牌号 · 邮编 城市 · www.example.com</translation>
+    </message>
+    <message>
+        <source>Grosser Titel, Foto unten</source>
+        <translation>大标题，下方照片</translation>
+    </message>
+    <message>
+        <source>Kurs</source>
+        <translation>课程</translation>
+    </message>
+    <message>
+        <source>Gestalten lernen</source>
+        <translation>学习设计</translation>
+    </message>
+    <message>
+        <source>Jeden Dienstag
+18 bis 20 Uhr
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>每周二
+18:00–20:00
+街道和门牌号
+邮编 城市</translation>
+    </message>
+    <message>
+        <source>Plakat A3, A2 oder A1 hoch</source>
+        <translation>海报 A3、A2 或 A1 纵向</translation>
+    </message>
+    <message>
+        <source>Grosses Foto, Titel unten</source>
+        <translation>大照片，下方标题</translation>
+    </message>
+    <message>
+        <source>Stadtfest</source>
+        <translation>城市节</translation>
+    </message>
+    <message>
+        <source>12. bis 14. Juni · Altstadt</source>
+        <translation>6月12日至14日 · 老城区</translation>
+    </message>
+    <message>
+        <source>Eintritt frei · www.beispiel.ch</source>
+        <translation>免费入场 · www.example.com</translation>
+    </message>
+    <message>
+        <source>Schriftplakat auf Farbe</source>
+        <translation>色底文字海报</translation>
+    </message>
+    <message>
+        <source>Vortrag</source>
+        <translation>讲座</translation>
+    </message>
+    <message>
+        <source>Die Zukunft der Stadt</source>
+        <translation>城市的未来</translation>
+    </message>
+    <message>
+        <source>Donnerstag, 18. März, 19 Uhr
+Aula, Strasse und Nr., PLZ Ort</source>
+        <translation>3月18日 星期四 19:00
+礼堂，街道和门牌号，邮编 城市</translation>
+    </message>
+    <message>
+        <source>Eintritt frei · Anmeldung unter www.beispiel.ch</source>
+        <translation>免费入场 · 报名：www.example.com</translation>
+    </message>
+    <message>
+        <source>Foto auf zartem Grund</source>
+        <translation>柔和底色配照片</translation>
+    </message>
+    <message>
+        <source>Ausstellung</source>
+        <translation>展览</translation>
+    </message>
+    <message>
+        <source>1. bis 30. April</source>
+        <translation>4月1日至30日</translation>
+    </message>
+    <message>
+        <source>Galerie am Markt
+Dienstag bis Sonntag, 10 bis 18 Uhr</source>
+        <translation>市集画廊
+周二至周日 10:00–18:00</translation>
+    </message>
+    <message>
+        <source>Farbe oben, Foto unten</source>
+        <translation>上方色块，下方照片</translation>
+    </message>
+    <message>
+        <source>Kino im Park</source>
+        <translation>公园露天电影</translation>
+    </message>
+    <message>
+        <source>Jeden Freitag im August</source>
+        <translation>八月每周五</translation>
+    </message>
+    <message>
+        <source>Karte A6, A5 oder quadratisch</source>
+        <translation>卡片 A6、A5 或方形</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+ab 18 Uhr
+Strasse und Nr., PLZ Ort</source>
+        <translation>6月12日 星期六
+18:00 起
+街道和门牌号，邮编 城市</translation>
+    </message>
+    <message>
+        <source>Um Antwort wird gebeten bis 1. Juni</source>
+        <translation>请于6月1日前回复</translation>
+    </message>
+    <message>
+        <source>Klassisch zentriert</source>
+        <translation>经典居中</translation>
+    </message>
+    <message>
+        <source>Foto und Einladung</source>
+        <translation>照片配邀请</translation>
+    </message>
+    <message>
+        <source>Wir laden Sie ein</source>
+        <translation>诚挚邀请您</translation>
+    </message>
+    <message>
+        <source>Festlich dunkel</source>
+        <translation>深色节庆</translation>
+    </message>
+    <message>
+        <source>Einladung zum</source>
+        <translation>诚邀出席</translation>
+    </message>
+    <message>
+        <source>Galaabend</source>
+        <translation>晚宴</translation>
+    </message>
+    <message>
+        <source>Abendgarderobe · Antwort bis 1. Juni</source>
+        <translation>晚礼服 · 请于6月1日前回复</translation>
+    </message>
+    <message>
+        <source>Einladung mit Programm</source>
+        <translation>带日程的邀请函</translation>
+    </message>
+    <message>
+        <source>Tag der offenen Tür</source>
+        <translation>开放日</translation>
+    </message>
+    <message>
+        <source>Samstag, 5. September
+Strasse und Nr., PLZ Ort</source>
+        <translation>9月5日 星期六
+街道和门牌号，邮编 城市</translation>
+    </message>
+    <message>
+        <source>A5 oder A4 hoch</source>
+        <translation>A5 或 A4 纵向</translation>
+    </message>
+    <message>
+        <source>Foto links, Einladung rechts</source>
+        <translation>左图右邀请</translation>
+    </message>
+    <message>
+        <source>Geburtstagsfest</source>
+        <translation>生日派对</translation>
+    </message>
+    <message>
+        <source>Karte A6 oder A5 quer</source>
+        <translation>卡片 A6 或 A5 横向</translation>
+    </message>
+    <message>
+        <source>Foto und Glückwunsch</source>
+        <translation>照片配祝福</translation>
+    </message>
+    <message>
+        <source>Herzlichen Glückwunsch</source>
+        <translation>衷心祝福</translation>
+    </message>
+    <message>
+        <source>zum Geburtstag</source>
+        <translation>生日快乐</translation>
+    </message>
+    <message>
+        <source>Alles Liebe, Vorname</source>
+        <translation>爱你的 名字</translation>
+    </message>
+    <message>
+        <source>Rundes Foto auf zartem Grund</source>
+        <translation>柔和底色配圆形照片</translation>
+    </message>
+    <message>
+        <source>Alles Gute!</source>
+        <translation>万事如意！</translation>
+    </message>
+    <message>
+        <source>Von Herzen zu deinem Tag</source>
+        <translation>衷心祝你今天快乐</translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation>名字</translation>
+    </message>
+    <message>
+        <source>Schrift zwischen zwei Linien</source>
+        <translation>两线之间的文字</translation>
+    </message>
+    <message>
+        <source>für alles</source>
+        <translation>你为我做的一切</translation>
+    </message>
+    <message>
+        <source>Ein paar persönliche Worte
+und ein herzlicher Gruss</source>
+        <translation>几句贴心的话
+和一声真诚的问候</translation>
+    </message>
+    <message>
+        <source>Zwei Polaroids mit Gruss</source>
+        <translation>两张拍立得配问候</translation>
+    </message>
+    <message>
+        <source>Frohe Festtage</source>
+        <translation>节日快乐</translation>
+    </message>
+    <message>
+        <source>und ein gutes neues Jahr</source>
+        <translation>并祝新年快乐</translation>
+    </message>
+    <message>
+        <source>Visitenkarte 85 × 55 mm</source>
+        <translation>名片 85 × 55 mm</translation>
+    </message>
+    <message>
+        <source>Firmenname</source>
+        <translation>公司名称</translation>
+    </message>
+    <message>
+        <source>Visitenkarte klassisch</source>
+        <translation>经典名片</translation>
+    </message>
+    <message>
+        <source>Farbband links</source>
+        <translation>左侧色带</translation>
+    </message>
+    <message>
+        <source>Visitenkarte mit Foto</source>
+        <translation>带照片的名片</translation>
+    </message>
+    <message>
+        <source>Farbig zentriert</source>
+        <translation>彩色居中</translation>
+    </message>
+    <message>
+        <source>Hochformat mit rundem Foto</source>
+        <translation>竖版圆形照片</translation>
+    </message>
+    <message>
+        <source>Visitenkarte 55 × 85 mm hoch</source>
+        <translation>名片 55 × 85 mm 纵向</translation>
+    </message>
+    <message>
+        <source>A4 hoch, Fenstercouvert C5/C6 rechts</source>
+        <translation>A4 纵向，C5/C6 右开窗信封</translation>
+    </message>
+    <message>
+        <source>Geschäftsbrief</source>
+        <translation>商务信函</translation>
+    </message>
+    <message>
+        <source>Briefpapier mit Farbband</source>
+        <translation>带色带的信纸</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr. · PLZ Ort
+name@beispiel.ch · www.beispiel.ch</source>
+        <translation>街道和门牌号 · 邮编 城市
+name@example.com · www.example.com</translation>
+    </message>
+    <message>
+        <source>Brief mit Kopf in der Mitte</source>
+        <translation>居中信头信函</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr. · PLZ Ort · www.beispiel.ch</source>
+        <translation>街道和门牌号 · 邮编 城市 · www.example.com</translation>
+    </message>
+    <message>
+        <source>Ihr Kontakt
+Vorname Name
+Telefon 000 000 00 00
+name@beispiel.ch</source>
+        <translation>联系人
+姓名
+电话 000 0000 0000
+name@example.com</translation>
+    </message>
+    <message>
+        <source>Rechnung mit QR-Rechnung</source>
+        <translation>带 QR 账单的发票</translation>
+    </message>
+    <message>
+        <source>Rechnung Nr. 0001</source>
+        <translation>发票编号 0001</translation>
+    </message>
+    <message>
+        <source>Zahlbar innert 30 Tagen
+mit dem Zahlteil unten</source>
+        <translation>请于 30 天内付款
+使用下方的付款部分</translation>
+    </message>
+    <message>
+        <source>Rechnung</source>
+        <translation>发票</translation>
+    </message>
+    <message>
+        <source>Kundennummer 0000 · Leistungszeitraum Januar</source>
+        <translation>客户编号 0000 · 服务期间 1月</translation>
+    </message>
+    <message>
+        <source>Zahlbar innert 30 Tagen.
+Besten Dank für Ihren Auftrag.</source>
+        <translation>请于 30 天内付款。
+衷心感谢您的订单。</translation>
+    </message>
+    <message>
+        <source>Offerte</source>
+        <translation>报价单</translation>
+    </message>
+    <message>
+        <source>Offerte Nr. 0001</source>
+        <translation>报价单编号 0001</translation>
+    </message>
+    <message>
+        <source>Sehr geehrte Damen und Herren
+Gerne unterbreiten wir Ihnen folgendes Angebot:</source>
+        <translation>尊敬的女士们、先生们：
+我们很高兴为您提供以下报价：</translation>
+    </message>
+    <message>
+        <source>Gültig bis 31. März
+Lieferfrist nach Absprache</source>
+        <translation>有效期至3月31日
+交货期另行商定</translation>
+    </message>
+    <message>
+        <source>Freundliche Grüsse
+Vorname Name</source>
+        <translation>此致敬礼
+姓名</translation>
+    </message>
+    <message>
+        <source>Menükarte A4, A5 oder DL hoch</source>
+        <translation>菜单 A4、A5 或 DL 纵向</translation>
+    </message>
+    <message>
+        <source>Getränke</source>
+        <translation>饮品</translation>
+    </message>
+    <message>
+        <source>Blattsalat	12.50	mit gerösteten Kernen und Hausdressing
+Kürbissuppe	11.00	mit Ingwer und Kokosmilch</source>
+        <translation>田园沙拉	12.50	配烤籽仁和自制酱汁
+南瓜汤	11.00	配姜和椰奶</translation>
+    </message>
+    <message>
+        <source>Gemüserisotto	26.00	mit Bergkäse und Kräutern
+Zanderfilet	34.00	auf Linsen mit Zitronenbutter
+Rindsgeschnetzeltes	38.00	mit Rösti und Marktgemüse</source>
+        <translation>蔬菜烩饭	26.00	配高山奶酪和香草
+梭鲈鱼排	34.00	配扁豆和柠檬黄油
+瑞士炒牛肉丝	38.00	配薯饼和时令蔬菜</translation>
+    </message>
+    <message>
+        <source>Schokoladenmousse	12.00	mit Beeren
+Sorbet	9.50	zwei Kugeln nach Saison</source>
+        <translation>巧克力慕斯	12.00	配浆果
+雪葩	9.50	时令口味两球</translation>
+    </message>
+    <message>
+        <source>Speisekarte klassisch</source>
+        <translation>经典菜单</translation>
+    </message>
+    <message>
+        <source>Restaurant</source>
+        <translation>餐厅</translation>
+    </message>
+    <message>
+        <source>Speisekarte</source>
+        <translation>菜单</translation>
+    </message>
+    <message>
+        <source>Vorspeisen</source>
+        <translation>前菜</translation>
+    </message>
+    <message>
+        <source>Hauptgänge</source>
+        <translation>主菜</translation>
+    </message>
+    <message>
+        <source>Desserts</source>
+        <translation>甜点</translation>
+    </message>
+    <message>
+        <source>Tagesmenü mit Foto</source>
+        <translation>带照片的每日菜单</translation>
+    </message>
+    <message>
+        <source>Mittagsmenü</source>
+        <translation>午餐菜单</translation>
+    </message>
+    <message>
+        <source>Montag bis Freitag, 11.30 bis 14 Uhr</source>
+        <translation>周一至周五 11:30–14:00</translation>
+    </message>
+    <message>
+        <source>Abendkarte dunkel</source>
+        <translation>深色晚餐菜单</translation>
+    </message>
+    <message>
+        <source>Abendkarte</source>
+        <translation>晚餐菜单</translation>
+    </message>
+    <message>
+        <source>Getränkekarte zweispaltig</source>
+        <translation>双栏饮品单</translation>
+    </message>
+    <message>
+        <source>Ohne Alkohol</source>
+        <translation>无酒精饮品</translation>
+    </message>
+    <message>
+        <source>Mineralwasser 5 dl	5.50
+Apfelschorle 3 dl	4.80
+Hausgemachter Eistee	5.00
+Orangensaft	5.20</source>
+        <translation>矿泉水 500 毫升	5.50
+苹果气泡饮 300 毫升	4.80
+自制冰茶	5.00
+橙汁	5.20</translation>
+    </message>
+    <message>
+        <source>Kaffee und Tee</source>
+        <translation>咖啡和茶</translation>
+    </message>
+    <message>
+        <source>Espresso	4.20
+Cappuccino	5.20
+Tee nach Wahl	4.50
+Heisse Schokolade	5.50</source>
+        <translation>意式浓缩	4.20
+卡布奇诺	5.20
+自选茶饮	4.50
+热巧克力	5.50</translation>
+    </message>
+    <message>
+        <source>Wein</source>
+        <translation>葡萄酒</translation>
+    </message>
+    <message>
+        <source>Weisswein 1 dl	7.00
+Rotwein 1 dl	7.50
+Rosé 1 dl	7.00</source>
+        <translation>白葡萄酒 100 毫升	7.00
+红葡萄酒 100 毫升	7.50
+桃红葡萄酒 100 毫升	7.00</translation>
+    </message>
+    <message>
+        <source>Bier</source>
+        <translation>啤酒</translation>
+    </message>
+    <message>
+        <source>Lager 3 dl	5.00
+Weizen 5 dl	7.50
+Alkoholfrei 3 dl	5.00</source>
+        <translation>拉格啤酒 300 毫升	5.00
+小麦啤酒 500 毫升	7.50
+无醇啤酒 300 毫升	5.00</translation>
+    </message>
+    <message>
+        <source>Beitrag 1:1, z.B. 1080 × 1080 px</source>
+        <translation>帖子 1:1，例如 1080 × 1080 px</translation>
+    </message>
+    <message>
+        <source>Zitat auf Farbe</source>
+        <translation>色底引言</translation>
+    </message>
+    <message>
+        <source>Foto mit Titelband</source>
+        <translation>带标题条的照片</translation>
+    </message>
+    <message>
+        <source>Neu im Sortiment</source>
+        <translation>新品上架</translation>
+    </message>
+    <message>
+        <source>Mehr unter www.beispiel.ch</source>
+        <translation>更多信息：www.example.com</translation>
+    </message>
+    <message>
+        <source>Ankündigung</source>
+        <translation>预告</translation>
+    </message>
+    <message>
+        <source>Jetzt vormerken</source>
+        <translation>敬请留意</translation>
+    </message>
+    <message>
+        <source>Herbstmarkt</source>
+        <translation>秋季市集</translation>
+    </message>
+    <message>
+        <source>Samstag, 9. Oktober
+Altstadt, PLZ Ort</source>
+        <translation>10月9日 星期六
+老城区，邮编 城市</translation>
+    </message>
+    <message>
+        <source>@konto</source>
+        <translation>@账号</translation>
+    </message>
+    <message>
+        <source>Drei Fotos und Titel</source>
+        <translation>三张照片配标题</translation>
+    </message>
+    <message>
+        <source>Unser Wochenende</source>
+        <translation>我们的周末</translation>
+    </message>
+    <message>
+        <source>#stichwort · @konto</source>
+        <translation>#关键词 · @账号</translation>
+    </message>
+    <message>
+        <source>Story mit Foto</source>
+        <translation>带照片的快拍</translation>
+    </message>
+    <message>
+        <source>Heute neu</source>
+        <translation>今日新品</translation>
+    </message>
+    <message>
+        <source>Frisch aus der Backstube</source>
+        <translation>新鲜出炉</translation>
+    </message>
+    <message>
+        <source>Mehr im Profil</source>
+        <translation>更多内容见主页</translation>
+    </message>
+    <message>
+        <source>Story 9:16, z.B. 1080 × 1920 px</source>
+        <translation>快拍 9:16，例如 1080 × 1920 px</translation>
+    </message>
+    <message>
+        <source>Folie 16:9 oder 4:3</source>
+        <translation>幻灯片 16:9 或 4:3</translation>
+    </message>
+    <message>
+        <source>Vorname Name · Datum</source>
+        <translation>姓名 · 日期</translation>
+    </message>
+    <message>
+        <source>Referent</source>
+        <translation>主讲人</translation>
+    </message>
+    <message>
+        <source>Folientitel</source>
+        <translation>幻灯片标题</translation>
+    </message>
+    <message>
+        <source>Titelfolie</source>
+        <translation>标题幻灯片</translation>
+    </message>
+    <message>
+        <source>Titel der Präsentation</source>
+        <translation>演示文稿标题</translation>
+    </message>
+    <message>
+        <source>Untertitel oder Thema</source>
+        <translation>副标题或主题</translation>
+    </message>
+    <message>
+        <source>Titelfolie mit Foto</source>
+        <translation>带照片的标题幻灯片</translation>
+    </message>
+    <message>
+        <source>Titel, Liste und Foto</source>
+        <translation>标题、列表和照片</translation>
+    </message>
+    <message>
+        <source>Zwei Spalten</source>
+        <translation>两栏</translation>
+    </message>
+    <message>
+        <source>Ausgangslage</source>
+        <translation>现状</translation>
+    </message>
+    <message>
+        <source>Lösung</source>
+        <translation>解决方案</translation>
+    </message>
+    <message>
+        <source>Kapitelfolie</source>
+        <translation>章节幻灯片</translation>
+    </message>
+    <message>
+        <source>Kapitel 1</source>
+        <translation>第 1 章</translation>
+    </message>
+    <message>
+        <source>Kapiteltitel</source>
+        <translation>章节标题</translation>
+    </message>
+    <message>
+        <source>Schlussfolie</source>
+        <translation>结束幻灯片</translation>
+    </message>
+    <message>
+        <source>Vielen Dank</source>
+        <translation>谢谢</translation>
+    </message>
+    <message>
+        <source>Fragen und Diskussion</source>
+        <translation>提问与讨论</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+name@beispiel.ch</source>
+        <translation>姓名
+name@example.com</translation>
+    </message>
+    <message>
+        <source>Fotocollage und Raster</source>
+        <translation>照片拼贴和网格</translation>
+    </message>
+    <message>
+        <source>Flyer</source>
+        <translation>传单</translation>
+    </message>
+    <message>
+        <source>Glückwunschkarte</source>
+        <translation>贺卡</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>名片</translation>
+    </message>
+    <message>
+        <source>Brief</source>
+        <translation>信函</translation>
+    </message>
+    <message>
+        <source>Rechnung und Offerte</source>
+        <translation>发票和报价单</translation>
+    </message>
+    <message>
+        <source>Menükarte</source>
+        <translation>菜单</translation>
+    </message>
+    <message>
+        <source>Social Media</source>
+        <translation>社交媒体</translation>
+    </message>
+    <message>
+        <source>Präsentation</source>
+        <translation>演示文稿</translation>
     </message>
     <message>
         <source>Foto und Text</source>
@@ -26372,6 +27256,150 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>蓝色光晕</translation>
     </message>
     <message>
+        <source>Verlauf Morgenrot</source>
+        <translation>朝霞渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Abendrot</source>
+        <translation>晚霞渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Polarlicht</source>
+        <translation>极光渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Gletschersee</source>
+        <translation>冰川湖渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Aprikose</source>
+        <translation>杏色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Flieder</source>
+        <translation>丁香紫渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Salbei</source>
+        <translation>鼠尾草绿渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Ozean</source>
+        <translation>海洋渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Glut</source>
+        <translation>余烬渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Zitrone</source>
+        <translation>柠檬渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Beere</source>
+        <translation>莓果渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Tannenwald</source>
+        <translation>松林渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Stahl</source>
+        <translation>钢灰渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Champagner</source>
+        <translation>香槟渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Koralle</source>
+        <translation>珊瑚渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Lagune</source>
+        <translation>泻湖渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Dämmerung</source>
+        <translation>暮色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Rosé</source>
+        <translation>玫瑰粉渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Herbstlaub</source>
+        <translation>秋叶渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Eisberg</source>
+        <translation>冰山渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Mokka</source>
+        <translation>摩卡渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Smaragd</source>
+        <translation>祖母绿渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Graphit</source>
+        <translation>石墨渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Pistazie</source>
+        <translation>开心果渐变</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Gold</source>
+        <translation>金色光晕</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Rosa</source>
+        <translation>粉色光晕</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Mint</source>
+        <translation>薄荷色光晕</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Nacht</source>
+        <translation>夜色光晕</translation>
+    </message>
+    <message>
+        <source>Himmel</source>
+        <translation>天空蓝</translation>
+    </message>
+    <message>
+        <source>Rosé</source>
+        <translation>玫瑰粉</translation>
+    </message>
+    <message>
+        <source>Zitrone</source>
+        <translation>柠檬黄</translation>
+    </message>
+    <message>
+        <source>Flieder</source>
+        <translation>丁香紫</translation>
+    </message>
+    <message>
+        <source>Nacht</source>
+        <translation>夜色</translation>
+    </message>
+    <message>
+        <source>Tinte</source>
+        <translation>墨蓝</translation>
+    </message>
+    <message>
+        <source>Mint</source>
+        <translation>薄荷绿</translation>
+    </message>
+    <message>
+        <source>Kreide</source>
+        <translation>粉笔白</translation>
+    </message>
+    <message>
         <source>Rahmen</source>
         <translation>边框</translation>
     </message>
@@ -26442,6 +27470,10 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>更多</translation>
     </message>
     <message>
+        <source>Handgezeichnete Linien</source>
+        <translation>手绘线条</translation>
+    </message>
+    <message>
         <source>Farbverläufe</source>
         <translation>渐变</translation>
     </message>
@@ -26456,6 +27488,10 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Muster</source>
         <translation>图案</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
     </message>
     <message>
         <source>Farben</source>
@@ -26878,22 +27914,6 @@ Weihnachten</source>
         <translation>显示全部%1</translation>
     </message>
     <message>
-        <source>3 × 3 Zellen in der Mitte der Seite</source>
-        <translation>页面中央的 3 × 3 单元格</translation>
-    </message>
-    <message>
-        <source>Webadresse, Kontakt oder Text als QR-Code</source>
-        <translation>将网址、联系人或文本生成为二维码</translation>
-    </message>
-    <message>
-        <source>Schweizer Einzahlungsschein mit QR-Code</source>
-        <translation>带二维码的瑞士付款单</translation>
-    </message>
-    <message>
-        <source>EAN-13 und andere; Inhalt in der Kontextleiste</source>
-        <translation>EAN-13 等；内容在上下文栏中设置</translation>
-    </message>
-    <message>
         <source>Die Grafiken sind nicht installiert (Datei «graphics/graphics.pack» fehlt).</source>
         <translation>图形未安装（缺少文件「graphics/graphics.pack」）。</translation>
     </message>
@@ -26994,6 +28014,22 @@ Klick setzt den Hintergrund der Seite</source>
         <translation>花式下划线</translation>
     </message>
     <message>
+        <source>Feine Haarlinie</source>
+        <translation>极细线</translation>
+    </message>
+    <message>
+        <source>Kringellinie</source>
+        <translation>圈圈线</translation>
+    </message>
+    <message>
+        <source>Strich mit Aufschwung</source>
+        <translation>上扬笔触</translation>
+    </message>
+    <message>
+        <source>Gestaffelte Striche</source>
+        <translation>错落笔触</translation>
+    </message>
+    <message>
         <source>Bogen-Swoosh</source>
         <translation>弧形笔刷</translation>
     </message>
@@ -27064,6 +28100,10 @@ Klick setzt den Hintergrund der Seite</source>
     <message>
         <source>Doppellinie</source>
         <translation>双线</translation>
+    </message>
+    <message>
+        <source>Linie mit Kringel</source>
+        <translation>带圈线条</translation>
     </message>
     <message>
         <source>Gezeichneter Pfeil</source>
@@ -29230,6 +30270,10 @@ Klick setzt den Hintergrund der Seite</source>
         <translation>从「照片」和「图片搜索」选项卡将照片拖到灰色区域。</translation>
     </message>
     <message>
+        <source>Betreff</source>
+        <translation>主题</translation>
+    </message>
+    <message>
         <source>Titel</source>
         <translation>标题</translation>
     </message>
@@ -29238,12 +30282,76 @@ Klick setzt den Hintergrund der Seite</source>
         <translation>日期和地点</translation>
     </message>
     <message>
+        <source>Strasse und Nr.</source>
+        <translation>街道和门牌号</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation>邮编 城市</translation>
+    </message>
+    <message>
+        <source>Pos.	Beschreibung	Menge	Preis	Betrag</source>
+        <translation>序号	说明	数量	价格	金额</translation>
+    </message>
+    <message>
+        <source>1	Beratung und Konzept	4 Std.	150.00	600.00</source>
+        <translation>1	咨询与构思	4 小时	150.00	600.00</translation>
+    </message>
+    <message>
+        <source>2	Gestaltung und Satz	6 Std.	120.00	720.00</source>
+        <translation>2	设计与排版	6 小时	120.00	720.00</translation>
+    </message>
+    <message>
+        <source>3	Druckvorbereitung	1 Pauschale	180.00	180.00</source>
+        <translation>3	印前准备	1 项包干	180.00	180.00</translation>
+    </message>
+    <message>
+        <source>Zwischensumme	1’500.00</source>
+        <translation>小计	1’500.00</translation>
+    </message>
+    <message>
+        <source>MWST 8,1 %	121.50</source>
+        <translation>增值税 8.1%	121.50</translation>
+    </message>
+    <message>
+        <source>Total CHF	1’621.50</source>
+        <translation>合计 CHF	1’621.50</translation>
+    </message>
+    <message>
+        <source>Empfänger</source>
+        <translation>收件人</translation>
+    </message>
+    <message>
+        <source>Brieftext</source>
+        <translation>信件正文</translation>
+    </message>
+    <message>
+        <source>Positionen</source>
+        <translation>明细</translation>
+    </message>
+    <message>
+        <source>Gerichte</source>
+        <translation>菜品</translation>
+    </message>
+    <message>
+        <source>Angaben</source>
+        <translation>信息</translation>
+    </message>
+    <message>
         <source>1 Foto</source>
         <translation>1 张照片</translation>
     </message>
     <message>
         <source>%1 Fotos</source>
         <translation>%1 张照片</translation>
+    </message>
+    <message>
+        <source>Sehr geehrte Damen und Herren</source>
+        <translation>尊敬的女士们、先生们：</translation>
+    </message>
+    <message>
+        <source>Freundliche Grüsse</source>
+        <translation>此致敬礼</translation>
     </message>
     <message>
         <source>„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“</source>
@@ -29322,6 +30430,46 @@ Klick setzt den Hintergrund der Seite</source>
         <translation>颜色 色块 色带 背景</translation>
     </message>
     <message>
+        <source>Handzettel Prospekt Werbung Angebot</source>
+        <translation>传单 宣传册 广告 优惠</translation>
+    </message>
+    <message>
+        <source>Poster Aushang Anschlag Veranstaltung</source>
+        <translation>海报 公告 告示 活动</translation>
+    </message>
+    <message>
+        <source>Fest Feier Anlass Party Hochzeit</source>
+        <translation>节日 庆祝 场合 派对 婚礼</translation>
+    </message>
+    <message>
+        <source>Karte Geburtstag Gratulation Dank Weihnachten</source>
+        <translation>卡片 生日 祝贺 感谢 圣诞</translation>
+    </message>
+    <message>
+        <source>Karte Kontakt Adresse Geschäftskarte</source>
+        <translation>卡片 联系 地址 名片</translation>
+    </message>
+    <message>
+        <source>Geschäftsbrief Briefpapier Fenstercouvert Adresse</source>
+        <translation>商务信函 信纸 开窗信封 地址</translation>
+    </message>
+    <message>
+        <source>Rechnung Offerte Angebot QR-Rechnung Einzahlungsschein Zahlteil</source>
+        <translation>发票 报价 优惠 QR账单 缴款单 付款部分</translation>
+    </message>
+    <message>
+        <source>Speisekarte Getränkekarte Restaurant Menü</source>
+        <translation>菜单 饮品单 餐厅 菜谱</translation>
+    </message>
+    <message>
+        <source>Beitrag Post Instagram Story quadratisch</source>
+        <translation>帖子 发布 Instagram 快拍 方形</translation>
+    </message>
+    <message>
+        <source>Folie Vortrag Titelfolie Bildschirm</source>
+        <translation>幻灯片 讲座 标题幻灯片 屏幕</translation>
+    </message>
+    <message>
         <source>randlos Anschnitt</source>
         <translation>满版 出血</translation>
     </message>
@@ -29368,6 +30516,10 @@ Klick setzt den Hintergrund der Seite</source>
     <message>
         <source>, randlos</source>
         <translation>，满版</translation>
+    </message>
+    <message>
+        <source>Gedacht für: %1</source>
+        <translation>适用于：%1</translation>
     </message>
     <message>
         <source>Klick richtet die Seite damit ein</source>
@@ -30897,6 +32049,11 @@ Klick setzt den Hintergrund der Seite</source>
         <translation>鼠尾草</translation>
     </message>
     <message>
+        <source>MARKT</source>
+        <comment>Wochenmarkt</comment>
+        <translation>集市</translation>
+    </message>
+    <message>
         <source>Signalrot</source>
         <translation>信号红</translation>
     </message>
@@ -30911,6 +32068,262 @@ Klick setzt den Hintergrund der Seite</source>
     <message>
         <source>Königsblau</source>
         <translation>宝蓝</translation>
+    </message>
+    <message>
+        <source>Alpenrose</source>
+        <translation>高山玫瑰</translation>
+    </message>
+    <message>
+        <source>Seegras</source>
+        <translation>海草</translation>
+    </message>
+    <message>
+        <source>Bernstein</source>
+        <translation>琥珀</translation>
+    </message>
+    <message>
+        <source>Tiefsee</source>
+        <translation>深海</translation>
+    </message>
+    <message>
+        <source>Heidelbeere</source>
+        <translation>蓝莓</translation>
+    </message>
+    <message>
+        <source>Kupfer</source>
+        <translation>铜色</translation>
+    </message>
+    <message>
+        <source>Morgentau</source>
+        <translation>晨露</translation>
+    </message>
+    <message>
+        <source>Feldblume</source>
+        <translation>野花</translation>
+    </message>
+    <message>
+        <source>Espresso</source>
+        <translation>浓缩咖啡</translation>
+    </message>
+    <message>
+        <source>Zitrus</source>
+        <translation>柑橘</translation>
+    </message>
+    <message>
+        <source>Polarnacht</source>
+        <translation>极夜</translation>
+    </message>
+    <message>
+        <source>Marine</source>
+        <translation>海军蓝</translation>
+    </message>
+    <message>
+        <source>Rosenholz</source>
+        <translation>玫瑰木</translation>
+    </message>
+    <message>
+        <source>Limette</source>
+        <translation>青柠</translation>
+    </message>
+    <message>
+        <source>Kakao</source>
+        <translation>可可</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>水彩</translation>
+    </message>
+    <message>
+        <source>Vulkan</source>
+        <translation>火山</translation>
+    </message>
+    <message>
+        <source>Pinie</source>
+        <translation>地中海松</translation>
+    </message>
+    <message>
+        <source>Magnolie</source>
+        <translation>木兰</translation>
+    </message>
+    <message>
+        <source>Indigo</source>
+        <translation>靛蓝</translation>
+    </message>
+    <message>
+        <source>Safran</source>
+        <translation>藏红花</translation>
+    </message>
+    <message>
+        <source>Nebel</source>
+        <translation>薄雾</translation>
+    </message>
+    <message>
+        <source>Paprika</source>
+        <translation>红椒</translation>
+    </message>
+    <message>
+        <source>Lagune</source>
+        <translation>泻湖</translation>
+    </message>
+    <message>
+        <source>Granit</source>
+        <translation>花岗岩</translation>
+    </message>
+    <message>
+        <source>Mohn</source>
+        <translation>虞美人</translation>
+    </message>
+    <message>
+        <source>Rhabarber</source>
+        <translation>大黄</translation>
+    </message>
+    <message>
+        <source>Ozeanwind</source>
+        <translation>海风</translation>
+    </message>
+    <message>
+        <source>Malve</source>
+        <translation>锦葵</translation>
+    </message>
+    <message>
+        <source>Moos</source>
+        <translation>苔藓</translation>
+    </message>
+    <message>
+        <source>Sternennacht</source>
+        <translation>星夜</translation>
+    </message>
+    <message>
+        <source>Tulpe</source>
+        <translation>郁金香</translation>
+    </message>
+    <message>
+        <source>Kiesel</source>
+        <translation>鹅卵石</translation>
+    </message>
+    <message>
+        <source>Petrol</source>
+        <translation>石油蓝</translation>
+    </message>
+    <message>
+        <source>Wildkirsche</source>
+        <translation>野樱桃</translation>
+    </message>
+    <message>
+        <source>Sonnenblume</source>
+        <translation>向日葵</translation>
+    </message>
+    <message>
+        <source>Arktis</source>
+        <translation>北极</translation>
+    </message>
+    <message>
+        <source>Zimt</source>
+        <translation>肉桂</translation>
+    </message>
+    <message>
+        <source>Jade</source>
+        <translation>翡翠</translation>
+    </message>
+    <message>
+        <source>Aubergine</source>
+        <translation>茄紫</translation>
+    </message>
+    <message>
+        <source>Pfingstrose</source>
+        <translation>牡丹</translation>
+    </message>
+    <message>
+        <source>Savanne</source>
+        <translation>稀树草原</translation>
+    </message>
+    <message>
+        <source>Kobalt</source>
+        <translation>钴蓝</translation>
+    </message>
+    <message>
+        <source>Papaya</source>
+        <translation>木瓜</translation>
+    </message>
+    <message>
+        <source>Schilf</source>
+        <translation>芦苇</translation>
+    </message>
+    <message>
+        <source>Grapefruit</source>
+        <translation>西柚</translation>
+    </message>
+    <message>
+        <source>Dunkelwald</source>
+        <translation>幽林</translation>
+    </message>
+    <message>
+        <source>Gewitter</source>
+        <translation>雷雨</translation>
+    </message>
+    <message>
+        <source>Aprikose</source>
+        <translation>杏子</translation>
+    </message>
+    <message>
+        <source>Lagerfeuer</source>
+        <translation>篝火</translation>
+    </message>
+    <message>
+        <source>Blaubeere und Joghurt</source>
+        <translation>蓝莓酸奶</translation>
+    </message>
+    <message>
+        <source>Bambus</source>
+        <translation>竹林</translation>
+    </message>
+    <message>
+        <source>Lehm</source>
+        <translation>黏土</translation>
+    </message>
+    <message>
+        <source>Ultramarin</source>
+        <translation>群青</translation>
+    </message>
+    <message>
+        <source>Regenwald</source>
+        <translation>雨林</translation>
+    </message>
+    <message>
+        <source>Schneeberg</source>
+        <translation>雪山</translation>
+    </message>
+    <message>
+        <source>Bonbon</source>
+        <translation>糖果</translation>
+    </message>
+    <message>
+        <source>Tabak</source>
+        <translation>烟草</translation>
+    </message>
+    <message>
+        <source>Seerose</source>
+        <translation>睡莲</translation>
+    </message>
+    <message>
+        <source>Nordlicht</source>
+        <translation>北极光</translation>
+    </message>
+    <message>
+        <source>Gerste</source>
+        <translation>大麦</translation>
+    </message>
+    <message>
+        <source>Burgund</source>
+        <translation>勃艮第</translation>
+    </message>
+    <message>
+        <source>Türkis</source>
+        <translation>绿松石</translation>
+    </message>
+    <message>
+        <source>Kaminrot</source>
+        <translation>炉火红</translation>
     </message>
     <message>
         <source>Hausfarben «%1»</source>
@@ -31753,6 +33166,938 @@ die mehr wissen möchten</source>
         <translation>更多？</translation>
     </message>
     <message>
+        <source>Titel mit Balken</source>
+        <translation>带竖条的标题</translation>
+    </message>
+    <message>
+        <source>NEUE SAISON</source>
+        <translation>新季上市</translation>
+    </message>
+    <message>
+        <source>Ideen, die bleiben</source>
+        <translation>历久弥新的创意</translation>
+    </message>
+    <message>
+        <source>FRÜHLING 2027</source>
+        <translation>2027 春季</translation>
+    </message>
+    <message>
+        <source>Titel mit Etikett</source>
+        <translation>带标签的标题</translation>
+    </message>
+    <message>
+        <source>Jahresbericht</source>
+        <translation>年度报告</translation>
+    </message>
+    <message>
+        <source>AUSGABE 2027</source>
+        <translation>2027 年版</translation>
+    </message>
+    <message>
+        <source>Das Wesentliche</source>
+        <translation>要点</translation>
+    </message>
+    <message>
+        <source>DAS</source>
+        <translation>关于</translation>
+    </message>
+    <message>
+        <source>Wesentliche</source>
+        <translation>核心要点</translation>
+    </message>
+    <message>
+        <source>IN DREI MINUTEN ERKLÄRT</source>
+        <translation>三分钟讲明白</translation>
+    </message>
+    <message>
+        <source>Titel mit Leuchtmarker</source>
+        <translation>荧光笔标题</translation>
+    </message>
+    <message>
+        <source>Einfach erklärt</source>
+        <translation>简单讲解</translation>
+    </message>
+    <message>
+        <source>SCHRITT FÜR SCHRITT</source>
+        <translation>一步一步来</translation>
+    </message>
+    <message>
+        <source>Titel linksbündig</source>
+        <translation>左对齐标题</translation>
+    </message>
+    <message>
+        <source>Ideen</source>
+        <translation>创意</translation>
+    </message>
+    <message>
+        <source>für morgen</source>
+        <translation>面向未来</translation>
+    </message>
+    <message>
+        <source>Forum 2027 · Halle 3</source>
+        <translation>2027 论坛 · 3 号馆</translation>
+    </message>
+    <message>
+        <source>Technik-Titel</source>
+        <translation>科技风标题</translation>
+    </message>
+    <message>
+        <source>&gt; neu im Programm_</source>
+        <translation>&gt; 新课上线_</translation>
+    </message>
+    <message>
+        <source>Digital denken</source>
+        <translation>数字化思维</translation>
+    </message>
+    <message>
+        <source>WORKSHOP FÜR DEN EINSTIEG</source>
+        <translation>入门工作坊</translation>
+    </message>
+    <message>
+        <source>Zitat mit grossem Zeichen</source>
+        <translation>大引号引言</translation>
+    </message>
+    <message>
+        <source>Gute Gestaltung
+fällt nicht auf –
+sie wirkt.</source>
+        <translation>好的设计
+不张扬——
+却有力量。</translation>
+    </message>
+    <message>
+        <source>MARA KELLER, ATELIER NORD</source>
+        <translation>MARA KELLER，北方工作室</translation>
+    </message>
+    <message>
+        <source>Spruch in Schreibschrift</source>
+        <translation>手写体格言</translation>
+    </message>
+    <message>
+        <source>MACH HEUTE</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>etwas Schönes</source>
+        <translation>做点美好的事</translation>
+    </message>
+    <message>
+        <source>FÜR DICH SELBST</source>
+        <translation>为了你自己</translation>
+    </message>
+    <message>
+        <source>Zitat im Rahmen</source>
+        <translation>带框引言</translation>
+    </message>
+    <message>
+        <source>Kleine Schritte
+führen weit.</source>
+        <translation>小小的脚步
+也能走很远。</translation>
+    </message>
+    <message>
+        <source>– Notiz am Kühlschrank</source>
+        <translation>——冰箱上的便条</translation>
+    </message>
+    <message>
+        <source>Wichtiger Hinweis</source>
+        <translation>重要提示</translation>
+    </message>
+    <message>
+        <source>WICHTIG</source>
+        <translation>重要</translation>
+    </message>
+    <message>
+        <source>Bitte hier nicht parkieren.</source>
+        <translation>请勿在此停车。</translation>
+    </message>
+    <message>
+        <source>Danke für Ihr Verständnis</source>
+        <translation>感谢您的理解</translation>
+    </message>
+    <message>
+        <source>Notiz von Hand</source>
+        <translation>手写便条</translation>
+    </message>
+    <message>
+        <source>P.S.</source>
+        <translation>附言</translation>
+    </message>
+    <message>
+        <source>Vergiss nicht,
+dich zu freuen!</source>
+        <translation>别忘了
+要开心！</translation>
+    </message>
+    <message>
+        <source>Fakt in Zahlen</source>
+        <translation>数字说话</translation>
+    </message>
+    <message>
+        <source>9 von 10</source>
+        <translation>9 成</translation>
+    </message>
+    <message>
+        <source>Gästen kommen wieder</source>
+        <translation>的客人还会再来</translation>
+    </message>
+    <message>
+        <source>UMFRAGE 2026</source>
+        <translation>2026 年调查</translation>
+    </message>
+    <message>
+        <source>19.90</source>
+        <translation>¥19.90</translation>
+    </message>
+    <message>
+        <source>CHF PRO STÜCK</source>
+        <translation>每件</translation>
+    </message>
+    <message>
+        <source>Preis im Kreis</source>
+        <translation>圆形价格</translation>
+    </message>
+    <message>
+        <source>9.–</source>
+        <translation>¥9</translation>
+    </message>
+    <message>
+        <source>STATT 14.–</source>
+        <translation>原价 ¥14</translation>
+    </message>
+    <message>
+        <source>2 für 1</source>
+        <translation>买一送一</translation>
+    </message>
+    <message>
+        <source>für</source>
+        <translation>只付</translation>
+    </message>
+    <message>
+        <source>AUF ALLE GETRÄNKE · 17–19 UHR</source>
+        <translation>所有饮品 · 17–19 点</translation>
+    </message>
+    <message>
+        <source>Neue Kollektion</source>
+        <translation>新系列</translation>
+    </message>
+    <message>
+        <source>Kollektion</source>
+        <translation>系列</translation>
+    </message>
+    <message>
+        <source>Herbst / Winter 2027</source>
+        <translation>2027 秋冬</translation>
+    </message>
+    <message>
+        <source>Gratis-Lieferung</source>
+        <translation>免费配送</translation>
+    </message>
+    <message>
+        <source>LIEFERUNG AB CHF 50.–</source>
+        <translation>满 ¥50 免运费</translation>
+    </message>
+    <message>
+        <source>Paketpreis</source>
+        <translation>套餐价</translation>
+    </message>
+    <message>
+        <source>Alles drin</source>
+        <translation>全都包含</translation>
+    </message>
+    <message>
+        <source>3 Gänge · 1 Glas Wein</source>
+        <translation>三道菜 · 一杯葡萄酒</translation>
+    </message>
+    <message>
+        <source>CHF 59.–</source>
+        <translation>¥59</translation>
+    </message>
+    <message>
+        <source>Tipp der Woche</source>
+        <translation>每周推荐</translation>
+    </message>
+    <message>
+        <source>der Woche</source>
+        <translation>本周之选</translation>
+    </message>
+    <message>
+        <source>Unsere Empfehlung für Sie</source>
+        <translation>我们为您推荐</translation>
+    </message>
+    <message>
+        <source>Prozent gross</source>
+        <translation>大号百分比</translation>
+    </message>
+    <message>
+        <source>auf die ganze Kollektion</source>
+        <translation>全系列适用</translation>
+    </message>
+    <message>
+        <source>Sale-Button</source>
+        <translation>特卖按钮</translation>
+    </message>
+    <message>
+        <source>bis −40 %</source>
+        <translation>最高减 40%</translation>
+    </message>
+    <message>
+        <source>Sale-Band</source>
+        <translation>特卖横幅</translation>
+    </message>
+    <message>
+        <source>SOMMER-SALE</source>
+        <translation>夏季特卖</translation>
+    </message>
+    <message>
+        <source>nur solange Vorrat</source>
+        <translation>售完即止</translation>
+    </message>
+    <message>
+        <source>Black Week</source>
+        <translation>黑色购物周</translation>
+    </message>
+    <message>
+        <source>BLACK</source>
+        <translation>黑色</translation>
+    </message>
+    <message>
+        <source>WEEK</source>
+        <translation>购物周</translation>
+    </message>
+    <message>
+        <source>−20 % AUF ALLES</source>
+        <translation>全场 −20%</translation>
+    </message>
+    <message>
+        <source>Ausverkauf</source>
+        <translation>清仓</translation>
+    </message>
+    <message>
+        <source>Alles muss</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>RAUS!</source>
+        <translation>清仓！</translation>
+    </message>
+    <message>
+        <source>TOTALAUSVERKAUF BIS 31. MÄRZ</source>
+        <translation>清仓大甩卖 截至3月31日</translation>
+    </message>
+    <message>
+        <source>Rabatt-Etikett</source>
+        <translation>折扣标签</translation>
+    </message>
+    <message>
+        <source>−25 %</source>
+        <translation>−25%</translation>
+    </message>
+    <message>
+        <source>auf Ihren
+nächsten Einkauf</source>
+        <translation>下次购物
+可用</translation>
+    </message>
+    <message>
+        <source>Wochenend-Rabatt</source>
+        <translation>周末折扣</translation>
+    </message>
+    <message>
+        <source>NUR AM</source>
+        <translation>仅限</translation>
+    </message>
+    <message>
+        <source>Wochenende</source>
+        <translation>本周末</translation>
+    </message>
+    <message>
+        <source>−15 %</source>
+        <translation>−15%</translation>
+    </message>
+    <message>
+        <source>Halbzeit-Sale</source>
+        <translation>季中特卖</translation>
+    </message>
+    <message>
+        <source>HALBZEIT</source>
+        <translation>季中</translation>
+    </message>
+    <message>
+        <source>bis zu 50 % auf Ausgewähltes</source>
+        <translation>精选商品低至五折</translation>
+    </message>
+    <message>
+        <source>Festival</source>
+        <translation>音乐节</translation>
+    </message>
+    <message>
+        <source>OPEN AIR</source>
+        <translation>露天</translation>
+    </message>
+    <message>
+        <source>FESTIVAL</source>
+        <translation>音乐节</translation>
+    </message>
+    <message>
+        <source>12.–14. AUGUST · SEEWIESE</source>
+        <translation>8月12日–14日 · 湖畔草地</translation>
+    </message>
+    <message>
+        <source>Poolparty</source>
+        <translation>泳池派对</translation>
+    </message>
+    <message>
+        <source>Pool</source>
+        <translation>泳池</translation>
+    </message>
+    <message>
+        <source>PARTY</source>
+        <translation>派对</translation>
+    </message>
+    <message>
+        <source>Sa, 5. Juli ab 13 Uhr · Freibad</source>
+        <translation>7月5日 周六 13:00 起 · 露天泳池</translation>
+    </message>
+    <message>
+        <source>Spieleabend</source>
+        <translation>游戏之夜</translation>
+    </message>
+    <message>
+        <source>LEVEL UP</source>
+        <translation>LEVEL UP</translation>
+    </message>
+    <message>
+        <source>jeden Freitag · 19 Uhr</source>
+        <translation>每周五 · 19:00</translation>
+    </message>
+    <message>
+        <source>Wochenmarkt</source>
+        <translation>每周集市</translation>
+    </message>
+    <message>
+        <source>Wochen</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>SAMSTAGS 8–12 UHR · DORFPLATZ</source>
+        <translation>每周六 8:00–12:00 · 村广场</translation>
+    </message>
+    <message>
+        <source>Du bist eingeladen</source>
+        <translation>诚邀你来</translation>
+    </message>
+    <message>
+        <source>Du bist</source>
+        <translation>诚邀你</translation>
+    </message>
+    <message>
+        <source>eingeladen!</source>
+        <translation>来参加！</translation>
+    </message>
+    <message>
+        <source>ZU UNSEREM SOMMERFEST</source>
+        <translation>我们的夏日派对</translation>
+    </message>
+    <message>
+        <source>Save the Date mit Rahmen</source>
+        <translation>带框的 Save the Date</translation>
+    </message>
+    <message>
+        <source>SAVE THE DATE</source>
+        <translation>敬请预留时间</translation>
+    </message>
+    <message>
+        <source>SEPTEMBER 2027</source>
+        <translation>2027 年 9 月</translation>
+    </message>
+    <message>
+        <source>Save the Date mit Datum</source>
+        <translation>带日期的 Save the Date</translation>
+    </message>
+    <message>
+        <source>09.10.27</source>
+        <translation>2027.10.09</translation>
+    </message>
+    <message>
+        <source>Einladung folgt</source>
+        <translation>请柬随后寄出</translation>
+    </message>
+    <message>
+        <source>Einladung zum Essen</source>
+        <translation>晚餐邀请</translation>
+    </message>
+    <message>
+        <source>HERZLICHE EINLADUNG</source>
+        <translation>诚挚邀请</translation>
+    </message>
+    <message>
+        <source>zum Abendessen</source>
+        <translation>共进晚餐</translation>
+    </message>
+    <message>
+        <source>Freitag, 20. März · 19.30 Uhr</source>
+        <translation>3月20日 星期五 · 19:30</translation>
+    </message>
+    <message>
+        <source>Runder Geburtstag</source>
+        <translation>整岁生日</translation>
+    </message>
+    <message>
+        <source>Lea feiert</source>
+        <translation>Lea 的生日</translation>
+    </message>
+    <message>
+        <source>SAMSTAG, 4. MAI · 18 UHR</source>
+        <translation>5月4日 星期六 · 18:00</translation>
+    </message>
+    <message>
+        <source>Babyparty</source>
+        <translation>迎婴派对</translation>
+    </message>
+    <message>
+        <source>Hallo</source>
+        <translation>你好</translation>
+    </message>
+    <message>
+        <source>kleiner Stern</source>
+        <translation>小星星</translation>
+    </message>
+    <message>
+        <source>BABYPARTY · 12. JUNI</source>
+        <translation>迎婴派对 · 6月12日</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten-Tabelle</source>
+        <translation>营业时间表</translation>
+    </message>
+    <message>
+        <source>Montag – Freitag</source>
+        <translation>周一 – 周五</translation>
+    </message>
+    <message>
+        <source>Samstag</source>
+        <translation>周六</translation>
+    </message>
+    <message>
+        <source>Sonntag</source>
+        <translation>周日</translation>
+    </message>
+    <message>
+        <source>8.00 – 18.30</source>
+        <translation>8:00 – 18:30</translation>
+    </message>
+    <message>
+        <source>8.00 – 16.00</source>
+        <translation>8:00 – 16:00</translation>
+    </message>
+    <message>
+        <source>geschlossen</source>
+        <translation>休息</translation>
+    </message>
+    <message>
+        <source>Betriebsferien</source>
+        <translation>店休通知</translation>
+    </message>
+    <message>
+        <source>Wir machen</source>
+        <translation>我们</translation>
+    </message>
+    <message>
+        <source>Ferien</source>
+        <translation>放假啦</translation>
+    </message>
+    <message>
+        <source>VOM 20. JULI BIS 9. AUGUST</source>
+        <translation>7月20日至8月9日</translation>
+    </message>
+    <message>
+        <source>Geöffnet</source>
+        <translation>营业中</translation>
+    </message>
+    <message>
+        <source>GEÖFFNET</source>
+        <translation>营业中</translation>
+    </message>
+    <message>
+        <source>Kommen Sie herein!</source>
+        <translation>欢迎光临！</translation>
+    </message>
+    <message>
+        <source>WLAN</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Gratis-WLAN</source>
+        <translation>免费 Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Netzwerk: Gäste</source>
+        <translation>网络：访客</translation>
+    </message>
+    <message>
+        <source>Passwort: sonnenschein</source>
+        <translation>密码：sunshine</translation>
+    </message>
+    <message>
+        <source>Wir stellen ein</source>
+        <translation>招聘</translation>
+    </message>
+    <message>
+        <source>Wir stellen ein!</source>
+        <translation>诚聘！</translation>
+    </message>
+    <message>
+        <source>Verstärkung für unser Küchenteam</source>
+        <translation>厨房团队招新</translation>
+    </message>
+    <message>
+        <source>jobs@beispiel.ch</source>
+        <translation>jobs@example.com</translation>
+    </message>
+    <message>
+        <source>Reservation</source>
+        <translation>预订</translation>
+    </message>
+    <message>
+        <source>Bitte reservieren</source>
+        <translation>请预订</translation>
+    </message>
+    <message>
+        <source>044 123 45 67</source>
+        <translation>010-1234 5678</translation>
+    </message>
+    <message>
+        <source>ODER ONLINE: BEISPIEL.CH</source>
+        <translation>或在线预订：EXAMPLE.COM</translation>
+    </message>
+    <message>
+        <source>Adresse</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>So finden Sie uns</source>
+        <translation>如何找到我们</translation>
+    </message>
+    <message>
+        <source>Seestrasse 12</source>
+        <translation>湖滨路 12 号</translation>
+    </message>
+    <message>
+        <source>1234 Musterhausen</source>
+        <translation>示例市 100000</translation>
+    </message>
+    <message>
+        <source>2 Minuten ab Bahnhof</source>
+        <translation>距火车站 2 分钟</translation>
+    </message>
+    <message>
+        <source>Kaffeekarte</source>
+        <translation>咖啡单</translation>
+    </message>
+    <message>
+        <source>KAFFEE</source>
+        <translation>咖啡</translation>
+    </message>
+    <message>
+        <source>&amp; KUCHEN</source>
+        <translation>&amp; 蛋糕</translation>
+    </message>
+    <message>
+        <source>Gerichte mit Preis</source>
+        <translation>带价格的菜品</translation>
+    </message>
+    <message>
+        <source>Risotto mit Steinpilzen</source>
+        <translation>牛肝菌烩饭</translation>
+    </message>
+    <message>
+        <source>Apfelkuchen</source>
+        <translation>苹果派</translation>
+    </message>
+    <message>
+        <source>Parmesan, Thymian, Zitrone</source>
+        <translation>帕玛森、百里香、柠檬</translation>
+    </message>
+    <message>
+        <source>mit Vanilleglace</source>
+        <translation>配香草冰淇淋</translation>
+    </message>
+    <message>
+        <source>24.–</source>
+        <translation>¥24</translation>
+    </message>
+    <message>
+        <source>9.50</source>
+        <translation>¥9.50</translation>
+    </message>
+    <message>
+        <source>MITTAGSMENÜ</source>
+        <translation>午餐套餐</translation>
+    </message>
+    <message>
+        <source>Suppe · Hauptgang · Dessert</source>
+        <translation>汤 · 主菜 · 甜点</translation>
+    </message>
+    <message>
+        <source>CHF 24.50</source>
+        <translation>¥24.50</translation>
+    </message>
+    <message>
+        <source>Brunch</source>
+        <translation>早午餐</translation>
+    </message>
+    <message>
+        <source>Sonntags-</source>
+        <translation>周日</translation>
+    </message>
+    <message>
+        <source>BRUNCH</source>
+        <translation>早午餐</translation>
+    </message>
+    <message>
+        <source>10–14 Uhr · à discrétion</source>
+        <translation>10:00–14:00 · 畅吃</translation>
+    </message>
+    <message>
+        <source>Happy Hour</source>
+        <translation>欢乐时光</translation>
+    </message>
+    <message>
+        <source>Happy</source>
+        <translation>欢乐</translation>
+    </message>
+    <message>
+        <source>HOUR</source>
+        <translation>时光</translation>
+    </message>
+    <message>
+        <source>17–19 Uhr · alle Cocktails 10.–</source>
+        <translation>17:00–19:00 · 所有鸡尾酒 ¥10</translation>
+    </message>
+    <message>
+        <source>Tagesempfehlung</source>
+        <translation>今日推荐</translation>
+    </message>
+    <message>
+        <source>Heute</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>frisch gekocht</source>
+        <translation>新鲜现做</translation>
+    </message>
+    <message>
+        <source>Kürbissuppe mit Kernöl</source>
+        <translation>南瓜籽油南瓜汤</translation>
+    </message>
+    <message>
+        <source>PIZZA</source>
+        <translation>披萨</translation>
+    </message>
+    <message>
+        <source>aus dem Holzofen</source>
+        <translation>柴火窑烤</translation>
+    </message>
+    <message>
+        <source>AB CHF 16.–</source>
+        <translation>¥16 起</translation>
+    </message>
+    <message>
+        <source>Dessertkarte</source>
+        <translation>甜点单</translation>
+    </message>
+    <message>
+        <source>Süsses</source>
+        <translation>甜品</translation>
+    </message>
+    <message>
+        <source>ZUM SCHLUSS</source>
+        <translation>完美收尾</translation>
+    </message>
+    <message>
+        <source>Hausgemacht</source>
+        <translation>自制</translation>
+    </message>
+    <message>
+        <source>HAUSGEMACHT</source>
+        <translation>自制</translation>
+    </message>
+    <message>
+        <source>Erdbeer-Konfitüre</source>
+        <translation>草莓果酱</translation>
+    </message>
+    <message>
+        <source>Juni 2027</source>
+        <translation>2027 年 6 月</translation>
+    </message>
+    <message>
+        <source>Glasetikett</source>
+        <translation>罐子标签</translation>
+    </message>
+    <message>
+        <source>Apfel</source>
+        <translation>苹果</translation>
+    </message>
+    <message>
+        <source>&amp; ZIMT</source>
+        <translation>&amp; 肉桂</translation>
+    </message>
+    <message>
+        <source>Natürlich-Siegel</source>
+        <translation>天然标志</translation>
+    </message>
+    <message>
+        <source>100 %</source>
+        <translation>100%</translation>
+    </message>
+    <message>
+        <source>NATÜRLICH</source>
+        <translation>天然</translation>
+    </message>
+    <message>
+        <source>aus der Region</source>
+        <translation>本地出产</translation>
+    </message>
+    <message>
+        <source>Handgemacht</source>
+        <translation>手工制作</translation>
+    </message>
+    <message>
+        <source>Mit Liebe</source>
+        <translation>用心</translation>
+    </message>
+    <message>
+        <source>Atelier Lindenhof</source>
+        <translation>Atelier Lindenhof</translation>
+    </message>
+    <message>
+        <source>Neu-Etikett</source>
+        <translation>新品标签</translation>
+    </message>
+    <message>
+        <source>jetzt
+probieren!</source>
+        <translation>快来
+尝尝！</translation>
+    </message>
+    <message>
+        <source>Manufaktur-Etikett</source>
+        <translation>工坊标签</translation>
+    </message>
+    <message>
+        <source>SEIT 1987</source>
+        <translation>始于 1987</translation>
+    </message>
+    <message>
+        <source>Rösterei</source>
+        <translation>烘焙坊</translation>
+    </message>
+    <message>
+        <source>MANUFAKTUR</source>
+        <translation>手工工坊</translation>
+    </message>
+    <message>
+        <source>Limitiert</source>
+        <translation>限量</translation>
+    </message>
+    <message>
+        <source>Edition</source>
+        <translation>珍藏版</translation>
+    </message>
+    <message>
+        <source>Nr. 0427 / 500</source>
+        <translation>第 0427 / 500 号</translation>
+    </message>
+    <message>
+        <source>Geschenkanhänger</source>
+        <translation>礼物吊牌</translation>
+    </message>
+    <message>
+        <source>Für dich</source>
+        <translation>送给你</translation>
+    </message>
+    <message>
+        <source>VON HERZEN</source>
+        <translation>真心祝福</translation>
+    </message>
+    <message>
+        <source>Vegan</source>
+        <translation>纯素</translation>
+    </message>
+    <message>
+        <source>100 % pflanzlich</source>
+        <translation>100% 植物性</translation>
+    </message>
+    <message>
+        <source>Zerbrechlich</source>
+        <translation>易碎品</translation>
+    </message>
+    <message>
+        <source>VORSICHT</source>
+        <translation>小心</translation>
+    </message>
+    <message>
+        <source>zerbrechlich – bitte sorgfältig tragen</source>
+        <translation>易碎——请小心搬运</translation>
+    </message>
+    <message>
+        <source>Titel und Unterzeilen</source>
+        <translation>标题和副标题</translation>
+    </message>
+    <message>
+        <source>Sale und Rabatte</source>
+        <translation>特卖和折扣</translation>
+    </message>
+    <message>
+        <source>Preise und Angebote</source>
+        <translation>价格和优惠</translation>
+    </message>
+    <message>
+        <source>Anlässe und Events</source>
+        <translation>场合和活动</translation>
+    </message>
+    <message>
+        <source>Einladungen und Save the Date</source>
+        <translation>邀请和 Save the Date</translation>
+    </message>
+    <message>
+        <source>Zitate und Hinweise</source>
+        <translation>引言和提示</translation>
+    </message>
+    <message>
+        <source>Speisekarten</source>
+        <translation>菜单</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten und Infos</source>
+        <translation>营业时间和信息</translation>
+    </message>
+    <message>
+        <source>Etiketten</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Grüsse und Feiertage</source>
+        <translation>问候和节日</translation>
+    </message>
+    <message>
+        <source>Textdesigns</source>
+        <translation>文字设计</translation>
+    </message>
+    <message>
+        <source>Alle %1 Kombinationen «%2» zeigen</source>
+        <translation>显示「%2」的全部 %1 个组合</translation>
+    </message>
+    <message>
+        <source>‹ Alle Kombinationen</source>
+        <translation>‹ 全部组合</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Schriftkombinationen</source>
+        <translation>返回字体组合概览</translation>
+    </message>
+    <message>
         <source>In den Schriften des CI</source>
         <translation>使用 CI 的字体</translation>
     </message>
@@ -31767,6 +34112,10 @@ die mehr wissen möchten</source>
     <message>
         <source>%1 – klicken fügt ein, Doppelklick auf einen Text ändert ihn</source>
         <translation>%1 – 单击插入，双击文本可修改</translation>
+    </message>
+    <message>
+        <source>«%1» ist nicht installiert: Die Datei %2 fehlt neben dem Programm. Installieren Sie TANGENTA neu, dann sind die Elemente wieder da.</source>
+        <translation>“%1”未安装：程序旁缺少文件 %2。请重新安装 TANGENTA 以恢复这些元素。</translation>
     </message>
 </context>
 <context>
@@ -32062,10 +34411,6 @@ die mehr wissen möchten</source>
     <message>
         <source>Farbe:</source>
         <translation>颜色：</translation>
-    </message>
-    <message>
-        <source>nicht mehr vorhanden</source>
-        <translation>已不存在</translation>
     </message>
     <message>
         <source>Öffnen …</source>

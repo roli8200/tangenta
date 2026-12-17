@@ -1,4 +1,5 @@
 #include "FontMatch.h"
+#include "ResourcePacks.h"
 #include "StartupTrace.h"
 
 #include "TextObject.h"
@@ -55,6 +56,7 @@ const QHash<QString, GoogleEntry>& googleIndex()
 {
     static const QHash<QString, GoogleEntry> index = [] {
         QHash<QString, GoogleEntry> h;
+        resourcepacks::ensure(QStringLiteral("data/fonts.rcc")); // Schriftliste neben dem Programm
         QFile f(QStringLiteral(":/fonts/googlefonts.tsv"));
         if (f.open(QIODevice::ReadOnly))
             for (const QByteArray& line : f.readAll().split('\n')) {

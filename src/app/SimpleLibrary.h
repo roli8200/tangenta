@@ -14,11 +14,11 @@ namespace vek {
 class DrawObject;
 
 // «Einfach» › Elemente, Runde 3 (ROKA 15.12.2026): Formen, Linien, Fotorahmen und Raster in der Menge eines
-// Gestaltungsprogramms. Alles ist berechnet (keine fremden Zeichnungen): Formen sind echte TANGENTA-Objekte (perfekte
-// Formen, Polygone, Sterne, Rechtecke und Ellipsen, wo es sie gibt, sonst Kurven) in der Hauptfarbe; Rahmen sind
-// SuperClips (Etappe B1), Raster entstehen aus einer kurzen Beschreibung (Baum aus Zeilen und Spalten).
-// Die Einträge von Etappe B1 (rect, perfect-…, line-arrow, frame-circle, grid-4 …) sind eingereiht; ihre Objekte baut
-// weiter SimpleElements.cpp.
+// Gestaltungsprogramms. Formen sind echte TANGENTA-Objekte (perfekte Formen, Polygone, Sterne, Rechtecke und Ellipsen,
+// wo es sie gibt, sonst Kurven) in der Hauptfarbe; Rahmen sind SuperClips, Raster entstehen aus einer kurzen
+// Beschreibung (Baum aus Zeilen und Spalten). Seit ROKA 17.12.2026 liegen Einträge und Objekte als Daten neben dem
+// Programm (data/elements-shapes.rcc, -lines.rcc, -frames.rcc, ElementData.h); die Grundformen von Etappe B1 (rect,
+// perfect-…, star nach den Werkzeugeinstellungen) baut weiter SimpleElements.cpp.
 namespace simple::library {
 
 struct Item {
@@ -54,11 +54,6 @@ std::unique_ptr<DrawObject> makeFrame(const QString& id, double width, const Ele
 QList<QRectF> gridCells(const QString& id, const QRectF& area, double gap);
 QList<QRectF> layoutCells(const QString& description, const QRectF& area, double gap);
 
-// Umriss einer Form der Bibliothek im Quadrat 0..size (für Rahmen in Formen); leer = unbekannt
-QPainterPath shapeOutline(const QString& id, double size);
-
-// Buchstaben und Ziffern als fette Umrisse (eigene geometrische Schrift, Versalhöhe height); leer = kein Zeichen
-QPainterPath glyphOutline(QChar c, double height);
 
 } // namespace simple::library
 } // namespace vek

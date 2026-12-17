@@ -6,6 +6,12 @@
 //   data/elements.rcc    «Einfach» › Elemente: Tabler-Symbole und Stichwörter :/elements/
 //   data/styles.rcc      Stilvorlagen der Bildeffekte :/styles/
 //   data/rt.rcc          Rechenkerne des Raytracers für die Grafikkarte :/rt/
+//   data/elements-<abschnitt>.rcc  «Einfach»: Formen, Linien, Striche, Sticker, Rahmen, Hintergründe, «Mehr», Textdesigns,
+//                        Layouts, Paletten :/elements/<abschnitt>/ (src/app/ElementData.h)
+//   data/hyphenation.rcc Trennmuster :/hyphenation/
+//   data/fonts.rcc       Schriftlisten :/fonts/googlefonts.tsv, :/fonts/fonts-recommended.json
+//   data/export-templates.rcc  Vorlagen des CDR- und DXF-Exports :/cdr/, :/dxf/
+// In der exe bleibt nur, was das erste Fenster braucht (Symbole, Programmzeichen).
 #include <QString>
 #include <QStringList>
 

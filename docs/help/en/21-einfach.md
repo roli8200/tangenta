@@ -308,14 +308,14 @@ The **Layouts** tab sets up the current page with a basic layout: photo fields, 
 - If there is already something on the page, TANGENTA asks: **Add Layout** keeps the existing objects, **Replace Page** removes them (a locked [background](#simple-elemente-backgrounds) stays), **Cancel** changes nothing. With **Don’t ask again**, your answer applies from then on; **Ask Again** at the bottom of the tab turns the question back on.
 - **Inserting photos:** Drag a photo from [Photos](#simple-fotos), [Image Search](#simple-bildersuche) or File Explorer onto a field with "Drag a photo here". A double-click moves the photo within the field.
 - **Changing texts:** The texts are sample texts in the document's fonts (with a CI package, in its paragraph styles). A double-click selects the text; then simply start typing.
-- **Search:** The field at the top finds layouts by name and kind, for example "3 photos", "full-bleed", "quote" or "columns".
+- **Search:** The field at the top finds layouts by name, kind and occasion, for example "3 photos", "full-bleed", "quote", "business card" or "QR-bill".
 - The star on a tile adds a layout to the **Favorites**; **Recently Used** shows the layouts you applied most recently.
 
 Each group shows the most important layouts; **Show all ›** opens the whole group, **‹ Layouts** takes you back. "Full-bleed" means that the photo extends to the edge of the sheet (into the bleed), so no white edge remains after trimming.
 
-### Photos Only {#simple-layouts-photos}
+### Photo Collage and Grid {#simple-layouts-photos}
 
-One to six photo fields: one large photo, two side by side or one above the other, a large one on the left with two on the right, three columns, grids with four and six fields, five photos and three tilted Polaroids. Many are also available full-bleed. The gap between the fields is the same everywhere.
+One to sixteen photo fields: one large photo, two side by side or one above the other, a large one on the left or right with two next to it, three columns, a large photo with a strip or small photos around it, a mosaic, grids with four to sixteen fields and three tilted Polaroids. Many are also available full-bleed. The gap between the fields is the same everywhere.
 
 ### Photo and Text {#simple-layouts-phototext}
 
@@ -328,6 +328,15 @@ Pages with text only: title and subtitle, title and text, title with two or thre
 ### With Color Block {#simple-layouts-color}
 
 Layouts with an area in the main color of the document (with a CI package, its brand color): color band at the top, photo with a color band at the bottom, half photo and half color, color area on the left, an invitation card on a softly tinted background, a photo on a color area and a quote between two photos. The texts on the color area are light. You change the color as for any object in the [context bar](#simple-context).
+
+### Layouts by Occasion {#simple-layouts-occasions}
+
+Further categories set up a page for a specific purpose: **Flyer**, **Poster**, **Invitation**, **Greeting Card**, **Business Card**, **Letter**, **Invoice and Quote**, **Menu**, **Social Media** and **Presentation**. They are arrangements of placeholders, not finished templates: photo fields, sample texts, lines and color areas within the type area, with a margin to the edge.
+
+- Each layout is meant for certain formats, such as "Business card 85 × 55 mm" or "Slide 16:9 or 4:3"; the tooltip of the tile names them. The layouts for the orientation of your page (portrait, landscape, square) come first in each category. They still adapt to other formats.
+- **Letter** and **Invoice and Quote** place the address according to the Swiss standard (SN 010130) on the right in the window of a C5/C6 envelope: 118 mm from the left and 50 mm from the top edge. **Invoice with QR-bill** adds the payment part with receipt at the bottom (210 × 105 mm), with payee, currency and language from **Tools › Options › Global › QR-bill**; the other fields end above it. On a page smaller than A4 portrait, the payment part is left out.
+- Colors and fonts follow the document style (color roles in the **Brand** tab) or the CI package.
+- All texts are marked as sample text: [Check Before Printing](#simple-print-check) reports them until you change them.
 
 ## Elements {#simple-elemente}
 
@@ -355,12 +364,15 @@ Shapes remain editable. Polygons and stars keep their corners and points, rectan
 | **Lines with Arrows** | filled and open heads, slim head, barbed head, double head, half head, dashed and dotted arrows |
 | **Line Ends** | dots, rings, squares and diamonds (filled and open), dimension line, dot and arrow |
 | **Curved and Angled** | curved line and curved arrow, arc, elbow and step arrow, wavy and zigzag line, loop arrow |
+| **Hand-Drawn Lines** | brush underlines, fine hairlines, pencil and chalk strokes, squiggle lines, upswing strokes, staggered strokes, swooshes, dividers and ornamental lines (also with a loop in the middle) |
+
+The hand-drawn lines are the same as under [Strokes and Accents](#simple-elemente-strokes); the overview of lines shows four of them in the second row.
 
 If a line is selected, the [context bar](#simple-context) shows the **Dash Type** and **Line Ends** buttons next to **Color** and **Width**. At the top, **Line Ends** offers the quick choice (no arrow, arrow at the end, at the start, at both ends), below it all line ends for **Start** and **End** separately: open and filled arrows, circle, ring, square, diamond (filled and open), bar and dot. This applies to every line, including one you have drawn yourself.
 
 ### Strokes and Accents {#simple-elemente-strokes}
 
-About 130 strokes that look as if drawn by hand: **Underlines**, **Brush Strokes and Swooshes**, **Dividers and Ornamental Lines**, **Hand-Drawn Arrows**, **Circles and Marks** (circled, checked, exclamation marks, sparks) and **Brackets and Frames**. Plus the brush strokes with an artistic stroke: Brush Stroke, Underline, Swoosh, Circled, Highlighter and Brush Wave.
+About 135 strokes that look as if drawn by hand: **Underlines** (including fine hairlines, squiggle lines, upswing strokes and staggered strokes), **Brush Strokes and Swooshes**, **Dividers and Ornamental Lines**, **Hand-Drawn Arrows**, **Circles and Marks** (circled, checked, exclamation marks, sparks) and **Brackets and Frames**. Plus the brush strokes with an artistic stroke: Brush Stroke, Underline, Swoosh, Circled, Highlighter and Brush Wave.
 
 A stroke is a filled area: you recolor it in the context bar under **Fill**, and it grows along when you enlarge it.
 
@@ -505,7 +517,7 @@ Everything else is described under [Charts](04-objekte.md#charts) and [Chart dat
 
 ### Backgrounds {#simple-elemente-backgrounds}
 
-One click puts a background on the current page: **Colors** (first the colors of the document or the CI), **Gradients** (including "Gradient in the main color" and "Main and secondary color gradient") and **Patterns** such as dots, stripes, checks and waves.
+One click puts a background on the current page: **Colors** (first the colors of the document or the CI, then 36 light, medium and dark base tones), **Gradients** (including "Gradient in the main color" and "Main and secondary color gradient", plus over 40 coordinated gradients and radial glows) and 36 **Patterns** such as dots, stripes, checks, diamonds and waves: some subtle in the main color of the document, others in fixed color worlds such as Sand, Sage, Sky, Rosé, Night or Chalk.
 
 - The background covers the whole page including the bleed.
 - It lies at the very bottom on the layer "Background" and is locked. This way you do not move it by accident when you click on the page.
@@ -555,6 +567,8 @@ In the property bar of a mockup, you find the same settings as in the context ba
 
 ### More {#simple-elemente-more}
 
+The four elements appear as tiles with a real preview and their name below. A click works as follows:
+
 | Element | Effect |
 |---|---|
 | **Table** | 3 × 3 cells in the middle of the page, see [Table](03-werkzeuge.md#tool-table) |
@@ -595,7 +609,22 @@ If the document has a CI package, the texts take its paragraph styles (title, su
 
 ### Font Combinations {#simple-text-combos}
 
-Under **Font Combinations** are about 40 ready-made text designs: title with subheading, quote, price, discount, "Sale" three times, opening, invitation, Save the Date, concert, flea market, opening hours, voucher, date, chapter, anniversary and more. Each one is a group of texts in two or three matching fonts, sometimes with a line or a color band.
+Under **Font Combinations** are about 100 ready-made text designs. Each one is a group of texts in two or three matching fonts, sometimes with a line, a frame, a label or a color band. They are sorted into categories; each category shows four designs, **Show all ›** shows the whole category and **‹ All Combinations** goes back.
+
+| Category | Examples |
+|---|---|
+| **Titles and Subheadings** | Headline with Subheading, Title with Bar, Tag or Highlighter, Chapter, big number |
+| **Sales and Discounts** | Triple Sale, Big Percent, Sale Button, Sale Ribbon, Black Week, Clearance, Discount Tag |
+| **Prices and Offers** | Price, Price Tag, Price in a Circle, 2 for 1, New Collection, Free Delivery, Voucher |
+| **Occasions and Events** | Summer Party, Festival, Opening, Concert, Farmers’ Market, Pool Party, Game Night, Book Reading |
+| **Invitations and Save the Date** | Invitation, You’re Invited, Save the Date with frame or date, dinner, birthday, Wedding |
+| **Quotes and Notices** | Quote, Framed Quote, Saying, Did you know?, Fact in Numbers, Important Notice, Handwritten Note |
+| **Menus** | Today’s Menu, Coffee Menu, Dishes with Prices, Lunch Menu, Brunch, Happy Hour, Pizza, Desserts |
+| **Opening Hours and Info** | Opening Hours (also as a table), Open, Closed for Vacation, Contact, Address, Reservation, Wi-Fi, We’re Hiring |
+| **Labels** | Homemade, Jar Label, Natural Seal, Handmade, New, Craft Label, Limited, Gift Tag, Vegan |
+| **Greetings and Holidays** | Welcome, Thank you, Merry Christmas, Happy New Year |
+
+All texts are sample texts: as long as you do not change one, [Check Before Printing](#simple-print-check) reports it.
 
 - **Clicking** inserts the design in the middle of the page, at most three fifths as wide as the page. **Dragging** places it where you release it. Both are one undo step.
 - **Changing text:** Double-click a text in the group and type your own.
@@ -660,7 +689,7 @@ A click on a swatch opens the color selection; the new color replaces the role i
 
 #### Color Palettes {#simple-marke-palettes}
 
-About 30 palettes of five colors each, one for each role. A click recolors the document: fills, gradients, patterns, outlines, text, block shadows, tables and charts, plus the paragraph styles, the [document palette](05-fuellung-kontur.md) and the background color of the pages. If the document does not have a background yet and the background color of the palette is not white, the pages get it as their background color, so that, for example, the light text of a dark palette stays legible. If, on the other hand, the background is dark or strongly colored (such as a red poster with white text) and the palette is light, light and dark stay as they are: the background takes the main color of the palette (or its dark text color), the text takes its light background color. **Show all … palettes ›** shows all of them. The selected palette is outlined.
+Almost 100 palettes of five colors each, one for each role; in every palette the text stands out clearly from the background. A click recolors the document: fills, gradients, patterns, outlines, text, block shadows, tables and charts, plus the paragraph styles, the [document palette](05-fuellung-kontur.md) and the background color of the pages. If the document does not have a background yet and the background color of the palette is not white, the pages get it as their background color, so that, for example, the light text of a dark palette stays legible. If, on the other hand, the background is dark or strongly colored (such as a red poster with white text) and the palette is light, light and dark stay as they are: the background takes the main color of the palette (or its dark text color), the text takes its light background color. **Show all … palettes ›** shows all of them. The selected palette is outlined.
 
 The palette then counts as the style of the document and is saved with it: new shapes, stickers, layouts, texts and font combinations come in its colors.
 
@@ -779,7 +808,7 @@ If the window is narrow, the buttons show only their icon (the name is then in t
 
 **More …** opens the full dialogs as in "Advanced", depending on the selection for example **Character and Paragraph …**, **Styles …**, **Fill …**, **Fountain Fill …**, **Outline Pen …**, **Corners …**, **Transform …** and **Object Properties …**. With nothing selected, it offers **Page Setup …**, **Background …** and **Manage Pages …**; for an image, all commands of the **Bitmaps** menu.
 
-**Choosing colors:** A color button opens a selection with the CI's **Brand colors**, the **Document colors**, the **Photo colors** (main colors of the photos in the document, see [Colors from Photos](#simple-photo-colors)) and the **Basic colors**; **None** removes the color, **More Colors …** opens the full color dialog. A brand color stays linked to the CI. If the previous color also occurs elsewhere in the document, the **Change Everywhere** switch appears at the bottom: when it is on, the chosen color replaces the previous one on all pages, see [Change Color Everywhere](#simple-color-replace).
+**Choosing colors:** A color button opens a selection with the CI's **Brand colors**, the **Document colors**, the **Photo colors** (main colors of the photos in the document, see [Colors from Photos](#simple-photo-colors)) and the **Basic colors** (40 colors: gray tones, then one hue per column in the steps light, strong, deep and dark); **None** removes the color, **More Colors …** opens the full color dialog. A brand color stays linked to the CI. If the previous color also occurs elsewhere in the document, the **Change Everywhere** switch appears at the bottom: when it is on, the chosen color replaces the previous one on all pages, see [Change Color Everywhere](#simple-color-replace).
 
 **Bleed:** How far backgrounds and images may extend beyond the page edge. Print shops usually require 3 mm. The value also applies to **PDF for the print shop**.
 

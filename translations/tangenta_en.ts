@@ -2802,16 +2802,56 @@
         <translation>&lt;p&gt;&lt;b&gt;TANGENTA %1&lt;/b&gt; – vector graphics, layout and image editing.&lt;br&gt;Qt %2 · %3&lt;/p&gt;&lt;p&gt;Free software under the GNU General Public License, version 3.&lt;br&gt;© Roland Käser (InterSoft Networks), Frauenfeld&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://tangenta.ch&quot;&gt;tangenta.ch&lt;/a&gt; · &lt;a href=&quot;https://github.com/roli8200/tangenta&quot;&gt;Source code on GitHub&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Grafiken: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, MIT-Lizenz, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; die Logos sind Marken ihrer Inhaber (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt beim Programm)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Graphics: &lt;a href=&quot;https://github.com/microsoft/fluentui-emoji&quot;&gt;Microsoft Fluent Emoji&lt;/a&gt;, MIT License, © Microsoft Corporation · &lt;a href=&quot;https://openmoji.org&quot;&gt;OpenMoji&lt;/a&gt; – the open-source emoji and icon project. License: CC BY-SA 4.0 · &lt;a href=&quot;https://simpleicons.org&quot;&gt;Simple Icons&lt;/a&gt; %1, CC0; the logos are trademarks of their owners (LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt next to the program)&lt;/p&gt;</translation>
+        <source>Bestandteil</source>
+        <translation>Component</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Lizenz</source>
+        <translation>License</translation>
+    </message>
+    <message>
+        <source>Verwendet für</source>
+        <translation>Used for</translation>
+    </message>
+    <message>
+        <source>Programmoberfläche</source>
+        <translation>User interface</translation>
+    </message>
+    <message>
+        <source>Symbole, © Paweł Kuna</source>
+        <translation>Icons, © Paweł Kuna</translation>
+    </message>
+    <message>
+        <source>Grafiken, © Microsoft Corporation</source>
+        <translation>Graphics, © Microsoft Corporation</translation>
+    </message>
+    <message>
+        <source>Markenlogos; die Logos sind Marken ihrer Inhaber</source>
+        <translation>Brand logos; the logos are trademarks of their owners</translation>
+    </message>
+    <message>
+        <source>KI-Modelle</source>
+        <translation>AI models</translation>
+    </message>
+    <message>
+        <source>Rauschminderung</source>
+        <translation>Noise reduction</translation>
+    </message>
+    <message>
+        <source>EPS- und PostScript-Import</source>
+        <translation>EPS and PostScript import</translation>
+    </message>
+    <message>
+        <source>Die Lizenztexte liegen als LICENSE-*.txt im Programmordner.</source>
+        <translation>The license texts are in the program folder as LICENSE-*.txt.</translation>
     </message>
     <message>
         <source>Über TANGENTA</source>
         <translation>About TANGENTA</translation>
-    </message>
-    <message>
-        <source>&lt;p&gt;Symbole: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, MIT-Lizenz, © Paweł Kuna (LICENSE-TablerIcons.txt beim Programm)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Icons: &lt;a href=&quot;https://tabler.io/icons&quot;&gt;Tabler Icons&lt;/a&gt; %1, MIT license, © Paweł Kuna (LICENSE-TablerIcons.txt included with the program)&lt;/p&gt;</translation>
     </message>
     <message>
         <source>%1 lässt sich nicht lesen.</source>
@@ -25667,6 +25707,46 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Three Polaroids</translation>
     </message>
     <message>
+        <source>Gross rechts, zwei links</source>
+        <translation>Large Right, Two Left</translation>
+    </message>
+    <message>
+        <source>Gross oben, Streifen unten</source>
+        <translation>Large Top, Strip Below</translation>
+    </message>
+    <message>
+        <source>Gross mit kleinen ringsum</source>
+        <translation>Large with Small Around</translation>
+    </message>
+    <message>
+        <source>Mosaik</source>
+        <translation>Mosaic</translation>
+    </message>
+    <message>
+        <source>Sechs in drei Spalten</source>
+        <translation>Six in Three Columns</translation>
+    </message>
+    <message>
+        <source>Acht im Raster</source>
+        <translation>Eight in a Grid</translation>
+    </message>
+    <message>
+        <source>Neun im Raster</source>
+        <translation>Nine in a Grid</translation>
+    </message>
+    <message>
+        <source>Neun randlos</source>
+        <translation>Nine, Full-Bleed</translation>
+    </message>
+    <message>
+        <source>Zwölf im Raster</source>
+        <translation>Twelve in a Grid</translation>
+    </message>
+    <message>
+        <source>Sechzehn im Raster</source>
+        <translation>Sixteen in a Grid</translation>
+    </message>
+    <message>
         <source>Foto oben, Text unten</source>
         <translation>Photo Top, Text Below</translation>
     </message>
@@ -25767,8 +25847,812 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Quote between Photos</translation>
     </message>
     <message>
-        <source>Nur Fotos</source>
-        <translation>Photos Only</translation>
+        <source>Firmenname
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>Company Name
+Street Address
+Postcode City</translation>
+    </message>
+    <message>
+        <source>Telefon 000 000 00 00
+name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>Phone 000 000 00 00
+name@example.com
+www.example.com</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00
+name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>+1 000 000 0000
+name@example.com
+www.example.com</translation>
+    </message>
+    <message>
+        <source>Bank: Name der Bank · IBAN CH00 0000 0000 0000 0000 0 · MWST-Nr. CHE-000.000.000</source>
+        <translation>Bank: Bank name · IBAN CH00 0000 0000 0000 0000 0 · VAT No. CHE-000.000.000</translation>
+    </message>
+    <message>
+        <source>Ort, Datum</source>
+        <translation>Place, Date</translation>
+    </message>
+    <message>
+        <source>Vorname Name</source>
+        <translation>First Name Last Name</translation>
+    </message>
+    <message>
+        <source>Absender</source>
+        <translation>Sender</translation>
+    </message>
+    <message>
+        <source>Fusszeile</source>
+        <translation>Footer</translation>
+    </message>
+    <message>
+        <source>Antwort</source>
+        <translation>Reply</translation>
+    </message>
+    <message>
+        <source>Gruss</source>
+        <translation>Greeting</translation>
+    </message>
+    <message>
+        <source>Hinweis</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <source>Alle Preise in CHF inkl. MWST</source>
+        <translation>All prices in USD, tax included</translation>
+    </message>
+    <message>
+        <source>Flyer A5 oder A4 hoch</source>
+        <translation>Flyer A5 or A4 portrait</translation>
+    </message>
+    <message>
+        <source>Foto oben, Angebot unten</source>
+        <translation>Photo Top, Offer Below</translation>
+    </message>
+    <message>
+        <source>Ihr Angebot</source>
+        <translation>Your Offer</translation>
+    </message>
+    <message>
+        <source>Kurz und klar: was, wann und für wen</source>
+        <translation>Short and clear: what, when and for whom</translation>
+    </message>
+    <message>
+        <source>www.beispiel.ch · Telefon 000 000 00 00</source>
+        <translation>www.example.com · Phone 000 000 00 00</translation>
+    </message>
+    <message>
+        <source>Farbband mit Titel</source>
+        <translation>Color Band with Title</translation>
+    </message>
+    <message>
+        <source>Neu in der Stadt</source>
+        <translation>New in Town</translation>
+    </message>
+    <message>
+        <source>Grosse Eröffnung</source>
+        <translation>Grand Opening</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+10 bis 17 Uhr
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>Saturday, June 12
+10 am to 5 pm
+Street Address
+Postcode City</translation>
+    </message>
+    <message>
+        <source>Foto ganzseitig mit Textkasten</source>
+        <translation>Full-Page Photo with Text Box</translation>
+    </message>
+    <message>
+        <source>Sommerkonzert</source>
+        <translation>Summer Concert</translation>
+    </message>
+    <message>
+        <source>Freitag, 2. Juli · 19.30 Uhr</source>
+        <translation>Friday, July 2 · 7:30 pm</translation>
+    </message>
+    <message>
+        <source>Eintritt frei
+Stadtpark, PLZ Ort</source>
+        <translation>Free admission
+City Park, Postcode City</translation>
+    </message>
+    <message>
+        <source>Angebot mit rundem Foto</source>
+        <translation>Offer with Round Photo</translation>
+    </message>
+    <message>
+        <source>Herbstaktion</source>
+        <translation>Autumn Special</translation>
+    </message>
+    <message>
+        <source>Nur bis Ende Monat</source>
+        <translation>Only until the end of the month</translation>
+    </message>
+    <message>
+        <source>Vier Fotos und Text</source>
+        <translation>Four Photos and Text</translation>
+    </message>
+    <message>
+        <source>Unsere Arbeit</source>
+        <translation>Our Work</translation>
+    </message>
+    <message>
+        <source>Firmenname · Strasse und Nr. · PLZ Ort · www.beispiel.ch</source>
+        <translation>Company Name · Street Address · Postcode City · www.example.com</translation>
+    </message>
+    <message>
+        <source>Grosser Titel, Foto unten</source>
+        <translation>Large Title, Photo Below</translation>
+    </message>
+    <message>
+        <source>Kurs</source>
+        <translation>Course</translation>
+    </message>
+    <message>
+        <source>Gestalten lernen</source>
+        <translation>Learn to Design</translation>
+    </message>
+    <message>
+        <source>Jeden Dienstag
+18 bis 20 Uhr
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>Every Tuesday
+6 to 8 pm
+Street Address
+Postcode City</translation>
+    </message>
+    <message>
+        <source>Plakat A3, A2 oder A1 hoch</source>
+        <translation>Poster A3, A2 or A1 portrait</translation>
+    </message>
+    <message>
+        <source>Grosses Foto, Titel unten</source>
+        <translation>Large Photo, Title Below</translation>
+    </message>
+    <message>
+        <source>Stadtfest</source>
+        <translation>City Festival</translation>
+    </message>
+    <message>
+        <source>12. bis 14. Juni · Altstadt</source>
+        <translation>June 12 to 14 · Old Town</translation>
+    </message>
+    <message>
+        <source>Eintritt frei · www.beispiel.ch</source>
+        <translation>Free admission · www.example.com</translation>
+    </message>
+    <message>
+        <source>Schriftplakat auf Farbe</source>
+        <translation>Type Poster on Color</translation>
+    </message>
+    <message>
+        <source>Vortrag</source>
+        <translation>Talk</translation>
+    </message>
+    <message>
+        <source>Die Zukunft der Stadt</source>
+        <translation>The Future of the City</translation>
+    </message>
+    <message>
+        <source>Donnerstag, 18. März, 19 Uhr
+Aula, Strasse und Nr., PLZ Ort</source>
+        <translation>Thursday, March 18, 7 pm
+Auditorium, Street Address, Postcode City</translation>
+    </message>
+    <message>
+        <source>Eintritt frei · Anmeldung unter www.beispiel.ch</source>
+        <translation>Free admission · Register at www.example.com</translation>
+    </message>
+    <message>
+        <source>Foto auf zartem Grund</source>
+        <translation>Photo on Soft Background</translation>
+    </message>
+    <message>
+        <source>Ausstellung</source>
+        <translation>Exhibition</translation>
+    </message>
+    <message>
+        <source>1. bis 30. April</source>
+        <translation>April 1 to 30</translation>
+    </message>
+    <message>
+        <source>Galerie am Markt
+Dienstag bis Sonntag, 10 bis 18 Uhr</source>
+        <translation>Market Gallery
+Tuesday to Sunday, 10 am to 6 pm</translation>
+    </message>
+    <message>
+        <source>Farbe oben, Foto unten</source>
+        <translation>Color Top, Photo Below</translation>
+    </message>
+    <message>
+        <source>Kino im Park</source>
+        <translation>Movies in the Park</translation>
+    </message>
+    <message>
+        <source>Jeden Freitag im August</source>
+        <translation>Every Friday in August</translation>
+    </message>
+    <message>
+        <source>Karte A6, A5 oder quadratisch</source>
+        <translation>Card A6, A5 or square</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+ab 18 Uhr
+Strasse und Nr., PLZ Ort</source>
+        <translation>Saturday, June 12
+from 6 pm
+Street Address, Postcode City</translation>
+    </message>
+    <message>
+        <source>Um Antwort wird gebeten bis 1. Juni</source>
+        <translation>Please reply by June 1</translation>
+    </message>
+    <message>
+        <source>Klassisch zentriert</source>
+        <translation>Classic Centered</translation>
+    </message>
+    <message>
+        <source>Foto und Einladung</source>
+        <translation>Photo and Invitation</translation>
+    </message>
+    <message>
+        <source>Wir laden Sie ein</source>
+        <translation>You’re Invited</translation>
+    </message>
+    <message>
+        <source>Festlich dunkel</source>
+        <translation>Festive Dark</translation>
+    </message>
+    <message>
+        <source>Einladung zum</source>
+        <translation>Invitation to the</translation>
+    </message>
+    <message>
+        <source>Galaabend</source>
+        <translation>Gala Night</translation>
+    </message>
+    <message>
+        <source>Abendgarderobe · Antwort bis 1. Juni</source>
+        <translation>Evening attire · RSVP by June 1</translation>
+    </message>
+    <message>
+        <source>Einladung mit Programm</source>
+        <translation>Invitation with Program</translation>
+    </message>
+    <message>
+        <source>Tag der offenen Tür</source>
+        <translation>Open House</translation>
+    </message>
+    <message>
+        <source>Samstag, 5. September
+Strasse und Nr., PLZ Ort</source>
+        <translation>Saturday, September 5
+Street Address, Postcode City</translation>
+    </message>
+    <message>
+        <source>A5 oder A4 hoch</source>
+        <translation>A5 or A4 portrait</translation>
+    </message>
+    <message>
+        <source>Foto links, Einladung rechts</source>
+        <translation>Photo Left, Invitation Right</translation>
+    </message>
+    <message>
+        <source>Geburtstagsfest</source>
+        <translation>Birthday Party</translation>
+    </message>
+    <message>
+        <source>Karte A6 oder A5 quer</source>
+        <translation>Card A6 or A5 landscape</translation>
+    </message>
+    <message>
+        <source>Foto und Glückwunsch</source>
+        <translation>Photo and Wishes</translation>
+    </message>
+    <message>
+        <source>Herzlichen Glückwunsch</source>
+        <translation>Warmest Wishes</translation>
+    </message>
+    <message>
+        <source>zum Geburtstag</source>
+        <translation>on your birthday</translation>
+    </message>
+    <message>
+        <source>Alles Liebe, Vorname</source>
+        <translation>Love, First Name</translation>
+    </message>
+    <message>
+        <source>Rundes Foto auf zartem Grund</source>
+        <translation>Round Photo on Soft Background</translation>
+    </message>
+    <message>
+        <source>Alles Gute!</source>
+        <translation>All the Best!</translation>
+    </message>
+    <message>
+        <source>Von Herzen zu deinem Tag</source>
+        <translation>With love on your special day</translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation>First Name</translation>
+    </message>
+    <message>
+        <source>Schrift zwischen zwei Linien</source>
+        <translation>Text Between Two Lines</translation>
+    </message>
+    <message>
+        <source>für alles</source>
+        <translation>for everything</translation>
+    </message>
+    <message>
+        <source>Ein paar persönliche Worte
+und ein herzlicher Gruss</source>
+        <translation>A few personal words
+and warm regards</translation>
+    </message>
+    <message>
+        <source>Zwei Polaroids mit Gruss</source>
+        <translation>Two Polaroids with Greeting</translation>
+    </message>
+    <message>
+        <source>Frohe Festtage</source>
+        <translation>Happy Holidays</translation>
+    </message>
+    <message>
+        <source>und ein gutes neues Jahr</source>
+        <translation>and a Happy New Year</translation>
+    </message>
+    <message>
+        <source>Visitenkarte 85 × 55 mm</source>
+        <translation>Business card 85 × 55 mm</translation>
+    </message>
+    <message>
+        <source>Firmenname</source>
+        <translation>Company Name</translation>
+    </message>
+    <message>
+        <source>Visitenkarte klassisch</source>
+        <translation>Classic Business Card</translation>
+    </message>
+    <message>
+        <source>Farbband links</source>
+        <translation>Color Band Left</translation>
+    </message>
+    <message>
+        <source>Visitenkarte mit Foto</source>
+        <translation>Business Card with Photo</translation>
+    </message>
+    <message>
+        <source>Farbig zentriert</source>
+        <translation>Colorful Centered</translation>
+    </message>
+    <message>
+        <source>Hochformat mit rundem Foto</source>
+        <translation>Portrait with Round Photo</translation>
+    </message>
+    <message>
+        <source>Visitenkarte 55 × 85 mm hoch</source>
+        <translation>Business card 55 × 85 mm portrait</translation>
+    </message>
+    <message>
+        <source>A4 hoch, Fenstercouvert C5/C6 rechts</source>
+        <translation>A4 portrait, window envelope C5/C6 right</translation>
+    </message>
+    <message>
+        <source>Geschäftsbrief</source>
+        <translation>Business Letter</translation>
+    </message>
+    <message>
+        <source>Briefpapier mit Farbband</source>
+        <translation>Letterhead with Color Band</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr. · PLZ Ort
+name@beispiel.ch · www.beispiel.ch</source>
+        <translation>Street Address · Postcode City
+name@example.com · www.example.com</translation>
+    </message>
+    <message>
+        <source>Brief mit Kopf in der Mitte</source>
+        <translation>Letter with Centered Header</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr. · PLZ Ort · www.beispiel.ch</source>
+        <translation>Street Address · Postcode City · www.example.com</translation>
+    </message>
+    <message>
+        <source>Ihr Kontakt
+Vorname Name
+Telefon 000 000 00 00
+name@beispiel.ch</source>
+        <translation>Your Contact
+First Name Last Name
+Phone 000 000 00 00
+name@example.com</translation>
+    </message>
+    <message>
+        <source>Rechnung mit QR-Rechnung</source>
+        <translation>Invoice with QR-bill</translation>
+    </message>
+    <message>
+        <source>Rechnung Nr. 0001</source>
+        <translation>Invoice No. 0001</translation>
+    </message>
+    <message>
+        <source>Zahlbar innert 30 Tagen
+mit dem Zahlteil unten</source>
+        <translation>Payable within 30 days
+using the payment part below</translation>
+    </message>
+    <message>
+        <source>Rechnung</source>
+        <translation>Invoice</translation>
+    </message>
+    <message>
+        <source>Kundennummer 0000 · Leistungszeitraum Januar</source>
+        <translation>Customer No. 0000 · Service period January</translation>
+    </message>
+    <message>
+        <source>Zahlbar innert 30 Tagen.
+Besten Dank für Ihren Auftrag.</source>
+        <translation>Payable within 30 days.
+Thank you for your order.</translation>
+    </message>
+    <message>
+        <source>Offerte</source>
+        <translation>Quote</translation>
+    </message>
+    <message>
+        <source>Offerte Nr. 0001</source>
+        <translation>Quote No. 0001</translation>
+    </message>
+    <message>
+        <source>Sehr geehrte Damen und Herren
+Gerne unterbreiten wir Ihnen folgendes Angebot:</source>
+        <translation>Dear Sir or Madam
+We are pleased to submit the following quote:</translation>
+    </message>
+    <message>
+        <source>Gültig bis 31. März
+Lieferfrist nach Absprache</source>
+        <translation>Valid until March 31
+Delivery time by arrangement</translation>
+    </message>
+    <message>
+        <source>Freundliche Grüsse
+Vorname Name</source>
+        <translation>Kind regards
+First Name Last Name</translation>
+    </message>
+    <message>
+        <source>Menükarte A4, A5 oder DL hoch</source>
+        <translation>Menu A4, A5 or DL portrait</translation>
+    </message>
+    <message>
+        <source>Getränke</source>
+        <translation>Drinks</translation>
+    </message>
+    <message>
+        <source>Blattsalat	12.50	mit gerösteten Kernen und Hausdressing
+Kürbissuppe	11.00	mit Ingwer und Kokosmilch</source>
+        <translation>Green Salad	12.50	with toasted seeds and house dressing
+Pumpkin Soup	11.00	with ginger and coconut milk</translation>
+    </message>
+    <message>
+        <source>Gemüserisotto	26.00	mit Bergkäse und Kräutern
+Zanderfilet	34.00	auf Linsen mit Zitronenbutter
+Rindsgeschnetzeltes	38.00	mit Rösti und Marktgemüse</source>
+        <translation>Vegetable Risotto	26.00	with mountain cheese and herbs
+Pike-Perch Fillet	34.00	on lentils with lemon butter
+Sliced Beef	38.00	with rösti and market vegetables</translation>
+    </message>
+    <message>
+        <source>Schokoladenmousse	12.00	mit Beeren
+Sorbet	9.50	zwei Kugeln nach Saison</source>
+        <translation>Chocolate Mousse	12.00	with berries
+Sorbet	9.50	two seasonal scoops</translation>
+    </message>
+    <message>
+        <source>Speisekarte klassisch</source>
+        <translation>Classic Menu</translation>
+    </message>
+    <message>
+        <source>Restaurant</source>
+        <translation>Restaurant</translation>
+    </message>
+    <message>
+        <source>Speisekarte</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Vorspeisen</source>
+        <translation>Starters</translation>
+    </message>
+    <message>
+        <source>Hauptgänge</source>
+        <translation>Main Courses</translation>
+    </message>
+    <message>
+        <source>Desserts</source>
+        <translation>Desserts</translation>
+    </message>
+    <message>
+        <source>Tagesmenü mit Foto</source>
+        <translation>Daily Menu with Photo</translation>
+    </message>
+    <message>
+        <source>Mittagsmenü</source>
+        <translation>Lunch Menu</translation>
+    </message>
+    <message>
+        <source>Montag bis Freitag, 11.30 bis 14 Uhr</source>
+        <translation>Monday to Friday, 11:30 am to 2 pm</translation>
+    </message>
+    <message>
+        <source>Abendkarte dunkel</source>
+        <translation>Dark Evening Menu</translation>
+    </message>
+    <message>
+        <source>Abendkarte</source>
+        <translation>Evening Menu</translation>
+    </message>
+    <message>
+        <source>Getränkekarte zweispaltig</source>
+        <translation>Two-Column Drinks Menu</translation>
+    </message>
+    <message>
+        <source>Ohne Alkohol</source>
+        <translation>Non-Alcoholic</translation>
+    </message>
+    <message>
+        <source>Mineralwasser 5 dl	5.50
+Apfelschorle 3 dl	4.80
+Hausgemachter Eistee	5.00
+Orangensaft	5.20</source>
+        <translation>Mineral Water 500 ml	5.50
+Apple Spritzer 300 ml	4.80
+Homemade Iced Tea	5.00
+Orange Juice	5.20</translation>
+    </message>
+    <message>
+        <source>Kaffee und Tee</source>
+        <translation>Coffee and Tea</translation>
+    </message>
+    <message>
+        <source>Espresso	4.20
+Cappuccino	5.20
+Tee nach Wahl	4.50
+Heisse Schokolade	5.50</source>
+        <translation>Espresso	4.20
+Cappuccino	5.20
+Tea of Your Choice	4.50
+Hot Chocolate	5.50</translation>
+    </message>
+    <message>
+        <source>Wein</source>
+        <translation>Wine</translation>
+    </message>
+    <message>
+        <source>Weisswein 1 dl	7.00
+Rotwein 1 dl	7.50
+Rosé 1 dl	7.00</source>
+        <translation>White Wine 100 ml	7.00
+Red Wine 100 ml	7.50
+Rosé 100 ml	7.00</translation>
+    </message>
+    <message>
+        <source>Bier</source>
+        <translation>Beer</translation>
+    </message>
+    <message>
+        <source>Lager 3 dl	5.00
+Weizen 5 dl	7.50
+Alkoholfrei 3 dl	5.00</source>
+        <translation>Lager 300 ml	5.00
+Wheat Beer 500 ml	7.50
+Alcohol-Free 300 ml	5.00</translation>
+    </message>
+    <message>
+        <source>Beitrag 1:1, z.B. 1080 × 1080 px</source>
+        <translation>Post 1:1, e.g. 1080 × 1080 px</translation>
+    </message>
+    <message>
+        <source>Zitat auf Farbe</source>
+        <translation>Quote on Color</translation>
+    </message>
+    <message>
+        <source>Foto mit Titelband</source>
+        <translation>Photo with Title Band</translation>
+    </message>
+    <message>
+        <source>Neu im Sortiment</source>
+        <translation>New in Store</translation>
+    </message>
+    <message>
+        <source>Mehr unter www.beispiel.ch</source>
+        <translation>More at www.example.com</translation>
+    </message>
+    <message>
+        <source>Ankündigung</source>
+        <translation>Announcement</translation>
+    </message>
+    <message>
+        <source>Jetzt vormerken</source>
+        <translation>Save the date</translation>
+    </message>
+    <message>
+        <source>Herbstmarkt</source>
+        <translation>Autumn Market</translation>
+    </message>
+    <message>
+        <source>Samstag, 9. Oktober
+Altstadt, PLZ Ort</source>
+        <translation>Saturday, October 9
+Old Town, Postcode City</translation>
+    </message>
+    <message>
+        <source>@konto</source>
+        <translation>@account</translation>
+    </message>
+    <message>
+        <source>Drei Fotos und Titel</source>
+        <translation>Three Photos and Title</translation>
+    </message>
+    <message>
+        <source>Unser Wochenende</source>
+        <translation>Our Weekend</translation>
+    </message>
+    <message>
+        <source>#stichwort · @konto</source>
+        <translation>#keyword · @account</translation>
+    </message>
+    <message>
+        <source>Story mit Foto</source>
+        <translation>Story with Photo</translation>
+    </message>
+    <message>
+        <source>Heute neu</source>
+        <translation>New Today</translation>
+    </message>
+    <message>
+        <source>Frisch aus der Backstube</source>
+        <translation>Fresh from the Bakery</translation>
+    </message>
+    <message>
+        <source>Mehr im Profil</source>
+        <translation>More on our profile</translation>
+    </message>
+    <message>
+        <source>Story 9:16, z.B. 1080 × 1920 px</source>
+        <translation>Story 9:16, e.g. 1080 × 1920 px</translation>
+    </message>
+    <message>
+        <source>Folie 16:9 oder 4:3</source>
+        <translation>Slide 16:9 or 4:3</translation>
+    </message>
+    <message>
+        <source>Vorname Name · Datum</source>
+        <translation>First Name Last Name · Date</translation>
+    </message>
+    <message>
+        <source>Referent</source>
+        <translation>Speaker</translation>
+    </message>
+    <message>
+        <source>Folientitel</source>
+        <translation>Slide Title</translation>
+    </message>
+    <message>
+        <source>Titelfolie</source>
+        <translation>Title Slide</translation>
+    </message>
+    <message>
+        <source>Titel der Präsentation</source>
+        <translation>Presentation Title</translation>
+    </message>
+    <message>
+        <source>Untertitel oder Thema</source>
+        <translation>Subtitle or Topic</translation>
+    </message>
+    <message>
+        <source>Titelfolie mit Foto</source>
+        <translation>Title Slide with Photo</translation>
+    </message>
+    <message>
+        <source>Titel, Liste und Foto</source>
+        <translation>Title, List and Photo</translation>
+    </message>
+    <message>
+        <source>Zwei Spalten</source>
+        <translation>Two Columns</translation>
+    </message>
+    <message>
+        <source>Ausgangslage</source>
+        <translation>Starting Point</translation>
+    </message>
+    <message>
+        <source>Lösung</source>
+        <translation>Solution</translation>
+    </message>
+    <message>
+        <source>Kapitelfolie</source>
+        <translation>Chapter Slide</translation>
+    </message>
+    <message>
+        <source>Kapitel 1</source>
+        <translation>Chapter 1</translation>
+    </message>
+    <message>
+        <source>Kapiteltitel</source>
+        <translation>Chapter Title</translation>
+    </message>
+    <message>
+        <source>Schlussfolie</source>
+        <translation>Closing Slide</translation>
+    </message>
+    <message>
+        <source>Vielen Dank</source>
+        <translation>Thank You</translation>
+    </message>
+    <message>
+        <source>Fragen und Diskussion</source>
+        <translation>Questions and Discussion</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+name@beispiel.ch</source>
+        <translation>First Name Last Name
+name@example.com</translation>
+    </message>
+    <message>
+        <source>Fotocollage und Raster</source>
+        <translation>Photo Collage and Grid</translation>
+    </message>
+    <message>
+        <source>Flyer</source>
+        <translation>Flyer</translation>
+    </message>
+    <message>
+        <source>Glückwunschkarte</source>
+        <translation>Greeting Card</translation>
+    </message>
+    <message>
+        <source>Visitenkarte</source>
+        <translation>Business Card</translation>
+    </message>
+    <message>
+        <source>Brief</source>
+        <translation>Letter</translation>
+    </message>
+    <message>
+        <source>Rechnung und Offerte</source>
+        <translation>Invoice and Quote</translation>
+    </message>
+    <message>
+        <source>Menükarte</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Social Media</source>
+        <translation>Social Media</translation>
+    </message>
+    <message>
+        <source>Präsentation</source>
+        <translation>Presentation</translation>
     </message>
     <message>
         <source>Foto und Text</source>
@@ -26418,6 +27302,150 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Blue Radial Glow</translation>
     </message>
     <message>
+        <source>Verlauf Morgenrot</source>
+        <translation>Daybreak Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Abendrot</source>
+        <translation>Sunset Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Polarlicht</source>
+        <translation>Aurora Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Gletschersee</source>
+        <translation>Glacier Lake Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Aprikose</source>
+        <translation>Apricot Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Flieder</source>
+        <translation>Lilac Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Salbei</source>
+        <translation>Sage Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Ozean</source>
+        <translation>Ocean Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Glut</source>
+        <translation>Ember Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Zitrone</source>
+        <translation>Lemon Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Beere</source>
+        <translation>Berry Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Tannenwald</source>
+        <translation>Pine Forest Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Stahl</source>
+        <translation>Steel Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Champagner</source>
+        <translation>Champagne Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Koralle</source>
+        <translation>Coral Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Lagune</source>
+        <translation>Lagoon Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Dämmerung</source>
+        <translation>Twilight Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Rosé</source>
+        <translation>Rosé Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Herbstlaub</source>
+        <translation>Autumn Leaves Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Eisberg</source>
+        <translation>Iceberg Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Mokka</source>
+        <translation>Mocha Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Smaragd</source>
+        <translation>Emerald Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Graphit</source>
+        <translation>Graphite Gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Pistazie</source>
+        <translation>Pistachio Gradient</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Gold</source>
+        <translation>Gold Radial Glow</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Rosa</source>
+        <translation>Pink Radial Glow</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Mint</source>
+        <translation>Mint Radial Glow</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Nacht</source>
+        <translation>Night Radial Glow</translation>
+    </message>
+    <message>
+        <source>Himmel</source>
+        <translation>Sky</translation>
+    </message>
+    <message>
+        <source>Rosé</source>
+        <translation>Rosé</translation>
+    </message>
+    <message>
+        <source>Zitrone</source>
+        <translation>Lemon</translation>
+    </message>
+    <message>
+        <source>Flieder</source>
+        <translation>Lilac</translation>
+    </message>
+    <message>
+        <source>Nacht</source>
+        <translation>Night</translation>
+    </message>
+    <message>
+        <source>Tinte</source>
+        <translation>Ink</translation>
+    </message>
+    <message>
+        <source>Mint</source>
+        <translation>Mint</translation>
+    </message>
+    <message>
+        <source>Kreide</source>
+        <translation>Chalk</translation>
+    </message>
+    <message>
         <source>Rahmen</source>
         <translation>Frame</translation>
     </message>
@@ -26489,6 +27517,10 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>More</translation>
     </message>
     <message>
+        <source>Handgezeichnete Linien</source>
+        <translation>Hand-Drawn Lines</translation>
+    </message>
+    <message>
         <source>Farbverläufe</source>
         <translation>Gradients</translation>
     </message>
@@ -26503,6 +27535,10 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Muster</source>
         <translation>Patterns</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
     </message>
     <message>
         <source>Farben</source>
@@ -26927,22 +27963,6 @@ Christmas</translation>
         <translation>Show all %1</translation>
     </message>
     <message>
-        <source>3 × 3 Zellen in der Mitte der Seite</source>
-        <translation>3 × 3 cells in the middle of the page</translation>
-    </message>
-    <message>
-        <source>Webadresse, Kontakt oder Text als QR-Code</source>
-        <translation>Web address, contact or text as a QR code</translation>
-    </message>
-    <message>
-        <source>Schweizer Einzahlungsschein mit QR-Code</source>
-        <translation>Swiss payment slip with QR code</translation>
-    </message>
-    <message>
-        <source>EAN-13 und andere; Inhalt in der Kontextleiste</source>
-        <translation>EAN-13 and others; content in the context bar</translation>
-    </message>
-    <message>
         <source>Die Grafiken sind nicht installiert (Datei «graphics/graphics.pack» fehlt).</source>
         <translation>The graphics are not installed (file “graphics/graphics.pack” is missing).</translation>
     </message>
@@ -27044,6 +28064,22 @@ Click to set the page background</translation>
         <translation>Swash Underline</translation>
     </message>
     <message>
+        <source>Feine Haarlinie</source>
+        <translation>Fine Hairline</translation>
+    </message>
+    <message>
+        <source>Kringellinie</source>
+        <translation>Squiggle Line</translation>
+    </message>
+    <message>
+        <source>Strich mit Aufschwung</source>
+        <translation>Upswing Stroke</translation>
+    </message>
+    <message>
+        <source>Gestaffelte Striche</source>
+        <translation>Staggered Strokes</translation>
+    </message>
+    <message>
         <source>Bogen-Swoosh</source>
         <translation>Arc Swoosh</translation>
     </message>
@@ -27114,6 +28150,10 @@ Click to set the page background</translation>
     <message>
         <source>Doppellinie</source>
         <translation>Double Line</translation>
+    </message>
+    <message>
+        <source>Linie mit Kringel</source>
+        <translation>Line with Loop</translation>
     </message>
     <message>
         <source>Gezeichneter Pfeil</source>
@@ -29281,6 +30321,10 @@ Click to set the page background</translation>
         <translation>Drag photos from the “Photos” and “Image Search” tabs onto the grey areas.</translation>
     </message>
     <message>
+        <source>Betreff</source>
+        <translation>Subject</translation>
+    </message>
+    <message>
         <source>Titel</source>
         <translation>Title</translation>
     </message>
@@ -29289,12 +30333,76 @@ Click to set the page background</translation>
         <translation>Date and Place</translation>
     </message>
     <message>
+        <source>Strasse und Nr.</source>
+        <translation>Street Address</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation>Postcode City</translation>
+    </message>
+    <message>
+        <source>Pos.	Beschreibung	Menge	Preis	Betrag</source>
+        <translation>Item	Description	Qty	Price	Amount</translation>
+    </message>
+    <message>
+        <source>1	Beratung und Konzept	4 Std.	150.00	600.00</source>
+        <translation>1	Consulting and concept	4 hrs	150.00	600.00</translation>
+    </message>
+    <message>
+        <source>2	Gestaltung und Satz	6 Std.	120.00	720.00</source>
+        <translation>2	Design and typesetting	6 hrs	120.00	720.00</translation>
+    </message>
+    <message>
+        <source>3	Druckvorbereitung	1 Pauschale	180.00	180.00</source>
+        <translation>3	Prepress	1 flat rate	180.00	180.00</translation>
+    </message>
+    <message>
+        <source>Zwischensumme	1’500.00</source>
+        <translation>Subtotal	1’500.00</translation>
+    </message>
+    <message>
+        <source>MWST 8,1 %	121.50</source>
+        <translation>VAT 8.1%	121.50</translation>
+    </message>
+    <message>
+        <source>Total CHF	1’621.50</source>
+        <translation>Total CHF	1’621.50</translation>
+    </message>
+    <message>
+        <source>Empfänger</source>
+        <translation>Recipient</translation>
+    </message>
+    <message>
+        <source>Brieftext</source>
+        <translation>Letter Text</translation>
+    </message>
+    <message>
+        <source>Positionen</source>
+        <translation>Line Items</translation>
+    </message>
+    <message>
+        <source>Gerichte</source>
+        <translation>Dishes</translation>
+    </message>
+    <message>
+        <source>Angaben</source>
+        <translation>Details</translation>
+    </message>
+    <message>
         <source>1 Foto</source>
         <translation>1 photo</translation>
     </message>
     <message>
         <source>%1 Fotos</source>
         <translation>%1 photos</translation>
+    </message>
+    <message>
+        <source>Sehr geehrte Damen und Herren</source>
+        <translation>Dear Sir or Madam</translation>
+    </message>
+    <message>
+        <source>Freundliche Grüsse</source>
+        <translation>Kind regards</translation>
     </message>
     <message>
         <source>„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“</source>
@@ -29373,6 +30481,46 @@ Click to set the page background</translation>
         <translation>color block band background</translation>
     </message>
     <message>
+        <source>Handzettel Prospekt Werbung Angebot</source>
+        <translation>handbill leaflet advertising offer</translation>
+    </message>
+    <message>
+        <source>Poster Aushang Anschlag Veranstaltung</source>
+        <translation>poster notice bulletin event</translation>
+    </message>
+    <message>
+        <source>Fest Feier Anlass Party Hochzeit</source>
+        <translation>party celebration occasion festivity wedding</translation>
+    </message>
+    <message>
+        <source>Karte Geburtstag Gratulation Dank Weihnachten</source>
+        <translation>card birthday congratulations thanks christmas</translation>
+    </message>
+    <message>
+        <source>Karte Kontakt Adresse Geschäftskarte</source>
+        <translation>card contact address business card</translation>
+    </message>
+    <message>
+        <source>Geschäftsbrief Briefpapier Fenstercouvert Adresse</source>
+        <translation>business letter letterhead window envelope address</translation>
+    </message>
+    <message>
+        <source>Rechnung Offerte Angebot QR-Rechnung Einzahlungsschein Zahlteil</source>
+        <translation>invoice quote offer qr-bill payment slip payment part</translation>
+    </message>
+    <message>
+        <source>Speisekarte Getränkekarte Restaurant Menü</source>
+        <translation>menu drinks restaurant food</translation>
+    </message>
+    <message>
+        <source>Beitrag Post Instagram Story quadratisch</source>
+        <translation>post instagram story square social</translation>
+    </message>
+    <message>
+        <source>Folie Vortrag Titelfolie Bildschirm</source>
+        <translation>slide talk title slide screen</translation>
+    </message>
+    <message>
         <source>randlos Anschnitt</source>
         <translation>full-bleed bleed borderless</translation>
     </message>
@@ -29419,6 +30567,10 @@ Click to set the page background</translation>
     <message>
         <source>, randlos</source>
         <translation>, full-bleed</translation>
+    </message>
+    <message>
+        <source>Gedacht für: %1</source>
+        <translation>Intended for: %1</translation>
     </message>
     <message>
         <source>Klick richtet die Seite damit ein</source>
@@ -30948,6 +32100,11 @@ Click to set the page background</translation>
         <translation>Sage</translation>
     </message>
     <message>
+        <source>MARKT</source>
+        <comment>Wochenmarkt</comment>
+        <translation>MARKET</translation>
+    </message>
+    <message>
         <source>Signalrot</source>
         <translation>Signal Red</translation>
     </message>
@@ -30962,6 +32119,262 @@ Click to set the page background</translation>
     <message>
         <source>Königsblau</source>
         <translation>Royal Blue</translation>
+    </message>
+    <message>
+        <source>Alpenrose</source>
+        <translation>Alpine Rose</translation>
+    </message>
+    <message>
+        <source>Seegras</source>
+        <translation>Seagrass</translation>
+    </message>
+    <message>
+        <source>Bernstein</source>
+        <translation>Amber</translation>
+    </message>
+    <message>
+        <source>Tiefsee</source>
+        <translation>Deep Sea</translation>
+    </message>
+    <message>
+        <source>Heidelbeere</source>
+        <translation>Bilberry</translation>
+    </message>
+    <message>
+        <source>Kupfer</source>
+        <translation>Copper</translation>
+    </message>
+    <message>
+        <source>Morgentau</source>
+        <translation>Morning Dew</translation>
+    </message>
+    <message>
+        <source>Feldblume</source>
+        <translation>Wildflower</translation>
+    </message>
+    <message>
+        <source>Espresso</source>
+        <translation>Espresso</translation>
+    </message>
+    <message>
+        <source>Zitrus</source>
+        <translation>Citrus</translation>
+    </message>
+    <message>
+        <source>Polarnacht</source>
+        <translation>Polar Night</translation>
+    </message>
+    <message>
+        <source>Marine</source>
+        <translation>Navy</translation>
+    </message>
+    <message>
+        <source>Rosenholz</source>
+        <translation>Rosewood</translation>
+    </message>
+    <message>
+        <source>Limette</source>
+        <translation>Lime</translation>
+    </message>
+    <message>
+        <source>Kakao</source>
+        <translation>Cocoa</translation>
+    </message>
+    <message>
+        <source>Aquarell</source>
+        <translation>Watercolor</translation>
+    </message>
+    <message>
+        <source>Vulkan</source>
+        <translation>Volcano</translation>
+    </message>
+    <message>
+        <source>Pinie</source>
+        <translation>Umbrella Pine</translation>
+    </message>
+    <message>
+        <source>Magnolie</source>
+        <translation>Magnolia</translation>
+    </message>
+    <message>
+        <source>Indigo</source>
+        <translation>Indigo</translation>
+    </message>
+    <message>
+        <source>Safran</source>
+        <translation>Saffron</translation>
+    </message>
+    <message>
+        <source>Nebel</source>
+        <translation>Mist</translation>
+    </message>
+    <message>
+        <source>Paprika</source>
+        <translation>Paprika</translation>
+    </message>
+    <message>
+        <source>Lagune</source>
+        <translation>Lagoon</translation>
+    </message>
+    <message>
+        <source>Granit</source>
+        <translation>Granite</translation>
+    </message>
+    <message>
+        <source>Mohn</source>
+        <translation>Poppy</translation>
+    </message>
+    <message>
+        <source>Rhabarber</source>
+        <translation>Rhubarb</translation>
+    </message>
+    <message>
+        <source>Ozeanwind</source>
+        <translation>Ocean Breeze</translation>
+    </message>
+    <message>
+        <source>Malve</source>
+        <translation>Mallow</translation>
+    </message>
+    <message>
+        <source>Moos</source>
+        <translation>Moss</translation>
+    </message>
+    <message>
+        <source>Sternennacht</source>
+        <translation>Starry Night</translation>
+    </message>
+    <message>
+        <source>Tulpe</source>
+        <translation>Tulip</translation>
+    </message>
+    <message>
+        <source>Kiesel</source>
+        <translation>Pebble</translation>
+    </message>
+    <message>
+        <source>Petrol</source>
+        <translation>Teal</translation>
+    </message>
+    <message>
+        <source>Wildkirsche</source>
+        <translation>Wild Cherry</translation>
+    </message>
+    <message>
+        <source>Sonnenblume</source>
+        <translation>Sunflower</translation>
+    </message>
+    <message>
+        <source>Arktis</source>
+        <translation>Arctic</translation>
+    </message>
+    <message>
+        <source>Zimt</source>
+        <translation>Cinnamon</translation>
+    </message>
+    <message>
+        <source>Jade</source>
+        <translation>Jade</translation>
+    </message>
+    <message>
+        <source>Aubergine</source>
+        <translation>Eggplant</translation>
+    </message>
+    <message>
+        <source>Pfingstrose</source>
+        <translation>Peony</translation>
+    </message>
+    <message>
+        <source>Savanne</source>
+        <translation>Savanna</translation>
+    </message>
+    <message>
+        <source>Kobalt</source>
+        <translation>Cobalt</translation>
+    </message>
+    <message>
+        <source>Papaya</source>
+        <translation>Papaya</translation>
+    </message>
+    <message>
+        <source>Schilf</source>
+        <translation>Reed</translation>
+    </message>
+    <message>
+        <source>Grapefruit</source>
+        <translation>Grapefruit</translation>
+    </message>
+    <message>
+        <source>Dunkelwald</source>
+        <translation>Dark Forest</translation>
+    </message>
+    <message>
+        <source>Gewitter</source>
+        <translation>Thunderstorm</translation>
+    </message>
+    <message>
+        <source>Aprikose</source>
+        <translation>Apricot</translation>
+    </message>
+    <message>
+        <source>Lagerfeuer</source>
+        <translation>Campfire</translation>
+    </message>
+    <message>
+        <source>Blaubeere und Joghurt</source>
+        <translation>Blueberry Yogurt</translation>
+    </message>
+    <message>
+        <source>Bambus</source>
+        <translation>Bamboo</translation>
+    </message>
+    <message>
+        <source>Lehm</source>
+        <translation>Clay</translation>
+    </message>
+    <message>
+        <source>Ultramarin</source>
+        <translation>Ultramarine</translation>
+    </message>
+    <message>
+        <source>Regenwald</source>
+        <translation>Rainforest</translation>
+    </message>
+    <message>
+        <source>Schneeberg</source>
+        <translation>Snowy Peak</translation>
+    </message>
+    <message>
+        <source>Bonbon</source>
+        <translation>Candy</translation>
+    </message>
+    <message>
+        <source>Tabak</source>
+        <translation>Tobacco</translation>
+    </message>
+    <message>
+        <source>Seerose</source>
+        <translation>Water Lily</translation>
+    </message>
+    <message>
+        <source>Nordlicht</source>
+        <translation>Northern Lights</translation>
+    </message>
+    <message>
+        <source>Gerste</source>
+        <translation>Barley</translation>
+    </message>
+    <message>
+        <source>Burgund</source>
+        <translation>Burgundy</translation>
+    </message>
+    <message>
+        <source>Türkis</source>
+        <translation>Turquoise</translation>
+    </message>
+    <message>
+        <source>Kaminrot</source>
+        <translation>Hearth Red</translation>
     </message>
     <message>
         <source>Hausfarben «%1»</source>
@@ -31810,6 +33223,938 @@ who wants to know more</translation>
         <translation>MORE?</translation>
     </message>
     <message>
+        <source>Titel mit Balken</source>
+        <translation>Title with Bar</translation>
+    </message>
+    <message>
+        <source>NEUE SAISON</source>
+        <translation>NEW SEASON</translation>
+    </message>
+    <message>
+        <source>Ideen, die bleiben</source>
+        <translation>Ideas That Last</translation>
+    </message>
+    <message>
+        <source>FRÜHLING 2027</source>
+        <translation>SPRING 2027</translation>
+    </message>
+    <message>
+        <source>Titel mit Etikett</source>
+        <translation>Title with Tag</translation>
+    </message>
+    <message>
+        <source>Jahresbericht</source>
+        <translation>Annual Report</translation>
+    </message>
+    <message>
+        <source>AUSGABE 2027</source>
+        <translation>EDITION 2027</translation>
+    </message>
+    <message>
+        <source>Das Wesentliche</source>
+        <translation>The Essentials</translation>
+    </message>
+    <message>
+        <source>DAS</source>
+        <translation>THE</translation>
+    </message>
+    <message>
+        <source>Wesentliche</source>
+        <translation>Essentials</translation>
+    </message>
+    <message>
+        <source>IN DREI MINUTEN ERKLÄRT</source>
+        <translation>EXPLAINED IN THREE MINUTES</translation>
+    </message>
+    <message>
+        <source>Titel mit Leuchtmarker</source>
+        <translation>Title with Highlighter</translation>
+    </message>
+    <message>
+        <source>Einfach erklärt</source>
+        <translation>Simply Explained</translation>
+    </message>
+    <message>
+        <source>SCHRITT FÜR SCHRITT</source>
+        <translation>STEP BY STEP</translation>
+    </message>
+    <message>
+        <source>Titel linksbündig</source>
+        <translation>Left-Aligned Title</translation>
+    </message>
+    <message>
+        <source>Ideen</source>
+        <translation>Ideas</translation>
+    </message>
+    <message>
+        <source>für morgen</source>
+        <translation>for tomorrow</translation>
+    </message>
+    <message>
+        <source>Forum 2027 · Halle 3</source>
+        <translation>Forum 2027 · Hall 3</translation>
+    </message>
+    <message>
+        <source>Technik-Titel</source>
+        <translation>Tech Title</translation>
+    </message>
+    <message>
+        <source>&gt; neu im Programm_</source>
+        <translation>&gt; new in the program_</translation>
+    </message>
+    <message>
+        <source>Digital denken</source>
+        <translation>Think Digital</translation>
+    </message>
+    <message>
+        <source>WORKSHOP FÜR DEN EINSTIEG</source>
+        <translation>WORKSHOP FOR BEGINNERS</translation>
+    </message>
+    <message>
+        <source>Zitat mit grossem Zeichen</source>
+        <translation>Quote with Large Mark</translation>
+    </message>
+    <message>
+        <source>Gute Gestaltung
+fällt nicht auf –
+sie wirkt.</source>
+        <translation>Good design
+doesn’t stand out –
+it works.</translation>
+    </message>
+    <message>
+        <source>MARA KELLER, ATELIER NORD</source>
+        <translation>MARA KELLER, NORTH STUDIO</translation>
+    </message>
+    <message>
+        <source>Spruch in Schreibschrift</source>
+        <translation>Saying in Script</translation>
+    </message>
+    <message>
+        <source>MACH HEUTE</source>
+        <translation>TODAY, DO</translation>
+    </message>
+    <message>
+        <source>etwas Schönes</source>
+        <translation>something lovely</translation>
+    </message>
+    <message>
+        <source>FÜR DICH SELBST</source>
+        <translation>JUST FOR YOU</translation>
+    </message>
+    <message>
+        <source>Zitat im Rahmen</source>
+        <translation>Framed Quote</translation>
+    </message>
+    <message>
+        <source>Kleine Schritte
+führen weit.</source>
+        <translation>Small steps
+go a long way.</translation>
+    </message>
+    <message>
+        <source>– Notiz am Kühlschrank</source>
+        <translation>– Note on the fridge</translation>
+    </message>
+    <message>
+        <source>Wichtiger Hinweis</source>
+        <translation>Important Notice</translation>
+    </message>
+    <message>
+        <source>WICHTIG</source>
+        <translation>IMPORTANT</translation>
+    </message>
+    <message>
+        <source>Bitte hier nicht parkieren.</source>
+        <translation>Please do not park here.</translation>
+    </message>
+    <message>
+        <source>Danke für Ihr Verständnis</source>
+        <translation>Thank you for your understanding</translation>
+    </message>
+    <message>
+        <source>Notiz von Hand</source>
+        <translation>Handwritten Note</translation>
+    </message>
+    <message>
+        <source>P.S.</source>
+        <translation>P.S.</translation>
+    </message>
+    <message>
+        <source>Vergiss nicht,
+dich zu freuen!</source>
+        <translation>Don’t forget
+to be happy!</translation>
+    </message>
+    <message>
+        <source>Fakt in Zahlen</source>
+        <translation>Fact in Numbers</translation>
+    </message>
+    <message>
+        <source>9 von 10</source>
+        <translation>9 out of 10</translation>
+    </message>
+    <message>
+        <source>Gästen kommen wieder</source>
+        <translation>guests come back</translation>
+    </message>
+    <message>
+        <source>UMFRAGE 2026</source>
+        <translation>SURVEY 2026</translation>
+    </message>
+    <message>
+        <source>19.90</source>
+        <translation>$19.90</translation>
+    </message>
+    <message>
+        <source>CHF PRO STÜCK</source>
+        <translation>PER PIECE</translation>
+    </message>
+    <message>
+        <source>Preis im Kreis</source>
+        <translation>Price in a Circle</translation>
+    </message>
+    <message>
+        <source>9.–</source>
+        <translation>$9</translation>
+    </message>
+    <message>
+        <source>STATT 14.–</source>
+        <translation>WAS $14</translation>
+    </message>
+    <message>
+        <source>2 für 1</source>
+        <translation>2 for 1</translation>
+    </message>
+    <message>
+        <source>für</source>
+        <translation>for</translation>
+    </message>
+    <message>
+        <source>AUF ALLE GETRÄNKE · 17–19 UHR</source>
+        <translation>ON ALL DRINKS · 5–7 PM</translation>
+    </message>
+    <message>
+        <source>Neue Kollektion</source>
+        <translation>New Collection</translation>
+    </message>
+    <message>
+        <source>Kollektion</source>
+        <translation>Collection</translation>
+    </message>
+    <message>
+        <source>Herbst / Winter 2027</source>
+        <translation>Fall / Winter 2027</translation>
+    </message>
+    <message>
+        <source>Gratis-Lieferung</source>
+        <translation>Free Delivery</translation>
+    </message>
+    <message>
+        <source>LIEFERUNG AB CHF 50.–</source>
+        <translation>ON ORDERS OVER $50</translation>
+    </message>
+    <message>
+        <source>Paketpreis</source>
+        <translation>Bundle Price</translation>
+    </message>
+    <message>
+        <source>Alles drin</source>
+        <translation>All Included</translation>
+    </message>
+    <message>
+        <source>3 Gänge · 1 Glas Wein</source>
+        <translation>3 courses · 1 glass of wine</translation>
+    </message>
+    <message>
+        <source>CHF 59.–</source>
+        <translation>$59</translation>
+    </message>
+    <message>
+        <source>Tipp der Woche</source>
+        <translation>Tip of the Week</translation>
+    </message>
+    <message>
+        <source>der Woche</source>
+        <translation>of the week</translation>
+    </message>
+    <message>
+        <source>Unsere Empfehlung für Sie</source>
+        <translation>Our recommendation for you</translation>
+    </message>
+    <message>
+        <source>Prozent gross</source>
+        <translation>Big Percent</translation>
+    </message>
+    <message>
+        <source>auf die ganze Kollektion</source>
+        <translation>on the entire collection</translation>
+    </message>
+    <message>
+        <source>Sale-Button</source>
+        <translation>Sale Button</translation>
+    </message>
+    <message>
+        <source>bis −40 %</source>
+        <translation>up to −40%</translation>
+    </message>
+    <message>
+        <source>Sale-Band</source>
+        <translation>Sale Ribbon</translation>
+    </message>
+    <message>
+        <source>SOMMER-SALE</source>
+        <translation>SUMMER SALE</translation>
+    </message>
+    <message>
+        <source>nur solange Vorrat</source>
+        <translation>while stocks last</translation>
+    </message>
+    <message>
+        <source>Black Week</source>
+        <translation>Black Week</translation>
+    </message>
+    <message>
+        <source>BLACK</source>
+        <translation>BLACK</translation>
+    </message>
+    <message>
+        <source>WEEK</source>
+        <translation>WEEK</translation>
+    </message>
+    <message>
+        <source>−20 % AUF ALLES</source>
+        <translation>−20% ON EVERYTHING</translation>
+    </message>
+    <message>
+        <source>Ausverkauf</source>
+        <translation>Clearance</translation>
+    </message>
+    <message>
+        <source>Alles muss</source>
+        <translation>Everything</translation>
+    </message>
+    <message>
+        <source>RAUS!</source>
+        <translation>MUST GO!</translation>
+    </message>
+    <message>
+        <source>TOTALAUSVERKAUF BIS 31. MÄRZ</source>
+        <translation>CLOSING-DOWN SALE UNTIL MARCH 31</translation>
+    </message>
+    <message>
+        <source>Rabatt-Etikett</source>
+        <translation>Discount Tag</translation>
+    </message>
+    <message>
+        <source>−25 %</source>
+        <translation>−25%</translation>
+    </message>
+    <message>
+        <source>auf Ihren
+nächsten Einkauf</source>
+        <translation>on your
+next purchase</translation>
+    </message>
+    <message>
+        <source>Wochenend-Rabatt</source>
+        <translation>Weekend Discount</translation>
+    </message>
+    <message>
+        <source>NUR AM</source>
+        <translation>ONLY THIS</translation>
+    </message>
+    <message>
+        <source>Wochenende</source>
+        <translation>Weekend</translation>
+    </message>
+    <message>
+        <source>−15 %</source>
+        <translation>−15%</translation>
+    </message>
+    <message>
+        <source>Halbzeit-Sale</source>
+        <translation>Mid-Season Sale</translation>
+    </message>
+    <message>
+        <source>HALBZEIT</source>
+        <translation>MID-SEASON</translation>
+    </message>
+    <message>
+        <source>bis zu 50 % auf Ausgewähltes</source>
+        <translation>up to 50% off selected items</translation>
+    </message>
+    <message>
+        <source>Festival</source>
+        <translation>Festival</translation>
+    </message>
+    <message>
+        <source>OPEN AIR</source>
+        <translation>OPEN AIR</translation>
+    </message>
+    <message>
+        <source>FESTIVAL</source>
+        <translation>FESTIVAL</translation>
+    </message>
+    <message>
+        <source>12.–14. AUGUST · SEEWIESE</source>
+        <translation>AUGUST 12–14 · LAKESIDE MEADOW</translation>
+    </message>
+    <message>
+        <source>Poolparty</source>
+        <translation>Pool Party</translation>
+    </message>
+    <message>
+        <source>Pool</source>
+        <translation>Pool</translation>
+    </message>
+    <message>
+        <source>PARTY</source>
+        <translation>PARTY</translation>
+    </message>
+    <message>
+        <source>Sa, 5. Juli ab 13 Uhr · Freibad</source>
+        <translation>Sat, July 5 from 1 pm · Outdoor Pool</translation>
+    </message>
+    <message>
+        <source>Spieleabend</source>
+        <translation>Game Night</translation>
+    </message>
+    <message>
+        <source>LEVEL UP</source>
+        <translation>LEVEL UP</translation>
+    </message>
+    <message>
+        <source>jeden Freitag · 19 Uhr</source>
+        <translation>every Friday · 7 pm</translation>
+    </message>
+    <message>
+        <source>Wochenmarkt</source>
+        <translation>Farmers’ Market</translation>
+    </message>
+    <message>
+        <source>Wochen</source>
+        <translation>Farmers</translation>
+    </message>
+    <message>
+        <source>SAMSTAGS 8–12 UHR · DORFPLATZ</source>
+        <translation>SATURDAYS 8 AM–NOON · VILLAGE SQUARE</translation>
+    </message>
+    <message>
+        <source>Du bist eingeladen</source>
+        <translation>You’re Invited</translation>
+    </message>
+    <message>
+        <source>Du bist</source>
+        <translation>You’re</translation>
+    </message>
+    <message>
+        <source>eingeladen!</source>
+        <translation>invited!</translation>
+    </message>
+    <message>
+        <source>ZU UNSEREM SOMMERFEST</source>
+        <translation>TO OUR SUMMER PARTY</translation>
+    </message>
+    <message>
+        <source>Save the Date mit Rahmen</source>
+        <translation>Framed Save the Date</translation>
+    </message>
+    <message>
+        <source>SAVE THE DATE</source>
+        <translation>SAVE THE DATE</translation>
+    </message>
+    <message>
+        <source>SEPTEMBER 2027</source>
+        <translation>SEPTEMBER 2027</translation>
+    </message>
+    <message>
+        <source>Save the Date mit Datum</source>
+        <translation>Save the Date with Date</translation>
+    </message>
+    <message>
+        <source>09.10.27</source>
+        <translation>10/09/27</translation>
+    </message>
+    <message>
+        <source>Einladung folgt</source>
+        <translation>Invite to follow</translation>
+    </message>
+    <message>
+        <source>Einladung zum Essen</source>
+        <translation>Dinner Invitation</translation>
+    </message>
+    <message>
+        <source>HERZLICHE EINLADUNG</source>
+        <translation>A WARM INVITATION</translation>
+    </message>
+    <message>
+        <source>zum Abendessen</source>
+        <translation>to dinner</translation>
+    </message>
+    <message>
+        <source>Freitag, 20. März · 19.30 Uhr</source>
+        <translation>Friday, March 20 · 7:30 pm</translation>
+    </message>
+    <message>
+        <source>Runder Geburtstag</source>
+        <translation>Milestone Birthday</translation>
+    </message>
+    <message>
+        <source>Lea feiert</source>
+        <translation>Lea celebrates</translation>
+    </message>
+    <message>
+        <source>SAMSTAG, 4. MAI · 18 UHR</source>
+        <translation>SATURDAY, MAY 4 · 6 PM</translation>
+    </message>
+    <message>
+        <source>Babyparty</source>
+        <translation>Baby Shower</translation>
+    </message>
+    <message>
+        <source>Hallo</source>
+        <translation>Hello</translation>
+    </message>
+    <message>
+        <source>kleiner Stern</source>
+        <translation>little star</translation>
+    </message>
+    <message>
+        <source>BABYPARTY · 12. JUNI</source>
+        <translation>BABY SHOWER · JUNE 12</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten-Tabelle</source>
+        <translation>Opening Hours Table</translation>
+    </message>
+    <message>
+        <source>Montag – Freitag</source>
+        <translation>Monday – Friday</translation>
+    </message>
+    <message>
+        <source>Samstag</source>
+        <translation>Saturday</translation>
+    </message>
+    <message>
+        <source>Sonntag</source>
+        <translation>Sunday</translation>
+    </message>
+    <message>
+        <source>8.00 – 18.30</source>
+        <translation>8 am – 6:30 pm</translation>
+    </message>
+    <message>
+        <source>8.00 – 16.00</source>
+        <translation>8 am – 4 pm</translation>
+    </message>
+    <message>
+        <source>geschlossen</source>
+        <translation>closed</translation>
+    </message>
+    <message>
+        <source>Betriebsferien</source>
+        <translation>Closed for Vacation</translation>
+    </message>
+    <message>
+        <source>Wir machen</source>
+        <translation>We’re on</translation>
+    </message>
+    <message>
+        <source>Ferien</source>
+        <translation>Vacation</translation>
+    </message>
+    <message>
+        <source>VOM 20. JULI BIS 9. AUGUST</source>
+        <translation>FROM JULY 20 TO AUGUST 9</translation>
+    </message>
+    <message>
+        <source>Geöffnet</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <source>GEÖFFNET</source>
+        <translation>OPEN</translation>
+    </message>
+    <message>
+        <source>Kommen Sie herein!</source>
+        <translation>Come on in!</translation>
+    </message>
+    <message>
+        <source>WLAN</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Gratis-WLAN</source>
+        <translation>Free Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Netzwerk: Gäste</source>
+        <translation>Network: Guests</translation>
+    </message>
+    <message>
+        <source>Passwort: sonnenschein</source>
+        <translation>Password: sunshine</translation>
+    </message>
+    <message>
+        <source>Wir stellen ein</source>
+        <translation>We’re Hiring</translation>
+    </message>
+    <message>
+        <source>Wir stellen ein!</source>
+        <translation>We’re hiring!</translation>
+    </message>
+    <message>
+        <source>Verstärkung für unser Küchenteam</source>
+        <translation>Join our kitchen team</translation>
+    </message>
+    <message>
+        <source>jobs@beispiel.ch</source>
+        <translation>jobs@example.com</translation>
+    </message>
+    <message>
+        <source>Reservation</source>
+        <translation>Reservation</translation>
+    </message>
+    <message>
+        <source>Bitte reservieren</source>
+        <translation>Please reserve</translation>
+    </message>
+    <message>
+        <source>044 123 45 67</source>
+        <translation>(555) 123-4567</translation>
+    </message>
+    <message>
+        <source>ODER ONLINE: BEISPIEL.CH</source>
+        <translation>OR ONLINE: EXAMPLE.COM</translation>
+    </message>
+    <message>
+        <source>Adresse</source>
+        <translation>Address</translation>
+    </message>
+    <message>
+        <source>So finden Sie uns</source>
+        <translation>How to find us</translation>
+    </message>
+    <message>
+        <source>Seestrasse 12</source>
+        <translation>12 Lake Street</translation>
+    </message>
+    <message>
+        <source>1234 Musterhausen</source>
+        <translation>Springfield, ST 12345</translation>
+    </message>
+    <message>
+        <source>2 Minuten ab Bahnhof</source>
+        <translation>2 minutes from the station</translation>
+    </message>
+    <message>
+        <source>Kaffeekarte</source>
+        <translation>Coffee Menu</translation>
+    </message>
+    <message>
+        <source>KAFFEE</source>
+        <translation>COFFEE</translation>
+    </message>
+    <message>
+        <source>&amp; KUCHEN</source>
+        <translation>&amp; CAKE</translation>
+    </message>
+    <message>
+        <source>Gerichte mit Preis</source>
+        <translation>Dishes with Prices</translation>
+    </message>
+    <message>
+        <source>Risotto mit Steinpilzen</source>
+        <translation>Porcini Risotto</translation>
+    </message>
+    <message>
+        <source>Apfelkuchen</source>
+        <translation>Apple Pie</translation>
+    </message>
+    <message>
+        <source>Parmesan, Thymian, Zitrone</source>
+        <translation>Parmesan, thyme, lemon</translation>
+    </message>
+    <message>
+        <source>mit Vanilleglace</source>
+        <translation>with vanilla ice cream</translation>
+    </message>
+    <message>
+        <source>24.–</source>
+        <translation>$24</translation>
+    </message>
+    <message>
+        <source>9.50</source>
+        <translation>$9.50</translation>
+    </message>
+    <message>
+        <source>MITTAGSMENÜ</source>
+        <translation>LUNCH MENU</translation>
+    </message>
+    <message>
+        <source>Suppe · Hauptgang · Dessert</source>
+        <translation>Soup · Main · Dessert</translation>
+    </message>
+    <message>
+        <source>CHF 24.50</source>
+        <translation>$24.50</translation>
+    </message>
+    <message>
+        <source>Brunch</source>
+        <translation>Brunch</translation>
+    </message>
+    <message>
+        <source>Sonntags-</source>
+        <translation>Sunday</translation>
+    </message>
+    <message>
+        <source>BRUNCH</source>
+        <translation>BRUNCH</translation>
+    </message>
+    <message>
+        <source>10–14 Uhr · à discrétion</source>
+        <translation>10 am–2 pm · all you can eat</translation>
+    </message>
+    <message>
+        <source>Happy Hour</source>
+        <translation>Happy Hour</translation>
+    </message>
+    <message>
+        <source>Happy</source>
+        <translation>Happy</translation>
+    </message>
+    <message>
+        <source>HOUR</source>
+        <translation>HOUR</translation>
+    </message>
+    <message>
+        <source>17–19 Uhr · alle Cocktails 10.–</source>
+        <translation>5–7 pm · all cocktails $10</translation>
+    </message>
+    <message>
+        <source>Tagesempfehlung</source>
+        <translation>Today’s Special</translation>
+    </message>
+    <message>
+        <source>Heute</source>
+        <translation>Today</translation>
+    </message>
+    <message>
+        <source>frisch gekocht</source>
+        <translation>freshly cooked</translation>
+    </message>
+    <message>
+        <source>Kürbissuppe mit Kernöl</source>
+        <translation>Pumpkin soup with seed oil</translation>
+    </message>
+    <message>
+        <source>PIZZA</source>
+        <translation>PIZZA</translation>
+    </message>
+    <message>
+        <source>aus dem Holzofen</source>
+        <translation>wood-fired</translation>
+    </message>
+    <message>
+        <source>AB CHF 16.–</source>
+        <translation>FROM $16</translation>
+    </message>
+    <message>
+        <source>Dessertkarte</source>
+        <translation>Dessert Menu</translation>
+    </message>
+    <message>
+        <source>Süsses</source>
+        <translation>Sweets</translation>
+    </message>
+    <message>
+        <source>ZUM SCHLUSS</source>
+        <translation>TO FINISH</translation>
+    </message>
+    <message>
+        <source>Hausgemacht</source>
+        <translation>Homemade</translation>
+    </message>
+    <message>
+        <source>HAUSGEMACHT</source>
+        <translation>HOMEMADE</translation>
+    </message>
+    <message>
+        <source>Erdbeer-Konfitüre</source>
+        <translation>Strawberry Jam</translation>
+    </message>
+    <message>
+        <source>Juni 2027</source>
+        <translation>June 2027</translation>
+    </message>
+    <message>
+        <source>Glasetikett</source>
+        <translation>Jar Label</translation>
+    </message>
+    <message>
+        <source>Apfel</source>
+        <translation>Apple</translation>
+    </message>
+    <message>
+        <source>&amp; ZIMT</source>
+        <translation>&amp; CINNAMON</translation>
+    </message>
+    <message>
+        <source>Natürlich-Siegel</source>
+        <translation>Natural Seal</translation>
+    </message>
+    <message>
+        <source>100 %</source>
+        <translation>100%</translation>
+    </message>
+    <message>
+        <source>NATÜRLICH</source>
+        <translation>NATURAL</translation>
+    </message>
+    <message>
+        <source>aus der Region</source>
+        <translation>locally sourced</translation>
+    </message>
+    <message>
+        <source>Handgemacht</source>
+        <translation>Handmade</translation>
+    </message>
+    <message>
+        <source>Mit Liebe</source>
+        <translation>With love</translation>
+    </message>
+    <message>
+        <source>Atelier Lindenhof</source>
+        <translation>Atelier Lindenhof</translation>
+    </message>
+    <message>
+        <source>Neu-Etikett</source>
+        <translation>New Label</translation>
+    </message>
+    <message>
+        <source>jetzt
+probieren!</source>
+        <translation>try it
+now!</translation>
+    </message>
+    <message>
+        <source>Manufaktur-Etikett</source>
+        <translation>Craft Label</translation>
+    </message>
+    <message>
+        <source>SEIT 1987</source>
+        <translation>SINCE 1987</translation>
+    </message>
+    <message>
+        <source>Rösterei</source>
+        <translation>Roastery</translation>
+    </message>
+    <message>
+        <source>MANUFAKTUR</source>
+        <translation>ARTISAN</translation>
+    </message>
+    <message>
+        <source>Limitiert</source>
+        <translation>Limited</translation>
+    </message>
+    <message>
+        <source>Edition</source>
+        <translation>Edition</translation>
+    </message>
+    <message>
+        <source>Nr. 0427 / 500</source>
+        <translation>No. 0427 / 500</translation>
+    </message>
+    <message>
+        <source>Geschenkanhänger</source>
+        <translation>Gift Tag</translation>
+    </message>
+    <message>
+        <source>Für dich</source>
+        <translation>For you</translation>
+    </message>
+    <message>
+        <source>VON HERZEN</source>
+        <translation>WITH LOVE</translation>
+    </message>
+    <message>
+        <source>Vegan</source>
+        <translation>Vegan</translation>
+    </message>
+    <message>
+        <source>100 % pflanzlich</source>
+        <translation>100% plant-based</translation>
+    </message>
+    <message>
+        <source>Zerbrechlich</source>
+        <translation>Fragile</translation>
+    </message>
+    <message>
+        <source>VORSICHT</source>
+        <translation>CAUTION</translation>
+    </message>
+    <message>
+        <source>zerbrechlich – bitte sorgfältig tragen</source>
+        <translation>fragile – please handle with care</translation>
+    </message>
+    <message>
+        <source>Titel und Unterzeilen</source>
+        <translation>Titles and Subheadings</translation>
+    </message>
+    <message>
+        <source>Sale und Rabatte</source>
+        <translation>Sales and Discounts</translation>
+    </message>
+    <message>
+        <source>Preise und Angebote</source>
+        <translation>Prices and Offers</translation>
+    </message>
+    <message>
+        <source>Anlässe und Events</source>
+        <translation>Occasions and Events</translation>
+    </message>
+    <message>
+        <source>Einladungen und Save the Date</source>
+        <translation>Invitations and Save the Date</translation>
+    </message>
+    <message>
+        <source>Zitate und Hinweise</source>
+        <translation>Quotes and Notices</translation>
+    </message>
+    <message>
+        <source>Speisekarten</source>
+        <translation>Menus</translation>
+    </message>
+    <message>
+        <source>Öffnungszeiten und Infos</source>
+        <translation>Opening Hours and Info</translation>
+    </message>
+    <message>
+        <source>Etiketten</source>
+        <translation>Labels</translation>
+    </message>
+    <message>
+        <source>Grüsse und Feiertage</source>
+        <translation>Greetings and Holidays</translation>
+    </message>
+    <message>
+        <source>Textdesigns</source>
+        <translation>Text designs</translation>
+    </message>
+    <message>
+        <source>Alle %1 Kombinationen «%2» zeigen</source>
+        <translation>Show all %1 combinations in “%2”</translation>
+    </message>
+    <message>
+        <source>‹ Alle Kombinationen</source>
+        <translation>‹ All Combinations</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Schriftkombinationen</source>
+        <translation>Back to the font combinations overview</translation>
+    </message>
+    <message>
         <source>In den Schriften des CI</source>
         <translation>In the CI fonts</translation>
     </message>
@@ -31824,6 +34169,10 @@ who wants to know more</translation>
     <message>
         <source>%1 – klicken fügt ein, Doppelklick auf einen Text ändert ihn</source>
         <translation>%1 – click to insert, double-click a text to change it</translation>
+    </message>
+    <message>
+        <source>«%1» ist nicht installiert: Die Datei %2 fehlt neben dem Programm. Installieren Sie TANGENTA neu, dann sind die Elemente wieder da.</source>
+        <translation>“%1” is not installed: the file %2 is missing next to the program. Reinstall TANGENTA to restore the elements.</translation>
     </message>
 </context>
 <context>
@@ -32119,10 +34468,6 @@ who wants to know more</translation>
     <message>
         <source>Farbe:</source>
         <translation>Color:</translation>
-    </message>
-    <message>
-        <source>nicht mehr vorhanden</source>
-        <translation>no longer exists</translation>
     </message>
     <message>
         <source>Öffnen …</source>

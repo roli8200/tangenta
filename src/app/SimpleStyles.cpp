@@ -1,6 +1,7 @@
 // Stil des ganzen Dokuments in «Einfach» (ROKA 16.12.2026, Teil B, Punkt 3): Farbrollen, Paletten, Schriftpaare, «Farbe
 // überall ändern», «Farben aus Fotos». Die Oberfläche steht in SimpleStylesPane.cpp.
 #include "SimpleStyles.h"
+#include "ElementData.h"
 
 #include "BundledFonts.h"
 #include "ChartObject.h"
@@ -627,122 +628,37 @@ Color mapTint(const Color& c, const Color& from, const Color& to)
 
 // --- Paletten ----------------------------------------------------------------------------------------------------------
 
+// Paletten und Schriftpaare aus den Daten (ROKA 17.12.2026: data/elements-palettes.rcc, tools/element-export)
+const QJsonObject& paletteData()
+{
+    static QJsonObject data;
+    static int generation = -1;
+    if (generation != elementdata::generation()) {
+        data = elementdata::readJson(QStringLiteral("palettes"), QStringLiteral("index.json"));
+        generation = elementdata::generation();
+    }
+    return data;
+}
+
 const QList<Palette>& palettes()
 {
     static QList<Palette> list;
     static QString language;
-    const QString now = SimpleSidebar::tr("Hauptfarbe"); // Sprache der Oberfläche gewechselt: Namen neu
+    const QString now = SimpleSidebar::tr("Hauptfarbe") + QString::number(elementdata::generation()); // Sprache gewechselt: Namen neu
     if (!list.isEmpty() && language == now)
         return list;
     language = now;
     list.clear();
-    auto add = [](const char* id, const QString& name, const char* main, const char* second, const char* accent, const char* bg, const char* text) {
+    for (const QJsonValue v : paletteData().value(QLatin1String("palettes")).toArray()) {
+        const QJsonObject o = v.toObject();
         Palette p;
-        p.id = QString::fromLatin1(id);
-        p.name = name;
-        const char* colors[] = {main, second, accent, bg, text};
+        p.id = o.value(QLatin1String("id")).toString();
+        p.name = elementdata::text(o.value(QLatin1String("name")));
+        const QJsonArray colors = o.value(QLatin1String("colors")).toArray();
         for (int i = 0; i < RoleCount; ++i)
-            p.colors[std::size_t(i)] = Color::fromHex(QString::fromLatin1(colors[i])).value_or(Color(0, 0, 0));
+            p.colors[std::size_t(i)] = Color::fromHex(colors.at(i).toString()).value_or(Color(0, 0, 0));
         list << p;
-    };
-    // Eigene Zusammenstellungen: Haupt, Zweit, Akzent, Hintergrund, Text
-    add("bergsee", SimpleSidebar::tr("Bergsee"), "#1f6f8b", "#99c4c8", "#f2a65a", "#f7f9f9", "#14262e");
-    add("wald", SimpleSidebar::tr("Wald"), "#2f5d3a", "#8fb07a", "#e3b23c", "#f6f4ec", "#1c2a1f");
-    add("sonnenaufgang", SimpleSidebar::tr("Sonnenaufgang"), "#e4572e", "#f3a712", "#29335c", "#fff8f0", "#2b2118");
-    add("lavendel", SimpleSidebar::tr("Lavendel"), "#6b5b95", "#b8a9c9", "#f7a072", "#faf7fc", "#2e2540");
-    add("kueste", SimpleSidebar::tr("Küste"), "#0f4c75", "#3282b8", "#f9a826", "#f4f8fb", "#1b262c");
-    add("terrakotta", SimpleSidebar::tr("Terrakotta"), "#c0603a", "#e9c46a", "#2a9d8f", "#fbf5ee", "#3d2b1f");
-    add("nachtblau", SimpleSidebar::tr("Nachtblau"), "#f2c14e", "#5c80bc", "#e76f51", "#1b2438", "#f3f1ec");
-    add("minze", SimpleSidebar::tr("Minze"), "#2a9d8f", "#bfe7e1", "#ff7f50", "#ffffff", "#1f3a3d");
-    add("kirschbluete", SimpleSidebar::tr("Kirschblüte"), "#d6547d", "#f6c1cc", "#6e9a77", "#fff7f8", "#3b2730");
-    add("schiefer", SimpleSidebar::tr("Schiefer"), "#3d5a80", "#98c1d9", "#ee6c4d", "#f5f7fa", "#293241");
-    add("honig", SimpleSidebar::tr("Honig"), "#e09f3e", "#f4d58d", "#7a1e22", "#fffbf2", "#3a2a12");
-    add("waldbeere", SimpleSidebar::tr("Waldbeere"), "#7b2d5f", "#d6a2c0", "#f0b429", "#fbf6f9", "#2b1325");
-    add("gletscher", SimpleSidebar::tr("Gletscher"), "#4a7c9b", "#cfe3ec", "#e07a5f", "#f9fcfd", "#1d3341");
-    add("senf-petrol", SimpleSidebar::tr("Senf und Petrol"), "#19647e", "#e2b13c", "#d1495b", "#fdfaf3", "#17262b");
-    add("pfirsich", SimpleSidebar::tr("Pfirsich"), "#f28c66", "#ffd3b5", "#4e8098", "#fff9f5", "#3b2a26");
-    add("olive", SimpleSidebar::tr("Olive"), "#6b7f3a", "#c9d29b", "#b5523b", "#f8f7f0", "#262b17");
-    add("koralle", SimpleSidebar::tr("Koralle"), "#ff6f59", "#254441", "#43aa8b", "#fffaf6", "#254441");
-    add("mitternacht", SimpleSidebar::tr("Mitternacht"), "#8e7dbe", "#4ecdc4", "#ffd166", "#1a1a2e", "#eeeef5");
-    add("sand", SimpleSidebar::tr("Sand"), "#b08968", "#ddb892", "#7f5539", "#faf6f0", "#3b2f25");
-    add("pop", SimpleSidebar::tr("Pop"), "#ff4f79", "#ffd23f", "#3bceac", "#ffffff", "#1b1b3a");
-    add("smaragd", SimpleSidebar::tr("Smaragd"), "#0b7a5a", "#a8d5ba", "#f4b942", "#f5faf7", "#0e2a20");
-    add("graphit", SimpleSidebar::tr("Graphit"), "#333a45", "#8a96a3", "#ff8c42", "#f4f5f7", "#1d2128");
-    add("himbeere", SimpleSidebar::tr("Himbeere"), "#c2185b", "#f8bbd0", "#00897b", "#fff8fb", "#2c1320");
-    add("herbst", SimpleSidebar::tr("Herbst"), "#b6482b", "#e0a458", "#5b7553", "#fbf4ea", "#33221a");
-    add("eisblau", SimpleSidebar::tr("Eisblau"), "#5fa8d3", "#cae9ff", "#f9844a", "#ffffff", "#1b4965");
-    add("schokolade", SimpleSidebar::tr("Schokolade"), "#6f4e37", "#c8a27c", "#e9b44c", "#fbf7f2", "#2b1d14");
-    add("neonnacht", SimpleSidebar::tr("Neonnacht"), "#ff3cac", "#2b86c5", "#f9f871", "#16131f", "#f4f2fa");
-    add("salbei", SimpleSidebar::tr("Salbei"), "#7d9d8c", "#d8e2dc", "#c97b63", "#fbfaf6", "#2f3b35");
-    add("signalrot", SimpleSidebar::tr("Signalrot"), "#d62828", "#f77f00", "#003049", "#fdf3e1", "#003049");
-    add("pastell", SimpleSidebar::tr("Pastell"), "#8ecae6", "#ffb5a7", "#9bd1bd", "#fffdf8", "#3a4a5a");
-    add("schwarz-weiss", SimpleSidebar::tr("Schwarz-Weiss"), "#111111", "#6b6b6b", "#e63946", "#ffffff", "#111111");
-    add("koenigsblau", SimpleSidebar::tr("Königsblau"), "#1d3557", "#457b9d", "#e9c46a", "#f1faee", "#1d3557");
-    // Dreimal so viele (ROKA 17.12.2026); Text auf Hintergrund mindestens 7:1, Hauptfarbe auf Hintergrund mindestens 3:1
-    add("alpenrose", SimpleSidebar::tr("Alpenrose"), "#c2456b", "#f2b5c4", "#3f7d6e", "#fff8f9", "#2d1a22");
-    add("seegras", SimpleSidebar::tr("Seegras"), "#3e7c6b", "#a7d3c4", "#e9a03b", "#f5faf8", "#16302a");
-    add("bernstein", SimpleSidebar::tr("Bernstein"), "#c27f04", "#f6d28b", "#2e4a62", "#fffaf0", "#2b2108");
-    add("tiefsee", SimpleSidebar::tr("Tiefsee"), "#0b4f6c", "#01baef", "#fbbf24", "#f2f9fc", "#0a2330");
-    add("heidelbeere", SimpleSidebar::tr("Heidelbeere"), "#4c3b8f", "#a99ad6", "#f29e4c", "#f8f6fd", "#1d1638");
-    add("kupfer", SimpleSidebar::tr("Kupfer"), "#b0623b", "#e8b08f", "#2f5d62", "#fcf6f1", "#2e1b12");
-    add("morgentau", SimpleSidebar::tr("Morgentau"), "#4f8fa0", "#d4ecf1", "#e7826a", "#fbfdfe", "#1f3a44");
-    add("feldblume", SimpleSidebar::tr("Feldblume"), "#8a5fbf", "#f4c95d", "#4f9d69", "#fdfbf6", "#2a2135");
-    add("espresso", SimpleSidebar::tr("Espresso"), "#4b3226", "#a47551", "#e3b04b", "#f7f1ea", "#1e130d");
-    add("zitrus", SimpleSidebar::tr("Zitrus"), "#2d936c", "#fce38a", "#f7b32b", "#fffdf3", "#1f2a1c");
-    add("polarnacht", SimpleSidebar::tr("Polarnacht"), "#7fdbda", "#a78bfa", "#fbbf24", "#0f1b2d", "#eef4fa");
-    add("marine", SimpleSidebar::tr("Marine"), "#1f3b73", "#6c8ebf", "#f2a541", "#f5f7fb", "#111c33");
-    add("rosenholz", SimpleSidebar::tr("Rosenholz"), "#9e4f5a", "#d9a5a9", "#6b8f71", "#fbf5f4", "#2d1619");
-    add("limette", SimpleSidebar::tr("Limette"), "#5a8a12", "#d7f0a1", "#f26b38", "#fbfdf5", "#1e2a0c");
-    add("kakao", SimpleSidebar::tr("Kakao"), "#7b4b2a", "#d9b38c", "#c44536", "#faf5ef", "#2a170b");
-    add("aquarell", SimpleSidebar::tr("Aquarell"), "#4f8f9e", "#f4b6c2", "#f6d186", "#fefcfb", "#2a3a40");
-    add("vulkan", SimpleSidebar::tr("Vulkan"), "#ff6b35", "#f7c59f", "#2ec4b6", "#1a1110", "#f6efe9");
-    add("pinie", SimpleSidebar::tr("Pinie"), "#355e3b", "#9cbf9b", "#d4a373", "#f6f8f3", "#152418");
-    add("magnolie", SimpleSidebar::tr("Magnolie"), "#b06f8b", "#f3dfe6", "#7a9e9f", "#fffbfc", "#3a2530");
-    add("indigo", SimpleSidebar::tr("Indigo"), "#283c8c", "#8091d6", "#f0b429", "#f5f6fc", "#111a40");
-    add("safran", SimpleSidebar::tr("Safran"), "#b07a05", "#fbe3a1", "#8c2f39", "#fffbf0", "#2e2205");
-    add("nebel", SimpleSidebar::tr("Nebel"), "#5b697d", "#c7d0db", "#f7882f", "#f8f9fb", "#232a33");
-    add("paprika", SimpleSidebar::tr("Paprika"), "#c1121f", "#fdbf6f", "#386641", "#fff8f0", "#2b0a0d");
-    add("lagune", SimpleSidebar::tr("Lagune"), "#007f80", "#bde8e8", "#f49d37", "#f4fbfb", "#0e3131");
-    add("granit", SimpleSidebar::tr("Granit"), "#9aa5b1", "#5c6b7a", "#f6c445", "#1c2026", "#eef0f3");
-    add("mohn", SimpleSidebar::tr("Mohn"), "#e63946", "#f1c0c4", "#1d3557", "#fff8f8", "#1d1416");
-    add("rhabarber", SimpleSidebar::tr("Rhabarber"), "#b8336a", "#f4c3c2", "#7a9b57", "#fdf7f7", "#2e0f1c");
-    add("ozeanwind", SimpleSidebar::tr("Ozeanwind"), "#2a6f97", "#a9d6e5", "#ff9f1c", "#f6fbfd", "#102a3a");
-    add("malve", SimpleSidebar::tr("Malve"), "#915f8a", "#d8bfd8", "#c7a34b", "#fbf8fb", "#2b1d29");
-    add("moos", SimpleSidebar::tr("Moos"), "#5b6b2f", "#b9c48b", "#c7682f", "#f8f8f1", "#20260f");
-    add("sternennacht", SimpleSidebar::tr("Sternennacht"), "#ffd166", "#7b9acc", "#ef476f", "#11182b", "#f3f4f8");
-    add("tulpe", SimpleSidebar::tr("Tulpe"), "#d0436d", "#ffd6e0", "#2a9134", "#fffafb", "#2f1420");
-    add("kiesel", SimpleSidebar::tr("Kiesel"), "#7a6f62", "#d6cec3", "#3f7cac", "#faf8f5", "#2a2520");
-    add("petrol", SimpleSidebar::tr("Petrol"), "#126e82", "#51c4d3", "#f8b400", "#f3fafb", "#0b2e36");
-    add("wildkirsche", SimpleSidebar::tr("Wildkirsche"), "#8c1c3b", "#e7a1b0", "#f2c14e", "#fdf6f8", "#2a0814");
-    add("sonnenblume", SimpleSidebar::tr("Sonnenblume"), "#4a6c2f", "#ffe8a3", "#f4b400", "#fffcf2", "#262008");
-    add("arktis", SimpleSidebar::tr("Arktis"), "#2f86bd", "#d0ebff", "#ff7b54", "#ffffff", "#13324a");
-    add("zimt", SimpleSidebar::tr("Zimt"), "#a0522d", "#e8c39e", "#476c9b", "#fbf6f0", "#2d170a");
-    add("jade", SimpleSidebar::tr("Jade"), "#00796b", "#80cbc4", "#ffb300", "#f3faf9", "#062b26");
-    add("aubergine", SimpleSidebar::tr("Aubergine"), "#c48fd1", "#6c3f7a", "#f9c74f", "#1e1224", "#f5eff7");
-    add("pfingstrose", SimpleSidebar::tr("Pfingstrose"), "#c4506b", "#f7c8d0", "#6c8e5e", "#fff9fa", "#331a20");
-    add("savanne", SimpleSidebar::tr("Savanne"), "#a8742c", "#e9d3a8", "#5d7a3a", "#fcf8f0", "#2c210f");
-    add("kobalt", SimpleSidebar::tr("Kobalt"), "#0047ab", "#7fa7e0", "#ffb627", "#f4f7fd", "#0b1f45");
-    add("papaya", SimpleSidebar::tr("Papaya"), "#e0683a", "#ffd0b8", "#326273", "#fffaf7", "#2b211c");
-    add("schilf", SimpleSidebar::tr("Schilf"), "#6f7d4e", "#d9dfc6", "#b5654a", "#f9faf5", "#262b1d");
-    add("grapefruit", SimpleSidebar::tr("Grapefruit"), "#e2394c", "#ffc4ba", "#2b7a78", "#fffafa", "#2a1416");
-    add("dunkelwald", SimpleSidebar::tr("Dunkelwald"), "#8fbf7f", "#4f7a55", "#e9c46a", "#121c15", "#eef4ee");
-    add("gewitter", SimpleSidebar::tr("Gewitter"), "#3c4f76", "#9fb1cf", "#f4d35e", "#f5f7fa", "#151d2e");
-    add("aprikose", SimpleSidebar::tr("Aprikose"), "#c96a38", "#fcd5b5", "#3a7d7c", "#fffaf5", "#2e1f15");
-    add("lagerfeuer", SimpleSidebar::tr("Lagerfeuer"), "#d1495b", "#edae49", "#00798c", "#fdf7ee", "#2c1d16");
-    add("blaubeere-joghurt", SimpleSidebar::tr("Blaubeere und Joghurt"), "#5b5f97", "#ffc1cc", "#a2d6c4", "#fbfbff", "#23253f");
-    add("bambus", SimpleSidebar::tr("Bambus"), "#4f7a38", "#a7c957", "#bc4749", "#f7f9f1", "#1e2b16");
-    add("lehm", SimpleSidebar::tr("Lehm"), "#9a6a50", "#e2c2a8", "#5e6472", "#faf6f2", "#2b211b");
-    add("ultramarin", SimpleSidebar::tr("Ultramarin"), "#7b8cff", "#3b4bc8", "#ffd23f", "#0d1030", "#eef0ff");
-    add("regenwald", SimpleSidebar::tr("Regenwald"), "#1b5e20", "#66bb6a", "#ffca28", "#f3f8f3", "#0b250d");
-    add("schneeberg", SimpleSidebar::tr("Schneeberg"), "#557794", "#e3ecf3", "#c8553d", "#fbfcfd", "#1d2a36");
-    add("bonbon", SimpleSidebar::tr("Bonbon"), "#e0447f", "#70d6ff", "#ffd670", "#fffdfd", "#2e1a2a");
-    add("tabak", SimpleSidebar::tr("Tabak"), "#8a5a44", "#c89f7a", "#4f6d7a", "#f8f3ee", "#2a1a12");
-    add("seerose", SimpleSidebar::tr("Seerose"), "#c46a92", "#b8e0d2", "#6a8caf", "#fcfbfd", "#2e2533");
-    add("nordlicht", SimpleSidebar::tr("Nordlicht"), "#3ddc97", "#43aaff", "#ff5d8f", "#0b1a1f", "#eaf6f3");
-    add("gerste", SimpleSidebar::tr("Gerste"), "#9c7a12", "#efe0a1", "#6b4226", "#fdfbf3", "#2a220a");
-    add("burgund", SimpleSidebar::tr("Burgund"), "#7d1d3f", "#c98fa3", "#e0a458", "#fbf6f7", "#2b0a16");
-    add("tuerkis", SimpleSidebar::tr("Türkis"), "#0f8f76", "#a3e4d7", "#e67e22", "#f4fcfa", "#0e3029");
-    add("kaminrot", SimpleSidebar::tr("Kaminrot"), "#e76f51", "#f4a261", "#2a9d8f", "#1d1412", "#f7efe9");
+    }
     return list;
 }
 
@@ -884,37 +800,19 @@ const QList<FontPair>& fontPairs()
 {
     static QList<FontPair> list;
     static QString language;
-    const QString now = SimpleSidebar::tr("Klassisch");
+    const QString now = SimpleSidebar::tr("Klassisch") + QString::number(elementdata::generation());
     if (!list.isEmpty() && language == now)
         return list;
     language = now;
     list.clear();
-    auto add = [](const char* id, const QString& name, const char* heading, const char* body, std::optional<bool> bold) {
-        list << FontPair{QString::fromLatin1(id), name, QString::fromUtf8(heading), QString::fromUtf8(body), bold};
-    };
-    // Nur Familien aus packaging/fonts/fonts-approved.json
-    add("klassisch", SimpleSidebar::tr("Klassisch"), "Playfair Display", "Source Sans 3", std::nullopt);
-    add("modern", SimpleSidebar::tr("Modern"), "Montserrat", "Merriweather", true);
-    add("plakat", SimpleSidebar::tr("Plakat"), "Bebas Neue", "Lato", false);
-    add("kraeftig", SimpleSidebar::tr("Kräftig"), "Oswald", "Open Sans", std::nullopt);
-    add("elegant", SimpleSidebar::tr("Elegant"), "Cormorant Garamond", "Montserrat", std::nullopt);
-    add("freundlich", SimpleSidebar::tr("Freundlich"), "Fredoka", "Nunito", std::nullopt);
-    add("verspielt", SimpleSidebar::tr("Verspielt"), "Pacifico", "Poppins", false);
-    add("handschrift", SimpleSidebar::tr("Handschrift"), "Caveat", "Inter", true);
-    add("zeitung", SimpleSidebar::tr("Zeitung"), "DM Serif Display", "Inter", false);
-    add("technik", SimpleSidebar::tr("Technik"), "Space Grotesk", "IBM Plex Sans", true);
-    add("retro", SimpleSidebar::tr("Retro"), "Abril Fatface", "Lato", false);
-    add("schlicht", SimpleSidebar::tr("Schlicht"), "Work Sans", "Source Serif 4", true);
-    add("buch", SimpleSidebar::tr("Buch"), "Libre Baskerville", "Source Sans 3", true);
-    add("sport", SimpleSidebar::tr("Sport"), "Anton", "Roboto", false);
-    add("festlich", SimpleSidebar::tr("Festlich"), "Great Vibes", "Raleway", false);
-    add("schule", SimpleSidebar::tr("Schule"), "Lilita One", "Atkinson Hyperlegible", false);
-    add("natur", SimpleSidebar::tr("Natur"), "Fraunces", "Karla", true);
-    add("stadt", SimpleSidebar::tr("Stadt"), "Archivo Black", "Archivo", false);
-    add("vintage", SimpleSidebar::tr("Vintage"), "Alfa Slab One", "Bitter", false);
-    add("zart", SimpleSidebar::tr("Zart"), "Josefin Sans", "Lora", std::nullopt);
-    add("business", SimpleSidebar::tr("Business"), "Raleway", "PT Serif", true);
-    add("froehlich", SimpleSidebar::tr("Fröhlich"), "Luckiest Guy", "Nunito", false);
+    for (const QJsonValue v : paletteData().value(QLatin1String("fontPairs")).toArray()) {
+        const QJsonObject o = v.toObject();
+        std::optional<bool> bold;
+        if (o.contains(QLatin1String("headingBold")))
+            bold = o.value(QLatin1String("headingBold")).toBool();
+        list << FontPair{o.value(QLatin1String("id")).toString(), elementdata::text(o.value(QLatin1String("name"))),
+                         o.value(QLatin1String("heading")).toString(), o.value(QLatin1String("body")).toString(), bold};
+    }
     return list;
 }
 

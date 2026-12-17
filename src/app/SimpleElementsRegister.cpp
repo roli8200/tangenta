@@ -1,6 +1,7 @@
 // Register «Elemente» der Perspektive «Einfach» (ROKA 15.12.2026): Suche, Abschnitte mit «Alle anzeigen», virtuelle
 // Kachellisten und Vorschaubilder mit den echten Objekten (gerechnet, sobald eine Kachel zu sehen ist)
 #include "SimpleElementsRegister.h"
+#include "ElementData.h"
 #include "SimpleGraphics.h"
 #include "SimpleGraphicsPane.h"
 
@@ -850,6 +851,23 @@ QList<int> ElementsRegister::overviewItems(Section section) const
     return all.mid(0, columnsFor(section) * overviewRows(section));
 }
 
+namespace {
+// Datenpaket eines Abschnitts (ElementData.h); leer = Abschnitt ohne Daten
+QString dataKey(Section section)
+{
+    switch (section) {
+    case Section::Shapes: return QStringLiteral("shapes");
+    case Section::Lines: return QStringLiteral("lines");
+    case Section::Strokes: return QStringLiteral("strokes");
+    case Section::Stickers: return QStringLiteral("stickers");
+    case Section::Frames: return QStringLiteral("frames");
+    case Section::Backgrounds: return QStringLiteral("backgrounds");
+    case Section::More: return QStringLiteral("more");
+    default: return {};
+    }
+}
+} // namespace
+
 void ElementsRegister::buildOverview()
 {
     auto* body = new QWidget(m_overviewPage);
@@ -883,6 +901,17 @@ void ElementsRegister::buildOverview()
             // Ohne Datenpaket: ein Hinweis statt leerer Kacheln
             auto* missing = new QLabel(SimpleSidebar::tr("Die Grafiken sind nicht installiert (Datei «graphics/graphics.pack» fehlt)."), body);
             missing->setObjectName(QStringLiteral("simpleGraphicsMissing"));
+            missing->setWordWrap(true);
+            theme::bind(missing, [missing] { missing->setStyleSheet(theme::hintStyle() + QStringLiteral(" font-size: 11px;")); });
+            box->addWidget(missing);
+            if (QToolButton* all = m_showAll.value(s))
+                all->hide();
+            continue;
+        }
+        if (const QString key = dataKey(section); !key.isEmpty() && !elementdata::available(key)) {
+            // Datenpaket des Abschnitts fehlt (data/elements-<abschnitt>.rcc): Hinweis statt leerer Kacheln
+            auto* missing = new QLabel(elementdata::missingHint(sectionName(section), key), body);
+            missing->setObjectName(QStringLiteral("simpleDataMissing-") + key);
             missing->setWordWrap(true);
             theme::bind(missing, [missing] { missing->setStyleSheet(theme::hintStyle() + QStringLiteral(" font-size: 11px;")); });
             box->addWidget(missing);
