@@ -1,4 +1,5 @@
 #include "TemplateLibrary.h"
+#include "StartupTrace.h"
 
 #include "Canvas.h"
 #include "DocumentIO.h"
@@ -268,6 +269,7 @@ QList<TemplateInfo> scanFolder(const QString& folder, bool own, const QString& l
 
 QList<TemplateInfo> scan()
 {
+    startuptrace::Scope startupTrace("Vorlagenbibliothek durchsuchen");
     QList<TemplateInfo> out;
     const QString global = globalFolder();
     const QString local = localFolder();
@@ -319,6 +321,7 @@ QByteArray renderThumbnail(const Editor& editor, int maxSide)
 
 QImage preview(const TemplateInfo& t, int maxSide)
 {
+    startuptrace::Scope startupTrace("Vorlagen-Vorschaubild");
     QImage img = io::thumbnail(t.path);
     if (img.isNull()) {
         // Ohne eingebettetes Bild: einmal rechnen und im Zwischenspeicher merken (Pfad + Änderungszeit)

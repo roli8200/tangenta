@@ -1,4 +1,6 @@
 #include "SimpleSidebar.h"
+#include "ResourcePacks.h"
+#include "StartupTrace.h"
 
 #include "Canvas.h"
 #include "ChartObject.h"
@@ -90,6 +92,7 @@ const QSet<QString>& helpAnchors()
 {
     static const QSet<QString> anchors = [] {
         QSet<QString> out;
+        resourcepacks::ensureLanguage(QStringLiteral("de")); // Hilfe als Sprachpaket neben dem Programm
         QFile f(QStringLiteral(":/help/de/toc.json"));
         if (f.open(QIODevice::ReadOnly)) {
             const QJsonObject a = QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("anchors")).toObject();
@@ -404,17 +407,27 @@ QString SimpleSidebar::helpTopic(const QString& id)
 
 void SimpleSidebar::createRegisters()
 {
+    startuptrace::Steps steps;
+    steps.next("Register vorlagen");
     addRegister(QStringLiteral("vorlagen"), tr("Vorlagen"), icon(QStringLiteral("doc-template")), new simple::TemplatesRegister(*this));
     // Layouts und Elemente mit eigenen Rollbereichen (Übersicht, Suchergebnisse, «Alle anzeigen», die lange Liste der Symbole)
+    steps.next("Register layouts");
     addRegister(QStringLiteral("layouts"), tr("Layouts"), icon(QStringLiteral("pages-grid")), new simple::LayoutsRegister(*this), false);
+    steps.next("Register elemente");
     addRegister(QStringLiteral("elemente"), tr("Elemente"), icon(QStringLiteral("perfect-basic")), simple::createElementsRegister(*this), false);
+    steps.next("Register text");
     addRegister(QStringLiteral("text"), tr("Text"), icon(QStringLiteral("tool-text")), simple::createTextRegister(*this));
+    steps.next("Register fotos");
     addRegister(QStringLiteral("fotos"), tr("Fotos"), icon(QStringLiteral("trace-photo-high")), new simple::PhotosRegister(*this));
     // Bildersuche: die Trefferliste rollt selbst (lädt unten angekommen weitere Treffer)
+    steps.next("Register bildersuche");
     addRegister(QStringLiteral("bildersuche"), tr("Bildersuche"), icon(QStringLiteral("image-search")), new simple::ImageSearchRegister(*this), false);
+    steps.next("Register marke");
     addRegister(QStringLiteral("marke"), tr("Marke"), icon(QStringLiteral("color-palettes")), simple::createBrandRegister(*this));
     // Inhalt setzt das Hauptfenster: SimpleKiPanel (Bild und KI, SimpleImageWidgets.h) mit eigenem Rollbereich
+    steps.next("Register ki");
     addRegister(QStringLiteral("ki"), tr("KI"), icon(QStringLiteral("ai-assistant")), new QWidget, false);
+    steps.next("Register ebenen");
     addRegister(QStringLiteral("ebenen"), tr("Ebenen"), icon(QStringLiteral("docker-objects")), new simple::LayersRegister(*this), false);
 }
 

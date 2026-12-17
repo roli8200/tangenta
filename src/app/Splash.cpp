@@ -1,12 +1,15 @@
 #include "Splash.h"
+#include "StartupTrace.h"
 
 #include "Perspective.h"
 #include "SimpleElements.h"
 #include "SimpleGraphics.h"
+#include "Theme.h"
 
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QGridLayout>
 #include <QLabel>
 #include <QPainter>
 #include <QPainterPath>
@@ -94,6 +97,8 @@ QSize size()
 
 QPixmap render(qreal dpr, const QString& status)
 {
+    startuptrace::Steps steps;
+    steps.next("Startbild: Hintergrund");
     const QSize s = size();
     QPixmap pixmap(s * dpr);
     pixmap.setDevicePixelRatio(dpr);
@@ -115,6 +120,7 @@ QPixmap render(qreal dpr, const QString& status)
             p.drawRect(QRectF(x, y, 1.6, 1.6));
     drawArt(p);
 
+    steps.next("Startbild: Zeichen und Name");
     // Zeichen und Name
     QSvgRenderer mark(QStringLiteral(":/brand/tangenta-mark.svg"));
     mark.render(&p, QRectF(48, 52, 88, 88));
@@ -125,6 +131,7 @@ QPixmap render(qreal dpr, const QString& status)
     p.setFont(font(13.5, QFont::DemiBold, 4.5));
     p.drawText(QPointF(159, 134), QObject::tr("VEKTORGRAFIK · LAYOUT · BILD").toUpper());
 
+    steps.next("Startbild: Version, Fusszeile");
     QLinearGradient bar(48, 0, 228, 0);
     bar.setColorAt(0, kRed);
     bar.setColorAt(1, kOrange);
@@ -153,17 +160,44 @@ QPixmap render(qreal dpr, const QString& status)
 
 } // namespace splash
 
-SplashScreen::SplashScreen()
+SplashScreen::SplashScreen() : QWidget(nullptr, Qt::SplashScreen | Qt::FramelessWindowHint)
 {
     const QScreen* screen = QGuiApplication::primaryScreen();
     setPixmap(splash::render(screen ? screen->devicePixelRatio() : 1.0));
+    // mittig auf dem Hauptbildschirm (wie QSplashScreen)
+    if (screen)
+        move(screen->geometry().center() - rect().center());
+}
+
+void SplashScreen::setPixmap(const QPixmap& pixmap)
+{
+    m_pixmap = pixmap;
+    setFixedSize((QSizeF(pixmap.size()) / pixmap.devicePixelRatio()).toSize());
+    if (isVisible())
+        repaint();
 }
 
 void SplashScreen::setStatus(const QString& status)
 {
     setPixmap(splash::render(devicePixelRatioF(), status));
-    repaint();
     QApplication::processEvents();
+}
+
+void SplashScreen::finish(QWidget* mainWindow)
+{
+    Q_UNUSED(mainWindow);
+    close();
+}
+
+void SplashScreen::paintEvent(QPaintEvent*)
+{
+    QPainter p(this);
+    p.drawPixmap(0, 0, m_pixmap);
+}
+
+void SplashScreen::mousePressEvent(QMouseEvent*)
+{
+    hide(); // Klick schliesst das Startbild (wie QSplashScreen)
 }
 
 void showAbout(QWidget* parent)
@@ -173,10 +207,17 @@ void showAbout(QWidget* parent)
     dialog.setProperty("helpButton", false); // Startbild bis an den Rand: kein «?»-Streifen darüber (F1 gilt)
     dialog.setWindowTitle(QObject::tr("Über TANGENTA"));
     auto* layout = new QVBoxLayout(&dialog);
-    layout->setContentsMargins(0, 0, 0, 12);
+    layout->setContentsMargins(0, 0, 0, 10);
+    layout->setSpacing(6);
     auto* image = new QLabel(&dialog);
     image->setObjectName(QStringLiteral("splash"));
-    image->setPixmap(splash::render(dialog.devicePixelRatioF(), QStringLiteral("tangenta.ch")));
+    {
+        // Ohne die Fusszeile des Startbilds (tangenta.ch und © stehen gleich darunter): so passt das Fenster auf 1366 x 768
+        const qreal dpr = dialog.devicePixelRatioF();
+        QPixmap cropped = splash::render(dpr, QStringLiteral("tangenta.ch")).copy(QRect(0, 0, qRound(680 * dpr), qRound(366 * dpr)));
+        cropped.setDevicePixelRatio(dpr);
+        image->setPixmap(cropped);
+    }
     layout->addWidget(image);
     auto* text = new QLabel(&dialog);
     text->setObjectName(QStringLiteral("aboutText"));
@@ -192,27 +233,70 @@ void showAbout(QWidget* parent)
                               "<a href=\"https://github.com/roli8200/tangenta\">Quellcode auf GitHub</a></p>")
                       .arg(QApplication::applicationVersion(), QString::fromLatin1(qVersion()), QSysInfo::prettyProductName()));
     layout->addWidget(text);
-    // Fremde Bestandteile mit eigener Lizenz, die man sieht: die Symbole im Register «Elemente» von «Einfach»
-    auto* credits = new QLabel(&dialog);
-    credits->setObjectName(QStringLiteral("aboutCredits"));
-    credits->setTextFormat(Qt::RichText);
-    credits->setOpenExternalLinks(true);
-    credits->setWordWrap(true);
-    credits->setContentsMargins(20, 0, 20, 0);
+    // Links sichtbar halten: Stylesheet und Schema überschreiben die Link-Farbe der Palette (die verlinkten Namen standen
+    // weiss auf weiss). Darum die Farbe direkt an jedes <a> schreiben; die übersetzten Texte bleiben gleich.
+    const QString linkColor = theme::hex(theme::Ui::Blue);
+    text->setText(text->text().replace(QStringLiteral("</p><p><a href="), QStringLiteral("<br><a href=")));
+    text->setText(text->text().replace(QStringLiteral("<a href="), QStringLiteral("<a style=\"color:%1\" href=").arg(linkColor)));
+    // Verwendete Bestandteile mit eigener Lizenz als saubere Liste (ROKA 17.12.2026): Name (Link), Version, Lizenz, wofür
     QString simpleIcons;
     for (const simple::graphics::Source& source : simple::graphics::sources())
         if (source.key == QLatin1String("si"))
             simpleIcons = source.version;
-    credits->setText(QObject::tr("<p>Symbole: <a href=\"https://tabler.io/icons\">Tabler Icons</a> %1, MIT-Lizenz, © Paweł Kuna "
-                                 "(LICENSE-TablerIcons.txt beim Programm)</p>")
-                         .arg(simple::icons::version())
-                     // Grafiken im Register «Elemente» (Datenpaket graphics/graphics.pack); die Zeile zu OpenMoji verlangt deren Lizenz
-                     + QObject::tr("<p>Grafiken: <a href=\"https://github.com/microsoft/fluentui-emoji\">Microsoft Fluent Emoji</a>, MIT-Lizenz, "
-                                   "© Microsoft Corporation · <a href=\"https://openmoji.org\">"
-                                   "OpenMoji</a> – the open-source emoji and icon project. License: CC BY-SA 4.0"
-                                   " · <a href=\"https://simpleicons.org\">Simple Icons</a> %1, CC0; die Logos sind Marken ihrer Inhaber "
-                                   "(LICENSE-FluentEmoji.txt, LICENSE-OpenMoji.txt, LICENSE-SimpleIcons.txt beim Programm)</p>")
-                           .arg(simpleIcons));
+    auto* credits = new QWidget(&dialog);
+    credits->setObjectName(QStringLiteral("aboutCredits"));
+    auto* grid = new QGridLayout(credits);
+    grid->setContentsMargins(20, 6, 20, 0);
+    grid->setHorizontalSpacing(16);
+    grid->setVerticalSpacing(1);
+    auto cell = [&](const QString& t, int row, int col) {
+        auto* l = new QLabel(t, credits);
+        l->setTextFormat(Qt::RichText);
+        l->setOpenExternalLinks(true);
+        grid->addWidget(l, row, col, Qt::AlignLeft | Qt::AlignTop);
+        return l;
+    };
+    int r = 0;
+    {
+        const QStringList heads = {QObject::tr("Bestandteil"), QObject::tr("Version"), QObject::tr("Lizenz"), QObject::tr("Verwendet für")};
+        for (int c = 0; c < heads.size(); ++c)
+            cell(QStringLiteral("<b>%1</b>").arg(heads.at(c).toHtmlEscaped()), r, c);
+        ++r;
+    }
+    struct Row {
+        QString name, url, version, license, use;
+    };
+    QList<Row> rows = {
+        {QStringLiteral("Qt"), QStringLiteral("https://www.qt.io"), QString::fromLatin1(qVersion()), QStringLiteral("LGPL-3.0"),
+         QObject::tr("Programmoberfläche")},
+        {QStringLiteral("Tabler Icons"), QStringLiteral("https://tabler.io/icons"), simple::icons::version(), QStringLiteral("MIT"),
+         QObject::tr("Symbole, © Paweł Kuna")},
+        {QStringLiteral("Microsoft Fluent Emoji"), QStringLiteral("https://github.com/microsoft/fluentui-emoji"), QString(),
+         QStringLiteral("MIT"), QObject::tr("Grafiken, © Microsoft Corporation")},
+        // OpenMoji verlangt diese Nennung samt Lizenz
+        {QStringLiteral("OpenMoji"), QStringLiteral("https://openmoji.org"), QString(), QStringLiteral("CC BY-SA 4.0"),
+         QStringLiteral("the open-source emoji and icon project")},
+        {QStringLiteral("Simple Icons"), QStringLiteral("https://simpleicons.org"), simpleIcons, QStringLiteral("CC0"),
+         QObject::tr("Markenlogos; die Logos sind Marken ihrer Inhaber")},
+        {QStringLiteral("ONNX Runtime"), QStringLiteral("https://onnxruntime.ai"), QString(), QStringLiteral("MIT"),
+         QObject::tr("KI-Modelle")},
+        {QStringLiteral("Open Image Denoise"), QStringLiteral("https://www.openimagedenoise.org"), QString(), QStringLiteral("Apache-2.0"),
+         QObject::tr("Rauschminderung")},
+    };
+#ifdef Q_OS_WIN
+    rows.append({QStringLiteral("Ghostscript"), QStringLiteral("https://www.ghostscript.com"), QString(), QStringLiteral("AGPL-3.0"),
+                 QObject::tr("EPS- und PostScript-Import")});
+#endif
+    for (const Row& row : rows) {
+        cell(QStringLiteral("<a style=\"color:%1\" href=\"%2\">%3</a>").arg(linkColor, row.url, row.name.toHtmlEscaped()), r, 0);
+        cell(row.version.isEmpty() ? QStringLiteral("–") : row.version.toHtmlEscaped(), r, 1);
+        cell(row.license.toHtmlEscaped(), r, 2);
+        cell(row.use.toHtmlEscaped(), r, 3);
+        ++r;
+    }
+    grid->setColumnStretch(3, 1);
+    auto* note = new QLabel(QObject::tr("Die Lizenztexte liegen als LICENSE-*.txt im Programmordner."), credits);
+    grid->addWidget(note, r, 0, 1, 4);
     layout->addWidget(credits);
     // Perspektiven für Umsteiger: Markenhinweis
     auto* trademarks = new QLabel(perspective::trademarkNote(), &dialog);

@@ -1,4 +1,5 @@
 #include "BundledFonts.h"
+#include "StartupTrace.h"
 
 #include "FontMatch.h"
 
@@ -616,6 +617,7 @@ int runCommandLine(const QStringList& args)
 
 int loadForDocument(const QSet<QString>& wanted)
 {
+    startuptrace::Scope startupTrace("Mitgelieferte Schriften für Dokument laden");
     if (wanted.isEmpty() || !qobject_cast<QGuiApplication*>(QCoreApplication::instance())
         || QThread::currentThread() != QCoreApplication::instance()->thread())
         return 0;

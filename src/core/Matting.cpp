@@ -1,4 +1,5 @@
 #include "Matting.h"
+#include "StartupTrace.h"
 
 #include "AiDevice.h"
 #include "directml-source.h"
@@ -148,6 +149,7 @@ Runtime& runtime()
     if (tried)
         return r;
     tried = true;
+    startuptrace::Scope startupTrace("ONNX Runtime laden");
     QStringList candidates;
     if (const QString env = qEnvironmentVariable("VEK_ONNXRUNTIME"); !env.isEmpty())
         candidates << env;
@@ -419,6 +421,7 @@ void scanDevices(Runtime& r)
 
 void scanDevicesOnce(Runtime& r)
 {
+    startuptrace::Scope startupTrace("Grafikkarten für KI abfragen");
     if (!r.api || r.apiVersion < kApiVersionDevices || qEnvironmentVariableIsSet("VEK_NO_GPU"))
         return;
     const QList<aidevice::Provider> wanted = aidevice::platformProviders();

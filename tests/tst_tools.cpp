@@ -1,4 +1,5 @@
 #include "TemplateRefresh.h"
+#include "ResourcePacks.h"
 #include "CiDialogs.h"
 #include "CiEditor.h"
 #include "CiSupport.h"
@@ -30744,7 +30745,7 @@ private slots:
         // «Alle anzeigen ›»: die ganze Gruppe, zurück mit «‹ Layouts»
         QTest::mouseClick(reg->showAllButton(basiclayout::Group::Photos), Qt::LeftButton);
         QCOMPARE(reg->currentPage(), QStringLiteral("group:photos"));
-        QCOMPARE(int(reg->groupView()->items().size()), 15);
+        QCOMPARE(int(reg->groupView()->items().size()), 25);
         QCOMPARE(reg->property("helpTopic").toString(), QStringLiteral("simple-layouts-photos"));
         QTest::mouseClick(reg->backButton(), Qt::LeftButton);
         QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
@@ -30855,7 +30856,7 @@ private slots:
                         QVERIFY2(!t->overflows(), qPrintable(what + QStringLiteral(" Überlauf ") + t->name()));
                     }
                     if (o->name() == QStringLiteral("Farbfläche") && o->style().fill.representativeColor())
-                        QVERIFY(QList<Color>({look.colors.primary, look.colors.second, look.pale}).contains(*o->style().fill.representativeColor()));
+                        QVERIFY(QList<Color>({look.colors.primary, look.colors.second, look.pale, look.colors.dark, look.colors.light}).contains(*o->style().fill.representativeColor()));
                 }
                 QCOMPARE(texts, int(std::count_if(l.fields.begin(), l.fields.end(), [](const basiclayout::Field& f) { return f.isText(); })));
                 // Titel in der Titelschrift des Dokuments, fett
@@ -30868,10 +30869,17 @@ private slots:
             }
         }
         // Rückgängig: der Zustand vor dem letzten Layout
-        const int before = int(layoutPageObjects(ed).size());
-        QVERIFY(before > 0);
+        // (Namen statt Zahl: die letzten beiden Layouts haben gleich viele Objekte)
+        auto names = [&ed] {
+            QStringList out;
+            for (const DrawObject* o : layoutPageObjects(ed))
+                out << o->name();
+            return out;
+        };
+        const QStringList before = names();
+        QVERIFY(!before.isEmpty());
         ed.document().undo();
-        QVERIFY(int(layoutPageObjects(ed).size()) != before || layoutPageObjects(ed).isEmpty());
+        QVERIFY(names() != before || layoutPageObjects(ed).isEmpty());
         for (int i = 0; i < ed.documentCount(); ++i)
             ed.documentAt(i).setClean();
     }
@@ -33454,7 +33462,10 @@ private slots:
         }
         QVERIFY(read(QStringLiteral("tools/build-windows.ps1")).contains(QStringLiteral("graphics.pack")));
         QVERIFY(read(QStringLiteral("CMakeLists.txt")).contains(QStringLiteral("resources/graphics/graphics.pack")));
-        QVERIFY(read(QStringLiteral("src/app/Splash.cpp")).contains(QStringLiteral("OpenMoji</a> – the open-source emoji and icon project. License: CC BY-SA 4.0")));
+        // Über TANGENTA: OpenMoji verlangt die Nennung samt Lizenz (Liste mit Name, Lizenz und Beschreibung)
+        const QString splashCode = read(QStringLiteral("src/app/Splash.cpp"));
+        QVERIFY(splashCode.contains(QStringLiteral("\"OpenMoji\"")) && splashCode.contains(QStringLiteral("CC BY-SA 4.0"))
+                && splashCode.contains(QStringLiteral("the open-source emoji and icon project")));
 
         // Ohne Paket bzw. mit einer kaputten Datei
         PerspectiveScope scope;
@@ -38944,6 +38955,330 @@ private slots:
 #else
         QVERIFY(!matting::activateDirectMl(&why));
 #endif
+    }
+
+    // Über TANGENTA: die verlinkten Namen in den Lizenzzeilen müssen sichtbar sein (ROKA 17.12.2026: standen weiss auf
+    // weiss). Im hellen und im dunklen Schema: im Bild der Zeile «Grafiken» gibt es Bildpunkte in der Linkfarbe.
+    void aboutDialogLinksVisible()
+    {
+        for (const bool dark : {false, true}) {
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            const QColor link(theme::hex(theme::Ui::Blue));
+            int linkPixels = -1;
+            QTimer::singleShot(0, [&] {
+                QDialog* dialog = nullptr;
+                for (QWidget* w : QApplication::topLevelWidgets())
+                    if (w->objectName() == QLatin1String("aboutDialog") && w->isVisible())
+                        dialog = qobject_cast<QDialog*>(w);
+                if (!dialog)
+                    return;
+                if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+                    dialog->grab().save(dir + (dark ? QStringLiteral("/ueber-dunkel.png") : QStringLiteral("/ueber-hell.png")));
+                if (auto* credits = dialog->findChild<QWidget*>(QStringLiteral("aboutCredits"))) {
+                    const QImage img = credits->grab().toImage();
+                    linkPixels = 0;
+                    for (int y = 0; y < img.height(); ++y)
+                        for (int x = 0; x < img.width(); ++x) {
+                            const QColor c = img.pixelColor(x, y);
+                            if (qAbs(c.red() - link.red()) + qAbs(c.green() - link.green()) + qAbs(c.blue() - link.blue()) < 60)
+                                ++linkPixels;
+                        }
+                }
+                dialog->reject();
+            });
+            showAbout(nullptr);
+            QVERIFY2(linkPixels > 40, qPrintable(QStringLiteral("%1: %2 Bildpunkte in Linkfarbe").arg(dark ? "dunkel" : "hell").arg(linkPixels)));
+        }
+        theme::apply(theme::Scheme::System);
+    }
+    // Startmessung (ROKA 17.12.2026): «tangenta --startup-trace DATEI» startet ohne Bildschirm, schreibt jede Phase mit
+    // Beginn und Dauer und beendet sich, sobald das Hauptfenster steht und ruhig ist; grosszügige Zeitgrenze
+    void startupTraceOption()
+    {
+#ifdef Q_OS_WIN
+        const QString exe = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("tangenta.exe"));
+#else
+        const QString exe = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("tangenta"));
+#endif
+        if (!QFileInfo::exists(exe))
+            QSKIP("Das Programm tangenta liegt nicht im Bauordner");
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString trace = dir.filePath(QStringLiteral("start.txt"));
+        QProcess app;
+        app.start(exe, {QStringLiteral("--startup-trace"), trace});
+        QVERIFY(app.waitForStarted(30000));
+        QVERIFY2(app.waitForFinished(180000), "Startmessung endet nicht");
+        QCOMPARE(app.exitStatus(), QProcess::NormalExit);
+        QCOMPARE(app.exitCode(), 0);
+        QFile file(trace);
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        const QString text = QString::fromUtf8(file.readAll());
+        for (const char* phase : {"QApplication und Stil", "Übersetzungen", "Hauptfenster aufbauen", "Menüs und Leisten", "Hauptfenster sichtbar",
+                                  "Leerlauf", "Startverhalten (applyStartup)"})
+            QVERIFY2(text.contains(QString::fromUtf8(phase)), phase);
+        static const QRegularExpression shown(QStringLiteral("Hauptfenster sichtbar: (\\d+) ms"));
+        const QRegularExpressionMatch m = shown.match(text);
+        QVERIFY2(m.hasMatch(), qPrintable(text));
+        QVERIFY2(m.captured(1).toInt() < 20000, qPrintable(text));
+        // ohne Datei: Fehler, kein Fenster
+        QProcess bad;
+        bad.start(exe, {QStringLiteral("--startup-trace")});
+        QVERIFY(bad.waitForFinished(30000));
+        QCOMPARE(bad.exitCode(), 2);
+    }
+
+    // Daten ausserhalb der exe (lang/*.rcc, data/*.rcc im Bauordner): Tests lesen Hilfe, Übersetzungen und Symbole direkt
+    void initTestCase()
+    {
+        resourcepacks::ensureHelp();
+        QVERIFY(resourcepacks::ensure(QStringLiteral("data/elements.rcc")));
+        QVERIFY(QFile::exists(QStringLiteral(":/help/de/toc.json")));
+        QVERIFY(QFile::exists(QStringLiteral(":/i18n/tangenta_en.qm")));
+    }
+    // --- Layouts nach Anlass (ROKA 17.12.2026) ---------------------------------------------------------------------------
+private:
+    // Format, für das ein Layout nach Anlass gedacht ist (Prüfung und Kontaktbogen)
+    static QSizeF occasionFormat(const basiclayout::Layout& l)
+    {
+        const bool upright = l.fits & basiclayout::FitPortrait;
+        switch (l.group) {
+        case basiclayout::Group::BusinessCard: return upright ? QSizeF(55, 85) : QSizeF(85, 55);
+        case basiclayout::Group::Presentation: return QSizeF(338.67, 190.5);
+        case basiclayout::Group::Social: return upright ? QSizeF(108, 192) : QSizeF(200, 200);
+        case basiclayout::Group::Greeting: return QSizeF(105, 148);
+        case basiclayout::Group::Invitation: return upright ? QSizeF(148, 210) : QSizeF(210, 148);
+        default: return QSizeF(210, 297);
+        }
+    }
+    // Neu am 17.12.: alle Layouts nach Anlass und die neuen Raster
+    static bool newOn1712(const basiclayout::Layout& l)
+    {
+        static const QStringList grids{QStringLiteral("photos-3r"), QStringLiteral("photos-strip"), QStringLiteral("photos-frame6"),
+                                       QStringLiteral("photos-mosaic"), QStringLiteral("photos-6c"), QStringLiteral("photos-8"),
+                                       QStringLiteral("photos-9"), QStringLiteral("photos-9-full"), QStringLiteral("photos-12"),
+                                       QStringLiteral("photos-16")};
+        return l.format || grids.contains(l.id);
+    }
+
+private slots:
+    // Kategorien: Zahl je Kategorie, Namen, Formate; Register mit Zeile und «Alle anzeigen ›» je Kategorie, die Layouts für
+    // die Ausrichtung der Seite zuerst, Suche nach Anlass, Formathinweis im Tooltip
+    void simpleLayoutsOccasionCategories()
+    {
+        using basiclayout::Group;
+        const QList<std::pair<Group, int>> counts{{Group::Photos, 25},   {Group::PhotoText, 11},   {Group::Text, 7},       {Group::ColorBlock, 7},
+                                                  {Group::Flyer, 6},     {Group::Poster, 4},       {Group::Invitation, 5}, {Group::Greeting, 4},
+                                                  {Group::BusinessCard, 5}, {Group::Letter, 3},    {Group::Invoice, 3},    {Group::Menu, 4},
+                                                  {Group::Social, 5},    {Group::Presentation, 6}};
+        QCOMPARE(int(counts.size()), basiclayout::GroupCount);
+        int total = 0;
+        for (const auto& [g, n] : counts) {
+            QCOMPARE(int(basiclayout::inGroup(g).size()), n);
+            total += n;
+        }
+        QCOMPARE(int(basiclayout::all().size()), total);
+        const int added = int(std::count_if(basiclayout::all().begin(), basiclayout::all().end(), [](const basiclayout::Layout& l) { return newOn1712(l); }));
+        QCOMPARE(added, 55);
+        QSet<QString> ids, keys;
+        for (const basiclayout::Layout& l : basiclayout::all())
+            ids.insert(l.id);
+        QCOMPARE(int(ids.size()), total);
+        for (int g = 0; g < basiclayout::GroupCount; ++g) {
+            keys.insert(basiclayout::groupKey(Group(g)));
+            QVERIFY(!basiclayout::groupName(Group(g)).isEmpty());
+        }
+        QCOMPARE(int(keys.size()), basiclayout::GroupCount);
+        QCOMPARE(basiclayout::groupName(Group::Photos), QStringLiteral("Fotocollage und Raster"));
+        QCOMPARE(basiclayout::groupName(Group::Invoice), QStringLiteral("Rechnung und Offerte"));
+        // Formate: Visitenkarte quer, Folie quer, Raster überall; Zahlteil der QR-Rechnung nur auf A4 hoch
+        QVERIFY(basiclayout::suits(*basiclayout::find(QStringLiteral("bc-classic")), QSizeF(85, 55)));
+        QVERIFY(!basiclayout::suits(*basiclayout::find(QStringLiteral("bc-classic")), QSizeF(210, 297)));
+        QVERIFY(basiclayout::suits(*basiclayout::find(QStringLiteral("pres-title")), QSizeF(338.67, 190.5)));
+        for (const QSizeF size : {QSizeF(210, 297), QSizeF(297, 210), QSizeF(200, 200)})
+            QVERIFY(basiclayout::suits(*basiclayout::find(QStringLiteral("photos-9")), size));
+        QVERIFY(basiclayout::qrBillFits(QSizeF(210, 297)));
+        QVERIFY(!basiclayout::qrBillFits(QSizeF(297, 210)) && !basiclayout::qrBillFits(QSizeF(148, 210)) && !basiclayout::qrBillFits(QSizeF(200, 200)));
+        for (const basiclayout::Layout& l : basiclayout::all())
+            if (l.format)
+                QVERIFY2(basiclayout::suits(l, occasionFormat(l)), qPrintable(l.id));
+
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        window.createDocument(QSizeF(210, 297), 1);
+        Editor& ed = window.canvas()->editor();
+        QTest::mouseClick(bar->registerButton(QStringLiteral("layouts")), Qt::LeftButton);
+        auto* reg = qobject_cast<simple::LayoutsRegister*>(bar->registerWidget(QStringLiteral("layouts")));
+        QVERIFY(reg);
+        QTRY_VERIFY(reg->overviewView(Group::Presentation)->isVisible());
+        for (int g = 0; g < basiclayout::GroupCount; ++g) {
+            QVERIFY(reg->showAllButton(Group(g))->isVisible());
+            // Abschnittstitel in Grossbuchstaben
+            QCOMPARE(reg->findChild<QLabel*>(QStringLiteral("simpleLayoutGroup-") + basiclayout::groupKey(Group(g)))->text().toUpper(),
+                     basiclayout::groupName(Group(g)).toUpper());
+        }
+        // Hochformat: die hohe Visitenkarte zuerst; Querformat: die quer liegenden
+        QCOMPARE(reg->overviewView(Group::BusinessCard)->idAt(0), QStringLiteral("bc-portrait"));
+        window.createDocument(QSizeF(297, 210), 1);
+        QTRY_COMPARE(reg->overviewView(Group::BusinessCard)->idAt(0), QStringLiteral("bc-classic"));
+        QCOMPARE(reg->overviewView(Group::Photos)->idAt(0), QStringLiteral("photos-3l"));
+        // «Alle anzeigen ›» einer neuen Kategorie und zurück
+        QTest::mouseClick(reg->showAllButton(Group::Invoice), Qt::LeftButton);
+        QCOMPARE(reg->currentPage(), QStringLiteral("group:invoice"));
+        QCOMPARE(int(reg->groupView()->items().size()), 3);
+        QCOMPARE(reg->property("helpTopic").toString(), QStringLiteral("simple-layouts-occasions"));
+        QTest::mouseClick(reg->backButton(), Qt::LeftButton);
+        QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
+        // Suche nach Anlass
+        auto found = [reg] {
+            QStringList out;
+            for (simple::TileView* v : reg->resultViews())
+                for (int i = 0; i < v->items().size(); ++i)
+                    out << v->idAt(i);
+            return out;
+        };
+        reg->setSearchText(QStringLiteral("Visitenkarte"));
+        QVERIFY2(found().contains(QStringLiteral("bc-classic")) && found().contains(QStringLiteral("bc-portrait")), qPrintable(found().join(QLatin1Char(','))));
+        QCOMPARE(reg->resultGroups().first(), Group::BusinessCard);
+        reg->setSearchText(QStringLiteral("QR-Rechnung"));
+        QVERIFY2(found().contains(QStringLiteral("invoice-qr")), qPrintable(found().join(QLatin1Char(','))));
+        reg->setSearchText(QStringLiteral("Speisekarte"));
+        QVERIFY(found().contains(QStringLiteral("menu-classic")));
+        reg->setSearchText(QStringLiteral("Glueckwunschkarte"));
+        QVERIFY(found().contains(QStringLiteral("greet-photo")));
+        reg->setSearchText(QStringLiteral("Folie"));
+        QVERIFY(found().contains(QStringLiteral("pres-title")));
+        reg->setSearchText(QStringLiteral("9 Fotos"));
+        QVERIFY(found().contains(QStringLiteral("photos-9")) && !found().contains(QStringLiteral("photos-12")));
+        reg->setSearchText(QString());
+        QVERIFY(reg->tileToolTip(layoutIndex(QStringLiteral("bc-classic"))).contains(QStringLiteral("Visitenkarte 85 × 55 mm")));
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Jedes neue Layout auf seinem Format: ein Rückgängig-Schritt (Rückgängig leert die Seite), Fotorahmen für alle
+    // Fotofelder, Texte ohne Überlauf im Satzspiegel, alle als Mustertext markiert und von «Vor dem Druck prüfen» erkannt
+    void simpleLayoutsOccasionsInsert()
+    {
+        PerspectiveScope scope;
+        simple::setLayoutMode(simple::LayoutMode::Replace);
+        const auto ask = qScopeGuard([] { simple::setLayoutMode(simple::LayoutMode::Ask); });
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        for (const basiclayout::Layout& l : basiclayout::all()) {
+            if (!newOn1712(l))
+                continue;
+            const QSizeF size = occasionFormat(l);
+            const QString what = QStringLiteral("%1 %2×%3").arg(l.id).arg(size.width()).arg(size.height());
+            window.createDocument(size, 1);
+            const simple::LayoutPage page = simple::layoutPage(ed);
+            const QRectF margins = page.margins.adjusted(-0.01, -0.01, 0.01, 0.01);
+            const int undo = ed.document().undoCount();
+            QVERIFY2(bar->applyLayout(l.id), qPrintable(what));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            const QList<const DrawObject*> objects = layoutPageObjects(ed);
+            QCOMPARE(int(layoutFrames(objects).size()), basiclayout::photoCount(l));
+            int texts = 0;
+            for (const DrawObject* o : objects)
+                if (const auto* t = node_cast<TextObject>(o)) {
+                    ++texts;
+                    QVERIFY2(t->isUnchangedSample(), qPrintable(what + QLatin1Char(' ') + t->name()));
+                    QVERIFY2(!t->overflows(), qPrintable(what + QStringLiteral(" Überlauf ") + t->name()));
+                    QVERIFY2(margins.contains(t->transform().mapRect(t->frameRect())), qPrintable(what + QLatin1Char(' ') + t->name()));
+                }
+            QCOMPARE(texts, int(std::count_if(l.fields.begin(), l.fields.end(), [](const basiclayout::Field& f) { return f.isText(); })));
+            // «Vor dem Druck prüfen»: jeder Text des Layouts ist Mustertext
+            const QList<printcheck::Finding> findings = printcheck::run(*window.canvas(), printcheck::settingsFor({0}));
+            QCOMPARE(int(std::count_if(findings.begin(), findings.end(), [](const printcheck::Finding& f) { return f.kind == printcheck::Kind::SampleText; })),
+                     texts);
+            // Rückgängig: die Seite ist wieder leer
+            ed.document().undo();
+            QVERIFY2(layoutPageObjects(ed).isEmpty(), qPrintable(what));
+        }
+        // Rechnung mit QR-Rechnung auf A4 hoch: Zahlteil unten (210 × 105 mm), alles andere darüber, Adresse rechts im
+        // Fenster (118 mm von links, SN 010130)
+        window.createDocument(QSizeF(210, 297), 1);
+        QVERIFY(bar->applyLayout(QStringLiteral("invoice-qr")));
+        const QrBillObject* bill = nullptr;
+        for (const DrawObject* o : layoutPageObjects(ed)) {
+            if (const auto* b = node_cast<QrBillObject>(o)) {
+                bill = b;
+                continue;
+            }
+            QVERIFY2(o->boundingRect().bottom() < 192.0, qPrintable(o->name()));
+            if (o->name() == QStringLiteral("Empfänger")) {
+                const QRectF r = o->transform().mapRect(static_cast<const TextObject*>(o)->frameRect());
+                QVERIFY2(std::abs(r.left() - 118.0) < 0.01 && std::abs(r.top() - 48.0) < 0.01, qPrintable(QStringLiteral("%1,%2").arg(r.left()).arg(r.top())));
+            }
+        }
+        QVERIFY(bill);
+        QVERIFY(std::abs(bill->transform().map(QPointF(0, 0)).x()) < 0.01 && std::abs(bill->transform().map(QPointF(0, 0)).y() - 192.0) < 0.01);
+        // Querformat: kein Platz für den Zahlteil
+        window.createDocument(QSizeF(297, 210), 1);
+        QVERIFY(bar->applyLayout(QStringLiteral("invoice-qr")));
+        for (const DrawObject* o : layoutPageObjects(ed))
+            QVERIFY(!node_cast<QrBillObject>(o));
+        // Brief: Adresse im Fenster, darunter Ort und Datum
+        window.createDocument(QSizeF(210, 297), 1);
+        QVERIFY(bar->applyLayout(QStringLiteral("letter-classic")));
+        bool address = false;
+        for (const DrawObject* o : layoutPageObjects(ed))
+            if (const auto* t = node_cast<TextObject>(o); t && t->name() == QStringLiteral("Empfänger")) {
+                const QRectF r = t->transform().mapRect(t->frameRect());
+                QVERIFY(std::abs(r.left() - 118.0) < 0.01 && std::abs(r.top() - 50.0) < 0.01 && r.width() >= 75.0);
+                QVERIFY(t->plainText().contains(QStringLiteral("PLZ Ort")));
+                address = true;
+            }
+        QVERIFY(address);
+
+        // Kontaktbogen zur Sichtkontrolle: echte Seiten (hell) und Vorschaubilder (dunkel), jedes Layout auf seinem Format
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QList<const basiclayout::Layout*> list;
+            for (const basiclayout::Layout& l : basiclayout::all())
+                if (newOn1712(l))
+                    list << &l;
+            const int cell = 190, label = 16, cols = 8, rows = int((list.size() + cols - 1) / cols);
+            QImage pages(cols * cell, rows * (cell + label), QImage::Format_ARGB32_Premultiplied);
+            QImage thumbs(pages.size(), QImage::Format_ARGB32_Premultiplied);
+            pages.fill(QColor(232, 232, 232));
+            thumbs.fill(QColor(38, 38, 40));
+            for (int i = 0; i < list.size(); ++i) {
+                const basiclayout::Layout& l = *list.at(i);
+                const QSizeF size = occasionFormat(l);
+                window.createDocument(size, 1);
+                QVERIFY(bar->applyLayout(l.id));
+                const double scale = std::min((cell - 14.0) / size.width(), (cell - 14.0) / size.height());
+                const QPointF at((i % cols) * cell + (cell - size.width() * scale) / 2.0, (i / cols) * (cell + label) + (cell - size.height() * scale) / 2.0);
+                {
+                    QPainter p(&pages);
+                    p.setRenderHint(QPainter::Antialiasing);
+                    p.translate(at);
+                    p.fillRect(QRectF(0, 0, size.width() * scale, size.height() * scale), Qt::white);
+                    p.setClipRect(QRectF(0, 0, size.width() * scale, size.height() * scale));
+                    window.canvas()->renderPage(p, 0, scale, QPointF(0, 0), false);
+                    p.setClipping(false);
+                    p.resetTransform();
+                    p.setPen(Qt::black);
+                    p.drawText(QRectF((i % cols) * cell, (i / cols) * (cell + label) + cell - 4, cell, label), Qt::AlignCenter, l.id);
+                }
+                {
+                    const QSize px(int(size.width() * scale) + 2, int(size.height() * scale) + 2);
+                    const QImage t = simple::layoutThumbnail(l, simple::layoutPage(ed), simple::layoutLook(ed), px);
+                    QPainter p(&thumbs);
+                    p.drawImage(at - QPointF(1, 1), t);
+                    p.setPen(QColor(220, 220, 220));
+                    p.drawText(QRectF((i % cols) * cell, (i / cols) * (cell + label) + cell - 4, cell, label), Qt::AlignCenter, l.id);
+                }
+            }
+            pages.save(dir + QStringLiteral("/layouts-anlass-seiten-hell.png"));
+            thumbs.save(dir + QStringLiteral("/layouts-anlass-vorschau-dunkel.png"));
+        }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
     }
 };
 

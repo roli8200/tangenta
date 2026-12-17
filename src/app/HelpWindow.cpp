@@ -1,4 +1,6 @@
 #include "HelpWindow.h"
+#include "ResourcePacks.h"
+#include "StartupTrace.h"
 
 #include "Language.h"
 #include "Theme.h"
@@ -66,6 +68,7 @@ public:
 
 QString HelpWindow::helpLanguage(const QString& uiLanguage)
 {
+    resourcepacks::ensureHelp(); // Hilfe je Sprache als Datei neben dem Programm (lang/*.rcc), erst wenn sie gebraucht wird
     const QString lang = uiLanguage.left(2);
     if (!lang.isEmpty() && QFile::exists(QStringLiteral(":/help/%1/toc.json").arg(lang)))
         return lang;
@@ -182,6 +185,7 @@ HelpWindow::HelpWindow(QWidget* parent) : QWidget(parent, Qt::Window)
 
 void HelpWindow::loadContents()
 {
+    startuptrace::Scope startupTrace("Hilfe: Inhalt laden");
     QFile f(m_base + QStringLiteral("toc.json"));
     if (!f.open(QIODevice::ReadOnly))
         return;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include <QPixmap>
-#include <QSplashScreen>
+#include <QWidget>
 
 class QWidget;
 
@@ -15,10 +15,21 @@ QPixmap render(qreal devicePixelRatio, const QString& status = {});
 } // namespace splash
 
 // Startbild während des Programmstarts; setStatus zeichnet die Statuszeile neu
-class SplashScreen : public QSplashScreen {
+// Eigenes Fenster statt QSplashScreen: dessen show() wartete in der Startmessung jedes Mal rund 1 s (ROKA 17.12.2026)
+class SplashScreen : public QWidget {
 public:
     SplashScreen();
     void setStatus(const QString& status);
+    // Startbild schliessen, sobald das Hauptfenster steht (wie QSplashScreen::finish, ohne Warten)
+    void finish(QWidget* mainWindow);
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
+
+private:
+    void setPixmap(const QPixmap& pixmap);
+    QPixmap m_pixmap;
 };
 
 // Hilfe > Über TANGENTA: das Startbild mit Version, Qt, Lizenz und Verweisen

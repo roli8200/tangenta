@@ -1,6 +1,8 @@
 // «Einfach» › Elemente › Symbole: Tabler Icons (MIT-Lizenz, github.com/tabler/tabler-icons) aus einer Textdatei
 // (tools/tabler-icons.py) und eigene Stichwörter in sieben Sprachen (resources/elements/icon-keywords.txt)
 #include "SimpleElements.h"
+#include "ResourcePacks.h"
+#include "StartupTrace.h"
 
 #include "CurveObject.h"
 #include "GroupObject.h"
@@ -47,7 +49,9 @@ int uiColumn()
 
 Library load()
 {
+    startuptrace::Scope startupTrace("Tabler-Symbole laden");
     Library lib;
+    resourcepacks::ensure(QStringLiteral("data/elements.rcc")); // erst beim Öffnen des Registers
     QFile data(QStringLiteral(":/elements/tabler-icons.tsv"));
     if (data.open(QIODevice::ReadOnly)) {
         const QByteArray all = data.readAll();

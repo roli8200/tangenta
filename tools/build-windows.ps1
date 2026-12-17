@@ -56,6 +56,14 @@ if ($LASTEXITCODE -ne 0) { throw 'windeployqt fehlgeschlagen' }
 foreach ($dll in 'libgcc_s_seh-1.dll', 'libstdc++-6.dll', 'libwinpthread-1.dll', 'libgomp-1.dll') {
     Copy-Item (Join-Path $mingwBin $dll) $target -Force
 }
+# Sprachpakete (lang\<sprache>.rcc: Übersetzung und Hilfe je Sprache, lang\help-images.rcc) und Daten für «Einfach»
+# (data\*.rcc): Qt-Binärressourcen aus dem Bauordner, die TANGENTA erst bei Bedarf anmeldet (src\core\ResourcePacks.h).
+# Je Sprache eine Datei: Setup und MSI können Sprachen später als Komponenten anbieten.
+foreach ($pack in 'lang', 'data') {
+    $packTarget = Join-Path $target $pack
+    if (Test-Path $packTarget) { Remove-Item -Recurse -Force $packTarget }
+    Copy-Item (Join-Path $build $pack) $packTarget -Recurse -Force
+}
 # Wörterbücher der Rechtschreibprüfung
 $dictTarget = Join-Path $target 'dictionaries'
 New-Item -ItemType Directory -Force $dictTarget | Out-Null

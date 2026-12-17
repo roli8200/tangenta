@@ -45,8 +45,11 @@ env:
   # gpu (Vorgabe) oder cpu; bei Tags und Pushes aus der Variable TANGENTA_AI. Beide ohne DirectML.dll (Microsoft, nicht
   # quelloffen, ROKA 16.12.2026): Setup, MSI (DIRECTML=1) und Programm laden sie bei Bedarf von nuget.org
   TANGENTA_AI: ${{ inputs.ai || vars.TANGENTA_AI || 'gpu' }}
-  # Signieren: nur mit SIGNPATH_ENABLED = true; Tags mit der Freigabe-Richtlinie, sonst Testzertifikat
-  SIGN: ${{ vars.SIGNPATH_ENABLED == 'true' }}
+  # Signieren (ROKA 17.12.2026): SSL.com eSigner mit dem Zertifikat auf Roland Käser, wenn die Repository-Variable
+  # SSLCOM_ENABLED = true ist (Secrets ES_USERNAME, ES_PASSWORD, ES_CREDENTIAL_ID, ES_TOTP_SECRET); sonst SignPath mit
+  # SIGNPATH_ENABLED = true (Tags mit der Freigabe-Richtlinie, sonst Testzertifikat); sonst unsigniert
+  SIGNER: ${{ vars.SSLCOM_ENABLED == 'true' && 'sslcom' || (vars.SIGNPATH_ENABLED == 'true' && 'signpath' || 'none') }}
+  SIGN: ${{ vars.SSLCOM_ENABLED == 'true' || vars.SIGNPATH_ENABLED == 'true' }}
   RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
   SIGNPATH_POLICY: ${{ startsWith(github.ref, 'refs/tags/v') && (vars.SIGNPATH_RELEASE_POLICY || 'release-signing') || (vars.SIGNPATH_TEST_POLICY || 'test-signing') }}
 
@@ -167,7 +170,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Programmdateien nicht bereitgestellt' }
 
       - name: Hochladen (unsignierte Programmdateien)
-        if: env.SIGN == 'true'
+        if: env.SIGNER == 'signpath'
         id: upload-binaries
         uses: actions/upload-artifact@v4
         with:
@@ -177,7 +180,7 @@ jobs:
           retention-days: 3
 
       - name: Signieren (SignPath, Programmdateien)
-        if: env.SIGN == 'true'
+        if: env.SIGNER == 'signpath'
         uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -192,6 +195,24 @@ jobs:
           output-artifact-directory: build/signed-binaries
           parameters: |
             version: "${{ steps.version.outputs.version }}"
+
+      - name: Ordner für signierte Dateien (SSL.com)
+        if: env.SIGNER == 'sslcom'
+        run: New-Item -ItemType Directory -Force build\signed-binaries, build\signed-packages | Out-Null
+
+      - name: Signieren (SSL.com eSigner, Programmdateien)
+        if: env.SIGNER == 'sslcom'
+        uses: sslcom/esigner-codesign@v1.3.2
+        with:
+          command: batch_sign
+          username: ${{ secrets.ES_USERNAME }}
+          password: ${{ secrets.ES_PASSWORD }}
+          credential_id: ${{ secrets.ES_CREDENTIAL_ID }}
+          totp_secret: ${{ secrets.ES_TOTP_SECRET }}
+          dir_path: ${{ github.workspace }}/build/packages/unsigned-binaries
+          output_path: ${{ github.workspace }}/build/signed-binaries
+          malware_block: false
+          environment_name: ${{ vars.SSLCOM_ENVIRONMENT || 'PROD' }}
 
       # --- Pakete: MSI, Setup, Offline-Setup (mit den signierten Programmdateien, falls signiert) -------------
       - name: Pakete bauen
@@ -223,7 +244,7 @@ jobs:
           }
 
       - name: Hochladen (unsignierte Pakete)
-        if: env.SIGN == 'true'
+        if: env.SIGNER == 'signpath'
         id: upload-packages
         uses: actions/upload-artifact@v4
         with:
@@ -234,7 +255,7 @@ jobs:
           compression-level: 0 # MSI und Setups sind schon gepackt
 
       - name: Signieren (SignPath, MSI und Setups)
-        if: env.SIGN == 'true'
+        if: env.SIGNER == 'signpath'
         uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -249,6 +270,20 @@ jobs:
           output-artifact-directory: build/signed-packages
           parameters: |
             version: "${{ steps.version.outputs.version }}"
+
+      - name: Signieren (SSL.com eSigner, MSI und Setups)
+        if: env.SIGNER == 'sslcom'
+        uses: sslcom/esigner-codesign@v1.3.2
+        with:
+          command: batch_sign
+          username: ${{ secrets.ES_USERNAME }}
+          password: ${{ secrets.ES_PASSWORD }}
+          credential_id: ${{ secrets.ES_CREDENTIAL_ID }}
+          totp_secret: ${{ secrets.ES_TOTP_SECRET }}
+          dir_path: ${{ github.workspace }}/build/unsigned-packages
+          output_path: ${{ github.workspace }}/build/signed-packages
+          malware_block: false
+          environment_name: ${{ vars.SSLCOM_ENVIRONMENT || 'PROD' }}
 
       - name: Signierte Pakete übernehmen und prüfen
         if: env.SIGN == 'true'

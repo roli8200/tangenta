@@ -3,6 +3,7 @@
 // Seitenstreifen, «Herunterladen» nach Zweck und «Grösse ändern …» (Etappe B2). Der Konstruktor des Hauptfensters ruft
 // nur createSimpleSidebar() und setupSimpleBars().
 #include "MainWindow.h"
+#include "StartupTrace.h"
 
 #include "Busy.h"
 #include "Canvas.h"
@@ -64,7 +65,10 @@ void MainWindow::createSimpleSidebar()
 
     m_simpleSidebar = new SimpleSidebar(this, m_editor, *m_canvas, std::move(hooks));
     // Register KI: die einfachen Bild- und KI-Werkzeuge (Etappe B4)
-    m_simpleSidebar->setRegisterWidget(QStringLiteral("ki"), new SimpleKiPanel(*simpleImageTools()));
+    {
+        startuptrace::Scope trace("Register ki: Bild- und KI-Werkzeuge");
+        m_simpleSidebar->setRegisterWidget(QStringLiteral("ki"), new SimpleKiPanel(*simpleImageTools()));
+    }
     addDockWidget(Qt::LeftDockWidgetArea, m_simpleSidebar);
     m_simpleSidebar->hide(); // «Fortgeschritten» wie bisher; in «Einfach» zeigt die Perspektive sie
 }

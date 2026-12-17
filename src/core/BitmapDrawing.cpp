@@ -1,4 +1,5 @@
 #include "BitmapArt.h"
+#include "ResourcePacks.h"
 #include "Busy.h"
 #include "Matting.h"
 #include "SceneSight.h"
@@ -1173,6 +1174,7 @@ Field drawnLines(const std::vector<StructureLine>& lines, int w, int h, double w
 // allein machte es grau). value: 1 = Papier; gain = Stärke.
 void textureFromDrawing(Field& value, const QString& styleResource, double gain, double u)
 {
+    resourcepacks::ensure(QStringLiteral("data/styles.rcc")); // Stilvorlagen liegen als Datei neben dem Programm
     if (gain <= 0.01 || !matting::styleTransferReady())
         return;
     const int w = value.w, h = value.h;
@@ -2223,7 +2225,10 @@ QImage impressionismStrokes(const QImage& in, const ImpressionismSettings& st, q
         // es mit der Malstruktur von Monets Bild (Pinselspuren, Leinwand, Übergänge)
         const float texture = float(std::clamp(st.paintTexture / 100.0, 0.0, 1.0));
         if (texture > 0.01f && matting::styleTransferReady()) {
-            static const QImage monet(QStringLiteral(":/styles/monet-impression-soleil-levant.jpg"));
+            static const QImage monet = [] {
+                resourcepacks::ensure(QStringLiteral("data/styles.rcc"));
+                return QImage(QStringLiteral(":/styles/monet-impression-soleil-levant.jpg"));
+            }();
             busy::report(0.96);
             const QImage styled = matting::styleTransfer(painted, monet, 0.75, std::min(1280, std::max(painted.width(), painted.height())));
             if (!styled.isNull()) {

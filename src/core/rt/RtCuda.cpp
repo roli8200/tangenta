@@ -3,6 +3,7 @@
 // mit NVRTC von tools/build-rt-kernels.py). So braucht der Bau weder CUDA noch MSVC.
 
 #include "RtDevice.h"
+#include "ResourcePacks.h"
 #include "RtLayout.h"
 
 #include <QCoreApplication>
@@ -131,6 +132,7 @@ public:
             m_ctx = nullptr;
             return false;
         }
+        resourcepacks::ensure(QStringLiteral("data/rt.rcc")); // Rechenkern als Datei neben dem Programm
         QFile f(QStringLiteral(":/rt/raytrace.ptx"));
         if (!f.open(QIODevice::ReadOnly)) {
             *error = QCoreApplication::translate("vek::rt", "PTX fehlt");

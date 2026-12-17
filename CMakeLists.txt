@@ -255,6 +255,8 @@ add_library(vekcore STATIC
     src/core/FontPrograms.cpp
     src/core/FontMatch.cpp
     src/core/BundledFonts.cpp
+    src/core/StartupTrace.cpp
+    src/core/ResourcePacks.cpp
     src/core/BundledFontIndex.cpp
     src/core/Imposition.cpp
     src/core/DocumentIO.cpp
@@ -304,11 +306,51 @@ qt_add_resources(vekcore "hyphenation" PREFIX "/hyphenation" BASE resources/hyph
 qt_add_resources(vekcore "fonts" PREFIX "/fonts" BASE resources/fonts FILES resources/fonts/googlefonts.tsv)
 # Empfohlene Schriftfamilien: eine Liste für Setup, MSI (FONTS=Recommended) und Schriftendialog
 qt_add_resources(vekcore "fontsrecommended" PREFIX "/fonts" BASE packaging/fonts FILES packaging/fonts/fonts-recommended.json)
-# Stilvorlagen für den Stiltransfer (gemeinfrei): Monet, «Impression, soleil levant» (1872)
-qt_add_resources(vekcore "styles" PREFIX "/styles" BASE resources/styles FILES resources/styles/monet-impression-soleil-levant.jpg
+# Daten ausserhalb der exe (src/core/ResourcePacks.h): Qt-Binärressourcen im Bauordner (lang/, data/), angemeldet erst
+# bei Bedarf, mit denselben Pfaden «:/…» wie eingebettet. vek_qrc_group hängt einen Block an die Liste <var> an.
+function(vek_qrc_group var prefix base)
+    set(body "${${var}}  <qresource prefix=\"${prefix}\">
+")
+    foreach(f ${ARGN})
+        if(NOT IS_ABSOLUTE "${f}")
+            set(f "${CMAKE_CURRENT_SOURCE_DIR}/${f}")
+        endif()
+        file(RELATIVE_PATH alias "${base}" "${f}")
+        string(APPEND body "    <file alias=\"${alias}\">${f}</file>
+")
+    endforeach()
+    string(APPEND body "  </qresource>
+")
+    set(${var} "${body}" PARENT_SCOPE)
+endfunction()
+set(VEK_RESOURCE_PACK_TARGETS "" CACHE INTERNAL "")
+function(vek_binary_resource name output body)
+    set(qrc "${CMAKE_CURRENT_BINARY_DIR}/rcc-packs/${name}.qrc")
+    file(CONFIGURE OUTPUT "${qrc}" CONTENT "<RCC>
+${body}</RCC>
+" @ONLY)
+    get_filename_component(dir "${CMAKE_BINARY_DIR}/${output}" DIRECTORY)
+    add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/${output}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${dir}"
+        COMMAND Qt6::rcc --binary -o "${CMAKE_BINARY_DIR}/${output}" "${qrc}"
+        DEPENDS "${qrc}" ${ARGN} VERBATIM)
+    add_custom_target(vekpack_${name} ALL DEPENDS "${CMAKE_BINARY_DIR}/${output}")
+    set(VEK_RESOURCE_PACK_TARGETS ${VEK_RESOURCE_PACK_TARGETS} vekpack_${name} CACHE INTERNAL "")
+endfunction()
+# Stilvorlagen für den Stiltransfer (gemeinfrei): Monet, «Impression, soleil levant» (1872); data/styles.rcc
+set(VEK_STYLE_FILES resources/styles/monet-impression-soleil-levant.jpg
     resources/styles/shishkin-waldlichtung-bleistift.jpg resources/styles/seurat-zwei-maenner-feld-conte.jpg)
+set(VEK_PACK "")
+vek_qrc_group(VEK_PACK /styles ${CMAKE_CURRENT_SOURCE_DIR}/resources/styles ${VEK_STYLE_FILES})
+vek_binary_resource(styles data/styles.rcc "${VEK_PACK}" ${VEK_STYLE_FILES})
+add_dependencies(vekcore vekpack_styles)
 # Raytracer-Kern für die GPU (tools/build-rt-kernels.py): Compute-Shader für Qt RHI und CUDA-PTX
-qt_add_resources(vekcore "rt" PREFIX "/rt" BASE resources/rt FILES resources/rt/raytrace.qsb resources/rt/raytrace.ptx)
+# als Datei data/rt.rcc, angemeldet erst beim ersten Rechnen auf der Grafikkarte
+set(VEK_RT_FILES resources/rt/raytrace.qsb resources/rt/raytrace.ptx)
+set(VEK_PACK "")
+vek_qrc_group(VEK_PACK /rt ${CMAKE_CURRENT_SOURCE_DIR}/resources/rt ${VEK_RT_FILES})
+vek_binary_resource(rt data/rt.rcc "${VEK_PACK}" ${VEK_RT_FILES})
+add_dependencies(vekcore vekpack_rt)
 # Voreinstellungen für den CDR-Export (tools/cdr-template.py)
 qt_add_resources(vekcore "cdr" PREFIX "/cdr" BASE resources/cdr FILES resources/cdr/x3-template.riff
     resources/cdr/x6-template.riff)
@@ -548,21 +590,47 @@ if(VEK_BUILD_APP)
     # Programmzeichen (tools/make-logo.py): SVG plus eigene Schnitte für kleine Grössen
     # Übersetzungen der Oberfläche (Quelltexte deutsch); .ts nachführen mit
     # cmake --build <build> --target update_translations, die .qm landen als :/i18n/tangenta_<sprache>.qm
+    # (nicht in der exe: je Sprache lang/<sprache>.rcc mit Übersetzung und Hilfe, unten)
+    set(VEK_QM_FILES "")
     if(Qt6LinguistTools_FOUND)
     qt_add_translations(TARGETS vekapp
         SOURCE_TARGETS vekcore vekapp
         TS_FILES translations/tangenta_en.ts translations/tangenta_fr.ts translations/tangenta_it.ts
                  translations/tangenta_es.ts translations/tangenta_pt.ts translations/tangenta_zh.ts
-        RESOURCE_PREFIX /i18n
+        QM_FILES_OUTPUT_VARIABLE VEK_QM_FILES
         LUPDATE_OPTIONS -source-language de -locations none -no-obsolete)
     endif()
-    # Benutzerhilfe (tools/build-help.py aus docs/help)
-    file(GLOB_RECURSE VEK_HELP RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} resources/help/*.html resources/help/*.json resources/help/img/*)
-    qt_add_resources(vekapp "help" PREFIX "/help" BASE resources/help FILES ${VEK_HELP})
+    # Benutzerhilfe (tools/build-help.py aus docs/help): je Sprache im Sprachpaket, die Bilder in lang/help-images.rcc;
+    # auch Deutsch als Datei (Rückfall der Hilfe), nur die Oberfläche ist deutsch ohne Datei
+    foreach(lang de en fr it es pt zh)
+        file(GLOB VEK_HELP_LANG ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/${lang}/*.html ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/${lang}/*.json)
+        set(VEK_PACK "")
+        set(VEK_PACK_DEPENDS ${VEK_HELP_LANG})
+        vek_qrc_group(VEK_PACK /help/${lang} ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/${lang} ${VEK_HELP_LANG})
+        foreach(qm ${VEK_QM_FILES})
+            get_filename_component(qmName "${qm}" NAME)
+            if(qmName STREQUAL "tangenta_${lang}.qm")
+                get_filename_component(qmDir "${qm}" DIRECTORY)
+                vek_qrc_group(VEK_PACK /i18n ${qmDir} ${qm})
+                list(APPEND VEK_PACK_DEPENDS ${qm})
+            endif()
+        endforeach()
+        vek_binary_resource(lang_${lang} lang/${lang}.rcc "${VEK_PACK}" ${VEK_PACK_DEPENDS})
+        add_dependencies(vekapp vekpack_lang_${lang})
+    endforeach()
+    file(GLOB VEK_HELP_IMAGES ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/img/*)
+    set(VEK_PACK "")
+    vek_qrc_group(VEK_PACK /help/img ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/img ${VEK_HELP_IMAGES})
+    vek_binary_resource(help_images lang/help-images.rcc "${VEK_PACK}" ${VEK_HELP_IMAGES})
+    add_dependencies(vekapp vekpack_help_images)
     qt_add_resources(vekapp "dxf" PREFIX "/dxf" BASE resources/dxf FILES resources/dxf/acad2004.dxf)
     # «Einfach» › Elemente › Symbole: Tabler Icons (MIT, tools/tabler-icons.py) und eigene Stichwörter, stark komprimiert
-    qt_add_resources(vekapp "elements" PREFIX "/elements" BASE resources/elements OPTIONS -compress 9 -threshold 0 FILES
-        resources/elements/tabler-icons.tsv resources/elements/icon-keywords.txt resources/elements/graphics-keywords.txt)
+    # Als Datei data/elements.rcc, angemeldet erst beim Öffnen von Elemente › Symbole bzw. Grafiken
+    set(VEK_ELEMENT_FILES resources/elements/tabler-icons.tsv resources/elements/icon-keywords.txt resources/elements/graphics-keywords.txt)
+    set(VEK_PACK "")
+    vek_qrc_group(VEK_PACK /elements ${CMAKE_CURRENT_SOURCE_DIR}/resources/elements ${VEK_ELEMENT_FILES})
+    vek_binary_resource(elements data/elements.rcc "${VEK_PACK}" ${VEK_ELEMENT_FILES})
+    add_dependencies(vekapp vekpack_elements)
     # Nur diese Datei kennt den Quellordner des Grafikpakets (keine neue Definition für alle Ziele)
     set_source_files_properties(src/app/SimpleGraphics.cpp PROPERTIES COMPILE_DEFINITIONS VEK_GRAPHICS_SOURCE="${VEK_GRAPHICS_SOURCE}")
     qt_add_resources(vekapp "claude-skill" PREFIX "/claude-skill" BASE resources/claude-skill FILES resources/claude-skill/SKILL.md)
@@ -612,6 +680,10 @@ if(VEK_BUILD_APP)
     endif()
     qt_add_executable(tangenta src/app/main.cpp ${TANGENTA_RC})
     target_link_libraries(tangenta PRIVATE vekapp)
+    # Ausgelieferte exe ohne Symboltabelle (rund 6 MB kleiner); Fehlersuche mit RelWithDebInfo
+    if(MINGW OR (UNIX AND NOT APPLE))
+        target_link_options(tangenta PRIVATE $<$<CONFIG:Release,MinSizeRel>:-s>)
+    endif()
     target_compile_definitions(tangenta PRIVATE VEK_VERSION="${PROJECT_VERSION}")
     set_target_properties(tangenta PROPERTIES WIN32_EXECUTABLE ON)
 
@@ -634,7 +706,10 @@ if(VEK_BUILD_APP)
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_GRAPHICS_SOURCE}
                     $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/graphics
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${VEK_MOCKUPS_SOURCE}
-                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/mockups)
+                    $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/mockups
+            # Sprachpakete und Daten ausserhalb des Programms (src/core/ResourcePacks.h)
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_BINARY_DIR}/lang $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/lang
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_BINARY_DIR}/data $<TARGET_BUNDLE_CONTENT_DIR:tangenta>/Resources/data)
     endif()
 
     if(UNIX AND NOT APPLE)
@@ -648,6 +723,9 @@ if(VEK_BUILD_APP)
         install(DIRECTORY resources/materials3d/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/materials3d)
         install(FILES resources/graphics/graphics.pack DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/graphics)
         install(FILES resources/mockups/mockups.tgm DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/mockups)
+        # Sprachpakete (lang/<sprache>.rcc) und Daten (data/*.rcc) aus dem Bauordner
+        install(DIRECTORY ${CMAKE_BINARY_DIR}/lang/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/lang)
+        install(DIRECTORY ${CMAKE_BINARY_DIR}/data/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tangenta/data)
         install(FILES resources/brand/tangenta.svg
                 DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
         foreach(size 16 24 32 48 64 128 256 512)
@@ -732,6 +810,8 @@ if(VEK_BUILD_TESTS)
     if(VEK_BUILD_APP)
         qt_add_executable(tst_tools tests/tst_tools.cpp tests/thumbs_probe.cpp)
         target_link_libraries(tst_tools PRIVATE vekapp Qt6::Test)
+        # Startmessung: der Test startet das Programm mit --startup-trace aus dem Bauordner
+        add_dependencies(tst_tools tangenta)
         if(WIN32)
             # Explorer-Vorschau: Test lädt die DLL aus dem Bauordner
             add_dependencies(tst_tools tangenta-thumbs)
