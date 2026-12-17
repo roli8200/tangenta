@@ -1,6 +1,7 @@
 // Stil des ganzen Dokuments in «Einfach» (ROKA 16.12.2026, Teil B, Punkt 3): Farbrollen, Paletten, Schriftpaare, «Farbe
 // überall ändern», «Farben aus Fotos». Die Oberfläche steht in SimpleStylesPane.cpp.
 #include "SimpleStyles.h"
+#include "ElementData.h"
 
 #include "BundledFonts.h"
 #include "ChartObject.h"
@@ -627,57 +628,37 @@ Color mapTint(const Color& c, const Color& from, const Color& to)
 
 // --- Paletten ----------------------------------------------------------------------------------------------------------
 
+// Paletten und Schriftpaare aus den Daten (ROKA 17.12.2026: data/elements-palettes.rcc, tools/element-export)
+const QJsonObject& paletteData()
+{
+    static QJsonObject data;
+    static int generation = -1;
+    if (generation != elementdata::generation()) {
+        data = elementdata::readJson(QStringLiteral("palettes"), QStringLiteral("index.json"));
+        generation = elementdata::generation();
+    }
+    return data;
+}
+
 const QList<Palette>& palettes()
 {
     static QList<Palette> list;
     static QString language;
-    const QString now = SimpleSidebar::tr("Hauptfarbe"); // Sprache der Oberfläche gewechselt: Namen neu
+    const QString now = SimpleSidebar::tr("Hauptfarbe") + QString::number(elementdata::generation()); // Sprache gewechselt: Namen neu
     if (!list.isEmpty() && language == now)
         return list;
     language = now;
     list.clear();
-    auto add = [](const char* id, const QString& name, const char* main, const char* second, const char* accent, const char* bg, const char* text) {
+    for (const QJsonValue v : paletteData().value(QLatin1String("palettes")).toArray()) {
+        const QJsonObject o = v.toObject();
         Palette p;
-        p.id = QString::fromLatin1(id);
-        p.name = name;
-        const char* colors[] = {main, second, accent, bg, text};
+        p.id = o.value(QLatin1String("id")).toString();
+        p.name = elementdata::text(o.value(QLatin1String("name")));
+        const QJsonArray colors = o.value(QLatin1String("colors")).toArray();
         for (int i = 0; i < RoleCount; ++i)
-            p.colors[std::size_t(i)] = Color::fromHex(QString::fromLatin1(colors[i])).value_or(Color(0, 0, 0));
+            p.colors[std::size_t(i)] = Color::fromHex(colors.at(i).toString()).value_or(Color(0, 0, 0));
         list << p;
-    };
-    // Eigene Zusammenstellungen: Haupt, Zweit, Akzent, Hintergrund, Text
-    add("bergsee", SimpleSidebar::tr("Bergsee"), "#1f6f8b", "#99c4c8", "#f2a65a", "#f7f9f9", "#14262e");
-    add("wald", SimpleSidebar::tr("Wald"), "#2f5d3a", "#8fb07a", "#e3b23c", "#f6f4ec", "#1c2a1f");
-    add("sonnenaufgang", SimpleSidebar::tr("Sonnenaufgang"), "#e4572e", "#f3a712", "#29335c", "#fff8f0", "#2b2118");
-    add("lavendel", SimpleSidebar::tr("Lavendel"), "#6b5b95", "#b8a9c9", "#f7a072", "#faf7fc", "#2e2540");
-    add("kueste", SimpleSidebar::tr("Küste"), "#0f4c75", "#3282b8", "#f9a826", "#f4f8fb", "#1b262c");
-    add("terrakotta", SimpleSidebar::tr("Terrakotta"), "#c0603a", "#e9c46a", "#2a9d8f", "#fbf5ee", "#3d2b1f");
-    add("nachtblau", SimpleSidebar::tr("Nachtblau"), "#f2c14e", "#5c80bc", "#e76f51", "#1b2438", "#f3f1ec");
-    add("minze", SimpleSidebar::tr("Minze"), "#2a9d8f", "#bfe7e1", "#ff7f50", "#ffffff", "#1f3a3d");
-    add("kirschbluete", SimpleSidebar::tr("Kirschblüte"), "#d6547d", "#f6c1cc", "#6e9a77", "#fff7f8", "#3b2730");
-    add("schiefer", SimpleSidebar::tr("Schiefer"), "#3d5a80", "#98c1d9", "#ee6c4d", "#f5f7fa", "#293241");
-    add("honig", SimpleSidebar::tr("Honig"), "#e09f3e", "#f4d58d", "#7a1e22", "#fffbf2", "#3a2a12");
-    add("waldbeere", SimpleSidebar::tr("Waldbeere"), "#7b2d5f", "#d6a2c0", "#f0b429", "#fbf6f9", "#2b1325");
-    add("gletscher", SimpleSidebar::tr("Gletscher"), "#4a7c9b", "#cfe3ec", "#e07a5f", "#f9fcfd", "#1d3341");
-    add("senf-petrol", SimpleSidebar::tr("Senf und Petrol"), "#19647e", "#e2b13c", "#d1495b", "#fdfaf3", "#17262b");
-    add("pfirsich", SimpleSidebar::tr("Pfirsich"), "#f28c66", "#ffd3b5", "#4e8098", "#fff9f5", "#3b2a26");
-    add("olive", SimpleSidebar::tr("Olive"), "#6b7f3a", "#c9d29b", "#b5523b", "#f8f7f0", "#262b17");
-    add("koralle", SimpleSidebar::tr("Koralle"), "#ff6f59", "#254441", "#43aa8b", "#fffaf6", "#254441");
-    add("mitternacht", SimpleSidebar::tr("Mitternacht"), "#8e7dbe", "#4ecdc4", "#ffd166", "#1a1a2e", "#eeeef5");
-    add("sand", SimpleSidebar::tr("Sand"), "#b08968", "#ddb892", "#7f5539", "#faf6f0", "#3b2f25");
-    add("pop", SimpleSidebar::tr("Pop"), "#ff4f79", "#ffd23f", "#3bceac", "#ffffff", "#1b1b3a");
-    add("smaragd", SimpleSidebar::tr("Smaragd"), "#0b7a5a", "#a8d5ba", "#f4b942", "#f5faf7", "#0e2a20");
-    add("graphit", SimpleSidebar::tr("Graphit"), "#333a45", "#8a96a3", "#ff8c42", "#f4f5f7", "#1d2128");
-    add("himbeere", SimpleSidebar::tr("Himbeere"), "#c2185b", "#f8bbd0", "#00897b", "#fff8fb", "#2c1320");
-    add("herbst", SimpleSidebar::tr("Herbst"), "#b6482b", "#e0a458", "#5b7553", "#fbf4ea", "#33221a");
-    add("eisblau", SimpleSidebar::tr("Eisblau"), "#5fa8d3", "#cae9ff", "#f9844a", "#ffffff", "#1b4965");
-    add("schokolade", SimpleSidebar::tr("Schokolade"), "#6f4e37", "#c8a27c", "#e9b44c", "#fbf7f2", "#2b1d14");
-    add("neonnacht", SimpleSidebar::tr("Neonnacht"), "#ff3cac", "#2b86c5", "#f9f871", "#16131f", "#f4f2fa");
-    add("salbei", SimpleSidebar::tr("Salbei"), "#7d9d8c", "#d8e2dc", "#c97b63", "#fbfaf6", "#2f3b35");
-    add("signalrot", SimpleSidebar::tr("Signalrot"), "#d62828", "#f77f00", "#003049", "#fdf3e1", "#003049");
-    add("pastell", SimpleSidebar::tr("Pastell"), "#8ecae6", "#ffb5a7", "#9bd1bd", "#fffdf8", "#3a4a5a");
-    add("schwarz-weiss", SimpleSidebar::tr("Schwarz-Weiss"), "#111111", "#6b6b6b", "#e63946", "#ffffff", "#111111");
-    add("koenigsblau", SimpleSidebar::tr("Königsblau"), "#1d3557", "#457b9d", "#e9c46a", "#f1faee", "#1d3557");
+    }
     return list;
 }
 
@@ -819,37 +800,19 @@ const QList<FontPair>& fontPairs()
 {
     static QList<FontPair> list;
     static QString language;
-    const QString now = SimpleSidebar::tr("Klassisch");
+    const QString now = SimpleSidebar::tr("Klassisch") + QString::number(elementdata::generation());
     if (!list.isEmpty() && language == now)
         return list;
     language = now;
     list.clear();
-    auto add = [](const char* id, const QString& name, const char* heading, const char* body, std::optional<bool> bold) {
-        list << FontPair{QString::fromLatin1(id), name, QString::fromUtf8(heading), QString::fromUtf8(body), bold};
-    };
-    // Nur Familien aus packaging/fonts/fonts-approved.json
-    add("klassisch", SimpleSidebar::tr("Klassisch"), "Playfair Display", "Source Sans 3", std::nullopt);
-    add("modern", SimpleSidebar::tr("Modern"), "Montserrat", "Merriweather", true);
-    add("plakat", SimpleSidebar::tr("Plakat"), "Bebas Neue", "Lato", false);
-    add("kraeftig", SimpleSidebar::tr("Kräftig"), "Oswald", "Open Sans", std::nullopt);
-    add("elegant", SimpleSidebar::tr("Elegant"), "Cormorant Garamond", "Montserrat", std::nullopt);
-    add("freundlich", SimpleSidebar::tr("Freundlich"), "Fredoka", "Nunito", std::nullopt);
-    add("verspielt", SimpleSidebar::tr("Verspielt"), "Pacifico", "Poppins", false);
-    add("handschrift", SimpleSidebar::tr("Handschrift"), "Caveat", "Inter", true);
-    add("zeitung", SimpleSidebar::tr("Zeitung"), "DM Serif Display", "Inter", false);
-    add("technik", SimpleSidebar::tr("Technik"), "Space Grotesk", "IBM Plex Sans", true);
-    add("retro", SimpleSidebar::tr("Retro"), "Abril Fatface", "Lato", false);
-    add("schlicht", SimpleSidebar::tr("Schlicht"), "Work Sans", "Source Serif 4", true);
-    add("buch", SimpleSidebar::tr("Buch"), "Libre Baskerville", "Source Sans 3", true);
-    add("sport", SimpleSidebar::tr("Sport"), "Anton", "Roboto", false);
-    add("festlich", SimpleSidebar::tr("Festlich"), "Great Vibes", "Raleway", false);
-    add("schule", SimpleSidebar::tr("Schule"), "Lilita One", "Atkinson Hyperlegible", false);
-    add("natur", SimpleSidebar::tr("Natur"), "Fraunces", "Karla", true);
-    add("stadt", SimpleSidebar::tr("Stadt"), "Archivo Black", "Archivo", false);
-    add("vintage", SimpleSidebar::tr("Vintage"), "Alfa Slab One", "Bitter", false);
-    add("zart", SimpleSidebar::tr("Zart"), "Josefin Sans", "Lora", std::nullopt);
-    add("business", SimpleSidebar::tr("Business"), "Raleway", "PT Serif", true);
-    add("froehlich", SimpleSidebar::tr("Fröhlich"), "Luckiest Guy", "Nunito", false);
+    for (const QJsonValue v : paletteData().value(QLatin1String("fontPairs")).toArray()) {
+        const QJsonObject o = v.toObject();
+        std::optional<bool> bold;
+        if (o.contains(QLatin1String("headingBold")))
+            bold = o.value(QLatin1String("headingBold")).toBool();
+        list << FontPair{o.value(QLatin1String("id")).toString(), elementdata::text(o.value(QLatin1String("name"))),
+                         o.value(QLatin1String("heading")).toString(), o.value(QLatin1String("body")).toString(), bold};
+    }
     return list;
 }
 

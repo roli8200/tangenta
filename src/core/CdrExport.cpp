@@ -1,4 +1,5 @@
 #include "CdrExport.h"
+#include "ResourcePacks.h"
 
 #include <QBuffer>
 #include <QColor>
@@ -905,6 +906,7 @@ QByteArray Writer::finish(QString* error)
             *error = message;
         return QByteArray();
     };
+    resourcepacks::ensure(QStringLiteral("data/export-templates.rcc")); // Vorlagen neben dem Programm
     QFile file(QStringLiteral(":/cdr/x3-template.riff"));
     std::vector<Chunk> top;
     if (!file.open(QIODevice::ReadOnly) || !parse(file.readAll(), 0, file.size(), top) || top.size() != 1)
@@ -996,6 +998,7 @@ QByteArray Writer::Private::finishX6(QString* error)
             *error = message;
         return QByteArray();
     };
+    resourcepacks::ensure(QStringLiteral("data/export-templates.rcc"));
     QFile file(QStringLiteral(":/cdr/x6-template.riff"));
     std::vector<Chunk> top;
     if (!file.open(QIODevice::ReadOnly) || !parse(file.readAll(), 0, file.size(), top) || top.size() != 1)

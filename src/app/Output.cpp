@@ -1,4 +1,5 @@
 #include "Output.h"
+#include "ResourcePacks.h"
 #include "Busy.h"
 #include "TextObject.h"
 
@@ -1111,6 +1112,7 @@ class DxfWriter {
 public:
     explicit DxfWriter(double height) : m_height(height)
     {
+        resourcepacks::ensure(QStringLiteral("data/export-templates.rcc")); // DXF-Vorlage neben dem Programm
         QFile f(QStringLiteral(":/dxf/acad2004.dxf"));
         if (f.open(QIODevice::ReadOnly))
             m_template = QString::fromUtf8(f.readAll());

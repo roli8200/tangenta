@@ -1,5 +1,7 @@
 // Register «Elemente» der Perspektive «Einfach» (ROKA 15.12.2026): Einträge, Suche und die Objekte selbst
 #include "SimpleElements.h"
+#include "ElementData.h"
+#include "SimpleLibrary.h"
 
 #include "CiCascade.h"
 #include "CurveObject.h"
@@ -27,6 +29,7 @@
 #include "TextObject.h"
 
 #include <QCoreApplication>
+#include <QJsonObject>
 #include <QFontDatabase>
 #include <QPainterPath>
 
@@ -39,10 +42,6 @@ namespace vek::simple {
 
 namespace {
 
-QString trs(const char* text, const char* comment = nullptr)
-{
-    return QCoreApplication::translate("vek::SimpleSidebar", text, comment);
-}
 
 // Farbe zwischen a und b (t = 0 … 1)
 Color mix(const Color& a, const Color& b, double t)
@@ -92,100 +91,6 @@ int perfectKind(const QString& name)
     return 0;
 }
 
-// Englische Suchwörter der perfekten Formen (Reihenfolge wie in PerfectShape.cpp)
-QString perfectKeywords(int kind)
-{
-    static const char* const words[] = {
-        "parallelogram", "trapezoid trapezium", "triangle", "right triangle", "diamond rhombus", "hexagon", "octagon stop",
-        "cross plus", "ring donut", "cylinder", "cube box 3d", "heart love", "lightning bolt flash", "frame border",
-        "arrow right", "arrow left", "arrow up", "arrow down", "double arrow left right", "double arrow up down",
-        "four way arrow move", "process box flowchart", "alternate process flowchart", "decision diamond flowchart",
-        "data parallelogram flowchart", "predefined process flowchart", "document flowchart", "terminator start end flowchart",
-        "preparation hexagon flowchart", "manual input flowchart", "connector circle flowchart", "database cylinder flowchart",
-        "off page connector flowchart", "ribbon banner", "wave banner flag", "star five", "star eight", "explosion burst bang",
-        "seal badge", "rectangular callout speech bubble", "rounded callout speech bubble", "oval callout speech bubble",
-        "thought bubble cloud"};
-    return perfect::count() == int(std::size(words)) && kind >= 0 && kind < int(std::size(words)) ? QString::fromLatin1(words[kind]) : QString();
-}
-
-struct Named {
-    const char* id;
-    const char* name;
-    const char* keywords;
-    const char* comment = nullptr; // Unterscheidung für die Übersetzung (Diagramm «Kreis» ist nicht die Form «Kreis»)
-};
-
-// Feste Einträge mit Namen (Kontext vek::SimpleSidebar wie in Etappe B1)
-const QList<Named>& namedElements()
-{
-    static const QList<Named> list{
-        // Formen (B1)
-        {"rect", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Rechteck"), "rectangle square box"},
-        {"roundrect", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Abgerundetes Rechteck"), "rounded rectangle"},
-        {"circle", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Kreis"), "circle ellipse oval round"},
-        {"triangle", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Dreieck"), "triangle"},
-        {"star", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Stern"), "star"},
-        {"heart", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Herz"), "heart love"},
-        {"arrow", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Pfeil"), "arrow right"},
-        {"line", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Linie"), "line straight"},
-        {"callout", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Sprechblase"), "speech bubble callout"},
-        {"polygon", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Vieleck"), "polygon pentagon"},
-        {"spiral", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Spirale"), "spiral swirl"},
-        // Linien
-        {"line-dashed", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Gestrichelte Linie"), "dashed line"},
-        {"line-dotted", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Gepunktete Linie"), "dotted line dots"},
-        {"line-arrow", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Linie mit Pfeil"), "arrow line"},
-        {"line-arrows", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Linie mit zwei Pfeilen"), "double arrow line both ends"},
-        {"line-curve", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Geschwungene Linie"), "curved line curve wave"},
-        {"brush-stroke", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Pinselstrich"), "pinselstrich pinsel brush stroke paint hand drawn"},
-        {"brush-underline", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Unterstreichung"), "unterstreichen unterstreichung underline brush hand drawn"},
-        {"brush-swoosh", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Schwung"), "schwung swoosh swash brush curve"},
-        {"brush-circle", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Eingekreist"), "eingekreist kringel kreis markierung circle scribble hand drawn ring"},
-        {"brush-marker", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Textmarker"), "textmarker leuchtmarker markierung highlighter marker highlight"},
-        {"brush-wave", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Pinselwelle"), "welle pinselwelle wave brush squiggle"},
-        // Fotorahmen (B1 und neu)
-        {"frame-circle", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Kreis"), "photo frame circle round picture"},
-        {"frame-arch", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Bogen"), "photo frame arch picture"},
-        {"frame-rounded", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen abgerundet"), "photo frame rounded picture"},
-        {"frame-polaroid", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Polaroid"), "polaroid instant photo frame picture"},
-        {"frame-heart", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Herz"), "photo frame heart love picture"},
-        {"frame-star", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Stern"), "photo frame star picture"},
-        {"frame-hexagon", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Sechseck"), "photo frame hexagon picture"},
-        {"frame-oval", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Oval"), "photo frame oval ellipse picture"},
-        {"frame-blob", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Klecks"), "photo frame blob organic shape picture"},
-        {"frame-square", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Quadrat"), "photo frame square rounded picture"},
-        {"frame-ring", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Fotorahmen Kreis mit Rand"), "photo frame circle border ring picture"},
-        {"frame-film", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Filmstreifen"), "film strip photo frame movie picture"},
-        {"frame-polaroid-tilt", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Polaroid schräg"), "polaroid tilted photo frame picture"},
-        // Raster und Collagen
-        {"grid-2h", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 2 nebeneinander"), "grid collage two side by side photos"},
-        {"grid-2v", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 2 übereinander"), "grid collage two stacked photos"},
-        {"grid-3c", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 3 Spalten"), "grid collage three columns photos"},
-        {"grid-3r", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 3 Zeilen"), "grid collage three rows photos"},
-        {"grid-3l", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 1 gross, 2 rechts"), "grid collage three big left photos"},
-        {"grid-3t", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 1 gross, 2 unten"), "grid collage three big top photos"},
-        {"grid-4", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 2 × 2"), "grid collage four photos"},
-        {"grid-4l", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 1 gross, 3 rechts"), "grid collage four big left photos"},
-        {"grid-4t", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 1 gross, 3 unten"), "grid collage four big top photos"},
-        {"grid-6", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 2 × 3"), "grid collage six photos"},
-        {"grid-6w", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Raster: 3 × 2"), "grid collage six wide photos"},
-        // Diagramme
-        {"chart-column", "Säulen", "column chart bar graph diagram", "Diagramm"},
-        {"chart-bar", "Balken", "bar chart horizontal graph diagram", "Diagramm"},
-        {"chart-line", "Linie", "line chart graph diagram trend", "Diagramm"},
-        {"chart-area", "Fläche", "area chart graph diagram", "Diagramm"},
-        {"chart-pie", "Kreis", "pie chart graph diagram", "Diagramm"},
-        {"chart-donut", "Ring", "donut doughnut ring chart diagram", "Diagramm"},
-        {"chart-progress", "Fortschritt", "progress bar percent chart diagram", "Diagramm"},
-        // Mehr
-        {"table", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Tabelle"), "table grid cells"},
-        {"more-qr", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "QR-Code"), "qr code"},
-        {"more-qrbill", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "QR-Rechnung"), "qr bill swiss invoice payment slip"},
-        {"more-barcode", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Strichcode"), "barcode ean"},
-        {"bg-none", QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Hintergrund entfernen"), "remove background none clear"},
-    };
-    return list;
-}
 
 // Namen der Diagramme für die Übersetzung, mit Unterscheidung (Diagramm «Kreis» ist nicht die Form «Kreis»)
 [[maybe_unused]] const struct {
@@ -201,66 +106,8 @@ const QList<Named>& namedElements()
     QT_TRANSLATE_NOOP3("vek::SimpleSidebar", "Fortschritt", "Diagramm"),
 };
 
-const Named* named(const QString& id)
-{
-    static const QHash<QString, const Named*> index = [] {
-        QHash<QString, const Named*> out;
-        for (const Named& n : namedElements())
-            out.insert(QString::fromLatin1(n.id), &n);
-        return out;
-    }();
-    return index.value(id, nullptr);
-}
-
 // --- Hintergründe ------------------------------------------------------------------------------------------------------
 
-struct GradientSpec {
-    const char* name;
-    quint32 from;
-    quint32 to;
-    int kind; // 0 senkrecht, 1 schräg, 2 waagrecht, 3 radial
-};
-
-const QList<GradientSpec>& gradients()
-{
-    // Zwei weitere folgen dem Dokument (Hauptfarbe hell → Hauptfarbe, Hauptfarbe → Zweitfarbe)
-    static const QList<GradientSpec> list{
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Sand"), 0xfdfcfb, 0xe2d1c3, 0},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Himmel"), 0xc2e9fb, 0xa1c4fd, 0},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Pastell"), 0xfbc2eb, 0xa6c1ee, 1},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Pfirsich"), 0xffecd2, 0xfcb69f, 1},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Minze"), 0x84fab0, 0x8fd3f4, 1},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Sonne"), 0xf6d365, 0xfda085, 0},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Violett"), 0x667eea, 0x764ba2, 1},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Nacht"), 0x203a43, 0x0f2027, 0},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Frühling"), 0xd4fc79, 0x96e6a1, 2},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Sommer"), 0xfa709a, 0xfee140, 1},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Tiefsee"), 0x30cfd0, 0x330867, 0},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Verlauf Lavendel"), 0xe0c3fc, 0x8ec5fc, 1},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Lichtkreis"), 0xffffff, 0xd7e1ec, 3},
-        {QT_TRANSLATE_NOOP("vek::SimpleSidebar", "Lichtkreis Blau"), 0xfff1eb, 0xace0f9, 3},
-    };
-    return list;
-}
-
-constexpr int kDocumentGradients = 2;
-
-// Zweifarbige Muster (Patterns.h) für Hintergründe, mit Kachelgrösse in mm
-struct PatternSpec {
-    int index;
-    double tile;
-};
-const QList<PatternSpec>& patternSpecs()
-{
-    static const QList<PatternSpec> list{{7, 8.0},  {8, 10.0}, {1, 10.0}, {3, 8.0},  {0, 16.0}, {5, 8.0},
-                                         {10, 10.0}, {11, 8.0}, {12, 10.0}, {13, 8.0}, {15, 10.0}, {9, 12.0}};
-    return list;
-}
-
-Color rgb(quint32 v)
-{
-    return Color(std::uint8_t(v >> 16), std::uint8_t(v >> 8), std::uint8_t(v));
-}
 
 // --- Formen ---------------------------------------------------------------------------------------------------------------
 
@@ -328,128 +175,6 @@ double lineWidth(double w)
     return std::clamp(w * 0.012, 0.35, 4.0);
 }
 
-// Linie aus einem Pfad (lokale Koordinaten)
-std::unique_ptr<CurveObject> curveOf(const QPainterPath& path)
-{
-    return CurveObject::fromPath(path);
-}
-
-std::unique_ptr<DrawObject> lineOf(const QString& id, double w, const ElementColors& colors)
-{
-    Style st;
-    st.fill = Fill::none();
-    st.stroke = colors.primary;
-    st.strokeWidth = lineWidth(w);
-    st.cap = Style::Cap::Round;
-    st.join = Style::Join::Round;
-    QPainterPath path;
-    path.moveTo(0, 0);
-    path.lineTo(w, 0);
-    if (id == QLatin1String("line")) {
-        // wie Etappe B1
-    } else if (id == QLatin1String("line-dashed")) {
-        st.dash = 1;
-        st.cap = Style::Cap::Flat;
-    } else if (id == QLatin1String("line-dotted")) {
-        st.dash = 8;
-    } else if (id == QLatin1String("line-arrow")) {
-        st.endArrow = 2;
-    } else if (id == QLatin1String("line-arrows")) {
-        st.startArrow = 2;
-        st.endArrow = 2;
-    } else if (id == QLatin1String("line-curve")) {
-        path = QPainterPath();
-        path.moveTo(0, w * 0.18);
-        path.cubicTo(w * 0.3, -w * 0.18, w * 0.7, w * 0.36, w, 0);
-    } else {
-        return {};
-    }
-    auto curve = curveOf(path);
-    curve->setStyle(st);
-    return curve;
-}
-
-// Pinselstriche: Kurven mit künstlerischem Strich (MediaLibrary: Voreinstellungen der Breite), Fläche in der Farbe
-std::unique_ptr<DrawObject> brushOf(const QString& id, double w, const ElementColors& colors)
-{
-    QPainterPath path;
-    ArtisticMedia media;
-    media.kind = ArtisticMedia::Kind::Preset;
-    Color color = colors.primary;
-    if (id == QLatin1String("brush-stroke")) {
-        media.preset = 6; // Pinselstrich
-        media.width = w * 0.065;
-        path.moveTo(0, w * 0.02);
-        path.cubicTo(w * 0.35, -w * 0.02, w * 0.65, w * 0.03, w, 0);
-    } else if (id == QLatin1String("brush-underline")) {
-        media.preset = 2; // zum Ende spitz
-        media.width = w * 0.045;
-        path.moveTo(0, w * 0.05);
-        path.cubicTo(w * 0.3, w * 0.01, w * 0.7, w * 0.0, w, -w * 0.04);
-    } else if (id == QLatin1String("brush-swoosh")) {
-        media.preset = 0; // beidseitig spitz
-        media.width = w * 0.06;
-        path.moveTo(0, w * 0.12);
-        path.cubicTo(w * 0.25, w * 0.34, w * 0.7, w * 0.22, w, -w * 0.12);
-    } else if (id == QLatin1String("brush-circle")) {
-        media.preset = 0;
-        media.width = w * 0.032;
-        // Von Hand eingekreist: etwas mehr als eine Umdrehung, leicht schief
-        const double rx = w / 2.0, ry = w * 0.3;
-        const QPointF c(w / 2.0, ry);
-        const int steps = 64;
-        for (int i = 0; i <= steps; ++i) {
-            const double t = -0.15 + 1.22 * i / steps;
-            const double a = 2 * std::numbers::pi * t;
-            const double grow = 1.0 + 0.06 * t;
-            const QPointF p = c + QPointF(rx * grow * std::cos(a), ry * grow * std::sin(a) + w * 0.02 * t);
-            if (i == 0)
-                path.moveTo(p);
-            else
-                path.lineTo(p);
-        }
-        auto curve = std::make_unique<CurveObject>(QList<SubPath>{pathops::fitPolyline([&path] {
-                                                       QList<QPointF> pts;
-                                                       for (int i = 0; i < path.elementCount(); ++i)
-                                                           pts << QPointF(path.elementAt(i));
-                                                       return pts;
-                                                   }(),
-                                                                                         false, w * 0.002)});
-        curve->setMedia(media);
-        Style st;
-        st.fill = Fill::solid(color);
-        st.stroke.reset();
-        curve->setStyle(st);
-        return curve;
-    } else if (id == QLatin1String("brush-marker")) {
-        media.preset = 1; // gleichmässig, runde Enden
-        media.width = w * 0.11;
-        color = mix(colors.second, Color(255, 255, 255), 0.25);
-        path.moveTo(0, w * 0.01);
-        path.cubicTo(w * 0.4, -w * 0.006, w * 0.6, w * 0.008, w, -w * 0.004);
-    } else if (id == QLatin1String("brush-wave")) {
-        media.preset = 7; // Taille
-        media.width = w * 0.04;
-        path.moveTo(0, 0);
-        for (int i = 0; i < 3; ++i) {
-            const double x = w * i / 3.0, s = w / 3.0;
-            path.cubicTo(x + s * 0.25, -w * 0.07, x + s * 0.5 - s * 0.1, -w * 0.07, x + s * 0.5, 0);
-            path.cubicTo(x + s * 0.6, w * 0.07, x + s * 0.75, w * 0.07, x + s, 0);
-        }
-    } else {
-        return {};
-    }
-    auto curve = curveOf(path);
-    curve->setMedia(media);
-    Style st;
-    st.fill = Fill::solid(color);
-    st.stroke.reset();
-    curve->setStyle(st);
-    return curve;
-}
-
-// --- Fotorahmen ----------------------------------------------------------------------------------------------------------
-
 Style frameStyle()
 {
     Style s;
@@ -467,166 +192,6 @@ std::unique_ptr<SuperClipObject> photoFrame(std::unique_ptr<DrawObject> shape, c
     clip->setName(name.isEmpty() ? SimpleSidebar::tr("Fotorahmen") : name);
     attachDetachedChild(*clip, std::move(shape));
     return clip;
-}
-
-// Weiche, organische Fläche durch Punkte (Catmull-Rom als Bézier)
-QPainterPath blobPath(const QList<QPointF>& pts)
-{
-    QPainterPath path;
-    const int n = int(pts.size());
-    path.moveTo(pts[0]);
-    for (int i = 0; i < n; ++i) {
-        const QPointF p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
-        path.cubicTo(p1 + (p2 - p0) / 6.0, p2 - (p3 - p1) / 6.0, p2);
-    }
-    path.closeSubpath();
-    return path;
-}
-
-std::unique_ptr<GroupObject> polaroid(double w)
-{
-    auto r = std::make_unique<RectangleObject>(QSizeF(w * 0.86, w * 0.86));
-    r->setTransform(QTransform::fromTranslate(w * 0.07, w * 0.07));
-    std::unique_ptr<SuperClipObject> clip = photoFrame(std::move(r));
-    auto card = std::make_unique<RectangleObject>(QSizeF(w, w * 1.18));
-    Style cardStyle;
-    cardStyle.fill = Fill::solid(Color(255, 255, 255));
-    cardStyle.stroke = Color(0xc6, 0xcb, 0xd2);
-    cardStyle.strokeWidth = 0.2;
-    card->setStyle(cardStyle);
-    card->setName(SimpleSidebar::tr("Polaroid"));
-    auto group = std::make_unique<GroupObject>();
-    group->setName(SimpleSidebar::tr("Polaroid"));
-    attachDetachedChild(*group, std::move(card));
-    attachDetachedChild(*group, std::move(clip));
-    return group;
-}
-
-std::unique_ptr<DrawObject> frameOf(const QString& id, double w, const ElementColors& colors)
-{
-    if (id == QLatin1String("frame-circle"))
-        return photoFrame(std::make_unique<EllipseObject>(QSizeF(w, w)));
-    if (id == QLatin1String("frame-arch")) {
-        // Bogen: unten gerade, oben ein Halbkreis
-        const double h = w * 1.3, r = w / 2.0;
-        QPainterPath arch;
-        arch.moveTo(0, h);
-        arch.lineTo(0, r);
-        arch.arcTo(QRectF(0, 0, w, w), 180, -180);
-        arch.lineTo(w, h);
-        arch.closeSubpath();
-        return photoFrame(CurveObject::fromPath(arch));
-    }
-    if (id == QLatin1String("frame-rounded"))
-        return photoFrame(roundRect(QSizeF(w, w * 0.75), w * 0.08));
-    if (id == QLatin1String("frame-square"))
-        return photoFrame(roundRect(QSizeF(w, w), w * 0.12));
-    if (id == QLatin1String("frame-polaroid"))
-        return polaroid(w);
-    if (id == QLatin1String("frame-polaroid-tilt")) {
-        std::unique_ptr<GroupObject> g = polaroid(w);
-        const QPointF c = g->boundingRect().center();
-        g->applyTransform(QTransform::fromTranslate(-c.x(), -c.y()) * QTransform().rotate(-7) * QTransform::fromTranslate(c.x(), c.y()));
-        g->setName(SimpleSidebar::tr("Polaroid schräg"));
-        return g;
-    }
-    if (id == QLatin1String("frame-heart"))
-        return photoFrame(std::make_unique<PerfectShapeObject>(perfectKind(QObject::tr("Herz")), QSizeF(w, w * 0.9)));
-    if (id == QLatin1String("frame-star"))
-        return photoFrame(std::make_unique<PolygonObject>(QSizeF(w / std::cos(std::numbers::pi / 10), w / std::cos(std::numbers::pi / 10)),
-                                                          PolygonObject::Kind::Star, 5, 40));
-    if (id == QLatin1String("frame-hexagon"))
-        return photoFrame(std::make_unique<PolygonObject>(QSizeF(w, w), PolygonObject::Kind::Polygon, 6, 0));
-    if (id == QLatin1String("frame-oval"))
-        return photoFrame(std::make_unique<EllipseObject>(QSizeF(w * 0.78, w)));
-    if (id == QLatin1String("frame-blob")) {
-        const QList<QPointF> pts{QPointF(0.50, 0.02), QPointF(0.86, 0.12), QPointF(0.98, 0.48), QPointF(0.84, 0.86),
-                                 QPointF(0.46, 0.98), QPointF(0.12, 0.84), QPointF(0.02, 0.46), QPointF(0.16, 0.14)};
-        QList<QPointF> scaled;
-        for (const QPointF& p : pts)
-            scaled << QPointF(p.x() * w, p.y() * w * 0.92);
-        return photoFrame(CurveObject::fromPath(blobPath(scaled)));
-    }
-    if (id == QLatin1String("frame-ring")) {
-        // Kreis mit Rand: Ring in der Hauptfarbe um den runden Rahmen
-        const double border = w * 0.045;
-        auto ring = std::make_unique<EllipseObject>(QSizeF(w, w));
-        Style rs;
-        rs.fill = Fill::none();
-        rs.stroke = colors.primary;
-        rs.strokeWidth = border;
-        ring->setStyle(rs);
-        ring->setName(SimpleSidebar::tr("Rand"));
-        auto inner = std::make_unique<EllipseObject>(QSizeF(w - 3 * border, w - 3 * border));
-        inner->setTransform(QTransform::fromTranslate(1.5 * border, 1.5 * border));
-        auto group = std::make_unique<GroupObject>();
-        group->setName(SimpleSidebar::tr("Fotorahmen Kreis mit Rand"));
-        attachDetachedChild(*group, photoFrame(std::move(inner)));
-        attachDetachedChild(*group, std::move(ring));
-        return group;
-    }
-    if (id == QLatin1String("frame-film")) {
-        // Filmstreifen: dunkles Band mit Lochung und drei Fotorahmen
-        const double h = w * 0.42, hole = h * 0.09, margin = h * 0.2;
-        auto band = std::make_unique<RectangleObject>(QSizeF(w, h));
-        Style bs;
-        bs.fill = Fill::solid(Color(0x1f, 0x23, 0x2b));
-        bs.stroke.reset();
-        band->setStyle(bs);
-        band->setName(SimpleSidebar::tr("Filmstreifen"));
-        auto group = std::make_unique<GroupObject>();
-        group->setName(SimpleSidebar::tr("Filmstreifen"));
-        attachDetachedChild(*group, std::move(band));
-        Style hs;
-        hs.fill = Fill::solid(Color(255, 255, 255));
-        hs.stroke.reset();
-        const int holes = 12;
-        for (int row = 0; row < 2; ++row)
-            for (int i = 0; i < holes; ++i) {
-                auto r = roundRect(QSizeF(hole * 1.3, hole), hole * 0.25);
-                const double x = (w / holes) * (i + 0.5) - hole * 0.65;
-                const double y = row == 0 ? (margin - hole) / 2.0 : h - (margin + hole) / 2.0;
-                r->setTransform(QTransform::fromTranslate(x, y));
-                r->setStyle(hs);
-                attachDetachedChild(*group, std::move(r));
-            }
-        const double gap = w * 0.025, fw = (w - 4 * gap) / 3.0;
-        for (int i = 0; i < 3; ++i) {
-            auto f = std::make_unique<RectangleObject>(QSizeF(fw, h - 2 * margin));
-            f->setTransform(QTransform::fromTranslate(gap + i * (fw + gap), margin));
-            attachDetachedChild(*group, photoFrame(std::move(f), SimpleSidebar::tr("Foto %1").arg(i + 1)));
-        }
-        return group;
-    }
-    return {};
-}
-
-// --- Raster ----------------------------------------------------------------------------------------------------------------
-
-struct Cell {
-    int col, row, colSpan, rowSpan;
-};
-struct GridSpec {
-    const char* id;
-    int cols, rows;
-    QList<Cell> cells;
-};
-const QList<GridSpec>& gridSpecs()
-{
-    static const QList<GridSpec> list{
-        {"grid-2h", 2, 1, {{0, 0, 1, 1}, {1, 0, 1, 1}}},
-        {"grid-2v", 1, 2, {{0, 0, 1, 1}, {0, 1, 1, 1}}},
-        {"grid-3c", 3, 1, {{0, 0, 1, 1}, {1, 0, 1, 1}, {2, 0, 1, 1}}},
-        {"grid-3r", 1, 3, {{0, 0, 1, 1}, {0, 1, 1, 1}, {0, 2, 1, 1}}},
-        {"grid-3l", 2, 2, {{0, 0, 1, 2}, {1, 0, 1, 1}, {1, 1, 1, 1}}},
-        {"grid-3t", 2, 2, {{0, 0, 2, 1}, {0, 1, 1, 1}, {1, 1, 1, 1}}},
-        {"grid-4", 2, 2, {{0, 0, 1, 1}, {1, 0, 1, 1}, {0, 1, 1, 1}, {1, 1, 1, 1}}},
-        {"grid-4l", 2, 3, {{0, 0, 1, 3}, {1, 0, 1, 1}, {1, 1, 1, 1}, {1, 2, 1, 1}}},
-        {"grid-4t", 3, 2, {{0, 0, 3, 1}, {0, 1, 1, 1}, {1, 1, 1, 1}, {2, 1, 1, 1}}},
-        {"grid-6", 2, 3, {{0, 0, 1, 1}, {1, 0, 1, 1}, {0, 1, 1, 1}, {1, 1, 1, 1}, {0, 2, 1, 1}, {1, 2, 1, 1}}},
-        {"grid-6w", 3, 2, {{0, 0, 1, 1}, {1, 0, 1, 1}, {2, 0, 1, 1}, {0, 1, 1, 1}, {1, 1, 1, 1}, {2, 1, 1, 1}}},
-    };
-    return list;
 }
 
 std::unique_ptr<DrawObject> gridOf(const QString& id, const Editor& editor)
@@ -765,6 +330,8 @@ QString sectionKey(Section section)
 
 Catalog::Catalog()
 {
+    // Formen, Linien, Striche, Sticker, Rahmen und Raster, Hintergründe und «Mehr» aus den Daten (ElementData.h); fehlt
+    // ein Paket, bleibt der Abschnitt leer (das Register zeigt einen Hinweis)
     auto add = [this](const QString& id, Section section, const QString& group, const QString& name, const QString& keywords) {
         Element e;
         e.id = id;
@@ -774,58 +341,21 @@ Catalog::Catalog()
         e.keywords = keywords;
         m_elements << e;
     };
-    auto addNamed = [&](const char* id, Section section, const QString& group) {
-        const Named* n = named(QString::fromLatin1(id));
-        add(QString::fromLatin1(id), section, group, trs(n->name, n->comment), QString::fromLatin1(n->keywords));
-    };
-    // Formen, Linien, Rahmen und Raster (Runde 3): Bibliothek in Gruppen; die Einträge von Etappe B1 sind eingereiht
-    // und behalten ihre Namen und Suchwörter
-    auto addLibrary = [&](Section section, const QList<library::Item>& items) {
-        for (const library::Item& it : items) {
-            if (!it.name.isEmpty()) {
-                add(it.id, section, it.group, it.name, it.keywords);
-                m_elements.last().english = it.english;
-            } else if (const Named* n = named(it.id)) {
-                add(it.id, section, it.group, trs(n->name, n->comment), QString::fromLatin1(n->keywords));
-                m_elements.last().english = it.english;
-            } else if (it.id.startsWith(QLatin1String("perfect-"))) {
-                const int k = it.id.mid(8).toInt();
-                if (k >= 0 && k < perfect::count())
-                    add(it.id, section, it.group, perfect::info(k).name, perfectKeywords(k));
-            }
+    auto addData = [this](Section section, const QString& key) {
+        for (const elementdata::Entry& d : elementdata::entries(key)) {
+            Element e;
+            e.id = d.id;
+            e.section = section;
+            e.group = d.group;
+            e.name = d.name;
+            e.keywords = d.keywords;
+            e.english = d.english;
+            m_elements << e;
         }
     };
-    addLibrary(Section::Shapes, library::shapes());
-    addLibrary(Section::Lines, library::lines());
-    // Striche und Akzente (von Hand): die Übersicht zeigt eine Auswahl, «Alle anzeigen» die Gruppen
-    {
-        const QStringList all = strokeIds();
-        const QStringList first{QStringLiteral("stroke-u-brush-1"), QStringLiteral("stroke-u-scribble-1"), QStringLiteral("stroke-sw-arc-1"),
-                                QStringLiteral("stroke-a-curved-1"), QStringLiteral("stroke-m-scribble-1"), QStringLiteral("stroke-m-sparkle-3")};
-        QStringList ordered;
-        for (const QString& id : first)
-            if (all.contains(id))
-                ordered << id;
-        // Gruppen in fester Reihenfolge; die Pinselstriche von früher (künstlerische Medien) bei den Swooshes
-        const QStringList groups = strokeGroups();
-        for (const QString& g : groups) {
-            for (const QString& id : all)
-                if (strokeGroup(id) == g && !ordered.contains(id))
-                    ordered << id;
-            if (g == groups.value(1))
-                for (const char* id : {"brush-stroke", "brush-underline", "brush-swoosh", "brush-circle", "brush-marker", "brush-wave"})
-                    ordered << QString::fromLatin1(id);
-        }
-        for (const QString& id : std::as_const(ordered)) {
-            if (id.startsWith(QLatin1String("brush-"))) {
-                const Named* n = named(id);
-                add(id, Section::Strokes, groups.value(1), trs(n->name), QString::fromLatin1(n->keywords));
-            } else {
-                add(id, Section::Strokes, strokeGroup(id), strokeName(id), strokeKeywords(id));
-                m_elements.last().english = strokeEnglish(id);
-            }
-        }
-    }
+    addData(Section::Shapes, QStringLiteral("shapes"));
+    addData(Section::Lines, QStringLiteral("lines"));
+    addData(Section::Strokes, QStringLiteral("strokes"));
     // Grafiken aus dem Datenpaket (SimpleGraphics.cpp); fehlt das Paket, keine. Bei gleich guten Treffern zuerst plastisch,
     // dann die Logos (vor den gezeichneten Marken von OpenMoji), gezeichnet, flach
     {
@@ -874,12 +404,8 @@ Catalog::Catalog()
             }
         }
     }
-    // Abzeichen und Sticker
-    for (const QString& id : stickerIds())
-        add(id, Section::Stickers, QString(), stickerName(id), stickerKeywords(id));
-    // Rahmen und Raster (Runde 3: Fotorahmen in Gruppen, dann die Raster nach Feldzahl)
-    addLibrary(Section::Frames, library::frames());
-    addLibrary(Section::Frames, library::grids());
+    addData(Section::Stickers, QStringLiteral("stickers"));
+    addData(Section::Frames, QStringLiteral("frames"));
     // Tabellen nach Zweck und die Galerie der Diagramme (SimpleTables.cpp, SimpleChartGallery.cpp)
     for (const tables::Info& t : tables::all()) {
         add(t.id, Section::Tables, t.group, t.name, t.keywords);
@@ -889,28 +415,13 @@ Catalog::Catalog()
         add(c.id, Section::Charts, c.group, c.name, c.keywords);
         m_elements.last().english = c.english;
     }
-    // Hintergründe: Farben (nach dem Dokument, setBackgroundColors), Verläufe, Muster; «Hintergrund entfernen» zuerst
-    addNamed("bg-none", Section::Backgrounds, QString());
-    const QString gradientGroup = SimpleSidebar::tr("Farbverläufe");
-    add(QStringLiteral("bg-grad-doc0"), Section::Backgrounds, gradientGroup, SimpleSidebar::tr("Verlauf in der Hauptfarbe"),
-        QStringLiteral("gradient document main colour"));
-    add(QStringLiteral("bg-grad-doc1"), Section::Backgrounds, gradientGroup, SimpleSidebar::tr("Verlauf Haupt- und Zweitfarbe"),
-        QStringLiteral("gradient document colours"));
-    for (int i = 0; i < gradients().size(); ++i)
-        add(QStringLiteral("bg-grad-%1").arg(i), Section::Backgrounds, gradientGroup, trs(gradients()[i].name),
-            gradients()[i].kind == 3 ? QStringLiteral("radial gradient glow") : QStringLiteral("gradient"));
-    const QString patternGroup = SimpleSidebar::tr("Muster");
-    for (int i = 0; i < patternSpecs().size(); ++i)
-        add(QStringLiteral("bg-pattern-%1").arg(i), Section::Backgrounds, patternGroup, patterns::twoColorName(patternSpecs()[i].index),
-            QStringLiteral("pattern texture"));
+    addData(Section::Backgrounds, QStringLiteral("backgrounds"));
     // Mockups (SimpleMockups.cpp): nur, wenn die Fotos da sind
     for (const mockups::Info& m : mockups::catalog()) {
         add(m.id, Section::Mockups, mockups::sectionName(m.section), m.name, m.keywords);
         m_elements.last().english = m.english;
     }
-    // Mehr
-    for (const char* id : {"table", "more-qr", "more-qrbill", "more-barcode"})
-        addNamed(id, Section::More, QString());
+    addData(Section::More, QStringLiteral("more"));
     rebuildIndex();
     setBackgroundColors({});
 }
@@ -940,19 +451,21 @@ QList<int> Catalog::section(Section section) const
 
 bool Catalog::setBackgroundColors(const QList<Color>& documentColors)
 {
-    // Dokument- bzw. CI-Farben zuerst, dann angenehme Grundfarben; höchstens 16
-    static const QList<quint32> defaults{0xffffff, 0xf4f1ea, 0xfdf0e6, 0xe8f1fb, 0xe6f4ef, 0xfde8ec, 0xf1ecfa, 0xfff6d6,
-                                         0x1f2937, 0x13474f, 0x7a2e3b, 0xd9b48f};
+    // Dokument- bzw. CI-Farben zuerst, dann angenehme Grundfarben (helle, mittlere, dunkle; Daten); höchstens 48
+    QList<Color> defaults;
+    for (const QJsonValue v : elementdata::readJson(QStringLiteral("backgrounds"), QStringLiteral("index.json")).value(QLatin1String("colors")).toArray())
+        defaults << Color::fromHex(v.toString()).value_or(Color(255, 255, 255));
+    constexpr int kMaxColors = 48;
     QList<Color> colors;
     for (const Color& c : documentColors) {
         const Color opaque(c.r, c.g, c.b);
         if (!colors.contains(opaque))
             colors << opaque;
     }
-    for (quint32 v : defaults)
-        if (colors.size() < 16 && !colors.contains(rgb(v)))
-            colors << rgb(v);
-    while (colors.size() > 16)
+    for (const Color& c : std::as_const(defaults))
+        if (colors.size() < kMaxColors && !colors.contains(c))
+            colors << c;
+    while (colors.size() > kMaxColors)
         colors.removeLast();
     if (colors == m_backgroundColors && !m_elements.isEmpty() && indexOf(QStringLiteral("bg-solid-") + colors.value(0).toHex().mid(1)) >= 0)
         return false;
@@ -1043,6 +556,8 @@ QList<Catalog::Group> Catalog::search(const QString& query, std::optional<Sectio
         const Element& e = m_elements[i];
         if (within && e.section != *within)
             continue;
+        if (!within && e.id.startsWith(QLatin1String("hand-stroke-")))
+            continue; // die handgezeichneten Linien stehen in der Suche über alles schon bei den Strichen
         if (e.section == Section::Backgrounds && e.id.startsWith(QLatin1String("bg-solid-")))
             continue; // Farben finden sich über die Übersicht, nicht über Namen wie «#F4F1EA»
         if (int s = templates::matchScore(words, m_fields[i]); s > 0) {
@@ -1088,18 +603,14 @@ QStringList frameIds()
 
 QString elementName(const QString& id)
 {
-    if (const Named* n = named(id))
-        return trs(n->name, n->comment);
-    if (id.startsWith(QLatin1String("perfect-"))) {
-        const int kind = id.mid(8).toInt();
-        return kind >= 0 && kind < perfect::count() ? perfect::info(kind).name : id;
-    }
-    if (const library::Item* item = library::find(id); item && !item->name.isEmpty())
-        return item->name;
-    if (id.startsWith(QLatin1String("sticker-")))
-        return stickerName(id);
-    if (id.startsWith(QLatin1String("stroke-")))
-        return strokeName(id);
+    // Hintergründe heissen als Objekt «Hintergrund» (nur «Hintergrund entfernen» hat einen eigenen Namen)
+    if (id.startsWith(QLatin1String("bg-")) && id != QLatin1String("bg-none"))
+        return SimpleSidebar::tr("Hintergrund");
+    if (id.startsWith(QLatin1String("hand-stroke-")))
+        return strokeName(id.mid(5));
+    for (const char* key : {"shapes", "lines", "strokes", "stickers", "frames", "backgrounds", "more"})
+        if (const elementdata::Entry* e = elementdata::entry(QString::fromLatin1(key), id))
+            return e->name;
     if (id.startsWith(QLatin1String("gfx-"))) {
         const int i = graphics::indexOfId(id);
         return i >= 0 ? graphics::displayName(i) : id;
@@ -1110,8 +621,6 @@ QString elementName(const QString& id)
         const int i = icons::indexOf(id.mid(7));
         return i >= 0 ? icons::displayName(i) : id;
     }
-    if (id.startsWith(QLatin1String("bg-")))
-        return SimpleSidebar::tr("Hintergrund");
     if (const tables::Info* t = tables::find(id))
         return t->name;
     if (const charts::Info* c = charts::find(id))
@@ -1122,27 +631,13 @@ QString elementName(const QString& id)
 QStringList gridIds()
 {
     QStringList out;
-    for (const GridSpec& g : gridSpecs())
-        out << QString::fromLatin1(g.id);
     for (const library::Item& g : library::grids())
-        if (!out.contains(g.id))
-            out << g.id;
+        out << g.id;
     return out;
 }
 
 QList<QRectF> gridCells(const QString& id, const QRectF& area, double gap)
 {
-    for (const GridSpec& g : gridSpecs()) {
-        if (id != QLatin1String(g.id))
-            continue;
-        const double cw = (area.width() - (g.cols - 1) * gap) / g.cols;
-        const double ch = (area.height() - (g.rows - 1) * gap) / g.rows;
-        QList<QRectF> out;
-        for (const Cell& c : g.cells)
-            out << QRectF(area.left() + c.col * (cw + gap), area.top() + c.row * (ch + gap), c.colSpan * cw + (c.colSpan - 1) * gap,
-                          c.rowSpan * ch + (c.rowSpan - 1) * gap);
-        return out;
-    }
     return library::gridCells(id, area, gap);
 }
 
@@ -1188,14 +683,32 @@ QRectF backgroundArea(const Editor& editor)
     return QRectF(-bleed, -bleed, size.width() + 2 * bleed, size.height() + 2 * bleed);
 }
 
+namespace {
+// Verlauf bzw. Muster eines Hintergrunds aus den Daten
+QJsonObject backgroundSpec(const QString& id, const char* kind)
+{
+    const elementdata::Entry* e = elementdata::entry(QStringLiteral("backgrounds"), id);
+    return e ? e->extra.value(QLatin1String(kind)).toObject() : QJsonObject();
+}
+int backgroundCount(const char* kind)
+{
+    int n = 0;
+    const QList<elementdata::Entry>& all = elementdata::entries(QStringLiteral("backgrounds"));
+    for (const elementdata::Entry& e : all)
+        n += e.extra.contains(QLatin1String(kind)) ? 1 : 0;
+    return n;
+}
+constexpr int kDocumentGradients = 2;
+} // namespace
+
 int backgroundGradientCount()
 {
-    return int(gradients().size()) + kDocumentGradients;
+    return backgroundCount("gradient") + kDocumentGradients;
 }
 
 int backgroundPatternCount()
 {
-    return int(patternSpecs().size());
+    return backgroundCount("pattern");
 }
 
 std::optional<Fill> backgroundFill(const QString& id, const ElementColors& colors)
@@ -1219,24 +732,20 @@ std::optional<Fill> backgroundFill(const QString& id, const ElementColors& color
         return linear(mix(colors.primary, Color(255, 255, 255), 0.55), colors.primary, 3);
     if (id == QLatin1String("bg-grad-doc1"))
         return linear(colors.primary, colors.second, 1);
-    if (id.startsWith(QLatin1String("bg-grad-"))) {
-        const int i = id.mid(8).toInt();
-        if (i < 0 || i >= gradients().size())
-            return std::nullopt;
-        const GradientSpec& g = gradients()[i];
-        return linear(rgb(g.from), rgb(g.to), g.kind);
-    }
-    if (id.startsWith(QLatin1String("bg-pattern-"))) {
+    if (const QJsonObject g = backgroundSpec(id, "gradient"); !g.isEmpty())
+        return linear(Color::fromHex(g.value(QLatin1String("from")).toString()).value_or(Color(255, 255, 255)),
+                      Color::fromHex(g.value(QLatin1String("to")).toString()).value_or(Color(255, 255, 255)), g.value(QLatin1String("kind")).toInt());
+    if (const QJsonObject spec = backgroundSpec(id, "pattern"); !spec.isEmpty()) {
         const int i = id.mid(11).toInt();
-        if (i < 0 || i >= patternSpecs().size())
-            return std::nullopt;
         PatternFill p;
         p.kind = PatternFill::Kind::TwoColor;
-        p.index = patternSpecs()[i].index;
-        // Zart: Hauptfarbe aufgehellt auf fast weissem Grund (Text darauf bleibt lesbar)
-        p.fg = mix(colors.primary, Color(255, 255, 255), i % 3 == 2 ? 0.55 : 0.72);
-        p.bg = mix(colors.primary, Color(255, 255, 255), 0.95);
-        p.tile = patternSpecs()[i].tile;
+        p.index = spec.value(QLatin1String("index")).toInt();
+        // Zart: Hauptfarbe aufgehellt auf fast weissem Grund (Text darauf bleibt lesbar); Farbwelten fest
+        const std::optional<Color> fg = Color::fromHex(spec.value(QLatin1String("fg")).toString());
+        const std::optional<Color> bg = Color::fromHex(spec.value(QLatin1String("bg")).toString());
+        p.fg = fg ? *fg : mix(colors.primary, Color(255, 255, 255), i % 3 == 2 ? 0.55 : 0.72);
+        p.bg = bg ? *bg : mix(colors.primary, Color(255, 255, 255), 0.95);
+        p.tile = spec.value(QLatin1String("tile")).toDouble();
         return Fill::patternFill(p);
     }
     return std::nullopt;
@@ -1266,23 +775,18 @@ std::unique_ptr<DrawObject> makeElement(const QString& id, const Editor& editor)
 
 std::unique_ptr<DrawObject> makeElement(const QString& id, const Editor& editor, double w, const ElementColors& colors)
 {
-    if (id.startsWith(QLatin1String("frame-"))) {
-        if (std::unique_ptr<DrawObject> frame = library::makeFrame(id, w, colors))
-            return frame;
-        return frameOf(id, w, colors);
-    }
-    if (id.startsWith(QLatin1String("shape-")))
-        return library::makeShape(id, w, colors);
+    // Formen, Linien, Striche, Sticker und Rahmen aus den Daten (ElementData.h)
+    if (id.startsWith(QLatin1String("hand-stroke-")))
+        return makeStroke(id.mid(5), w, colors);
+    if (const QString key = elementdata::sectionOf(id); !key.isEmpty())
+        if (std::unique_ptr<DrawObject> o = elementdata::make(key, id, w, colors))
+            return o;
     if (id.startsWith(QLatin1String("grid-")))
         return gridOf(id, editor);
     if (id == QLatin1String("table") || id == QLatin1String("more-table"))
         return std::make_unique<TableObject>(QSizeF(w * 1.2, w * 0.6), 3, 3); // 3 × 3 in der Mitte, Breite wie die Formen
     if (id.startsWith(QLatin1String("table-")))
         return tables::make(id, editor, w, colors);
-    if (id.startsWith(QLatin1String("sticker-")))
-        return makeSticker(id, w, colors);
-    if (id.startsWith(QLatin1String("stroke-")))
-        return makeStroke(id, w, colors);
     if (id.startsWith(QLatin1String("gfx-"))) {
         // Grafik mit ihren eigenen Farben; Logos etwas kleiner (wie die Symbole)
         const int i = graphics::indexOfId(id);
@@ -1310,13 +814,6 @@ std::unique_ptr<DrawObject> makeElement(const QString& id, const Editor& editor,
         r->setName(elementName(id) == SimpleSidebar::tr("Hintergrund") ? SimpleSidebar::tr("Hintergrund") : elementName(id));
         return r;
     }
-    if (id.startsWith(QLatin1String("line"))) {
-        if (std::unique_ptr<DrawObject> line = library::makeLine(id, w, colors))
-            return line;
-        return lineOf(id, w, colors);
-    }
-    if (id.startsWith(QLatin1String("brush-")))
-        return brushOf(id, w, colors);
     if (id == QLatin1String("spiral")) {
         Options& o = Options::instance();
         std::unique_ptr<DrawObject> spiral = RectangleTool::makeSpiral(QRectF(0, 0, w, w), std::max(2, o.integer(QStringLiteral("ws/tools/spiral/revolutions"))),

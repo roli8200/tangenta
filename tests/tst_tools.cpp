@@ -91,6 +91,8 @@
 #include "ResizeDocumentDialog.h"
 #include "SimpleColorPopup.h"
 #include "SimpleFontCombos.h"
+#include "ElementData.h"
+#include "ElementExport.h"
 #include "SimpleStyles.h"
 #include "SimpleTextEffects.h"
 #include "SimpleDownload.h"
@@ -27447,10 +27449,9 @@ private slots:
             else
                 QVERIFY2(o->style().fill == Fill::solid(primary), qPrintable(it.key()));
         }
-        // Tabelle: 3 × 3 in der Mitte
-        QPushButton* table = bar->findChild<QPushButton*>(QStringLiteral("simpleInsertTable"));
-        QVERIFY(table);
-        QTest::mouseClick(table, Qt::LeftButton);
+        // Tabelle: 3 × 3 in der Mitte (Kachel in «Mehr», Runde D)
+        QVERIFY(tileOf(QStringLiteral("table")).view);
+        QTest::mouseClick(tileOf(QStringLiteral("table")).widget(), Qt::LeftButton, {}, tileOf(QStringLiteral("table")).center());
         const auto* t = node_cast<TableObject>(ed.selectedObjects().value(0));
         QVERIFY(t && t->rows() == 3 && t->columns() == 3);
         QVERIFY(QLineF(t->boundingRect().center(), middle).length() < 0.01);
@@ -31787,7 +31788,11 @@ private slots:
         QVERIFY(reg);
         Editor& ed = window.canvas()->editor();
         const Color primary = simple::elementColors(ed).primary;
-        QCOMPARE(reg->catalog().section(simple::Section::Lines).size(), items.size());
+        // dazu die handgezeichneten Linien (Verweise auf die Striche, Runde D)
+        int plainLines = 0;
+        for (int i : reg->catalog().section(simple::Section::Lines))
+            plainLines += reg->catalog().elements()[i].id.startsWith(QLatin1String("hand-")) ? 0 : 1;
+        QCOMPARE(plainLines, int(items.size()));
         QSet<int> markers, dashes;
         QSet<QString> groups;
         for (const Item& it : items) {
@@ -31813,9 +31818,9 @@ private slots:
             reg->openSection(simple::Section::Lines, QString::fromUtf8(word));
             QVERIFY2(reg->sectionViews().value(0) && reg->sectionViews().first()->rowOf(QString::fromLatin1(id)) >= 0, word);
         }
-        // «Alle anzeigen»: vier Gruppen, alles sichtbar (keine Reihen)
+        // «Alle anzeigen»: vier Gruppen und die handgezeichneten Linien, alles sichtbar (keine Reihen)
         reg->openSection(simple::Section::Lines);
-        QCOMPARE(reg->sectionViews().size(), 4);
+        QCOMPARE(reg->sectionViews().size(), 5);
         QTest::qWait(30);
         QCOMPARE(visibleGroupButtons(reg), 0);
         // Einfügen und in der Kontextleiste Strichart, Anfang und Ende wählen: «Linienenden» hat unter der schnellen Wahl
@@ -31924,17 +31929,6 @@ private slots:
         QVERIFY(perGroup.value(SimpleSidebar::tr("Geräte")) >= 10);
         QVERIFY(perGroup.value(SimpleSidebar::tr("Papier")) >= 8);
         QVERIFY(perGroup.value(SimpleSidebar::tr("Retro")) >= 8);
-        // Eigene fette Schrift: Versalhöhe genau, Löcher in A, B, O, 8
-        for (const QChar c : QStringLiteral("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")) {
-            const QPainterPath p = simple::library::glyphOutline(c, 50.0);
-            QVERIFY2(!p.isEmpty(), qPrintable(QString(c)));
-            QVERIFY2(std::abs(p.boundingRect().height() - 50.0) < 0.6, qPrintable(QStringLiteral("%1: %2").arg(c).arg(p.boundingRect().height())));
-            QVERIFY2(p.boundingRect().width() > 10.0, qPrintable(QString(c)));
-        }
-        QVERIFY(simple::library::glyphOutline(QLatin1Char('#'), 50).isEmpty());
-        for (const auto& [c, n] : {std::pair{'A', 2}, std::pair{'B', 3}, std::pair{'O', 2}, std::pair{'8', 3}, std::pair{'L', 1}, std::pair{'X', 1}})
-            QVERIFY2(simple::library::glyphOutline(QLatin1Char(c), 50).toSubpathPolygons().size() == n,
-                     qPrintable(QStringLiteral("%1: %2").arg(QLatin1Char(c)).arg(simple::library::glyphOutline(QLatin1Char(c), 50).toSubpathPolygons().size())));
         simple::ElementColors colors;
         colors.primary = Color(20, 120, 140);
         colors.second = Color(250, 190, 60);
@@ -38609,7 +38603,7 @@ private slots:
         namespace combos = simple::combos;
         const QStringList approved = approvedFamilies();
         const QStringList ids = combos::ids();
-        QVERIFY2(ids.size() >= 30 && ids.size() <= 50, qPrintable(QString::number(ids.size())));
+        QVERIFY2(ids.size() >= 90 && ids.size() <= 120, qPrintable(QString::number(ids.size())));
         QCOMPARE(QSet<QString>(ids.cbegin(), ids.cend()).size(), ids.size());
         for (const QString& f : combos::wantedFamilies())
             QVERIFY2(approved.contains(f), qPrintable(f));
@@ -38658,8 +38652,11 @@ private slots:
         auto* pane = bar->registerWidget(QStringLiteral("text"))->findChild<combos::CombosPane*>();
         QVERIFY(pane);
         QTRY_VERIFY(pane->isVisible());
+        // Rubrik «Titel» ganz (Runde D: Rubriken mit «Alle anzeigen ›»)
+        pane->openCategory(QStringLiteral("titles"));
         pane->flushThumbnails();
-        QCOMPARE(pane->tiles()->items().size(), ids.size());
+        const QStringList titles = combos::inCategory(QStringLiteral("titles"));
+        QCOMPARE(pane->tiles()->items().size(), titles.size());
         QVERIFY(pane->documentFontsBox()->isHidden());
         // Klick auf eine Kachel: Gruppe mitten auf der Seite, ein Rückgängig-Schritt
         const int undo = ed.document().undoCount();
@@ -38668,7 +38665,8 @@ private slots:
         QCOMPARE(ed.document().undoCount(), undo + 1);
         const auto* group = node_cast<GroupObject>(ed.selectedObjects().value(0));
         QVERIFY(group);
-        QCOMPARE(group->name(), combos::name(ids.at(1)));
+        QCOMPARE(group->name(), combos::name(titles.at(1)));
+        pane->showOverview();
         QVERIFY2(group->boundingRect().width() <= 148 * 0.6 * 1.05 && group->boundingRect().width() > 20, qPrintable(QString::number(group->boundingRect().width())));
         // Ziehen: Ziehdaten text:combo-…, Ablegen an der Stelle
         QCOMPARE(pane->tileDragData(0), QStringLiteral("text:") + ids.first());
@@ -39279,6 +39277,486 @@ private slots:
         }
         for (int i = 0; i < ed.documentCount(); ++i)
             ed.documentAt(i).setClean();
+    }
+    // --- «Einfach», Runde D (ROKA 17.12.2026): mehr Textgestaltungen, Farben, «Mehr» als Kacheln, handgezeichnete Linien ---
+
+    // Bildschirmfoto der Seitenleiste (hell und dunkel, eine Fenstergrösse), nur mit VEK_SCREENSHOT_DIR
+    static void canvaDShots(MainWindow& window, const QString& name, const std::function<void()>& prepare = {})
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            return;
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const QSize before = window.size();
+        window.resize(QSize(1366, 768));
+        QTest::qWait(80);
+        for (const bool dark : {false, true}) {
+            Options::instance().set(schemeKey, dark ? 2 : 1);
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            QTest::qWait(60);
+            if (prepare)
+                prepare();
+            QTest::qWait(120);
+            QWidget* bar = window.simpleSidebar();
+            (bar ? bar->grab() : window.grab()).save(dir + QStringLiteral("/canva-d-%1-%2.png").arg(name, dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+        }
+        Options::instance().set(schemeKey, 1);
+        theme::apply(theme::Scheme::Light);
+        window.resize(before);
+        QTest::qWait(60);
+    }
+    // Das Register der Seitenleiste so rollen, dass w oben steht
+    static void canvaDScrollTo(QWidget* w)
+    {
+        for (QWidget* p = w ? w->parentWidget() : nullptr; p; p = p->parentWidget())
+            if (auto* area = qobject_cast<QScrollArea*>(p)) {
+                if (area->widget())
+                    area->verticalScrollBar()->setValue(w->mapTo(area->widget(), QPoint(0, 0)).y() - 8);
+                break;
+            }
+    }
+
+private slots:
+    // Schriftkombinationen: rund 100 in zehn Rubriken (jede Kombination in genau einer), jeder Text Mustertext; Übersicht mit
+    // vier Kacheln je Rubrik, «Alle anzeigen ›» zeigt die Rubrik ganz, Klick fügt ein (ein Rückgängig-Schritt)
+    void canvaDFontCombosCategories()
+    {
+        namespace combos = simple::combos;
+        const QStringList ids = combos::ids();
+        QVERIFY2(ids.size() >= 100 && ids.size() <= 120, qPrintable(QString::number(ids.size())));
+        const QStringList cats = combos::categories();
+        QCOMPARE(cats.size(), 10);
+        int sum = 0;
+        for (const QString& key : cats) {
+            QVERIFY(!combos::categoryName(key).isEmpty());
+            const QStringList in = combos::inCategory(key);
+            QVERIFY2(in.size() >= 4, qPrintable(key));
+            sum += int(in.size());
+            for (const QString& id : in) {
+                QVERIFY2(ids.contains(id), qPrintable(id));
+                QCOMPARE(combos::categoryOf(id), key);
+            }
+        }
+        QCOMPARE(sum, ids.size()); // jede genau einmal
+        simple::ElementColors colors;
+        colors.primary = Color(0x13, 0x8d, 0x90);
+        colors.second = Color(0xf6, 0xb9, 0x3b);
+        colors.text = colors.dark = Color(0x22, 0x22, 0x22);
+        colors.light = Color(255, 255, 255);
+        for (const QString& id : ids) {
+            std::unique_ptr<GroupObject> group = combos::make(id, 100.0, colors);
+            QVERIFY2(group, qPrintable(id));
+            for (int i = 0; i < group->childCount(); ++i)
+                if (const auto* t = node_cast<TextObject>(group->child(i))) {
+                    // Marke für «Vor dem Druck prüfen»: Mustertext, bis er geändert wird
+                    QVERIFY2(!t->sampleText().isEmpty() && t->sampleText() == t->plainText(), qPrintable(id));
+                    QVERIFY2(!t->boundingRect().isEmpty(), qPrintable(id));
+                }
+            const QRectF b = group->boundingRect();
+            QVERIFY2(b.left() > -3 && b.right() < 103, qPrintable(id + QStringLiteral(" %1 %2").arg(b.left()).arg(b.right())));
+        }
+
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(148, 210), true);
+        bar->setCurrent(QStringLiteral("text"));
+        auto* pane = bar->registerWidget(QStringLiteral("text"))->findChild<combos::CombosPane*>();
+        QVERIFY(pane);
+        QTRY_VERIFY(pane->isVisible());
+        QVERIFY(pane->currentCategory().isEmpty());
+        for (const QString& key : cats) {
+            QVERIFY(pane->overviewTiles(key));
+            QCOMPARE(pane->overviewTiles(key)->items().size(), std::min<qsizetype>(4, combos::inCategory(key).size()));
+        }
+        // «Alle anzeigen ›» der Etiketten (echter Klick)
+        QToolButton* all = nullptr;
+        for (QToolButton* b : pane->findChildren<QToolButton*>(QStringLiteral("simpleComboShowAll")))
+            if (b->property("category").toString() == QLatin1String("labels"))
+                all = b;
+        QVERIFY(all);
+        QTest::mouseClick(all, Qt::LeftButton);
+        QCOMPARE(pane->currentCategory(), QStringLiteral("labels"));
+        QTRY_VERIFY(pane->tiles()->isVisible());
+        QVERIFY(!pane->overviewTiles(QStringLiteral("labels"))->isVisible());
+        const QStringList labels = combos::inCategory(QStringLiteral("labels"));
+        QCOMPARE(pane->tiles()->items().size(), labels.size());
+        pane->tileThumbnail(pane->tiles()->items().at(2), pane->tiles()->tileSize(), 1.0);
+        pane->flushThumbnails();
+        QVERIFY(!pane->tileThumbnail(pane->tiles()->items().at(2), pane->tiles()->tileSize(), 1.0).isNull());
+        const int undo = ed.document().undoCount();
+        const int before = int(ed.pickableObjects().size());
+        QTest::mouseClick(pane->tiles()->viewport(), Qt::LeftButton, {}, pane->tiles()->tileRect(2).center());
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* inserted = node_cast<GroupObject>(ed.selectedObjects().value(0));
+        QVERIFY(inserted);
+        QCOMPARE(inserted->name(), combos::name(labels.at(2)));
+        ed.document().undo();
+        QCOMPARE(int(ed.pickableObjects().size()), before);
+        canvaDShots(window, QStringLiteral("text-rubrik"), [pane] {
+            pane->flushThumbnails();
+            canvaDScrollTo(pane);
+            QCoreApplication::processEvents();
+            pane->flushThumbnails();
+        });
+        // Zurück zur Übersicht
+        QToolButton* back = pane->findChild<QToolButton*>(QStringLiteral("simpleCombosBack"));
+        QVERIFY(back);
+        QTest::mouseClick(back, Qt::LeftButton);
+        QVERIFY(pane->currentCategory().isEmpty());
+        QTRY_VERIFY(pane->overviewTiles(QStringLiteral("labels"))->isVisible());
+        canvaDShots(window, QStringLiteral("text-uebersicht"), [pane] {
+            pane->flushThumbnails();
+            canvaDScrollTo(pane);
+            QCoreApplication::processEvents();
+            pane->flushThumbnails();
+        });
+        // Bogen der Kombinationen in zwei Teilen (Prüfung der Gestaltung)
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            const int columns = 6, perSheet = 54;
+            const QSize cell(240, 150);
+            for (int sheetNo = 0; sheetNo * perSheet < ids.size(); ++sheetNo) {
+                const int count = int(std::min<qsizetype>(perSheet, ids.size() - sheetNo * perSheet));
+                QImage sheet(columns * cell.width(), ((count + columns - 1) / columns) * cell.height(), QImage::Format_ARGB32);
+                sheet.fill(QColor(0xe8, 0xea, 0xed));
+                for (int pass = 0; pass < 2; ++pass) {
+                    QPainter p(&sheet);
+                    for (int k = 0; k < count; ++k)
+                        p.drawPixmap(QPoint((k % columns) * cell.width() + 5, (k / columns) * cell.height() + 5),
+                                     pane->tileThumbnail(sheetNo * perSheet + k, cell - QSize(10, 10), 1.0));
+                    p.end();
+                    pane->flushThumbnails();
+                }
+                sheet.save(dir + QStringLiteral("/canva-d-kombinationen-%1.png").arg(sheetNo + 1));
+            }
+        }
+        cleanDocuments(window);
+    }
+
+    // Farben: dreimal so viele Paletten (lesbar: Text 7:1, die neuen Hauptfarben 3:1 auf dem Hintergrund), Verläufe, Muster,
+    // Hintergrundfarben und Grundfarben; ein neuer Verlauf und ein Muster einer Farbwelt als Hintergrund, je ein Rückgängig-Schritt
+    void canvaDColorSets()
+    {
+        namespace ds = simple::docstyle;
+        const QList<ds::Palette>& palettes = ds::palettes();
+        QVERIFY2(palettes.size() >= 96, qPrintable(QString::number(palettes.size())));
+        QSet<QString> ids, names;
+        for (int i = 0; i < palettes.size(); ++i) {
+            const ds::Palette& p = palettes[i];
+            QVERIFY2(!ids.contains(p.id) && !names.contains(p.name), qPrintable(p.id));
+            ids.insert(p.id);
+            names.insert(p.name);
+            const QColor bg = p.colors[std::size_t(ds::Role::Background)].toQColor();
+            QVERIFY2(theme::contrast(p.colors[std::size_t(ds::Role::Text)].toQColor(), bg) >= 7.0, qPrintable(p.id));
+            if (i >= 32)
+                QVERIFY2(theme::contrast(p.colors[std::size_t(ds::Role::Main)].toQColor(), bg) >= 3.0, qPrintable(p.id));
+        }
+        QVERIFY(simple::backgroundGradientCount() >= 3 * 14 + 2);
+        QCOMPARE(simple::backgroundPatternCount(), 36);
+        const QList<Color> basic = SimpleColorPopup::basicColors();
+        QCOMPARE(basic.size(), 40);
+        QSet<QString> hexes;
+        for (const Color& c : basic)
+            hexes.insert(c.toHex());
+        QCOMPARE(hexes.size(), basic.size());
+        for (const Color& old : {Color(214, 58, 38), Color(47, 127, 216), Color(255, 153, 204), Color(36, 27, 70)})
+            QVERIFY(basic.contains(old)); // die früheren Grundfarben bleiben
+        simple::Catalog catalog;
+        int solids = 0, gradients = 0, patterns = 0;
+        QSet<QString> patternNames;
+        for (int i : catalog.section(simple::Section::Backgrounds)) {
+            const simple::Element& e = catalog.elements()[i];
+            solids += e.id.startsWith(QLatin1String("bg-solid-"));
+            gradients += e.id.startsWith(QLatin1String("bg-grad-"));
+            if (e.id.startsWith(QLatin1String("bg-pattern-"))) {
+                ++patterns;
+                patternNames.insert(e.name);
+            }
+        }
+        QCOMPARE(solids, 36);
+        QCOMPARE(gradients, simple::backgroundGradientCount());
+        QCOMPARE(patterns, 36);
+        QCOMPARE(patternNames.size(), 36); // jedes Muster mit eigenem Namen
+
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        for (const QString& id : {QStringLiteral("bg-grad-30"), QStringLiteral("bg-pattern-20")}) {
+            simple::TileView* view = sectionViewWith(reg, simple::Section::Backgrounds, id);
+            QVERIFY2(view, qPrintable(id));
+            const int undo = ed.document().undoCount();
+            QVERIFY(clickTile(view, id));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            QVERIFY(ed.pageBackground());
+            const Fill fill = ed.pageBackground()->style().fill;
+            if (id.contains(QLatin1String("pattern"))) {
+                QVERIFY(fill.isPattern());
+            } else {
+                QVERIFY(fill.type == Fill::Type::Linear || fill.type == Fill::Type::Radial);
+            }
+            ed.document().undo();
+            QVERIFY(!ed.pageBackground());
+        }
+        canvaDShots(window, QStringLiteral("hintergruende"), [reg] {
+            reg->openSection(simple::Section::Backgrounds);
+            QCoreApplication::processEvents();
+            if (simple::TileView* v = sectionViewWith(reg, simple::Section::Backgrounds, QStringLiteral("bg-grad-20")))
+                canvaDScrollTo(v);
+            for (int i = 0; i < 12; ++i)
+                QTest::qWait(25);
+        });
+        cleanDocuments(window);
+    }
+
+    // Elemente › Mehr: Kacheln mit echter Vorschau (keine Schaltflächen mehr); Klick auf die Tabelle fügt 3 × 3 ein (ein
+    // Rückgängig-Schritt), QR-Code, QR-Rechnung und Strichcode rufen ihre Befehle wie bisher
+    void canvaDMoreTiles()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        for (const char* name : {"simpleInsertTable", "simpleInsertQr", "simpleInsertQrBill", "simpleInsertBarcode"})
+            QVERIFY(!reg->findChild<QPushButton*>(QString::fromLatin1(name)));
+        simple::TileView* more = reg->overviewView(simple::Section::More);
+        QVERIFY(more);
+        QCOMPARE(more->items().size(), 4);
+        QCOMPARE(more->columns(), 2);
+        for (const QString& id : {QStringLiteral("table"), QStringLiteral("more-qr"), QStringLiteral("more-qrbill"), QStringLiteral("more-barcode")}) {
+            const int row = more->rowOf(id);
+            QVERIFY2(row >= 0, qPrintable(id));
+            // echte Vorschau: auf dem weissen Blatt dunkle Bildpunkte (Linien, Module, Striche)
+            const QImage img = reg->thumbnail(more->items().at(row), more->tileSize(), 1.0).toImage();
+            QVERIFY2(!img.isNull(), qPrintable(id));
+            int dark = 0;
+            for (int y = 0; y < int(img.height() * 0.7); ++y)
+                for (int x = 0; x < img.width(); ++x)
+                    dark += qGray(img.pixel(x, y)) < 110 && qAlpha(img.pixel(x, y)) > 200;
+            QVERIFY2(dark > 20, qPrintable(id + QStringLiteral(" %1").arg(dark)));
+        }
+        // Tabelle
+        const int undo = ed.document().undoCount();
+        QVERIFY(clickTile(more, QStringLiteral("table")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* table = node_cast<TableObject>(ed.selectedObjects().value(0));
+        QVERIFY(table && table->rows() == 3 && table->columns() == 3);
+        ed.document().undo();
+        QVERIFY(ed.pickableObjects().empty());
+        // QR-Code, QR-Rechnung, Strichcode: der Befehl öffnet seinen Dialog bzw. fügt ein
+        for (const QString& id : {QStringLiteral("more-qr"), QStringLiteral("more-qrbill"), QStringLiteral("more-barcode")}) {
+            QString seen;
+            QTimer closer;
+            QObject::connect(&closer, &QTimer::timeout, &closer, [&seen] {
+                if (QWidget* modal = QApplication::activeModalWidget()) {
+                    seen = QString::fromLatin1(modal->metaObject()->className());
+                    if (auto* dialog = qobject_cast<QDialog*>(modal))
+                        dialog->reject();
+                    else
+                        modal->close();
+                }
+            });
+            closer.start(30);
+            const int objects = int(ed.pickableObjects().size());
+            QVERIFY(clickTile(more, id));
+            QTest::qWait(60);
+            closer.stop();
+            QVERIFY2(!seen.isEmpty() || int(ed.pickableObjects().size()) > objects, qPrintable(id));
+        }
+        canvaDShots(window, QStringLiteral("mehr"), [reg] {
+            reg->showOverview();
+            QCoreApplication::processEvents();
+            canvaDScrollTo(reg->overviewView(simple::Section::Mockups));
+            for (int i = 0; i < 12; ++i)
+                QTest::qWait(25);
+        });
+        cleanDocuments(window);
+    }
+
+    // Elemente › Linien › «Handgezeichnete Linien»: die linienartigen Striche als Verweis (gleiche Form wie bei den Strichen),
+    // neue Arten (Haarlinie, Kringellinie, Aufschwung, gestaffelt, Kringel in der Mitte); Klick fügt ein, ein Rückgängig-Schritt;
+    // die Suche über alles zeigt sie nur einmal (bei den Strichen)
+    void canvaDHandDrawnLines()
+    {
+        const QStringList strokes = simple::strokeIds();
+        const QStringList lines = simple::lineStrokeIds();
+        QVERIFY2(lines.size() >= 60, qPrintable(QString::number(lines.size())));
+        for (const char* id : {"stroke-u-hair-1", "stroke-u-coil-2", "stroke-u-flick-1", "stroke-u-stack-1", "stroke-d-curl-2"})
+            QVERIFY2(lines.contains(QString::fromLatin1(id)), id);
+        for (const char* id : {"stroke-a-curved-1", "stroke-m-check-1", "stroke-sw-circle-1"})
+            QVERIFY2(!lines.contains(QString::fromLatin1(id)), id); // Pfeile, Markierungen, Kreise nicht
+        simple::ElementColors colors;
+        colors.primary = Color(20, 120, 140);
+        colors.second = Color(250, 190, 60);
+        simple::Catalog catalog;
+        for (const QString& id : lines) {
+            QVERIFY(strokes.contains(id));
+            const simple::Element* e = catalog.find(QStringLiteral("hand-") + id);
+            QVERIFY2(e && e->section == simple::Section::Lines && e->group == QStringLiteral("Handgezeichnete Linien"), qPrintable(id));
+            QCOMPARE(e->name, simple::strokeName(id));
+            // Verweis: dieselbe Form wie der Strich
+            std::unique_ptr<DrawObject> stroke = simple::makeStroke(id, 60.0, colors);
+            std::unique_ptr<DrawObject> line = simple::makeElement(QStringLiteral("hand-") + id, *m_editor, 60.0, colors);
+            QVERIFY(stroke && line);
+            QCOMPARE(line->path().elementCount(), stroke->path().elementCount());
+            QVERIFY(qAbs(line->boundingRect().width() - stroke->boundingRect().width()) < 1e-6);
+        }
+        // neue Arten: gefüllte Kurve in voller Breite
+        for (const char* id : {"stroke-u-hair-2", "stroke-u-coil-1", "stroke-u-flick-2", "stroke-u-stack-2", "stroke-d-curl-1"}) {
+            std::unique_ptr<DrawObject> o = simple::makeStroke(QString::fromLatin1(id), 60.0, colors);
+            QVERIFY2(node_cast<CurveObject>(o.get()), id);
+            QVERIFY2(qAbs(o->boundingRect().width() - 60.0) < 1.0 && o->boundingRect().height() > 0.3, id);
+            QVERIFY(o->style().fill == Fill::solid(colors.primary));
+        }
+        // Suche: über alles nur bei den Strichen, im Abschnitt «Linien» auch dort
+        bool inLines = false, inStrokes = false;
+        for (const simple::Catalog::Group& g : catalog.search(QStringLiteral("Kringellinie"))) {
+            inLines = inLines || g.section == simple::Section::Lines;
+            inStrokes = inStrokes || g.section == simple::Section::Strokes;
+        }
+        QVERIFY(inStrokes && !inLines);
+        QVERIFY(!catalog.search(QStringLiteral("Kringellinie"), simple::Section::Lines).isEmpty());
+
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        simple::TileView* overview = reg->overviewView(simple::Section::Lines);
+        QVERIFY(overview && overview->rowOf(QStringLiteral("hand-stroke-u-coil-1")) >= 0 && overview->rowOf(QStringLiteral("line")) >= 0);
+        const int undo = ed.document().undoCount();
+        QVERIFY(clickTile(overview, QStringLiteral("hand-stroke-u-coil-1")));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        const auto* curve = node_cast<CurveObject>(ed.selectedObjects().value(0));
+        QVERIFY(curve);
+        QCOMPARE(curve->name(), simple::strokeName(QStringLiteral("stroke-u-coil-1")));
+        ed.document().undo();
+        QVERIFY(ed.pickableObjects().empty());
+        // «Alle anzeigen»: eigene Gruppe mit drei breiten Kacheln je Reihe
+        simple::TileView* group = sectionViewWith(reg, simple::Section::Lines, QStringLiteral("hand-stroke-d-curl-2"));
+        QVERIFY(group);
+        QCOMPARE(group->columns(), 3);
+        QCOMPARE(group->items().size(), lines.size());
+        // Bogen: die neuen Striche und die Muster der Farbwelten, wie in den Kacheln
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QStringList sheetIds;
+            for (const QString& id : lines)
+                if (id.contains(QLatin1String("-u-hair-")) || id.contains(QLatin1String("-u-coil-")) || id.contains(QLatin1String("-u-flick-"))
+                    || id.contains(QLatin1String("-u-stack-")) || id.contains(QLatin1String("-d-curl-")))
+                    sheetIds << QStringLiteral("hand-") + id;
+            for (int i = 12; i < simple::backgroundPatternCount(); ++i)
+                sheetIds << QStringLiteral("bg-pattern-%1").arg(i);
+            const int columns = 6;
+            const QSize cell(200, 124);
+            QImage sheet(columns * cell.width(), int((sheetIds.size() + columns - 1) / columns) * cell.height(), QImage::Format_ARGB32);
+            sheet.fill(QColor(0xe8, 0xea, 0xed));
+            for (int pass = 0; pass < 2; ++pass) {
+                QPainter p(&sheet);
+                for (int k = 0; k < sheetIds.size(); ++k)
+                    p.drawPixmap(QPoint((k % columns) * cell.width() + 4, (k / columns) * cell.height() + 4),
+                                 reg->thumbnail(reg->catalog().indexOf(sheetIds[k]), cell - QSize(8, 8), 1.0));
+                p.end();
+                reg->flushThumbnails();
+            }
+            sheet.save(dir + QStringLiteral("/canva-d-striche-muster.png"));
+        }
+        canvaDShots(window, QStringLiteral("linien"), [reg] {
+            if (simple::TileView* v = sectionViewWith(reg, simple::Section::Lines, QStringLiteral("hand-stroke-u-brush-1")))
+                canvaDScrollTo(v);
+            for (int i = 0; i < 16; ++i)
+                QTest::qWait(25);
+        });
+        cleanDocuments(window);
+    }
+
+    // --- Elementdaten neben dem Programm (ROKA 17.12.2026) --------------------------------------------------------------
+private:
+    static const TextObject* firstText(const DrawObject& o)
+    {
+        if (auto* t = dynamic_cast<const TextObject*>(&o))
+            return t;
+        for (int i = 0; i < o.childCount(); ++i)
+            if (auto* c = dynamic_cast<const DrawObject*>(o.child(i)))
+                if (const TextObject* t = firstText(*c))
+                    return t;
+        return nullptr;
+    }
+private slots:
+    void elementDataRoundTrip()
+    {
+        // Exporter: resources/elements neu schreiben, beide Fassungen laden: gleiche Einträge (Namen, Gruppen) und Objekte
+        QTemporaryDir work;
+        QVERIFY(work.isValid());
+        QString where;
+        QCOMPARE(simple::elementexport::roundTrip(QStringLiteral(VEK_SOURCE_DIR "/resources/elements"), work.path(), &where), 0);
+        // Die Pakete im Bauordner (data/elements-<abschnitt>.rcc) enthalten dieselben Einträge
+        for (const QString& key : simple::elementexport::dataSections()) {
+            const QByteArray packed = QJsonDocument(simple::elementdata::readJson(key, QStringLiteral("index.json"))).toJson();
+            simple::elementdata::setSourceDirectory(work.path());
+            const QByteArray written = QJsonDocument(simple::elementdata::readJson(key, QStringLiteral("index.json"))).toJson();
+            simple::elementdata::setSourceDirectory(QString());
+            QVERIFY2(!packed.isEmpty() && packed == written, qPrintable(key));
+        }
+        QCOMPARE(simple::elementdata::entries(QStringLiteral("shapes")).size(), 295);
+        QCOMPARE(simple::elementdata::entries(QStringLiteral("textdesigns")).size(), 102);
+        QCOMPARE(simple::docstyle::palettes().size(), 96);
+        QCOMPARE(simple::docstyle::fontPairs().size(), 22);
+        // Platzhalter: Farben, Breite und Schrift kommen an; Texte der Textdesigns bleiben Mustertext (Vor dem Druck prüfen)
+        simple::ElementColors c;
+        c.primary = Color(10, 90, 160);
+        c.second = Color(240, 160, 20);
+        c.text = Color(20, 20, 20);
+        c.dark = Color(5, 5, 5);
+        c.light = Color(255, 255, 255);
+        c.font = QStringLiteral("Arial");
+        std::unique_ptr<GroupObject> sticker = simple::makeSticker(QStringLiteral("sticker-new"), 50.0, c);
+        QVERIFY(sticker);
+        QVERIFY(sticker->accent() && sticker->accent()->toHex() == c.primary.toHex());
+        QVERIFY2(sticker->boundingRect().width() > 40 && sticker->boundingRect().width() < 55, qPrintable(QString::number(sticker->boundingRect().width())));
+        const TextObject* label = firstText(*sticker);
+        QVERIFY(label);
+        QCOMPARE(label->paragraphs().first().runs.first().format.family, QStringLiteral("Arial"));
+        QCOMPARE(label->plainText(), SimpleSidebar::tr("NEU"));
+        std::unique_ptr<GroupObject> combo = simple::combos::make(QStringLiteral("combo-headline"), 80.0, c, simple::combos::Fonts{QStringLiteral("Georgia"), QStringLiteral("Arial")});
+        QVERIFY(combo);
+        const TextObject* title = firstText(*combo);
+        QVERIFY(title && title->isUnchangedSample());
+        QCOMPARE(title->paragraphs().first().runs.first().format.family, QStringLiteral("Georgia"));
+        // Breite wächst mit, feste Werte bleiben
+        std::unique_ptr<DrawObject> a = simple::library::makeShape(QStringLiteral("shape-heart-round"), 40.0, c);
+        std::unique_ptr<DrawObject> b = simple::library::makeShape(QStringLiteral("shape-heart-round"), 80.0, c);
+        QVERIFY(a && b);
+        QVERIFY(std::abs(b->boundingRect().width() - 2 * a->boundingRect().width()) < 0.01);
+        QCOMPARE(a->style().fill.color.toHex(), c.primary.toHex());
+    }
+    void elementDataMissingPack()
+    {
+        // Fehlt ein Paket, zeigt der Abschnitt einen Hinweis statt leerer Kacheln
+        QTemporaryDir empty;
+        QVERIFY(empty.isValid());
+        simple::elementdata::setSourceDirectory(empty.path());
+        QVERIFY(!simple::elementdata::available(QStringLiteral("shapes")));
+        QVERIFY(simple::elementdata::missingHint(QStringLiteral("Formen"), QStringLiteral("shapes")).contains(QStringLiteral("data/elements-shapes.rcc")));
+        QVERIFY(!simple::library::makeShape(QStringLiteral("shape-heart-round"), 40.0, simple::ElementColors()));
+        {
+            PerspectiveScope scope;
+            MainWindow window;
+            simple::ElementsRegister* reg = openElements(window);
+            QVERIFY(reg);
+            QVERIFY(reg->catalog().section(simple::Section::Shapes).isEmpty());
+            auto* hint = reg->findChild<QLabel*>(QStringLiteral("simpleDataMissing-shapes"));
+            QVERIFY(hint);
+            QVERIFY(hint->text().contains(QStringLiteral("elements-shapes.rcc")));
+            // Symbole und Grafiken haben eigene Pakete und bleiben
+            QVERIFY(!reg->catalog().section(simple::Section::Icons).isEmpty());
+        }
+        simple::elementdata::setSourceDirectory(QString());
+        QVERIFY(simple::elementdata::available(QStringLiteral("shapes")));
+        QVERIFY(simple::library::makeShape(QStringLiteral("shape-heart-round"), 40.0, simple::ElementColors()));
     }
 };
 

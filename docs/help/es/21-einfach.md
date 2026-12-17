@@ -308,14 +308,14 @@ La pestaña **Diseños** prepara la página actual con un diseño básico: campo
 - Si ya hay algo en la página, TANGENTA pregunta: **Añadir diseño** conserva los objetos existentes, **Sustituir página** los quita (un [fondo](#simple-elemente-backgrounds) bloqueado se mantiene) y **Cancelar** no cambia nada. Con **No volver a preguntar**, la respuesta se aplica en adelante; **Volver a preguntar**, abajo en la pestaña, vuelve a activar la pregunta.
 - **Colocar fotos:** arrastre una foto de [Fotos](#simple-fotos), de la [Búsqueda de imágenes](#simple-bildersuche) o del Explorador de archivos a un campo con «Arrastre una foto aquí». Un doble clic mueve la foto dentro del campo.
 - **Cambiar los textos:** los textos son textos de muestra con las fuentes del documento (con paquete de CI, con sus estilos de párrafo). Un doble clic selecciona el texto; después, simplemente empiece a escribir.
-- **Buscar:** el campo de arriba encuentra diseños por nombre y tipo, por ejemplo «3 fotos», «a sangre», «cita» o «columnas».
+- **Buscar:** el campo de arriba encuentra diseños por nombre, tipo y ocasión, por ejemplo «3 fotos», «a sangre», «cita», «tarjeta de visita» o «factura QR».
 - La estrella de una miniatura añade un diseño a **Favoritos**; **Usados recientemente** muestra los diseños aplicados últimamente.
 
 Cada grupo muestra los diseños más importantes; **Ver todo ›** abre el grupo completo y **‹ Diseños** vuelve atrás. «A sangre» significa que la foto llega hasta el borde de la hoja (hasta el sangrado), de modo que tras el corte no queda ningún borde blanco.
 
-### Solo fotos {#simple-layouts-photos}
+### Collage de fotos y cuadrícula {#simple-layouts-photos}
 
-De uno a seis campos de foto: una foto grande, dos una junto a otra o una encima de otra, una grande a la izquierda con dos a la derecha, tres columnas, cuadrículas de cuatro y de seis campos, cinco fotos y tres polaroids inclinadas. Muchos existen también a sangre. Entre los campos queda siempre la misma separación.
+De una a dieciséis casillas de foto: una foto grande, dos una al lado de otra o una encima de otra, una grande a la izquierda o a la derecha con dos al lado, tres columnas, una foto grande con una franja o con fotos pequeñas alrededor, un mosaico, cuadrículas de cuatro a dieciséis casillas y tres Polaroid inclinadas. Muchos existen también a sangre. Entre las casillas queda en todas partes la misma separación.
 
 ### Foto y texto {#simple-layouts-phototext}
 
@@ -328,6 +328,15 @@ Páginas solo con texto: título y subtítulo, título y texto, título con dos 
 ### Con bloque de color {#simple-layouts-color}
 
 Diseños con una superficie en el color principal del documento (con paquete de CI, su color corporativo): franja de color arriba, foto con franja de color abajo, mitad foto y mitad color, superficie de color a la izquierda, una tarjeta de invitación sobre un fondo ligeramente tintado, una foto sobre una superficie de color y una cita entre dos fotos. Los textos sobre la superficie de color son claros. El color se cambia como en cualquier objeto, en la [barra contextual](#simple-context).
+
+### Diseños por ocasión {#simple-layouts-occasions}
+
+Otras categorías preparan una página para un fin concreto: **Folleto**, **Cartel**, **Invitación**, **Tarjeta de felicitación**, **Tarjeta de visita**, **Carta**, **Factura y presupuesto**, **Menú**, **Redes sociales** y **Presentación**. Son disposiciones de marcadores de posición, no plantillas terminadas: casillas de foto, textos de muestra, líneas y superficies de color dentro de la caja tipográfica, con distancia al borde.
+
+- Cada diseño está pensado para determinados formatos, por ejemplo «Tarjeta de visita 85 × 55 mm» o «Diapositiva 16:9 o 4:3»; la información sobre herramientas de la miniatura los indica. Los diseños para la orientación de su página (vertical, horizontal, cuadrada) aparecen primero en cada categoría. En otros formatos se adaptan igualmente.
+- **Carta** y **Factura y presupuesto** colocan la dirección según la norma suiza (SN 010130) a la derecha, en la ventana del sobre C5/C6: a 118 mm del borde izquierdo y a 50 mm del borde superior. **Factura con factura QR** añade abajo la parte de pago con el recibo (210 × 105 mm), con beneficiario, moneda e idioma de **Herramientas › Opciones › Global › Factura QR**; los demás campos terminan por encima. En una página más pequeña que A4 vertical falta la parte de pago.
+- Los colores y las fuentes siguen el estilo del documento (funciones de color en la pestaña **Marca**) o el paquete de CI.
+- Todos los textos están marcados como texto de muestra: [Comprobar antes de imprimir](#simple-print-check) los señala hasta que los cambie.
 
 ## Elementos {#simple-elemente}
 
@@ -355,12 +364,15 @@ Las formas siguen siendo editables. Los polígonos y las estrellas conservan sus
 | **Líneas con flecha** | puntas rellenas y abiertas, punta estrecha, punta de arpón, punta doble, media punta, flechas discontinuas y de puntos |
 | **Extremos de línea** | puntos, anillos, cuadrados y rombos (rellenos y vacíos), línea de cota, punto y flecha |
 | **Curvas y en ángulo** | línea curva y flecha curva, arco, flecha en ángulo y en escalón, línea ondulada y en zigzag, flecha con bucle |
+| **Líneas dibujadas a mano** | subrayados de pincel, líneas finas, trazos de lápiz y de tiza, líneas de rizos, trazos ascendentes, trazos escalonados, trazos curvos, separadores y líneas decorativas (también con un rizo en el centro) |
+
+Las líneas dibujadas a mano son las mismas que en [Trazos y acentos](#simple-elemente-strokes); la vista general de las líneas muestra cuatro de ellas en la segunda fila.
 
 Si hay una línea seleccionada, la [barra contextual](#simple-context) muestra, junto a **Color** y **Grosor**, los botones **Tipo de trazo** (continua, discontinua, de puntos) y **Extremos de línea**. Este último ofrece arriba la elección rápida (sin flecha, flecha al final, al inicio, en ambos extremos) y, debajo, todos los extremos de línea por separado para **Inicio** y **Final**: flechas abiertas y rellenas, círculo, anillo, cuadrado, rombo (relleno y vacío), barra transversal y punto. Esto vale para cualquier línea, también para una que haya dibujado usted.
 
 ### Trazos y acentos {#simple-elemente-strokes}
 
-Unos 130 trazos que parecen hechos a mano: **Subrayados**, **Pinceladas y trazos curvos**, **Separadores y líneas decorativas**, **Flechas dibujadas a mano**, **Círculos y marcas** (rodeado, marca de verificación, signo de exclamación, chispas) y **Llaves y marcos**. Además, las pinceladas con trazo artístico: Pincelada, Subrayado, Trazo curvo, Rodeado, Rotulador y Onda de pincel.
+Unos 135 trazos que parecen hechos a mano: **Subrayados** (entre ellos líneas finas, líneas de rizos, trazos ascendentes y trazos escalonados), **Pinceladas y trazos curvos**, **Separadores y líneas decorativas**, **Flechas dibujadas a mano**, **Círculos y marcas** (rodeado, marca de verificación, signo de exclamación, chispas) y **Llaves y marcos**. Además, las pinceladas con trazo artístico: Pincelada, Subrayado, Trazo curvo, Rodeado, Rotulador y Onda de pincel.
 
 Un trazo es una superficie rellena: se cambia de color en la barra contextual, en **Relleno**, y al ampliarlo crece en proporción.
 
@@ -505,7 +517,7 @@ Todo lo demás se explica en [Gráficos](04-objekte.md#charts) y [Datos del grá
 
 ### Fondos {#simple-elemente-backgrounds}
 
-Un clic coloca un fondo en la página actual: **Colores** (primero los colores del documento o del CI), **Degradados** (entre ellos «Degradado en el color principal» y «Degradado color principal y secundario») y **Patrones** como puntos, rayas, cuadros y ondas.
+Un clic coloca un fondo en la página actual: **Colores** (primero los colores del documento o del CI, después 36 tonos básicos claros, medios y oscuros), **Degradados** (entre ellos «Degradado en el color principal» y «Degradado color principal y secundario», además de más de 40 degradados y halos de luz combinados) y 36 **Patrones** como puntos, rayas, cuadros, rombos y ondas: unos suaves en el color principal del documento, otros en mundos de color fijos como Arena, Salvia, Cielo, Rosado, Noche o Tiza.
 
 - El fondo cubre toda la página, incluido el sangrado.
 - Queda al fondo de todo, en la capa «Fondo», y está bloqueado. Así no lo moverá por descuido al hacer clic en la página.
@@ -555,6 +567,8 @@ En la barra de propiedades de un mockup están los mismos ajustes que en la barr
 
 ### Más {#simple-elemente-more}
 
+Los cuatro elementos aparecen como miniaturas con una vista previa real y su nombre debajo. Un clic actúa así:
+
 | Elemento | Efecto |
 |---|---|
 | **Tabla** | 3 × 3 celdas en el centro de la página; véase [Tabla](03-werkzeuge.md#tool-table) |
@@ -595,7 +609,22 @@ Si el documento tiene un paquete de CI, los textos toman sus estilos de párrafo
 
 ### Combinaciones de fuentes {#simple-text-combos}
 
-En **Combinaciones de fuentes** hay unas 40 composiciones de texto ya preparadas: título con subtítulo, cita, precio, descuento, rebajas por triplicado, inauguración, invitación, reserva la fecha, concierto, mercado de pulgas, horario, vale, fecha, capítulo, aniversario y otras. Cada una es un grupo de textos en dos o tres fuentes que combinan entre sí, a veces con una línea o una franja de color.
+En **Combinaciones de fuentes** hay unas 100 composiciones de texto ya preparadas. Cada una es un grupo de textos en dos o tres fuentes combinadas, a veces con una línea, un marco, una etiqueta o una franja de color. Están ordenadas por secciones; cada sección muestra cuatro composiciones, **Ver todo ›** muestra la sección completa y **‹ Todas las combinaciones** vuelve atrás.
+
+| Sección | Ejemplos |
+|---|---|
+| **Títulos y subtítulos** | Titular con subtítulo, Título con barra, etiqueta o resaltado, Capítulo, número grande |
+| **Rebajas y descuentos** | Rebajas por triplicado, Porcentaje grande, Botón rebajas, Cinta de rebajas, Black Week, Liquidación, Etiqueta de descuento |
+| **Precios y ofertas** | Precio, Etiqueta de precio, Precio en círculo, 2 por 1, Nueva colección, Envío gratis, Vale |
+| **Ocasiones y eventos** | Fiesta de verano, Festival, Inauguración, Concierto, Mercado semanal, Fiesta en la piscina, Noche de juegos, Lectura |
+| **Invitaciones y Save the Date** | Invitación, Estás invitado, Save the Date con marco o con fecha, cena, cumpleaños, Boda |
+| **Citas y avisos** | Cita, Cita enmarcada, Frase, ¿Sabía que…?, Dato en cifras, Aviso importante, Nota a mano |
+| **Cartas y menús** | Menú del día, Carta de cafés, Platos con precio, Menú de mediodía, Brunch, Happy Hour, Pizza, Postres |
+| **Horarios e información** | Horario (también como tabla), Abierto, Cerrado por vacaciones, Contacto, Dirección, Reserva, Wi-Fi, Buscamos personal |
+| **Etiquetas** | Casero, Etiqueta de tarro, Sello natural, Hecho a mano, Nuevo, Etiqueta artesanal, Limitado, Etiqueta de regalo, Vegano |
+| **Saludos y festividades** | Bienvenidos, Gracias, Feliz Navidad, Feliz Año Nuevo |
+
+Todos los textos son textos de muestra: mientras no cambie uno, [Comprobar antes de imprimir](#simple-print-check) lo señala.
 
 - **Hacer clic** inserta la composición en el centro de la página, como máximo con tres quintos de la anchura de la página. **Arrastrar** la coloca donde suelte el botón del ratón. Ambas acciones son un paso de deshacer.
 - **Cambiar el texto:** haga doble clic en un texto del grupo y escriba el suyo.
@@ -660,7 +689,7 @@ Un clic en un campo abre la selección de color; el color nuevo sustituye esa fu
 
 #### Paletas de colores {#simple-marke-palettes}
 
-Unas 30 paletas de cinco colores cada una, uno para cada función. Un clic cambia los colores del documento: superficies, degradados, patrones, contornos, texto, sombras de bloque, tablas y gráficos, además de los estilos de párrafo, la [paleta del documento](05-fuellung-kontur.md) y el color de fondo de las páginas. Si el documento aún no tiene fondo y el fondo de la paleta no es blanco, las páginas lo reciben como color de fondo, para que, por ejemplo, el texto claro de una paleta oscura siga siendo legible. En cambio, si el fondo es oscuro o de un color intenso (por ejemplo, un cartel rojo con texto blanco) y la paleta es clara, lo claro y lo oscuro se mantienen como están: el fondo toma el color principal de la paleta (o su color de texto oscuro) y el texto, su fondo claro. **Mostrar las … paletas ›** las muestra todas. La paleta elegida aparece enmarcada.
+Casi 100 paletas de cinco colores cada una, uno para cada función; en cada paleta el texto destaca claramente sobre el fondo. Un clic cambia los colores del documento: superficies, degradados, patrones, contornos, texto, sombras de bloque, tablas y gráficos, además de los estilos de párrafo, la [paleta del documento](05-fuellung-kontur.md) y el color de fondo de las páginas. Si el documento aún no tiene fondo y el fondo de la paleta no es blanco, las páginas lo reciben como color de fondo, para que, por ejemplo, el texto claro de una paleta oscura siga siendo legible. En cambio, si el fondo es oscuro o de un color intenso (por ejemplo, un cartel rojo con texto blanco) y la paleta es clara, lo claro y lo oscuro se mantienen como están: el fondo toma el color principal de la paleta (o su color de texto oscuro) y el texto, su fondo claro. **Mostrar las … paletas ›** las muestra todas. La paleta elegida aparece enmarcada.
 
 Después, la paleta cuenta como estilo del documento y se guarda con él: las formas, pegatinas, diseños, textos y combinaciones de fuentes nuevos llegan con sus colores.
 
@@ -779,7 +808,7 @@ Si la ventana es estrecha, los botones solo muestran su icono (el nombre aparece
 
 **Más …** abre los cuadros de diálogo completos como en «Avanzado»; según la selección, por ejemplo **Carácter y párrafo …**, **Estilos …**, **Relleno …**, **Relleno degradado …**, **Pluma de contorno …**, **Esquinas …**, **Transformar …** y **Propiedades de objeto …**. Si no hay nada seleccionado, ofrece **Configurar página …**, **Fondo …** y **Administrar páginas …**; con una imagen, todos los comandos del menú **Mapas de bits**.
 
-**Elegir colores:** un botón de color abre una selección con los **Colores corporativos** del CI, los **Colores del documento**, los **Colores de fotos** (colores principales de las fotos del documento; véase [Colores de las fotos](#simple-photo-colors)) y los **Colores básicos**; **Ninguno** quita el color y **Más colores …** abre el cuadro de diálogo de color completo. Un color corporativo queda vinculado al CI. Si el color anterior aparece también en otras partes del documento, abajo aparece el interruptor **Cambiar en todas partes**: activado, el color elegido lo sustituye en todas las páginas; véase [Cambiar el color en todas partes](#simple-color-replace).
+**Elegir colores:** un botón de color abre una selección con los **Colores corporativos** del CI, los **Colores del documento**, los **Colores de fotos** (colores principales de las fotos del documento; véase [Colores de las fotos](#simple-photo-colors)) y los **Colores básicos** (40 colores: tonos de gris y luego un tono por columna en los grados claro, intenso, profundo y oscuro); **Ninguno** quita el color y **Más colores …** abre el cuadro de diálogo de color completo. Un color corporativo queda vinculado al CI. Si el color anterior aparece también en otras partes del documento, abajo aparece el interruptor **Cambiar en todas partes**: activado, el color elegido lo sustituye en todas las páginas; véase [Cambiar el color en todas partes](#simple-color-replace).
 
 **Sangrado:** hasta dónde pueden sobrepasar el borde de la página los fondos y las imágenes. Las imprentas suelen pedir 3 mm. El valor también se aplica a **PDF para la imprenta**.
 

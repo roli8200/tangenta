@@ -308,14 +308,14 @@ La scheda **Layout** imposta la pagina corrente con un layout di base: aree foto
 - Se sulla pagina c'è già qualcosa, TANGENTA chiede: **Aggiungi layout** mantiene gli oggetti esistenti, **Sostituisci pagina** li rimuove (uno [sfondo](#simple-elemente-backgrounds) bloccato resta), **Annulla** non modifica nulla. Con **Non chiedere più** la risposta vale d'ora in poi; **Chiedi di nuovo** in fondo alla scheda riattiva la domanda.
 - **Inserire le foto:** trascinare una foto da [Foto](#simple-fotos), dalla [Ricerca immagini](#simple-bildersuche) o da Esplora file su un'area con «Trascina qui una foto». Con un doppio clic si sposta la foto all'interno dell'area.
 - **Modificare i testi:** i testi sono testi di esempio nei caratteri del documento (con un pacchetto CI nei suoi stili di paragrafo). Un doppio clic seleziona il testo, poi basta iniziare a scrivere.
-- **Cercare:** il campo in alto trova i layout per nome e tipo, ad esempio «3 foto», «al vivo», «citazione» o «colonne».
+- **Cercare:** il campo in alto trova i layout per nome, tipo e occasione, ad esempio «3 foto», «al vivo», «citazione», «biglietto da visita» o «QR-fattura».
 - La stella su una miniatura aggiunge un layout ai **Preferiti**; **Usati di recente** mostra i layout applicati di recente.
 
 Ogni gruppo mostra i layout principali; **Mostra tutto ›** apre l'intero gruppo, **‹ Layout** riporta indietro. «Al vivo» significa che la foto arriva fino al bordo del foglio (nell'abbondanza), così dopo il taglio non resta un bordo bianco.
 
-### Solo foto {#simple-layouts-photos}
+### Collage di foto e griglia {#simple-layouts-photos}
 
-Da una a sei aree foto: una foto grande, due affiancate o sovrapposte, una grande a sinistra con due a destra, tre colonne, griglie con quattro e sei aree, cinque foto e tre Polaroid inclinate. Molti esistono anche al vivo. Tra le aree resta ovunque la stessa distanza.
+Da uno a sedici riquadri per foto: una foto grande, due affiancate o sovrapposte, una grande a sinistra o a destra con due accanto, tre colonne, una foto grande con una striscia o con piccole foto intorno, un mosaico, griglie da quattro a sedici riquadri e tre Polaroid inclinate. Molti esistono anche al vivo. Tra i riquadri resta ovunque la stessa distanza.
 
 ### Foto e testo {#simple-layouts-phototext}
 
@@ -328,6 +328,15 @@ Pagine solo con testo: titolo e sottotitolo, titolo e testo, titolo con due o tr
 ### Con campitura {#simple-layouts-color}
 
 Layout con un'area nel colore principale del documento (con un pacchetto CI il suo colore del marchio): fascia colorata in alto, foto con fascia colorata sotto, metà foto e metà colore, campitura a sinistra, un biglietto d'invito su fondo leggermente colorato, una foto su una campitura e una citazione tra due foto. I testi sulla campitura sono chiari. Il colore si cambia come per qualsiasi oggetto nella [barra contestuale](#simple-context).
+
+### Layout per occasione {#simple-layouts-occasions}
+
+Altre categorie impostano una pagina per uno scopo preciso: **Volantino**, **Manifesto**, **Invito**, **Biglietto d’auguri**, **Biglietto da visita**, **Lettera**, **Fattura e preventivo**, **Menù**, **Social media** e **Presentazione**. Sono disposizioni di segnaposto, non modelli finiti: riquadri per foto, testi di esempio, linee e campiture nella gabbia tipografica, con una distanza dal bordo.
+
+- Ogni layout è pensato per determinati formati, ad esempio «Biglietto da visita 85 × 55 mm» o «Diapositiva 16:9 o 4:3»; il tooltip della miniatura li indica. I layout per l'orientamento della pagina (verticale, orizzontale, quadrato) sono in testa a ogni categoria. Su altri formati si adattano comunque.
+- **Lettera** e **Fattura e preventivo** collocano l'indirizzo secondo la norma svizzera (SN 010130) a destra nella finestra della busta C5/C6: a 118 mm dal bordo sinistro e a 50 mm dal bordo superiore. **Fattura con QR-fattura** aggiunge in basso la sezione pagamento con la ricevuta (210 × 105 mm), con beneficiario, valuta e lingua da **Strumenti › Opzioni › Globale › QR-fattura**; gli altri campi finiscono sopra. Su una pagina più piccola di un A4 verticale la sezione pagamento manca.
+- Colori e caratteri seguono lo stile del documento (ruoli dei colori nella scheda **Marchio**) o il pacchetto CI.
+- Tutti i testi sono contrassegnati come testo di esempio: [Controlla prima della stampa](#simple-print-check) li segnala finché non vengono modificati.
 
 ## Elementi {#simple-elemente}
 
@@ -355,12 +364,15 @@ Le forme restano modificabili. Poligoni e stelle mantengono i loro angoli e le l
 | **Linee con freccia** | punte piene e aperte, punta sottile, uncino, doppia punta, mezza punta, frecce tratteggiate e punteggiate |
 | **Estremità della linea** | punti, anelli, quadrati e rombi (pieni e aperti), linea di quota, punto e freccia |
 | **Curve e ad angolo** | linea curva e freccia curva, arco, freccia ad angolo e a gradini, linea ondulata e a zigzag, freccia con occhiello |
+| **Linee disegnate a mano** | sottolineature a pennello, linee sottilissime, tratti a matita e a gesso, linee a riccioli, tratti rialzati, tratti sfalsati, svolazzi, separatori e linee decorative (anche con un ricciolo al centro) |
+
+Le linee disegnate a mano sono le stesse di [Tratti e accenti](#simple-elemente-strokes); la panoramica delle linee ne mostra quattro nella seconda fila.
 
 Se è selezionata una linea, la [barra contestuale](#simple-context) mostra accanto a **Colore** e **Spessore** i pulsanti **Tipo di tratteggio** (continua, tratteggiata, punteggiata) ed **Estremità della linea**. Quest'ultimo offre in alto la scelta rapida (senza freccia, freccia alla fine, all'inizio, a entrambe le estremità) e sotto, separatamente per **Inizio** e **Fine**, tutte le estremità: frecce aperte e piene, cerchio, anello, quadrato, rombo (pieni e aperti), trattino trasversale e punto. Questo vale per ogni linea, anche per una disegnata personalmente.
 
 ### Tratti e accenti {#simple-elemente-strokes}
 
-Circa 130 tratti che sembrano tracciati a mano: **Sottolineature**, **Pennellate e svolazzi**, **Separatori e linee decorative**, **Frecce disegnate a mano**, **Cerchi e segni** (cerchiato, spunta, punto esclamativo, scintillio) e **Parentesi e cornici**. In più le pennellate con tratto artistico: Pennellata, Sottolineatura, Svolazzo, Cerchiato, Evidenziatore e Onda a pennello.
+Circa 135 tratti che sembrano tracciati a mano: **Sottolineature** (tra cui linee sottilissime, linee a riccioli, tratti rialzati e tratti sfalsati), **Pennellate e svolazzi**, **Separatori e linee decorative**, **Frecce disegnate a mano**, **Cerchi e segni** (cerchiato, spunta, punto esclamativo, scintillio) e **Parentesi e cornici**. In più le pennellate con tratto artistico: Pennellata, Sottolineatura, Svolazzo, Cerchiato, Evidenziatore e Onda a pennello.
 
 Un tratto è un'area piena: si ricolora nella barra contestuale in **Riempimento** e cresce quando lo si ingrandisce.
 
@@ -505,7 +517,7 @@ Tutto il resto è spiegato in [Grafici](04-objekte.md#charts) e [Dati del grafic
 
 ### Sfondi {#simple-elemente-backgrounds}
 
-Un clic mette uno sfondo sulla pagina corrente: **Colori** (prima i colori del documento o del CI), **Sfumature** (tra cui «Sfumatura nel colore principale» e «Sfumatura colore principale e secondario») e **Motivi** come punti, strisce, quadretti e onde.
+Un clic mette uno sfondo sulla pagina corrente: **Colori** (prima i colori del documento o del CI, poi 36 toni di base chiari, medi e scuri), **Sfumature** (tra cui «Sfumatura nel colore principale» e «Sfumatura colore principale e secondario», più oltre 40 sfumature e aloni luminosi coordinati) e 36 **Motivi** come punti, strisce, quadretti, rombi e onde: alcuni delicati nel colore principale del documento, altri in mondi di colore fissi come Sabbia, Salvia, Cielo, Rosé, Notte o Gesso.
 
 - Lo sfondo copre l'intera pagina, abbondanza compresa.
 - Si trova in fondo sul livello «Sfondo» ed è bloccato. Così non lo si sposta per sbaglio quando si fa clic sulla pagina.
@@ -555,6 +567,8 @@ Nella barra delle proprietà di un mockup ci sono le stesse impostazioni della b
 
 ### Altro {#simple-elemente-more}
 
+I quattro elementi compaiono come miniature con un'anteprima reale e il loro nome sotto. Un clic agisce così:
+
 | Elemento | Effetto |
 |---|---|
 | **Tabella** | 3 × 3 celle al centro della pagina, vedere [Tabella](03-werkzeuge.md#tool-table) |
@@ -595,7 +609,22 @@ Se il documento ha un pacchetto CI, i testi ne usano gli stili di paragrafo (tit
 
 ### Combinazioni di caratteri {#simple-text-combos}
 
-In **Combinazioni di caratteri** ci sono circa 40 composizioni di testo pronte: titolo con sottotitolo, citazione, prezzo, sconto, «Saldi» tre volte, inaugurazione, invito, Save the Date, concerto, mercatino dell'usato, orari di apertura, buono, data, capitolo, anniversario e altre. Ognuna è un gruppo di testi in due o tre caratteri abbinati, a volte con una linea o una fascia colorata.
+In **Combinazioni di caratteri** ci sono circa 100 composizioni di testo pronte. Ognuna è un gruppo di testi in due o tre caratteri abbinati, a volte con una linea, una cornice, un'etichetta o una fascia colorata. Sono ordinate per rubriche; ogni rubrica mostra quattro composizioni, **Mostra tutto ›** mostra l'intera rubrica e **‹ Tutte le combinazioni** torna indietro.
+
+| Rubrica | Esempi |
+|---|---|
+| **Titoli e sottotitoli** | Titolo con sottotitolo, Titolo con barra, etichetta o evidenziato, Capitolo, numero grande |
+| **Saldi e sconti** | Saldi tre volte, Percentuale grande, Bottone saldi, Nastro saldi, Black Week, Svendita, Etichetta sconto |
+| **Prezzi e offerte** | Prezzo, Cartellino prezzo, Prezzo nel cerchio, 2 per 1, Nuova collezione, Consegna gratuita, Buono |
+| **Occasioni ed eventi** | Festa d’estate, Festival, Inaugurazione, Concerto, Mercato settimanale, Pool party, Serata giochi, Letture |
+| **Inviti e Save the Date** | Invito, Sei invitato, Save the Date con cornice o con data, cena, compleanno, Matrimonio |
+| **Citazioni e avvisi** | Citazione, Citazione in cornice, Frase, Lo sapevi?, Un dato in cifre, Avviso importante, Nota a mano |
+| **Menù** | Menù del giorno, Carta dei caffè, Piatti con prezzo, Menù pranzo, Brunch, Happy Hour, Pizza, Dolci |
+| **Orari e informazioni** | Orari di apertura (anche come tabella), Aperto, Chiusura per ferie, Contatti, Indirizzo, Prenotazione, Wi-Fi, Cerchiamo personale |
+| **Etichette** | Fatto in casa, Etichetta per vasetto, Sigillo naturale, Fatto a mano, Nuovo, Etichetta artigianale, Limitato, Etichetta regalo, Vegano |
+| **Auguri e festività** | Benvenuti, Grazie, Buon Natale, Buon anno nuovo |
+
+Tutti i testi sono testi di esempio: finché uno non viene modificato, [Controlla prima della stampa](#simple-print-check) lo segnala.
 
 - **Fare clic** inserisce la composizione al centro della pagina, larga al massimo tre quinti della pagina. **Trascinare** la colloca nel punto in cui si rilascia il pulsante del mouse. Entrambi sono un passaggio di annullamento.
 - **Modificare il testo:** fare doppio clic su un testo del gruppo e digitare il proprio.
@@ -660,7 +689,7 @@ Un clic su un campo apre la scelta del colore; il nuovo colore sostituisce il ru
 
 #### Palette di colori {#simple-marke-palettes}
 
-Circa 30 palette di cinque colori ciascuna, uno per ogni ruolo. Un clic ricolora il documento: campiture, sfumature, motivi, contorni, testo, ombre a blocchi, tabelle e grafici, inoltre gli stili di paragrafo, la [tavolozza del documento](05-fuellung-kontur.md) e il colore di sfondo delle pagine. Se il documento non ha ancora uno sfondo e lo sfondo della palette non è bianco, le pagine lo ricevono come colore di sfondo, così che ad esempio il testo chiaro di una palette scura resti leggibile. Se invece lo sfondo è scuro o di un colore intenso (ad esempio un manifesto rosso con scritta bianca) e la palette è chiara, chiaro e scuro restano come sono: lo sfondo prende il colore principale della palette (o il suo colore scuro del testo), la scritta il suo sfondo chiaro. **Mostra tutte le … palette ›** le mostra tutte. La palette scelta è contornata.
+Quasi 100 palette di cinque colori ciascuna, uno per ogni ruolo; in ogni palette il testo risalta chiaramente sullo sfondo. Un clic ricolora il documento: campiture, sfumature, motivi, contorni, testo, ombre a blocchi, tabelle e grafici, inoltre gli stili di paragrafo, la [tavolozza del documento](05-fuellung-kontur.md) e il colore di sfondo delle pagine. Se il documento non ha ancora uno sfondo e lo sfondo della palette non è bianco, le pagine lo ricevono come colore di sfondo, così che ad esempio il testo chiaro di una palette scura resti leggibile. Se invece lo sfondo è scuro o di un colore intenso (ad esempio un manifesto rosso con scritta bianca) e la palette è chiara, chiaro e scuro restano come sono: lo sfondo prende il colore principale della palette (o il suo colore scuro del testo), la scritta il suo sfondo chiaro. **Mostra tutte le … palette ›** le mostra tutte. La palette scelta è contornata.
 
 La palette vale poi come stile del documento e viene salvata con esso: nuove forme, adesivi, layout, testi e combinazioni di caratteri arrivano nei suoi colori.
 
@@ -779,7 +808,7 @@ Se la finestra è stretta, i pulsanti mostrano solo la loro icona (il nome compa
 
 **Altro …** apre le finestre di dialogo complete come in «Avanzato», a seconda della selezione ad esempio **Carattere e paragrafo …**, **Stili …**, **Riempimento …**, **Riempimento sfumato …**, **Penna contorno …**, **Angoli …**, **Trasforma …** e **Proprietà oggetto …**. Se non è selezionato nulla, offre **Imposta pagina …**, **Sfondo …** e **Gestisci pagine …**; per un'immagine tutti i comandi del menu **Bitmap**.
 
-**Scegliere i colori:** un pulsante colore apre una selezione con i **Colori del marchio** del CI, i **Colori del documento**, i **Colori foto** (colori principali delle foto nel documento, vedere [Colori dalle foto](#simple-photo-colors)) e i **Colori di base**; **Nessuno** rimuove il colore, **Altri colori …** apre la finestra di dialogo completa dei colori. Un colore del marchio resta collegato al CI. Se il colore precedente compare anche altrove nel documento, in basso c'è l'interruttore **Cambia ovunque**: se è attivato, il colore scelto lo sostituisce su tutte le pagine, vedere [Cambia colore ovunque](#simple-color-replace).
+**Scegliere i colori:** un pulsante colore apre una selezione con i **Colori del marchio** del CI, i **Colori del documento**, i **Colori foto** (colori principali delle foto nel documento, vedere [Colori dalle foto](#simple-photo-colors)) e i **Colori di base** (40 colori: toni di grigio, poi una tinta per colonna nelle gradazioni chiara, intensa, profonda e scura); **Nessuno** rimuove il colore, **Altri colori …** apre la finestra di dialogo completa dei colori. Un colore del marchio resta collegato al CI. Se il colore precedente compare anche altrove nel documento, in basso c'è l'interruttore **Cambia ovunque**: se è attivato, il colore scelto lo sostituisce su tutte le pagine, vedere [Cambia colore ovunque](#simple-color-replace).
 
 **Abbondanza:** fin dove sfondi e immagini possono sporgere oltre il bordo della pagina. Le tipografie richiedono di solito 3 mm. Il valore vale anche per **PDF per la tipografia**.
 

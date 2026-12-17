@@ -1,4 +1,5 @@
 #include "Hyphenator.h"
+#include "ResourcePacks.h"
 
 #include <QMutex>
 #include <QMutexLocker>
@@ -14,6 +15,7 @@ namespace vek {
 const Hyphenator& Hyphenator::german()
 {
     static const Hyphenator instance = [] {
+        resourcepacks::ensure(QStringLiteral("data/hyphenation.rcc")); // Trennmuster neben dem Programm
         QFile file(QStringLiteral(":/hyphenation/hyph-de-1996.pat"));
         QString text;
         if (file.open(QIODevice::ReadOnly))
@@ -55,6 +57,7 @@ const Hyphenator* Hyphenator::forLanguage(const QString& code)
     QMutexLocker lock(&mutex);
     if (const auto it = cache.constFind(key); it != cache.constEnd())
         return it->get();
+    resourcepacks::ensure(QStringLiteral("data/hyphenation.rcc"));
     QFile file(QStringLiteral(":/hyphenation/") + key);
     QString text;
     if (file.open(QIODevice::ReadOnly))

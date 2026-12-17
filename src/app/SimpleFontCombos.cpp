@@ -2,6 +2,7 @@
 // Objekten, je eine Gruppe aus bearbeitbaren Texten und wenigen Formen. Masse in Einheiten (100 = Breite der Gestaltung),
 // Höhe einer Textzeile = Höhe der Glyphen. Texte aus SimpleSidebar::tr(), Schriften aus fonts-approved.json.
 #include "SimpleFontCombos.h"
+#include "ElementData.h"
 
 #include "Canvas.h"
 #include "CiDialogs.h"
@@ -19,7 +20,10 @@
 #include <QApplication>
 #include <QToolButton>
 #include <QJsonArray>
+#include <QHBoxLayout>
 #include <QLabel>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QPainter>
 #include <QShowEvent>
 #include <QSignalBlocker>
@@ -121,7 +125,24 @@ struct TextOptions {
     bool hollow = false;    // nur Umriss in der Farbe
     double hollowWidth = 0.9; // Einheiten
     bool strike = false;
+    bool uniform = false;   // Höhe = Höhe von «Hg» in dieser Schrift (Zeilen einer Tabelle gleich gross, auf einer Grundlinie)
 };
+
+TextOptions optionsFrom(const QJsonObject& j)
+{
+    TextOptions o;
+    o.bold = j.value(QLatin1String("bold")).toBool();
+    o.italic = j.value(QLatin1String("italic")).toBool();
+    o.tracking = j.value(QLatin1String("tracking")).toDouble(o.tracking);
+    o.rotate = j.value(QLatin1String("rotate")).toDouble(o.rotate);
+    o.align = TextParagraph::Align(j.value(QLatin1String("align")).toInt(int(o.align)));
+    o.lineSpacing = j.value(QLatin1String("lineSpacing")).toDouble(o.lineSpacing);
+    o.hollow = j.value(QLatin1String("hollow")).toBool();
+    o.hollowWidth = j.value(QLatin1String("hollowWidth")).toDouble(o.hollowWidth);
+    o.strike = j.value(QLatin1String("strike")).toBool();
+    o.uniform = j.value(QLatin1String("uniform")).toBool();
+    return o;
+}
 
 class Builder {
 public:
@@ -134,13 +155,19 @@ public:
         // Schrift: im CI-Dokument dunkle Schrift des CI, sonst die Textfarbe des Dokuments (dunkle Palette: hell)
         ink = colors.ci ? colors.dark : colors.text;
         muted = mixColor(ink, lightnessOf(ink) > 0.5 ? Color(0, 0, 0) : Color(255, 255, 255), 0.35);
+        onInk = lightnessOf(ink) > 0.5 ? Color(0x22, 0x22, 0x22) : Color(255, 255, 255);
     }
 
     const double u;
     const ElementColors& c;
     Color ink;
     Color muted;
+    Color onInk; // Schrift auf einer Fläche in der Schriftfarbe
     QStringList texts;
+
+    static Color clear() { return Color(0, 0, 0, 0); }
+    // Die Farbe aus options, die sich von bg am deutlichsten abhebt (Kontrast nach WCAG)
+    static Color best(const Color& bg, const QList<Color>& options) { return elementdata::bestContrast(bg, options); }
 
     static double lightnessOf(const Color& col) { return col.toQColor().lightnessF(); }
 
@@ -154,6 +181,11 @@ public:
 
     void rect(double x, double y, double w, double h, const Color& color, double radius = 0, std::optional<Color> border = std::nullopt,
               double borderWidth = 0)
+    {
+        attachDetachedChild(*m_group, rectObject(x, y, w, h, color, radius, border, borderWidth));
+    }
+    std::unique_ptr<DrawObject> rectObject(double x, double y, double w, double h, const Color& color, double radius = 0,
+                                           std::optional<Color> border = std::nullopt, double borderWidth = 0) const
     {
         auto r = std::make_unique<RectangleObject>(QSizeF(w * u, h * u));
         if (radius > 0) {
@@ -170,13 +202,54 @@ public:
             s.strokeWidth = borderWidth * u;
         }
         r->setStyle(s);
-        attachDetachedChild(*m_group, std::move(r));
+        return r;
     }
 
-    // Text um (x, cy): x = Mitte (zentriert), linker bzw. rechter Rand; Glyphenhöhe height, höchstens maxWidth breit
-    void text(const QString& s, Face face, double x, double cy, double height, double maxWidth, const Color& color, const TextOptions& o = {})
+    // Text um (x, cy): x = Mitte (zentriert), linker bzw. rechter Rand; Glyphenhöhe height, höchstens maxWidth breit.
+    // Ergebnis: belegtes Rechteck in Einheiten
+    std::unique_ptr<DrawObject> pillFor(const QString& s, Face face, double x, double cy, double height, double maxWidth, const TextOptions& o,
+                                        double padX, double padY, const Color& color)
     {
-        texts << s;
+        const QRectF r = measure(s, face, x, cy, height, maxWidth, o).adjusted(-padX, -padY, padX, padY);
+        return rectObject(r.x(), r.y(), r.width(), r.height(), color, r.height() / 2);
+    }
+    std::unique_ptr<DrawObject> highlightFor(const QString& s, Face face, double x, double cy, double height, double maxWidth, const TextOptions& o,
+                                             const Color& color)
+    {
+        const QRectF r = measure(s, face, x, cy, height, maxWidth, o);
+        return rectObject(r.left() - 2.5, r.top() + r.height() * 0.5, r.width() + 5, r.height() * 0.58, color, 1);
+    }
+    std::unique_ptr<DrawObject> ruleFor(const QString& s, Face face, double x, double cy, double height, double maxWidth, const TextOptions& o,
+                                        const Color& color, int side)
+    {
+        const QRectF r = measure(s, face, x, cy, height, maxWidth, o);
+        if (side == 0)
+            return rectObject(12, 3.75, std::max(4.0, r.left() - 16), 0.5, color);
+        return rectObject(r.right() + 4, 3.75, std::max(4.0, 88 - r.right() - 4), 0.5, color);
+    }
+    std::unique_ptr<TextObject> textFor(const QString& s, Face face, double x, double cy, double height, double maxWidth, const Color& color,
+                                        const TextOptions& o)
+    {
+        return build(s, face, x, cy, height, maxWidth, color, o, nullptr);
+    }
+    // Rechteck, das text() belegen würde (ohne etwas anzulegen)
+    QRectF measure(const QString& s, Face face, double x, double cy, double height, double maxWidth, const TextOptions& o = {})
+    {
+        QRectF box;
+        build(s, face, x, cy, height, maxWidth, Color(0, 0, 0), o, &box);
+        return box;
+    }
+    // Fläche um ein Rechteck (Einheiten) mit Rand padX/padY; radius < 0 = halbe Höhe (Pille)
+    void pill(const QRectF& around, double padX, double padY, const Color& color, double radius = -1)
+    {
+        const QRectF r = around.adjusted(-padX, -padY, padX, padY);
+        rect(r.x(), r.y(), r.width(), r.height(), color, radius < 0 ? r.height() / 2 : radius);
+    }
+
+private:
+    std::unique_ptr<TextObject> build(const QString& s, Face face, double x, double cy, double height, double maxWidth, const Color& color,
+                                      const TextOptions& o, QRectF* box)
+    {
         const Resolved r = resolve(face);
         QString family = r.family;
         bool italic = o.italic || r.italicFallback;
@@ -212,12 +285,21 @@ public:
         QRectF ink = t->path().boundingRect();
         if (ink.isEmpty())
             ink = t->boundingRect();
+        // Gleichmässig: Bezug ist «Hg» in derselben Schrift (gleiche Grundlinie wie der Text)
+        QRectF ref;
+        if (o.uniform) {
+            TextObject probe(TextObject::Kind::Artistic);
+            probe.setPlainText(QStringLiteral("Hg"), f);
+            ref = probe.path().boundingRect();
+        }
         if (ink.width() > 0 && ink.height() > 0) {
-            const double factor = std::min(height * u / ink.height(), maxWidth * u / ink.width());
+            const double h = o.uniform && ref.height() > 0 ? ref.height() : ink.height();
+            const double factor = std::min(height * u / h, maxWidth * u / ink.width());
             t->applyToAll([factor](CharFormat& cf) { cf.sizePt *= factor; });
             ink = t->path().boundingRect();
             if (ink.isEmpty())
                 ink = t->boundingRect();
+            ref = QRectF(ref.topLeft() * factor, ref.size() * factor);
         }
         if (o.hollow) {
             Style h = t->style();
@@ -225,14 +307,20 @@ public:
             t->setStyle(h);
         }
         const double ax = o.align == TextParagraph::Align::Left ? ink.left() : o.align == TextParagraph::Align::Right ? ink.right() : ink.center().x();
+        const double ay = o.uniform && !ref.isEmpty() ? ref.center().y() : ink.center().y();
         const QPointF target(x * u, cy * u);
-        QTransform m = QTransform::fromTranslate(target.x() - ax, target.y() - ink.center().y());
+        QTransform m = QTransform::fromTranslate(target.x() - ax, target.y() - ay);
         if (o.rotate != 0)
             m = m * QTransform::fromTranslate(-target.x(), -target.y()) * QTransform().rotate(o.rotate) * QTransform::fromTranslate(target.x(), target.y());
         t->applyTransform(m);
-        attachDetachedChild(*m_group, std::move(t));
+        if (box) {
+            const QRectF placed = t->path().boundingRect();
+            *box = QRectF(placed.topLeft() / u, placed.size() / u);
+        }
+        return t;
     }
 
+public:
     std::unique_ptr<GroupObject> finish(const QString& name)
     {
         m_group->setName(name);
@@ -244,311 +332,52 @@ private:
     std::unique_ptr<GroupObject> m_group;
 };
 
-using Align = TextParagraph::Align;
-
-TextOptions spaced(double tracking, bool bold = false)
-{
-    TextOptions o;
-    o.tracking = tracking;
-    o.bold = bold;
-    return o;
-}
-
-TextOptions left(TextOptions o = {})
-{
-    o.align = Align::Left;
-    return o;
-}
-
-TextOptions tilted(double degrees, TextOptions o = {})
-{
-    o.rotate = degrees;
-    return o;
-}
-
-TextOptions italicText(TextOptions o = {})
-{
-    o.italic = true;
-    return o;
-}
-
-struct Spec {
-    const char* id;
-    std::function<QString()> name;
-    std::function<void(Builder&)> build;
-};
-
-const QList<Spec>& specs()
-{
-    using B = Builder;
-    using F = Face;
-    static const QList<Spec> list{
-        {"combo-headline", [] { return SimpleSidebar::tr("Schlagzeile mit Unterzeile"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("GROSSE NEUIGKEITEN"), F::Condensed, 50, 12, 16, 96, b.ink, spaced(20));
-             b.rect(38, 24, 24, 1.2, b.c.primary);
-             b.text(SimpleSidebar::tr("Alles Wichtige auf einen Blick"), F::Sans, 50, 31, 4.6, 90, b.c.primary);
-         }},
-        {"combo-sale-stack", [] { return SimpleSidebar::tr("Sale dreifach"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("SALE"), F::Heavy, 50, 10, 18, 90, b.c.primary, spaced(30));
-             TextOptions h = spaced(30);
-             h.hollow = true;
-             b.text(SimpleSidebar::tr("SALE"), F::Heavy, 50, 32, 18, 90, b.c.primary, h);
-             b.text(SimpleSidebar::tr("SALE"), F::Heavy, 50, 54, 18, 90, mixColor(b.c.primary, Color(255, 255, 255), 0.5), h);
-         }},
-        {"combo-summer-fest", [] { return SimpleSidebar::tr("Sommerfest"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Sommer"), F::Brush, 50, 13, 17, 80, b.c.primary, tilted(-5));
-             b.text(SimpleSidebar::tr("FEST"), F::Heavy, 50, 35, 20, 70, b.ink, spaced(80));
-             b.text(SimpleSidebar::tr("Samstag, 12. Juli · ab 14 Uhr"), F::Sans, 50, 51, 4.6, 80, b.ink);
-         }},
-        {"combo-quote", [] { return SimpleSidebar::tr("Zitat"); },
-         [](B& b) {
-             b.text(QStringLiteral("“"), F::SerifDisplay, 50, 8, 12, 20, b.c.primary);
-             b.text(SimpleSidebar::tr("Gemeinsam geplant\nist doppelt gefeiert."), F::Serif, 50, 27, 15, 90, b.ink, italicText());
-             b.text(SimpleSidebar::tr("– Aus dem Vereinsleben"), F::Sans, 50, 43, 3.6, 70, b.muted, spaced(40));
-         }},
-        {"combo-price", [] { return SimpleSidebar::tr("Preis"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("nur"), F::Brush, 18, 9, 8, 30, b.c.primary, tilted(-10));
-             b.text(SimpleSidebar::tr("CHF 49.–"), F::Heavy, 50, 23, 16, 88, b.ink);
-             TextOptions s;
-             s.strike = true;
-             b.text(SimpleSidebar::tr("statt CHF 69.–"), F::Sans, 50, 38, 4.6, 60, b.muted, s);
-         }},
-        {"combo-discount", [] { return SimpleSidebar::tr("Rabatt"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("−30 %"), F::Condensed, 50, 16, 28, 96, b.c.primary);
-             b.text(SimpleSidebar::tr("AUF ALLES"), F::Sans, 50, 38, 5, 80, b.ink, spaced(350, true));
-         }},
-        {"combo-opening", [] { return SimpleSidebar::tr("Eröffnung"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("GROSSE"), F::Sans, 50, 4, 4.2, 60, b.c.primary, spaced(450, true));
-             b.text(SimpleSidebar::tr("Eröffnung"), F::SerifDisplay, 50, 18, 14, 94, b.ink);
-             b.rect(30, 29, 40, 0.7, b.c.primary);
-             b.text(SimpleSidebar::tr("Freitag, 3. April · 17 Uhr"), F::Sans, 50, 35, 4, 80, b.ink);
-         }},
-        {"combo-invitation", [] { return SimpleSidebar::tr("Einladung"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Einladung"), F::Script, 50, 13, 18, 90, b.c.primary);
-             b.text(SimpleSidebar::tr("ZUM GEBURTSTAG"), F::Elegant, 50, 31, 4.6, 80, b.ink, spaced(260));
-         }},
-        {"combo-save-date", [] { return SimpleSidebar::tr("Save the Date"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Save the Date"), F::Script, 50, 11, 14, 88, b.c.primary);
-             b.text(SimpleSidebar::tr("14 · 06 · 2027"), F::Condensed, 50, 29, 12, 86, b.ink, spaced(60));
-         }},
-        {"combo-welcome", [] { return SimpleSidebar::tr("Willkommen"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("HERZLICH"), F::Sans, 50, 4, 4, 60, b.ink, spaced(500, true));
-             b.text(SimpleSidebar::tr("Willkommen"), F::Script, 50, 19, 16, 96, b.c.primary);
-         }},
-        {"combo-concert", [] { return SimpleSidebar::tr("Konzert"); },
-         [](B& b) {
-             b.rect(38, 0, 24, 9, b.c.primary, 2);
-             b.text(SimpleSidebar::tr("LIVE"), F::Sans, 50, 4.5, 4.2, 18, b.c.light, spaced(250, true));
-             b.text(SimpleSidebar::tr("KONZERT"), F::Condensed, 50, 22, 18, 94, b.ink, spaced(40));
-             b.text(SimpleSidebar::tr("im Stadtpark · Eintritt frei"), F::Sans, 50, 38, 4.2, 80, b.c.primary);
-         }},
-        {"combo-new", [] { return SimpleSidebar::tr("Neu eingetroffen"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("NEU"), F::Heavy, 50, 12, 22, 80, b.c.primary, spaced(40));
-             b.text(SimpleSidebar::tr("eingetroffen"), F::Brush, 56, 30, 10, 70, b.ink, tilted(-4));
-         }},
-        {"combo-thanks", [] { return SimpleSidebar::tr("Danke"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Danke!"), F::Brush, 50, 13, 20, 80, b.c.primary);
-             b.text(SimpleSidebar::tr("für Ihre Unterstützung"), F::Serif, 50, 32, 5, 80, b.ink, italicText());
-         }},
-        {"combo-workshop", [] { return SimpleSidebar::tr("Workshop"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("WORKSHOP"), F::Sans, 50, 4, 4, 60, b.c.primary, spaced(450, true));
-             b.text(SimpleSidebar::tr("Kreativ mit Farbe"), F::SerifDisplay, 50, 17, 11, 94, b.ink);
-             b.text(SimpleSidebar::tr("Anmeldung bis 30. Mai"), F::Sans, 50, 30, 4.3, 70, b.muted);
-         }},
-        {"combo-hours", [] { return SimpleSidebar::tr("Öffnungszeiten"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Öffnungszeiten"), F::SerifDisplay, 50, 6, 8, 80, b.ink);
-             b.rect(40, 14, 20, 0.7, b.c.primary);
-             TextOptions o;
-             o.lineSpacing = 120;
-             b.text(SimpleSidebar::tr("Mo – Fr  8 – 18 Uhr\nSa  9 – 16 Uhr"), F::Sans, 50, 25, 10, 70, b.ink, o);
-         }},
-        {"combo-flea", [] { return SimpleSidebar::tr("Flohmarkt"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("FLOH"), F::Condensed, 50, 11, 20, 90, b.c.primary, spaced(60));
-             b.text(SimpleSidebar::tr("MARKT"), F::Condensed, 50, 34, 20, 90, b.ink, spaced(60));
-             b.text(SimpleSidebar::tr("Sonntag ab 9 Uhr"), F::Hand, 50, 52, 6, 70, b.c.primary);
-         }},
-        {"combo-christmas", [] { return SimpleSidebar::tr("Frohe Weihnachten"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Frohe"), F::Script, 50, 10, 14, 70, b.c.primary);
-             b.text(SimpleSidebar::tr("WEIHNACHTEN"), F::Elegant, 50, 26, 7.5, 94, b.ink, spaced(120));
-         }},
-        {"combo-new-year", [] { return SimpleSidebar::tr("Gutes neues Jahr"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Gutes neues Jahr"), F::Script, 50, 8, 10, 86, b.ink);
-             b.text(QStringLiteral("2027"), F::Condensed, 50, 29, 26, 80, b.c.primary, spaced(40));
-         }},
-        {"combo-weekly-offer", [] { return SimpleSidebar::tr("Angebot der Woche"); },
-         [](B& b) {
-             b.rect(14, 0, 72, 8, b.c.primary, 4);
-             b.text(SimpleSidebar::tr("ANGEBOT DER WOCHE"), F::Sans, 50, 4, 3.4, 64, b.c.light, spaced(180, true));
-             b.text(SimpleSidebar::tr("Frische Erdbeeren"), F::SerifDisplay, 50, 17, 9, 94, b.ink);
-             b.text(SimpleSidebar::tr("CHF 4.90"), F::Heavy, 50, 30, 9, 60, b.c.primary);
-         }},
-        {"combo-chapter", [] { return SimpleSidebar::tr("Kapitel"); },
-         [](B& b) {
-             b.text(QStringLiteral("01"), F::Condensed, 0, 13, 26, 30, b.c.primary, left());
-             b.rect(28, 1, 0.8, 24, b.c.primary);
-             b.text(SimpleSidebar::tr("Einleitung"), F::SerifDisplay, 33, 9, 9, 66, b.ink, left());
-             b.text(SimpleSidebar::tr("Worum es in diesem Teil geht"), F::Sans, 33, 20, 4.2, 66, b.muted, left());
-         }},
-        {"combo-number", [] { return SimpleSidebar::tr("Zahl mit Erklärung"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("250+"), F::Heavy, 50, 12, 22, 80, b.c.primary);
-             b.text(SimpleSidebar::tr("zufriedene Kundschaft"), F::Sans, 50, 31, 4.6, 80, b.ink, spaced(40));
-         }},
-        {"combo-anniversary", [] { return SimpleSidebar::tr("Jubiläum"); },
-         [](B& b) {
-             b.text(QStringLiteral("25"), F::Condensed, 50, 15, 28, 60, b.c.primary);
-             b.text(SimpleSidebar::tr("JAHRE"), F::Sans, 50, 35, 4.6, 60, b.ink, spaced(550, true));
-             b.text(SimpleSidebar::tr("Musikverein"), F::Script, 50, 46, 8, 70, b.c.primary);
-         }},
-        {"combo-summer-cinema", [] { return SimpleSidebar::tr("Sommernachtskino"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("SOMMER"), F::Condensed, 50, 7, 12, 90, b.ink, spaced(40));
-             b.text(SimpleSidebar::tr("NACHTS"), F::Condensed, 50, 22, 12, 90, b.c.primary, spaced(40));
-             b.text(SimpleSidebar::tr("KINO"), F::Condensed, 50, 37, 12, 90, b.c.second, spaced(40));
-         }},
-        {"combo-did-you-know", [] { return SimpleSidebar::tr("Wussten Sie?"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Wussten Sie?"), F::Brush, 50, 8, 11, 80, b.c.primary);
-             TextOptions o;
-             o.lineSpacing = 115;
-             b.text(SimpleSidebar::tr("Hier steht eine kurze,\nspannende Tatsache."), F::Sans, 50, 25, 9.5, 86, b.ink, o);
-         }},
-        {"combo-tip", [] { return SimpleSidebar::tr("Tipp"); },
-         [](B& b) {
-             b.rect(0, 1, 22, 10, b.c.primary, 5);
-             b.text(SimpleSidebar::tr("TIPP"), F::Sans, 11, 6, 4.2, 16, b.c.light, spaced(150, true));
-             TextOptions o = left();
-             o.lineSpacing = 110;
-             b.text(SimpleSidebar::tr("Ein kurzer Hinweis für alle,\ndie mehr wissen möchten"), F::Sans, 27, 6, 8.4, 73, b.ink, o);
-         }},
-        {"combo-menu", [] { return SimpleSidebar::tr("Tagesmenü"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Tagesmenü"), F::Script, 50, 9, 13, 80, b.c.primary);
-             b.text(SimpleSidebar::tr("Kürbissuppe · Risotto · Tiramisu"), F::Serif, 50, 24, 4.4, 92, b.ink);
-         }},
-        {"combo-contact", [] { return SimpleSidebar::tr("Kontakt"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Kontakt"), F::SerifDisplay, 0, 6, 8, 60, b.ink, left());
-             b.rect(0, 13, 12, 0.8, b.c.primary);
-             TextOptions o = left();
-             o.lineSpacing = 120;
-             b.text(SimpleSidebar::tr("info@beispiel.ch\n+41 71 000 00 00"), F::Sans, 0, 22, 9, 70, b.ink, o);
-         }},
-        {"combo-run", [] { return SimpleSidebar::tr("Stadtlauf"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("LAUF"), F::Heavy, 50, 11, 20, 80, b.c.primary, italicText(spaced(20)));
-             b.rect(20, 25, 60, 0.8, b.ink);
-             b.text(SimpleSidebar::tr("Stadtlauf · 10 km · 7. Juni"), F::Sans, 50, 31, 4, 80, b.ink, spaced(50, true));
-         }},
-        {"combo-kids", [] { return SimpleSidebar::tr("Kindernachmittag"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Kinder"), F::Round, 50, 11, 18, 80, b.c.primary);
-             b.text(SimpleSidebar::tr("nachmittag"), F::Brush, 58, 27, 10, 70, b.c.second, tilted(-4));
-         }},
-        {"combo-reading", [] { return SimpleSidebar::tr("Lesung"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("LESUNG"), F::Elegant, 50, 4, 5, 60, b.ink, spaced(400));
-             b.text(SimpleSidebar::tr("Ein Abend mit Geschichten"), F::SerifDisplay, 50, 16, 8, 94, b.c.primary, italicText());
-             b.text(SimpleSidebar::tr("mit anschliessendem Apéro"), F::Sans, 50, 27, 4.3, 70, b.muted);
-         }},
-        {"combo-extra", [] { return SimpleSidebar::tr("Extrablatt"); },
-         [](B& b) {
-             b.rect(0, 0, 100, 0.9, b.ink);
-             b.rect(0, 1.9, 100, 0.35, b.ink);
-             b.text(SimpleSidebar::tr("Extrablatt"), F::SerifDisplay, 50, 13, 13, 90, b.ink);
-             b.rect(0, 23.6, 100, 0.35, b.ink);
-             b.rect(0, 24.8, 100, 0.9, b.ink);
-             b.text(SimpleSidebar::tr("Ausgabe Nr. 12 · gratis"), F::Serif, 50, 31, 4.6, 70, b.ink, italicText());
-         }},
-        {"combo-voucher", [] { return SimpleSidebar::tr("Gutschein"); },
-         [](B& b) {
-             b.rect(0, 0, 100, 44, Color(0, 0, 0, 0), 4, b.c.primary, 0.7);
-             b.text(SimpleSidebar::tr("GUTSCHEIN"), F::Sans, 50, 8, 4, 60, b.ink, spaced(450, true));
-             b.text(SimpleSidebar::tr("10 %"), F::Condensed, 50, 21, 15, 60, b.c.primary);
-             b.text(SimpleSidebar::tr("Code: HERBST10"), F::Mono, 50, 36, 3.8, 60, b.ink);
-         }},
-        {"combo-date", [] { return SimpleSidebar::tr("Datum"); },
-         [](B& b) {
-             b.rect(30, 0, 40, 38, Color(255, 255, 255), 3, b.c.primary, 0.8);
-             b.rect(30, 0, 40, 10, b.c.primary, 3);
-             b.rect(30, 6, 40, 4, b.c.primary);
-             b.text(SimpleSidebar::tr("JULI"), F::Sans, 50, 5, 3.8, 30, b.c.light, spaced(250, true));
-             b.text(QStringLiteral("12"), F::Condensed, 50, 24, 15, 30, b.ink);
-         }},
-        {"combo-motto", [] { return SimpleSidebar::tr("Motto"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Gemeinsam"), F::Script, 50, 9, 12, 80, b.c.primary);
-             b.text(SimpleSidebar::tr("STARK"), F::Heavy, 50, 27, 18, 84, b.ink, spaced(60));
-         }},
-        {"combo-wedding", [] { return SimpleSidebar::tr("Hochzeit"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Anna & Luca"), F::Script, 50, 11, 14, 90, b.c.primary);
-             b.text(SimpleSidebar::tr("HEIRATEN"), F::Elegant, 50, 27, 4.6, 60, b.ink, spaced(450));
-             b.text(SimpleSidebar::tr("21. August 2027 · im Rosengarten"), F::Serif, 50, 35, 3.6, 80, b.muted, italicText());
-         }},
-        {"combo-last-chance", [] { return SimpleSidebar::tr("Letzte Chance"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("LETZTE"), F::Sans, 50, 4, 4.4, 60, b.ink, spaced(450, true));
-             // Versetzt: Fläche in der Zweitfarbe, darüber die hohlen Buchstaben
-             b.text(SimpleSidebar::tr("CHANCE"), F::Heavy, 51.5, 20.5, 15, 90, b.c.second, spaced(30));
-             TextOptions h = spaced(30);
-             h.hollow = true;
-             h.hollowWidth = 0.7;
-             b.text(SimpleSidebar::tr("CHANCE"), F::Heavy, 50, 19, 15, 90, b.c.primary, h);
-             b.text(SimpleSidebar::tr("nur noch bis Samstag"), F::Hand, 50, 35, 5.5, 70, b.ink);
-         }},
-        {"combo-team", [] { return SimpleSidebar::tr("Unser Team"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Unser"), F::Script, 50, 8, 11, 60, b.c.primary);
-             b.text(SimpleSidebar::tr("TEAM"), F::Condensed, 50, 25, 17, 80, b.ink, spaced(120));
-         }},
-        {"combo-club-evening", [] { return SimpleSidebar::tr("Vereinsabend"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Herbst"), F::SerifDisplay, 50, 9, 12, 70, b.c.primary, italicText());
-             b.text(SimpleSidebar::tr("VEREINSABEND"), F::Sans, 50, 23, 5.4, 90, b.ink, spaced(260, true));
-             b.rect(12, 32.6, 26, 0.5, b.c.primary);
-             b.rect(62, 32.6, 26, 0.5, b.c.primary);
-             b.text(QStringLiteral("2027"), F::Sans, 50, 33, 3.4, 20, b.c.primary, spaced(200, true));
-         }},
-        {"combo-big-small", [] { return SimpleSidebar::tr("Gross und klein"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Frisch"), F::Slab, 50, 11, 18, 90, b.c.primary);
-             b.text(SimpleSidebar::tr("VOM HOF"), F::Sans, 50, 29, 5, 70, b.ink, spaced(400, true));
-         }},
-        {"combo-question", [] { return SimpleSidebar::tr("Frage"); },
-         [](B& b) {
-             b.text(SimpleSidebar::tr("Lust auf"), F::Hand, 50, 7, 8, 60, b.ink);
-             b.text(SimpleSidebar::tr("MEHR?"), F::Condensed, 50, 24, 20, 80, b.c.primary, spaced(40));
-         }},
-    };
-    return list;
-}
-
-const Spec* spec(const QString& id)
-{
-    for (const Spec& s : specs())
-        if (id == QLatin1String(s.id))
-            return &s;
-    return nullptr;
-}
-
 } // namespace
+
+namespace {
+const QList<elementdata::Entry>& entries()
+{
+    return elementdata::entries(QStringLiteral("textdesigns"));
+}
+QJsonArray categoryList()
+{
+    return elementdata::readJson(QStringLiteral("textdesigns"), QStringLiteral("index.json")).value(QLatin1String("categories")).toArray();
+}
+} // namespace
+
+QStringList categories()
+{
+    QStringList out;
+    for (const QJsonValue c : categoryList())
+        out << c.toObject().value(QLatin1String("key")).toString();
+    return out;
+}
+
+QString categoryName(const QString& key)
+{
+    for (const QJsonValue c : categoryList())
+        if (c.toObject().value(QLatin1String("key")).toString() == key)
+            return elementdata::text(c.toObject().value(QLatin1String("name")));
+    return {};
+}
+
+QStringList inCategory(const QString& key)
+{
+    for (const QJsonValue c : categoryList())
+        if (c.toObject().value(QLatin1String("key")).toString() == key) {
+            QStringList out;
+            for (const QJsonValue id : c.toObject().value(QLatin1String("items")).toArray())
+                out << id.toString();
+            return out;
+        }
+    return {};
+}
+
+QString categoryOf(const QString& id)
+{
+    const elementdata::Entry* e = elementdata::entry(QStringLiteral("textdesigns"), id);
+    return e ? e->extra.value(QLatin1String("category")).toString() : QString();
+}
 
 std::optional<Fonts> documentFonts(const Editor& editor)
 {
@@ -562,37 +391,62 @@ std::optional<Fonts> documentFonts(const Editor& editor)
 QStringList ids()
 {
     QStringList out;
-    for (const Spec& s : specs())
-        out << QString::fromLatin1(s.id);
+    for (const elementdata::Entry& e : entries())
+        out << e.id;
     return out;
 }
 
 QString name(const QString& id)
 {
-    const Spec* s = spec(id);
-    return s ? s->name() : QString();
+    const elementdata::Entry* e = elementdata::entry(QStringLiteral("textdesigns"), id);
+    return e ? e->name : QString();
 }
 
 std::unique_ptr<GroupObject> make(const QString& id, double width, const ElementColors& colors, const std::optional<Fonts>& fonts)
 {
-    const Spec* s = spec(id);
-    if (!s)
+    std::unique_ptr<DrawObject> o = elementdata::make(QStringLiteral("textdesigns"), id, width, colors, fonts ? fonts->heading : QString(),
+                                                      fonts ? fonts->body : QString());
+    if (!dynamic_cast<GroupObject*>(o.get()))
         return {};
-    Builder b(width, colors, fonts);
-    s->build(b);
-    return b.finish(s->name());
+    return std::unique_ptr<GroupObject>(static_cast<GroupObject*>(o.release()));
 }
 
 QStringList texts(const QString& id)
 {
-    const Spec* s = spec(id);
-    if (!s)
-        return {};
-    ElementColors colors;
-    colors.font = displayFontFamily();
-    Builder b(60.0, colors, std::nullopt);
-    s->build(b);
-    return b.texts;
+    QStringList out;
+    for (const QJsonValue c : elementdata::objectTemplate(QStringLiteral("textdesigns"), id).value(QLatin1String("children")).toArray()) {
+        const QJsonObject op = c.toObject().value(QLatin1String("$op")).toObject();
+        if (op.value(QLatin1String("kind")).toString() == QLatin1String("text"))
+            out << elementdata::text(op.value(QLatin1String("s")));
+    }
+    return out;
+}
+
+QHash<QString, Color> roles(const ElementColors& colors)
+{
+    Builder b(100.0, colors, std::nullopt);
+    return {{QStringLiteral("ink"), b.ink}, {QStringLiteral("muted"), b.muted}, {QStringLiteral("onInk"), b.onInk}};
+}
+
+std::unique_ptr<DrawObject> part(const QJsonObject& op, double width, const ElementColors& colors, const std::optional<Fonts>& fonts)
+{
+    Builder b(width, colors, fonts);
+    const QString kind = op.value(QLatin1String("kind")).toString();
+    const QString s = op.value(QLatin1String("s")).toString();
+    const Face face = Face(std::clamp(op.value(QLatin1String("face")).toInt(), 0, int(Face::Mono)));
+    const double x = op.value(QLatin1String("x")).toDouble(), cy = op.value(QLatin1String("cy")).toDouble();
+    const double h = op.value(QLatin1String("h")).toDouble(), mw = op.value(QLatin1String("mw")).toDouble();
+    const Color color = Color::fromHex(op.value(QLatin1String("color")).toString()).value_or(b.ink);
+    const TextOptions o = optionsFrom(op.value(QLatin1String("o")).toObject());
+    if (kind == QLatin1String("text"))
+        return b.textFor(s, face, x, cy, h, mw, color, o);
+    if (kind == QLatin1String("pill"))
+        return b.pillFor(s, face, x, cy, h, mw, o, op.value(QLatin1String("padX")).toDouble(), op.value(QLatin1String("padY")).toDouble(), color);
+    if (kind == QLatin1String("highlight"))
+        return b.highlightFor(s, face, x, cy, h, mw, o, color);
+    if (kind == QLatin1String("rule"))
+        return b.ruleFor(s, face, x, cy, h, mw, o, color, op.value(QLatin1String("side")).toInt());
+    return {};
 }
 
 QStringList wantedFamilies()
@@ -625,14 +479,88 @@ CombosPane::CombosPane(SimpleSidebar& bar, QWidget* parent)
     m_documentFonts->hide();
     connect(m_documentFonts, &QToolButton::toggled, this, [this] { updateContext(); });
     box->addWidget(m_documentFonts, 0, Qt::AlignLeft);
-    m_tiles = new TileView(*this, 2, false, this);
-    m_tiles->setAspect(0.62);
-    QList<int> items;
-    for (int i = 0; i < m_ids.size(); ++i)
-        items << i;
-    m_tiles->setItems(items);
-    connect(m_tiles, &TileView::elementActivated, this, [this](const QString& id) { insert(id); });
-    box->addWidget(m_tiles);
+    if (!elementdata::available(QStringLiteral("textdesigns"))) {
+        // Datenpaket fehlt (data/elements-textdesigns.rcc): Hinweis statt leerer Rubriken
+        auto* missing = new QLabel(elementdata::missingHint(SimpleSidebar::tr("Textdesigns"), QStringLiteral("textdesigns")), this);
+        missing->setObjectName(QStringLiteral("simpleDataMissing-textdesigns"));
+        missing->setWordWrap(true);
+        theme::bind(missing, [missing] { missing->setStyleSheet(theme::hintStyle()); });
+        box->addWidget(missing);
+    }
+    auto itemsOf = [this](const QStringList& ids) {
+        QList<int> items;
+        for (const QString& id : ids)
+            if (const int i = m_ids.indexOf(id); i >= 0)
+                items << i;
+        return items;
+    };
+    auto newTiles = [this](QWidget* parent) {
+        auto* view = new TileView(*this, 2, false, parent);
+        view->setAspect(0.62);
+        connect(view, &TileView::elementActivated, this, [this](const QString& id) { insert(id); });
+        m_views << view;
+        return view;
+    };
+    // Übersicht: je Rubrik Überschrift, «Alle anzeigen ›» und vier Kacheln (ROKA 17.12.2026)
+    m_overview = new QWidget(this);
+    m_overview->setObjectName(QStringLiteral("simpleCombosOverview"));
+    auto* overview = new QVBoxLayout(m_overview);
+    overview->setContentsMargins(0, 0, 0, 0);
+    overview->setSpacing(4);
+    for (const QString& key : categories()) {
+        const QList<int> items = itemsOf(inCategory(key));
+        auto* head = new QHBoxLayout;
+        head->setContentsMargins(0, overview->count() == 0 ? 0 : 6, 0, 0);
+        QLabel* label = new QLabel(categoryName(key), m_overview);
+        QFont lf = label->font();
+        lf.setBold(true);
+        label->setFont(lf);
+        label->setObjectName(QStringLiteral("simpleComboCategory-") + key);
+        head->addWidget(label, 1);
+        auto* all = new QToolButton(m_overview);
+        all->setObjectName(QStringLiteral("simpleComboShowAll"));
+        all->setProperty("category", key);
+        all->setText(SimpleSidebar::tr("Alle anzeigen ›"));
+        all->setToolTip(SimpleSidebar::tr("Alle %1 Kombinationen «%2» zeigen").arg(items.size()).arg(categoryName(key)));
+        all->setCursor(Qt::PointingHandCursor);
+        all->setAutoRaise(true);
+        connect(all, &QToolButton::clicked, this, [this, key] { openCategory(key); });
+        head->addWidget(all, 0, Qt::AlignBottom);
+        overview->addLayout(head);
+        TileView* view = newTiles(m_overview);
+        view->setObjectName(QStringLiteral("simpleCombosOverview-") + key);
+        view->setItems(items.mid(0, 4));
+        overview->addWidget(view);
+        m_overviewTiles.insert(key, view);
+    }
+    box->addWidget(m_overview);
+    // «Alle anzeigen»: eine Rubrik ganz
+    m_groupPage = new QWidget(this);
+    m_groupPage->setObjectName(QStringLiteral("simpleCombosGroup"));
+    auto* group = new QVBoxLayout(m_groupPage);
+    group->setContentsMargins(0, 0, 0, 0);
+    group->setSpacing(4);
+    auto* head = new QHBoxLayout;
+    auto* back = new QToolButton(m_groupPage);
+    back->setObjectName(QStringLiteral("simpleCombosBack"));
+    back->setText(SimpleSidebar::tr("‹ Alle Kombinationen"));
+    back->setToolTip(SimpleSidebar::tr("Zurück zur Übersicht der Schriftkombinationen"));
+    back->setCursor(Qt::PointingHandCursor);
+    back->setAutoRaise(true);
+    connect(back, &QToolButton::clicked, this, [this] { showOverview(); });
+    head->addWidget(back);
+    head->addStretch(1);
+    m_groupTitle = new QLabel(m_groupPage);
+    QFont tf = m_groupTitle->font();
+    tf.setBold(true);
+    m_groupTitle->setFont(tf);
+    head->addWidget(m_groupTitle);
+    group->addLayout(head);
+    m_tiles = newTiles(m_groupPage);
+    m_tiles->setObjectName(QStringLiteral("simpleCombosAll"));
+    group->addWidget(m_tiles);
+    m_groupPage->hide();
+    box->addWidget(m_groupPage);
     m_timer = new QTimer(this);
     m_timer->setSingleShot(true);
     m_timer->setInterval(0);
@@ -644,7 +572,7 @@ CombosPane::CombosPane(SimpleSidebar& bar, QWidget* parent)
             if (!m_cache.contains(key))
                 m_cache.insert(key, render(r.item, r.size, r.dpr));
         }
-        m_tiles->refresh();
+        refreshViews();
         if (!m_queue.isEmpty())
             m_timer->start();
     });
@@ -655,8 +583,14 @@ CombosPane::CombosPane(SimpleSidebar& bar, QWidget* parent)
     });
     connect(&m_bar.editor(), &Editor::documentReplaced, this, [this] { updateContext(); });
     theme::bind(this, [this] {
+        // «Alle anzeigen ›» und «‹ Alle Kombinationen» wie in den Registern «Elemente» und «Layouts»
+        setStyleSheet(theme::css(QStringLiteral("QToolButton#simpleComboShowAll { border: none; background: transparent; color: @accent;"
+                                                " padding: 2px 2px; font-size: 11px; }"
+                                                "QToolButton#simpleComboShowAll:hover { text-decoration: underline; }"
+                                                "QToolButton#simpleCombosBack { border: none; background: transparent; color: @accent;"
+                                                " padding: 3px 2px; font-weight: bold; }")));
         m_cache.clear();
-        m_tiles->refresh();
+        refreshViews();
     });
     updateContext();
 }
@@ -706,7 +640,7 @@ void CombosPane::updateContext()
     m_context = context;
     m_cache.clear();
     m_queue.clear();
-    m_tiles->refresh();
+    refreshViews();
 }
 
 QString CombosPane::cacheKey(int item, const QSize& size, qreal dpr) const
@@ -785,7 +719,7 @@ QString CombosPane::tileDragData(int item) const
 
 void CombosPane::flushThumbnails()
 {
-    m_tiles->refresh();
+    refreshViews();
     QApplication::processEvents();
     while (!m_queue.isEmpty()) {
         const Request r = m_queue.takeFirst();
@@ -793,7 +727,56 @@ void CombosPane::flushThumbnails()
         if (!m_cache.contains(key))
             m_cache.insert(key, render(r.item, r.size, r.dpr));
     }
+    refreshViews();
+}
+
+void CombosPane::refreshViews()
+{
+    for (TileView* v : std::as_const(m_views))
+        if (v->isVisibleTo(this))
+            v->refresh();
+}
+
+TileView* CombosPane::overviewTiles(const QString& category) const
+{
+    return m_overviewTiles.value(category);
+}
+
+void CombosPane::openCategory(const QString& key)
+{
+    QList<int> items;
+    for (const QString& id : inCategory(key))
+        if (const int i = m_ids.indexOf(id); i >= 0)
+            items << i;
+    if (items.isEmpty())
+        return;
+    m_category = key;
+    m_groupTitle->setText(categoryName(key));
+    m_tiles->setItems(items);
+    m_overview->hide();
+    m_groupPage->show();
     m_tiles->refresh();
+    scrollToTop();
+}
+
+void CombosPane::showOverview()
+{
+    m_category.clear();
+    m_groupPage->hide();
+    m_overview->show();
+    refreshViews();
+    scrollToTop();
+}
+
+void CombosPane::scrollToTop()
+{
+    // Das Register rollt als Ganzes: den Anfang des Abschnitts zeigen
+    for (QWidget* w = parentWidget(); w; w = w->parentWidget())
+        if (auto* area = qobject_cast<QScrollArea*>(w)) {
+            if (area->widget() && area->widget()->isAncestorOf(this))
+                area->verticalScrollBar()->setValue(std::max(0, mapTo(area->widget(), QPoint(0, 0)).y() - 30));
+            break;
+        }
 }
 
 NodeId CombosPane::insert(const QString& id, std::optional<QPointF> at)

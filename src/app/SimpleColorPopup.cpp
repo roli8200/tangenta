@@ -1,4 +1,7 @@
 #include "SimpleColorPopup.h"
+#include "ElementData.h"
+
+#include <QJsonArray>
 
 #include "ColorDialog.h"
 #include "DocumentPalette.h"
@@ -61,9 +64,11 @@ SimpleColorPopup::SimpleColorPopup(Editor& editor, const QString& title, bool al
 
 QList<Color> SimpleColorPopup::basicColors()
 {
-    return {Color(255, 255, 255), Color(0, 0, 0),     Color(77, 77, 77),    Color(153, 153, 153), Color(214, 58, 38),
-            Color(242, 121, 58),  Color(255, 209, 102), Color(47, 138, 76), Color(47, 127, 216),  Color(36, 27, 70),
-            Color(110, 58, 120),  Color(255, 153, 204)};
+    // Grundfarben (Grautöne, hell, kräftig …) aus den Daten (data/elements-palettes.rcc)
+    QList<Color> out;
+    for (const QJsonValue v : simple::elementdata::readJson(QStringLiteral("palettes"), QStringLiteral("index.json")).value(QLatin1String("basicColors")).toArray())
+        out << Color::fromHex(v.toString()).value_or(Color(0, 0, 0));
+    return out;
 }
 
 void SimpleColorPopup::rebuild()

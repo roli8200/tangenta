@@ -1,0 +1,8 @@
+{
+  "items": [
+    {"code":true,"id":"table","keywords":"table grid cells","name":{"$tr":"Tabelle"}},
+    {"code":true,"id":"more-qr","keywords":"qr code","name":{"$tr":"QR-Code"}},
+    {"code":true,"id":"more-qrbill","keywords":"qr bill swiss invoice payment slip","name":{"$tr":"QR-Rechnung"}},
+    {"code":true,"id":"more-barcode","keywords":"barcode ean","name":{"$tr":"Strichcode"}}
+  ]
+}

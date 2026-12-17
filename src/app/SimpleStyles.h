@@ -67,7 +67,7 @@ struct Palette {
     QString name;
     std::array<Color, RoleCount> colors{}; // Haupt, Zweit, Akzent, Hintergrund, Text
 };
-// Eigene Paletten von TANGENTA (rund 30), Namen in der Sprache der Oberfläche
+// Eigene Paletten von TANGENTA (96), Namen in der Sprache der Oberfläche
 const QList<Palette>& palettes();
 const Palette* findPalette(const QString& id);
 // Palette aus den Hausfarben des CI (nur mit CI-Paket)

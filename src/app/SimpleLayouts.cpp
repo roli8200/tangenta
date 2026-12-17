@@ -1,6 +1,7 @@
 // Register «Layouts» der Perspektive «Einfach» (ROKA 15.12.2026): Grundlayouts mit Fotofeldern, Texten und Farbflächen
 // für die aktuelle Seite, Vorschaubilder in den Proportionen der Seite, Suche wie im Register «Elemente»
 #include "SimpleLayouts.h"
+#include "ElementData.h"
 
 #include "CiCascade.h"
 #include "Editor.h"
@@ -1016,7 +1017,15 @@ LayoutsRegister::LayoutsRegister(SimpleSidebar& bar, QWidget* parent)
     m_usage->setAspect(aspect());
     connect(m_usage, &UsageSections::activated, this, [this](const QString& id) { m_bar.applyLayout(id); });
     overview->addWidget(m_usage);
-    for (int g = 0; g < basiclayout::GroupCount; ++g) {
+    if (basiclayout::all().isEmpty()) {
+        // Datenpaket fehlt (data/elements-layouts.rcc): Hinweis statt leerer Gruppen
+        auto* missing = new QLabel(simple::elementdata::missingHint(SimpleSidebar::tr("Layouts"), QStringLiteral("layouts")), body);
+        missing->setObjectName(QStringLiteral("simpleDataMissing-layouts"));
+        missing->setWordWrap(true);
+        theme::bind(missing, [missing] { missing->setStyleSheet(theme::hintStyle()); });
+        overview->addWidget(missing);
+    }
+    for (int g = 0; g < basiclayout::GroupCount && !basiclayout::all().isEmpty(); ++g) {
         const Group group = Group(g);
         auto* head = new QHBoxLayout;
         head->setContentsMargins(0, g == 0 ? 0 : 8, 0, 0);

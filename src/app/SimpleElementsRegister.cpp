@@ -1,10 +1,12 @@
 // Register «Elemente» der Perspektive «Einfach» (ROKA 15.12.2026): Suche, Abschnitte mit «Alle anzeigen», virtuelle
 // Kachellisten und Vorschaubilder mit den echten Objekten (gerechnet, sobald eine Kachel zu sehen ist)
 #include "SimpleElementsRegister.h"
+#include "ElementData.h"
 #include "SimpleGraphics.h"
 #include "SimpleGraphicsPane.h"
 
 #include "AiGenerate.h"
+#include "BarcodeObject.h"
 #include "Canvas.h"
 #include "CurveObject.h"
 #include "CiCascade.h"
@@ -12,6 +14,8 @@
 #include "Editor.h"
 #include "GroupObject.h"
 #include "Icons.h"
+#include "QrBillObject.h"
+#include "QrCodeObject.h"
 #include "RectangleObject.h"
 #include "Serialization.h"
 #include "SimpleChartGallery.h"
@@ -23,6 +27,7 @@
 #include "SimpleTables.h"
 #include "SimpleWidgets.h"
 #include "SuperClipObject.h"
+#include "TableObject.h"
 #include "Theme.h"
 #include "Transaction.h"
 
@@ -74,7 +79,7 @@ int columnsFor(Section s)
     case Section::Charts: return 4;
     case Section::Backgrounds: return 5;
     case Section::Mockups: return 2;
-    case Section::More: return 4;
+    case Section::More: return 2;
     }
     return 3;
 }
@@ -88,6 +93,8 @@ int overviewRows(Section s)
     case Section::Icons:
     case Section::Stickers:
     case Section::Mockups:
+    case Section::Lines: // Linien und handgezeichnete Linien
+    case Section::More:  // Tabelle, QR-Code, QR-Rechnung, Strichcode
     case Section::Frames: return 2;
     default: return 1;
     }
@@ -765,6 +772,8 @@ TileView* ElementsRegister::addTiles(QVBoxLayout* box, QWidget* parent, Section 
         view->setAspect(wideTables ? 0.4 : 0.62); // Tabellen sind breiter als hoch
     } else if (section == Section::Mockups) {
         view->setAspect(0.74); // Fotos: etwas breiter als hoch
+    } else if (section == Section::More) {
+        view->setAspect(0.78); // Vorschau mit Namen darunter
     }
     connect(view, &TileView::elementActivated, this, &ElementsRegister::activate);
     box->addWidget(view);
@@ -842,6 +851,23 @@ QList<int> ElementsRegister::overviewItems(Section section) const
     return all.mid(0, columnsFor(section) * overviewRows(section));
 }
 
+namespace {
+// Datenpaket eines Abschnitts (ElementData.h); leer = Abschnitt ohne Daten
+QString dataKey(Section section)
+{
+    switch (section) {
+    case Section::Shapes: return QStringLiteral("shapes");
+    case Section::Lines: return QStringLiteral("lines");
+    case Section::Strokes: return QStringLiteral("strokes");
+    case Section::Stickers: return QStringLiteral("stickers");
+    case Section::Frames: return QStringLiteral("frames");
+    case Section::Backgrounds: return QStringLiteral("backgrounds");
+    case Section::More: return QStringLiteral("more");
+    default: return {};
+    }
+}
+} // namespace
+
 void ElementsRegister::buildOverview()
 {
     auto* body = new QWidget(m_overviewPage);
@@ -871,33 +897,21 @@ void ElementsRegister::buildOverview()
             m_showAll.insert(s, all);
         }
         box->addLayout(head);
-        if (section == Section::More) {
-            struct Big {
-                const char* id;
-                QString title;
-                QString text;
-                const char* icon;
-                const char* object;
-            };
-            const QList<Big> bigs{
-                {"table", SimpleSidebar::tr("Tabelle"), SimpleSidebar::tr("3 × 3 Zellen in der Mitte der Seite"), "tool-table", "simpleInsertTable"},
-                {"more-qr", SimpleSidebar::tr("QR-Code"), SimpleSidebar::tr("Webadresse, Kontakt oder Text als QR-Code"), "qr-code", "simpleInsertQr"},
-                {"more-qrbill", SimpleSidebar::tr("QR-Rechnung"), SimpleSidebar::tr("Schweizer Einzahlungsschein mit QR-Code"), "qr-bill", "simpleInsertQrBill"},
-                {"more-barcode", SimpleSidebar::tr("Strichcode"), SimpleSidebar::tr("EAN-13 und andere; Inhalt in der Kontextleiste"), "barcode", "simpleInsertBarcode"},
-            };
-            for (const Big& b : bigs) {
-                QPushButton* button = bigButton(b.title, b.text, icon(QString::fromLatin1(b.icon)), body);
-                button->setObjectName(QString::fromLatin1(b.object));
-                const QString id = QString::fromLatin1(b.id);
-                connect(button, &QPushButton::clicked, this, [this, id] { activate(id); });
-                box->addWidget(button);
-            }
-            continue;
-        }
         if (section == Section::Graphics && !graphics::available()) {
             // Ohne Datenpaket: ein Hinweis statt leerer Kacheln
             auto* missing = new QLabel(SimpleSidebar::tr("Die Grafiken sind nicht installiert (Datei «graphics/graphics.pack» fehlt)."), body);
             missing->setObjectName(QStringLiteral("simpleGraphicsMissing"));
+            missing->setWordWrap(true);
+            theme::bind(missing, [missing] { missing->setStyleSheet(theme::hintStyle() + QStringLiteral(" font-size: 11px;")); });
+            box->addWidget(missing);
+            if (QToolButton* all = m_showAll.value(s))
+                all->hide();
+            continue;
+        }
+        if (const QString key = dataKey(section); !key.isEmpty() && !elementdata::available(key)) {
+            // Datenpaket des Abschnitts fehlt (data/elements-<abschnitt>.rcc): Hinweis statt leerer Kacheln
+            auto* missing = new QLabel(elementdata::missingHint(sectionName(section), key), body);
+            missing->setObjectName(QStringLiteral("simpleDataMissing-") + key);
             missing->setWordWrap(true);
             theme::bind(missing, [missing] { missing->setStyleSheet(theme::hintStyle() + QStringLiteral(" font-size: 11px;")); });
             box->addWidget(missing);
@@ -1170,6 +1184,12 @@ void ElementsRegister::fillSection()
                 const QSizeF page = m_bar.editor().currentPage().size();
                 view->setAspect(std::clamp(page.height() / std::max(1.0, page.width()), 0.6, 1.5));
             }
+            // Handgezeichnete Linien: wie bei den Strichen drei breite Kacheln je Reihe
+            if (m_section == Section::Lines
+                && std::all_of(items.begin(), items.end(), [this](int i) { return m_catalog->elements()[i].id.startsWith(QLatin1String("hand-")); })) {
+                view->setColumns(3);
+                view->setAspect(0.62);
+            }
             view->setItems(compact ? items.mid(0, columnsFor(m_section)) : items);
             m_sectionViews << view;
         }
@@ -1401,16 +1421,53 @@ QImage ElementsRegister::render(int item, const QSize& size, qreal dpr)
         p.drawPath(area);
         return finish();
     }
-    // Mehr: Symbole der Befehle
+    // Mehr: echte Vorschau (Tabelle, QR-Code, QR-Rechnung, Strichcode mit Musterinhalt) auf einem weissen Blatt, darunter
+    // der Name (ROKA 17.12.2026: Kacheln wie in den übrigen Abschnitten)
     if (e.section == Section::More) {
-        static const QHash<QString, QString> names{{QStringLiteral("table"), QStringLiteral("tool-table")},
-                                                   {QStringLiteral("more-qr"), QStringLiteral("qr-code")},
-                                                   {QStringLiteral("more-qrbill"), QStringLiteral("qr-bill")},
-                                                   {QStringLiteral("more-barcode"), QStringLiteral("barcode")}};
+        std::unique_ptr<DrawObject> o;
+        if (e.id == QLatin1String("more-qr")) {
+            auto qr = std::make_unique<QrCodeObject>();
+            qr->setSize(QSizeF(30, 30));
+            o = std::move(qr);
+        } else if (e.id == QLatin1String("more-qrbill")) {
+            auto bill = std::make_unique<QrBillObject>();
+            bill->setValue(QStringLiteral("account"), QStringLiteral("CH93 0076 2011 6238 5295 7"));
+            bill->setValue(QStringLiteral("creditorName"), QStringLiteral("Muster AG"));
+            bill->setValue(QStringLiteral("creditorStreet"), QStringLiteral("Musterstrasse"));
+            bill->setValue(QStringLiteral("creditorBuilding"), QStringLiteral("1"));
+            bill->setValue(QStringLiteral("creditorPostalCode"), QStringLiteral("1234"));
+            bill->setValue(QStringLiteral("creditorTown"), QStringLiteral("Musterhausen"));
+            o = std::move(bill);
+        } else if (e.id == QLatin1String("more-barcode")) {
+            auto code = std::make_unique<BarcodeObject>();
+            code->setContent(barcode::Type::Ean13, QStringLiteral("761234567890"));
+            code->setNaturalSize();
+            o = std::move(code);
+        } else {
+            o = makeElement(e.id, m_bar.editor(), 60.0, m_colors);
+        }
         QPainter p(&img);
-        const int side = int(std::min(px.width(), px.height()) * 0.7);
-        const QPixmap pm = icon(names.value(e.id)).pixmap(QSize(side, side));
-        p.drawPixmap(QPoint((px.width() - pm.width()) / 2, (px.height() - pm.height()) / 2), pm);
+        p.setRenderHint(QPainter::Antialiasing);
+        const double caption = std::round(px.height() * 0.22);
+        const QRectF card(px.width() * 0.04, px.height() * 0.03, px.width() * 0.92, px.height() - caption - px.height() * 0.05);
+        p.setPen(theme::isDark() ? Qt::NoPen : QPen(QColor(0, 0, 0, 30), std::max(1.0, dpr * 0.8)));
+        p.setBrush(QColor(255, 255, 255));
+        p.drawRoundedRect(card, 4 * dpr, 4 * dpr);
+        if (o) {
+            if (!m_renderer)
+                m_renderer = std::make_unique<Renderer>();
+            const QRectF bounds = o->boundingRect();
+            std::vector<std::unique_ptr<DrawObject>> objects;
+            objects.push_back(std::move(o));
+            const QImage art = m_renderer->render(std::move(objects), bounds, card.size().toSize(), 0.1, nullptr);
+            p.drawImage(card.topLeft(), art);
+        }
+        QFont f = font();
+        f.setPixelSize(std::max(8, int(std::lround(11.5 * dpr))));
+        p.setFont(f);
+        p.setPen(ink);
+        const QRectF label(0, card.bottom(), px.width(), px.height() - card.bottom());
+        p.drawText(label, Qt::AlignCenter, QFontMetrics(f).elidedText(e.name, Qt::ElideRight, px.width() - 4));
         return finish();
     }
     // Diagramme: das echte Diagramm der Vorlage ohne Schrift, in den Farben des Dokuments (SimpleChartGallery.cpp)
@@ -1515,7 +1572,9 @@ QImage ElementsRegister::render(int item, const QSize& size, qreal dpr)
         pad = 0.02;
     } else {
         // Formen, Linien, Sticker und Rahmen in einer festen Breite; Linien im Bildchen kräftiger (sonst nur Haarlinien)
-        const bool thin = e.section == Section::Lines || e.id.startsWith(QLatin1String("brush-"));
+        // Handgezeichnete Linien (hand-stroke-…) sind Striche: gefüllt wie dort
+        const bool hand = e.id.startsWith(QLatin1String("hand-stroke-"));
+        const bool thin = (e.section == Section::Lines && !hand) || e.id.startsWith(QLatin1String("brush-"));
         const double width = thin ? 24.0 : 60.0;
         std::unique_ptr<DrawObject> o = makeElement(e.id, ed, width, m_colors);
         if (o && thin) {
@@ -1528,7 +1587,7 @@ QImage ElementsRegister::render(int item, const QSize& size, qreal dpr)
                 curve->setMedia(m);
             }
         }
-        if (o && e.section == Section::Strokes && !thin) {
+        if (o && (e.section == Section::Strokes || hand) && !thin) {
             // Feine Striche im Bildchen etwas kräftiger: eine Kontur in der Farbe der Fläche, etwa ein Bildpunkt breit
             const QRectF b = o->boundingRect();
             const double pxPerMm = std::min(px.width() * 0.9 / std::max(0.1, b.width()), px.height() * 0.9 / std::max(0.1, b.height()));

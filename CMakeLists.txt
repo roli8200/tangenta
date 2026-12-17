@@ -297,15 +297,6 @@ endif()
 target_compile_definitions(vekcore PUBLIC VEK_DICTIONARY_SOURCE="${VEK_DICTIONARY_SOURCE}")
 target_compile_definitions(vekcore PUBLIC VEK_MATERIALS3D_SOURCE="${VEK_MATERIALS3D_SOURCE}")
 set_source_files_properties(src/core/MockupLibrary.cpp PROPERTIES COMPILE_DEFINITIONS VEK_MOCKUPS_SOURCE="${VEK_MOCKUPS_SOURCE}")
-# Deutsche Trennmuster (hyph-utf8, MIT) für die Silbentrennung im Mengentext
-qt_add_resources(vekcore "hyphenation" PREFIX "/hyphenation" BASE resources/hyphenation
-    FILES resources/hyphenation/hyph-de-1996.pat resources/hyphenation/hyph-en-us.pat resources/hyphenation/hyph-en-gb.pat
-          resources/hyphenation/hyph-fr.pat resources/hyphenation/hyph-it.pat resources/hyphenation/hyph-es.pat
-          resources/hyphenation/hyph-pt.pat)
-# Google-Fonts-Familien (tools/google-fonts-list.py) für die Schriftersetzung beim PDF-Import
-qt_add_resources(vekcore "fonts" PREFIX "/fonts" BASE resources/fonts FILES resources/fonts/googlefonts.tsv)
-# Empfohlene Schriftfamilien: eine Liste für Setup, MSI (FONTS=Recommended) und Schriftendialog
-qt_add_resources(vekcore "fontsrecommended" PREFIX "/fonts" BASE packaging/fonts FILES packaging/fonts/fonts-recommended.json)
 # Daten ausserhalb der exe (src/core/ResourcePacks.h): Qt-Binärressourcen im Bauordner (lang/, data/), angemeldet erst
 # bei Bedarf, mit denselben Pfaden «:/…» wie eingebettet. vek_qrc_group hängt einen Block an die Liste <var> an.
 function(vek_qrc_group var prefix base)
@@ -332,7 +323,7 @@ ${body}</RCC>
     get_filename_component(dir "${CMAKE_BINARY_DIR}/${output}" DIRECTORY)
     add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/${output}"
         COMMAND ${CMAKE_COMMAND} -E make_directory "${dir}"
-        COMMAND Qt6::rcc --binary -o "${CMAKE_BINARY_DIR}/${output}" "${qrc}"
+        COMMAND Qt6::rcc --binary ${VEK_RCC_OPTIONS} -o "${CMAKE_BINARY_DIR}/${output}" "${qrc}"
         DEPENDS "${qrc}" ${ARGN} VERBATIM)
     add_custom_target(vekpack_${name} ALL DEPENDS "${CMAKE_BINARY_DIR}/${output}")
     set(VEK_RESOURCE_PACK_TARGETS ${VEK_RESOURCE_PACK_TARGETS} vekpack_${name} CACHE INTERNAL "")
@@ -351,9 +342,40 @@ set(VEK_PACK "")
 vek_qrc_group(VEK_PACK /rt ${CMAKE_CURRENT_SOURCE_DIR}/resources/rt ${VEK_RT_FILES})
 vek_binary_resource(rt data/rt.rcc "${VEK_PACK}" ${VEK_RT_FILES})
 add_dependencies(vekcore vekpack_rt)
-# Voreinstellungen für den CDR-Export (tools/cdr-template.py)
-qt_add_resources(vekcore "cdr" PREFIX "/cdr" BASE resources/cdr FILES resources/cdr/x3-template.riff
-    resources/cdr/x6-template.riff)
+# Deutsche Trennmuster (hyph-utf8, MIT) für die Silbentrennung im Mengentext: data/hyphenation.rcc
+set(VEK_HYPH_FILES resources/hyphenation/hyph-de-1996.pat resources/hyphenation/hyph-en-us.pat resources/hyphenation/hyph-en-gb.pat
+    resources/hyphenation/hyph-fr.pat resources/hyphenation/hyph-it.pat resources/hyphenation/hyph-es.pat resources/hyphenation/hyph-pt.pat)
+set(VEK_PACK "")
+vek_qrc_group(VEK_PACK /hyphenation ${CMAKE_CURRENT_SOURCE_DIR}/resources/hyphenation ${VEK_HYPH_FILES})
+vek_binary_resource(hyphenation data/hyphenation.rcc "${VEK_PACK}" ${VEK_HYPH_FILES})
+add_dependencies(vekcore vekpack_hyphenation)
+# Schriftlisten: Google-Fonts-Familien (tools/google-fonts-list.py, Schriftersetzung beim PDF-Import) und die empfohlenen
+# Familien (Setup, MSI FONTS=Recommended, Schriftendialog; das Setup bettet seine Kopie ein): data/fonts.rcc
+set(VEK_PACK "")
+vek_qrc_group(VEK_PACK /fonts ${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts resources/fonts/googlefonts.tsv)
+vek_qrc_group(VEK_PACK /fonts ${CMAKE_CURRENT_SOURCE_DIR}/packaging/fonts packaging/fonts/fonts-recommended.json)
+vek_binary_resource(fonts data/fonts.rcc "${VEK_PACK}" resources/fonts/googlefonts.tsv packaging/fonts/fonts-recommended.json)
+add_dependencies(vekcore vekpack_fonts)
+target_compile_definitions(vekcore PRIVATE VEK_RESOURCE_PACKS)
+# Vorlagen für den CDR-Export (tools/cdr-template.py) und den DXF-Export: data/export-templates.rcc
+set(VEK_PACK "")
+vek_qrc_group(VEK_PACK /cdr ${CMAKE_CURRENT_SOURCE_DIR}/resources/cdr resources/cdr/x3-template.riff resources/cdr/x6-template.riff)
+vek_qrc_group(VEK_PACK /dxf ${CMAKE_CURRENT_SOURCE_DIR}/resources/dxf resources/dxf/acad2004.dxf)
+vek_binary_resource(export_templates data/export-templates.rcc "${VEK_PACK}" resources/cdr/x3-template.riff resources/cdr/x6-template.riff
+    resources/dxf/acad2004.dxf)
+add_dependencies(vekcore vekpack_export_templates)
+# «Einfach» › Elemente, Layouts und Paletten als Daten (src/app/ElementData.h, tools/element-export): je Abschnitt
+# data/elements-<abschnitt>.rcc, angemeldet erst beim ersten Gebrauch des Abschnitts
+# JSON mit vielen Zahlen: auch bei wenig Gewinn packen (rcc packt sonst erst ab 70 % Ersparnis)
+set(VEK_RCC_OPTIONS --compress 9 --threshold 10)
+foreach(section shapes lines strokes stickers frames backgrounds more textdesigns layouts palettes)
+    file(GLOB VEK_SECTION_FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/elements/${section}/*.json)
+    set(VEK_PACK "")
+    vek_qrc_group(VEK_PACK /elements/${section} ${CMAKE_CURRENT_SOURCE_DIR}/resources/elements/${section} ${VEK_SECTION_FILES})
+    vek_binary_resource(elements_${section} data/elements-${section}.rcc "${VEK_PACK}" ${VEK_SECTION_FILES})
+    add_dependencies(vekcore vekpack_elements_${section})
+endforeach()
+set(VEK_RCC_OPTIONS "")
 
 # --- Anwendung -----------------------------------------------------------------
 if(VEK_BUILD_APP)
@@ -437,10 +459,8 @@ if(VEK_BUILD_APP)
         src/app/SimpleElements.cpp
         src/app/SimpleIcons.cpp
         src/app/SimpleStickers.cpp
-        src/app/SimpleStrokes.cpp
         # Elemente Runde 3: Formen, Linien, Fotorahmen, Raster; Linienenden in der Kontextleiste
-        src/app/SimpleShapes.cpp
-        src/app/SimpleFrames.cpp
+        src/app/SimpleLibrary.cpp
         src/app/PropertyBarLineEnds.cpp
         src/app/SimpleGraphics.cpp
         src/app/SimpleGraphicsPane.cpp
@@ -575,6 +595,11 @@ if(VEK_BUILD_APP)
         src/app/InteractiveFillTool.cpp
         src/app/Palette.cpp
         src/app/Icons.cpp
+        # «Einfach» › Elemente als Daten (data/elements-<abschnitt>.rcc) und ihr Exporter (nur Werkzeug und Tests)
+        src/app/ElementData.cpp
+        src/app/ElementExport.cpp
+        # Texte der Elementdaten für lupdate (vom Exporter erzeugt, nicht übersetzt eingebunden)
+        src/app/ElementStrings.h
     )
     target_include_directories(vekapp PUBLIC src/app)
     target_link_libraries(vekapp PUBLIC vekcore Qt6::Widgets Qt6::Svg Qt6::PrintSupport Qt6::Qml Qt6::Network)
@@ -623,7 +648,6 @@ if(VEK_BUILD_APP)
     vek_qrc_group(VEK_PACK /help/img ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/img ${VEK_HELP_IMAGES})
     vek_binary_resource(help_images lang/help-images.rcc "${VEK_PACK}" ${VEK_HELP_IMAGES})
     add_dependencies(vekapp vekpack_help_images)
-    qt_add_resources(vekapp "dxf" PREFIX "/dxf" BASE resources/dxf FILES resources/dxf/acad2004.dxf)
     # «Einfach» › Elemente › Symbole: Tabler Icons (MIT, tools/tabler-icons.py) und eigene Stichwörter, stark komprimiert
     # Als Datei data/elements.rcc, angemeldet erst beim Öffnen von Elemente › Symbole bzw. Grafiken
     set(VEK_ELEMENT_FILES resources/elements/tabler-icons.tsv resources/elements/icon-keywords.txt resources/elements/graphics-keywords.txt)
@@ -678,6 +702,9 @@ if(VEK_BUILD_APP)
         file(COPY ${VEK_OIDN_RUNTIME} DESTINATION ${CMAKE_BINARY_DIR} FOLLOW_SYMLINK_CHAIN)
         message(STATUS "Open Image Denoise: ${VEK_OIDN_DIR}")
     endif()
+    # Exporter der Elementdaten (tools/element-export): schreibt resources/elements neu, prüft und zeichnet Kontaktbögen
+    qt_add_executable(tangenta-element-export tools/element-export/main.cpp)
+    target_link_libraries(tangenta-element-export PRIVATE vekapp)
     qt_add_executable(tangenta src/app/main.cpp ${TANGENTA_RC})
     target_link_libraries(tangenta PRIVATE vekapp)
     # Ausgelieferte exe ohne Symboltabelle (rund 6 MB kleiner); Fehlersuche mit RelWithDebInfo

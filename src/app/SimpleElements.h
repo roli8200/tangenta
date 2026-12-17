@@ -5,6 +5,7 @@
 #include "TemplateSearch.h"
 
 #include <QHash>
+#include <QJsonObject>
 #include <QList>
 #include <QPainterPath>
 #include <QRectF>
@@ -116,6 +117,8 @@ QString stickerKeywords(const QString& id);
 std::unique_ptr<GroupObject> makeSticker(const QString& id, double width, const ElementColors& colors);
 // Texte der Sticker (für Tests: alle aus tr())
 QStringList stickerTexts(const QString& id);
+// Baustein der Daten (ElementData.h): Text eines Stickers nach Schrift und Sprache
+std::unique_ptr<DrawObject> stickerPart(const QJsonObject& op, double width, const ElementColors& colors);
 
 // Leerer Fotorahmen (SuperClip mit der Form shape als Rahmen, grau wie alle Fotorahmen); ein abgelegtes Foto füllt ihn
 std::unique_ptr<SuperClipObject> makePhotoFrame(std::unique_ptr<DrawObject> shape, const QString& name = QString());
@@ -131,6 +134,9 @@ QStringList strokeIds();
 QString strokeName(const QString& id);
 QString strokeGroup(const QString& id);
 QStringList strokeGroups();
+// Die linienartigen Striche (Unterstreichungen, Swooshes, Trennlinien) für Elemente › Linien › «Handgezeichnete Linien»;
+// dort mit der Kennung hand-<Strich-Kennung> (Verweis auf den Strich, keine Kopie)
+QStringList lineStrokeIds();
 QString strokeKeywords(const QString& id);
 QString strokeEnglish(const QString& id); // englischer Name (Suche)
 std::unique_ptr<DrawObject> makeStroke(const QString& id, double width, const ElementColors& colors);

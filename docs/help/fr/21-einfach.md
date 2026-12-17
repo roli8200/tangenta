@@ -308,14 +308,14 @@ L'onglet **Mises en page** prépare la page actuelle avec une mise en page de ba
 - S'il y a déjà quelque chose sur la page, TANGENTA demande : **Ajouter la mise en page** conserve les objets existants, **Remplacer la page** les supprime (un [arrière-plan](#simple-elemente-backgrounds) verrouillé reste), **Annuler** ne change rien. Avec **Ne plus demander**, la réponse vaut désormais ; **Demander à nouveau**, en bas de l'onglet, réactive la question.
 - **Insérer des photos :** faites glisser une photo depuis [Photos](#simple-fotos), la [Recherche d'images](#simple-bildersuche) ou l'Explorateur de fichiers sur un emplacement portant « Faites glisser une photo ici ». Un double-clic déplace la photo dans l'emplacement.
 - **Modifier les textes :** les textes sont des textes d'exemple dans les polices du document (avec un paquet CI, dans ses styles de paragraphe). Un double-clic sélectionne le texte, il suffit ensuite de taper.
-- **Rechercher :** le champ en haut trouve les mises en page par nom et par type, par exemple « 3 photos », « pleine page », « citation » ou « colonnes ».
+- **Rechercher :** le champ en haut trouve les mises en page par nom, par type et par occasion, par exemple « 3 photos », « pleine page », « citation », « carte de visite » ou « QR-facture ».
 - L'étoile sur une vignette ajoute une mise en page aux **Favoris** ; **Utilisés récemment** affiche les dernières mises en page appliquées.
 
 Chaque groupe affiche les mises en page les plus importantes ; **Tout afficher ›** ouvre le groupe entier, **‹ Mises en page** ramène en arrière. « Pleine page » signifie que la photo va jusqu'au bord de la feuille (dans le fond perdu) ; ainsi, il ne reste aucun bord blanc après la coupe.
 
-### Photos uniquement {#simple-layouts-photos}
+### Collage photo et grille {#simple-layouts-photos}
 
-Un à six emplacements de photo : une grande photo, deux côte à côte ou superposées, une grande à gauche et deux à droite, trois colonnes, des grilles de quatre et six cases, cinq photos et trois Polaroid inclinés. Beaucoup existent aussi en pleine page. L'espacement entre les emplacements est partout le même.
+Un à seize emplacements de photo : une grande photo, deux côte à côte ou superposées, une grande à gauche ou à droite avec deux à côté, trois colonnes, une grande photo avec une bande ou de petites photos autour, une mosaïque, des grilles de quatre à seize cases et trois Polaroid inclinés. Beaucoup existent aussi en pleine page. L'espacement entre les emplacements est partout le même.
 
 ### Photo et texte {#simple-layouts-phototext}
 
@@ -328,6 +328,15 @@ Pages contenant uniquement du texte : titre et sous-titre, titre et texte, titre
 ### Avec aplat de couleur {#simple-layouts-color}
 
 Mises en page avec un aplat dans la couleur principale du document (avec un paquet CI, sa couleur de marque) : bandeau de couleur en haut, photo avec bandeau de couleur en bas, moitié photo et moitié couleur, aplat de couleur à gauche, une carte d'invitation sur un fond légèrement teinté, une photo sur un aplat de couleur et une citation entre deux photos. Les textes sur l'aplat sont clairs. Vous modifiez la couleur comme pour tout objet dans la [barre contextuelle](#simple-context).
+
+### Mises en page par occasion {#simple-layouts-occasions}
+
+D'autres catégories préparent une page pour un usage précis : **Flyer**, **Affiche**, **Invitation**, **Carte de vœux**, **Carte de visite**, **Lettre**, **Facture et devis**, **Menu**, **Réseaux sociaux** et **Présentation**. Ce sont des dispositions d'espaces réservés, pas des modèles finis : emplacements de photo, textes d'exemple, lignes et aplats de couleur dans la zone de composition, avec une marge par rapport au bord.
+
+- Chaque mise en page est prévue pour certains formats, par exemple « Carte de visite 85 × 55 mm » ou « Diapositive 16:9 ou 4:3 » ; l'info-bulle de la vignette les indique. Les mises en page adaptées à l'orientation de votre page (portrait, paysage, carré) figurent en tête de chaque catégorie. Sur d'autres formats, elles s'adaptent quand même.
+- **Lettre** et **Facture et devis** placent l'adresse selon la norme suisse (SN 010130) à droite dans la fenêtre de l'enveloppe C5/C6 : à 118 mm du bord gauche et à 50 mm du bord supérieur. **Facture avec QR-facture** ajoute en bas la section paiement avec le récépissé (210 × 105 mm), avec le bénéficiaire, la monnaie et la langue indiqués sous **Outils › Options › Global › QR-facture** ; les autres champs s'arrêtent au-dessus. Sur une page plus petite qu'un A4 portrait, la section paiement est absente.
+- Les couleurs et les polices suivent le style du document (rôles des couleurs dans l'onglet **Marque**) ou le paquet CI.
+- Tous les textes sont marqués comme textes d'exemple : [Vérifier avant l’impression](#simple-print-check) les signale tant que vous ne les avez pas modifiés.
 
 ## Éléments {#simple-elemente}
 
@@ -355,12 +364,15 @@ Les formes restent modifiables. Les polygones et les étoiles gardent leurs angl
 | **Lignes avec flèche** | pointes pleines et ouvertes, pointe fine, pointe barbelée, double pointe, demi-pointe, flèches tiretées et pointillées |
 | **Extrémités de ligne** | points, anneaux, carrés et losanges (pleins et ouverts), ligne de cote, point et flèche |
 | **Courbes et coudées** | ligne courbe et flèche courbe, arc, flèche coudée et flèche en escalier, ligne ondulée et ligne en zigzag, flèche en boucle |
+| **Lignes dessinées à la main** | soulignements au pinceau, filets fins, traits de crayon et de craie, lignes en boucles, traits relevés, traits décalés, envolées, séparateurs et filets décoratifs (aussi avec une boucle au milieu) |
+
+Les lignes dessinées à la main sont les mêmes que sous [Traits et accents](#simple-elemente-strokes) ; l'aperçu des lignes en montre quatre dans la deuxième rangée.
 
 Si une ligne est sélectionnée, la [barre contextuelle](#simple-context) affiche, à côté de **Couleur** et **Épaisseur**, les boutons **Type de tiret** (continu, tireté, pointillé) et **Extrémités de ligne**. Ce dernier propose en haut le choix rapide (sans flèche, flèche à la fin, au début, aux deux extrémités) et, en dessous, toutes les extrémités séparément pour **Début** et **Fin** : flèches ouvertes et pleines, cercle, anneau, carré, losange (plein et ouvert), barre transversale et point. Cela vaut pour toute ligne, y compris une ligne que vous avez dessinée vous-même.
 
 ### Traits et accents {#simple-elemente-strokes}
 
-Environ 130 traits qui semblent tracés à la main : **Soulignements**, **Coups de pinceau et envolées**, **Séparateurs et filets décoratifs**, **Flèches dessinées à la main**, **Cercles et marques** (entouré, coché, point d'exclamation, étincelles) ainsi que **Accolades et cadres**. S'y ajoutent les coups de pinceau avec trait artistique : Coup de pinceau, Soulignement, Envolée, Entouré, Surligneur et Vague au pinceau.
+Environ 135 traits qui semblent tracés à la main : **Soulignements** (dont des filets fins, des lignes en boucles, des traits relevés et des traits décalés), **Coups de pinceau et envolées**, **Séparateurs et filets décoratifs**, **Flèches dessinées à la main**, **Cercles et marques** (entouré, coché, point d'exclamation, étincelles) ainsi que **Accolades et cadres**. S'y ajoutent les coups de pinceau avec trait artistique : Coup de pinceau, Soulignement, Envolée, Entouré, Surligneur et Vague au pinceau.
 
 Un trait est une surface remplie : vous changez sa couleur dans la barre contextuelle sous **Remplissage**, et il grandit avec l'objet lorsque vous l'agrandissez.
 
@@ -505,7 +517,7 @@ Tout le reste est décrit sous [Graphiques](04-objekte.md#charts) et [Données d
 
 ### Arrière-plans {#simple-elemente-backgrounds}
 
-Un clic place un arrière-plan sur la page actuelle : **Couleurs** (d'abord les couleurs du document ou du CI), **Dégradés** (dont « Dégradé dans la couleur principale » et « Dégradé couleur principale et secondaire ») et **Motifs** comme des points, des rayures, des carreaux et des vagues.
+Un clic place un arrière-plan sur la page actuelle : **Couleurs** (d'abord les couleurs du document ou du CI, puis 36 tons de base clairs, moyens et foncés), **Dégradés** (dont « Dégradé dans la couleur principale » et « Dégradé couleur principale et secondaire », ainsi que plus de 40 dégradés et halos lumineux harmonisés) et 36 **Motifs** comme des points, des rayures, des carreaux, des losanges et des vagues : les uns discrets dans la couleur principale du document, les autres dans des univers de couleurs fixes comme Sable, Sauge, Ciel, Rosé, Nuit ou Craie.
 
 - L'arrière-plan couvre toute la page, fond perdu compris.
 - Il se trouve tout en dessous, sur le calque « Arrière-plan », et il est verrouillé. Vous ne le déplacez donc pas par mégarde en cliquant sur la page.
@@ -555,6 +567,8 @@ Dans la barre de propriétés d'une maquette figurent les mêmes réglages que d
 
 ### Plus {#simple-elemente-more}
 
+Les quatre éléments apparaissent sous forme de vignettes avec un véritable aperçu et leur nom en dessous. Un clic agit comme suit :
+
 | Élément | Effet |
 |---|---|
 | **Tableau** | 3 × 3 cellules au milieu de la page, voir [Tableau](03-werkzeuge.md#tool-table) |
@@ -595,7 +609,22 @@ Si le document a un paquet CI, les textes prennent ses styles de paragraphe (tit
 
 ### Combinaisons de polices {#simple-text-combos}
 
-Sous **Combinaisons de polices** figurent environ 40 mises en forme de texte prêtes à l'emploi : titre avec sous-titre, citation, prix, remise, « soldes » en triple, inauguration, invitation, Save the Date, concert, marché aux puces, horaires d'ouverture, bon cadeau, date, chapitre, jubilé et d'autres encore. Chacune est un groupe de textes en deux ou trois polices assorties, parfois avec une ligne ou un bandeau de couleur.
+Sous **Combinaisons de polices** figurent environ 100 mises en forme de texte prêtes à l'emploi. Chacune est un groupe de textes en deux ou trois polices assorties, parfois avec une ligne, un cadre, une étiquette ou un bandeau de couleur. Elles sont classées par rubriques ; chaque rubrique montre quatre mises en forme, **Tout afficher ›** affiche toute la rubrique et **‹ Toutes les combinaisons** ramène à l'aperçu.
+
+| Rubrique | Exemples |
+|---|---|
+| **Titres et sous-titres** | Titre avec sous-titre, Titre avec barre, étiquette ou surligné, Chapitre, grand chiffre |
+| **Soldes et remises** | Soldes en triple, Grand pourcentage, Bouton soldes, Bandeau soldes, Black Week, Liquidation, Étiquette de remise |
+| **Prix et offres** | Prix, Étiquette de prix, Prix dans un cercle, 2 pour 1, Nouvelle collection, Livraison gratuite, Bon cadeau |
+| **Occasions et événements** | Été en fête, Festival, Inauguration, Concert, Marché hebdomadaire, Pool party, Soirée jeux, Lecture |
+| **Invitations et Save the Date** | Invitation, Tu es invité, Save the Date encadré ou avec date, dîner, anniversaire, Mariage |
+| **Citations et avis** | Citation, Citation encadrée, Maxime, Le saviez-vous ?, Un fait en chiffres, Avis important, Note manuscrite |
+| **Cartes et menus** | Menu du jour, Carte des cafés, Plats avec prix, Menu de midi, Brunch, Happy Hour, Pizza, Desserts |
+| **Horaires et infos** | Horaires d’ouverture (aussi en tableau), Ouvert, Congés annuels, Contact, Adresse, Réservation, Wi-Fi, On recrute |
+| **Étiquettes** | Fait maison, Étiquette de bocal, Sceau nature, Fait main, Nouveau, Étiquette artisanale, Limité, Étiquette cadeau, Végan |
+| **Vœux et fêtes** | Bienvenue, Merci, Joyeux Noël, Bonne année |
+
+Tous les textes sont des textes d'exemple : tant que vous n'en modifiez pas un, [Vérifier avant l’impression](#simple-print-check) le signale.
 
 - **Cliquer** insère la mise en forme au milieu de la page, au plus aux trois cinquièmes de la largeur de la page. **Faire glisser** la place à l'endroit où vous relâchez le bouton de la souris. Dans les deux cas, c'est une seule étape d'annulation.
 - **Modifier le texte :** double-cliquez sur un texte du groupe et tapez le vôtre.
@@ -660,7 +689,7 @@ Un clic sur un champ ouvre la sélection de couleurs ; la nouvelle couleur rempl
 
 #### Palettes de couleurs {#simple-marke-palettes}
 
-Environ 30 palettes de cinq couleurs chacune, une pour chaque rôle. Un clic recolore le document : surfaces, dégradés, motifs, contours, texte, ombres bloc, tableaux et graphiques, ainsi que les styles de paragraphe, la [palette du document](05-fuellung-kontur.md) et la couleur d'arrière-plan des pages. Si le document n'a pas encore d'arrière-plan et que le fond de la palette n'est pas blanc, les pages le reçoivent comme couleur d'arrière-plan, afin que, par exemple, le texte clair d'une palette sombre reste lisible. Si en revanche le fond du document est sombre ou d'une couleur intense (par exemple une affiche rouge avec du texte blanc) et que la palette est claire, le clair et le foncé restent tels quels : le fond prend la couleur principale de la palette (ou sa couleur de texte foncée), le texte son fond clair. **Afficher les … palettes ›** les affiche toutes. La palette choisie est entourée.
+Près de 100 palettes de cinq couleurs chacune, une pour chaque rôle ; dans chaque palette, le texte se détache nettement du fond. Un clic recolore le document : surfaces, dégradés, motifs, contours, texte, ombres bloc, tableaux et graphiques, ainsi que les styles de paragraphe, la [palette du document](05-fuellung-kontur.md) et la couleur d'arrière-plan des pages. Si le document n'a pas encore d'arrière-plan et que le fond de la palette n'est pas blanc, les pages le reçoivent comme couleur d'arrière-plan, afin que, par exemple, le texte clair d'une palette sombre reste lisible. Si en revanche le fond du document est sombre ou d'une couleur intense (par exemple une affiche rouge avec du texte blanc) et que la palette est claire, le clair et le foncé restent tels quels : le fond prend la couleur principale de la palette (ou sa couleur de texte foncée), le texte son fond clair. **Afficher les … palettes ›** les affiche toutes. La palette choisie est entourée.
 
 La palette devient ensuite le style du document et est enregistrée avec lui : les nouvelles formes, les autocollants, les mises en page, les textes et les combinaisons de polices arrivent dans ses couleurs.
 
@@ -779,7 +808,7 @@ Si la fenêtre est étroite, les boutons n'affichent que leur icône (le nom fig
 
 **Plus …** ouvre les boîtes de dialogue complètes comme dans « Avancé », selon la sélection par exemple **Caractère et paragraphe …**, **Styles …**, **Remplissage …**, **Remplissage dégradé …**, **Plume de contour …**, **Angles …**, **Transformer …** et **Propriétés de l’objet …**. Si rien n'est sélectionné, il propose **Mise en page …**, **Arrière-plan …** et **Gérer les pages …** ; pour une image, toutes les commandes du menu **Bitmaps**.
 
-**Choisir des couleurs :** un bouton de couleur ouvre une sélection avec les **Couleurs de marque** du CI, les **Couleurs du document**, les **Couleurs photo** (couleurs principales des photos du document, voir [Couleurs des photos](#simple-photo-colors)) et les **Couleurs de base** ; **Aucune** supprime la couleur, **Autres couleurs …** ouvre la boîte de dialogue complète des couleurs. Une couleur de marque reste liée au CI. Si la couleur actuelle apparaît aussi ailleurs dans le document, l'option **Changer partout** figure en bas : activée, la couleur choisie la remplace sur toutes les pages, voir [Changer la couleur partout](#simple-color-replace).
+**Choisir des couleurs :** un bouton de couleur ouvre une sélection avec les **Couleurs de marque** du CI, les **Couleurs du document**, les **Couleurs photo** (couleurs principales des photos du document, voir [Couleurs des photos](#simple-photo-colors)) et les **Couleurs de base** (40 couleurs : des gris, puis une teinte par colonne dans les nuances claire, vive, profonde et foncée) ; **Aucune** supprime la couleur, **Autres couleurs …** ouvre la boîte de dialogue complète des couleurs. Une couleur de marque reste liée au CI. Si la couleur actuelle apparaît aussi ailleurs dans le document, l'option **Changer partout** figure en bas : activée, la couleur choisie la remplace sur toutes les pages, voir [Changer la couleur partout](#simple-color-replace).
 
 **Fond perdu :** distance jusqu'à laquelle les arrière-plans et les images peuvent dépasser le bord de la page. Les imprimeries demandent généralement 3 mm. La valeur s'applique aussi à **PDF pour l’imprimerie**.
 
