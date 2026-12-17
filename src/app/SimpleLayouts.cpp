@@ -7,6 +7,9 @@
 #include "EllipseObject.h"
 #include "GroupObject.h"
 #include "Icons.h"
+#include "Options.h"
+#include "QrBill.h"
+#include "QrBillObject.h"
 #include "RectangleObject.h"
 #include "SimpleRegisters.h"
 #include "SimpleSidebar.h"
@@ -17,12 +20,14 @@
 #include "TextObject.h"
 #include "Theme.h"
 
+#include <QCoreApplication>
 #include <QFontMetricsF>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPainter>
 #include <QPainterPath>
+#include <QRegularExpression>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSettings>
@@ -50,10 +55,10 @@ double lightness(const Color& c)
     return c.toQColor().lightnessF();
 }
 
-// Grundschrift des Textes in pt nach der Seitengrösse (A4: gut 10 pt)
-double bodyPt(const LayoutPage& page)
+// Grundschrift des Textes in pt nach der Seitengrösse (A4: gut 10 pt), mal dem Faktor des Layouts (Präsentation, Plakat)
+double bodyPt(const LayoutPage& page, const basiclayout::Layout& layout)
 {
-    return std::clamp(std::min(page.size.width(), page.size.height()) * 0.05, 6.0, 40.0);
+    return std::clamp(std::min(page.size.width(), page.size.height()) * 0.05, 6.0, 40.0) * layout.textScale;
 }
 
 // Schriftgrösse (pt) von Titel, Untertitel und Zitat nach dem Feld
@@ -99,12 +104,65 @@ QString bodyParagraph(int n)
     return out.join(QLatin1Char(' '));
 }
 
-QString titleText(const basiclayout::Layout& layout, Kind kind)
+QString titleText(const basiclayout::Layout& layout, const Field& f)
 {
+    if (f.text)
+        return QCoreApplication::translate("vek::SimpleSidebar", f.text);
+    if (f.kind == Kind::Subject)
+        return SimpleSidebar::tr("Betreff");
     const bool agenda = layout.id == QLatin1String("text-agenda");
-    if (kind == Kind::Title)
+    if (f.kind == Kind::Title)
         return agenda ? SimpleSidebar::tr("Programm") : SimpleSidebar::tr("Titel");
     return agenda ? SimpleSidebar::tr("Datum und Ort") : SimpleSidebar::tr("Untertitel");
+}
+
+// Zeilen der Mustertexte in Zeilen (Angaben, Adresse, Positionen, Total, Gerichte); Spalten mit Tabulator
+QStringList sampleLines(const Field& f)
+{
+    if (f.text)
+        return QCoreApplication::translate("vek::SimpleSidebar", f.text).split(QLatin1Char('\n'));
+    switch (f.kind) {
+    case Kind::Address:
+        return {SimpleSidebar::tr("Vorname Name"), SimpleSidebar::tr("Firma"), SimpleSidebar::tr("Strasse und Nr."), SimpleSidebar::tr("PLZ Ort")};
+    case Kind::Table:
+        return {SimpleSidebar::tr("Pos.\tBeschreibung\tMenge\tPreis\tBetrag"), SimpleSidebar::tr("1\tBeratung und Konzept\t4 Std.\t150.00\t600.00"),
+                SimpleSidebar::tr("2\tGestaltung und Satz\t6 Std.\t120.00\t720.00"), SimpleSidebar::tr("3\tDruckvorbereitung\t1 Pauschale\t180.00\t180.00")};
+    case Kind::Totals:
+        return {SimpleSidebar::tr("Zwischensumme\t1’500.00"), SimpleSidebar::tr("MWST 8,1 %\t121.50"), SimpleSidebar::tr("Total CHF\t1’621.50")};
+    default: return {};
+    }
+}
+
+// Name des Objekts nach der Art des Felds
+QString fieldLabel(const Field& f)
+{
+    if (f.label)
+        return QCoreApplication::translate("vek::SimpleSidebar", f.label);
+    switch (f.kind) {
+    case Kind::Address: return SimpleSidebar::tr("Empfänger");
+    case Kind::Subject: return SimpleSidebar::tr("Betreff");
+    case Kind::Letter: return SimpleSidebar::tr("Brieftext");
+    case Kind::Table: return SimpleSidebar::tr("Positionen");
+    case Kind::Totals: return SimpleSidebar::tr("Total");
+    case Kind::Menu: return SimpleSidebar::tr("Gerichte");
+    default: return SimpleSidebar::tr("Angaben");
+    }
+}
+
+// Grösste Schrift (pt), bei der das breiteste Wort in die Breite passt: sonst bräche der Umbruch mitten im Wort
+double wordFitPt(const QString& text, const CharFormat& cf, double widthMm)
+{
+    QFont font(cf.family);
+    font.setBold(cf.bold);
+    font.setItalic(cf.italic);
+    font.setPixelSize(400);
+    const QFontMetricsF fm(font);
+    double widest = 0.0;
+    for (const QString& word : text.split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts))
+        widest = std::max(widest, fm.horizontalAdvance(word));
+    if (widest <= 0.0)
+        return cf.sizePt;
+    return 0.94 * widthMm * 400.0 / widest / kMmPerPt;
 }
 
 // «1 Foto», «3 Fotos»
@@ -120,7 +178,13 @@ QString colorKey(const Color& c)
 
 Color toneColor(int tone, const LayoutLook& look)
 {
-    return tone == 1 ? look.colors.second : tone == 2 ? look.pale : look.colors.primary;
+    switch (tone) {
+    case 1: return look.colors.second;
+    case 2: return look.pale;
+    case 3: return look.colors.dark;
+    case 4: return look.colors.light;
+    default: return look.colors.primary;
+    }
 }
 
 // --- Objekte ------------------------------------------------------------------------------------------------------------
@@ -130,7 +194,7 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
 {
     const Field& f = p.field;
     const QRectF r = p.rect;
-    const double body = bodyPt(page);
+    const double body = bodyPt(page, layout);
     const bool light = f.tone == 1;
     CharFormat cf = ed.textDefaults(TextObject::Kind::Paragraph);
     cf.style.clear();
@@ -153,14 +217,91 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
         cf.family = look.titleFamily;
         cf.bold = f.kind == Kind::Title;
         cf.sizePt = titlePt(f.kind, r);
+        cf.sizePt = std::min(cf.sizePt, wordFitPt(titleText(layout, f), cf, r.width()));
         color = f.kind == Kind::Title ? look.title : look.subtitle;
-        name = titleText(layout, f.kind);
-        paragraphs << paragraph(name);
+        name = f.text ? (f.kind == Kind::Title ? SimpleSidebar::tr("Titel") : SimpleSidebar::tr("Untertitel")) : titleText(layout, f);
+        paragraphs << paragraph(titleText(layout, f));
+        break;
+    case Kind::Subject:
+        cf.sizePt = body * 1.1;
+        cf.bold = true;
+        color = look.title;
+        name = fieldLabel(f);
+        paragraphs << paragraph(titleText(layout, f));
+        break;
+    case Kind::Info:
+    case Kind::Address:
+    case Kind::Totals: {
+        cf.sizePt = f.kind == Kind::Info ? body * 0.85 : body;
+        name = fieldLabel(f);
+        const QStringList lines = sampleLines(f);
+        for (int i = 0; i < lines.size(); ++i) {
+            CharFormat c = cf;
+            c.bold = (f.strong && i == 0) || (f.kind == Kind::Totals && i == lines.size() - 1);
+            TextParagraph tp;
+            tp.runs << TextRun{lines.at(i), c};
+            tp.rightTab = f.kind == Kind::Totals;
+            paragraphs << tp;
+        }
+        break;
+    }
+    case Kind::Table: {
+        // Kopfzeile fett, Spalten mit Tabulatoren, Betrag am rechten Rand
+        cf.sizePt = body * 0.95;
+        name = fieldLabel(f);
+        const QStringList lines = sampleLines(f);
+        for (int i = 0; i < lines.size(); ++i) {
+            CharFormat c = cf;
+            c.bold = i == 0;
+            TextParagraph tp;
+            tp.runs << TextRun{lines.at(i), c};
+            tp.tabs = {r.width() * 0.08, r.width() * 0.58, r.width() * 0.74};
+            tp.rightTab = true;
+            tp.spaceAfter = cf.sizePt * (i == 0 ? 0.8 : 0.45);
+            paragraphs << tp;
+        }
+        break;
+    }
+    case Kind::Menu: {
+        // Gericht fett, Preis rechts mit Punkten dazwischen, Beschreibung darunter kursiv
+        cf.sizePt = body * 1.05;
+        name = fieldLabel(f);
+        const QStringList lines = sampleLines(f);
+        for (int i = 0; i < lines.size(); ++i) {
+            const QStringList parts = lines.at(i).split(QLatin1Char('\t'));
+            CharFormat dish = cf;
+            dish.bold = true;
+            TextParagraph tp;
+            tp.runs << TextRun{parts.value(0), dish} << TextRun{QLatin1Char('\t') + parts.value(1), cf};
+            tp.rightTab = true;
+            tp.tabLeader = QStringLiteral(".");
+            const bool described = parts.size() > 2 && !parts.at(2).isEmpty();
+            tp.spaceAfter = described ? 0.0 : cf.sizePt * 0.55;
+            paragraphs << tp;
+            if (described) {
+                CharFormat d = cf;
+                d.italic = true;
+                d.sizePt = cf.sizePt * 0.85;
+                TextParagraph dp;
+                dp.runs << TextRun{parts.at(2), d};
+                dp.spaceAfter = cf.sizePt * 0.75;
+                paragraphs << dp;
+            }
+        }
+        break;
+    }
+    case Kind::Letter:
+        // Anrede, Mustertext (unten mehr, solange Platz ist), Grussformel und Unterschrift
+        cf.sizePt = body;
+        name = fieldLabel(f);
+        paragraphs << paragraph(SimpleSidebar::tr("Sehr geehrte Damen und Herren")) << paragraph(bodyParagraph(0))
+                   << paragraph(SimpleSidebar::tr("Freundliche Grüsse")) << paragraph(QString()) << paragraph(SimpleSidebar::tr("Vorname Name"));
         break;
     case Kind::Quote:
         cf.family = look.titleFamily;
         cf.italic = true;
         cf.sizePt = titlePt(f.kind, r);
+        cf.sizePt = std::min(cf.sizePt, wordFitPt(SimpleSidebar::tr("„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“"), cf, r.width()));
         color = look.title;
         name = SimpleSidebar::tr("Zitat");
         paragraphs << paragraph(SimpleSidebar::tr("„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“"));
@@ -213,7 +354,7 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
     auto text = std::make_unique<TextObject>(TextObject::Kind::Paragraph, r.size());
     for (TextParagraph& tp : paragraphs) {
         tp.align = alignOf(f);
-        if (tp.spaceAfter == 0 && f.kind == Kind::Body)
+        if (tp.spaceAfter == 0 && (f.kind == Kind::Body || f.kind == Kind::Letter))
             tp.spaceAfter = cf.sizePt * 0.5;
     }
     text->setParagraphs(paragraphs);
@@ -230,6 +371,8 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
             styled[i].align = before[i].align;
             styled[i].bullet = before[i].bullet;
             styled[i].tabs = before[i].tabs;
+            styled[i].rightTab = before[i].rightTab;
+            styled[i].tabLeader = before[i].tabLeader;
             if (before[i].spaceAfter > 0)
                 styled[i].spaceAfter = before[i].spaceAfter;
             for (int k = 0; k < styled[i].runs.size() && k < before[i].runs.size(); ++k) {
@@ -288,9 +431,27 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
                 break;
             }
         }
+    } else if (f.kind == Kind::Letter) {
+        // Mustertext vor der Grussformel ergänzen, solange er Platz hat
+        shrink(5.0);
+        for (int i = 1; i < 8 && !text->overflows(); ++i) {
+            QList<TextParagraph> more = text->paragraphs();
+            TextParagraph next = more.at(1);
+            next.runs = next.runs.mid(0, 1);
+            next.runs.first().text = bodyParagraph(i);
+            more.insert(more.size() - 3, next);
+            text->setParagraphs(more);
+            if (text->overflows()) {
+                more.removeAt(more.size() - 4);
+                text->setParagraphs(more);
+                break;
+            }
+        }
     } else {
         shrink(4.0);
     }
+    // Mustertext, bis er geändert wird («Vor dem Druck prüfen» meldet ihn)
+    text->setSampleText(text->plainText());
     return text;
 }
 
@@ -302,8 +463,23 @@ std::unique_ptr<DrawObject> layoutBlock(const Placed& p, const LayoutLook& look)
     s.fill = Fill::solid(toneColor(p.field.tone, look));
     s.stroke.reset();
     r->setStyle(s);
-    r->setName(SimpleSidebar::tr("Farbfläche"));
+    r->setName(p.field.kind == Kind::Rule ? SimpleSidebar::tr("Linie") : SimpleSidebar::tr("Farbfläche"));
     return r;
+}
+
+// Zahlteil der QR-Rechnung wie «Einfügen › QR-Rechnung»: Zahlungsempfänger, Währung und Sprache aus den Optionen
+std::unique_ptr<DrawObject> layoutBill(const Placed& p)
+{
+    auto bill = std::make_unique<QrBillObject>();
+    const Options& o = Options::instance();
+    const qrbill::Creditor creditor = qrbill::optionsCreditor();
+    bill->setCreditorFromOptions(!creditor.isEmpty());
+    bill->setCurrency(o.integer(QStringLiteral("global/qrbill/currency")) == 1 ? QStringLiteral("EUR") : QStringLiteral("CHF"));
+    bill->setLanguage(qrbill::languages().value(o.integer(QStringLiteral("global/qrbill/language")) - 1));
+    if (const QString iban = qrbill::compact(creditor.account); qrbill::isValidIban(iban) && qrbill::isQrIban(iban))
+        bill->setReferenceType(qrbill::Reference::Qr);
+    bill->setTransform(QTransform::fromTranslate(p.rect.left(), p.rect.top()));
+    return bill;
 }
 
 std::unique_ptr<DrawObject> layoutPhoto(const Placed& p, int number, const Editor& ed, const LayoutLook& look)
@@ -411,6 +587,101 @@ void paintTitle(QPainter& p, const QRectF& r, const QString& text, const QString
     p.drawText(r, (align == 1 ? Qt::AlignHCenter : align == 2 ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignTop | Qt::TextSingleLine, text);
 }
 
+// Zahlteil der QR-Rechnung im Vorschaubild: weiss, gestrichelte Trennlinien, Empfangsschein links, QR-Code-Feld
+void paintBill(QPainter& p, const QRectF& r, double scale)
+{
+    p.fillRect(r, Qt::white);
+    QPen dash(QColor(0, 0, 0, 120), 1.0, Qt::DashLine);
+    p.setPen(dash);
+    p.drawLine(r.topLeft(), r.topRight());
+    const double receipt = r.left() + 62.0 * scale;
+    p.drawLine(QPointF(receipt, r.top()), QPointF(receipt, r.bottom()));
+    const double qr = 46.0 * scale;
+    const QRectF code(receipt + 5.0 * scale, r.top() + 17.0 * scale, qr, qr);
+    p.setPen(Qt::NoPen);
+    p.setBrush(QColor(0, 0, 0, 150));
+    // Muster statt echter Module
+    const int n = 9;
+    for (int y = 0; y < n; ++y)
+        for (int x = 0; x < n; ++x)
+            if ((x * 7 + y * 3 + x * y) % 3 != 0 || ((x < 3 || x > 5) && (y < 3 || y > 5) && (x % 6 == 0 || y % 6 == 0)))
+                p.drawRect(QRectF(code.left() + x * qr / n, code.top() + y * qr / n, qr / n * 0.9, qr / n * 0.9));
+    const double bar = std::max(1.0, 1.6 * scale);
+    auto bars = [&p, bar](double x, double y, double w, int count) {
+        for (int i = 0; i < count; ++i)
+            p.drawRect(QRectF(x, y + i * bar * 2.4, w * (i % 2 ? 0.7 : 1.0), bar));
+    };
+    p.setBrush(QColor(0, 0, 0, 90));
+    bars(r.left() + 5.0 * scale, r.top() + 8.0 * scale, 45.0 * scale, 6);
+    bars(code.right() + 6.0 * scale, r.top() + 8.0 * scale, 70.0 * scale, 8);
+}
+
+// Kleine Texte in Zeilen als Balken: je Zeile des Mustertexts ein Balken (fett = kräftiger), Spalten nach Tabulatoren,
+// Preise und Beträge am rechten Rand
+void paintLines(QPainter& p, const QRectF& r, const basiclayout::Layout& layout, const Field& f, double pitch, const QColor& ink, const QColor& soft)
+{
+    if (f.kind == Kind::Letter) {
+        // Anrede, Absätze, Grussformel
+        const double step = pitch * 0.95;
+        paintTextLines(p, QRectF(r.left(), r.top(), r.width() * 0.4, step), step, ink, 0, 1, 0, 1);
+        const double end = r.bottom() - step * 3.2;
+        paintTextLines(p, QRectF(r.left(), r.top() + step * 1.6, r.width(), std::max(0.0, end - r.top() - step * 2.0)), step, soft, 0, 1, 0, 3);
+        paintTextLines(p, QRectF(r.left(), end, r.width() * 0.3, step), step, soft, 0, 1, 0, 1);
+        paintTextLines(p, QRectF(r.left(), end + step * 2.0, r.width() * 0.25, step), step, ink, 0, 1, 0, 1);
+        return;
+    }
+    Q_UNUSED(layout);
+    const QStringList lines = sampleLines(f);
+    const double step = f.kind == Kind::Info ? pitch * 0.85 : f.kind == Kind::Table ? pitch * 1.25 : pitch;
+    const double thick = std::max(1.0, step * 0.42);
+    QFont font;
+    font.setPixelSize(100);
+    const QFontMetricsF fm(font);
+    p.setPen(Qt::NoPen);
+    double y = r.top();
+    for (int i = 0; i < lines.size() && y + thick <= r.bottom() + 0.5; ++i) {
+        const QStringList cells = lines.at(i).split(QLatin1Char('\t'));
+        const bool strong = (f.strong && i == 0) || (f.kind == Kind::Table && i == 0) || (f.kind == Kind::Totals && i == lines.size() - 1)
+                            || f.kind == Kind::Menu;
+        p.setBrush(strong ? ink : soft);
+        // Breite eines Balkens nach der Länge des Worts (Durchschnittszeichen gut eine halbe Zeilenhöhe)
+        auto width = [&fm, step](const QString& t) { return std::max(step, fm.horizontalAdvance(t) / 100.0 * step * 0.62); };
+        auto drawBar = [&p, &y, thick, step](double x, double w) { p.drawRoundedRect(QRectF(x, y + (step - thick) / 2.0, w, thick), thick / 2.0, thick / 2.0); };
+        if (cells.size() == 1) {
+            const double w = std::min(r.width(), width(cells.first()));
+            const double x = f.align == 1 ? r.center().x() - w / 2.0 : f.align == 2 ? r.right() - w : r.left();
+            drawBar(x, w);
+        } else {
+            QList<double> stops{0.0};
+            if (f.kind == Kind::Table)
+                stops << 0.08 << 0.58 << 0.74;
+            for (int c = 0; c + 1 < cells.size() && c < stops.size(); ++c) {
+                const double x = r.left() + stops.at(c) * r.width();
+                const double room = (c + 1 < stops.size() ? stops.at(c + 1) * r.width() : r.width() * 0.7) - stops.at(c) * r.width() - step * 0.6;
+                drawBar(x, std::min(room, width(cells.at(c))));
+            }
+            const double w = std::min(r.width() * 0.25, width(cells.last()));
+            drawBar(r.right() - w, w);
+            if (f.kind == Kind::Menu) {
+                // Punkte zwischen Gericht und Preis
+                QColor dots = soft;
+                p.setBrush(dots);
+                const double from = r.left() + std::min(r.width() * 0.7, width(cells.first())) + step * 0.5, to = r.right() - w - step * 0.5;
+                for (double x = from; x < to; x += thick * 2.2)
+                    p.drawEllipse(QPointF(x, y + step * 0.62), thick * 0.3, thick * 0.3);
+            }
+        }
+        y += step;
+        if (f.kind == Kind::Menu && cells.size() > 2) {
+            p.setBrush(soft);
+            drawBar(r.left(), std::min(r.width() * 0.8, width(cells.at(2)) * 0.85));
+            y += step * 1.4;
+        } else if (f.kind == Kind::Menu) {
+            y += step * 0.4;
+        }
+    }
+}
+
 } // namespace
 
 // --- Aussehen und Seite ---------------------------------------------------------------------------------------------------
@@ -478,8 +749,10 @@ std::vector<std::unique_ptr<DrawObject>> makeLayout(const QString& id, const Edi
     int photo = 0;
     for (const Placed& p : basiclayout::place(*layout, page.size, page.margins, page.bleed, page.gap)) {
         std::unique_ptr<DrawObject> o;
-        if (p.field.kind == Kind::Block)
+        if (p.field.kind == Kind::Block || p.field.kind == Kind::Rule)
             o = layoutBlock(p, look);
+        else if (p.field.kind == Kind::QrBill)
+            o = layoutBill(p);
         else if (p.field.isPhoto())
             o = layoutPhoto(p, ++photo, editor, look);
         else
@@ -506,7 +779,7 @@ QImage layoutThumbnail(const basiclayout::Layout& layout, const LayoutPage& page
     p.fillRect(sheet, Qt::white);
     p.save();
     p.setClipRect(sheet);
-    const double bodyPixel = bodyPt(page) * kMmPerPt * s;
+    const double bodyPixel = bodyPt(page, layout) * kMmPerPt * s;
     const double pitch = std::max(2.4, bodyPixel * 1.45);
     int photo = 0;
     for (const Placed& pl : basiclayout::place(layout, page.size, page.margins, page.bleed, page.gap)) {
@@ -522,6 +795,23 @@ QImage layoutThumbnail(const basiclayout::Layout& layout, const LayoutPage& page
         switch (f.kind) {
         case Kind::Block:
             p.fillRect(r, toneColor(f.tone, look).toQColor());
+            break;
+        case Kind::Rule:
+            p.fillRect(QRectF(r.left(), r.top(), r.width(), std::max(1.0, r.height())), toneColor(f.tone, look).toQColor());
+            break;
+        case Kind::QrBill:
+            paintBill(p, r, s);
+            break;
+        case Kind::Subject:
+            paintTitle(p, r, titleText(layout, f), look.bodyFamily, true, false, bodyPixel * 1.1, look.title.toQColor(), f.align);
+            break;
+        case Kind::Info:
+        case Kind::Address:
+        case Kind::Totals:
+        case Kind::Table:
+        case Kind::Menu:
+        case Kind::Letter:
+            paintLines(p, r, layout, f, pitch, ink, lines);
             break;
         case Kind::Photo: {
             QPainterPath path;
@@ -551,7 +841,7 @@ QImage layoutThumbnail(const basiclayout::Layout& layout, const LayoutPage& page
         }
         case Kind::Title:
         case Kind::Subtitle:
-            paintTitle(p, r, titleText(layout, f.kind), look.titleFamily, f.kind == Kind::Title, false, titlePt(f.kind, pl.rect) * kMmPerPt * s, ink,
+            paintTitle(p, r, titleText(layout, f), look.titleFamily, f.kind == Kind::Title, false, titlePt(f.kind, pl.rect) * kMmPerPt * s, ink,
                        f.align);
             break;
         case Kind::Quote: {
@@ -644,6 +934,16 @@ LayoutsRegister::LayoutsRegister(SimpleSidebar& bar, QWidget* parent)
         case Group::PhotoText: category += SimpleSidebar::tr("Foto Bild Text Titel Artikel"); break;
         case Group::Text: category += SimpleSidebar::tr("Titel Schrift Spalten"); break;
         case Group::ColorBlock: category += SimpleSidebar::tr("Farbe Fläche Band Hintergrund"); break;
+        case Group::Flyer: category += SimpleSidebar::tr("Handzettel Prospekt Werbung Angebot"); break;
+        case Group::Poster: category += SimpleSidebar::tr("Poster Aushang Anschlag Veranstaltung"); break;
+        case Group::Invitation: category += SimpleSidebar::tr("Fest Feier Anlass Party Hochzeit"); break;
+        case Group::Greeting: category += SimpleSidebar::tr("Karte Geburtstag Gratulation Dank Weihnachten"); break;
+        case Group::BusinessCard: category += SimpleSidebar::tr("Karte Kontakt Adresse Geschäftskarte"); break;
+        case Group::Letter: category += SimpleSidebar::tr("Geschäftsbrief Briefpapier Fenstercouvert Adresse"); break;
+        case Group::Invoice: category += SimpleSidebar::tr("Rechnung Offerte Angebot QR-Rechnung Einzahlungsschein Zahlteil"); break;
+        case Group::Menu: category += SimpleSidebar::tr("Speisekarte Getränkekarte Restaurant Menü"); break;
+        case Group::Social: category += SimpleSidebar::tr("Beitrag Post Instagram Story quadratisch"); break;
+        case Group::Presentation: category += SimpleSidebar::tr("Folie Vortrag Titelfolie Bildschirm"); break;
         }
         // Zahl der Fotos wie ein Teil des Namens: «2 Fotos» findet alle Layouts mit zwei Fotos gleich gut
         QString title = basiclayout::name(l);
@@ -652,6 +952,8 @@ LayoutsRegister::LayoutsRegister(SimpleSidebar& bar, QWidget* parent)
         QString keywords = QString::fromLatin1(l.keywords);
         if (basiclayout::isBorderless(l))
             keywords += QLatin1Char(' ') + SimpleSidebar::tr("randlos Anschnitt");
+        if (l.format)
+            keywords += QLatin1Char(' ') + basiclayout::formatHint(l);
         m_fields << templates::searchFields(title, category, keywords);
     }
 
@@ -695,6 +997,7 @@ LayoutsRegister::LayoutsRegister(SimpleSidebar& bar, QWidget* parent)
     m_context = QStringLiteral("-");
     m_look = layoutLook(m_bar.editor());
     m_page = layoutPage(m_bar.editor());
+    m_orientation = basiclayout::orientation(m_page.size);
 
     // Übersicht: je Gruppe eine Zeile und «Alle anzeigen ›»
     m_overviewPage = scrollPage(QStringLiteral("simpleLayoutsOverview"));
@@ -732,11 +1035,7 @@ LayoutsRegister::LayoutsRegister(SimpleSidebar& bar, QWidget* parent)
         overview->addLayout(head);
         TileView* view = addTiles(overview, body, 1);
         view->setObjectName(QStringLiteral("simpleLayoutsOverview-") + basiclayout::groupKey(group));
-        QList<int> items;
-        for (int i = 0; i < basiclayout::all().size(); ++i)
-            if (basiclayout::all()[i].group == group)
-                items << i;
-        view->setItems(items);
+        view->setItems(groupItems(group));
         m_overview.insert(g, view);
     }
     auto* hint = new QLabel(SimpleSidebar::tr("Ein Klick richtet die aktuelle Seite ein, Ziehen auf die Seite ebenso. Danach Fotos auf die "
@@ -919,8 +1218,17 @@ void LayoutsRegister::updateContext(bool force)
                             .join(QLatin1Char('|'));
     if (key == m_context && !force)
         return;
+    const bool turned = m_orientation != basiclayout::orientation(m_page.size);
+    m_orientation = basiclayout::orientation(m_page.size);
     m_context = key;
     m_thumbs.clear();
+    // Andere Ausrichtung der Seite: die dafür gedachten Layouts nach vorn
+    if (turned) {
+        for (auto it = m_overview.constBegin(); it != m_overview.constEnd(); ++it)
+            it.value()->setItems(groupItems(Group(it.key())));
+        if (m_groupView && m_groupSearch && m_groupSearch->text().trimmed().isEmpty())
+            m_groupView->setItems(groupItems(m_group));
+    }
     const int columns = aspect() < 0.95 ? 2 : 3;
     allViews([this, columns](TileView* v) {
         v->setColumns(columns);
@@ -1059,7 +1367,9 @@ void LayoutsRegister::openGroup(Group group, const QString& query)
     }
     m_pages->setCurrentWidget(m_groupPage);
     // «?» der Seitenleiste: Abschnitt der Hilfe zu dieser Gruppe, sobald es ihn gibt (simple-layouts-<Gruppe>)
-    setProperty("helpTopic", QStringLiteral("simple-layouts-") + basiclayout::groupKey(group));
+    // Kategorien nach Anlass: ein gemeinsamer Abschnitt
+    setProperty("helpTopic", int(group) >= int(Group::Flyer) ? QStringLiteral("simple-layouts-occasions")
+                                                             : QStringLiteral("simple-layouts-") + basiclayout::groupKey(group));
     fillGroup();
 }
 
@@ -1068,9 +1378,7 @@ void LayoutsRegister::fillGroup()
     const QString query = m_groupSearch->text().trimmed();
     QList<int> items;
     if (query.isEmpty()) {
-        for (int i = 0; i < basiclayout::all().size(); ++i)
-            if (basiclayout::all()[i].group == m_group)
-                items << i;
+        items = groupItems(m_group);
     } else {
         items = search(query, m_group);
     }
@@ -1098,7 +1406,21 @@ QString LayoutsRegister::tileToolTip(int item) const
     QString text = basiclayout::name(l);
     if (const int n = basiclayout::photoCount(l); n > 0)
         text += QLatin1Char('\n') + photosText(n) + (basiclayout::isBorderless(l) ? SimpleSidebar::tr(", randlos") : QString());
+    if (l.format)
+        text += QLatin1Char('\n') + SimpleSidebar::tr("Gedacht für: %1").arg(basiclayout::formatHint(l));
     return text + QLatin1Char('\n') + SimpleSidebar::tr("Klick richtet die Seite damit ein");
+}
+
+QList<int> LayoutsRegister::groupItems(Group group) const
+{
+    // Reihenfolge des Katalogs; Layouts für die Ausrichtung der Seite zuerst
+    QList<int> fitting, other;
+    for (int i = 0; i < basiclayout::all().size(); ++i) {
+        const basiclayout::Layout& l = basiclayout::all()[i];
+        if (l.group == group)
+            (basiclayout::suits(l, m_page.size) ? fitting : other) << i;
+    }
+    return fitting + other;
 }
 
 QPixmap LayoutsRegister::tileThumbnail(int item, const QSize& size, qreal dpr)

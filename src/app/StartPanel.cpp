@@ -1,4 +1,5 @@
 #include "StartPanel.h"
+#include "StartupTrace.h"
 
 #include "Language.h"
 
@@ -622,6 +623,7 @@ QList<StartPanel::Format> StartPanel::formats()
 
 StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
 {
+    startuptrace::Scope startupTrace("Startseite aufbauen");
     setObjectName(QStringLiteral("startPanel"));
     // Liegt im selben Stapel wie die Dokumentfenster: ihre Mindestgrösse darf das Hauptfenster nicht verbreitern
     // (in einem sehr kleinen Fenster wird die Startseite eben abgeschnitten)
@@ -956,24 +958,23 @@ QWidget* StartPanel::buildHome()
 
 void StartPanel::setRecentFiles(const QStringList& files)
 {
+    startuptrace::Scope startupTrace("Startseite: zuletzt verwendete Dateien");
     while (QLayoutItem* item = m_recentList->takeAt(0)) {
         delete item->widget();
         delete item;
     }
-    QFileIconProvider icons;
     QWidget* owner = m_recentEmpty->parentWidget();
     int shown = 0;
     for (const QString& path : files) {
         if (shown == 8)
             break;
+        // Beim Start kein Zugriff auf die Dateien (ROKA 17.12.2026): auf Netzlaufwerken kostete jede Prüfung Sekunden.
+        // Nur Name und Ordner aus dem Pfad; fehlt die Datei, meldet das Öffnen es.
         const QFileInfo info(path);
-        const bool exists = info.exists();
         const QString folder = QDir::toNativeSeparators(info.absolutePath());
-        const QString when = exists ? QLocale().toString(info.lastModified(), QLocale::ShortFormat) : tr("nicht mehr vorhanden");
-        auto* entry = new StartRow(exists ? icons.icon(info) : icon(QStringLiteral("doc-new")), info.fileName(), folder, when, 32, owner);
+        auto* entry = new StartRow(icon(QStringLiteral("doc-new")), info.fileName(), folder, QString(), 32, owner);
         entry->setObjectName(QStringLiteral("startRecentEntry"));
         entry->setToolTip(QDir::toNativeSeparators(path));
-        entry->setEnabled(exists);
         connect(entry, &QAbstractButton::clicked, this, [this, path] { emit fileRequested(path); });
         m_recentList->addWidget(entry);
         ++shown;
@@ -998,6 +999,7 @@ void StartPanel::showEvent(QShowEvent* event)
 
 void StartPanel::reloadTemplates()
 {
+    startuptrace::Scope startupTrace("Startseite: Vorlagen einlesen");
     ++m_generation;
     m_pool->clear();
     m_pending = 0;
@@ -1077,6 +1079,7 @@ void StartPanel::reloadTemplates()
 
 void StartPanel::loadPreviews()
 {
+    startuptrace::Scope startupTrace("Startseite: Vorschaubilder anstossen");
     const int generation = m_generation;
     const QSize box = (QSizeF(kThumbW, kThumbH) * std::max(1.0, devicePixelRatioF())).toSize();
     for (int i = 0; i < m_templates.size(); ++i) {
@@ -1130,6 +1133,7 @@ void StartPanel::previewReady(int generation, int index, const QImage& image, te
 
 void StartPanel::renderMissingPreview()
 {
+    startuptrace::Scope startupTrace("Startseite: fehlendes Vorschaubild rechnen");
     if (m_renderQueue.isEmpty())
         return;
     const int index = m_renderQueue.takeFirst();

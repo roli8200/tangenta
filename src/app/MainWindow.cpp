@@ -13,6 +13,7 @@
 #include "HelpButton.h"
 #include "HelpWindow.h"
 #include "Splash.h"
+#include "StartupTrace.h"
 #include "StartPanel.h"
 #include "LanguageBar.h"
 #include "CiDialogs.h"
@@ -257,6 +258,32 @@ private:
 
 namespace {
 
+// Inhalt eines Andockfensters erst beim ersten Anzeigen bauen (Startzeit, ROKA 17.12.2026); bis dahin leer
+class LazyPanel final : public QWidget
+{
+public:
+    LazyPanel(std::function<QWidget*(QWidget*)> factory, QWidget* parent) : QWidget(parent), m_factory(std::move(factory))
+    {
+        auto* layout = new QVBoxLayout(this);
+        layout->setContentsMargins(0, 0, 0, 0);
+    }
+
+protected:
+    void showEvent(QShowEvent* event) override
+    {
+        QWidget::showEvent(event);
+        if (!m_factory)
+            return;
+        startuptrace::Scope trace("Andockfenster bei Bedarf bauen");
+        layout()->addWidget(m_factory(this));
+        m_factory = nullptr;
+    }
+
+private:
+    std::function<QWidget*(QWidget*)> m_factory;
+};
+
+
 QString fileFilter()
 {
     return MainWindow::tr("TANGENTA-Dokument (*.%1)").arg(QLatin1String(io::FileSuffix));
@@ -325,6 +352,8 @@ private:
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent)
 {
+    startuptrace::Steps steps;
+    steps.next("Wörterbücher, 3D-Materialien");
     installEnterAppliesFilter();
     {
         // Wörterbücher: neben dem Programm, unter share/tangenta (Linux), im App-Paket (macOS), sonst im Quellbaum
@@ -389,7 +418,9 @@ MainWindow::MainWindow(QWidget* parent)
         QMenu#flyout::indicator { width: 0px; }
         QMenu#flyout::icon:checked { background: @checked; border: 1px solid @checkedBorder; border-radius: 2px; }
     )");
+    steps.next("Stilvorlage der Leisten");
     theme::bind(this, [this] { setStyleSheet(theme::css(kBarSheet)); });
+    steps.next("Zeichenfläche, Startseite, erstes Dokument");
     m_canvasArea = createCanvasArea();
     m_mdi = new QMdiArea(this);
     {
@@ -433,18 +464,27 @@ MainWindow::MainWindow(QWidget* parent)
         first->showMaximized();
     }
     connect(m_mdi, &QMdiArea::subWindowActivated, this, &MainWindow::onSubWindowActivated);
+    steps.next("Menüs und Leisten");
     m_customBars = new CustomToolbars(this); // vor den Leisten: die Standardleiste gehört dazu
     // Perspektiven «Einfach» / «Fortgeschritten» (ROKA 14.12.2026): vor den Menüs, Fenster › Perspektive gehört dazu
     m_perspectives = new PerspectiveManager(this);
     createMenusAndToolbars();
+    steps.next("Werkzeugkasten");
     createToolbox();
+    steps.next("Andockfenster");
     createDockers();
+    steps.next("Menüsymbole");
     assignMenuIcons(menuBar());
+    steps.next("tangenta:-Links und Vorschau-Handler registrieren");
     registerUrlProtocol();
     registerThumbnailHandler();
+    steps.next("CI-Prüfung (setupCi)");
     setupCi();
+    steps.next("Seitenleiste «Einfach»");
     createSimpleSidebar(); // «Einfach»: Seitenleiste (Etappe B1), vor den Vorgaben der Perspektiven
+    steps.next("Befehlssuche, Druckprüfung");
     createSearchAndCheck(); // Befehlssuche, Vor dem Druck prüfen, Sicherheitsabstand, Spalten (Teil C)
+    steps.next("Farbpaletten");
 
     // Farbpalette ganz rechts, ausserhalb der Andockfenster: als feste Leiste im
     // rechten Leistenbereich, der immer rechts vom Andockbereich liegt. Andockfenster bilden davor
@@ -508,6 +548,7 @@ MainWindow::MainWindow(QWidget* parent)
     });
 
     // Statusleiste: Mausposition | Objektinfo | Füllung/Kontur
+    steps.next("Statusleiste, Verbindungen");
     m_positionLabel = new QLabel(this);
     m_positionLabel->setObjectName(QStringLiteral("statusPosition"));
     m_positionLabel->setMinimumWidth(180);
@@ -686,11 +727,13 @@ MainWindow::MainWindow(QWidget* parent)
     connect(&m_editor, &Editor::modifiedChanged, this, [this] { updateTitle(); });
     connect(QApplication::clipboard(), &QClipboard::dataChanged, this, &MainWindow::updateActions);
 
+    steps.next("Seitenreiter, Aktionen, Titel");
     rebuildPageTabs();
     updateActions();
     updateTitle();
     updateStatus();
 
+    steps.next("Optionen und Tastenkürzel anwenden");
     // Optionen: Vorgaben der Menübefehle merken, eigene Tastenkürzel und Einstellungen anwenden
     Options::instance().attach(&m_editor);
     // QR-Rechnung: Zahlungsempfänger aus Extras › Optionen › Global › QR-Rechnung (danach bei jeder Änderung von selbst)
@@ -699,6 +742,7 @@ MainWindow::MainWindow(QWidget* parent)
     applyShortcuts();
     applyOptions();
 
+    steps.next("Fensterlage, Perspektiven");
     QSettings settings;
     m_editor.shapeDefaults().blurSteps = settings.value(QStringLiteral("bake/steps"), 48).toInt();
     m_editor.shapeDefaults().blurBands = settings.value(QStringLiteral("bake/bands"), 32).toInt();
@@ -732,12 +776,16 @@ MainWindow::MainWindow(QWidget* parent)
         }
     });
     // «Einfach», Etappe B2: obere Leiste, Seitenstreifen, kurze Stufe der Eigenschaftsleiste (MainWindowSimple.cpp)
+    steps.next("Leisten «Einfach»");
     setupSimpleBars();
     // Für Umsteiger: «Adobe® Illustrator®» und «Adobe® InDesign®», Anordnung und Kürzel (MainWindowSwitchers.cpp)
+    steps.next("Perspektiven-Umschalter");
     setupSwitcherPerspectives();
     // Eingebaute Vorgaben (wie frisch installiert), dann die Perspektive beim Start mit ihrer Lage. 4: Andockfenster als
     // Reiter (ältere Stände hatten sie übereinander). «Fortgeschritten» übernimmt nach dem Update window/state.
+    steps.next("Perspektiven: Vorgaben");
     m_perspectives->captureDefaults({m_propertyBar});
+    steps.next("Perspektive wiederherstellen");
     m_perspectives->start(settings.value(QStringLiteral("window/state")).toByteArray());
     m_canvas->setFocus();
 }
@@ -2552,39 +2600,69 @@ QDockWidget* MainWindow::addDocker(const QString& title, const QString& objectNa
 
 void MainWindow::createDockers()
 {
+    startuptrace::Steps steps;
     // Mehrere Andockfenster als Reiter, die Reiter senkrecht rechts daneben
     setDockOptions(QMainWindow::AnimatedDocks | QMainWindow::AllowTabbedDocks);
     setTabPosition(Qt::RightDockWidgetArea, QTabWidget::East);
     setTabPosition(Qt::LeftDockWidgetArea, QTabWidget::West);
+    steps.next("Andockfenster: m_firstDocker");
     m_firstDocker = addDocker(tr("Objekt-Manager"), QStringLiteral("objectManager"), createObjectManagerPanel(m_editor, this));
+    steps.next("Andockfenster: m_shapingDock");
     m_shapingDock = addDocker(tr("Formen"), QStringLiteral("shaping"), new ShapingDocker(m_editor, *m_canvas, this));
+    steps.next("Andockfenster: m_propertiesDock");
     m_propertiesDock = addDocker(tr("Objekteigenschaften"), QStringLiteral("objectProperties"), new ObjectPropertiesDocker(m_editor, this));
+    steps.next("Andockfenster: m_symbolDock");
     m_symbolDock = addDocker(tr("Symbol-Manager"), QStringLiteral("symbols"), new SymbolDocker(m_editor, this));
+    steps.next("Andockfenster: m_transformDocker");
     m_transformDocker = new TransformDocker(m_editor, this);
+    steps.next("Andockfenster: m_transformDock");
     m_transformDock = addDocker(tr("Änderungen"), QStringLiteral("transform"), m_transformDocker);
+    steps.next("Andockfenster: m_scriptDocker");
     m_scriptDocker = new ScriptDocker(m_editor, this);
+    steps.next("Andockfenster: m_scriptDock");
     m_scriptDock = addDocker(tr("Skripte"), QStringLiteral("scripts"), m_scriptDocker);
+    steps.next("Andockfenster: m_lensDocker");
     m_lensDocker = new LensDocker(m_editor, this);
+    steps.next("Andockfenster: m_lensDock");
     m_lensDock = addDocker(tr("Linse"), QStringLiteral("lens"), m_lensDocker);
+    steps.next("Andockfenster: m_envelopeDocker");
     m_envelopeDocker = new EnvelopeDocker(m_editor, *m_canvas, this);
+    steps.next("Andockfenster: m_envelopeDock");
     m_envelopeDock = addDocker(tr("Hülle"), QStringLiteral("envelope"), m_envelopeDocker);
+    steps.next("Andockfenster: m_cornersDock");
     m_cornersDock = addDocker(tr("Ecken"), QStringLiteral("corners"), new CornersDocker(m_editor, *m_canvas, this));
+    steps.next("Andockfenster: m_textPropsDock");
     m_textPropsDock = addDocker(tr("Texteigenschaften"), QStringLiteral("textProperties"), new TextPropertiesDocker(m_editor, *m_canvas, this));
+    steps.next("Andockfenster: m_stylesDock");
     m_stylesDock = addDocker(tr("Stile"), QStringLiteral("styles"), new StylesDocker(m_editor, *m_canvas, this));
+    steps.next("Andockfenster: m_pathEffectsDock");
     m_pathEffectsDock = addDocker(tr("Pfadeffekte"), QStringLiteral("pathEffects"), new PathEffectsDocker(m_editor, this));
-    m_3dDock = addDocker(tr("3D"), QStringLiteral("object3d"), new Object3DDocker(m_editor, *m_canvas, this));
+    steps.next("Andockfenster: m_3dDock");
+    // 3D: Aufbau kostet beim Start bis 0,9 s (Startmessung), daher erst beim ersten Anzeigen
+    m_3dDock = addDocker(tr("3D"), QStringLiteral("object3d"),
+                         new LazyPanel([this](QWidget* parent) { return new Object3DDocker(m_editor, *m_canvas, parent); }, this));
+    steps.next("Andockfenster: m_fxDocker");
     m_fxDocker = new BitmapEffectsDocker(m_editor, *m_canvas, this);
+    steps.next("Andockfenster: m_fxDock");
     m_fxDock = addDocker(tr("Effekte"), QStringLiteral("bitmapEffects"), m_fxDocker);
     // Anpassungen (ROKA 03.12.): Korrekturen mit Reglern direkt im Andockfenster
+    steps.next("Andockfenster: m_adjustDock");
     m_adjustDock = addDocker(tr("Anpassungen"), QStringLiteral("adjustments"),
                              new AdjustmentsDocker(m_editor, [this] { m_fxDocker->applyEffects(); }, this));
+    steps.next("Andockfenster: m_mediaDocker");
     m_mediaDocker = new MediaDocker(m_editor, *m_canvas, this);
+    steps.next("Andockfenster: m_mediaDock");
     m_mediaDock = addDocker(tr("Künstlerische Medien"), QStringLiteral("artisticMedia"), m_mediaDocker);
+    steps.next("Andockfenster: m_pagesDocker");
     m_pagesDocker = new PagesDocker(m_editor, *m_canvas, this);
+    steps.next("Andockfenster: m_pagesDock");
     m_pagesDock = addDocker(tr("Seiten"), QStringLiteral("pages"), m_pagesDocker);
     // KI-Assistent (Extras > KI-Assistent)
+    steps.next("Andockfenster: m_aiPanel");
     m_aiPanel = new AiPanel(m_editor, *m_canvas, this, this);
+    steps.next("Andockfenster: m_externalMcp");
     m_externalMcp = new ExternalMcp(m_editor, *m_canvas, this, this);
+    steps.next("Andockfenster: m_aiDock");
     m_aiDock = addDocker(tr("KI"), QStringLiteral("ai"), m_aiPanel);
     connect(m_aiPanel, &AiPanel::optionsRequested, this, [this] {
         OptionsDialog dialog(m_editor, this);
@@ -2593,7 +2671,9 @@ void MainWindow::createDockers()
         m_aiPanel->reloadAccounts();
     });
     // Projekt/CI (ROKA 07.12.2026)
+    steps.next("Andockfenster: m_projectDocker");
     m_projectDocker = new ProjectDocker(m_editor, *m_canvas, this);
+    steps.next("Andockfenster: m_projectDock");
     m_projectDock = addDocker(tr("Projekt/CI"), QStringLiteral("projectCi"), m_projectDocker);
     // Alle als Reiter einer Gruppe (wie gewohnt), nicht übereinander
     for (QDockWidget* d : {m_propertiesDock, m_symbolDock, m_transformDock, m_scriptDock})

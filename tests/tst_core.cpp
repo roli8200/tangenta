@@ -1,4 +1,5 @@
 #include "QrBillObject.h"
+#include "ResourcePacks.h"
 #include "BasicLayouts.h"
 #include "CiCascade.h"
 #include "CiPackage.h"
@@ -10775,7 +10776,7 @@ private slots:
     void basicLayoutsFitEveryPage()
     {
         using namespace basiclayout;
-        QCOMPARE(int(all().size()), 40);
+        QCOMPARE(int(all().size()), 95); // 40 Grundlayouts, 55 nach Anlass und Raster (17.12.)
         QHash<int, int> perGroup;
         QSet<QString> ids;
         for (const Layout& l : all()) {
@@ -10785,7 +10786,7 @@ private slots:
             QVERIFY2(!name(l).isEmpty() && l.keywords && *l.keywords, qPrintable(l.id));
             QCOMPARE(find(l.id), &l);
             if (l.group == Group::Photos)
-                QVERIFY2(photoCount(l) >= 1 && photoCount(l) <= 6, qPrintable(l.id));
+                QVERIFY2(photoCount(l) >= 1 && photoCount(l) <= 16, qPrintable(l.id));
             if (l.group == Group::PhotoText || l.group == Group::ColorBlock)
                 QVERIFY2(photoCount(l) >= 1 && std::any_of(l.fields.begin(), l.fields.end(), [](const Field& f) { return f.isText(); }), qPrintable(l.id));
             if (l.group == Group::Text)
@@ -10793,7 +10794,7 @@ private slots:
             if (l.group == Group::ColorBlock)
                 QVERIFY2(std::any_of(l.fields.begin(), l.fields.end(), [](const Field& f) { return f.kind == Kind::Block; }), qPrintable(l.id));
         }
-        QCOMPARE(perGroup.value(int(Group::Photos)), 15);
+        QCOMPARE(perGroup.value(int(Group::Photos)), 25);
         QCOMPARE(perGroup.value(int(Group::PhotoText)), 11);
         QCOMPARE(perGroup.value(int(Group::Text)), 7);
         QCOMPARE(perGroup.value(int(Group::ColorBlock)), 7);
@@ -10816,15 +10817,22 @@ private slots:
             const double gap = std::clamp(std::min(pc.margins.width(), pc.margins.height()) * 0.02, 1.5, 6.0);
             const QRectF withBleed(-bleed, -bleed, pc.size.width() + 2 * bleed, pc.size.height() + 2 * bleed);
             for (const Layout& l : all()) {
+                // Visitenkarte: nur Layouts, die überall passen oder für dieses Format gedacht sind (kein Brief auf 85 × 55 mm)
+                if (pc.size == QSizeF(85, 55) && l.fits != FitAny && !suits(l, pc.size))
+                    continue;
                 const QString what = QStringLiteral("%1 auf %2×%3").arg(l.id).arg(pc.size.width()).arg(pc.size.height());
                 const QList<Placed> placed = place(l, pc.size, pc.margins, bleed, gap);
-                QCOMPARE(placed.size(), l.fields.size());
+                // Zahlteil der QR-Rechnung nur, wenn die Seite dafür reicht
+                const bool bill = std::any_of(l.fields.begin(), l.fields.end(), [](const Field& f) { return f.kind == Kind::QrBill; });
+                QCOMPARE(placed.size(), l.fields.size() - (bill && !qrBillFits(pc.size) ? 1 : 0));
                 QList<QRectF> photos, blocks;
                 for (const Placed& p : placed) {
                     const Field& f = p.field;
-                    QVERIFY2(p.rect.width() > 1.0 && p.rect.height() > 1.0, qPrintable(what));
+                    QVERIFY2(p.rect.width() > 1.0 && p.rect.height() > (f.kind == Kind::Rule ? 0.0 : 1.0), qPrintable(what));
                     const QRectF covered = p.outline.boundingRect();
                     QVERIFY2(withBleed.adjusted(-eps, -eps, eps, eps).contains(covered), qPrintable(what));
+                    if (f.kind == Kind::QrBill)
+                        continue; // am unteren Seitenrand, ausserhalb des Satzspiegels
                     // Kanten ohne Anschnitt bleiben im Satzspiegel; Kanten mit Anschnitt liegen genau am Rand des Anschnitts
                     auto check = [&](Qt::Edge edge, double value, double inner, double outer, bool low) {
                         if (f.bleed.testFlag(edge))
@@ -11803,6 +11811,51 @@ private slots:
         // Zweiter Lauf: nichts mehr zu tun
         for (const imageshrink::Entry& e : imageshrink::shrink(*loaded))
             QVERIFY2(e.newKey.isEmpty(), qPrintable(e.action));
+    }
+
+    // Stilvorlagen als Datei data/styles.rcc im Bauordner (src/core/ResourcePacks.h)
+    void initTestCase() { QVERIFY(resourcepacks::ensure(QStringLiteral("data/styles.rcc"))); }
+
+    // Layouts nach Anlass (ROKA 17.12.2026): Formate, Adressfeld rechts (SN 010130), Zahlteil der QR-Rechnung unten mit
+    // allen übrigen Feldern darüber, Linien dünn an der Oberkante ihres Felds
+    void basicLayoutsOccasionGeometry()
+    {
+        using namespace basiclayout;
+        QCOMPARE(orientation(QSizeF(210, 297)), int(FitPortrait));
+        QCOMPARE(orientation(QSizeF(297, 210)), int(FitLandscape));
+        QCOMPARE(orientation(QSizeF(200, 205)), int(FitSquare));
+        QVERIFY(!formatHint(*find(QStringLiteral("bc-classic"))).isEmpty() && formatHint(*find(QStringLiteral("photos-9"))).isEmpty());
+        const QRectF a4(12.6, 12.6, 184.8, 271.8);
+        const QList<Placed> bill = place(*find(QStringLiteral("invoice-qr")), QSizeF(210, 297), a4, 3.0, 4.0);
+        bool billFound = false, addressFound = false;
+        for (const Placed& p : bill) {
+            if (p.field.kind == Kind::QrBill) {
+                QCOMPARE(p.rect, QRectF(0, 192, 210, 105));
+                billFound = true;
+            } else {
+                QVERIFY(p.rect.bottom() <= 188.0 + 1e-6);
+            }
+            if (p.field.kind == Kind::Address) {
+                QCOMPARE(p.rect, QRectF(118, 48, 79.4, 36)); // rechts bis an den Satzspiegel
+                addressFound = true;
+            }
+        }
+        QVERIFY(billFound && addressFound);
+        // Brief: Adressfeld 118 mm von links, 50 mm von oben; quer liegend nach Anteilen
+        for (const Placed& p : place(*find(QStringLiteral("letter-classic")), QSizeF(210, 297), a4, 3.0, 4.0))
+            if (p.field.kind == Kind::Address)
+                QCOMPARE(p.rect.topLeft(), QPointF(118, 50));
+        for (const Placed& p : place(*find(QStringLiteral("letter-classic")), QSizeF(297, 210), QRectF(12.6, 12.6, 271.8, 184.8), 3.0, 4.0)) {
+            if (p.field.kind == Kind::Address)
+                QVERIFY(p.rect.left() > 12.6 + 0.5 * 271.8 && p.rect.bottom() < 12.6 + 0.3 * 184.8);
+            if (p.field.kind == Kind::Rule)
+                QVERIFY(p.rect.height() > 0.2 && p.rect.height() < 1.0);
+        }
+        // Raster: 4 × 4 gleich grosse Felder
+        const QList<Placed> grid = place(*find(QStringLiteral("photos-16")), QSizeF(210, 297), a4, 3.0, 4.0);
+        QCOMPARE(grid.size(), 16);
+        for (const Placed& p : grid)
+            QVERIFY(std::abs(p.rect.width() - grid.first().rect.width()) < 1e-6 && std::abs(p.rect.height() - grid.first().rect.height()) < 1e-6);
     }
 };
 

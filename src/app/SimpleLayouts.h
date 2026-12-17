@@ -108,6 +108,8 @@ private:
     void updateContext(bool force = false);
     QList<int> search(const QString& query, std::optional<basiclayout::Group> within = std::nullopt) const;
     TileView* addTiles(QVBoxLayout* box, QWidget* parent, int maxRows);
+    // Layouts einer Gruppe: die für die Ausrichtung der Seite gedachten zuerst
+    QList<int> groupItems(basiclayout::Group group) const;
     void allViews(const std::function<void(TileView*)>& fn) const;
     double aspect() const;
 
@@ -139,6 +141,7 @@ private:
     QString m_context;
     LayoutLook m_look;
     LayoutPage m_page;
+    int m_orientation = 0; // Fit-Bit der Seite, für die die Reihenfolge gilt
 };
 
 } // namespace simple

@@ -2,6 +2,7 @@
 // Direct3D, OpenGL, Metal), die dasselbe Bild liefern müssen.
 
 #include "DocumentIO.h"
+#include "ResourcePacks.h"
 #include "Document.h"
 #include "Denoise3D.h"
 #include "Hdri3D.h"
@@ -217,6 +218,7 @@ private slots:
         QFile sha(QStringLiteral(VEK_SOURCE_DIR "/resources/rt/kernel.sha256"));
         QVERIFY(sha.open(QIODevice::ReadOnly));
         QCOMPARE(QString::fromLatin1(sha.readAll().trimmed()), QString::fromLatin1(h.result().toHex()));
+        QVERIFY(resourcepacks::ensure(QStringLiteral("data/rt.rcc"))); // Rechenkerne als Datei im Bauordner
         QVERIFY(QFile::exists(QStringLiteral(":/rt/raytrace.qsb")));
         QVERIFY(QFile::exists(QStringLiteral(":/rt/raytrace.ptx")));
     }

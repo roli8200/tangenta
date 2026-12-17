@@ -308,14 +308,14 @@ Das Register **Layouts** richtet die aktuelle Seite mit einem Grundlayout ein: F
 - Liegt auf der Seite schon etwas, fragt TANGENTA: **Layout hinzufügen** behält die bisherigen Objekte, **Seite ersetzen** entfernt sie (ein gesperrter [Hintergrund](#simple-elemente-backgrounds) bleibt), **Abbrechen** ändert nichts. Mit **Nicht mehr fragen** gilt die Antwort künftig; **Wieder fragen** unten im Register schaltet die Frage wieder ein.
 - **Fotos einsetzen:** Ziehen Sie ein Foto aus [Fotos](#simple-fotos), der [Bildersuche](#simple-bildersuche) oder dem Datei-Explorer auf ein Feld mit «Foto hierher ziehen». Ein Doppelklick verschiebt das Foto im Feld.
 - **Texte ändern:** Die Texte sind Mustertexte in den Schriften des Dokuments (mit CI-Paket in dessen Absatzstilen). Ein Doppelklick wählt den Text, dann einfach lostippen.
-- **Suchen:** Das Feld oben findet Layouts nach Name und Art, zum Beispiel «3 Fotos», «randlos», «Zitat» oder «Spalten».
+- **Suchen:** Das Feld oben findet Layouts nach Name, Art und Anlass, zum Beispiel «3 Fotos», «randlos», «Zitat», «Visitenkarte» oder «QR-Rechnung».
 - Der Stern auf einer Kachel nimmt ein Layout in die **Favoriten** auf; **Zuletzt verwendet** zeigt die zuletzt angewendeten Layouts.
 
 Jede Gruppe zeigt die wichtigsten Layouts; **Alle anzeigen ›** öffnet die ganze Gruppe, **‹ Layouts** führt zurück. «Randlos» heisst: das Foto reicht bis an den Rand des Blatts (in den Anschnitt), so entsteht nach dem Zuschneiden kein weisser Rand.
 
-### Nur Fotos {#simple-layouts-photos}
+### Fotocollage und Raster {#simple-layouts-photos}
 
-Ein bis sechs Fotofelder: ein grosses Foto, zwei nebeneinander oder übereinander, ein grosses links mit zwei rechts, drei Spalten, Raster mit vier und sechs Feldern, fünf Fotos und drei schräge Polaroids. Viele gibt es auch randlos. Zwischen den Feldern bleibt überall derselbe Abstand.
+Ein bis sechzehn Fotofelder: ein grosses Foto, zwei nebeneinander oder übereinander, ein grosses links oder rechts mit zwei daneben, drei Spalten, ein grosses Foto mit einem Streifen oder kleinen Fotos ringsum, ein Mosaik, Raster mit vier bis sechzehn Feldern und drei schräge Polaroids. Viele gibt es auch randlos. Zwischen den Feldern bleibt überall derselbe Abstand.
 
 ### Foto und Text {#simple-layouts-phototext}
 
@@ -328,6 +328,15 @@ Seiten nur mit Text: Titel und Untertitel, Titel und Text, Titel mit zwei oder d
 ### Mit Farbfläche {#simple-layouts-color}
 
 Layouts mit einer Fläche in der Hauptfarbe des Dokuments (mit CI-Paket dessen Hausfarbe): Farbband oben, Foto mit Farbband unten, halb Foto und halb Farbe, Farbfläche links, eine Einladungskarte auf zart getöntem Grund, ein Foto auf einer Farbfläche und ein Zitat zwischen zwei Fotos. Die Texte auf der Farbfläche sind hell. Die Farbe ändern Sie wie bei jedem Objekt in der [Kontextleiste](#simple-context).
+
+### Layouts nach Anlass {#simple-layouts-occasions}
+
+Weitere Kategorien richten eine Seite für einen bestimmten Zweck ein: **Flyer**, **Plakat**, **Einladung**, **Glückwunschkarte**, **Visitenkarte**, **Brief**, **Rechnung und Offerte**, **Menükarte**, **Social Media** und **Präsentation**. Es sind Anordnungen aus Platzhaltern, keine fertigen Vorlagen: Fotofelder, Mustertexte, Linien und Farbflächen im Satzspiegel, mit Abstand zum Rand.
+
+- Jedes Layout ist für bestimmte Formate gedacht, etwa «Visitenkarte 85 × 55 mm» oder «Folie 16:9 oder 4:3»; der Tooltip der Kachel nennt sie. Die Layouts für die Ausrichtung Ihrer Seite (hoch, quer, quadratisch) stehen in jeder Kategorie vorne. Auf anderen Formaten passen sie sich trotzdem an.
+- **Brief** und **Rechnung und Offerte** setzen die Adresse nach Schweizer Norm (SN 010130) rechts ins Fenster des Couverts C5/C6: 118 mm vom linken und 50 mm vom oberen Rand. **Rechnung mit QR-Rechnung** bringt unten den Zahlteil mit Empfangsschein (210 × 105 mm), mit Zahlungsempfänger, Währung und Sprache aus **Extras › Optionen › Global › QR-Rechnung**; die übrigen Felder enden darüber. Auf einer Seite, die kleiner als A4 hoch ist, fehlt der Zahlteil.
+- Farben und Schriften folgen dem Stil des Dokuments (Farbrollen im Register **Marke**) bzw. dem CI-Paket.
+- Alle Texte sind als Mustertext markiert: [Vor dem Druck prüfen](#simple-print-check) meldet sie, bis Sie sie ändern.
 
 ## Elemente {#simple-elemente}
 

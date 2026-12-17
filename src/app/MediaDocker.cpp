@@ -117,9 +117,18 @@ MediaDocker::MediaDocker(Editor& editor, Canvas& canvas, QWidget* parent)
         saveSelection(m_saveType->currentIndex() == 1 ? SaveAs::Sprayer : SaveAs::Brush, m_saveName->text().trimmed());
     });
     // Erst nach dem auslösenden Klick neu aufbauen: die Liste darf im eigenen Signal nicht verschwinden
-    connect(&MediaLibrary::instance(), &MediaLibrary::changed, this, [this] { reload(); }, Qt::QueuedConnection);
+    connect(&MediaLibrary::instance(), &MediaLibrary::changed, this, [this] {
+        if (m_loaded)
+            reload();
+    }, Qt::QueuedConnection);
     connect(&m_editor, &Editor::selectionChanged, this, [this] { updateButtons(); });
-    reload();
+    updateButtons();
+}
+
+void MediaDocker::showEvent(QShowEvent* event)
+{
+    QWidget::showEvent(event);
+    ensureLoaded();
 }
 
 void MediaDocker::setCategory(Category c)
@@ -135,6 +144,7 @@ MediaDocker::Category MediaDocker::category() const
 
 void MediaDocker::reload()
 {
+    m_loaded = true;
     const MediaLibrary& lib = MediaLibrary::instance();
     const QString current = m_list->currentItem() ? m_list->currentItem()->text() : QString();
     switch (category()) {
@@ -167,6 +177,7 @@ void MediaDocker::updateButtons()
 
 bool MediaDocker::apply(int index)
 {
+    ensureLoaded();
     if (index < 0 || index >= m_entries.size())
         return false;
     const MediaStroke stroke = m_entries[index];

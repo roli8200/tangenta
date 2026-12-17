@@ -1,4 +1,5 @@
 #include "TemplateRefresh.h"
+#include "ResourcePacks.h"
 
 #include "BundledFonts.h"
 #include "Canvas.h"
@@ -199,6 +200,7 @@ bool loadTranslation(QTranslator& translator, const QString& language)
     const QString code = language.section(QLatin1Char('-'), 0, 0).toLower();
     if (code.isEmpty() || code == QLatin1String("de"))
         return false;
+    resourcepacks::ensureLanguage(code);
     return translator.load(QStringLiteral(":/i18n/tangenta_") + code);
 }
 

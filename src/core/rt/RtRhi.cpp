@@ -2,6 +2,7 @@
 // RtKernel.inc erzeugt von tools/build-rt-kernels.py) für Vulkan, Direct3D 11/12, Metal, OpenGL.
 
 #include "RtDevice.h"
+#include "ResourcePacks.h"
 #include "RtLayout.h"
 
 #include <QCoreApplication>
@@ -23,6 +24,7 @@ namespace {
 
 QShader loadShader()
 {
+    resourcepacks::ensure(QStringLiteral("data/rt.rcc")); // Rechenkern als Datei neben dem Programm
     QFile f(QStringLiteral(":/rt/raytrace.qsb"));
     if (!f.open(QIODevice::ReadOnly))
         return {};

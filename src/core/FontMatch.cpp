@@ -1,4 +1,5 @@
 #include "FontMatch.h"
+#include "StartupTrace.h"
 
 #include "TextObject.h"
 
@@ -602,6 +603,7 @@ void apply(ImportedFont& font, const Choice& choice)
 
 int reloadInstalledFonts()
 {
+    startuptrace::Scope startupTrace("Installierte Schriften neu einlesen");
     QStringList dirs;
 #ifdef Q_OS_WIN
     dirs << qEnvironmentVariable("WINDIR", QStringLiteral("C:/Windows")) + QStringLiteral("/Fonts")

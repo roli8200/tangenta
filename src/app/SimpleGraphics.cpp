@@ -2,6 +2,8 @@
 // deutsche Stichwörter und Themen (resources/elements/graphics-keywords.txt), Einfügen als Vektorobjekte (SVG-Import)
 // und «Farben ändern» für mehrfarbige Gruppen
 #include "SimpleGraphics.h"
+#include "ResourcePacks.h"
+#include "StartupTrace.h"
 
 #include "CurveObject.h"
 #include "Editor.h"
@@ -132,6 +134,7 @@ const Words& words()
 {
     static const Words w = [] {
         Words out;
+        resourcepacks::ensure(QStringLiteral("data/elements.rcc"));
         QFile f(QStringLiteral(":/elements/graphics-keywords.txt"));
         if (!f.open(QIODevice::ReadOnly | QIODevice::Text))
             return out;
@@ -376,6 +379,7 @@ void buildSets(Library& lib)
 
 Library load()
 {
+    startuptrace::Scope startupTrace("graphics.pack: Index lesen");
     Library lib;
     lib.path = findPack();
     if (lib.path.isEmpty() || !readIndex(lib)) {

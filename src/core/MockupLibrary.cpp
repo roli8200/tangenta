@@ -1,4 +1,5 @@
 #include "MockupLibrary.h"
+#include "StartupTrace.h"
 
 #include <QBuffer>
 #include <QCoreApplication>
@@ -102,6 +103,7 @@ QString findPack(const State& s)
 // Inhaltsverzeichnis lesen (einmal)
 void ensureLoaded(State& s)
 {
+    startuptrace::Scope startupTrace("mockups.tgm: Bibliothek öffnen");
     if (s.loaded)
         return;
     s.loaded = true;

@@ -35,14 +35,31 @@ public:
 
     void setCategory(Category c);
     Category category() const;
-    const QList<MediaStroke>& entries() const { return m_entries; }
+    const QList<MediaStroke>& entries() const
+    {
+        const_cast<MediaDocker*>(this)->ensureLoaded();
+        return m_entries;
+    }
     // Eintrag anwenden: im Werkzeug einstellen, auf die Auswahl anwenden, als zuletzt benutzt merken
     bool apply(int index);
     // Gewählte Objekte als eigenen Strich speichern; liefert dessen Namen (leer: nichts gewählt)
     QString saveSelection(SaveAs as, const QString& name = {});
-    QListWidget* list() const { return m_list; }
+    QListWidget* list() const
+    {
+        const_cast<MediaDocker*>(this)->ensureLoaded();
+        return m_list;
+    }
+
+protected:
+    void showEvent(QShowEvent* event) override;
 
 private:
+    // Liste erst beim ersten Anzeigen bzw. Zugriff füllen: die Vorschaubilder kosten beim Start rund 0,2 s
+    void ensureLoaded()
+    {
+        if (!m_loaded)
+            reload();
+    }
     void reload();
     void updateButtons();
 
@@ -57,6 +74,7 @@ private:
     QPushButton* m_save = nullptr;
     QLabel* m_status = nullptr;
     QList<MediaStroke> m_entries;
+    bool m_loaded = false;
 };
 
 } // namespace vek

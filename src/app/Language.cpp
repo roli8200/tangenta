@@ -1,4 +1,5 @@
 #include "Language.h"
+#include "ResourcePacks.h"
 #include "TemplateFields.h"
 
 #include <QApplication>
@@ -137,6 +138,8 @@ void installTranslations()
     // Deutsch steht im Quelltext, braucht also nur die Mehrzahl und Qts eigene Texte
     if (code != QLatin1String("de")) {
         static QTranslator app;
+        // Übersetzung als Sprachpaket neben dem Programm (lang/<sprache>.rcc): beim Start nur die aktive Sprache
+        resourcepacks::ensureLanguage(code);
         if (app.load(QStringLiteral(":/i18n/tangenta_") + code))
             QApplication::installTranslator(&app);
     } else {

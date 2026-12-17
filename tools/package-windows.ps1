@@ -145,6 +145,11 @@ foreach ($gfx in 'LICENSE-FluentEmoji.txt', 'LICENSE-OpenMoji.txt', 'LICENSE-Sim
 }
 # Mockup-Fotos (eigene, KI-erzeugt, rund 17 MB; build-windows.ps1 legt sie nach mockups\mockups.tgm, das MSI nimmt den Ordner mit)
 if (-not (Test-Path (Join-Path $dist 'mockups\mockups.tgm'))) { Write-Warning 'Mockup-Fotos fehlen (resources\mockups\mockups.tgm): Paket ohne Mockups' }
+# Sprachpakete und Daten für «Einfach» (lang\*.rcc, data\*.rcc; build-windows.ps1 aus dem Bauordner): das MSI nimmt die
+# Ordner mit, je Sprache eine Datei (später als Komponente wählbar)
+foreach ($pack in 'lang\de.rcc', 'lang\help-images.rcc', 'data\elements.rcc', 'data\styles.rcc', 'data\rt.rcc') {
+    if (-not (Test-Path (Join-Path $dist $pack))) { throw "$pack fehlt im Programmordner (build-windows.ps1)" }
+}
 # Ed25519-Signatur der CI-Pakete: TweetNaCl (gemeinfrei), fest im Programm
 Copy-Item (Join-Path $source 'third_party\tweetnacl\LICENSE') (Join-Path $dist 'LICENSE-TweetNaCl.txt') -Force
 
