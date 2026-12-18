@@ -209,6 +209,7 @@ private:
     GraphicsPane* m_graphicsPane = nullptr; // Grafiken: Themen und Listen
     Section m_section = Section::Shapes;
     QString m_group; // «Alle anzeigen» einer Gruppe im Abschnitt (leer = alle Gruppen)
+    int m_groupsScroll = 0; // Stelle in «alle Gruppen» beim Öffnen einer Gruppe (zurück wieder dort)
     QHash<int, TileView*> m_overview;
     QHash<int, QToolButton*> m_showAll;
     QList<Section> m_resultSections;

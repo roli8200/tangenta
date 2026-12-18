@@ -35077,6 +35077,18 @@ name@example.com
         <translation>CI「%1」只允许使用其字体。</translation>
     </message>
     <message>
+        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>此计算机上未安装字体搭配所需的字体。TANGENTA 自带这些字体，安装程序会安装它们。</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>灰色：此计算机上未安装该搭配中的某个字体。TANGENTA 自带该字体，安装程序会安装它。</translation>
+    </message>
+    <message>
+        <source>Schriften installieren …</source>
+        <translation>安装字体 …</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
         <translation>字体搭配「%1」：标题使用 %2，正文使用 %3</translation>
     </message>

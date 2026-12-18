@@ -35131,6 +35131,18 @@ nom@exemple.fr
         <translation>Le CI « %1 » n’autorise que ses polices.</translation>
     </message>
     <message>
+        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>Les polices des paires de polices ne sont pas installées sur cet ordinateur. TANGENTA les fournit, le programme d’installation les installe.</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>En gris : une police de la paire n’est pas installée sur cet ordinateur. TANGENTA la fournit, le programme d’installation l’installe.</translation>
+    </message>
+    <message>
+        <source>Schriften installieren …</source>
+        <translation>Installer les polices …</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
         <translation>Paire de polices « %1 » : titres en %2, texte en %3</translation>
     </message>

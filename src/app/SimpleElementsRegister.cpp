@@ -56,6 +56,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <memory>
 
 namespace vek::simple {
 
@@ -736,6 +737,7 @@ void ElementsRegister::ensureBuilt()
     m_graphicsPane->hide();
     page->addWidget(m_graphicsPane, 1);
     m_sectionScroll = new QScrollArea(m_sectionPage);
+    m_sectionScroll->setObjectName(QStringLiteral("simpleElementsSectionScroll"));
     m_sectionScroll->setWidgetResizable(true);
     m_sectionScroll->setFrameShape(QFrame::NoFrame);
     m_sectionScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -1055,6 +1057,10 @@ void ElementsRegister::openSection(Section section, const QString& query)
 void ElementsRegister::openGroup(const QString& group)
 {
     ensureBuilt();
+    // Zurück zu allen Gruppen: dort weiter, wo man war (ROKA 18.12.2026: sonst stand die Liste wieder ganz oben)
+    const bool back = group.isEmpty() && !m_group.isEmpty();
+    if (!group.isEmpty() && m_group.isEmpty())
+        m_groupsScroll = m_sectionScroll->verticalScrollBar()->value();
     m_group = group;
     m_back->setText(group.isEmpty() ? SimpleSidebar::tr("‹ Elemente") : QStringLiteral("‹ ") + sectionName(m_section));
     m_back->setToolTip(group.isEmpty() ? SimpleSidebar::tr("Zurück zur Übersicht der Elemente") : SimpleSidebar::tr("Zurück zu allen Gruppen"));
@@ -1064,6 +1070,20 @@ void ElementsRegister::openGroup(const QString& group)
         m_sectionSearch->clear();
     }
     fillSection();
+    if (back && m_groupsScroll > 0) {
+        // sobald die Liste wieder so lang ist (die Kacheln passen ihre Höhe erst nach dem Aufbau an); höchstens eine Sekunde
+        QScrollBar* bar = m_sectionScroll->verticalScrollBar();
+        const int value = m_groupsScroll;
+        auto connection = std::make_shared<QMetaObject::Connection>();
+        auto apply = [bar, value, connection] {
+            bar->setValue(value);
+            if (bar->value() == value)
+                QObject::disconnect(*connection);
+        };
+        *connection = connect(bar, &QScrollBar::rangeChanged, bar, apply);
+        QTimer::singleShot(0, bar, apply);
+        QTimer::singleShot(1000, bar, [connection] { QObject::disconnect(*connection); });
+    }
 }
 
 void ElementsRegister::fillSection()
