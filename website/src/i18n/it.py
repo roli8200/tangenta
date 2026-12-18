@@ -16,7 +16,7 @@ T = {
         'feedback': ('Feedback – TANGENTA',
                      'Segnalare un errore, proporre un’idea, fare una domanda o un complimento: il suo messaggio va direttamente al team di TANGENTA, dal sito o dal programma.'),
     },
-    'nav': {'help': 'Guida', 'features': 'Funzioni', 'tutorials': 'Tutorial', 'ai': 'Assistente IA', 'download': 'Download', 'cta': 'Scarica',
+    'nav': {'help': 'Guida', 'features': 'Funzioni', 'tutorials': 'Tutorial', 'ai': 'Assistente IA', 'download': 'Download', 'feedback': 'Feedback', 'cta': 'Scarica',
             'language': 'Lingua', 'menu': 'Menu'},
     'help': {'title': 'Guida utente', 'contents': 'Indice', 'note': 'La guida esiste in italiano, tedesco, inglese, francese, spagnolo, portoghese e cinese.'},
     'footer': {'feedback': 'Invia feedback', 'claim': 'Grafica vettoriale libera per Windows, macOS e Linux.', 'program': 'Programma', 'project': 'Progetto',
@@ -48,7 +48,7 @@ T = {
             'h1a': 'Disegnare come sempre.', 'h1b': 'Liberi come mai.',
             'lead': 'TANGENTA porta gli strumenti che conosce in un software libero. In più, un assistente IA che non si limita '
                     'a parlare: disegna.',
-            'cta': 'Scarica', 'cta2': 'Codice sorgente su GitHub',
+            'cta': 'Scarica', 'cta2': 'Codice sorgente su GitHub', 'cta3': 'Invia un feedback',
             'note': 'Nessuna licenza da pagare. Nessun abbonamento. GPLv3.',
             'window': 'Manifesto.vek – TANGENTA', 'alt': 'TANGENTA con un manifesto di concerto in lavorazione',
         },

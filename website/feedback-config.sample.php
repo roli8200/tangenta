@@ -22,4 +22,11 @@ return [
     'retention_days' => 365,
     // Nur für Tests: Mails in diese Datei schreiben statt mail() aufzurufen
     'mail_file' => '',
+    // Versand per SMTP direkt an den Mailserver (leer = PHP mail()); Port 25 mit STARTTLS, Anmeldung nur falls nötig
+    'smtp_host' => 'mail.thurdata.ch',
+    'smtp_port' => 25,
+    'smtp_tls' => 'starttls',
+    'smtp_user' => '',
+    'smtp_pass' => '',
+    'smtp_helo' => 'tangenta.ch',
 ];

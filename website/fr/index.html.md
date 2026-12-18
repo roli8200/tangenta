@@ -10,7 +10,7 @@ Dessin vectoriel libre pour Windows, macOS et Linux
 
 TANGENTA réunit les outils que vous connaissez dans un logiciel libre. Avec en plus un assistant IA qui ne se contente pas de parler : il dessine.
 
-[Télécharger](https://tangenta.ch/fr/download.html) [Code source sur GitHub](https://github.com/roli8200/tangenta)
+[Télécharger](https://tangenta.ch/fr/download.html) [Code source sur GitHub](https://github.com/roli8200/tangenta) [Donner votre avis](https://tangenta.ch/fr/feedback.html)
 
 Windows 10 / 11 · macOS 13+ · Debian · Ubuntu · Fedora · RHEL · openSUSE · Flatpak
 

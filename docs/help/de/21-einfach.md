@@ -209,7 +209,8 @@ Die Startseite hilft beim Anfangen: Sie fragt «Was möchten Sie gestalten?» un
 | Kalender A3 quer | 420 × 297 mm |
 | Instagram-Beitrag | 1080 × 1350 px |
 | Präsentation 16:9 | 1920 × 1080 px |
-| Eigene Grösse … | öffnet den Dialog [Neues Dokument erstellen](01-erste-schritte.md#dlg-new-document) |
+
+**Leere Seite:** Die ruhigere Reihe darunter legt ein leeres Dokument in einem Papierformat an: **A3**, **A4**, **A5** und **A6**; ist Windows auf die USA oder Kanada eingestellt, auch **Letter** und **Legal**. Der Schalter **Hochformat | Querformat** dreht die Vorschau der Kacheln und die neue Seite (A4 quer = 297 × 210 mm); TANGENTA merkt sich die Wahl. **Eigene Grösse …** am Ende der Reihe öffnet den Dialog [Neues Dokument erstellen](01-erste-schritte.md#dlg-new-document). Die Suche findet auch diese Formate («A4», «leer»).
 
 **Links** stehen **Neues Dokument …**, **Neu aus Vorlage …** und **Öffnen …**, darunter die zuletzt geöffneten Dateien und die Hilfe (**Erste Schritte**, **Tutorial-Videos**). Dateien können Sie auch einfach auf die Startseite ziehen.
 
@@ -315,23 +316,23 @@ Jede Gruppe zeigt die wichtigsten Layouts; **Alle anzeigen ›** öffnet die gan
 
 ### Fotocollage und Raster {#simple-layouts-photos}
 
-Ein bis sechzehn Fotofelder: ein grosses Foto, zwei nebeneinander oder übereinander, ein grosses links oder rechts mit zwei daneben, drei Spalten, ein grosses Foto mit einem Streifen oder kleinen Fotos ringsum, ein Mosaik, Raster mit vier bis sechzehn Feldern und drei schräge Polaroids. Viele gibt es auch randlos. Zwischen den Feldern bleibt überall derselbe Abstand.
+Ein bis sechzehn Fotofelder: ein grosses Foto, zwei nebeneinander oder übereinander, ein grosses links oder rechts mit zwei daneben, drei Spalten, ein grosses Foto mit einem Streifen oder kleinen Fotos ringsum, ein Mosaik, ein Windrad aus fünf Feldern, eine Treppe aus drei Fotos, zwei versetzte Hochformate, drei runde Fotos, Raster mit vier bis sechzehn Feldern sowie drei oder vier schräge Polaroids. Viele gibt es auch randlos. Zwischen den Feldern bleibt überall derselbe Abstand.
 
 ### Foto und Text {#simple-layouts-phototext}
 
-Ein Foto mit Titel und Text: Foto oben und Text darunter, Foto links und Text rechts, ganzseitiges Foto mit einem Titelfeld, Foto mit Bildunterschrift, zwei Fotos mit Titel, drei Fotos mit je einem Text, ein rundes Foto mit Text und eine Magazinseite mit zwei Textspalten.
+Ein Foto mit Titel und Text: Foto oben und Text darunter, Foto links und Text rechts, ganzseitiges Foto mit einem Titelfeld, Foto mit Bildunterschrift, zwei Fotos mit Titel, drei Fotos mit je einem Text, ein rundes Foto mit Text, eine Magazinseite mit zwei Textspalten, ein Schweizer Raster mit Randspalte, ein Porträt mit rundem Foto, ein Polaroid mit Text, ein Galeriefoto mit viel Weissraum, ein Fotostreifen, ein versetzter Titelkasten auf dem Foto und Text zwischen zwei Fotos.
 
 ### Text {#simple-layouts-text}
 
-Seiten nur mit Text: Titel und Untertitel, Titel und Text, Titel mit zwei oder drei Spalten, ein Zitat, eine Liste und ein Programm mit Zeiten (Tabulator zwischen Zeit und Programmpunkt).
+Seiten nur mit Text: Titel und Untertitel, Titel und Text, Titel mit zwei oder drei Spalten, ein Zitat, eine Liste und ein Programm mit Zeiten (Tabulator zwischen Zeit und Programmpunkt). Dazu asymmetrische Seiten mit Randspalte, grosse Schrift, Fragen und Antworten, drei nummerierte Schritte, zwei Artikel übereinander, zwei Listen im Vergleich und ein Titel unten mit viel Weissraum.
 
 ### Mit Farbfläche {#simple-layouts-color}
 
-Layouts mit einer Fläche in der Hauptfarbe des Dokuments (mit CI-Paket dessen Hausfarbe): Farbband oben, Foto mit Farbband unten, halb Foto und halb Farbe, Farbfläche links, eine Einladungskarte auf zart getöntem Grund, ein Foto auf einer Farbfläche und ein Zitat zwischen zwei Fotos. Die Texte auf der Farbfläche sind hell. Die Farbe ändern Sie wie bei jedem Objekt in der [Kontextleiste](#simple-context).
+Layouts mit einer Fläche in der Hauptfarbe des Dokuments (mit CI-Paket dessen Hausfarbe): Farbband oben, Foto mit Farbband unten, halb Foto und halb Farbe, Farbfläche links, eine Einladungskarte auf zart getöntem Grund, ein Foto auf einer Farbfläche, ein Zitat zwischen zwei Fotos, ein Foto auf einer versetzten Farbfläche, ein schmaler Farbstreifen, ein Titelkasten mitten auf dem Foto, ein farbiger Rahmen, eine Farbecke, ein Schachbrett aus Fotos und Farbflächen, drei Farbkarten, ein Farbetikett und ein Farbband quer über dem Foto. Die Texte auf der Farbfläche sind hell. Die Farbe ändern Sie wie bei jedem Objekt in der [Kontextleiste](#simple-context).
 
 ### Layouts nach Anlass {#simple-layouts-occasions}
 
-Weitere Kategorien richten eine Seite für einen bestimmten Zweck ein: **Flyer**, **Plakat**, **Einladung**, **Glückwunschkarte**, **Visitenkarte**, **Brief**, **Rechnung und Offerte**, **Menükarte**, **Social Media** und **Präsentation**. Es sind Anordnungen aus Platzhaltern, keine fertigen Vorlagen: Fotofelder, Mustertexte, Linien und Farbflächen im Satzspiegel, mit Abstand zum Rand.
+Weitere Kategorien richten eine Seite für einen bestimmten Zweck ein: **Flyer**, **Plakat**, **Einladung**, **Glückwunschkarte**, **Visitenkarte**, **Brief**, **Rechnung und Offerte**, **Menükarte**, **Social Media** und **Präsentation**. Es sind Anordnungen aus Platzhaltern, keine fertigen Vorlagen: Fotofelder, Mustertexte, Linien und Farbflächen im Satzspiegel, mit Abstand zum Rand. Jede Kategorie bietet 13 bis 21 verschiedene Anordnungen, zum Beispiel Schweizer Raster, Magazintitel, geteilte Seiten, Farbrahmen, Polaroids und runde Fotos, Preislisten, Programme mit Zeiten, Gutschein, Rechnung nach Aufwand, Zahlungserinnerung, Lieferschein, Festmenü, Team- und Zeitplanfolien.
 
 - Jedes Layout ist für bestimmte Formate gedacht, etwa «Visitenkarte 85 × 55 mm» oder «Folie 16:9 oder 4:3»; der Tooltip der Kachel nennt sie. Die Layouts für die Ausrichtung Ihrer Seite (hoch, quer, quadratisch) stehen in jeder Kategorie vorne. Auf anderen Formaten passen sie sich trotzdem an.
 - **Brief** und **Rechnung und Offerte** setzen die Adresse nach Schweizer Norm (SN 010130) rechts ins Fenster des Couverts C5/C6: 118 mm vom linken und 50 mm vom oberen Rand. **Rechnung mit QR-Rechnung** bringt unten den Zahlteil mit Empfangsschein (210 × 105 mm), mit Zahlungsempfänger, Währung und Sprache aus **Extras › Optionen › Global › QR-Rechnung**; die übrigen Felder enden darüber. Auf einer Seite, die kleiner als A4 hoch ist, fehlt der Zahlteil.

@@ -322,8 +322,10 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
     case Kind::List:
         cf.sizePt = body * 1.15;
         name = SimpleSidebar::tr("Liste");
-        for (const QString& item : {SimpleSidebar::tr("Erster Punkt"), SimpleSidebar::tr("Zweiter Punkt"), SimpleSidebar::tr("Dritter Punkt"),
-                                    SimpleSidebar::tr("Vierter Punkt")}) {
+        // Eigene Punkte des Layouts (eine Zeile je Punkt), sonst die üblichen
+        for (const QString& item : f.text ? sampleLines(f)
+                                          : QStringList{SimpleSidebar::tr("Erster Punkt"), SimpleSidebar::tr("Zweiter Punkt"),
+                                                        SimpleSidebar::tr("Dritter Punkt"), SimpleSidebar::tr("Vierter Punkt")}) {
             TextParagraph tp = paragraph(item);
             tp.bullet = true;
             tp.spaceAfter = cf.sizePt * 0.6;
@@ -333,8 +335,11 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
     case Kind::Agenda: {
         cf.sizePt = body * 1.15;
         name = SimpleSidebar::tr("Programm");
-        const QStringList lines{SimpleSidebar::tr("09.00\tBegrüssung"), SimpleSidebar::tr("10.30\tVortrag"), SimpleSidebar::tr("12.00\tMittagessen"),
-                                SimpleSidebar::tr("14.00\tWorkshop"), SimpleSidebar::tr("17.00\tApéro")};
+        // Eigenes Programm des Layouts (Zeit, Tabulator, Programmpunkt je Zeile), sonst das übliche
+        const QStringList lines = f.text ? sampleLines(f)
+                                         : QStringList{SimpleSidebar::tr("09.00\tBegrüssung"), SimpleSidebar::tr("10.30\tVortrag"),
+                                                       SimpleSidebar::tr("12.00\tMittagessen"), SimpleSidebar::tr("14.00\tWorkshop"),
+                                                       SimpleSidebar::tr("17.00\tApéro")};
         for (const QString& line : lines) {
             TextParagraph tp;
             CharFormat time = cf;

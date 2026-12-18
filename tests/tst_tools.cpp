@@ -26434,7 +26434,7 @@ private slots:
         QCOMPARE(start->templateColor(dark), templates::ColorBucket::Dark);
         QCOMPARE(start->templateColor(light), templates::ColorBucket::Light);
         QCOMPARE(templates::cachedColor(blue), templates::ColorBucket::Blue); // zwischengespeichert
-        QCOMPARE(start->visibleFormats().size(), 8);
+        QCOMPARE(start->visibleFormats().size(), StartPanel::formats().size() + StartPanel::blankFormats(QLocale()).size());
         QCOMPARE(start->categories(),
                  QStringList({QStringLiteral("Allgemein"), QStringLiteral("Flyer"), QStringLiteral("Plakate"), QStringLiteral("Eigene Vorlagen")}));
         shot(window, QStringLiteral("b3-startseite"));
@@ -30870,7 +30870,7 @@ private slots:
         // «Alle anzeigen ›»: die ganze Gruppe, zurück mit «‹ Layouts»
         QTest::mouseClick(reg->showAllButton(basiclayout::Group::Photos), Qt::LeftButton);
         QCOMPARE(reg->currentPage(), QStringLiteral("group:photos"));
-        QCOMPARE(int(reg->groupView()->items().size()), 25);
+        QCOMPARE(int(reg->groupView()->items().size()), int(basiclayout::inGroup(basiclayout::Group::Photos).size()));
         QCOMPARE(reg->property("helpTopic").toString(), QStringLiteral("simple-layouts-photos"));
         QTest::mouseClick(reg->backButton(), Qt::LeftButton);
         QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
@@ -30962,7 +30962,10 @@ private slots:
                 const QString what = QStringLiteral("%1 %2×%3").arg(l.id).arg(format.width()).arg(format.height());
                 const int undo = ed.document().undoCount();
                 QVERIFY2(bar->applyLayout(l.id), qPrintable(what));
-                QCOMPARE(ed.document().undoCount(), undo + 1);
+                // ein Rückgängig-Schritt je Layout; an der Grenze der Rückgängig-Schritte (Optionen, 245 Layouts) fällt
+                // dafür der älteste weg
+                const int after = ed.document().undoCount();
+                QVERIFY2(after == undo + 1 || (after == undo && undo >= 100), qPrintable(what));
                 QVERIFY(ed.selection().isEmpty());
                 const QList<const DrawObject*> objects = layoutPageObjects(ed);
                 const QList<const SuperClipObject*> frames = layoutFrames(objects);
@@ -39168,7 +39171,7 @@ private:
         case basiclayout::Group::BusinessCard: return upright ? QSizeF(55, 85) : QSizeF(85, 55);
         case basiclayout::Group::Presentation: return QSizeF(338.67, 190.5);
         case basiclayout::Group::Social: return upright ? QSizeF(108, 192) : QSizeF(200, 200);
-        case basiclayout::Group::Greeting: return QSizeF(105, 148);
+        case basiclayout::Group::Greeting: return upright ? QSizeF(105, 148) : QSizeF(148, 105);
         case basiclayout::Group::Invitation: return upright ? QSizeF(148, 210) : QSizeF(210, 148);
         default: return QSizeF(210, 297);
         }
@@ -39189,10 +39192,11 @@ private slots:
     void simpleLayoutsOccasionCategories()
     {
         using basiclayout::Group;
-        const QList<std::pair<Group, int>> counts{{Group::Photos, 25},   {Group::PhotoText, 11},   {Group::Text, 7},       {Group::ColorBlock, 7},
-                                                  {Group::Flyer, 6},     {Group::Poster, 4},       {Group::Invitation, 5}, {Group::Greeting, 4},
-                                                  {Group::BusinessCard, 5}, {Group::Letter, 3},    {Group::Invoice, 3},    {Group::Menu, 4},
-                                                  {Group::Social, 5},    {Group::Presentation, 6}};
+        // 18.12.: je Kategorie mehr (Fotocollage +5, Foto und Text, Text, Farbfläche +10, Flyer, Plakat, Einladung +15, übrige +10)
+        const QList<std::pair<Group, int>> counts{{Group::Photos, 30},     {Group::PhotoText, 21}, {Group::Text, 17},       {Group::ColorBlock, 17},
+                                                  {Group::Flyer, 21},      {Group::Poster, 19},    {Group::Invitation, 20}, {Group::Greeting, 14},
+                                                  {Group::BusinessCard, 15}, {Group::Letter, 13},  {Group::Invoice, 13},    {Group::Menu, 14},
+                                                  {Group::Social, 15},     {Group::Presentation, 16}};
         QCOMPARE(int(counts.size()), basiclayout::GroupCount);
         int total = 0;
         for (const auto& [g, n] : counts) {
@@ -39201,7 +39205,7 @@ private slots:
         }
         QCOMPARE(int(basiclayout::all().size()), total);
         const int added = int(std::count_if(basiclayout::all().begin(), basiclayout::all().end(), [](const basiclayout::Layout& l) { return newOn1712(l); }));
-        QCOMPARE(added, 55);
+        QCOMPARE(added, 170); // 55 am 17.12., 115 nach Anlass am 18.12.
         QSet<QString> ids, keys;
         for (const basiclayout::Layout& l : basiclayout::all())
             ids.insert(l.id);
@@ -39249,7 +39253,7 @@ private slots:
         // «Alle anzeigen ›» einer neuen Kategorie und zurück
         QTest::mouseClick(reg->showAllButton(Group::Invoice), Qt::LeftButton);
         QCOMPARE(reg->currentPage(), QStringLiteral("group:invoice"));
-        QCOMPARE(int(reg->groupView()->items().size()), 3);
+        QCOMPARE(int(reg->groupView()->items().size()), 13);
         QCOMPARE(reg->property("helpTopic").toString(), QStringLiteral("simple-layouts-occasions"));
         QTest::mouseClick(reg->backButton(), Qt::LeftButton);
         QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
@@ -40638,6 +40642,277 @@ private slots:
         const QString first = QString::fromUtf8(version.readAllStandardOutput()).section(QLatin1Char('\n'), 0, 0).trimmed();
         QVERIFY2(first.startsWith(QStringLiteral("TANGENTA ")) && first.endsWith(QStringLiteral(" Build %1 – Christmas Release").arg(vek::buildNumber())),
                  qPrintable(first));
+    }
+
+    // --- Startseite: Reihe «Leere Seite» (ROKA 18.12.2026): A3–A6, Letter/Legal nur in den USA und Kanada, Hoch-/Querformat
+    // gemerkt, «Eigene Grösse …» zuletzt -----------------------------------------------------------------------------------
+    void startPageBlankFormats()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QString key = QStringLiteral("startPanel/blankLandscape");
+        const QVariant saved = QSettings().value(key);
+        const auto restore = qScopeGuard([key, saved] {
+            if (saved.isValid())
+                QSettings().setValue(key, saved);
+            else
+                QSettings().remove(key);
+            QLocale::setDefault(QLocale::system());
+        });
+        QSettings().setValue(key, false);
+        const auto ids = [](const QLocale& locale) {
+            QStringList out;
+            for (const StartPanel::Format& f : StartPanel::blankFormats(locale))
+                out << f.id;
+            return out;
+        };
+        const QStringList paper{QStringLiteral("a3"), QStringLiteral("a4"), QStringLiteral("a5"), QStringLiteral("a6"), QStringLiteral("custom")};
+        QCOMPARE(ids(QLocale(QLocale::German, QLocale::Switzerland)), paper);
+        QCOMPARE(ids(QLocale(QLocale::English, QLocale::UnitedKingdom)), paper);
+        QCOMPARE(ids(QLocale(QLocale::English, QLocale::UnitedStates)),
+                 QStringList({QStringLiteral("a3"), QStringLiteral("a4"), QStringLiteral("a5"), QStringLiteral("a6"), QStringLiteral("letter"),
+                              QStringLiteral("legal"), QStringLiteral("custom")}));
+        QVERIFY(ids(QLocale(QLocale::French, QLocale::Canada)).contains(QStringLiteral("letter")));
+        for (const StartPanel::Format& f : StartPanel::blankFormats(QLocale(QLocale::English, QLocale::UnitedStates)))
+            if (!f.size.isEmpty())
+                QVERIFY2(f.size.width() < f.size.height(), qPrintable(f.id)); // Hochformat
+        // Kacheln nach der Regionaleinstellung des Systems
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        {
+            StartPanel us;
+            QVERIFY(us.findChild<QAbstractButton*>(QStringLiteral("startFormat-letter")));
+            QVERIFY(us.visibleFormats().contains(QStringLiteral("legal")));
+            QCOMPARE(us.visibleFormats().last(), QStringLiteral("custom"));
+        }
+        QLocale::setDefault(QLocale(QLocale::German, QLocale::Switzerland));
+        {
+            StartPanel ch;
+            QVERIFY(!ch.findChild<QAbstractButton*>(QStringLiteral("startFormat-letter")));
+            QVERIFY(!ch.visibleFormats().contains(QStringLiteral("legal")));
+        }
+        QLocale::setDefault(QLocale::system());
+
+        MainWindow window;
+        window.resize(1200, 720);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        auto* start = window.findChild<StartPanel*>();
+        QVERIFY(start);
+        window.setDocumentless(true);
+        QVERIFY(start->isVisible());
+        auto* row = start->findChild<QWidget*>(QStringLiteral("startBlank"));
+        QVERIFY(row && row->isVisible());
+        // Zweck-Kacheln zuerst, dann die leeren Seiten
+        const QStringList shown = start->visibleFormats();
+        QCOMPARE(shown.first(), QStringLiteral("plakat-a3"));
+        QCOMPARE(shown.mid(shown.indexOf(QStringLiteral("a3"))), ids(QLocale()));
+        auto* poster = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-plakat-a3"));
+        auto* last = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-praesentation"));
+        auto* a4 = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-a4"));
+        auto* a5 = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-a5"));
+        auto* custom = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-custom"));
+        auto* portrait = start->findChild<QAbstractButton*>(QStringLiteral("startBlankPortrait"));
+        auto* landscape = start->findChild<QAbstractButton*>(QStringLiteral("startBlankLandscape"));
+        QVERIFY(poster && last && a4 && a5 && custom && portrait && landscape);
+        QVERIFY(a4->isVisible() && custom->isVisible() && portrait->isChecked() && !landscape->isChecked() && !start->blankLandscape());
+        QCOMPARE(custom->parentWidget(), a4->parentWidget()); // «Eigene Grösse …» in der Reihe «Leere Seite»
+        // ruhiger: kleiner als die Zweck-Kacheln und unter ihnen
+        QVERIFY(a4->width() < poster->width() && a4->height() < poster->height());
+        QVERIFY(a4->mapTo(start, QPoint()).y() >= poster->mapTo(start, QPoint()).y() + poster->height());
+        QVERIFY2(a4->toolTip().contains(QStringLiteral("210 × 297 mm")), qPrintable(a4->toolTip()));
+        QVERIFY(!portrait->toolTip().isEmpty() && !landscape->toolTip().isEmpty() && !custom->toolTip().isEmpty());
+        QTest::qWait(50);
+        shot(window, QStringLiteral("leere-seite-1200x720"));
+
+        // A4 Hochformat per Klick
+        QTest::mouseClick(a4, Qt::LeftButton);
+        QVERIFY(!window.isDocumentless());
+        QCOMPARE(ed.document().page(0).size(), QSizeF(210, 297));
+        QVERIFY(!ed.document().canUndo());
+        ed.document().setClean();
+
+        // Querformat: Vorschau, Kurzinfo und Seite drehen sich; die Wahl bleibt in den Einstellungen
+        window.setDocumentless(true);
+        QTest::mouseClick(landscape, Qt::LeftButton);
+        QVERIFY(start->blankLandscape() && landscape->isChecked() && !portrait->isChecked());
+        QCOMPARE(QSettings().value(key).toBool(), true);
+        QVERIFY2(a4->toolTip().contains(QStringLiteral("297 × 210 mm")), qPrintable(a4->toolTip()));
+        theme::apply(theme::Scheme::Dark);
+        QTest::qWait(50);
+        shot(window, QStringLiteral("leere-seite-quer-dunkel"));
+        theme::apply(theme::Scheme::Light);
+        QTest::mouseClick(a4, Qt::LeftButton);
+        QVERIFY(!window.isDocumentless());
+        QCOMPARE(ed.document().page(0).size(), QSizeF(297, 210));
+        ed.document().setClean();
+        {
+            StartPanel again; // gemerkt
+            QVERIFY(again.blankLandscape());
+            QVERIFY(again.findChild<QAbstractButton*>(QStringLiteral("startBlankLandscape"))->isChecked());
+        }
+
+        // Tastatur: Tab von den Zweck-Kacheln zum gewählten Teil des Schalters (wie Optionsfelder), Pfeil wechselt die
+        // Ausrichtung; Tab weiter zu den Kacheln, Pfeile zwischen ihnen, Enter legt an
+        window.setDocumentless(true);
+        last->setFocus();
+        QTest::keyClick(last, Qt::Key_Tab);
+        QCOMPARE(window.focusWidget(), landscape);
+        QTest::keyClick(landscape, Qt::Key_Left);
+        QCOMPARE(window.focusWidget(), portrait);
+        QVERIFY(!start->blankLandscape() && portrait->isChecked());
+        QCOMPARE(QSettings().value(key).toBool(), false);
+        QTest::keyClick(portrait, Qt::Key_Tab);
+        QVERIFY(window.focusWidget());
+        QCOMPARE(window.focusWidget()->objectName(), QStringLiteral("startFormat-a3"));
+        QTest::keyClick(window.focusWidget(), Qt::Key_Right);
+        QCOMPARE(window.focusWidget(), a4);
+        QTest::keyClick(a4, Qt::Key_Right);
+        QCOMPARE(window.focusWidget(), a5);
+        QTest::keyClick(a5, Qt::Key_Return);
+        QVERIFY(!window.isDocumentless());
+        QCOMPARE(ed.document().page(0).size(), QSizeF(148, 210));
+        ed.document().setClean();
+
+        // Suche: «A4» zeigt die leere Seite, «Plakat» blendet die Reihe aus
+        window.setDocumentless(true);
+        QLineEdit* search = start->searchField();
+        QTest::keyClicks(search, QStringLiteral("A4"));
+        QVERIFY(start->visibleFormats().contains(QStringLiteral("a4")) && row->isVisible());
+        search->clear();
+        QTest::keyClicks(search, QStringLiteral("Plakat"));
+        QCOMPARE(start->visibleFormats(), QStringList({QStringLiteral("plakat-a3")}));
+        QVERIFY(!row->isVisible());
+        search->clear();
+        QVERIFY(row->isVisible());
+
+        // Schmales Fenster: die Reihe bricht um, nichts ragt hinaus
+        window.resize(620, 720);
+        QTest::qWait(50);
+        QTRY_VERIFY(start->width() < 700);
+        const QList<QAbstractButton*> blank = a4->parentWidget()->findChildren<QAbstractButton*>();
+        for (QAbstractButton* b : blank)
+            QVERIFY2(b->mapTo(start, QPoint(b->width(), 0)).x() <= start->width(), qPrintable(b->objectName()));
+        QVERIFY(portrait->mapTo(start, QPoint()).x() >= 0 && landscape->mapTo(start, QPoint(landscape->width(), 0)).x() <= start->width());
+        shot(window, QStringLiteral("leere-seite-schmal"));
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.document().setClean();
+    }
+    // --- Mehr Layouts je Kategorie (ROKA 18.12.2026) ---------------------------------------------------------------------
+    // Mindestzahl je Kategorie und keine zwei gleichen Anordnungen in einer Kategorie. Jedes Layout auf seinem Format: ein
+    // Rückgängig-Schritt (Rückgängig leert die Seite), alles innerhalb von Seite und Anschnitt, Texte im Satzspiegel ohne
+    // Überlauf und nicht winzig, Titel deutlich grösser als der Grundtext (auch lange Mustertitel und die grössere Schrift
+    // von Plakat, Visitenkarte, Social Media und Folie). Mit VEK_SCREENSHOT_DIR je Kategorie ein Kontaktbogen
+    void simpleLayoutsMoreOn1812()
+    {
+        using basiclayout::Group;
+        const int least[] = {30, 21, 17, 17, 21, 19, 20, 14, 15, 13, 13, 14, 15, 16};
+        static_assert(std::size(least) == basiclayout::GroupCount);
+        for (int g = 0; g < basiclayout::GroupCount; ++g)
+            QVERIFY2(int(basiclayout::inGroup(Group(g)).size()) >= least[g], qPrintable(basiclayout::groupKey(Group(g))));
+        QVERIFY(int(basiclayout::all().size()) >= 245);
+        // Verschieden: Art, Lage (auf Zehntel), Anschnitt, Ton, Spalten und Drehung der Felder
+        QHash<QString, QString> seen;
+        for (const basiclayout::Layout& l : basiclayout::all()) {
+            QStringList parts;
+            for (const basiclayout::Field& f : l.fields)
+                parts << QStringLiteral("%1:%2,%3,%4,%5:%6:%7:%8:%9")
+                             .arg(int(f.kind))
+                             .arg(std::lround(f.frac.x() * 10))
+                             .arg(std::lround(f.frac.y() * 10))
+                             .arg(std::lround(f.frac.width() * 10))
+                             .arg(std::lround(f.frac.height() * 10))
+                             .arg(int(f.bleed))
+                             .arg(f.tone)
+                             .arg(f.columns)
+                             .arg(std::lround(f.angle));
+            parts.sort();
+            const QString key = basiclayout::groupKey(l.group) + QLatin1Char('|') + parts.join(QLatin1Char(' '));
+            QVERIFY2(!seen.contains(key), qPrintable(l.id + QStringLiteral(" wie ") + seen.value(key)));
+            seen.insert(key, l.id);
+        }
+
+        PerspectiveScope scope;
+        simple::setLayoutMode(simple::LayoutMode::Replace);
+        const auto ask = qScopeGuard([] { simple::setLayoutMode(simple::LayoutMode::Ask); });
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        QStringList problems; // alle Befunde auf einmal
+        for (const basiclayout::Layout& l : basiclayout::all()) {
+            const QSizeF size = occasionFormat(l);
+            const QString what = QStringLiteral("%1 %2×%3").arg(l.id).arg(size.width()).arg(size.height());
+            window.createDocument(size, 1);
+            const simple::LayoutPage page = simple::layoutPage(ed);
+            const QRectF sheet = QRectF(QPointF(0, 0), size).adjusted(-page.bleed - 0.01, -page.bleed - 0.01, page.bleed + 0.01, page.bleed + 0.01);
+            const QRectF margins = page.margins.adjusted(-0.01, -0.01, 0.01, 0.01);
+            // Grundschrift wie im Register: nach der Seitengrösse, mal dem Faktor des Layouts
+            const double body = std::clamp(std::min(size.width(), size.height()) * 0.05, 6.0, 40.0) * l.textScale;
+            const int undo = ed.document().undoCount();
+            QVERIFY2(bar->applyLayout(l.id), qPrintable(what));
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+            const QList<const DrawObject*> objects = layoutPageObjects(ed);
+            QVERIFY2(!objects.isEmpty(), qPrintable(what));
+            for (const DrawObject* o : objects) {
+                if (!sheet.contains(o->boundingRect()))
+                    problems << what + QStringLiteral(" ausserhalb: ") + o->name();
+                const auto* t = node_cast<TextObject>(o);
+                if (!t)
+                    continue;
+                if (!margins.contains(t->transform().mapRect(t->frameRect())))
+                    problems << what + QStringLiteral(" ausserhalb des Satzspiegels: ") + t->name();
+                if (t->overflows())
+                    problems << what + QStringLiteral(" Überlauf: ") + t->name();
+                double smallest = 1e9, largest = 0.0;
+                for (const TextParagraph& tp : t->paragraphs())
+                    for (const TextRun& run : tp.runs)
+                        if (!run.text.trimmed().isEmpty()) {
+                            smallest = std::min(smallest, run.format.sizePt);
+                            largest = std::max(largest, run.format.sizePt);
+                        }
+                if (smallest < body * 0.55)
+                    problems << QStringLiteral("%1 %2: %3 pt, Grundschrift %4 pt").arg(what, t->name()).arg(smallest, 0, 'f', 1).arg(body);
+                if (t->name() == QStringLiteral("Titel") && largest < body * 1.25)
+                    problems << QStringLiteral("%1 Titel: %2 pt, Grundschrift %3 pt").arg(what).arg(largest, 0, 'f', 1).arg(body);
+            }
+            ed.document().undo();
+            QVERIFY2(layoutPageObjects(ed).isEmpty(), qPrintable(what));
+        }
+
+        // Kontaktbogen je Kategorie (echte Seiten, hell): Layouts nach Anlass auf ihrem Format, die übrigen hoch und quer
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            for (int g = 0; g < basiclayout::GroupCount; ++g)
+                for (const bool across : {false, true}) {
+                    if (across && g > int(Group::ColorBlock))
+                        continue;
+                    const QList<const basiclayout::Layout*> list = basiclayout::inGroup(Group(g));
+                    const int cell = 230, label = 16, cols = 6, rows = int((list.size() + cols - 1) / cols);
+                    QImage img(cols * cell, rows * (cell + label), QImage::Format_ARGB32_Premultiplied);
+                    img.fill(QColor(232, 232, 232));
+                    for (int i = 0; i < list.size(); ++i) {
+                        const basiclayout::Layout& l = *list.at(i);
+                        const QSizeF size = l.format ? occasionFormat(l) : across ? QSizeF(297, 210) : QSizeF(210, 297);
+                        window.createDocument(size, 1);
+                        QVERIFY(bar->applyLayout(l.id));
+                        const double scale = std::min((cell - 14.0) / size.width(), (cell - 14.0) / size.height());
+                        const QPointF at((i % cols) * cell + (cell - size.width() * scale) / 2.0, (i / cols) * (cell + label) + (cell - size.height() * scale) / 2.0);
+                        QPainter p(&img);
+                        p.setRenderHint(QPainter::Antialiasing);
+                        p.translate(at);
+                        p.fillRect(QRectF(0, 0, size.width() * scale, size.height() * scale), Qt::white);
+                        p.setClipRect(QRectF(0, 0, size.width() * scale, size.height() * scale));
+                        window.canvas()->renderPage(p, 0, scale, QPointF(0, 0), false);
+                        p.setClipping(false);
+                        p.resetTransform();
+                        p.setPen(Qt::black);
+                        p.drawText(QRectF((i % cols) * cell, (i / cols) * (cell + label) + cell - 4, cell, label), Qt::AlignCenter, l.id);
+                    }
+                    img.save(dir + QStringLiteral("/layouts-1812-%1%2.png").arg(basiclayout::groupKey(Group(g)), across ? QStringLiteral("-quer") : QString()));
+                }
+        }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
     }
 };
 

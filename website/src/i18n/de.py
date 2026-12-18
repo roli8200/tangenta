@@ -16,7 +16,7 @@ T = {
         'feedback': ('Feedback – TANGENTA',
                      'Fehler melden, Wünsche äussern, Fragen stellen oder loben: Ihre Nachricht an das TANGENTA-Team, direkt von der Webseite oder aus dem Programm.'),
     },
-    'nav': {'help': 'Hilfe', 'features': 'Funktionen', 'tutorials': 'Tutorials', 'ai': 'KI-Assistent', 'download': 'Download', 'cta': 'Herunterladen',
+    'nav': {'help': 'Hilfe', 'features': 'Funktionen', 'tutorials': 'Tutorials', 'ai': 'KI-Assistent', 'download': 'Download', 'feedback': 'Feedback', 'cta': 'Herunterladen',
             'language': 'Sprache', 'menu': 'Menü'},
     'help': {'title': 'Benutzerhilfe', 'contents': 'Inhalt', 'note': 'Die Hilfe gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch und Chinesisch.'},
     'footer': {'feedback': 'Feedback senden', 'claim': 'Freie Vektorgrafik für Windows, macOS und Linux.', 'program': 'Programm', 'project': 'Projekt',
@@ -49,7 +49,7 @@ T = {
             'h1a': 'Zeichnen wie gewohnt.', 'h1b': 'Frei wie nie.',
             'lead': 'TANGENTA bringt die Werkzeuge, die Sie kennen, als freie Software. Dazu kommt ein KI-Assistent, '
                     'der nicht nur redet, sondern zeichnet.',
-            'cta': 'Herunterladen', 'cta2': 'Quellcode auf GitHub',
+            'cta': 'Herunterladen', 'cta2': 'Quellcode auf GitHub', 'cta3': 'Feedback geben',
             'note': 'Keine Lizenzgebühr. Kein Abo. GPLv3.',
             'window': 'Plakat.vek – TANGENTA', 'alt': 'TANGENTA mit einem Konzertplakat in Bearbeitung',
         },

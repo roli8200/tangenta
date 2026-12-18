@@ -16,7 +16,7 @@ T = {
         'feedback': ('Feedback – TANGENTA',
                      'Signaler un bug, proposer une idée, poser une question ou faire un compliment : votre message va directement à l’équipe TANGENTA, depuis le site ou depuis le programme.'),
     },
-    'nav': {'help': 'Aide', 'features': 'Fonctions', 'tutorials': 'Tutoriels', 'ai': 'Assistant IA', 'download': 'Téléchargement', 'cta': 'Télécharger',
+    'nav': {'help': 'Aide', 'features': 'Fonctions', 'tutorials': 'Tutoriels', 'ai': 'Assistant IA', 'download': 'Téléchargement', 'feedback': 'Votre avis', 'cta': 'Télécharger',
             'language': 'Langue', 'menu': 'Menu'},
     'help': {'title': 'Guide de l’utilisateur', 'contents': 'Sommaire', 'note': 'L’aide existe en français, allemand, anglais, italien, espagnol, portugais et chinois.'},
     'footer': {'feedback': 'Envoyer un feedback', 'claim': 'Dessin vectoriel libre pour Windows, macOS et Linux.', 'program': 'Programme', 'project': 'Projet',
@@ -48,7 +48,7 @@ T = {
             'h1a': 'Dessiner comme d’habitude.', 'h1b': 'Libre comme jamais.',
             'lead': 'TANGENTA réunit les outils que vous connaissez dans un logiciel libre. Avec en plus un assistant IA '
                     'qui ne se contente pas de parler : il dessine.',
-            'cta': 'Télécharger', 'cta2': 'Code source sur GitHub',
+            'cta': 'Télécharger', 'cta2': 'Code source sur GitHub', 'cta3': 'Donner votre avis',
             'note': 'Aucune licence à payer. Aucun abonnement. GPLv3.',
             'window': 'Affiche.vek – TANGENTA', 'alt': 'TANGENTA avec une affiche de concert en cours de création',
         },

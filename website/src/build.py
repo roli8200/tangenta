@@ -229,7 +229,7 @@ def head(t, lang, page, title, description):
 
 def nav(t, lang, page):
     n = t['nav']
-    links = [('features', n['features']), ('tutorials', n['tutorials']), ('ai', n['ai']), ('help', n['help']), ('download', n['download'])]
+    links = [('features', n['features']), ('tutorials', n['tutorials']), ('ai', n['ai']), ('help', n['help']), ('download', n['download']), ('feedback', n['feedback'])]
     items = ''.join(f'<a href="{help_rel(lang) if k == "help" else rel(lang, lang, k)}"{" aria-current=\"page\"" if k == page else ""}>{v}</a>'
                     for k, v in links)
     items += f'<a href="{GITHUB}">GitHub</a>'
@@ -437,6 +437,7 @@ def home(t, lang):
     <div class="ctas">
       <a class="btn btn-primary" href="{r('download')}">{hero['cta']}</a>
       <a class="btn btn-ghost" href="{GITHUB}">{hero['cta2']}</a>
+      <a class="btn btn-ghost" href="{r('feedback')}">{hero['cta3']}</a>
     </div>
     <p class="platforms">Windows 10 / 11 · macOS 13+ · Debian · Ubuntu · Fedora · RHEL · openSUSE · Flatpak</p>
     <p class="note">{hero['note']}</p>

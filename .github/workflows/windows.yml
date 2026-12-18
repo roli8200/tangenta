@@ -26,6 +26,10 @@ on:
         type: choice
         options: [core, all]
         default: core
+      sign:
+        description: 'Mit SSL.com signieren (zählt Signaturen des eSigner-Kontingents; Tags v* signieren immer)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,10 +51,11 @@ env:
   # Fremddateien-Cache, ROKA 18.12.2026), Online-Setup, MSI (DIRECTML=1) und Programm laden sie von nuget.org
   TANGENTA_AI: ${{ inputs.ai || vars.TANGENTA_AI || 'gpu' }}
   # Signieren (ROKA 17.12.2026): SSL.com eSigner mit dem Zertifikat auf Roland Käser, wenn die Repository-Variable
-  # SSLCOM_ENABLED = true ist (Secrets ES_USERNAME, ES_PASSWORD, ES_CREDENTIAL_ID, ES_TOTP_SECRET); sonst SignPath mit
+  # SSLCOM_ENABLED = true ist (Secrets ES_USERNAME, ES_PASSWORD, ES_CREDENTIAL_ID, ES_TOTP_SECRET), und zwar nur für Tags v*
+  # und für Handstarts mit «sign» (eSigner zählt jede Signatur); sonst SignPath mit
   # SIGNPATH_ENABLED = true (Tags mit der Freigabe-Richtlinie, sonst Testzertifikat); sonst unsigniert
-  SIGNER: ${{ vars.SSLCOM_ENABLED == 'true' && 'sslcom' || (vars.SIGNPATH_ENABLED == 'true' && 'signpath' || 'none') }}
-  SIGN: ${{ vars.SSLCOM_ENABLED == 'true' || vars.SIGNPATH_ENABLED == 'true' }}
+  SIGNER: ${{ (vars.SSLCOM_ENABLED == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.sign == true)) && 'sslcom' || (vars.SIGNPATH_ENABLED == 'true' && 'signpath' || 'none') }}
+  SIGN: ${{ (vars.SSLCOM_ENABLED == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.sign == true)) || vars.SIGNPATH_ENABLED == 'true' }}
   RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
   SIGNPATH_POLICY: ${{ startsWith(github.ref, 'refs/tags/v') && (vars.SIGNPATH_RELEASE_POLICY || 'release-signing') || (vars.SIGNPATH_TEST_POLICY || 'test-signing') }}
 

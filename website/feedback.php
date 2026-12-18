@@ -72,7 +72,8 @@ function load_config(): ?array
         }
     }
     $config += ['max_number' => 200000, 'rate_limit' => 5, 'min_fill_seconds' => 3, 'retention_days' => 365, 'mail_file' => '',
-        'sender' => 'noreply@tangenta.ch'];
+        'sender' => 'noreply@tangenta.ch', 'smtp_host' => '', 'smtp_port' => 25, 'smtp_tls' => 'starttls', 'smtp_user' => '',
+        'smtp_pass' => '', 'smtp_helo' => 'tangenta.ch'];
     return $config;
 }
 
@@ -237,7 +238,77 @@ function send_mail(array $config, string $subject, string $body, string $replyTo
             . "\n----\n";
         return file_put_contents((string)$config['mail_file'], $text, FILE_APPEND | LOCK_EX) !== false;
     }
+    if ((string)$config['smtp_host'] !== '') {
+        return smtp_send($config, $encodedSubject, $headers, $body);
+    }
     return mail((string)$config['recipient'], $encodedSubject, $body, implode("\r\n", $headers), '-f' . $config['sender']);
+}
+
+// Kleiner SMTP-Versand (ROKA 18.12.2026): direkt an den Mailserver statt mail(), denn mail() stellte Adressen der Domains,
+// die auch auf diesem Webserver liegen, ins lokale Postfach zu. EHLO, STARTTLS (oder TLS von Anfang an), bei Bedarf
+// AUTH LOGIN, eine Nachricht. Fehler gehen nur ins Fehlerprotokoll des Servers, die Antwort bleibt «mail_failed».
+function smtp_send(array $config, string $encodedSubject, array $headers, string $body): bool
+{
+    $host = (string)$config['smtp_host'];
+    $port = (int)$config['smtp_port'];
+    $tls = (string)$config['smtp_tls'];
+    $context = stream_context_create(['ssl' => ['peer_name' => $host, 'verify_peer' => true, 'verify_peer_name' => true]]);
+    $fp = @stream_socket_client(($tls === 'tls' ? 'tls://' : 'tcp://') . $host . ':' . $port, $errno, $errstr, 15,
+        STREAM_CLIENT_CONNECT, $context);
+    if (!$fp) {
+        error_log("feedback smtp: connect $host:$port failed: $errstr");
+        return false;
+    }
+    stream_set_timeout($fp, 20);
+    $reply = function () use ($fp): string {
+        $all = '';
+        while (($line = fgets($fp, 1024)) !== false) {
+            $all .= $line;
+            if (strlen($line) < 4 || $line[3] !== '-') {
+                break;
+            }
+        }
+        return $all;
+    };
+    $step = function (?string $command, array $expect, string $label) use ($fp, $reply): bool {
+        if ($command !== null) {
+            fwrite($fp, $command . "\r\n");
+        }
+        $answer = $reply();
+        if (!in_array(substr($answer, 0, 3), $expect, true)) {
+            error_log('feedback smtp: ' . $label . ' -> ' . trim($answer));
+            return false;
+        }
+        return true;
+    };
+    $helo = 'EHLO ' . $config['smtp_helo'];
+    $ok = $step(null, ['220'], 'greeting') && $step($helo, ['250'], 'EHLO');
+    if ($ok && $tls === 'starttls') {
+        $ok = $step('STARTTLS', ['220'], 'STARTTLS')
+            && stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT) === true
+            && $step($helo, ['250'], 'EHLO after TLS');
+    }
+    if ($ok && (string)$config['smtp_user'] !== '') {
+        $ok = $step('AUTH LOGIN', ['334'], 'AUTH') && $step(base64_encode((string)$config['smtp_user']), ['334'], 'AUTH user')
+            && $step(base64_encode((string)$config['smtp_pass']), ['235'], 'AUTH password');
+    }
+    $to = (string)$config['recipient'];
+    $ok = $ok && $step('MAIL FROM:<' . $config['sender'] . '>', ['250'], 'MAIL FROM')
+        && $step('RCPT TO:<' . $to . '>', ['250', '251'], 'RCPT TO') && $step('DATA', ['354'], 'DATA');
+    if ($ok) {
+        $at = strrchr((string)$config['sender'], '@');
+        $domain = $at === false ? 'tangenta.ch' : substr($at, 1);
+        $head = array_merge(['Date: ' . date(DATE_RFC2822), 'To: <' . $to . '>', 'Subject: ' . $encodedSubject,
+            'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $domain . '>'], $headers);
+        $text = implode("\r\n", $head) . "\r\n\r\n" . preg_replace("/\r?\n/", "\r\n", $body);
+        // Punkt am Zeilenanfang verdoppeln (RFC 5321)
+        $text = preg_replace('/^\./m', '..', $text);
+        fwrite($fp, $text . "\r\n.\r\n");
+        $ok = $step(null, ['250'], 'message');
+    }
+    @fwrite($fp, "QUIT\r\n");
+    fclose($fp);
+    return $ok;
 }
 
 // --- Ablauf --------------------------------------------------------------------------------------------------------
