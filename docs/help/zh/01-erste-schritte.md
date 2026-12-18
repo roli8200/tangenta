@@ -36,7 +36,7 @@
 
 1. **许可证：** TANGENTA 是依据 GNU General Public License 第 3 版发布的自由软件。您可以出于任何目的使用、分发和修改本程序。勾选 **我已阅读许可条款**，然后单击 **下一步**。您无需接受任何条款：GPL 只规定在什么条件下可以分发和修改 TANGENTA。
 2. **您希望如何安装 TANGENTA？** 选择 **典型安装**（推荐）或 **自定义安装…**。下方显示程序、AI 模型、字体和模板需要多少空间，以及驱动器上还有多少可用空间。
-3. **自定义安装**（仅在选择时出现）：**AI 模型**、**字体** 和 **模板** 选项卡，见下文。
+3. **自定义安装**（仅在选择时出现）：**AI 模型**、**字体** 和 **语言和模板** 选项卡，见下文。
 4. **目标文件夹和选项：** **安装到：**（默认为 `C:\Program Files\TANGENTA`，**浏览…** 可选择其他文件夹）、**桌面快捷方式**、**用 TANGENTA 打开绘图 (.vek) 和模板 (.vte)**、**保留安装文件以便日后更改**（附有以 MB 为单位的大小，见下文）以及 **自动检查新版本**（默认开启，见 [新版本](#setup-updatecheck)）。
 5. **安装：** 一组幻灯片展示 TANGENTA 的功能；您可以用下方的圆点自行翻页。再下方显示当前正在安装的文件（“正在安装：…”“正在安装字体：…”“正在下载：…”）以及带百分比的进度条。**取消** 会撤销所有更改。
 6. **完成：** **启动 TANGENTA** 以您的普通权限启动程序，**观看视频教程** 打开教程。
@@ -59,7 +59,7 @@
 |---|---|---|
 | **AI 模型** | 每个 AI 模型及其 **模型**、**用途**、**许可证** 和 **大小**。这些模型在您的计算机上运行，不会发送任何数据。风格迁移“始终包含”。有显卡时，下方还会显示 **使用显卡：下载 Microsoft 的 DirectML**（见 [DirectML](#setup-directml)）。 | 所有模型 |
 | **字体** | 按分组列出的字体系列（无衬线体、衬线体、标题与海报字体、手写与笔刷体、等宽与技术字体、装饰字体、历史字体）。每个名称都以其自身的字体显示；工具提示显示许可证和字形。**搜索…** 可查找字体系列。 | 所有分组中约 30 个常用字体系列 |
-| **模板** | 顶部为 **语言**（Deutsch、English、Français、Italiano），下方为 **类别**，带有数量和大小 | Windows 的语言，所有类别 |
+| **语言和模板** | 顶部为 **程序语言**（Deutsch 始终包含，另有 English、Français、Italiano、Español、Português、简体中文；合计约 6 MB），其下与之分开的是 **模板语言**（Deutsch、English、Français、Italiano）和 **类别**，带有数量和大小。两种语言选择相互独立，例如程序使用法语，模板使用德语和法语。 | 全部程序语言；模板为 Windows 的语言，所有类别 |
 
 所选字体由安装程序安装到 Windows 中，可供所有程序使用。未选字体不会安装，也不会放入程序文件夹。如果您打开的模板使用了这样的字体，TANGENTA 会以相似的字体代替显示。已从其他来源安装在计算机上的字体，安装程序不会改动。卸载 TANGENTA 时，正好会移除安装程序所安装的那些字体。
 
@@ -105,6 +105,7 @@
 | 不含绘图模型和抠图模型 | `TANGENTA-0.96-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
 | 仅安装推荐的字体 | `TANGENTA-0.96-x64-setup.exe /quiet FONTS=Recommended` |
 | 所有语言的模板 | `TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All` |
+| 程序仅含德语和法语，模板为德语和法语 | `TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr` |
 | 用于学校：“简单”，不询问 | `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
 | 卸载（安装程序） | `TANGENTA-0.96-x64-setup.exe /uninstall /quiet` |
 | MSI，无提示 | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
@@ -112,6 +113,7 @@
 | MSI，不含 AI 模型 | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
 | MSI，不检查新版本且不含 DirectML | `msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
 | MSI，含法语和意大利语模板 | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI，程序仅含德语和英语 | `msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en` |
 | MSI，生成日志文件 | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
 | 卸载（MSI） | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
 
@@ -125,6 +127,7 @@
 | `FONTS` | `All`、`None`、`Recommended`（约 30 个常用字体系列）、分组 `Sans`、`Serif`、`Display`、`Script`、`Mono`、`Decorative`、`Historic`、字体系列名称（`Open Sans,Lora`，也可与分组混用，用 `,` 或 `;` 分隔）或 `@C:\路径\字体.txt`（每行一项） | 空或 `Default`：更新时保留之前的选择，否则为全部 |
 | `MODELS` | `All`、`None` 或分组：`Drawing`（绘图、素描和深度）、`Matting`（抠图）、`Upscale`（用 AI 提高分辨率），也可组合，例如 `Drawing,Matting`。风格迁移始终包含。使用安装程序时也可以用 `InstallDrawingModels=0`、`InstallMattingModel=0` 和 `InstallUpscaleModels=0`。 | `All` |
 | `TEMPLATELANG` | `de`、`en`、`fr`、`it`、列表（例如 `de,fr`）、`All` 或 `None` | 空：更新时使用已安装版本的语言，否则使用 Windows 的显示语言（`de`、`fr`、`it`，其他任何语言均为 `en`） |
+| `UILANG` | 程序语言：`en`、`fr`、`it`、`es`、`pt`、`zh`、列表（例如 `fr,it`）、`All` 或 `None`（仅德语）。德语始终包含：它是源语言，也是帮助的备用语言。与 `TEMPLATELANG` 相互独立。如果用户设置的语言缺失，TANGENTA 会使用 Windows 的语言启动，否则使用英语，再否则使用德语；**语言**菜单只显示已安装的语言。 | 空：更新时以及使用**更改**时保留原有选择，否则为 `All` |
 | `TEMPLATECATS` | 用英文文件夹名称表示的类别，例如 `Flyers,Business-Cards,Calendars`；此外还有 Brochures、Cards、Clubs、Household、Invitations、Labels、Menus、Office、Posters、School、Social-Media 和 Vouchers-and-Certificates | 空或 `All`：全部（更新时为之前的类别） |
 | `PERSPECTIVE` | `Simple`、`Advanced`、`Illustrator` 或 `InDesign`：尚未使用过任何界面模式的每个用户启动 TANGENTA 时所用的界面模式（参见[两种工作方式](21-einfach.md#simple-perspectives)和[面向转换用户](21-einfach.md#perspective-adobe)） | 空：无预设 |
 | `ASKPERSPECTIVE` | `0` 或 `1`：“新建和打开文档时询问界面模式”的默认设置 | 空：询问 |
@@ -133,7 +136,7 @@
 | `KEEPSETUP` | 仅限安装程序：`0` 表示不保留安装程序的副本；此时 **更改** 会要求提供安装程序，或将其下载 | `1` |
 | `SETUPURL` | 仅限安装程序：在没有保留副本时，**更改** 从哪个网址（`https://…`）下载安装程序，例如公司网络中自己的服务器 | 此版本在 GitHub 上的发布页面 |
 
-所选的值保存在 `HKLM\Software\TANGENTA` 中（例如 `TemplateLanguages`、`TemplateCategories`、`DefaultPerspective`、`AskPerspective`、`UpdateCheck`）。安装程序的日志位于 `C:\Windows\Logs\TANGENTA`。
+所选的值保存在 `HKLM\Software\TANGENTA` 中（例如 `TemplateLanguages`、`UiLanguages`、`TemplateCategories`、`DefaultPerspective`、`AskPerspective`、`UpdateCheck`）。安装程序的日志位于 `C:\Windows\Logs\TANGENTA`。
 
 > **注意：** 如果安装在系统账户下运行（Intune、组策略），则以该账户的语言为准，通常是安装 Windows 时所用的语言。因此请在这种情况下明确指定 `TEMPLATELANG`。从 0.94（模板尚无语言文件夹）更新时，会替换旧的附带模板；IT 部门另外放入的文件会保留。
 

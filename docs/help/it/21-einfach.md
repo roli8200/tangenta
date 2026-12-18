@@ -172,7 +172,7 @@ Adobe, Illustrator e InDesign sono marchi di Adobe Inc. TANGENTA non ha alcun le
 | [Barra contestuale](#simple-context) | sotto | colore, carattere, dimensione e altro per ciò che è selezionato; inoltre il breve [menu contestuale](#simple-contextmenu) con il tasto destro del mouse |
 | [Barra laterale](#simple-sidebar) | a sinistra | modelli, marchio, layout, elementi, testo, foto, ricerca immagini, IA e livelli |
 | Area di disegno | al centro | la pagina |
-| [Striscia delle pagine](#simple-pages) | in basso | tutte le pagine come miniature, nuove pagine, zoom |
+| [Striscia delle pagine](#simple-pages) | a destra (o in basso) | tutte le pagine come miniature, nuove pagine, zoom |
 | Barra di stato | in fondo | posizione del mouse, informazioni sulla selezione, messaggi |
 
 ### Menu e scorciatoie da tastiera {#simple-menus}
@@ -183,7 +183,7 @@ I menu in «Semplice» mostrano solo i comandi principali:
 |---|---|
 | **File** | Nuovo, Nuovo da modello, Apri, File recenti, Salva, Salva con nome, Salva come modello, **Ridimensiona …**, **Scarica …**, **Controlla prima della stampa …**, Condividi come PDF, Esporta, Stampa, Esci |
 | **Modifica** | Annulla, Ripeti, Taglia, Copia, Incolla, Duplica, Elimina, Seleziona tutto, **Link …** (`Ctrl+H`), **Testo alternativo …** |
-| **Visualizza** | Zoom avanti, Zoom indietro, Zoom sulla pagina, Vista libro, **Mostra margine di sicurezza**, Linee guida, **Colonne e margini …**, Lingua |
+| **Visualizza** | Zoom avanti, Zoom indietro, Zoom sulla pagina, Vista libro, **Pagine a destra** o **Pagine in basso**, **Mostra margine di sicurezza**, Linee guida, **Colonne e margini …**, Lingua |
 | **Disponi** | spostare avanti e indietro, Raggruppa, Annulla raggruppamento |
 | **Finestra** | Prospettiva |
 | **Aiuto** | come in «Avanzato» (in cima la **Ricerca comandi …**), in più **Mostra di nuovo i suggerimenti** |
@@ -209,7 +209,8 @@ La pagina iniziale aiuta a cominciare: chiede «Che cosa vuoi creare?» e mostra
 | Calendario A3 orizzontale | 420 × 297 mm |
 | Post Instagram | 1080 × 1350 px |
 | Presentazione 16:9 | 1920 × 1080 px |
-| Dimensione personalizzata … | apre la finestra di dialogo [Crea nuovo documento](01-erste-schritte.md#dlg-new-document) |
+
+**Pagina vuota:** La riga più discreta sotto crea un documento vuoto in un formato di carta: **A3**, **A4**, **A5** e **A6**; se Windows è impostato su Stati Uniti o Canada, anche **Letter** e **Legal**. Il selettore **Verticale | Orizzontale** ruota l’anteprima delle schede e la nuova pagina (A4 orizzontale = 297 × 210 mm); TANGENTA ricorda la scelta. **Dimensione personalizzata …** alla fine della riga apre la finestra di dialogo [Crea nuovo documento](01-erste-schritte.md#dlg-new-document). La ricerca trova anche questi formati («A4», «vuota»).
 
 **A sinistra** ci sono **Nuovo documento …**, **Nuovo da modello …** e **Apri …**, sotto i file aperti di recente e la guida (**Primi passi**, **Video tutorial**). I file si possono anche semplicemente trascinare sulla pagina iniziale.
 
@@ -315,23 +316,23 @@ Ogni gruppo mostra i layout principali; **Mostra tutto ›** apre l'intero grupp
 
 ### Collage di foto e griglia {#simple-layouts-photos}
 
-Da uno a sedici riquadri per foto: una foto grande, due affiancate o sovrapposte, una grande a sinistra o a destra con due accanto, tre colonne, una foto grande con una striscia o con piccole foto intorno, un mosaico, griglie da quattro a sedici riquadri e tre Polaroid inclinate. Molti esistono anche al vivo. Tra i riquadri resta ovunque la stessa distanza.
+Da uno a sedici campi foto: una foto grande, due affiancate o una sopra l’altra, una grande a sinistra o a destra con due accanto, tre colonne, una foto grande con una striscia o con piccole foto intorno, un mosaico, una girandola di cinque campi, una scala di tre foto, due formati verticali sfalsati, tre foto rotonde, griglie da quattro a sedici campi e tre o quattro Polaroid inclinati. Molti esistono anche a pieno formato. La distanza tra i campi è ovunque la stessa.
 
 ### Foto e testo {#simple-layouts-phototext}
 
-Una foto con titolo e testo: foto in alto e testo sotto, foto a sinistra e testo a destra, foto a tutta pagina con un riquadro del titolo, foto con didascalia, due foto con titolo, tre foto ciascuna con un testo, una foto rotonda con testo e una pagina di rivista con due colonne di testo.
+Una foto con titolo e testo: foto in alto e testo sotto, foto a sinistra e testo a destra, foto a pagina intera con un riquadro del titolo, foto con didascalia, due foto con titolo, tre foto con un testo ciascuna, una foto rotonda con testo, una pagina di rivista con due colonne di testo, una griglia svizzera con colonna laterale, un ritratto con foto rotonda, un Polaroid con testo, una foto da galleria con molto spazio bianco, una striscia di foto, un riquadro del titolo sfalsato sulla foto e testo tra due foto.
 
 ### Testo {#simple-layouts-text}
 
-Pagine solo con testo: titolo e sottotitolo, titolo e testo, titolo con due o tre colonne, una citazione, un elenco e un programma con orari (tabulazione tra l'orario e il punto del programma).
+Pagine solo con testo: titolo e sottotitolo, titolo e testo, titolo con due o tre colonne, una citazione, un elenco e un programma con orari (tabulazione tra l'orario e il punto del programma). Inoltre pagine asimmetriche con colonna laterale, carattere grande, domande e risposte, tre passaggi numerati, due articoli uno sopra l’altro, due elenchi a confronto e un titolo in basso con molto spazio bianco.
 
 ### Con campitura {#simple-layouts-color}
 
-Layout con un'area nel colore principale del documento (con un pacchetto CI il suo colore del marchio): fascia colorata in alto, foto con fascia colorata sotto, metà foto e metà colore, campitura a sinistra, un biglietto d'invito su fondo leggermente colorato, una foto su una campitura e una citazione tra due foto. I testi sulla campitura sono chiari. Il colore si cambia come per qualsiasi oggetto nella [barra contestuale](#simple-context).
+Layout con una superficie nel colore principale del documento (con un pacchetto CI, il colore del marchio): fascia di colore in alto, foto con fascia di colore in basso, metà foto e metà colore, campo di colore a sinistra, un biglietto d’invito su fondo appena tinto, una foto su un campo di colore, una citazione tra due foto, una foto su un campo di colore sfalsato, una stretta striscia di colore, un riquadro del titolo al centro della foto, una cornice colorata, un angolo colorato, una scacchiera di foto e campi di colore, tre schede colorate, un’etichetta colorata e una fascia di colore sopra la foto. I testi sul campo di colore sono chiari. Il colore si cambia come per ogni oggetto nella [barra contestuale](#simple-context).
 
 ### Layout per occasione {#simple-layouts-occasions}
 
-Altre categorie impostano una pagina per uno scopo preciso: **Volantino**, **Manifesto**, **Invito**, **Biglietto d’auguri**, **Biglietto da visita**, **Lettera**, **Fattura e preventivo**, **Menù**, **Social media** e **Presentazione**. Sono disposizioni di segnaposto, non modelli finiti: riquadri per foto, testi di esempio, linee e campiture nella gabbia tipografica, con una distanza dal bordo.
+Altre categorie impostano una pagina per uno scopo preciso: **Volantino**, **Manifesto**, **Invito**, **Biglietto d’auguri**, **Biglietto da visita**, **Lettera**, **Fattura e preventivo**, **Menù**, **Social media** e **Presentazione**. Sono disposizioni di segnaposto, non modelli finiti: riquadri per foto, testi di esempio, linee e campiture nella gabbia tipografica, con una distanza dal bordo. Ogni categoria offre da 13 a 21 disposizioni diverse, ad esempio griglia svizzera, titolo da rivista, pagine divise, cornici colorate, Polaroid e foto rotonde, listini prezzi, programmi con orari, buono, fattura a consuntivo, sollecito di pagamento, bolla di consegna, menù di festa, diapositive del team e del cronoprogramma.
 
 - Ogni layout è pensato per determinati formati, ad esempio «Biglietto da visita 85 × 55 mm» o «Diapositiva 16:9 o 4:3»; il tooltip della miniatura li indica. I layout per l'orientamento della pagina (verticale, orizzontale, quadrato) sono in testa a ogni categoria. Su altri formati si adattano comunque.
 - **Lettera** e **Fattura e preventivo** collocano l'indirizzo secondo la norma svizzera (SN 010130) a destra nella finestra della busta C5/C6: a 118 mm dal bordo sinistro e a 50 mm dal bordo superiore. **Fattura con QR-fattura** aggiunge in basso la sezione pagamento con la ricevuta (210 × 105 mm), con beneficiario, valuta e lingua da **Strumenti › Opzioni › Globale › QR-fattura**; gli altri campi finiscono sopra. Su una pagina più piccola di un A4 verticale la sezione pagamento manca.
@@ -1014,18 +1015,30 @@ Scegliere uno stile (**Matita**, **Carboncino**, **China**, **Acquerello**, **Im
 
 ## Pagine: la striscia delle pagine {#simple-pages}
 
-La striscia delle pagine in basso mostra tutte le pagine come miniature. La pagina corrente è evidenziata.
+La striscia delle pagine a destra della pagina mostra tutte le pagine come piccole miniature una sotto l’altra. La pagina corrente è evidenziata.
 
 | Parte | Effetto |
 |---|---|
 | clic su una miniatura | passa a quella pagina |
+| Doppio clic su una miniatura | passa a questa pagina e la adatta alla finestra |
+| Tasti freccia | alla pagina successiva o precedente |
 | trascinare una miniatura | riordina le pagine (un passaggio di annullamento) |
-| clic destro | **Duplica** o **Elimina** la pagina |
+| Clic destro su una miniatura | **Duplica** o **Elimina** la pagina, più **Pagine a destra** e **Pagine in basso** |
+| Clic destro accanto | **Pagine a destra** e **Pagine in basso** |
 | **+** | inserisce dopo la pagina corrente una pagina delle stesse dimensioni |
 | **Vista griglia** | mostra tutte le pagine affiancate (Vista multipagina); lì si possono anche modificare |
 | zoom | **Zoom sulla pagina** o un livello fisso dal 25 % al 400 % |
 
-In una finestra bassa (ad esempio su un piccolo notebook) la striscia diventa più sottile: le miniature si rimpiccioliscono e portano il proprio numero. Così resta più spazio per la pagina.
+### A destra o in basso {#simple-pages-placement}
+
+Gli schermi panoramici (16:9) hanno poca altezza, e i formati verticali come volantini, manifesti e lettere dipendono dall’altezza. Per questo la striscia si trova fin dall’inizio a destra: la pagina diventa più grande. Chi lavora soprattutto in orizzontale la preferisce forse sotto la pagina.
+
+- **Visualizza › Pagine in basso**: la striscia è orizzontale sotto la pagina, le miniature affiancate.
+- **Visualizza › Pagine a destra**: di nuovo verticale a destra.
+
+Gli stessi due comandi si trovano nel menu contestuale della striscia. TANGENTA ricorda la scelta per il prossimo avvio. Se con **Altro …** si apre un pannello ancorabile come **Proprietà oggetto**, questo si trova a sinistra della striscia; la striscia mantiene la sua larghezza.
+
+In una finestra piccola la striscia diventa più compatta: le miniature si riducono e portano il proprio numero. A destra succede in una finestra stretta (meno di 1400 pixel di larghezza), in basso in una finestra bassa (meno di 900 pixel di altezza). Così resta più spazio per la pagina.
 
 ## Ridimensiona {#simple-resize}
 

@@ -76,7 +76,7 @@ a { color: #1f5fae; }
 <ol>
 <li><strong>License:</strong> TANGENTA is free software under the GNU General Public License, version 3. You may use the program for any purpose, share it and change it. Check <strong>I have read the license terms</strong> and click <strong>Next</strong>. You do not have to accept anything: the GPL only sets the conditions under which you share and change TANGENTA.</li>
 <li><strong>How would you like to install TANGENTA?</strong> Choose <strong>Typical installation</strong> (recommended) or <strong>Custom installation …</strong>. Below the choice you see how much space the program, AI models, fonts and templates need and how much is free on the drive.</li>
-<li><strong>Custom installation</strong> (only if chosen): the tabs <strong>Models</strong>, <strong>Fonts</strong> and <strong>Templates</strong>, see below.</li>
+<li><strong>Custom installation</strong> (only if chosen): the tabs <strong>Models</strong>, <strong>Fonts</strong> and <strong>Languages and templates</strong>, see below.</li>
 <li><strong>Destination folder and options:</strong> <strong>Install to:</strong> (default <code>C:\Program Files\TANGENTA</code>; <strong>Browse …</strong> chooses another folder), <strong>Desktop shortcut</strong>, <strong>Open drawings (.vek) and templates (.vte) with TANGENTA</strong>, <strong>Keep setup files for later changes</strong> (with the size in MB, see below) and <strong>Check for new versions automatically</strong> (default on, see <a href="#setup-updatecheck">New versions</a>).</li>
 <li><strong>Installation:</strong> A slideshow shows what TANGENTA can do; use the dots below it to browse yourself. Below that you see the file being installed ("Installing: …", "Installing font: …", "Downloading: …") and a bar with the percentage. <strong>Cancel</strong> undoes all changes.</li>
 <li><strong>Finish:</strong> <strong>Start TANGENTA</strong> starts the program with your normal rights, <strong>Watch the video tutorials</strong> opens the tutorials.</li>
@@ -134,9 +134,9 @@ a { color: #1f5fae; }
 <td>about 30 popular families from all groups</td>
 </tr>
 <tr>
-<td><strong>Templates</strong></td>
-<td>at the top the <strong>Languages</strong> (Deutsch, English, Français, Italiano), below them the <strong>Categories</strong> with number and size</td>
-<td>the Windows language, all categories</td>
+<td><strong>Languages and templates</strong></td>
+<td>at the top the <strong>Program languages</strong> (Deutsch is always included, plus English, Français, Italiano, Español, Português, 简体中文; about 6 MB together), below them, separate from these, the <strong>Template languages</strong> (Deutsch, English, Français, Italiano) and the <strong>Categories</strong> with number and size. The two language choices are independent, for example the program in French with German and French templates.</td>
+<td>all program languages; templates in the Windows language, all categories</td>
 </tr>
 </tbody>
 </table>
@@ -218,6 +218,10 @@ a { color: #1f5fae; }
 <td><code>TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All</code></td>
 </tr>
 <tr>
+<td>program only in German and French, templates in German and French</td>
+<td><code>TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr</code></td>
+</tr>
+<tr>
 <td>for a school: "Simple", without the question</td>
 <td><code>TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0</code></td>
 </tr>
@@ -244,6 +248,10 @@ a { color: #1f5fae; }
 <tr>
 <td>MSI with French and Italian templates</td>
 <td><code>msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it</code></td>
+</tr>
+<tr>
+<td>MSI with the program only in German and English</td>
+<td><code>msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en</code></td>
 </tr>
 <tr>
 <td>MSI with log file</td>
@@ -296,6 +304,11 @@ a { color: #1f5fae; }
 <td>empty: on an update the languages of the installed version, otherwise the Windows display language (<code>de</code>, <code>fr</code>, <code>it</code>, and <code>en</code> for any other language)</td>
 </tr>
 <tr>
+<td><code>UILANG</code></td>
+<td>program languages: <code>en</code>, <code>fr</code>, <code>it</code>, <code>es</code>, <code>pt</code>, <code>zh</code>, a list like <code>fr,it</code>, <code>All</code> or <code>None</code> (German only). German is always included: source language and fallback of the help. Independent of <code>TEMPLATELANG</code>. If a user's chosen language is missing, TANGENTA starts in the Windows language, otherwise English, otherwise German; the <strong>Language</strong> menu shows only the installed languages.</td>
+<td>empty: on an update and on <strong>Change</strong> the previous selection, otherwise <code>All</code></td>
+</tr>
+<tr>
 <td><code>TEMPLATECATS</code></td>
 <td>categories with their English folder names, for example <code>Flyers,Business-Cards,Calendars</code>; the others are Brochures, Cards, Clubs, Household, Invitations, Labels, Menus, Office, Posters, School, Social-Media and Vouchers-and-Certificates</td>
 <td>empty or <code>All</code>: all (on an update the previous ones)</td>
@@ -332,7 +345,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>The chosen values are stored in <code>HKLM\Software\TANGENTA</code> (for example <code>TemplateLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>, <code>UpdateCheck</code>). The setup log is in <code>C:\Windows\Logs\TANGENTA</code>.</p>
+<p>The chosen values are stored in <code>HKLM\Software\TANGENTA</code> (for example <code>TemplateLanguages</code>, <code>UiLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>, <code>UpdateCheck</code>). The setup log is in <code>C:\Windows\Logs\TANGENTA</code>.</p>
 <blockquote>
 <p><strong>Caution:</strong> If the installation runs under the system account (Intune, Group Policy), the language of that account applies, usually the language in which Windows was installed. Specify <code>TEMPLATELANG</code> explicitly there. An update from 0.94 (templates still without language folders) replaces the old bundled templates; files added by IT are kept.</p>
 </blockquote>

@@ -38,7 +38,7 @@ To choose which bars are visible, use **Tools > Options > Workspace > Customizat
 | Table | insert, select, delete, and distribute tables, merge cells |
 | Tools | Options, AI Assistant, Scripts |
 | Window | arrange and switch document windows, Dockers, Perspective |
-| Help | Help Contents, TANGENTA on the Web, Check for Updates, About TANGENTA |
+| Help | Help Contents, TANGENTA on the Web, Check for Updates, Send feedback, About TANGENTA |
 
 Most menu commands show an icon and, if available, the shortcut. When you right-click objects, TANGENTA shows a context menu: Group, Convert to Curves, Break Apart, Undo, Cut, Copy, Delete, Lock Object, and Order.
 

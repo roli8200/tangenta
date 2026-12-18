@@ -27,6 +27,18 @@ TANGENTA es software libre bajo la Licencia Pública General de GNU, versión 3.
 
 **Cerrar** (o `Esc`) cierra la ventana. **Ayuda > Buscar nueva versión …** comprueba si hay una versión más reciente.
 
+### Enviar opinión {#dlg-feedback}
+
+**Ayuda > Enviar opinión …** envía un mensaje directamente al equipo de TANGENTA, sin programa de correo y sin cuenta:
+
+1. Elija el **Tipo**: **Error**, **Deseo**, **Elogio** o **Pregunta**.
+2. Escriba su **Mensaje** (como máximo 5000 caracteres). En caso de error ayuda indicar qué hizo, qué ocurrió y qué esperaba.
+3. Indique su dirección en **Correo electrónico** si desea una respuesta. El campo es opcional.
+4. **Incluir versión, compilación y versión de Windows** está activado; se añaden el idioma de la interfaz y la perspectiva. **Qué se envía** despliega exactamente estos datos. Sin la marca solo se envía su texto.
+5. Haga clic en **Enviar**. Antes de enviar, TANGENTA resuelve un pequeño cálculo (alrededor de un segundo); sustituye a un captcha.
+
+Si el envío falla (sin conexión, servidor inaccesible), el cuadro de diálogo indica el motivo. **Copiar texto** coloca el mensaje en el portapapeles, **Abrir correo** abre su programa de correo con un mensaje preparado para info@intersoft-networks.ch. El mismo formulario está en el sitio web: https://tangenta.ch/feedback.html. Lo que ocurre con su mensaje se explica en https://tangenta.ch/datenschutz.html#feedback.
+
 ![Ventana principal de TANGENTA con un cartel en edición](img/main-window.png)
 
 ## Cómo está organizada esta ayuda

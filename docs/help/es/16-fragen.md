@@ -198,4 +198,4 @@ Sí. **Archivo > Abrir …** lee los archivos CDR y CMX como curvas y texto edit
 ## Más ayuda
 
 - Vídeos tutoriales: https://tangenta.ch/tutorials.html
-- Informar de errores y hacer sugerencias: https://github.com/roli8200/tangenta/issues
+- Informar de errores y hacer sugerencias: **Ayuda > Enviar opinión …** (véase [Enviar opinión](00-index.md#dlg-feedback)), https://tangenta.ch/feedback.html o https://github.com/roli8200/tangenta/issues

@@ -172,7 +172,7 @@ Adobe, Illustrator et InDesign sont des marques d’Adobe Inc. TANGENTA n’a au
 | [Barre contextuelle](#simple-context) | en dessous | couleur, police, taille et plus pour ce qui est sélectionné ; en plus le [menu contextuel](#simple-contextmenu) court avec le bouton droit de la souris |
 | [Barre latérale](#simple-sidebar) | à gauche | modèles, marque, mises en page, éléments, texte, photos, recherche d'images, IA et calques |
 | Zone de dessin | au centre | la page |
-| [Bande des pages](#simple-pages) | en bas | toutes les pages en miniatures, nouvelles pages, zoom |
+| [Bande des pages](#simple-pages) | à droite (ou en bas) | toutes les pages en miniatures, nouvelles pages, zoom |
 | Barre d'état | tout en bas | position de la souris, informations sur la sélection, messages |
 
 ### Menus et raccourcis clavier {#simple-menus}
@@ -183,7 +183,7 @@ En « Simple », les menus n'affichent que les commandes les plus importantes :
 |---|---|
 | **Fichier** | Nouveau, Nouveau à partir d'un modèle, Ouvrir, Fichiers récents, Enregistrer, Enregistrer sous, Enregistrer comme modèle, **Redimensionner …**, **Télécharger …**, **Vérifier avant l’impression …**, Partager en PDF, Exporter, Imprimer, Quitter |
 | **Édition** | Annuler, Rétablir, Couper, Copier, Coller, Dupliquer, Supprimer, Tout sélectionner, **Lien …** (`Ctrl+H`), **Texte de remplacement …** |
-| **Affichage** | Zoom avant, Zoom arrière, Zoom sur la page, Vue livre, **Afficher la marge de sécurité**, Repères, **Colonnes et marges …**, Langue |
+| **Affichage** | Zoom avant, Zoom arrière, Zoom sur la page, Vue livre, **Pages à droite** ou **Pages en bas**, **Afficher la marge de sécurité**, Repères, **Colonnes et marges …**, Langue |
 | **Disposition** | vers l'avant et vers l'arrière, Grouper, Dissocier |
 | **Fenêtre** | Perspective |
 | **Aide** | comme dans « Avancé » (tout en haut, la **Recherche de commandes …**), plus **Afficher à nouveau les conseils** |
@@ -209,7 +209,8 @@ La page d'accueil vous aide à démarrer : elle demande « Que souhaitez-vous cr
 | Calendrier A3 paysage | 420 × 297 mm |
 | Publication Instagram | 1080 × 1350 px |
 | Présentation 16:9 | 1920 × 1080 px |
-| Taille personnalisée … | ouvre la boîte de dialogue [Créer un nouveau document](01-erste-schritte.md#dlg-new-document) |
+
+**Page vide :** La rangée plus discrète en dessous crée un document vide dans un format de papier : **A3**, **A4**, **A5** et **A6** ; si Windows est réglé sur les États-Unis ou le Canada, aussi **Letter** et **Legal**. Le commutateur **Portrait | Paysage** fait pivoter l’aperçu des vignettes et la nouvelle page (A4 paysage = 297 × 210 mm) ; TANGENTA mémorise votre choix. **Taille personnalisée …** à la fin de la rangée ouvre la boîte de dialogue [Créer un nouveau document](01-erste-schritte.md#dlg-new-document). La recherche trouve aussi ces formats (« A4 », « vide »).
 
 **À gauche** se trouvent **Nouveau document …**, **Nouveau à partir d’un modèle …** et **Ouvrir …**, en dessous les fichiers ouverts récemment et l'aide (**Premiers pas**, **Vidéos tutoriels**). Vous pouvez aussi simplement faire glisser des fichiers sur la page d'accueil.
 
@@ -315,23 +316,23 @@ Chaque groupe affiche les mises en page les plus importantes ; **Tout afficher �
 
 ### Collage photo et grille {#simple-layouts-photos}
 
-Un à seize emplacements de photo : une grande photo, deux côte à côte ou superposées, une grande à gauche ou à droite avec deux à côté, trois colonnes, une grande photo avec une bande ou de petites photos autour, une mosaïque, des grilles de quatre à seize cases et trois Polaroid inclinés. Beaucoup existent aussi en pleine page. L'espacement entre les emplacements est partout le même.
+De un à seize champs photo : une grande photo, deux côte à côte ou l’une au-dessus de l’autre, une grande à gauche ou à droite avec deux à côté, trois colonnes, une grande photo avec une bande ou de petites photos autour, une mosaïque, un moulinet de cinq champs, un escalier de trois photos, deux portraits décalés, trois photos rondes, des grilles de quatre à seize champs et trois ou quatre Polaroids inclinés. Beaucoup existent aussi sans marge. L’espacement entre les champs est partout le même.
 
 ### Photo et texte {#simple-layouts-phototext}
 
-Une photo avec titre et texte : photo en haut et texte en dessous, photo à gauche et texte à droite, photo pleine page avec un encadré de titre, photo avec légende, deux photos avec titre, trois photos avec chacune un texte, une photo ronde avec texte et une page de magazine avec deux colonnes de texte.
+Une photo avec un titre et du texte : photo en haut et texte en dessous, photo à gauche et texte à droite, photo pleine page avec un cadre de titre, photo avec légende, deux photos avec un titre, trois photos avec chacune un texte, une photo ronde avec du texte, une page de magazine à deux colonnes de texte, une grille suisse avec colonne latérale, un portrait avec photo ronde, un Polaroid avec du texte, une photo de galerie avec beaucoup de blanc, une bande de photos, un cadre de titre décalé sur la photo et du texte entre deux photos.
 
 ### Texte {#simple-layouts-text}
 
-Pages contenant uniquement du texte : titre et sous-titre, titre et texte, titre avec deux ou trois colonnes, une citation, une liste et un programme avec horaires (tabulation entre l'heure et le point du programme).
+Pages contenant uniquement du texte : titre et sous-titre, titre et texte, titre avec deux ou trois colonnes, une citation, une liste et un programme avec horaires (tabulation entre l'heure et le point du programme). S’y ajoutent des pages asymétriques avec colonne latérale, de grands caractères, des questions et réponses, trois étapes numérotées, deux articles l’un au-dessus de l’autre, deux listes comparées et un titre en bas avec beaucoup de blanc.
 
 ### Avec aplat de couleur {#simple-layouts-color}
 
-Mises en page avec un aplat dans la couleur principale du document (avec un paquet CI, sa couleur de marque) : bandeau de couleur en haut, photo avec bandeau de couleur en bas, moitié photo et moitié couleur, aplat de couleur à gauche, une carte d'invitation sur un fond légèrement teinté, une photo sur un aplat de couleur et une citation entre deux photos. Les textes sur l'aplat sont clairs. Vous modifiez la couleur comme pour tout objet dans la [barre contextuelle](#simple-context).
+Des mises en page avec une surface dans la couleur principale du document (avec un pack CI, sa couleur de marque) : bandeau de couleur en haut, photo avec un bandeau de couleur en bas, moitié photo et moitié couleur, aplat à gauche, une carte d’invitation sur un fond légèrement teinté, une photo sur un aplat, une citation entre deux photos, une photo sur un aplat décalé, une fine bande de couleur, un cadre de titre au milieu de la photo, un cadre coloré, un coin de couleur, un damier de photos et d’aplats, trois cartes de couleur, une étiquette de couleur et un bandeau de couleur en travers de la photo. Les textes sur l’aplat sont clairs. Vous changez la couleur comme pour tout objet dans la [barre contextuelle](#simple-context).
 
 ### Mises en page par occasion {#simple-layouts-occasions}
 
-D'autres catégories préparent une page pour un usage précis : **Flyer**, **Affiche**, **Invitation**, **Carte de vœux**, **Carte de visite**, **Lettre**, **Facture et devis**, **Menu**, **Réseaux sociaux** et **Présentation**. Ce sont des dispositions d'espaces réservés, pas des modèles finis : emplacements de photo, textes d'exemple, lignes et aplats de couleur dans la zone de composition, avec une marge par rapport au bord.
+D'autres catégories préparent une page pour un usage précis : **Flyer**, **Affiche**, **Invitation**, **Carte de vœux**, **Carte de visite**, **Lettre**, **Facture et devis**, **Menu**, **Réseaux sociaux** et **Présentation**. Ce sont des dispositions d'espaces réservés, pas des modèles finis : emplacements de photo, textes d'exemple, lignes et aplats de couleur dans la zone de composition, avec une marge par rapport au bord. Chaque catégorie propose 13 à 21 dispositions différentes, par exemple grille suisse, titre de magazine, pages divisées, cadres de couleur, Polaroids et photos rondes, listes de prix, programmes avec horaires, bon, facture au temps passé, rappel de paiement, bon de livraison, menu de fête, diapositives d’équipe et de calendrier.
 
 - Chaque mise en page est prévue pour certains formats, par exemple « Carte de visite 85 × 55 mm » ou « Diapositive 16:9 ou 4:3 » ; l'info-bulle de la vignette les indique. Les mises en page adaptées à l'orientation de votre page (portrait, paysage, carré) figurent en tête de chaque catégorie. Sur d'autres formats, elles s'adaptent quand même.
 - **Lettre** et **Facture et devis** placent l'adresse selon la norme suisse (SN 010130) à droite dans la fenêtre de l'enveloppe C5/C6 : à 118 mm du bord gauche et à 50 mm du bord supérieur. **Facture avec QR-facture** ajoute en bas la section paiement avec le récépissé (210 × 105 mm), avec le bénéficiaire, la monnaie et la langue indiqués sous **Outils › Options › Global › QR-facture** ; les autres champs s'arrêtent au-dessus. Sur une page plus petite qu'un A4 portrait, la section paiement est absente.
@@ -1014,18 +1015,30 @@ Choisissez un style (**Crayon**, **Fusain**, **Encre**, **Aquarelle**, **Impress
 
 ## Pages : la bande des pages {#simple-pages}
 
-La bande des pages, en bas, affiche toutes les pages en miniatures. La page actuelle est mise en évidence.
+La bande des pages à droite de la page montre toutes les pages en petites vignettes les unes sous les autres. La page actuelle est mise en évidence.
 
 | Élément | Effet |
 |---|---|
 | clic sur une miniature | passe à cette page |
+| Double-clic sur une vignette | passe à cette page et l’ajuste à la fenêtre |
+| Touches fléchées | vers la page suivante ou précédente |
 | glisser une miniature | réorganise les pages (une étape d'annulation) |
-| clic droit | **Dupliquer** ou **Supprimer** la page |
+| Clic droit sur une vignette | **Dupliquer** ou **Supprimer** la page, ainsi que **Pages à droite** et **Pages en bas** |
+| Clic droit à côté | **Pages à droite** et **Pages en bas** |
 | **+** | insère après la page actuelle une page de même taille |
 | **Affichage en grille** | affiche toutes les pages côte à côte (affichage multipage) ; vous pouvez aussi les y modifier |
 | Zoom | **Zoom sur la page** ou un niveau fixe de 25 % à 400 % |
 
-Dans une fenêtre peu haute (par exemple sur un petit ordinateur portable), la bande devient plus étroite : les miniatures rapetissent et portent elles-mêmes leur numéro. La page garde ainsi plus de place.
+### À droite ou en bas {#simple-pages-placement}
+
+Les écrans larges (16:9) manquent de hauteur, et les formats portrait comme les flyers, affiches et lettres dépendent de la hauteur. C’est pourquoi la bande est d’emblée à droite : la page devient plus grande. Si vous travaillez surtout en paysage, vous la préférerez peut-être sous la page.
+
+- **Affichage › Pages en bas** : la bande est horizontale sous la page, les vignettes côte à côte.
+- **Affichage › Pages à droite** : de nouveau verticale à droite.
+
+Les deux mêmes commandes figurent dans le menu contextuel de la bande. TANGENTA mémorise votre choix pour le prochain démarrage. Si vous ouvrez via **Plus …** un panneau ancré comme **Propriétés de l’objet**, il se place à gauche de la bande ; la bande garde sa largeur.
+
+Dans une petite fenêtre, la bande devient plus compacte : les vignettes rétrécissent et portent elles-mêmes leur numéro. À droite, cela se produit dans une fenêtre étroite (moins de 1400 pixels de large), en bas dans une fenêtre basse (moins de 900 pixels de haut). Il reste ainsi plus de place pour la page.
 
 ## Redimensionner {#simple-resize}
 

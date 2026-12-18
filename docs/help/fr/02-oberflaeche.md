@@ -38,7 +38,7 @@ Pour choisir les barres visibles, utilisez **Outils > Options > Espace de travai
 | Tableau | insérer, sélectionner, supprimer et distribuer des tableaux, fusionner les cellules |
 | Outils | Options, Assistant IA, Scripts |
 | Fenêtre | organiser et changer de fenêtre de document, Menus fixes, Perspective |
-| Aide | Sommaire de l’aide, TANGENTA sur le Web, Rechercher une nouvelle version, À propos de TANGENTA |
+| Aide | Sommaire de l’aide, TANGENTA sur le Web, Rechercher une nouvelle version, Envoyer un avis, À propos de TANGENTA |
 
 La plupart des commandes de menu affichent une icône et, le cas échéant, le raccourci clavier. Lorsque vous cliquez avec le bouton droit sur des objets, TANGENTA affiche un menu contextuel : Grouper, Convertir en courbes, Séparer, Annuler, Couper, Copier, Supprimer, Verrouiller l'objet et Ordre.
 

@@ -2846,6 +2846,10 @@
         <translation>Importazione EPS e PostScript</translation>
     </message>
     <message>
+        <source>KI auf der Grafikkarte</source>
+        <translation>IA sulla scheda grafica</translation>
+    </message>
+    <message>
         <source>Die Lizenztexte liegen als LICENSE-*.txt im Programmordner.</source>
         <translation>I testi delle licenze si trovano nella cartella del programma come LICENSE-*.txt.</translation>
     </message>
@@ -9424,6 +9428,217 @@ Clic sinistro: rimuovi riempimento · Clic destro: rimuovi contorno</translation
     </message>
 </context>
 <context>
+    <name>vek::FeedbackDialog</name>
+    <message>
+        <source>Fehler</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <source>Wunsch</source>
+        <translation>Desiderio</translation>
+    </message>
+    <message>
+        <source>Lob</source>
+        <translation>Complimento</translation>
+    </message>
+    <message>
+        <source>Frage</source>
+        <translation>Domanda</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Build</source>
+        <translation>Build</translation>
+    </message>
+    <message>
+        <source>Betriebssystem</source>
+        <translation>Sistema operativo</translation>
+    </message>
+    <message>
+        <source>Sprache</source>
+        <translation>Lingua</translation>
+    </message>
+    <message>
+        <source>Perspektive</source>
+        <translation>Prospettiva</translation>
+    </message>
+    <message>
+        <source>Programm</source>
+        <translation>Programma</translation>
+    </message>
+    <message>
+        <source>E-Mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>(Gekürzt; der ganze Text liegt in der Zwischenablage.)</source>
+        <translation>(Abbreviato; il testo completo è negli appunti.)</translation>
+    </message>
+    <message>
+        <source>Vielen Dank! Ihr Feedback ist angekommen.</source>
+        <translation>Grazie! Il Suo feedback è arrivato.</translation>
+    </message>
+    <message>
+        <source>Keine Verbindung zu tangenta.ch. Prüfen Sie die Internetverbindung, oder senden Sie den Text per E-Mail.</source>
+        <translation>Nessuna connessione a tangenta.ch. Controllare la connessione a Internet oppure inviare il testo per e-mail.</translation>
+    </message>
+    <message>
+        <source>Von Ihrem Anschluss kamen in der letzten Stunde schon mehrere Nachrichten. Bitte später noch einmal versuchen oder per E-Mail senden.</source>
+        <translation>Dalla Sua connessione sono già arrivati diversi messaggi nell’ultima ora. Riprovare più tardi o inviare per e-mail.</translation>
+    </message>
+    <message>
+        <source>Der Server hat die E-Mail-Adresse nicht angenommen. Bitte prüfen Sie sie.</source>
+        <translation>Il server non ha accettato l’indirizzo e-mail. Controllarlo.</translation>
+    </message>
+    <message>
+        <source>Bitte höchstens zwei Links in die Nachricht schreiben.</source>
+        <translation>Inserire al massimo due link nel messaggio.</translation>
+    </message>
+    <message>
+        <source>Die Nachricht ist leer oder länger als %1 Zeichen.</source>
+        <translation>Il messaggio è vuoto o più lungo di %1 caratteri.</translation>
+    </message>
+    <message>
+        <source>Die Sicherheitsprüfung ist fehlgeschlagen. Bitte noch einmal senden.</source>
+        <translation>Il controllo di sicurezza non è riuscito. Inviare di nuovo.</translation>
+    </message>
+    <message>
+        <source>Der Feedback-Dienst ist im Moment nicht verfügbar. Bitte senden Sie den Text per E-Mail.</source>
+        <translation>Il servizio di feedback al momento non è disponibile. Inviare il testo per e-mail.</translation>
+    </message>
+    <message>
+        <source>Der Server hat die Nachricht nicht angenommen (%1). Bitte senden Sie den Text per E-Mail.</source>
+        <translation>Il server non ha accettato il messaggio (%1). Inviare il testo per e-mail.</translation>
+    </message>
+    <message>
+        <source>Verbindung zu tangenta.ch …</source>
+        <translation>Connessione a tangenta.ch …</translation>
+    </message>
+    <message>
+        <source>Sicherheitsprüfung …</source>
+        <translation>Controllo di sicurezza …</translation>
+    </message>
+    <message>
+        <source>Wird gesendet …</source>
+        <translation>Invio in corso …</translation>
+    </message>
+    <message>
+        <source>Feedback senden</source>
+        <translation>Invia feedback</translation>
+    </message>
+    <message>
+        <source>Was klappt nicht, was fehlt, was gefällt Ihnen? Jede Nachricht wird gelesen.</source>
+        <translation>Cosa non funziona, cosa manca, cosa Le piace? Ogni messaggio viene letto.</translation>
+    </message>
+    <message>
+        <source>Art</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Nachricht</source>
+        <translation>Messaggio</translation>
+    </message>
+    <message>
+        <source>name@beispiel.ch</source>
+        <translation>nome@esempio.it</translation>
+    </message>
+    <message>
+        <source>E-Mail (freiwillig, für eine Antwort)</source>
+        <translation>E-mail (facoltativa, per una risposta)</translation>
+    </message>
+    <message>
+        <source>Bitte eine gültige E-Mail-Adresse eingeben oder das Feld leer lassen.</source>
+        <translation>Inserire un indirizzo e-mail valido o lasciare il campo vuoto.</translation>
+    </message>
+    <message>
+        <source>Version, Build und Windows-Version mitsenden</source>
+        <translation>Includi versione, build e versione di Windows</translation>
+    </message>
+    <message>
+        <source>Version, Build und Betriebssystem mitsenden</source>
+        <translation>Includi versione, build e sistema operativo</translation>
+    </message>
+    <message>
+        <source>Was gesendet wird</source>
+        <translation>Cosa viene inviato</translation>
+    </message>
+    <message>
+        <source>Text kopieren</source>
+        <translation>Copia testo</translation>
+    </message>
+    <message>
+        <source>E-Mail öffnen</source>
+        <translation>Apri e-mail</translation>
+    </message>
+    <message>
+        <source>Öffnet Ihr Mailprogramm mit einer Nachricht an %1</source>
+        <translation>Apre il programma di posta con un messaggio per %1</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Senden</source>
+        <translation>Invia</translation>
+    </message>
+    <message>
+        <source>Vielen Dank!</source>
+        <translation>Grazie!</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Die Nachricht geht nur an das TANGENTA-Team und wird nach 12 Monaten gelöscht. %1</source>
+        <translation>Il messaggio arriva solo al team TANGENTA e viene eliminato dopo 12 mesi. %1</translation>
+    </message>
+    <message>
+        <source>Datenschutz</source>
+        <translation>Privacy</translation>
+    </message>
+    <message>
+        <source>Text kopiert. Sie können ihn in eine E-Mail an %1 einfügen.</source>
+        <translation>Testo copiato. Può incollarlo in un’e-mail a %1.</translation>
+    </message>
+    <message>
+        <source>Was haben Sie getan, was ist passiert und was hätten Sie erwartet?</source>
+        <translation>Cosa ha fatto, cosa è successo e cosa si aspettava?</translation>
+    </message>
+    <message>
+        <source>Welche Funktion fehlt Ihnen, und wofür würden Sie sie brauchen?</source>
+        <translation>Quale funzione Le manca e a cosa Le servirebbe?</translation>
+    </message>
+    <message>
+        <source>Was gefällt Ihnen an TANGENTA?</source>
+        <translation>Cosa Le piace di TANGENTA?</translation>
+    </message>
+    <message>
+        <source>Ihre Frage zu TANGENTA</source>
+        <translation>La Sua domanda su TANGENTA</translation>
+    </message>
+    <message>
+        <source>Ihr Feedback ist angekommen.</source>
+        <translation>Il Suo feedback è arrivato.</translation>
+    </message>
+    <message>
+        <source>Ihr Feedback ist angekommen. Eine Antwort kommt an %1.</source>
+        <translation>Il Suo feedback è arrivato. La risposta verrà inviata a %1.</translation>
+    </message>
+    <message>
+        <source>Erneut senden</source>
+        <translation>Invia di nuovo</translation>
+    </message>
+    <message>
+        <source>Senden abgebrochen.</source>
+        <translation>Invio annullato.</translation>
+    </message>
+</context>
+<context>
     <name>vek::FontBox</name>
     <message>
         <source>Schriftliste</source>
@@ -14754,6 +14969,10 @@ Le modifiche sono ancora presenti: salvare di nuovo o conservarle con «Salva co
     <message>
         <source>Ein Bild nach Ihrer Beschreibung von einer KI malen lassen, im Seitenverhältnis von Rahmen, Bild oder Seite</source>
         <translation>Fai dipingere a un’IA un’immagine secondo la tua descrizione, nelle proporzioni di cornice, immagine o pagina</translation>
+    </message>
+    <message>
+        <source>&amp;Feedback senden …</source>
+        <translation>Invia &amp;feedback …</translation>
     </message>
     <message>
         <source>Buchansicht (Buch, Broschüre)</source>
@@ -25520,6 +25739,22 @@ Modificare la scelta rapida: a destra in &apos;Scelte rapide da tastiera&apos;</
         <translation>Aggiungi pagina</translation>
     </message>
     <message>
+        <source>Seiten rechts</source>
+        <translation>Pagine a destra</translation>
+    </message>
+    <message>
+        <source>Seitenstreifen senkrecht rechts: mehr Höhe für die Seite (Hochformate, Breitbildschirme)</source>
+        <translation>Striscia delle pagine verticale a destra: più altezza per la pagina (formati verticali, schermi panoramici)</translation>
+    </message>
+    <message>
+        <source>Seiten unten</source>
+        <translation>Pagine in basso</translation>
+    </message>
+    <message>
+        <source>Seitenstreifen waagrecht unter der Seite: mehr Breite für die Seite (Querformate)</source>
+        <translation>Striscia delle pagine orizzontale sotto la pagina: più larghezza per la pagina (formati orizzontali)</translation>
+    </message>
+    <message>
         <source>Rasteransicht</source>
         <translation>Vista griglia</translation>
     </message>
@@ -28988,6 +29223,2288 @@ Un clic imposta lo sfondo della pagina</translation>
     <message>
         <source>Viertelkreise</source>
         <translation>Quarti di cerchio</translation>
+    </message>
+    <message>
+        <source>Drei runde Fotos</source>
+        <translation>Tre foto rotonde</translation>
+    </message>
+    <message>
+        <source>Vier Polaroids verstreut</source>
+        <translation>Quattro Polaroid sparsi</translation>
+    </message>
+    <message>
+        <source>Treppe aus drei Fotos</source>
+        <translation>Scala di tre foto</translation>
+    </message>
+    <message>
+        <source>Windrad aus fünf Fotos</source>
+        <translation>Girandola di cinque foto</translation>
+    </message>
+    <message>
+        <source>Zwei versetzt</source>
+        <translation>Due sfalsate</translation>
+    </message>
+    <message>
+        <source>Foto rechts, Text unten links</source>
+        <translation>Foto a destra, testo in basso a sinistra</translation>
+    </message>
+    <message>
+        <source>Schweizer Raster</source>
+        <translation>Griglia svizzera</translation>
+    </message>
+    <message>
+        <source>Polaroid und Text</source>
+        <translation>Polaroid e testo</translation>
+    </message>
+    <message>
+        <source>Porträt mit Text</source>
+        <translation>Ritratto con testo</translation>
+    </message>
+    <message>
+        <source>Foto mit versetztem Titelkasten</source>
+        <translation>Foto con riquadro del titolo sfalsato</translation>
+    </message>
+    <message>
+        <source>Text zwischen zwei Fotos</source>
+        <translation>Testo tra due foto</translation>
+    </message>
+    <message>
+        <source>Foto mit Randspalte</source>
+        <translation>Foto con colonna laterale</translation>
+    </message>
+    <message>
+        <source>Drei Fotos und Textfeld</source>
+        <translation>Tre foto e riquadro di testo</translation>
+    </message>
+    <message>
+        <source>Galeriefoto mit Titel</source>
+        <translation>Foto da galleria con titolo</translation>
+    </message>
+    <message>
+        <source>Fotostreifen links, Text rechts</source>
+        <translation>Striscia di foto a sinistra, testo a destra</translation>
+    </message>
+    <message>
+        <source>Titel und Text asymmetrisch</source>
+        <translation>Titolo e testo asimmetrici</translation>
+    </message>
+    <message>
+        <source>Grosse Schrift</source>
+        <translation>Carattere grande</translation>
+    </message>
+    <message>
+        <source>Zentriert zwischen Linien</source>
+        <translation>Centrato tra due linee</translation>
+    </message>
+    <message>
+        <source>Zitat mit Text</source>
+        <translation>Citazione con testo</translation>
+    </message>
+    <message>
+        <source>Fragen und Antworten</source>
+        <translation>Domande e risposte</translation>
+    </message>
+    <message>
+        <source>Häufige Fragen</source>
+        <translation>Domande frequenti</translation>
+    </message>
+    <message>
+        <source>Wie melde ich mich an?</source>
+        <translation>Come mi iscrivo?</translation>
+    </message>
+    <message>
+        <source>Was kostet die Teilnahme?</source>
+        <translation>Quanto costa partecipare?</translation>
+    </message>
+    <message>
+        <source>Kann ich mich wieder abmelden?</source>
+        <translation>Posso annullare l’iscrizione?</translation>
+    </message>
+    <message>
+        <source>Drei Schritte in Spalten</source>
+        <translation>Tre passaggi in colonne</translation>
+    </message>
+    <message>
+        <source>In drei Schritten</source>
+        <translation>In tre passaggi</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>Drucken</source>
+        <translation>Stampa</translation>
+    </message>
+    <message>
+        <source>Text mit Randspalte</source>
+        <translation>Testo con colonna laterale</translation>
+    </message>
+    <message>
+        <source>Auf einen Blick
+Dauer: 2 Stunden
+Ort: Saal 1
+Kosten: CHF 20</source>
+        <translation>In breve
+Durata: 2 ore
+Luogo: sala 1
+Costo: 20 euro</translation>
+    </message>
+    <message>
+        <source>Zwei Artikel</source>
+        <translation>Due articoli</translation>
+    </message>
+    <message>
+        <source>Titel unten, viel Weissraum</source>
+        <translation>Titolo in basso, molto spazio bianco</translation>
+    </message>
+    <message>
+        <source>Ausgabe 01 · Frühling</source>
+        <translation>Numero 01 · Primavera</translation>
+    </message>
+    <message>
+        <source>Zwei Listen im Vergleich</source>
+        <translation>Due elenchi a confronto</translation>
+    </message>
+    <message>
+        <source>Vorteile</source>
+        <translation>Vantaggi</translation>
+    </message>
+    <message>
+        <source>Schnell eingerichtet
+Günstig im Betrieb
+Einfach zu bedienen</source>
+        <translation>Veloce da configurare
+Economico nell’uso
+Semplice da usare</translation>
+    </message>
+    <message>
+        <source>Zu beachten</source>
+        <translation>Da tenere presente</translation>
+    </message>
+    <message>
+        <source>Einmalige Schulung nötig
+Daten zuerst übertragen
+Lizenz pro Gerät</source>
+        <translation>Formazione una tantum necessaria
+Prima trasferire i dati
+Licenza per dispositivo</translation>
+    </message>
+    <message>
+        <source>Foto auf versetzter Farbfläche</source>
+        <translation>Foto su campo di colore sfalsato</translation>
+    </message>
+    <message>
+        <source>Schmaler Farbstreifen links</source>
+        <translation>Stretta striscia di colore a sinistra</translation>
+    </message>
+    <message>
+        <source>Foto mit Titelkasten in der Mitte</source>
+        <translation>Foto con riquadro del titolo al centro</translation>
+    </message>
+    <message>
+        <source>Rundes Foto auf der Farbkante</source>
+        <translation>Foto rotonda sul bordo del colore</translation>
+    </message>
+    <message>
+        <source>Foto und drei Farbkarten</source>
+        <translation>Foto e tre schede colorate</translation>
+    </message>
+    <message>
+        <source>Farbiger Rahmen</source>
+        <translation>Cornice colorata</translation>
+    </message>
+    <message>
+        <source>Farbecke oben rechts</source>
+        <translation>Angolo colorato in alto a destra</translation>
+    </message>
+    <message>
+        <source>Schachbrett aus Foto und Farbe</source>
+        <translation>Scacchiera di foto e colore</translation>
+    </message>
+    <message>
+        <source>Foto mit Farbetikett</source>
+        <translation>Foto con etichetta colorata</translation>
+    </message>
+    <message>
+        <source>Farbband quer über dem Foto</source>
+        <translation>Fascia di colore sopra la foto</translation>
+    </message>
+    <message>
+        <source>Foto links, Kurs rechts</source>
+        <translation>Foto a sinistra, corso a destra</translation>
+    </message>
+    <message>
+        <source>Neu im Programm</source>
+        <translation>Novità in programma</translation>
+    </message>
+    <message>
+        <source>Yoga am Morgen</source>
+        <translation>Yoga al mattino</translation>
+    </message>
+    <message>
+        <source>Für Anfänger und Geübte
+Kleine Gruppen
+Matten vor Ort</source>
+        <translation>Per principianti ed esperti
+Piccoli gruppi
+Tappetini in sede</translation>
+    </message>
+    <message>
+        <source>Schweizer Raster mit Foto</source>
+        <translation>Griglia svizzera con foto</translation>
+    </message>
+    <message>
+        <source>Ausstellung und Gespräche</source>
+        <translation>Mostra e incontri</translation>
+    </message>
+    <message>
+        <source>Stadt im Wandel</source>
+        <translation>Una città in trasformazione</translation>
+    </message>
+    <message>
+        <source>Bis 30. April
+Dienstag bis Sonntag
+10 bis 18 Uhr</source>
+        <translation>Fino al 30 aprile
+Da martedì a domenica
+Dalle 10 alle 18</translation>
+    </message>
+    <message>
+        <source>Kornhaus · Strasse und Nr. · PLZ Ort · www.beispiel.ch</source>
+        <translation>Granaio · Via e numero · CAP Località · www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Konzert dunkel mit Programm</source>
+        <translation>Concerto scuro con programma</translation>
+    </message>
+    <message>
+        <source>Freitag, 2. Juli · Kulturkeller</source>
+        <translation>Venerdì 2 luglio · Cantina della cultura</translation>
+    </message>
+    <message>
+        <source>Jazznacht</source>
+        <translation>Serata jazz</translation>
+    </message>
+    <message>
+        <source>Trio Bergwind</source>
+        <translation>Trio Vento di Monte</translation>
+    </message>
+    <message>
+        <source>Quartett Seeblick</source>
+        <translation>Quartetto Vista Lago</translation>
+    </message>
+    <message>
+        <source>DJ Nachtschicht</source>
+        <translation>DJ Turno di Notte</translation>
+    </message>
+    <message>
+        <source>Türöffnung 19 Uhr · Eintritt CHF 25
+Vorverkauf: www.beispiel.ch</source>
+        <translation>Apertura porte ore 19 · Ingresso 25 euro
+Prevendita: www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Preisliste mit Foto</source>
+        <translation>Listino prezzi con foto</translation>
+    </message>
+    <message>
+        <source>Unsere Preise</source>
+        <translation>I nostri prezzi</translation>
+    </message>
+    <message>
+        <source>Gültig ab 1. Januar</source>
+        <translation>Valido dal 1° gennaio</translation>
+    </message>
+    <message>
+        <source>Haarschnitt kurz	45.00	Waschen, Schneiden, Föhnen
+Haarschnitt lang	68.00	mit Pflege und Beratung
+Farbe	85.00	Ganzfarbe inklusive Pflege</source>
+        <translation>Taglio corto	45,00	Lavaggio, taglio, piega
+Taglio lungo	68,00	con trattamento e consulenza
+Colore	85,00	Colore completo con trattamento incluso</translation>
+    </message>
+    <message>
+        <source>Firmenname
+Strasse und Nr., PLZ Ort
+Telefon 000 000 00 00</source>
+        <translation>Nome dell’azienda
+Via e numero, CAP Località
+Telefono 000 000 0000</translation>
+    </message>
+    <message>
+        <source>Drei Vorteile mit runden Fotos</source>
+        <translation>Tre vantaggi con foto rotonde</translation>
+    </message>
+    <message>
+        <source>Darum zu uns</source>
+        <translation>Perché scegliere noi</translation>
+    </message>
+    <message>
+        <source>Persönlich, schnell und aus der Region</source>
+        <translation>Personale, veloce e del territorio</translation>
+    </message>
+    <message>
+        <source>Beratung</source>
+        <translation>Consulenza</translation>
+    </message>
+    <message>
+        <source>Mit Gutschein unten</source>
+        <translation>Con buono in basso</translation>
+    </message>
+    <message>
+        <source>20 % auf alles</source>
+        <translation>20% su tutto</translation>
+    </message>
+    <message>
+        <source>Gültig bis 30. September</source>
+        <translation>Valido fino al 30 settembre</translation>
+    </message>
+    <message>
+        <source>Einlösbar in allen Filialen</source>
+        <translation>Utilizzabile in tutte le filiali</translation>
+    </message>
+    <message>
+        <source>Nr. 000123
+Ein Gutschein pro Einkauf</source>
+        <translation>N. 000123
+Un buono per acquisto</translation>
+    </message>
+    <message>
+        <source>Grosses Datum und Programm</source>
+        <translation>Data grande e programma</translation>
+    </message>
+    <message>
+        <source>14.9.</source>
+        <translation>14/9</translation>
+    </message>
+    <message>
+        <source>Samstag
+Marktplatz, PLZ Ort</source>
+        <translation>Sabato
+Piazza del mercato, CAP Località</translation>
+    </message>
+    <message>
+        <source>10.00	Marktbeginn
+12.00	Mittagstisch
+14.00	Kinderprogramm
+17.00	Live-Musik</source>
+        <translation>10:00	Apertura del mercato
+12:00	Pranzo insieme
+14:00	Programma per bambini
+17:00	Musica dal vivo</translation>
+    </message>
+    <message>
+        <source>Eintritt frei
+bei jedem Wetter
+www.beispiel.ch</source>
+        <translation>Ingresso libero
+con qualsiasi tempo
+www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Kundenstimme mit Porträt</source>
+        <translation>Testimonianza con ritratto</translation>
+    </message>
+    <message>
+        <source>Seit 25 Jahren für Sie da</source>
+        <translation>Al Suo servizio da 25 anni</translation>
+    </message>
+    <message>
+        <source>Firmenname
+www.beispiel.ch</source>
+        <translation>Nome dell’azienda
+www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Wie ein Magazintitel</source>
+        <translation>Come una copertina di rivista</translation>
+    </message>
+    <message>
+        <source>Quartier</source>
+        <translation>Quartiere</translation>
+    </message>
+    <message>
+        <source>Das Fest im Quartier</source>
+        <translation>La festa di quartiere</translation>
+    </message>
+    <message>
+        <source>Vorher und nachher</source>
+        <translation>Prima e dopo</translation>
+    </message>
+    <message>
+        <source>Aus alt mach neu</source>
+        <translation>Da vecchio a nuovo</translation>
+    </message>
+    <message>
+        <source>Vorher</source>
+        <translation>Prima</translation>
+    </message>
+    <message>
+        <source>Nachher</source>
+        <translation>Dopo</translation>
+    </message>
+    <message>
+        <source>Firmenname · Telefon 000 000 00 00 · www.beispiel.ch</source>
+        <translation>Nome dell’azienda · Telefono 000 000 0000 · www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Objekt mit Eckdaten</source>
+        <translation>Immobile con dati principali</translation>
+    </message>
+    <message>
+        <source>Zu verkaufen</source>
+        <translation>In vendita</translation>
+    </message>
+    <message>
+        <source>Wohnen am See</source>
+        <translation>Vivere sul lago</translation>
+    </message>
+    <message>
+        <source>Eckdaten
+4½ Zimmer
+112 m² Wohnfläche
+Baujahr 2019
+Bezug nach Vereinbarung</source>
+        <translation>Dati principali
+4½ locali
+112 m² di superficie abitabile
+Anno di costruzione 2019
+Consegna da concordare</translation>
+    </message>
+    <message>
+        <source>Eckdaten</source>
+        <translation>Dati principali</translation>
+    </message>
+    <message>
+        <source>Vorname Name · Telefon 000 000 00 00 · www.beispiel.ch</source>
+        <translation>Nome Cognome · Telefono 000 000 0000 · www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Rabatt gross auf Farbe</source>
+        <translation>Grande sconto sul colore</translation>
+    </message>
+    <message>
+        <source>Nur diese Woche</source>
+        <translation>Solo questa settimana</translation>
+    </message>
+    <message>
+        <source>–30 %</source>
+        <translation>–30%</translation>
+    </message>
+    <message>
+        <source>auf das ganze Sortiment</source>
+        <translation>su tutto l’assortimento</translation>
+    </message>
+    <message>
+        <source>Firmenname · Strasse und Nr. · PLZ Ort</source>
+        <translation>Nome dell’azienda · Via e numero · CAP Località</translation>
+    </message>
+    <message>
+        <source>Mitglied werden</source>
+        <translation>Diventa socio</translation>
+    </message>
+    <message>
+        <source>Werden Sie Mitglied</source>
+        <translation>Diventi socio</translation>
+    </message>
+    <message>
+        <source>Gemeinsam mehr bewegen</source>
+        <translation>Insieme possiamo fare di più</translation>
+    </message>
+    <message>
+        <source>Vergünstigte Kurse
+Einladung zu allen Anlässen
+Vereinsheft viermal im Jahr
+Mitreden an der Versammlung</source>
+        <translation>Corsi a prezzo ridotto
+Invito a tutte le manifestazioni
+Giornalino del club quattro volte l’anno
+Diritto di voto in assemblea</translation>
+    </message>
+    <message>
+        <source>Jahresbeitrag nur CHF 50</source>
+        <translation>Quota annuale di soli 50 euro</translation>
+    </message>
+    <message>
+        <source>Anmeldung unter www.beispiel.ch</source>
+        <translation>Iscrizione su www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Verein Name · Strasse und Nr. · PLZ Ort</source>
+        <translation>Nome dell’associazione · Via e numero · CAP Località</translation>
+    </message>
+    <message>
+        <source>Polaroids und Ferienlager</source>
+        <translation>Polaroid e campo estivo</translation>
+    </message>
+    <message>
+        <source>Sommerlager</source>
+        <translation>Campo estivo</translation>
+    </message>
+    <message>
+        <source>Für Kinder von 8 bis 12 Jahren</source>
+        <translation>Per bambini dagli 8 ai 12 anni</translation>
+    </message>
+    <message>
+        <source>Anmeldung bis 30. April
+www.beispiel.ch</source>
+        <translation>Iscrizione entro il 30 aprile
+www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Kursprogramm mit Daten</source>
+        <translation>Programma dei corsi con date</translation>
+    </message>
+    <message>
+        <source>Kursprogramm Herbst</source>
+        <translation>Programma dei corsi autunnali</translation>
+    </message>
+    <message>
+        <source>Kochen mit Freunden</source>
+        <translation>Cucinare con gli amici</translation>
+    </message>
+    <message>
+        <source>Di 6.10.	Pasta von Hand
+Di 13.10.	Currys aus aller Welt
+Di 20.10.	Vegetarisch geniessen
+Di 27.10.	Desserts und Gebäck</source>
+        <translation>Mar 6/10	Pasta fatta a mano
+Mar 13/10	Curry da tutto il mondo
+Mar 20/10	Gustare in vegetariano
+Mar 27/10	Dolci e pasticceria</translation>
+    </message>
+    <message>
+        <source>Kursort
+Schulküche, Strasse und Nr.
+PLZ Ort</source>
+        <translation>Sede del corso
+Cucina della scuola, Via e numero
+CAP Località</translation>
+    </message>
+    <message>
+        <source>Kosten
+CHF 60 pro Abend
+www.beispiel.ch</source>
+        <translation>Costo
+60 euro a serata
+www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Schweizer Plakat</source>
+        <translation>Manifesto svizzero</translation>
+    </message>
+    <message>
+        <source>Konzertreihe</source>
+        <translation>Rassegna di concerti</translation>
+    </message>
+    <message>
+        <source>Klang und Raum</source>
+        <translation>Suono e spazio</translation>
+    </message>
+    <message>
+        <source>Samstag
+12. Juni
+19.30 Uhr</source>
+        <translation>Sabato
+12 giugno
+ore 19.30</translation>
+    </message>
+    <message>
+        <source>Ort
+Stadtsaal
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>Luogo
+Sala comunale
+Via e numero
+CAP Località</translation>
+    </message>
+    <message>
+        <source>Foto auf dunklem Grund</source>
+        <translation>Foto su sfondo scuro</translation>
+    </message>
+    <message>
+        <source>Premiere</source>
+        <translation>Prima</translation>
+    </message>
+    <message>
+        <source>Ein Film von Vorname Name</source>
+        <translation>Un film di Nome Cognome</translation>
+    </message>
+    <message>
+        <source>Ab 15. Oktober im Kino
+www.beispiel.ch</source>
+        <translation>Al cinema dal 15 ottobre
+www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Foto links, Titel auf Farbe</source>
+        <translation>Foto a sinistra, titolo sul colore</translation>
+    </message>
+    <message>
+        <source>Tanz im Park</source>
+        <translation>Danza nel parco</translation>
+    </message>
+    <message>
+        <source>Jeden Mittwoch im Juli</source>
+        <translation>Ogni mercoledì di luglio</translation>
+    </message>
+    <message>
+        <source>19 bis 22 Uhr
+Stadtpark, PLZ Ort
+bei jedem Wetter</source>
+        <translation>Dalle 19 alle 22
+Parco cittadino, CAP Località
+con qualsiasi tempo</translation>
+    </message>
+    <message>
+        <source>Rundes Foto auf Farbe</source>
+        <translation>Foto rotonda sul colore</translation>
+    </message>
+    <message>
+        <source>Kinderzirkus</source>
+        <translation>Circo dei bambini</translation>
+    </message>
+    <message>
+        <source>Vorhang auf für die Kleinen</source>
+        <translation>Sipario per i più piccoli</translation>
+    </message>
+    <message>
+        <source>Riesentitel, Foto unten</source>
+        <translation>Titolo gigante, foto in basso</translation>
+    </message>
+    <message>
+        <source>Open Air</source>
+        <translation>Open air</translation>
+    </message>
+    <message>
+        <source>Drei Tage Musik am See</source>
+        <translation>Tre giorni di musica sul lago</translation>
+    </message>
+    <message>
+        <source>2. bis 4. Juli
+Seeufer, PLZ Ort</source>
+        <translation>Dal 2 al 4 luglio
+Riva del lago, CAP Località</translation>
+    </message>
+    <message>
+        <source>Fotoraster mit Farbfeld</source>
+        <translation>Griglia di foto con campo di colore</translation>
+    </message>
+    <message>
+        <source>50 Jahre</source>
+        <translation>50 anni</translation>
+    </message>
+    <message>
+        <source>Musikschule am See</source>
+        <translation>Scuola di musica del lago</translation>
+    </message>
+    <message>
+        <source>Jubiläumskonzert im Stadtsaal</source>
+        <translation>Concerto per l’anniversario nella sala comunale</translation>
+    </message>
+    <message>
+        <source>Ausstellung mit Weissraum</source>
+        <translation>Mostra con spazio bianco</translation>
+    </message>
+    <message>
+        <source>Licht und Schatten</source>
+        <translation>Luce e ombra</translation>
+    </message>
+    <message>
+        <source>Fotografien von Vorname Name</source>
+        <translation>Fotografie di Nome Cognome</translation>
+    </message>
+    <message>
+        <source>Galerie am Markt
+1. bis 30. April</source>
+        <translation>Galleria del Mercato
+Dal 1° al 30 aprile</translation>
+    </message>
+    <message>
+        <source>Farbstreifen und Programm</source>
+        <translation>Striscia di colore e programma</translation>
+    </message>
+    <message>
+        <source>Sporttag</source>
+        <translation>Giornata dello sport</translation>
+    </message>
+    <message>
+        <source>Für die ganze Familie</source>
+        <translation>Per tutta la famiglia</translation>
+    </message>
+    <message>
+        <source>09.00	Start Lauf
+11.00	Velo-Parcours
+13.00	Stafette
+16.00	Rangverkündigung</source>
+        <translation>09:00	Partenza della corsa
+11:00	Percorso in bici
+13:00	Staffetta
+16:00	Premiazione</translation>
+    </message>
+    <message>
+        <source>Sonntag, 5. September
+Sportplatz, PLZ Ort
+Eintritt frei</source>
+        <translation>Domenica 5 settembre
+Campo sportivo, CAP Località
+Ingresso libero</translation>
+    </message>
+    <message>
+        <source>Zitat und Lesung</source>
+        <translation>Citazione e lettura</translation>
+    </message>
+    <message>
+        <source>Donnerstag, 18. März, 19 Uhr
+Stadtbibliothek, PLZ Ort</source>
+        <translation>Giovedì 18 marzo, ore 19
+Biblioteca civica, CAP Località</translation>
+    </message>
+    <message>
+        <source>Podium mit drei Köpfen</source>
+        <translation>Tavola rotonda con tre volti</translation>
+    </message>
+    <message>
+        <source>Podium</source>
+        <translation>Tavola rotonda</translation>
+    </message>
+    <message>
+        <source>Wie wohnen wir morgen?</source>
+        <translation>Come abiteremo domani?</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+Architektur</source>
+        <translation>Nome Cognome
+Architettura</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+Stadtplanung</source>
+        <translation>Nome Cognome
+Urbanistica</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+Soziologie</source>
+        <translation>Nome Cognome
+Sociologia</translation>
+    </message>
+    <message>
+        <source>Mittwoch, 22. September, 19 Uhr
+Aula, Strasse und Nr., PLZ Ort</source>
+        <translation>Mercoledì 22 settembre, ore 19
+Aula magna, Via e numero, CAP Località</translation>
+    </message>
+    <message>
+        <source>Drei Wörter untereinander</source>
+        <translation>Tre parole una sotto l’altra</translation>
+    </message>
+    <message>
+        <source>Hören</source>
+        <translation>Ascoltare</translation>
+    </message>
+    <message>
+        <source>Sehen</source>
+        <translation>Vedere</translation>
+    </message>
+    <message>
+        <source>Staunen</source>
+        <translation>Stupirsi</translation>
+    </message>
+    <message>
+        <source>Museumsnacht</source>
+        <translation>Notte dei musei</translation>
+    </message>
+    <message>
+        <source>Samstag, 18. März
+18 bis 2 Uhr
+Alle Museen der Stadt</source>
+        <translation>Sabato 18 marzo
+Dalle 18 alle 2
+Tutti i musei della città</translation>
+    </message>
+    <message>
+        <source>Information mit Liste</source>
+        <translation>Informazione con elenco</translation>
+    </message>
+    <message>
+        <source>Bauarbeiten im Quartier</source>
+        <translation>Lavori nel quartiere</translation>
+    </message>
+    <message>
+        <source>Vom 3. Mai bis 30. Juni</source>
+        <translation>Dal 3 maggio al 30 giugno</translation>
+    </message>
+    <message>
+        <source>Zufahrt über die Nebenstrasse
+Parkplätze beim Schulhaus
+Bus hält wie gewohnt</source>
+        <translation>Accesso dalla strada laterale
+Parcheggi presso la scuola
+L’autobus ferma come di consueto</translation>
+    </message>
+    <message>
+        <source>Fragen?
+Bauleitung, Telefon 000 000 00 00
+www.beispiel.ch</source>
+        <translation>Domande?
+Direzione lavori, telefono 000 000 0000
+www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Grosses Polaroid</source>
+        <translation>Polaroid grande</translation>
+    </message>
+    <message>
+        <source>Fotowettbewerb</source>
+        <translation>Concorso fotografico</translation>
+    </message>
+    <message>
+        <source>Zeigen Sie uns Ihre Stadt</source>
+        <translation>Ci mostri la Sua città</translation>
+    </message>
+    <message>
+        <source>Einsendeschluss 31. August · www.beispiel.ch</source>
+        <translation>Termine d’invio 31 agosto · www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Schrift im Farbrahmen</source>
+        <translation>Testo in una cornice colorata</translation>
+    </message>
+    <message>
+        <source>Freitag, 24. September</source>
+        <translation>Venerdì 24 settembre</translation>
+    </message>
+    <message>
+        <source>Lange Nacht der Bücher</source>
+        <translation>Lunga notte dei libri</translation>
+    </message>
+    <message>
+        <source>18 bis 24 Uhr
+Stadtbibliothek
+Strasse und Nr., PLZ Ort</source>
+        <translation>Dalle 18 a mezzanotte
+Biblioteca civica
+Via e numero, CAP Località</translation>
+    </message>
+    <message>
+        <source>Eintritt frei</source>
+        <translation>Ingresso libero</translation>
+    </message>
+    <message>
+        <source>Titelband oben, Foto gross</source>
+        <translation>Fascia del titolo in alto, foto grande</translation>
+    </message>
+    <message>
+        <source>Jeden ersten Samstag im Monat</source>
+        <translation>Ogni primo sabato del mese</translation>
+    </message>
+    <message>
+        <source>Schulhausplatz, PLZ Ort
+8 bis 14 Uhr</source>
+        <translation>Piazza della scuola, CAP Località
+Dalle 8 alle 14</translation>
+    </message>
+    <message>
+        <source>Standplatz reservieren:
+www.beispiel.ch</source>
+        <translation>Prenotare una postazione:
+www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Hochzeit mit Programm</source>
+        <translation>Matrimonio con programma</translation>
+    </message>
+    <message>
+        <source>Wir heiraten</source>
+        <translation>Ci sposiamo</translation>
+    </message>
+    <message>
+        <source>Anna und Luca</source>
+        <translation>Anna e Luca</translation>
+    </message>
+    <message>
+        <source>Samstag, 4. September
+Kirche St. Martin, PLZ Ort</source>
+        <translation>Sabato 4 settembre
+Chiesa di San Martino, CAP Località</translation>
+    </message>
+    <message>
+        <source>14.00	Trauung
+15.30	Apéro
+18.30	Abendessen
+21.00	Tanz</source>
+        <translation>14:00	Cerimonia
+15:30	Aperitivo
+18:30	Cena
+21:00	Ballo</translation>
+    </message>
+    <message>
+        <source>Kindergeburtstag mit Polaroids</source>
+        <translation>Compleanno bimbi con Polaroid</translation>
+    </message>
+    <message>
+        <source>Komm an meine Party!</source>
+        <translation>Vieni alla mia festa!</translation>
+    </message>
+    <message>
+        <source>Mia wird 7</source>
+        <translation>Mia compie 7 anni</translation>
+    </message>
+    <message>
+        <source>Mittwoch, 9. Juni
+14 bis 17 Uhr
+Strasse und Nr., PLZ Ort</source>
+        <translation>Mercoledì 9 giugno
+Dalle 14 alle 17
+Via e numero, CAP Località</translation>
+    </message>
+    <message>
+        <source>Bitte bis 1. Juni melden</source>
+        <translation>Si prega di rispondere entro il 1° giugno</translation>
+    </message>
+    <message>
+        <source>Vernissage mit Foto randlos</source>
+        <translation>Vernissage con foto a pieno formato</translation>
+    </message>
+    <message>
+        <source>Einladung zur Vernissage</source>
+        <translation>Invito al vernissage</translation>
+    </message>
+    <message>
+        <source>Farbe und Form</source>
+        <translation>Colore e forma</translation>
+    </message>
+    <message>
+        <source>Freitag, 3. März
+18.30 Uhr
+Galerie am Markt
+Strasse und Nr., PLZ Ort</source>
+        <translation>Venerdì 3 marzo
+ore 18.30
+Galleria del Mercato
+Via e numero, CAP Località</translation>
+    </message>
+    <message>
+        <source>Ausstellung bis 30. April
+Dienstag bis Sonntag</source>
+        <translation>Mostra fino al 30 aprile
+Da martedì a domenica</translation>
+    </message>
+    <message>
+        <source>Farbband links, quer</source>
+        <translation>Fascia di colore a sinistra, orizzontale</translation>
+    </message>
+    <message>
+        <source>Apéro</source>
+        <translation>Aperitivo</translation>
+    </message>
+    <message>
+        <source>Zum 25-Jahr-Jubiläum</source>
+        <translation>Per il 25° anniversario</translation>
+    </message>
+    <message>
+        <source>Dunkel quer mit Foto</source>
+        <translation>Orizzontale scuro con foto</translation>
+    </message>
+    <message>
+        <source>Jahresessen</source>
+        <translation>Cena annuale</translation>
+    </message>
+    <message>
+        <source>Rundes Foto zur Taufe</source>
+        <translation>Foto rotonda per il battesimo</translation>
+    </message>
+    <message>
+        <source>Wir feiern die Taufe von</source>
+        <translation>Festeggiamo il battesimo di</translation>
+    </message>
+    <message>
+        <source>Noah</source>
+        <translation>Noè</translation>
+    </message>
+    <message>
+        <source>Sonntag, 6. Juni, 10 Uhr
+Reformierte Kirche, PLZ Ort
+anschliessend Apéro</source>
+        <translation>Domenica 6 giugno, ore 10
+Chiesa riformata, CAP Località
+segue aperitivo</translation>
+    </message>
+    <message>
+        <source>4.9.</source>
+        <translation>4/9</translation>
+    </message>
+    <message>
+        <source>Anna und Luca heiraten</source>
+        <translation>Anna e Luca si sposano</translation>
+    </message>
+    <message>
+        <source>Foto ganzseitig mit hellem Kasten</source>
+        <translation>Foto a pagina intera con riquadro chiaro</translation>
+    </message>
+    <message>
+        <source>Gartenfest</source>
+        <translation>Festa in giardino</translation>
+    </message>
+    <message>
+        <source>Fachtagung mit Programm</source>
+        <translation>Convegno con programma</translation>
+    </message>
+    <message>
+        <source>Einladung zur Fachtagung</source>
+        <translation>Invito al convegno</translation>
+    </message>
+    <message>
+        <source>Digital und sicher</source>
+        <translation>Digitale e sicuro</translation>
+    </message>
+    <message>
+        <source>Donnerstag, 16. September
+Kongresshaus, PLZ Ort</source>
+        <translation>Giovedì 16 settembre
+Centro congressi, CAP Località</translation>
+    </message>
+    <message>
+        <source>09.00	Begrüssung
+09.30	Daten richtig schützen
+11.00	Praxisbeispiele
+13.30	Workshops
+16.00	Apéro</source>
+        <translation>09:00	Benvenuto
+09:30	Proteggere correttamente i dati
+11:00	Esempi pratici
+13:30	Workshop
+16:00	Aperitivo</translation>
+    </message>
+    <message>
+        <source>Anmeldung
+bis 31. August unter
+www.beispiel.ch
+Teilnahme kostenlos</source>
+        <translation>Iscrizione
+entro il 31 agosto su
+www.esempio.it
+Partecipazione gratuita</translation>
+    </message>
+    <message>
+        <source>Grillabend mit Farbe unten</source>
+        <translation>Serata grigliata con colore in basso</translation>
+    </message>
+    <message>
+        <source>Grillabend</source>
+        <translation>Serata grigliata</translation>
+    </message>
+    <message>
+        <source>Bring deine Liebsten mit</source>
+        <translation>Porta i tuoi cari</translation>
+    </message>
+    <message>
+        <source>Freitag, 2. Juli
+ab 18 Uhr</source>
+        <translation>Venerdì 2 luglio
+dalle 18</translation>
+    </message>
+    <message>
+        <source>Im Garten
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>In giardino
+Via e numero
+CAP Località</translation>
+    </message>
+    <message>
+        <source>Abschied mit Zitat</source>
+        <translation>Addio con citazione</translation>
+    </message>
+    <message>
+        <source>Wir sagen Danke und Adieu</source>
+        <translation>Diciamo grazie e arrivederci</translation>
+    </message>
+    <message>
+        <source>Abschiedsapéro</source>
+        <translation>Aperitivo di addio</translation>
+    </message>
+    <message>
+        <source>Freitag, 25. Juni, 17 Uhr
+Cafeteria, Strasse und Nr.</source>
+        <translation>Venerdì 25 giugno, ore 17
+Caffetteria, Via e numero</translation>
+    </message>
+    <message>
+        <source>Eröffnung quer, zwei Fotos</source>
+        <translation>Inaugurazione, orizzontale, due foto</translation>
+    </message>
+    <message>
+        <source>Herzlich willkommen</source>
+        <translation>Benvenuti</translation>
+    </message>
+    <message>
+        <source>Klassentreffen mit vier Fotos</source>
+        <translation>Rimpatriata di classe con quattro foto</translation>
+    </message>
+    <message>
+        <source>20 Jahre danach</source>
+        <translation>20 anni dopo</translation>
+    </message>
+    <message>
+        <source>Klassentreffen</source>
+        <translation>Rimpatriata di classe</translation>
+    </message>
+    <message>
+        <source>Samstag, 18. September, ab 17 Uhr
+Restaurant Linde, PLZ Ort</source>
+        <translation>Sabato 18 settembre, dalle 17
+Ristorante Tiglio, CAP Località</translation>
+    </message>
+    <message>
+        <source>Bitte bis 31. August melden</source>
+        <translation>Si prega di rispondere entro il 31 agosto</translation>
+    </message>
+    <message>
+        <source>Weihnachtsessen im Rahmen</source>
+        <translation>Cena di Natale in cornice</translation>
+    </message>
+    <message>
+        <source>Weihnachtsessen</source>
+        <translation>Cena di Natale</translation>
+    </message>
+    <message>
+        <source>Freitag, 17. Dezember
+ab 19 Uhr
+Restaurant Linde, PLZ Ort</source>
+        <translation>Venerdì 17 dicembre
+dalle 19
+Ristorante Tiglio, CAP Località</translation>
+    </message>
+    <message>
+        <source>Quer mit Programm rechts</source>
+        <translation>Orizzontale con programma a destra</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+Strasse und Nr., PLZ Ort</source>
+        <translation>Sabato 12 giugno
+Via e numero, CAP Località</translation>
+    </message>
+    <message>
+        <source>16.00	Apéro im Garten
+17.30	Führung
+19.00	Grill und Salate
+21.00	Live-Musik</source>
+        <translation>16:00	Aperitivo in giardino
+17:30	Visita guidata
+19:00	Griglia e insalate
+21:00	Musica dal vivo</translation>
+    </message>
+    <message>
+        <source>Foto ganzseitig mit Farbband oben</source>
+        <translation>Foto a pagina intera con fascia di colore in alto</translation>
+    </message>
+    <message>
+        <source>Alles Gute</source>
+        <translation>Tanti auguri</translation>
+    </message>
+    <message>
+        <source>Grosse Zahl auf Farbe</source>
+        <translation>Numero grande sul colore</translation>
+    </message>
+    <message>
+        <source>50</source>
+        <translation>50</translation>
+    </message>
+    <message>
+        <source>Auf viele weitere schöne Jahre!
+Vorname</source>
+        <translation>Per tanti altri bellissimi anni!
+Nome</translation>
+    </message>
+    <message>
+        <source>Quer: Foto links, Dank rechts</source>
+        <translation>Orizzontale: foto a sinistra, ringraziamento a destra</translation>
+    </message>
+    <message>
+        <source>für deine Hilfe</source>
+        <translation>per il tuo aiuto</translation>
+    </message>
+    <message>
+        <source>Herzlich,
+Vorname</source>
+        <translation>Cordiali saluti,
+Nome</translation>
+    </message>
+    <message>
+        <source>Zur Hochzeit mit Linie</source>
+        <translation>Per il matrimonio, con linea</translation>
+    </message>
+    <message>
+        <source>Zur Hochzeit</source>
+        <translation>Per il matrimonio</translation>
+    </message>
+    <message>
+        <source>Viel Glück zu zweit</source>
+        <translation>Tanta felicità in due</translation>
+    </message>
+    <message>
+        <source>Von Herzen, Vorname und Vorname</source>
+        <translation>Di cuore, Nome e Nome</translation>
+    </message>
+    <message>
+        <source>Zur Geburt mit rundem Foto</source>
+        <translation>Per la nascita, con foto rotonda</translation>
+    </message>
+    <message>
+        <source>kleines Wunder</source>
+        <translation>piccolo miracolo</translation>
+    </message>
+    <message>
+        <source>Alles Liebe zur Geburt</source>
+        <translation>Tanti auguri per la nascita</translation>
+    </message>
+    <message>
+        <source>Vier Fotos und Gruss</source>
+        <translation>Quattro foto e saluto</translation>
+    </message>
+    <message>
+        <source>Schöne Erinnerungen</source>
+        <translation>Bei ricordi</translation>
+    </message>
+    <message>
+        <source>und auf viele mehr</source>
+        <translation>e tanti altri ancora</translation>
+    </message>
+    <message>
+        <source>Quer: Schrift und rundes Foto</source>
+        <translation>Orizzontale: testo e foto rotonda</translation>
+    </message>
+    <message>
+        <source>Gute Besserung</source>
+        <translation>Buona guarigione</translation>
+    </message>
+    <message>
+        <source>und bald wieder auf den Beinen</source>
+        <translation>e presto di nuovo in piedi</translation>
+    </message>
+    <message>
+        <source>Festlich dunkel mit Foto</source>
+        <translation>Festivo scuro con foto</translation>
+    </message>
+    <message>
+        <source>Vorname und Familie</source>
+        <translation>Nome e famiglia</translation>
+    </message>
+    <message>
+        <source>Anteilnahme schlicht</source>
+        <translation>Condoglianze sobrie</translation>
+    </message>
+    <message>
+        <source>In stiller Anteilnahme</source>
+        <translation>Con silenziosa partecipazione</translation>
+    </message>
+    <message>
+        <source>Wir denken an dich
+und wünschen dir viel Kraft.</source>
+        <translation>Siamo con Lei
+e Le auguriamo tanta forza.</translation>
+    </message>
+    <message>
+        <source>Quer: Polaroid und Feriengruss</source>
+        <translation>Orizzontale: Polaroid e saluti dalle vacanze</translation>
+    </message>
+    <message>
+        <source>Ferienzeit</source>
+        <translation>È tempo di vacanze</translation>
+    </message>
+    <message>
+        <source>Liebe Grüsse vom See</source>
+        <translation>Cari saluti dal lago</translation>
+    </message>
+    <message>
+        <source>Bis bald,
+Vorname</source>
+        <translation>A presto,
+Nome</translation>
+    </message>
+    <message>
+        <source>Nur Name, viel Weissraum</source>
+        <translation>Solo il nome, molto spazio bianco</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00 · name@beispiel.ch</source>
+        <translation>+39 000 000 0000 · nome@esempio.it</translation>
+    </message>
+    <message>
+        <source>Farbband oben mit Firma</source>
+        <translation>Fascia di colore in alto con azienda</translation>
+    </message>
+    <message>
+        <source>Dunkel mit Linie</source>
+        <translation>Scuro con linea</translation>
+    </message>
+    <message>
+        <source>Foto mit Namenskasten</source>
+        <translation>Foto con riquadro del nome</translation>
+    </message>
+    <message>
+        <source>name@beispiel.ch</source>
+        <translation>nome@esempio.it</translation>
+    </message>
+    <message>
+        <source>Rundes Foto links</source>
+        <translation>Foto rotonda a sinistra</translation>
+    </message>
+    <message>
+        <source>Farbband unten mit Kontakt</source>
+        <translation>Fascia di colore in basso con contatto</translation>
+    </message>
+    <message>
+        <source>Zarter Grund, Name unten</source>
+        <translation>Sfondo tenue, nome in basso</translation>
+    </message>
+    <message>
+        <source>name@beispiel.ch
++41 00 000 00 00</source>
+        <translation>nome@esempio.it
++39 000 000 0000</translation>
+    </message>
+    <message>
+        <source>Hoch mit Farbband unten</source>
+        <translation>Verticale con fascia di colore in basso</translation>
+    </message>
+    <message>
+        <source>Hoch dunkel mit Linie</source>
+        <translation>Verticale scuro con linea</translation>
+    </message>
+    <message>
+        <source>Hoch mit Foto oben</source>
+        <translation>Verticale con foto in alto</translation>
+    </message>
+    <message>
+        <source>Briefpapier mit Farbstreifen</source>
+        <translation>Carta intestata con striscia di colore</translation>
+    </message>
+    <message>
+        <source>Kopf rechts, Fusszeile dreispaltig</source>
+        <translation>Intestazione a destra, piè di pagina a tre colonne</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr. · PLZ Ort</source>
+        <translation>Via e numero · CAP Località</translation>
+    </message>
+    <message>
+        <source>Name der Bank
+IBAN CH00 0000 0000 0000 0000 0
+MWST-Nr. CHE-000.000.000</source>
+        <translation>Nome della banca
+IBAN CH00 0000 0000 0000 0000 0
+N. IVA CHE-000.000.000</translation>
+    </message>
+    <message>
+        <source>Brief mit Foto im Kopf</source>
+        <translation>Lettera con foto nell’intestazione</translation>
+    </message>
+    <message>
+        <source>Firmenname
+Strasse und Nr.
+PLZ Ort
+Telefon 000 000 00 00</source>
+        <translation>Nome dell’azienda
+Via e numero
+CAP Località
+Telefono 000 000 0000</translation>
+    </message>
+    <message>
+        <source>www.beispiel.ch</source>
+        <translation>www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Privatbrief</source>
+        <translation>Lettera privata</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+Strasse und Nr.
+PLZ Ort</source>
+        <translation>Nome Cognome
+Via e numero
+CAP Località</translation>
+    </message>
+    <message>
+        <source>Brief mit Bezugszeile</source>
+        <translation>Lettera con riga dei riferimenti</translation>
+    </message>
+    <message>
+        <source>Ihr Zeichen
+AB 123</source>
+        <translation>Vostro riferimento
+AB 123</translation>
+    </message>
+    <message>
+        <source>Referenz</source>
+        <translation>Riferimento</translation>
+    </message>
+    <message>
+        <source>Unser Zeichen
+CD 456</source>
+        <translation>Nostro riferimento
+CD 456</translation>
+    </message>
+    <message>
+        <source>Datum
+Ort, Datum</source>
+        <translation>Data
+Luogo, data</translation>
+    </message>
+    <message>
+        <source>Folgeseite</source>
+        <translation>Pagina successiva</translation>
+    </message>
+    <message>
+        <source>Seite 2</source>
+        <translation>Pagina 2</translation>
+    </message>
+    <message>
+        <source>Bewerbung mit Foto</source>
+        <translation>Candidatura con foto</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr. · PLZ Ort
++41 00 000 00 00 · name@beispiel.ch</source>
+        <translation>Via e numero · CAP Località
++39 000 000 0000 · nome@esempio.it</translation>
+    </message>
+    <message>
+        <source>Bewerbung als Projektleitung</source>
+        <translation>Candidatura come responsabile di progetto</translation>
+    </message>
+    <message>
+        <source>Brief mit farbiger Fusszeile</source>
+        <translation>Lettera con piè di pagina colorato</translation>
+    </message>
+    <message>
+        <source>IBAN CH00 0000 0000 0000 0000 0
+MWST-Nr. CHE-000.000.000</source>
+        <translation>IBAN CH00 0000 0000 0000 0000 0
+N. IVA CHE-000.000.000</translation>
+    </message>
+    <message>
+        <source>Kurzbrief</source>
+        <translation>Lettera breve</translation>
+    </message>
+    <message>
+        <source>Zur Kenntnis
+Zur Erledigung
+Mit Dank zurück
+Zur Stellungnahme</source>
+        <translation>Per conoscenza
+Per competenza
+Restituito con ringraziamenti
+Per parere</translation>
+    </message>
+    <message>
+        <source>Firmenname gross unten</source>
+        <translation>Nome dell’azienda grande in basso</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung mit Farbkopf</source>
+        <translation>Fattura QR con intestazione colorata</translation>
+    </message>
+    <message>
+        <source>Rechnung mit Datenfeld</source>
+        <translation>Fattura con campo dati</translation>
+    </message>
+    <message>
+        <source>Rechnung Nr. 0001
+Datum: Ort, Datum
+Kundennummer 0000
+Fällig am 30. April</source>
+        <translation>Fattura n. 0001
+Data: luogo, data
+N. cliente 0000
+Scadenza 30 aprile</translation>
+    </message>
+    <message>
+        <source>Rechnung schlicht</source>
+        <translation>Fattura semplice</translation>
+    </message>
+    <message>
+        <source>Nr. 0001</source>
+        <translation>N. 0001</translation>
+    </message>
+    <message>
+        <source>Ort, Datum
+Kundennummer 0000</source>
+        <translation>Luogo, data
+N. cliente 0000</translation>
+    </message>
+    <message>
+        <source>Telefon 000 000 00 00 · name@beispiel.ch · IBAN CH00 0000 0000 0000 0000 0</source>
+        <translation>Telefono 000 000 0000 · nome@esempio.it · IBAN CH00 0000 0000 0000 0000 0</translation>
+    </message>
+    <message>
+        <source>Offerte mit Projektfoto</source>
+        <translation>Offerta con foto del progetto</translation>
+    </message>
+    <message>
+        <source>Offerte Nr. 0002</source>
+        <translation>Offerta n. 0002</translation>
+    </message>
+    <message>
+        <source>Projekt
+Umbau Küche, Strasse und Nr., PLZ Ort
+Ausführung Mai bis Juni</source>
+        <translation>Progetto
+Ristrutturazione cucina, Via e numero, CAP Località
+Esecuzione da maggio a giugno</translation>
+    </message>
+    <message>
+        <source>Rechnung nach Aufwand</source>
+        <translation>Fattura a consuntivo</translation>
+    </message>
+    <message>
+        <source>Telefon 000 000 00 00
+www.beispiel.ch</source>
+        <translation>Telefono 000 000 0000
+www.esempio.it</translation>
+    </message>
+    <message>
+        <source>Projekt
+Neue Website
+Aufwand im März
+gemäss Rapport</source>
+        <translation>Progetto
+Nuovo sito web
+Ore di lavoro in marzo
+come da rapporto</translation>
+    </message>
+    <message>
+        <source>Datum	Tätigkeit	Std.	Ansatz	Betrag
+4.3.	Analyse vor Ort	2.5	140.00	350.00
+6.3.	Konzept und Entwurf	6.0	140.00	840.00
+11.3.	Umsetzung	8.0	140.00	1’120.00
+12.3.	Abnahme und Einführung	1.5	140.00	210.00</source>
+        <translation>Data	Attività	Ore	Tariffa	Importo
+4/3	Analisi in loco	2,5	140,00	350,00
+6/3	Concetto e bozza	6,0	140,00	840,00
+11/3	Realizzazione	8,0	140,00	1.120,00
+12/3	Collaudo e introduzione	1,5	140,00	210,00</translation>
+    </message>
+    <message>
+        <source>Zwischensumme	2’520.00
+MWST 8,1 %	204.10
+Total CHF	2’724.10</source>
+        <translation>Subtotale	2.520,00
+IVA 8,1%	204,12
+Totale EUR	2.724,12</translation>
+    </message>
+    <message>
+        <source>Offerte mit Titelband</source>
+        <translation>Offerta con fascia del titolo</translation>
+    </message>
+    <message>
+        <source>Neugestaltung Website · Offerte Nr. 0003</source>
+        <translation>Nuovo design del sito web · Offerta n. 0003</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung mit Kopf in der Mitte</source>
+        <translation>Fattura QR con intestazione al centro</translation>
+    </message>
+    <message>
+        <source>Offerte mit zwei Varianten</source>
+        <translation>Offerta con due varianti</translation>
+    </message>
+    <message>
+        <source>Offerte Nr. 0004</source>
+        <translation>Offerta n. 0004</translation>
+    </message>
+    <message>
+        <source>Sehr geehrte Damen und Herren
+Gerne unterbreiten wir Ihnen zwei Varianten:</source>
+        <translation>Gentili Signore e Signori
+Siamo lieti di sottoporvi due varianti:</translation>
+    </message>
+    <message>
+        <source>Variante Basis</source>
+        <translation>Variante Base</translation>
+    </message>
+    <message>
+        <source>Analyse und Konzept
+Gestaltung einer Seite
+Eine Korrekturrunde</source>
+        <translation>Analisi e concetto
+Progettazione di una pagina
+Un giro di correzioni</translation>
+    </message>
+    <message>
+        <source>CHF 1’800.–</source>
+        <translation>1.800 euro</translation>
+    </message>
+    <message>
+        <source>Variante Plus</source>
+        <translation>Variante Plus</translation>
+    </message>
+    <message>
+        <source>Analyse und Konzept
+Gestaltung von fünf Seiten
+Drei Korrekturrunden
+Schulung vor Ort</source>
+        <translation>Analisi e concetto
+Progettazione di cinque pagine
+Tre giri di correzioni
+Formazione in sede</translation>
+    </message>
+    <message>
+        <source>CHF 4’200.–</source>
+        <translation>4.200 euro</translation>
+    </message>
+    <message>
+        <source>Preise exkl. MWST · Gültig bis 31. März</source>
+        <translation>Prezzi IVA esclusa · Valido fino al 31 marzo</translation>
+    </message>
+    <message>
+        <source>Zahlungserinnerung mit QR-Rechnung</source>
+        <translation>Sollecito di pagamento con fattura QR</translation>
+    </message>
+    <message>
+        <source>Zahlungserinnerung</source>
+        <translation>Sollecito di pagamento</translation>
+    </message>
+    <message>
+        <source>Sehr geehrte Damen und Herren
+Sicher ist Ihnen entgangen, dass diese Rechnungen noch offen sind.</source>
+        <translation>Gentili Signore e Signori
+Vi è probabilmente sfuggito che queste fatture risultano ancora aperte.</translation>
+    </message>
+    <message>
+        <source>Pos.	Rechnung	Datum	Fällig	Betrag
+1	Rechnung Nr. 0001	3.3.	2.4.	1’250.00
+2	Rechnung Nr. 0007	17.3.	16.4.	480.00</source>
+        <translation>N.	Fattura	Data	Scadenza	Importo
+1	Fattura n. 0001	3/3	2/4	1.250,00
+2	Fattura n. 0007	17/3	16/4	480,00</translation>
+    </message>
+    <message>
+        <source>Total offen	1’730.00</source>
+        <translation>Totale scoperto	1.730,00</translation>
+    </message>
+    <message>
+        <source>Bitte überweisen Sie den Betrag innert 10 Tagen.
+Haben Sie schon bezahlt? Dann ist dieses Schreiben gegenstandslos.</source>
+        <translation>Vi preghiamo di versare l’importo entro 10 giorni.
+Avete già pagato? In tal caso questa lettera è priva di effetto.</translation>
+    </message>
+    <message>
+        <source>Lieferschein</source>
+        <translation>Bolla di consegna</translation>
+    </message>
+    <message>
+        <source>Lieferschein Nr. 0001</source>
+        <translation>Bolla di consegna n. 0001</translation>
+    </message>
+    <message>
+        <source>Ihre Bestellung vom 2. März</source>
+        <translation>Il Suo ordine del 2 marzo</translation>
+    </message>
+    <message>
+        <source>Pos.	Artikel	Bestellt	Geliefert	Offen
+1	Stuhl Eiche natur	12	12	0
+2	Tisch 180 × 90 cm	3	2	1
+3	Sitzkissen grau	12	12	0</source>
+        <translation>N.	Articolo	Ordinato	Consegnato	Aperto
+1	Sedia rovere naturale	12	12	0
+2	Tavolo 180 × 90 cm	3	2	1
+3	Cuscino per sedia grigio	12	12	0</translation>
+    </message>
+    <message>
+        <source>Ware vollständig und unbeschädigt erhalten:</source>
+        <translation>Merce ricevuta completa e non danneggiata:</translation>
+    </message>
+    <message>
+        <source>Ort, Datum, Unterschrift</source>
+        <translation>Luogo, data, firma</translation>
+    </message>
+    <message>
+        <source>Unterschrift</source>
+        <translation>Firma</translation>
+    </message>
+    <message>
+        <source>Speisekarte mit Randspalte</source>
+        <translation>Menù con colonna laterale</translation>
+    </message>
+    <message>
+        <source>Weinkarte mit Fotostreifen</source>
+        <translation>Carta dei vini con striscia di foto</translation>
+    </message>
+    <message>
+        <source>Weinkarte</source>
+        <translation>Carta dei vini</translation>
+    </message>
+    <message>
+        <source>Offen ausgeschenkt, 1 dl</source>
+        <translation>Al calice, 1 dl</translation>
+    </message>
+    <message>
+        <source>Weisswein</source>
+        <translation>Vino bianco</translation>
+    </message>
+    <message>
+        <source>Chasselas, Lavaux	7.50	frisch und mineralisch
+Riesling-Silvaner, Schaffhausen	7.00	blumig und leicht
+Petite Arvine, Wallis	9.50	fruchtig mit feiner Säure</source>
+        <translation>Chasselas, Lavaux	7,50	fresco e minerale
+Riesling-Sylvaner, Sciaffusa	7,00	floreale e leggero
+Petite Arvine, Vallese	9,50	fruttato con fine acidità</translation>
+    </message>
+    <message>
+        <source>Rotwein</source>
+        <translation>Vino rosso</translation>
+    </message>
+    <message>
+        <source>Pinot Noir, Graubünden	8.50	elegant mit Kirschnoten
+Merlot, Tessin	8.00	weich und rund
+Gamay, Genf	7.00	leicht und saftig</source>
+        <translation>Pinot nero, Grigioni	8,50	elegante con note di ciliegia
+Merlot, Ticino	8,00	morbido e rotondo
+Gamay, Ginevra	7,00	leggero e succoso</translation>
+    </message>
+    <message>
+        <source>Foto links, Mittagskarte rechts</source>
+        <translation>Foto a sinistra, menù del pranzo a destra</translation>
+    </message>
+    <message>
+        <source>Mittagskarte</source>
+        <translation>Menù del pranzo</translation>
+    </message>
+    <message>
+        <source>Tagesmenü Fleisch	19.50	Poulet mit Kräuterreis und Gemüse
+Tagesmenü Vegi	18.50	Gemüsecurry mit Basmatireis
+Pasta der Woche	17.00	mit Tomaten und Burrata
+Salatteller gross	16.50	mit Kernen und Brot</source>
+        <translation>Menù del giorno carne	19,50	Pollo con riso alle erbe e verdure
+Menù del giorno vegetariano	18,50	Curry di verdure con riso basmati
+Pasta della settimana	17,00	con pomodori e burrata
+Insalatona	16,50	con semi e pane</translation>
+    </message>
+    <message>
+        <source>Tagessuppe oder Salat inbegriffen
+Alle Preise in CHF inkl. MWST</source>
+        <translation>Zuppa del giorno o insalata inclusa
+Tutti i prezzi in euro, IVA inclusa</translation>
+    </message>
+    <message>
+        <source>Café-Karte mit runden Fotos</source>
+        <translation>Menù del caffè con foto rotonde</translation>
+    </message>
+    <message>
+        <source>Café</source>
+        <translation>Caffè</translation>
+    </message>
+    <message>
+        <source>Espresso	4.20
+Cappuccino	5.20
+Latte macchiato	5.50
+Tee nach Wahl	4.50</source>
+        <translation>Espresso	4,20
+Cappuccino	5,20
+Latte macchiato	5,50
+Tè a scelta	4,50</translation>
+    </message>
+    <message>
+        <source>Kuchen</source>
+        <translation>Dolci</translation>
+    </message>
+    <message>
+        <source>Rüeblitorte	6.50
+Zitronenkuchen	6.00
+Nussgipfel	4.20
+Glacecoupe	9.50</source>
+        <translation>Torta di carote	6,50
+Torta al limone	6,00
+Cornetto alle noci	4,20
+Coppa gelato	9,50</translation>
+    </message>
+    <message>
+        <source>Frühstück bis 11 Uhr</source>
+        <translation>Colazione fino alle 11</translation>
+    </message>
+    <message>
+        <source>Gipfeli, Butter, Konfitüre und ein Kaffee: CHF 9.50</source>
+        <translation>Cornetto, burro, marmellata e un caffè: 9,50 euro</translation>
+    </message>
+    <message>
+        <source>Zweispaltig mit Foto oben</source>
+        <translation>Due colonne con foto in alto</translation>
+    </message>
+    <message>
+        <source>Wochenmenü</source>
+        <translation>Menù settimanale</translation>
+    </message>
+    <message>
+        <source>Vom 3. bis 7. März</source>
+        <translation>Dal 3 al 7 marzo</translation>
+    </message>
+    <message>
+        <source>Montag	18.50	Geschnetzeltes mit Nudeln
+Dienstag	18.50	Gemüselasagne
+Mittwoch	18.50	Fischknusperli mit Kartoffelsalat
+Donnerstag	18.50	Chili sin Carne
+Freitag	18.50	Pouletcurry mit Reis</source>
+        <translation>Lunedì	18,50	Spezzatino alla panna con tagliatelle
+Martedì	18,50	Lasagne di verdure
+Mercoledì	18,50	Bastoncini di pesce croccanti con insalata di patate
+Giovedì	18,50	Chili sin carne
+Venerdì	18,50	Curry di pollo con riso</translation>
+    </message>
+    <message>
+        <source>Inklusive Salat oder Suppe</source>
+        <translation>Insalata o zuppa inclusa</translation>
+    </message>
+    <message>
+        <source>Take-away möglich · Alle Preise in CHF inkl. MWST</source>
+        <translation>Asporto possibile · Tutti i prezzi in euro, IVA inclusa</translation>
+    </message>
+    <message>
+        <source>Festmenü in fünf Gängen</source>
+        <translation>Menù di festa in cinque portate</translation>
+    </message>
+    <message>
+        <source>Festmenü</source>
+        <translation>Menù di festa</translation>
+    </message>
+    <message>
+        <source>Silvester im Restaurant Linde</source>
+        <translation>San Silvestro al Ristorante Tiglio</translation>
+    </message>
+    <message>
+        <source>Amuse-Bouche
+Kürbisschaum mit Kernöl</source>
+        <translation>Amuse-bouche
+Crema di zucca con olio di semi di zucca</translation>
+    </message>
+    <message>
+        <source>Gang</source>
+        <translation>Portata</translation>
+    </message>
+    <message>
+        <source>Vorspeise
+Rauchforelle auf Randensalat</source>
+        <translation>Antipasto
+Trota affumicata su insalata di barbabietole</translation>
+    </message>
+    <message>
+        <source>Zwischengang
+Steinpilzrisotto</source>
+        <translation>Piatto intermedio
+Risotto ai porcini</translation>
+    </message>
+    <message>
+        <source>Hauptgang
+Rindsfilet mit Kartoffelgratin</source>
+        <translation>Piatto principale
+Filetto di manzo con gratin di patate</translation>
+    </message>
+    <message>
+        <source>Dessert
+Schokoladenküchlein mit Vanilleglace</source>
+        <translation>Dessert
+Tortino al cioccolato con gelato alla vaniglia</translation>
+    </message>
+    <message>
+        <source>CHF 98.– pro Person</source>
+        <translation>98 euro a persona</translation>
+    </message>
+    <message>
+        <source>Pizzakarte zweispaltig</source>
+        <translation>Menù delle pizze a due colonne</translation>
+    </message>
+    <message>
+        <source>Aus dem Holzofen</source>
+        <translation>Dal forno a legna</translation>
+    </message>
+    <message>
+        <source>Margherita	15.00	Tomaten, Mozzarella, Basilikum
+Prosciutto	19.00	mit Schinken
+Funghi	18.00	mit Champignons
+Diavola	20.00	mit scharfer Salami</source>
+        <translation>Margherita	15,00	pomodoro, mozzarella, basilico
+Prosciutto	19,00	con prosciutto
+Funghi	18,00	con funghi
+Diavola	20,00	con salame piccante</translation>
+    </message>
+    <message>
+        <source>Quattro Formaggi	21.00	vier Käsesorten
+Verdura	19.50	Gemüse vom Grill
+Tonno	20.00	Thon, Zwiebeln, Kapern
+Calzone	21.00	gefüllt mit Schinken und Pilzen</source>
+        <translation>Quattro Formaggi	21,00	quattro tipi di formaggio
+Verdura	19,50	verdure grigliate
+Tonno	20,00	tonno, cipolle, capperi
+Calzone	21,00	ripieno di prosciutto e funghi</translation>
+    </message>
+    <message>
+        <source>Alle Pizzas auch zum Mitnehmen · Telefon 000 000 00 00</source>
+        <translation>Tutte le pizze anche da asporto · Telefono 000 000 0000</translation>
+    </message>
+    <message>
+        <source>Frühstückskarte mit Foto oben rechts</source>
+        <translation>Menù della colazione con foto in alto a destra</translation>
+    </message>
+    <message>
+        <source>Täglich 7 bis 11 Uhr</source>
+        <translation>Ogni giorno dalle 7 alle 11</translation>
+    </message>
+    <message>
+        <source>Gipfeli-Frühstück	9.50	Gipfeli, Butter, Konfitüre und Kaffee
+Birchermüesli	8.50	mit frischen Früchten
+Bauernfrühstück	16.50	Rösti, Spiegelei und Speck
+Brunch-Teller	24.00	Aufschnitt, Käse, Brot, Ei und Saft</source>
+        <translation>Colazione con cornetto	9,50	cornetto, burro, marmellata e caffè
+Bircher muesli	8,50	con frutta fresca
+Colazione del contadino	16,50	rösti, uovo all’occhio di bue e pancetta
+Piatto brunch	24,00	affettati, formaggio, pane, uovo e succo</translation>
+    </message>
+    <message>
+        <source>Dazu</source>
+        <translation>Inoltre</translation>
+    </message>
+    <message>
+        <source>Kaffee	4.20
+Frisch gepresster Orangensaft	5.80
+Heisse Schokolade	5.50</source>
+        <translation>Caffè	4,20
+Spremuta d’arancia	5,80
+Cioccolata calda	5,50</translation>
+    </message>
+    <message>
+        <source>Take-away mit Farbspalte</source>
+        <translation>Asporto con colonna di colore</translation>
+    </message>
+    <message>
+        <source>Take-away</source>
+        <translation>Asporto</translation>
+    </message>
+    <message>
+        <source>Bestellen
+Telefon 000 000 00 00
+www.beispiel.ch
+Mo bis Sa, 11 bis 21 Uhr</source>
+        <translation>Ordinare
+Telefono 000 000 0000
+www.esempio.it
+Da lunedì a sabato, dalle 11 alle 21</translation>
+    </message>
+    <message>
+        <source>Bowls</source>
+        <translation>Bowl</translation>
+    </message>
+    <message>
+        <source>Teriyaki-Bowl	17.50	Reis, Lachs und Edamame
+Falafel-Bowl	16.00	Hummus, Couscous und Gemüse
+Poke-Bowl	18.50	Thon, Avocado und Mango</source>
+        <translation>Bowl teriyaki	17,50	riso, salmone ed edamame
+Bowl di falafel	16,00	hummus, couscous e verdure
+Poke bowl	18,50	tonno, avocado e mango</translation>
+    </message>
+    <message>
+        <source>Wraps</source>
+        <translation>Wrap</translation>
+    </message>
+    <message>
+        <source>Chicken-Wrap	13.50	Poulet, Salat und Joghurtsauce
+Veggie-Wrap	12.50	Grillgemüse und Feta</source>
+        <translation>Wrap di pollo	13,50	pollo, insalata e salsa allo yogurt
+Wrap vegetariano	12,50	verdure grigliate e feta</translation>
+    </message>
+    <message>
+        <source>Zitat mit Porträt</source>
+        <translation>Citazione con ritratto</translation>
+    </message>
+    <message>
+        <source>Halb Foto, halb Tipp</source>
+        <translation>Metà foto, metà consiglio</translation>
+    </message>
+    <message>
+        <source>Kräuter richtig lagern</source>
+        <translation>Conservare bene le erbe</translation>
+    </message>
+    <message>
+        <source>Titelbild für Karussell</source>
+        <translation>Immagine del titolo per carosello</translation>
+    </message>
+    <message>
+        <source>5 Tipps</source>
+        <translation>5 consigli</translation>
+    </message>
+    <message>
+        <source>für bessere Fotos mit dem Handy</source>
+        <translation>per foto migliori con lo smartphone</translation>
+    </message>
+    <message>
+        <source>Wischen für mehr →</source>
+        <translation>Scorri per altro →</translation>
+    </message>
+    <message>
+        <source>Produkt mit Preis</source>
+        <translation>Prodotto con prezzo</translation>
+    </message>
+    <message>
+        <source>Neu: Leinentasche</source>
+        <translation>Novità: borsa di lino</translation>
+    </message>
+    <message>
+        <source>Jetzt im Shop · Link im Profil</source>
+        <translation>Ora nello shop · link nel profilo</translation>
+    </message>
+    <message>
+        <source>Vier Fotos mit Titel in der Mitte</source>
+        <translation>Quattro foto con titolo al centro</translation>
+    </message>
+    <message>
+        <source>Rückblick</source>
+        <translation>Uno sguardo indietro</translation>
+    </message>
+    <message>
+        <source>Story Veranstaltung</source>
+        <translation>Story: evento</translation>
+    </message>
+    <message>
+        <source>Story nur Text</source>
+        <translation>Story: solo testo</translation>
+    </message>
+    <message>
+        <source>Eine Biene besucht bis zu 7000 Blüten am Tag</source>
+        <translation>Un’ape visita fino a 7.000 fiori al giorno</translation>
+    </message>
+    <message>
+        <source>Quelle: Name der Quelle</source>
+        <translation>Fonte: nome della fonte</translation>
+    </message>
+    <message>
+        <source>Polaroid auf Farbe</source>
+        <translation>Polaroid sul colore</translation>
+    </message>
+    <message>
+        <source>Unser Sommer</source>
+        <translation>La nostra estate</translation>
+    </message>
+    <message>
+        <source>Drei Schritte mit Nummern</source>
+        <translation>Tre passaggi numerati</translation>
+    </message>
+    <message>
+        <source>So einfach geht’s</source>
+        <translation>È semplicissimo</translation>
+    </message>
+    <message>
+        <source>Termin wählen
+online in zwei Minuten</source>
+        <translation>Scegliere un appuntamento
+online in due minuti</translation>
+    </message>
+    <message>
+        <source>Unterlagen mitbringen
+Ausweis und Versicherungskarte</source>
+        <translation>Portare i documenti
+documento d’identità e tessera dell’assicurazione</translation>
+    </message>
+    <message>
+        <source>Vorbeikommen
+wir sind für Sie da</source>
+        <translation>Passare da noi
+siamo a Sua disposizione</translation>
+    </message>
+    <message>
+        <source>Story Foto mit Kasten unten</source>
+        <translation>Story: foto con riquadro in basso</translation>
+    </message>
+    <message>
+        <source>Unser Sommerangebot</source>
+        <translation>La nostra offerta estiva</translation>
+    </message>
+    <message>
+        <source>Agenda</source>
+        <translation>Ordine del giorno</translation>
+    </message>
+    <message>
+        <source>Workshop vom 12. Juni</source>
+        <translation>Workshop del 12 giugno</translation>
+    </message>
+    <message>
+        <source>1	Ausgangslage
+2	Ziele
+3	Vorgehen
+4	Kosten und Termine
+5	Nächste Schritte</source>
+        <translation>1	Situazione iniziale
+2	Obiettivi
+3	Procedura
+4	Costi e scadenze
+5	Prossimi passi</translation>
+    </message>
+    <message>
+        <source>Kennzahl gross</source>
+        <translation>Dato chiave in grande</translation>
+    </message>
+    <message>
+        <source>87 %</source>
+        <translation>87%</translation>
+    </message>
+    <message>
+        <source>Quelle: Kundenumfrage, 420 Antworten</source>
+        <translation>Fonte: sondaggio tra i clienti, 420 risposte</translation>
+    </message>
+    <message>
+        <source>Schnelle Antwort
+Freundliche Beratung
+Faire Preise</source>
+        <translation>Risposta rapida
+Consulenza cordiale
+Prezzi onesti</translation>
+    </message>
+    <message>
+        <source>Drei Spalten mit Fotos</source>
+        <translation>Tre colonne con foto</translation>
+    </message>
+    <message>
+        <source>Unsere Angebote</source>
+        <translation>Le nostre offerte</translation>
+    </message>
+    <message>
+        <source>Zitatfolie</source>
+        <translation>Diapositiva con citazione</translation>
+    </message>
+    <message>
+        <source>Foto ganzflächig mit Titelkasten</source>
+        <translation>Foto a tutta pagina con riquadro del titolo</translation>
+    </message>
+    <message>
+        <source>Zeitplan in vier Schritten</source>
+        <translation>Cronoprogramma in quattro fasi</translation>
+    </message>
+    <message>
+        <source>Zeitplan</source>
+        <translation>Cronoprogramma</translation>
+    </message>
+    <message>
+        <source>Analyse
+Bestand aufnehmen
+und Ziele klären</source>
+        <translation>Analisi
+Rilevare la situazione
+e chiarire gli obiettivi</translation>
+    </message>
+    <message>
+        <source>Konzept
+Varianten ausarbeiten
+und entscheiden</source>
+        <translation>Concetto
+Elaborare varianti
+e decidere</translation>
+    </message>
+    <message>
+        <source>Juni</source>
+        <translation>Giugno</translation>
+    </message>
+    <message>
+        <source>Umsetzung
+Schritt für Schritt
+einführen</source>
+        <translation>Realizzazione
+Introdurre
+passo dopo passo</translation>
+    </message>
+    <message>
+        <source>September</source>
+        <translation>Settembre</translation>
+    </message>
+    <message>
+        <source>Abschluss
+Auswerten
+und übergeben</source>
+        <translation>Conclusione
+Valutare
+e consegnare</translation>
+    </message>
+    <message>
+        <source>Vergleich auf Farbflächen</source>
+        <translation>Confronto su campi di colore</translation>
+    </message>
+    <message>
+        <source>Heute und morgen</source>
+        <translation>Oggi e domani</translation>
+    </message>
+    <message>
+        <source>Viele Einzellösungen
+Daten doppelt erfasst
+Lange Wege</source>
+        <translation>Molte soluzioni isolate
+Dati inseriti due volte
+Percorsi lunghi</translation>
+    </message>
+    <message>
+        <source>Morgen</source>
+        <translation>Domani</translation>
+    </message>
+    <message>
+        <source>Eine Plattform für alles
+Daten an einem Ort
+Kurze Wege</source>
+        <translation>Una piattaforma per tutto
+Dati in un unico posto
+Percorsi brevi</translation>
+    </message>
+    <message>
+        <source>Titel links, vier Fotos rechts</source>
+        <translation>Titolo a sinistra, quattro foto a destra</translation>
+    </message>
+    <message>
+        <source>Team mit runden Fotos</source>
+        <translation>Team con foto rotonde</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+Funktion</source>
+        <translation>Nome Cognome
+Ruolo</translation>
+    </message>
+    <message>
+        <source>Nächste Schritte mit Kontakt</source>
+        <translation>Prossimi passi con contatto</translation>
+    </message>
+    <message>
+        <source>Nächste Schritte</source>
+        <translation>Prossimi passi</translation>
+    </message>
+    <message>
+        <source>Offerte prüfen
+Entscheid bis Ende Monat
+Start der Umsetzung im Mai</source>
+        <translation>Verificare l’offerta
+Decisione entro fine mese
+Avvio della realizzazione a maggio</translation>
+    </message>
+    <message>
+        <source>Ihr Kontakt</source>
+        <translation>Il Suo contatto</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+name@beispiel.ch
++41 00 000 00 00</source>
+        <translation>Nome Cognome
+nome@esempio.it
++39 000 000 0000</translation>
     </message>
     <message>
         <source>Welle</source>
@@ -34302,6 +36819,10 @@ ora!</translation>
         <translation>Nuovo documento di dimensione personalizzata</translation>
     </message>
     <message>
+        <source>Neues leeres Dokument: %1</source>
+        <translation>Nuovo documento vuoto: %1</translation>
+    </message>
+    <message>
         <source>Neues Dokument: %1, %2</source>
         <translation>Nuovo documento: %1, %2</translation>
     </message>
@@ -34378,6 +36899,10 @@ ora!</translation>
         <translation>diapositive presentazione schermo widescreen</translation>
     </message>
     <message>
+        <source>Leere Seite Blatt Papier Hochformat Querformat</source>
+        <translation>pagina vuota foglio bianco carta verticale orizzontale</translation>
+    </message>
+    <message>
         <source>Eigene Grösse …</source>
         <translation>Dimensione personalizzata …</translation>
     </message>
@@ -34404,6 +36929,26 @@ ora!</translation>
     <message>
         <source>Formate und Vorlagen nach Name, Kategorie und Stichwort suchen. Enter öffnet den ersten Treffer, Pfeil nach unten springt in die Treffer.</source>
         <translation>Cerca formati e modelli per nome, categoria e parola chiave. Invio apre il primo risultato, la freccia giù passa ai risultati.</translation>
+    </message>
+    <message>
+        <source>Leere Seite</source>
+        <translation>Pagina vuota</translation>
+    </message>
+    <message>
+        <source>Hochformat</source>
+        <translation>Verticale</translation>
+    </message>
+    <message>
+        <source>Leere Seiten im Hochformat anlegen</source>
+        <translation>Crea pagine vuote in formato verticale</translation>
+    </message>
+    <message>
+        <source>Querformat</source>
+        <translation>Orizzontale</translation>
+    </message>
+    <message>
+        <source>Leere Seiten im Querformat anlegen</source>
+        <translation>Crea pagine vuote in formato orizzontale</translation>
     </message>
     <message>
         <source>Start</source>

@@ -198,4 +198,4 @@ Sì. **File > Apri …** legge i file CDR e CMX come curve e testo modificabili.
 ## Altro aiuto
 
 - Video tutorial: https://tangenta.ch/tutorials.html
-- Segnalare errori e fare proposte: https://github.com/roli8200/tangenta/issues
+- Segnalare errori e fare proposte: **Aiuto > Invia feedback …** (vedere [Invia feedback](00-index.md#dlg-feedback)), https://tangenta.ch/feedback.html oppure https://github.com/roli8200/tangenta/issues

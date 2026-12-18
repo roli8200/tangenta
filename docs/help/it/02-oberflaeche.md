@@ -38,7 +38,7 @@ Le barre visibili si scelgono in **Strumenti > Opzioni > Area di lavoro > Person
 | Tabella | inserire, selezionare, eliminare e distribuire tabelle, unire celle |
 | Strumenti | Opzioni, Assistente IA, Script |
 | Finestra | disporre e alternare le finestre dei documenti, Finestre mobili, Prospettiva |
-| Aiuto | Indice della guida, TANGENTA sul Web, Cerca nuova versione, Informazioni su TANGENTA |
+| Aiuto | Indice della guida, TANGENTA sul Web, Cerca nuova versione, Invia feedback, Informazioni su TANGENTA |
 
 Accanto alla maggior parte dei comandi di menu compaiono un'icona e, se disponibile, la scorciatoia da tastiera. Facendo clic con il pulsante destro sugli oggetti, TANGENTA mostra un menu contestuale: Raggruppa, Converti in curve, Separa, Annulla, Taglia, Copia, Elimina, Blocca oggetto e Ordine.
 
