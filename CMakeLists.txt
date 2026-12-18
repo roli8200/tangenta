@@ -71,20 +71,89 @@ if(NOT MSVC)
     target_compile_options(miniz PRIVATE -w)
 endif()
 
+# Baunummer (ROKA 18.12.2026): fortlaufende Zählung seit Beginn von TANGENTA, sichtbar («Version 0.95 · Build 673» im
+# Startbild, «Über TANGENTA», tangenta --version, Setup) und 4. Feld von FILEVERSION/PRODUCTVERSION aller eigenen
+# Windows-Dateien: Windows Installer ersetzt beim Aktualisieren auf einen neuen Bau derselben Version sonst keine Datei
+# gleicher Version («Won't Overwrite; Existing file is of an equal version», VM-Test 18.12.). Reihenfolge:
+# -DVEK_BUILD_NUMBER=<zahl>, sonst die Datei BUILD_NUMBER im Quellordner (schreibt das Skript für den GitHub-Stand, dessen
+# Verlauf zusammengefasst ist), sonst git rev-list --count HEAD, sonst 0. Rückt HEAD weiter, konfiguriert CMake neu.
+set(VEK_RC_BUILD 0)
+if(DEFINED VEK_BUILD_NUMBER AND NOT "${VEK_BUILD_NUMBER}" STREQUAL "")
+    set(VEK_RC_BUILD ${VEK_BUILD_NUMBER})
+elseif(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/BUILD_NUMBER)
+    file(READ ${CMAKE_CURRENT_SOURCE_DIR}/BUILD_NUMBER VEK_RC_BUILD)
+    string(STRIP "${VEK_RC_BUILD}" VEK_RC_BUILD)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/BUILD_NUMBER)
+else()
+    find_package(Git QUIET)
+    if(GIT_FOUND)
+        execute_process(COMMAND ${GIT_EXECUTABLE} rev-list --count HEAD WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+                        OUTPUT_VARIABLE VEK_GIT_COUNT RESULT_VARIABLE VEK_GIT_RESULT OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+        if(VEK_GIT_RESULT EQUAL 0 AND VEK_GIT_COUNT MATCHES "^[0-9]+$")
+            set(VEK_RC_BUILD ${VEK_GIT_COUNT})
+        endif()
+        # Neu konfigurieren bei jedem Commit und Wechsel des Zweigs: Reflog logs/HEAD, HEAD und die Datei des Zweigs
+        # (in einem Worktree liegen sie unter .git/worktrees/<name> bzw. im gemeinsamen .git)
+        execute_process(COMMAND ${GIT_EXECUTABLE} symbolic-ref -q HEAD WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+                        OUTPUT_VARIABLE VEK_GIT_REF OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+        set(VEK_GIT_WATCH logs/HEAD HEAD)
+        if(NOT "${VEK_GIT_REF}" STREQUAL "")
+            list(APPEND VEK_GIT_WATCH ${VEK_GIT_REF})
+        endif()
+        foreach(VEK_GIT_ITEM ${VEK_GIT_WATCH})
+            execute_process(COMMAND ${GIT_EXECUTABLE} rev-parse --git-path ${VEK_GIT_ITEM} WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+                            OUTPUT_VARIABLE VEK_GIT_PATH OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+            if(NOT "${VEK_GIT_PATH}" STREQUAL "")
+                get_filename_component(VEK_GIT_PATH "${VEK_GIT_PATH}" ABSOLUTE BASE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+                if(EXISTS "${VEK_GIT_PATH}")
+                    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${VEK_GIT_PATH}")
+                endif()
+            endif()
+        endforeach()
+    endif()
+endif()
+if(NOT VEK_RC_BUILD MATCHES "^[0-9]+$" OR VEK_RC_BUILD GREATER 65535)
+    message(FATAL_ERROR "Baunummer «${VEK_RC_BUILD}» ungültig (0..65535; VEK_BUILD_NUMBER bzw. BUILD_NUMBER)")
+endif()
+# Name der Ausgabe (ROKA 18.12.2026): Eigenname, in keiner Sprache übersetzt, im Startbild unter der Versionszeile, in
+# «Über TANGENTA» und bei tangenta --version. Leer = keiner. Gilt nur für die Version, für die er gesetzt ist.
+if(NOT DEFINED VEK_RELEASE_NAME)
+    if(PROJECT_VERSION VERSION_EQUAL 0.95)
+        set(VEK_RELEASE_NAME "Christmas Release")
+    else()
+        set(VEK_RELEASE_NAME "")
+    endif()
+endif()
+if(VEK_RELEASE_NAME MATCHES "[\"\\]")
+    message(FATAL_ERROR "VEK_RELEASE_NAME ohne Anführungszeichen und Backslash")
+endif()
+set(VEK_RELEASE_SUFFIX "")
+if(NOT "${VEK_RELEASE_NAME}" STREQUAL "")
+    set(VEK_RELEASE_SUFFIX " – ${VEK_RELEASE_NAME}")
+endif()
+# Für den Programmcode (src/core/BuildInfo.cpp, src/app/main.cpp): nur diese Dateien übersetzt eine neue Nummer neu
+file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-build.h CONTENT
+    "#define VEK_BUILD_NUMBER ${VEK_RC_BUILD}\n#define VEK_BUILD_TEXT \"${VEK_RC_BUILD}\"\n#define VEK_RELEASE_NAME \"${VEK_RELEASE_NAME}\"\n#define VEK_RELEASE_SUFFIX \"${VEK_RELEASE_SUFFIX}\"\n")
+set(VEK_RC_PATCH 0)
+if(NOT "${PROJECT_VERSION_PATCH}" STREQUAL "")
+    set(VEK_RC_PATCH ${PROJECT_VERSION_PATCH})
+endif()
+# tangenta-version-rc.h für tangenta.exe, tangenta-thumbs.dll und tangenta-setup.exe; tools/package-windows.ps1 liest
+# VEK_RC_BUILD daraus für tangenta-msi.dll, Stub und Hilfsprogramm
+set(VEK_RC_HEADER "#define VEK_RC_MAJOR ${PROJECT_VERSION_MAJOR}\n#define VEK_RC_MINOR ${PROJECT_VERSION_MINOR}\n#define VEK_RC_PATCH ${VEK_RC_PATCH}\n#define VEK_RC_BUILD ${VEK_RC_BUILD}\n#define VEK_RC_VERSION \"${PROJECT_VERSION}\"\n#define VEK_RC_FILEVERSION \"${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${VEK_RC_PATCH}.${VEK_RC_BUILD}\"\n")
+message(STATUS "Baunummer (Dateiversion, 4. Feld): ${VEK_RC_BUILD}")
+
 # --- Explorer-Vorschau (.vek/.vte): COM-DLL ohne Qt, liest thumbnail.png aus dem Container -------------------
 # Miniaturansicht (IThumbnailProvider) und Vorschaufenster (IPreviewHandler, Alt+P) in einer DLL
 if(WIN32)
     # Versionsangaben (Produktname, Version, Herausgeber) wie bei tangenta.exe: jede über SignPath signierte Datei
     # braucht sie; tangenta-version-rc.h wie unten bei tangenta.exe und tangenta-setup
-    set(VEK_RC_PATCH 0)
-    if(NOT "${PROJECT_VERSION_PATCH}" STREQUAL "")
-        set(VEK_RC_PATCH ${PROJECT_VERSION_PATCH})
-    endif()
     file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h CONTENT
-        "#define VEK_RC_MAJOR ${PROJECT_VERSION_MAJOR}\n#define VEK_RC_MINOR ${PROJECT_VERSION_MINOR}\n#define VEK_RC_PATCH ${VEK_RC_PATCH}\n#define VEK_RC_VERSION \"${PROJECT_VERSION}\"\n")
+        "${VEK_RC_HEADER}")
     set(VEK_THUMBS_RC ${CMAKE_CURRENT_SOURCE_DIR}/src/shell/tangenta-thumbs.rc)
     set_source_files_properties(${VEK_THUMBS_RC} PROPERTIES INCLUDE_DIRECTORIES
-        "${CMAKE_CURRENT_BINARY_DIR}/generated;${CMAKE_CURRENT_SOURCE_DIR}/packaging/windows")
+        "${CMAKE_CURRENT_BINARY_DIR}/generated;${CMAKE_CURRENT_SOURCE_DIR}/packaging/windows"
+        OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h)
     add_library(tangenta-thumbs SHARED src/shell/ShellModule.cpp src/shell/ThumbnailProvider.cpp src/shell/PreviewHandler.cpp
         ${VEK_THUMBS_RC})
     target_link_libraries(tangenta-thumbs PRIVATE miniz ole32 windowscodecs shlwapi shell32 uuid advapi32 gdi32 user32)
@@ -167,6 +236,7 @@ set(VEK_MOCKUPS_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/resources/mockups)
 
 # --- Dokumentkern: kennt keine Widgets ----------------------------------------
 add_library(vekcore STATIC
+    src/core/BuildInfo.cpp
     src/core/Color.cpp
     src/core/Style.cpp
     src/core/Node.cpp
@@ -577,6 +647,7 @@ if(VEK_BUILD_APP)
         src/app/TangentaStyle.cpp
         src/app/Theme.cpp
         src/app/Splash.cpp
+        src/app/Season.cpp
         src/app/StartPanel.cpp
         src/app/TemplateSearch.cpp
         src/app/BusyStripe.cpp
@@ -584,6 +655,7 @@ if(VEK_BUILD_APP)
         src/app/LanguagePicker.cpp
         src/app/PageTranslator.cpp
         src/app/UpdateCheck.cpp
+        src/app/FeedbackDialog.cpp
         src/app/MaterialDownloader.cpp
         src/app/HelpWindow.cpp
         src/app/HelpButton.cpp
@@ -659,7 +731,7 @@ if(VEK_BUILD_APP)
     set_source_files_properties(src/app/SimpleGraphics.cpp PROPERTIES COMPILE_DEFINITIONS VEK_GRAPHICS_SOURCE="${VEK_GRAPHICS_SOURCE}")
     qt_add_resources(vekapp "claude-skill" PREFIX "/claude-skill" BASE resources/claude-skill FILES resources/claude-skill/SKILL.md)
     qt_add_resources(vekapp "brand" PREFIX "/brand" BASE resources/brand FILES
-        resources/brand/tangenta.svg resources/brand/tangenta-mark.svg
+        resources/brand/tangenta.svg resources/brand/tangenta-mark.svg resources/brand/santa-hat.svg
         resources/brand/tangenta-16.png resources/brand/tangenta-24.png
         resources/brand/tangenta-32.png resources/brand/tangenta-48.png
         resources/brand/tangenta-64.png resources/brand/tangenta-128.png
@@ -669,13 +741,11 @@ if(VEK_BUILD_APP)
         set(TANGENTA_RC ${CMAKE_CURRENT_SOURCE_DIR}/resources/brand/tangenta.rc)
         # Versionsangaben (Herausgeber, Copyright) in den Dateieigenschaften: Nummern für FILEVERSION
         # (als erzeugte Kopfdatei: Anführungszeichen in -D gehen auf dem Weg über windres verloren)
-        set(VEK_RC_PATCH 0)
-        if(NOT "${PROJECT_VERSION_PATCH}" STREQUAL "")
-            set(VEK_RC_PATCH ${PROJECT_VERSION_PATCH})
-        endif()
         file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h CONTENT
-            "#define VEK_RC_MAJOR ${PROJECT_VERSION_MAJOR}\n#define VEK_RC_MINOR ${PROJECT_VERSION_MINOR}\n#define VEK_RC_PATCH ${VEK_RC_PATCH}\n#define VEK_RC_VERSION \"${PROJECT_VERSION}\"\n")
-        set_source_files_properties(${TANGENTA_RC} PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_CURRENT_BINARY_DIR}/generated)
+            "${VEK_RC_HEADER}")
+        # OBJECT_DEPENDS: windres meldet keine Abhängigkeiten, eine neue Baunummer übersetzte die .rc sonst nicht neu
+        set_source_files_properties(${TANGENTA_RC} PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_CURRENT_BINARY_DIR}/generated
+            OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h)
     elseif(APPLE)
         set(TANGENTA_RC ${CMAKE_CURRENT_SOURCE_DIR}/resources/brand/tangenta.icns)
         set_source_files_properties(${TANGENTA_RC} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
@@ -785,14 +855,11 @@ if(WIN32 AND VEK_BUILD_SETUP)
         packaging/windows/setup-ui/Inter-400.ttf packaging/windows/setup-ui/Inter-600.ttf)
     qt_add_resources(veksetup "setupfonts" PREFIX "/fonts" BASE packaging/fonts FILES packaging/fonts/fonts-recommended.json)
     # Symbol und Versionsangaben (Herausgeber, Copyright) wie bei tangenta.exe
-    set(VEK_SETUP_RC_PATCH 0)
-    if(NOT "${PROJECT_VERSION_PATCH}" STREQUAL "")
-        set(VEK_SETUP_RC_PATCH ${PROJECT_VERSION_PATCH})
-    endif()
-    file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h CONTENT
-        "#define VEK_RC_MAJOR ${PROJECT_VERSION_MAJOR}\n#define VEK_RC_MINOR ${PROJECT_VERSION_MINOR}\n#define VEK_RC_PATCH ${VEK_SETUP_RC_PATCH}\n#define VEK_RC_VERSION \"${PROJECT_VERSION}\"\n")
+    # (Baunummer im 4. Feld, VEK_RC_HEADER oben)
+    file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h CONTENT "${VEK_RC_HEADER}")
     set(VEK_SETUP_RC ${CMAKE_CURRENT_SOURCE_DIR}/packaging/windows/tangenta-setup.rc)
-    set_source_files_properties(${VEK_SETUP_RC} PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}/generated;${CMAKE_CURRENT_SOURCE_DIR}/packaging/windows")
+    set_source_files_properties(${VEK_SETUP_RC} PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}/generated;${CMAKE_CURRENT_SOURCE_DIR}/packaging/windows"
+        OBJECT_DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h)
     qt_add_executable(tangenta-setup src/setup/main.cpp ${VEK_SETUP_RC})
     target_link_libraries(tangenta-setup PRIVATE veksetup)
     target_include_directories(tangenta-setup PRIVATE src/core)

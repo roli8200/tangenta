@@ -147,6 +147,7 @@ private:
     QLabel* m_fontCount = nullptr;
     QTreeWidget* m_templateTree = nullptr;
     QList<QCheckBox*> m_langChecks;
+    QList<QCheckBox*> m_uiLangChecks; // Sprachen des Programms (ohne Deutsch)
     QLabel* m_customSpace = nullptr;
     // Zielordner
     QLineEdit* m_folderEdit = nullptr;

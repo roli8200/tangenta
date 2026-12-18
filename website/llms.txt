@@ -12,6 +12,7 @@ TANGENTA ist freie Software (GPLv3) von Roland Käser, InterSoft Networks (https
 - [KI-Assistent – TANGENTA](https://tangenta.ch/ai.html.md): Der KI-Assistent von TANGENTA zeichnet echte Vektoren, bedient das Programm, sucht Bilder und prüft sein Ergebnis. Claude über Ihr Abo, OpenAI, Gemini, DeepSeek oder Ollama.
 - [Download – TANGENTA](https://tangenta.ch/download.html.md): TANGENTA herunterladen: Setup, Offline-Setup und MSI für Windows 10/11, Installationspaket und Disk-Image für macOS 13 und neuer, .deb für Debian und Ubuntu, .rpm für Fedora, RHEL und openSUSE sowie Flatpak. Kostenlos, mit stiller Installation.
 - [Datenschutz – TANGENTA](https://tangenta.ch/datenschutz.html.md): Was TANGENTA über das Internet überträgt: die Suche nach neuen Versionen, die sich abschalten lässt, und Funktionen, die nur auf Ihren Wunsch Dienste im Internet nutzen.
+- [Feedback – TANGENTA](https://tangenta.ch/feedback.html.md): Fehler melden, Wünsche äussern, Fragen stellen oder loben: Ihre Nachricht an das TANGENTA-Team, direkt von der Webseite oder aus dem Programm.
 
 ## English
 
@@ -21,6 +22,7 @@ TANGENTA ist freie Software (GPLv3) von Roland Käser, InterSoft Networks (https
 - [AI assistant – TANGENTA](https://tangenta.ch/en/ai.html.md): The TANGENTA AI assistant draws real vectors, operates the program, finds images and checks its own result. Claude via your subscription, OpenAI, Gemini, DeepSeek or Ollama.
 - [Download – TANGENTA](https://tangenta.ch/en/download.html.md): Download TANGENTA: setup, offline setup and MSI for Windows 10/11, installer package and disk image for macOS 13 and newer, .deb for Debian and Ubuntu, .rpm for Fedora, RHEL and openSUSE, and a Flatpak. Free of charge, with silent installation.
 - [Privacy – TANGENTA](https://tangenta.ch/en/privacy.html.md): What TANGENTA sends over the internet: the check for new versions, which you can switch off, and features that use online services only when you ask for them.
+- [Feedback – TANGENTA](https://tangenta.ch/en/feedback.html.md): Report a bug, suggest a feature, ask a question or send praise: your message goes straight to the TANGENTA team, from the website or from the program.
 
 ## Français
 
@@ -30,6 +32,7 @@ TANGENTA ist freie Software (GPLv3) von Roland Käser, InterSoft Networks (https
 - [Assistant IA – TANGENTA](https://tangenta.ch/fr/ai.html.md): L’assistant IA de TANGENTA dessine de vrais vecteurs, pilote le programme, trouve des images et vérifie son résultat. Claude via votre abonnement, OpenAI, Gemini, DeepSeek ou Ollama.
 - [Téléchargement – TANGENTA](https://tangenta.ch/fr/download.html.md): Télécharger TANGENTA : setup, setup hors ligne et MSI pour Windows 10/11, paquet d’installation et image disque pour macOS 13 et plus récent, .deb pour Debian et Ubuntu, .rpm pour Fedora, RHEL et openSUSE, et Flatpak. Gratuit, avec installation silencieuse.
 - [Confidentialité – TANGENTA](https://tangenta.ch/fr/privacy.html.md): Ce que TANGENTA transmet sur Internet : la recherche de nouvelles versions, que vous pouvez désactiver, et des fonctions qui n’utilisent des services en ligne qu’à votre demande.
+- [Feedback – TANGENTA](https://tangenta.ch/fr/feedback.html.md): Signaler un bug, proposer une idée, poser une question ou faire un compliment : votre message va directement à l’équipe TANGENTA, depuis le site ou depuis le programme.
 
 ## Italiano
 
@@ -39,6 +42,7 @@ TANGENTA ist freie Software (GPLv3) von Roland Käser, InterSoft Networks (https
 - [Assistente IA – TANGENTA](https://tangenta.ch/it/ai.html.md): L’assistente IA di TANGENTA disegna veri vettori, usa il programma, trova immagini e controlla il risultato. Claude tramite il suo abbonamento, OpenAI, Gemini, DeepSeek o Ollama.
 - [Download – TANGENTA](https://tangenta.ch/it/download.html.md): Scarica TANGENTA: setup, setup offline e MSI per Windows 10/11, pacchetto di installazione e immagine disco per macOS 13 e successivi, .deb per Debian e Ubuntu, .rpm per Fedora, RHEL e openSUSE e Flatpak. Gratuito, con installazione silenziosa.
 - [Protezione dei dati – TANGENTA](https://tangenta.ch/it/privacy.html.md): Cosa trasmette TANGENTA su Internet: la ricerca di nuove versioni, che si può disattivare, e funzioni che usano servizi online solo su sua richiesta.
+- [Feedback – TANGENTA](https://tangenta.ch/it/feedback.html.md): Segnalare un errore, proporre un’idea, fare una domanda o un complimento: il suo messaggio va direttamente al team di TANGENTA, dal sito o dal programma.
 
 ## Optional
 

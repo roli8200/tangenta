@@ -6,6 +6,8 @@
 #include "BusyStripe.h"
 #include "DocumentIO.h"
 #include "Icons.h"
+#include "PageFormats.h"
+#include "Season.h"
 #include "SimpleUsage.h"
 #include "TemplatePages.h"
 #include "TemplatesEmptyState.h"
@@ -36,6 +38,7 @@
 #include <QScrollBar>
 #include <QShowEvent>
 #include <QSet>
+#include <QSettings>
 #include <QStackedWidget>
 #include <QThreadPool>
 #include <QTimer>
@@ -302,19 +305,33 @@ private:
     bool m_centered;
 };
 
-// Format: Blatt im Seitenverhältnis, Name, Masse
+// Format: Blatt im Seitenverhältnis, Name, Masse; blank = Reihe «Leere Seite» (kleiner, ruhiger, Hoch- oder Querformat)
 class FormatTile : public QAbstractButton {
 public:
-    FormatTile(const StartPanel::Format& f, QWidget* parent) : QAbstractButton(parent), m_format(f)
+    FormatTile(const StartPanel::Format& f, bool blank, QWidget* parent) : QAbstractButton(parent), m_format(f), m_blank(blank)
     {
         setText(f.name);
-        setToolTip(f.size.isEmpty() ? QCoreApplication::translate("vek::StartPanel", "Neues Dokument in einer eigenen Grösse")
-                                    : QCoreApplication::translate("vek::StartPanel", "Neues Dokument: %1, %2").arg(f.name, f.detail));
         setCursor(Qt::PointingHandCursor);
         setFocusPolicy(Qt::StrongFocus);
         setAttribute(Qt::WA_Hover);
+        setLandscape(false);
     }
-    QSize sizeHint() const override { return {136, 112}; }
+    QSize sizeHint() const override { return m_blank ? QSize(104, 90) : QSize(136, 112); }
+    // Leere Seite: gezeigtes und angelegtes Mass
+    QSizeF pageSize() const { return m_landscape ? m_format.size.transposed() : m_format.size; }
+    void setLandscape(bool landscape)
+    {
+        m_landscape = landscape && m_blank;
+        if (m_format.size.isEmpty()) {
+            setToolTip(QCoreApplication::translate("vek::StartPanel", "Neues Dokument in einer eigenen Grösse"));
+        } else if (m_blank) {
+            m_format.detail = pageformat::sizeText(pageSize(), false);
+            setToolTip(QCoreApplication::translate("vek::StartPanel", "Neues leeres Dokument: %1").arg(pageformat::describe(pageSize())));
+        } else {
+            setToolTip(QCoreApplication::translate("vek::StartPanel", "Neues Dokument: %1, %2").arg(m_format.name, m_format.detail));
+        }
+        update();
+    }
 
 protected:
     void paintEvent(QPaintEvent*) override
@@ -322,11 +339,12 @@ protected:
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
         paintHover(p, this, 8);
-        // Blatt: längere Seite 50 px
-        const QRectF area(0, 10, width(), 54);
-        QSizeF sheet(36, 36);
+        // Blatt: längere Seite 50 px (Leere Seite: 36 px)
+        const double side = m_blank ? 36 : 50;
+        const QRectF area = m_blank ? QRectF(0, 7, width(), 40) : QRectF(0, 10, width(), 54);
+        QSizeF sheet(side * 0.72, side * 0.72);
         if (!m_format.size.isEmpty())
-            sheet = m_format.size.scaled(50, 50, Qt::KeepAspectRatio);
+            sheet = pageSize().scaled(side, side, Qt::KeepAspectRatio);
         const QRectF page(area.center().x() - sheet.width() / 2, area.center().y() - sheet.height() / 2, sheet.width(), sheet.height());
         if (m_format.size.isEmpty()) {
             p.setPen(QPen(mutedColor(), 1.3, Qt::DashLine));
@@ -334,8 +352,9 @@ protected:
             p.drawRoundedRect(page, 2, 2);
             p.setPen(QPen(mutedColor(), 1.6));
             const QPointF c = page.center();
-            p.drawLine(c - QPointF(7, 0), c + QPointF(7, 0));
-            p.drawLine(c - QPointF(0, 7), c + QPointF(0, 7));
+            const double arm = m_blank ? 5 : 7;
+            p.drawLine(c - QPointF(arm, 0), c + QPointF(arm, 0));
+            p.drawLine(c - QPointF(0, arm), c + QPointF(0, arm));
         } else {
             p.setPen(Qt::NoPen);
             p.setBrush(QColor(0, 0, 0, theme::isDark() ? 70 : 28));
@@ -343,27 +362,76 @@ protected:
             p.setBrush(Qt::white);
             p.setPen(QPen(theme::pick(QColor(0xb8, 0xbd, 0xc4), QColor(0x5a, 0x5f, 0x67)), 1));
             p.drawRoundedRect(page, 2, 2);
+        }
+        if (!m_format.size.isEmpty() && !m_blank) {
             // Andeutung von Inhalt: Titelbalken in Markenblau
             p.setPen(Qt::NoPen);
             p.setBrush(QColor(0x2f, 0x6f, 0xcf, 150));
             p.drawRect(QRectF(page.left() + page.width() * 0.15, page.top() + page.height() * 0.18, page.width() * 0.7,
                               std::max(2.0, page.height() * 0.08)));
         }
-        const QFont nameFont = scaled(font(), 0.98, QFont::DemiBold);
-        const QFont detailFont = scaled(font(), 0.86);
+        const QFont nameFont = m_blank ? scaled(font(), 0.92) : scaled(font(), 0.98, QFont::DemiBold);
+        const QFont detailFont = scaled(font(), m_blank ? 0.8 : 0.86);
+        const int nameTop = m_blank ? 50 : 68;
         p.setFont(nameFont);
         p.setPen(textColor());
         const int w = width() - 6;
-        p.drawText(QRect(3, 68, w, QFontMetrics(nameFont).height()), Qt::AlignHCenter | Qt::AlignTop,
+        p.drawText(QRect(3, nameTop, w, QFontMetrics(nameFont).height()), Qt::AlignHCenter | Qt::AlignTop,
                    QFontMetrics(nameFont).elidedText(m_format.name, Qt::ElideRight, w));
         p.setFont(detailFont);
         p.setPen(mutedColor());
-        p.drawText(QRect(3, 70 + QFontMetrics(nameFont).height(), w, QFontMetrics(detailFont).height()), Qt::AlignHCenter | Qt::AlignTop,
-                   QFontMetrics(detailFont).elidedText(m_format.detail, Qt::ElideRight, w));
+        p.drawText(QRect(3, nameTop + 2 + QFontMetrics(nameFont).height(), w, QFontMetrics(detailFont).height()),
+                   Qt::AlignHCenter | Qt::AlignTop, QFontMetrics(detailFont).elidedText(m_format.detail, Qt::ElideRight, w));
     }
 
 private:
     StartPanel::Format m_format;
+    bool m_blank = false;
+    bool m_landscape = false;
+};
+
+// Teil eines Umschalters aus zwei Knöpfen («Hochformat | Querformat»): aussen rund, innen ein Trennstrich
+class Segment : public QAbstractButton {
+public:
+    Segment(const QString& text, bool first, QWidget* parent) : QAbstractButton(parent), m_first(first)
+    {
+        setText(text);
+        setCheckable(true);
+        setCursor(Qt::PointingHandCursor);
+        setFocusPolicy(Qt::StrongFocus);
+        setAttribute(Qt::WA_Hover);
+    }
+    QSize sizeHint() const override
+    {
+        const QFontMetrics bold(scaled(font(), 0.9, QFont::DemiBold));
+        return {bold.horizontalAdvance(text()) + 22, bold.height() + 8};
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QRectF box = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
+        const double radius = box.height() / 2;
+        // Die andere Hälfte der Pille liegt ausserhalb und wird abgeschnitten
+        const QRectF pill = m_first ? box.adjusted(0, 0, 2 * radius, 0) : box.adjusted(-2 * radius, 0, 0, 0);
+        p.setClipRect(rect());
+        const theme::Ui border = hasFocus() ? theme::Ui::Accent : isChecked() ? theme::Ui::CheckedBorder : theme::Ui::FieldBorder;
+        p.setPen(QPen(theme::color(border), hasFocus() ? 1.5 : 1));
+        p.setBrush(theme::color(isChecked() ? theme::Ui::Checked : underMouse() ? theme::Ui::PanelHover : theme::Ui::Field));
+        p.drawRoundedRect(pill, radius, radius);
+        if (m_first) {
+            p.setPen(QPen(theme::color(theme::Ui::FieldBorder), 1));
+            p.drawLine(QPointF(width() - 0.5, 0.5), QPointF(width() - 0.5, height() - 0.5));
+        }
+        p.setFont(scaled(font(), 0.9, isChecked() ? QFont::DemiBold : QFont::Normal));
+        p.setPen(isChecked() ? textColor() : mutedColor());
+        p.drawText(rect(), Qt::AlignCenter, text());
+    }
+
+private:
+    bool m_first;
 };
 
 constexpr int kThumbW = 150; // Vorschau der Vorlagen-Kacheln
@@ -617,8 +685,42 @@ QList<StartPanel::Format> StartPanel::formats()
         // wie «Präsentation 16:9» in «Grösse ändern …» und der oberen Leiste (PageFormats)
         {QStringLiteral("praesentation"), tr("Präsentation 16:9"), tr("%1 × %2 px").arg(1920).arg(1080), {1920 * px, 1080 * px}, true,
          tr("Folien Vortrag Bildschirm Breitbild")},
-        {QStringLiteral("custom"), tr("Eigene Grösse …"), tr("Breite × Höhe"), {}, false, tr("Format Breite Höhe leer neu")},
     };
+}
+
+QList<StartPanel::Format> StartPanel::blankFormats(const QLocale& locale)
+{
+    // Letter und Legal nur, wo man sie braucht (USA, Kanada); sonst bleibt die Reihe ruhig
+    const bool northAmerica = locale.territory() == QLocale::UnitedStates || locale.territory() == QLocale::Canada;
+    const QStringList ids{QStringLiteral("a3"), QStringLiteral("a4"), QStringLiteral("a5"), QStringLiteral("a6")};
+    QList<Format> out;
+    for (const pageformat::Format& f : pageformat::formats()) {
+        const bool letter = f.id == QLatin1String("letter") || f.id == QLatin1String("legal");
+        if (ids.contains(f.id) || (letter && northAmerica))
+            out.append({f.id, f.name, pageformat::sizeText(f.mm, false), f.mm, false,
+                        tr("Leere Seite Blatt Papier Hochformat Querformat")});
+    }
+    out.append({QStringLiteral("custom"), tr("Eigene Grösse …"), tr("Breite × Höhe"), {}, false, tr("Format Breite Höhe leer neu")});
+    return out;
+}
+
+void StartPanel::setBlankLandscape(bool landscape)
+{
+    m_blankLandscape = landscape;
+    if (m_portrait) {
+        m_portrait->setChecked(!landscape);
+        m_landscape->setChecked(landscape);
+    }
+    for (const auto& [format, tile] : m_formatTiles)
+        if (tile->parentWidget() == m_blankBox)
+            static_cast<FormatTile*>(tile)->setLandscape(landscape);
+    QSettings().setValue(QStringLiteral("startPanel/blankLandscape"), landscape);
+}
+
+bool StartPanel::isFormatTile(const QObject* object) const
+{
+    const QObject* parent = object ? object->parent() : nullptr;
+    return parent && (parent == m_formatBox || parent == m_blankBox);
 }
 
 StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
@@ -672,7 +774,9 @@ StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
         auto* head = new QHBoxLayout;
         head->setSpacing(14);
         auto* mark = new QLabel(column);
-        mark->setPixmap(QIcon(QStringLiteral(":/brand/tangenta.svg")).pixmap(QSize(44, 44)));
+        mark->setObjectName(QStringLiteral("startLoadingMark"));
+        // in der Saison mit Mütze (Season.h)
+        season::setBrandMark(mark, 44, m_loading);
         head->addWidget(mark);
         auto* names = new QVBoxLayout;
         names->setSpacing(0);
@@ -765,7 +869,8 @@ QWidget* StartPanel::buildHome()
     brand->setSpacing(10);
     brand->addStretch(1);
     auto* mark = new QLabel(hero);
-    mark->setPixmap(QIcon(QStringLiteral(":/brand/tangenta.svg")).pixmap(QSize(30, 30)));
+    mark->setObjectName(QStringLiteral("startMark"));
+    season::setBrandMark(mark, 30, hero);
     brand->addWidget(mark);
     auto* title = new QLabel(QStringLiteral("TANGENTA"), hero);
     title->setObjectName(QStringLiteral("startTitle"));
@@ -805,7 +910,7 @@ QWidget* StartPanel::buildHome()
     m_formatBox->setObjectName(QStringLiteral("startFormats"));
     auto* formatFlow = new FlowLayout(m_formatBox, 6, 6, true);
     for (const Format& f : formats()) {
-        auto* tile = new FormatTile(f, m_formatBox);
+        auto* tile = new FormatTile(f, false, m_formatBox);
         tile->setObjectName(QStringLiteral("startFormat-") + f.id);
         tile->installEventFilter(this);
         formatFlow->addWidget(tile);
@@ -819,6 +924,60 @@ QWidget* StartPanel::buildHome()
         });
     }
     heroLayout->addWidget(m_formatBox);
+
+    // Leere Seite (ROKA 18.12.2026): ruhiger als die Zweck-Kacheln; Schalter Hoch-/Querformat für Vorschau und Seite
+    m_blankLandscape = QSettings().value(QStringLiteral("startPanel/blankLandscape"), false).toBool();
+    m_blankRow = new QWidget(hero);
+    m_blankRow->setObjectName(QStringLiteral("startBlank"));
+    auto* blankLayout = new QVBoxLayout(m_blankRow);
+    blankLayout->setContentsMargins(0, 4, 0, 0);
+    blankLayout->setSpacing(6);
+    auto* blankHead = new QHBoxLayout;
+    blankHead->setSpacing(0);
+    blankHead->addStretch(1);
+    blankHead->addWidget(sectionLabel(tr("Leere Seite"), m_blankRow));
+    blankHead->addSpacing(14);
+    auto* orientation = new QButtonGroup(m_blankRow);
+    orientation->setExclusive(true);
+    m_portrait = new Segment(tr("Hochformat"), true, m_blankRow);
+    m_portrait->setObjectName(QStringLiteral("startBlankPortrait"));
+    m_portrait->setToolTip(tr("Leere Seiten im Hochformat anlegen"));
+    m_landscape = new Segment(tr("Querformat"), false, m_blankRow);
+    m_landscape->setObjectName(QStringLiteral("startBlankLandscape"));
+    m_landscape->setToolTip(tr("Leere Seiten im Querformat anlegen"));
+    for (QAbstractButton* b : {m_portrait, m_landscape}) {
+        orientation->addButton(b);
+        blankHead->addWidget(b);
+        b->installEventFilter(this);
+    }
+    connect(m_landscape, &QAbstractButton::toggled, this, [this](bool on) {
+        if (on != m_blankLandscape)
+            setBlankLandscape(on);
+    });
+    blankHead->addStretch(1);
+    blankLayout->addLayout(blankHead);
+    m_blankBox = new QWidget(m_blankRow);
+    m_blankBox->setObjectName(QStringLiteral("startBlankFormats"));
+    auto* blankFlow = new FlowLayout(m_blankBox, 4, 4, true);
+    // Papier der Regionaleinstellung: QLocale() ist die des Systems, solange niemand QLocale::setDefault ruft (Tests)
+    for (const Format& f : blankFormats(QLocale())) {
+        auto* tile = new FormatTile(f, true, m_blankBox);
+        tile->setObjectName(QStringLiteral("startFormat-") + f.id);
+        tile->installEventFilter(this);
+        blankFlow->addWidget(tile);
+        m_formatTiles.append({f, tile});
+        m_formatFields << templates::searchFields(f.name, f.detail, f.keywords);
+        connect(tile, &QAbstractButton::clicked, this, [this, tile] {
+            const QSizeF size = tile->pageSize();
+            if (size.isEmpty())
+                emit newRequested(); // Eigene Grösse: Dialog «Neues Dokument erstellen»
+            else
+                emit formatRequested(pageformat::name(size), size, false);
+        });
+    }
+    blankLayout->addWidget(m_blankBox);
+    heroLayout->addWidget(m_blankRow);
+    setBlankLandscape(m_blankLandscape);
     page->addWidget(hero);
 
     // --- Rumpf
@@ -1163,6 +1322,11 @@ void StartPanel::applyFilter()
     for (int i = 0; i < m_formatTiles.size(); ++i)
         m_formatTiles[i].second->setVisible(words.isEmpty() || templates::matchScore(words, m_formatFields[i]) > 0);
     m_formatBox->layout()->invalidate();
+    bool blankHit = false;
+    for (const auto& [format, tile] : m_formatTiles)
+        blankHit = blankHit || (tile->parentWidget() == m_blankBox && !tile->isHidden());
+    m_blankRow->setVisible(blankHit);
+    m_blankBox->layout()->invalidate();
     // Vorlagen: Kategorie, Farbe, Suchtext; mit Suchtext die besten zuerst
     struct Hit {
         int score;
@@ -1309,7 +1473,7 @@ bool StartPanel::openFirstHit()
         return false;
     QList<QAbstractButton*> hits = visibleHits();
     if (!query)
-        hits.erase(std::remove_if(hits.begin(), hits.end(), [this](QAbstractButton* b) { return b->parentWidget() == m_formatBox; }), hits.end());
+        hits.erase(std::remove_if(hits.begin(), hits.end(), [this](QAbstractButton* b) { return isFormatTile(b); }), hits.end());
     if (hits.isEmpty())
         return false;
     hits.first()->click();
@@ -1386,7 +1550,7 @@ bool StartPanel::eventFilter(QObject* watched, QEvent* event)
     case Qt::Key_Up:
     case Qt::Key_Down:
         // Chips und Farben: nur links/rechts unter sich, sonst Formate und Vorlagen
-        if (button->parentWidget() == m_formatBox || button->parentWidget() == m_tileBox) {
+        if (isFormatTile(button) || button->parentWidget() == m_tileBox) {
             moveFocus(button, key->key());
             return true;
         }

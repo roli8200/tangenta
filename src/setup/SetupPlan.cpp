@@ -155,13 +155,15 @@ void SetupPlan::applyTypical()
         templateLangs.insert(lang);
     const QStringList cats = m_manifest.templateCategories();
     templateCats = QSet<QString>(cats.cbegin(), cats.cend());
-    directMl = directMlAvailable();
+    const QStringList uiCodes = m_manifest.uiLanguageCodes();
+    uiLangs = QSet<QString>(uiCodes.cbegin(), uiCodes.cend());
+    directMl = directMlAvailable() || m_installed.directMlPresent;
 }
 
 void SetupPlan::setInstalled(const InstalledState& state)
 {
     m_installed = state;
-    directMl = directMlAvailable();
+    directMl = directMlAvailable() || state.directMlPresent;
     if (state.updateCheck >= 0)
         updateCheck = state.updateCheck == 1;
     if (!state.installed && state.legacyBundleKey.isEmpty()) {
@@ -179,7 +181,12 @@ void SetupPlan::setInstalled(const InstalledState& state)
 
 bool SetupPlan::directMlAvailable() const
 {
-    return m_installed.gpu && !m_manifest.offline();
+    return m_installed.gpu && (!m_manifest.offline() || m_manifest.directMlEmbedded);
+}
+
+bool SetupPlan::directMlOffered() const
+{
+    return directMlAvailable() || m_installed.directMlPresent;
 }
 
 void SetupPlan::applyInteractiveDefaults()
@@ -203,6 +210,10 @@ void SetupPlan::reset()
         templateLangs = pick(m_installed.templateLangs, m_manifest.templateLanguages(), nullptr);
     if (!m_installed.templateCats.isEmpty())
         templateCats = pick(m_installed.templateCats, m_manifest.templateCategories(), nullptr);
+    if (!m_installed.uiLangs.isEmpty()) {
+        uiLangs = pick(m_installed.uiLangs, QStringList{QStringLiteral("de")} + m_manifest.uiLanguageCodes(), nullptr);
+        uiLangs.remove(QStringLiteral("de"));
+    }
     if (action == Action::Modify) {
         models.clear();
         for (const QString& file : m_installed.models)
@@ -256,6 +267,13 @@ QString SetupPlan::templateLangSpec() const { return listSpec(templateLangs, m_m
 
 QString SetupPlan::templateCatSpec() const { return listSpec(templateCats, m_manifest.templateCategories()); }
 
+QString SetupPlan::uiLangSpec() const
+{
+    // Ohne Zusatzsprache: «de» statt «None» (Deutsch bleibt immer)
+    const QString spec = listSpec(uiLangs, m_manifest.uiLanguageCodes());
+    return spec == QLatin1String("None") ? QStringLiteral("de") : spec;
+}
+
 QStringList SetupPlan::selectedModelFiles() const
 {
     QStringList out;
@@ -276,7 +294,16 @@ QStringList SetupPlan::removedModelFiles() const
     return out;
 }
 
-qint64 SetupPlan::programBytes() const { return m_manifest.programBytes; }
+qint64 SetupPlan::programBytes() const { return m_manifest.programBytes + uiLangBytes(); }
+
+qint64 SetupPlan::uiLangBytes() const
+{
+    qint64 sum = 0;
+    for (const UiLanguageInfo& l : m_manifest.uiLanguages)
+        if (uiLangs.contains(l.code))
+            sum += l.bytes;
+    return sum;
+}
 
 qint64 SetupPlan::fontBytes() const
 {
@@ -379,6 +406,8 @@ QList<QPair<QString, QString>> SetupPlan::msiProperties() const
         out.append({QStringLiteral("FONTS"), fontsSpec()});
         out.append({QStringLiteral("TEMPLATELANG"), templateLangSpec()});
         out.append({QStringLiteral("TEMPLATECATS"), templateCatSpec()});
+        if (!m_manifest.uiLanguages.isEmpty()) // Pakete bis 0.96: Sprachen nicht wählbar
+            out.append({QStringLiteral("UILANG"), uiLangSpec()});
         // In «Apps» steht der Eintrag des Setups (Ändern, Entfernen), nicht das MSI
         out.append({QStringLiteral("ARPSYSTEMCOMPONENT"), QStringLiteral("1")});
     }
@@ -402,6 +431,37 @@ QString SetupPlan::msiCommandLine() const
     for (const auto& p : msiProperties())
         parts << p.first + QLatin1Char('=') + quoteProperty(p.second);
     return parts.join(QLatin1Char(' '));
+}
+
+QString SetupPlan::maintenanceSwitch(const QStringList& args)
+{
+    const auto has = [&args](std::initializer_list<const char*> names) {
+        for (const QString& a : args)
+            for (const char* n : names)
+                if (a.compare(QLatin1String(n), Qt::CaseInsensitive) == 0)
+                    return true;
+        return false;
+    };
+    if (has({"--uninstall", "/uninstall", "/x"}))
+        return QStringLiteral("uninstall");
+    if (has({"--repair", "/repair"}))
+        return QStringLiteral("repair");
+    if (has({"--modify", "/modify"}))
+        return QStringLiteral("modify");
+    return {};
+}
+
+bool SetupPlan::applyMaintenance(const QString& preselect)
+{
+    const bool present = m_installed.installed || !m_installed.legacyBundleKey.isEmpty();
+    if (preselect == QLatin1String("uninstall")) {
+        if (!present)
+            return false;
+        action = Action::Uninstall;
+    } else if (preselect == QLatin1String("repair") && m_installed.installed && m_installed.sameVersion) {
+        action = Action::Repair;
+    }
+    return true;
 }
 
 bool SetupPlan::applyCommandLine(const QStringList& args, QStringList* errors)
@@ -437,6 +497,11 @@ bool SetupPlan::applyCommandLine(const QStringList& args, QStringList* errors)
         } else if (k == QLatin1String("TEMPLATELANG")) {
             if (!value.trimmed().isEmpty()) // leer = automatisch (wie bisher)
                 templateLangs = pick(value, m_manifest.templateLanguages(), &unknown);
+        } else if (k == QLatin1String("UILANG")) {
+            if (!value.trimmed().isEmpty()) { // leer = bisherige Auswahl bzw. alle
+                uiLangs = pick(value, QStringList{QStringLiteral("de")} + m_manifest.uiLanguageCodes(), &unknown);
+                uiLangs.remove(QStringLiteral("de"));
+            }
         } else if (k == QLatin1String("TEMPLATECATS")) {
             if (!value.trimmed().isEmpty())
                 templateCats = pick(value, m_manifest.templateCategories(), &unknown);

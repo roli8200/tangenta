@@ -170,9 +170,9 @@ Adobe, Illustrator und InDesign sind Marken von Adobe Inc. TANGENTA steht in kei
 | Menüleiste | oben | kurze Menüs mit den wichtigsten Befehlen, rechts der Wechsel der Perspektive |
 | [Obere Leiste](#simple-topbar) | darunter | Startseite, Rückgängig, Name und Format des Dokuments, **Grösse ändern …**, **Herunterladen** |
 | [Kontextleiste](#simple-context) | darunter | Farbe, Schrift, Grösse und mehr für das, was ausgewählt ist; dazu das kurze [Kontextmenü](#simple-contextmenu) mit der rechten Maustaste |
-| [Seitenleiste](#simple-sidebar) | links | Vorlagen, Layouts, Elemente, Text, Fotos, Bildersuche, Marke, KI und Ebenen |
+| [Seitenleiste](#simple-sidebar) | links | Vorlagen, Marke, Layouts, Elemente, Text, Fotos, Bildersuche, KI und Ebenen |
 | Zeichenfläche | Mitte | die Seite |
-| [Seitenstreifen](#simple-pages) | unten | alle Seiten als kleine Bilder, neue Seiten, Zoom |
+| [Seitenstreifen](#simple-pages) | rechts (wahlweise unten) | alle Seiten als kleine Bilder, neue Seiten, Zoom |
 | Statusleiste | ganz unten | Mausposition, Angaben zur Auswahl, Meldungen |
 
 ### Menüs und Tastenkürzel {#simple-menus}
@@ -183,7 +183,7 @@ Die Menüs in «Einfach» zeigen nur die wichtigsten Befehle:
 |---|---|
 | **Datei** | Neu, Neu aus Vorlage, Öffnen, Zuletzt geöffnete, Speichern, Speichern unter, Als Vorlage speichern, **Grösse ändern …**, **Herunterladen …**, **Vor dem Druck prüfen …**, Als PDF freigeben, Exportieren, Drucken, Beenden |
 | **Bearbeiten** | Rückgängig, Wiederholen, Ausschneiden, Kopieren, Einfügen, Duplizieren, Löschen, Alles auswählen, **Link …** (`Strg+H`), **Alternativtext …** |
-| **Ansicht** | Vergrössern, Verkleinern, Seite einpassen, Buchansicht, **Sicherheitsabstand anzeigen**, Hilfslinien, **Spalten und Ränder …**, Sprache |
+| **Ansicht** | Vergrössern, Verkleinern, Seite einpassen, Buchansicht, **Seiten rechts** oder **Seiten unten**, **Sicherheitsabstand anzeigen**, Hilfslinien, **Spalten und Ränder …**, Sprache |
 | **Anordnen** | nach vorn und nach hinten, Gruppieren, Gruppierung aufheben |
 | **Fenster** | Perspektive |
 | **Hilfe** | wie in «Fortgeschritten» (zuoberst die **Befehlssuche …**), dazu **Hinweise wieder anzeigen** |
@@ -209,7 +209,8 @@ Die Startseite hilft beim Anfangen: Sie fragt «Was möchten Sie gestalten?» un
 | Kalender A3 quer | 420 × 297 mm |
 | Instagram-Beitrag | 1080 × 1350 px |
 | Präsentation 16:9 | 1920 × 1080 px |
-| Eigene Grösse … | öffnet den Dialog [Neues Dokument erstellen](01-erste-schritte.md#dlg-new-document) |
+
+**Leere Seite:** Die ruhigere Reihe darunter legt ein leeres Dokument in einem Papierformat an: **A3**, **A4**, **A5** und **A6**; ist Windows auf die USA oder Kanada eingestellt, auch **Letter** und **Legal**. Der Schalter **Hochformat | Querformat** dreht die Vorschau der Kacheln und die neue Seite (A4 quer = 297 × 210 mm); TANGENTA merkt sich die Wahl. **Eigene Grösse …** am Ende der Reihe öffnet den Dialog [Neues Dokument erstellen](01-erste-schritte.md#dlg-new-document). Die Suche findet auch diese Formate («A4», «leer»).
 
 **Links** stehen **Neues Dokument …**, **Neu aus Vorlage …** und **Öffnen …**, darunter die zuletzt geöffneten Dateien und die Hilfe (**Erste Schritte**, **Tutorial-Videos**). Dateien können Sie auch einfach auf die Startseite ziehen.
 
@@ -244,12 +245,12 @@ Die Seitenleiste links enthält alles, was Sie auf die Seite bringen. Sie besteh
 | Register | Inhalt |
 |---|---|
 | [Vorlagen](#simple-vorlagen) | fertige Gestaltungen für die Seite, als neue Seite oder als neues Dokument |
+| [Marke](#simple-marke) | Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; [Farbpaletten und Schriftpaare](#simple-marke-styles) fürs ganze Dokument |
 | [Layouts](#simple-layouts) | Grundlayouts mit Fotofeldern, Texten und Farbflächen für die aktuelle Seite |
 | [Elemente](#simple-elemente) | Formen, Linien, Symbole, Sticker, Fotorahmen, Raster, Diagramme, Hintergründe, Tabelle, QR-Code |
 | [Text](#simple-text) | Überschrift, Untertitel, Fliesstext, die Absatzstile des Dokuments und fertige [Schriftkombinationen](#simple-text-combos) |
 | [Fotos](#simple-fotos) | eigene Bilder und die Bilder, die schon im Dokument sind |
 | [Bildersuche](#simple-bildersuche) | freie Fotos und Symbole aus dem Internet, mit Urheber und Lizenz |
-| [Marke](#simple-marke) | Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; [Farbpaletten und Schriftpaare](#simple-marke-styles) fürs ganze Dokument |
 | [KI](#simple-ki) | Bilder mit KI zeichnen, verbessern, erweitern, freistellen, Texte übersetzen |
 | [Ebenen](#simple-ebenen) | die Objekte der Seite als Liste: auswählen, ordnen, ausblenden, sperren |
 
@@ -315,23 +316,23 @@ Jede Gruppe zeigt die wichtigsten Layouts; **Alle anzeigen ›** öffnet die gan
 
 ### Fotocollage und Raster {#simple-layouts-photos}
 
-Ein bis sechzehn Fotofelder: ein grosses Foto, zwei nebeneinander oder übereinander, ein grosses links oder rechts mit zwei daneben, drei Spalten, ein grosses Foto mit einem Streifen oder kleinen Fotos ringsum, ein Mosaik, Raster mit vier bis sechzehn Feldern und drei schräge Polaroids. Viele gibt es auch randlos. Zwischen den Feldern bleibt überall derselbe Abstand.
+Ein bis sechzehn Fotofelder: ein grosses Foto, zwei nebeneinander oder übereinander, ein grosses links oder rechts mit zwei daneben, drei Spalten, ein grosses Foto mit einem Streifen oder kleinen Fotos ringsum, ein Mosaik, ein Windrad aus fünf Feldern, eine Treppe aus drei Fotos, zwei versetzte Hochformate, drei runde Fotos, Raster mit vier bis sechzehn Feldern sowie drei oder vier schräge Polaroids. Viele gibt es auch randlos. Zwischen den Feldern bleibt überall derselbe Abstand.
 
 ### Foto und Text {#simple-layouts-phototext}
 
-Ein Foto mit Titel und Text: Foto oben und Text darunter, Foto links und Text rechts, ganzseitiges Foto mit einem Titelfeld, Foto mit Bildunterschrift, zwei Fotos mit Titel, drei Fotos mit je einem Text, ein rundes Foto mit Text und eine Magazinseite mit zwei Textspalten.
+Ein Foto mit Titel und Text: Foto oben und Text darunter, Foto links und Text rechts, ganzseitiges Foto mit einem Titelfeld, Foto mit Bildunterschrift, zwei Fotos mit Titel, drei Fotos mit je einem Text, ein rundes Foto mit Text, eine Magazinseite mit zwei Textspalten, ein Schweizer Raster mit Randspalte, ein Porträt mit rundem Foto, ein Polaroid mit Text, ein Galeriefoto mit viel Weissraum, ein Fotostreifen, ein versetzter Titelkasten auf dem Foto und Text zwischen zwei Fotos.
 
 ### Text {#simple-layouts-text}
 
-Seiten nur mit Text: Titel und Untertitel, Titel und Text, Titel mit zwei oder drei Spalten, ein Zitat, eine Liste und ein Programm mit Zeiten (Tabulator zwischen Zeit und Programmpunkt).
+Seiten nur mit Text: Titel und Untertitel, Titel und Text, Titel mit zwei oder drei Spalten, ein Zitat, eine Liste und ein Programm mit Zeiten (Tabulator zwischen Zeit und Programmpunkt). Dazu asymmetrische Seiten mit Randspalte, grosse Schrift, Fragen und Antworten, drei nummerierte Schritte, zwei Artikel übereinander, zwei Listen im Vergleich und ein Titel unten mit viel Weissraum.
 
 ### Mit Farbfläche {#simple-layouts-color}
 
-Layouts mit einer Fläche in der Hauptfarbe des Dokuments (mit CI-Paket dessen Hausfarbe): Farbband oben, Foto mit Farbband unten, halb Foto und halb Farbe, Farbfläche links, eine Einladungskarte auf zart getöntem Grund, ein Foto auf einer Farbfläche und ein Zitat zwischen zwei Fotos. Die Texte auf der Farbfläche sind hell. Die Farbe ändern Sie wie bei jedem Objekt in der [Kontextleiste](#simple-context).
+Layouts mit einer Fläche in der Hauptfarbe des Dokuments (mit CI-Paket dessen Hausfarbe): Farbband oben, Foto mit Farbband unten, halb Foto und halb Farbe, Farbfläche links, eine Einladungskarte auf zart getöntem Grund, ein Foto auf einer Farbfläche, ein Zitat zwischen zwei Fotos, ein Foto auf einer versetzten Farbfläche, ein schmaler Farbstreifen, ein Titelkasten mitten auf dem Foto, ein farbiger Rahmen, eine Farbecke, ein Schachbrett aus Fotos und Farbflächen, drei Farbkarten, ein Farbetikett und ein Farbband quer über dem Foto. Die Texte auf der Farbfläche sind hell. Die Farbe ändern Sie wie bei jedem Objekt in der [Kontextleiste](#simple-context).
 
 ### Layouts nach Anlass {#simple-layouts-occasions}
 
-Weitere Kategorien richten eine Seite für einen bestimmten Zweck ein: **Flyer**, **Plakat**, **Einladung**, **Glückwunschkarte**, **Visitenkarte**, **Brief**, **Rechnung und Offerte**, **Menükarte**, **Social Media** und **Präsentation**. Es sind Anordnungen aus Platzhaltern, keine fertigen Vorlagen: Fotofelder, Mustertexte, Linien und Farbflächen im Satzspiegel, mit Abstand zum Rand.
+Weitere Kategorien richten eine Seite für einen bestimmten Zweck ein: **Flyer**, **Plakat**, **Einladung**, **Glückwunschkarte**, **Visitenkarte**, **Brief**, **Rechnung und Offerte**, **Menükarte**, **Social Media** und **Präsentation**. Es sind Anordnungen aus Platzhaltern, keine fertigen Vorlagen: Fotofelder, Mustertexte, Linien und Farbflächen im Satzspiegel, mit Abstand zum Rand. Jede Kategorie bietet 13 bis 21 verschiedene Anordnungen, zum Beispiel Schweizer Raster, Magazintitel, geteilte Seiten, Farbrahmen, Polaroids und runde Fotos, Preislisten, Programme mit Zeiten, Gutschein, Rechnung nach Aufwand, Zahlungserinnerung, Lieferschein, Festmenü, Team- und Zeitplanfolien.
 
 - Jedes Layout ist für bestimmte Formate gedacht, etwa «Visitenkarte 85 × 55 mm» oder «Folie 16:9 oder 4:3»; der Tooltip der Kachel nennt sie. Die Layouts für die Ausrichtung Ihrer Seite (hoch, quer, quadratisch) stehen in jeder Kategorie vorne. Auf anderen Formaten passen sie sich trotzdem an.
 - **Brief** und **Rechnung und Offerte** setzen die Adresse nach Schweizer Norm (SN 010130) rechts ins Fenster des Couverts C5/C6: 118 mm vom linken und 50 mm vom oberen Rand. **Rechnung mit QR-Rechnung** bringt unten den Zahlteil mit Empfangsschein (210 × 105 mm), mit Zahlungsempfänger, Währung und Sprache aus **Extras › Optionen › Global › QR-Rechnung**; die übrigen Felder enden darüber. Auf einer Seite, die kleiner als A4 hoch ist, fehlt der Zahlteil.
@@ -1014,18 +1015,30 @@ Wählen Sie einen Stil (**Bleistift**, **Kohle**, **Tusche**, **Aquarell**, **Im
 
 ## Seiten: der Seitenstreifen {#simple-pages}
 
-Der Seitenstreifen unten zeigt alle Seiten als kleine Bilder. Die aktuelle Seite ist hervorgehoben.
+Der Seitenstreifen rechts neben der Seite zeigt alle Seiten als kleine Bilder untereinander. Die aktuelle Seite ist hervorgehoben.
 
 | Teil | Wirkung |
 |---|---|
 | Klick auf ein Seitenbild | wechselt zu dieser Seite |
+| Doppelklick auf ein Seitenbild | wechselt zu dieser Seite und passt sie ins Fenster ein |
+| Pfeiltasten | zur nächsten oder vorherigen Seite |
 | Ziehen eines Seitenbilds | ordnet die Seiten neu (ein Rückgängig-Schritt) |
-| Rechtsklick | **Duplizieren** oder **Löschen** der Seite |
+| Rechtsklick auf ein Seitenbild | **Duplizieren** oder **Löschen** der Seite, dazu **Seiten rechts** und **Seiten unten** |
+| Rechtsklick daneben | **Seiten rechts** und **Seiten unten** |
 | **+** | fügt nach der aktuellen Seite eine Seite in derselben Grösse ein |
 | **Rasteransicht** | zeigt alle Seiten nebeneinander (Mehrseitenansicht); dort bearbeiten Sie sie auch |
 | Zoom | **Seite einpassen** oder eine feste Stufe von 25 % bis 400 % |
 
-In einem niedrigen Fenster (zum Beispiel auf einem kleinen Notebook) wird der Streifen schmaler: Die Seitenbilder werden kleiner und tragen ihre Nummer selbst. So bleibt mehr Platz für die Seite.
+### Rechts oder unten {#simple-pages-placement}
+
+Breitbildschirme (16:9) haben wenig Höhe, und Hochformate wie Flyer, Plakate und Briefe richten sich nach der Höhe. Deshalb steht der Streifen von Anfang an rechts: Die Seite wird so grösser. Wer meist im Querformat arbeitet, legt ihn lieber unter die Seite.
+
+- **Ansicht › Seiten unten**: der Streifen liegt waagrecht unter der Seite, die Seitenbilder nebeneinander.
+- **Ansicht › Seiten rechts**: wieder senkrecht rechts.
+
+Dieselben zwei Befehle stehen im Kontextmenü des Streifens. TANGENTA merkt sich die Wahl für den nächsten Start. Öffnen Sie über **Mehr …** ein Andockfenster wie **Objekteigenschaften**, steht es links neben dem Streifen; der Streifen behält seine Breite.
+
+In einem kleinen Fenster wird der Streifen kompakter: Die Seitenbilder werden kleiner und tragen ihre Nummer selbst. Rechts geschieht das in einem schmalen Fenster (weniger als 1400 Pixel breit), unten in einem niedrigen (weniger als 900 Pixel hoch). So bleibt mehr Platz für die Seite.
 
 ## Grösse ändern {#simple-resize}
 

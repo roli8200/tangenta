@@ -86,6 +86,8 @@ Job Job::fromPlan(const SetupPlan& plan)
     job.totalBytes = plan.totalBytes();
     job.setupUrl = plan.setupUrl;
     job.directMl = plan.directMl && plan.action != Action::Uninstall;
+    job.removeDirectMl = !plan.directMl && plan.installed().directMlPresent
+                         && (plan.action == Action::Modify || plan.action == Action::Upgrade);
     for (const QString& file : job.models)
         if (const ModelInfo* m = plan.manifest().model(file); m && !plan.installed().models.contains(file, Qt::CaseInsensitive))
             job.modelBytes += m->bytes;
@@ -114,7 +116,8 @@ QJsonObject Job::toJson() const
             {QStringLiteral("totalBytes"), double(totalBytes)},
             {QStringLiteral("keepSetup"), keepSetup},
             {QStringLiteral("setupUrl"), setupUrl},
-            {QStringLiteral("directMl"), directMl}};
+            {QStringLiteral("directMl"), directMl},
+            {QStringLiteral("removeDirectMl"), removeDirectMl}};
 }
 
 Job Job::fromJson(const QJsonObject& o)
@@ -136,6 +139,7 @@ Job Job::fromJson(const QJsonObject& o)
     job.keepSetup = o.value(QStringLiteral("keepSetup")).toBool(true);
     job.setupUrl = o.value(QStringLiteral("setupUrl")).toString();
     job.directMl = o.value(QStringLiteral("directMl")).toBool();
+    job.removeDirectMl = o.value(QStringLiteral("removeDirectMl")).toBool();
     return job;
 }
 
@@ -180,9 +184,12 @@ void DryRunEngine::start(const Job& job)
             m_steps << Step{m_manifest.offline() ? QStringLiteral("model") : QStringLiteral("download"), m ? m->name : file,
                             2 + double(bytes) / (40.0 * 1024 * 1024), bytes};
         }
-    // DirectML von nuget.org (wie SetupWorker::placeDirectMl)
-    if (!removing && job.directMl)
-        m_steps << Step{QStringLiteral("download"), QStringLiteral("DirectML"), 2, directml::source().packed};
+    // DirectML von nuget.org bzw. aus dem Offline-Setup (wie SetupWorker::placeDirectMl)
+    if (!removing && job.directMl) {
+        const bool embedded = m_manifest.offline() && m_manifest.directMlEmbedded;
+        m_steps << Step{embedded ? QStringLiteral("model") : QStringLiteral("download"), QStringLiteral("DirectML"), 2,
+                        embedded ? directml::source().bytes : directml::source().packed};
+    }
     m_steps << Step{QStringLiteral("finish"), QString(), 2, 0};
     m_total = 0;
     for (const Step& s : std::as_const(m_steps))

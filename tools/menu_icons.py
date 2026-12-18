@@ -546,6 +546,9 @@ ICONS['help-web'] = ('<circle cx="12" cy="12" r="9.5" fill="url(#paper)" ' + S +
 ICONS['help-update'] = ('<circle cx="12" cy="12" r="9.5" fill="url(#paper)" ' + S + '/>'
                         '<path d="M12 6.5v8M8.5 11l3.5 3.8 3.5-3.8" fill="none" stroke="' + GREEN + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
                         '<path d="M7.5 17.5h9" fill="none" stroke="' + GREEN + '" stroke-width="2" stroke-linecap="round"/>')
+ICONS['help-feedback'] = ('<path d="M4.5 3.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8.5l-5 4.5v-4.5h-1.5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" '
+                          'fill="url(#paper)" ' + S + '/>'
+                          '<path d="M6.5 7.5h11M6.5 10.2h11M6.5 12.9h6" stroke="' + BLUE + '" stroke-width="1.3" stroke-linecap="round"/>')
 ICONS['help-contents'] = ('<path d="M3 5.5c3-1.3 6-1.3 9 .5v14c-3-1.8-6-1.8-9-.5z" fill="url(#paper)" ' + S + '/>'
                           '<path d="M21 5.5c-3-1.3-6-1.3-9 .5v14c3-1.8 6-1.8 9-.5z" fill="url(#paper)" ' + S + '/>'
                           '<circle cx="17.5" cy="16.5" r="5" fill="url(#blue)" ' + S + '/>'

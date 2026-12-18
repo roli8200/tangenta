@@ -162,12 +162,7 @@ int main(int argc, char* argv[])
     options.dryRun = dryRun || options.package.isEmpty();
     options.dryRunMs = valueAfter(args, {"--dry-run-ms"}).isEmpty() ? 9000 : valueAfter(args, {"--dry-run-ms"}).toInt();
     options.passive = hasArg(args, {"--passive", "/passive"});
-    if (hasArg(args, {"--uninstall", "/uninstall"}))
-        options.preselect = QStringLiteral("uninstall");
-    else if (hasArg(args, {"--repair", "/repair"}))
-        options.preselect = QStringLiteral("repair");
-    else if (hasArg(args, {"--modify", "/modify"}))
-        options.preselect = QStringLiteral("modify");
+    options.preselect = SetupPlan::maintenanceSwitch(args); // uninstall, repair, modify
 
     SetupWindow window(plan, options);
     const QString shots = valueAfter(args, {"--screenshots"});

@@ -34,6 +34,7 @@ To switch it off, clear **Check for new versions at startup** under **Tools › 
 | Materials and HDRIs (3D) | “More Materials …” or “More HDRIs …” | ambientCG, Poly Haven | requests for the catalogue and the chosen files; search term to ambientCG only |
 | Open from address | “Open from address …” or a `tangenta:` link | the server you name (WebDAV, e.g. ThurWiki or SharePoint) | the document and your sign-in; while it is open, TANGENTA renews the lock every 20 minutes |
 | Links | a click on a link, e.g. “TANGENTA on the Web”, “Tutorial videos” or a font source | your browser (tangenta.ch, YouTube, Google Fonts and others) | like any page you open in the browser |
+| Send feedback | “Help › Send feedback …” and your click on “Send” | tangenta.ch (InterSoft Networks) | type and text of the message, your e-mail address if you enter one; with the tick, version, build number, operating system, interface language and perspective |
 
 TANGENTA stores keys and passwords only on your computer and sends them only to the service they belong to; on Windows, server passwords are kept in the Windows Credential Manager. The MCP interface for other AI programs is switched off, and even when switched on it can only be reached from your own computer.
 
@@ -68,10 +69,20 @@ What a service does with the data it receives is governed by its own privacy pol
 
 The pages set no cookies and load no third-party scripts or fonts. Where a page shows a video, the player comes from YouTube; YouTube (Google) then receives your IP address and may set its own cookies.
 
-**05** / Contact
+**05** / Feedback
+
+## When you write to us.
+
+With **Help › Send feedback …** in the program or the [feedback form](https://tangenta.ch/en/feedback.html) on this website you send us a message. What is transmitted: the type (bug, suggestion, praise or question), your text and, if you enter it, your e-mail address. With the tick “Include version, build and Windows version”, the version number, build number, operating system, interface language and perspective are added; the website form sends your browser identification and the page language instead. The dialog and the form show exactly what will be sent before you send it.
+
+We read your message to fix bugs, consider suggestions and reply if you gave an e-mail address. It is sent by e-mail to the TANGENTA team (InterSoft Networks) and also stored as a file on the tangenta.ch server, where it is deleted after 12 months. We do not pass it on to third parties and do not use it for advertising.
+
+Protection against abuse without third-party services: before sending, your computer solves a small computing task (about one second). To keep the service from being flooded, the server accepts at most five messages per hour from one connection; for this it stores a salted hash of your IP address, not the address itself. There is no captcha, no cookies and no third-party script.
+
+**06** / Contact
 
 ## Questions?
 
-Publisher: Roland Käser (InterSoft Networks), [intersoft-networks.ch](https://intersoft-networks.ch). Ask questions about TANGENTA on [GitHub](https://github.com/roli8200/tangenta/issues); posts there are public.
+Publisher: Roland Käser (InterSoft Networks), [intersoft-networks.ch](https://intersoft-networks.ch). Ask questions about TANGENTA on [GitHub](https://github.com/roli8200/tangenta/issues); posts there are public. To reach us privately, use the [feedback form](https://tangenta.ch/en/feedback.html).
 
-Last updated: 16 December 2026
+Last updated: 18 December 2026

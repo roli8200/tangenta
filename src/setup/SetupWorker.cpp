@@ -278,6 +278,16 @@ Result Worker::perform(const Job& job)
     const double msiSpan = job.action == Action::Uninstall ? 1.0 : msiWeight / (msiWeight + modelWeight);
     m_msiSpan = msiSpan;
 
+    // Vorhandene DirectML.dll vor dem MSI sichern: eine ältere Fassung mit der DLL als Komponente entfernt sie beim
+    // Aktualisieren (VM-Test 18.12.2026); bleibt sie gewählt, legt placeDirectMl sie danach zurück
+    if (job.directMl && job.action != Action::Uninstall && directml::present(job.folder)) {
+        const QDir keep(QDir(m_payload).filePath(QStringLiteral("directml-keep")));
+        QDir().mkpath(keep.path());
+        for (const QString& name : {directml::dllName(), directml::source().licenseFile}) {
+            QFile::remove(keep.filePath(name));
+            QFile::copy(QDir(job.folder).filePath(name), keep.filePath(name));
+        }
+    }
     QString error;
     const int code = runMsi(job, &error);
     result.code = code;
@@ -515,14 +525,53 @@ QStringList Worker::placeModels(const Job& job, double base, double span)
     return missing;
 }
 
+namespace {
+// Datei kopieren und mit SHA-256 (hex, klein) prüfen, erst dann unter ihrem Namen
+bool copyChecked(const QString& from, const QString& to, const QByteArray& sha256)
+{
+    const QString part = to + QStringLiteral(".part");
+    QFile::remove(part);
+    if (!QFile::copy(from, part))
+        return false;
+    QFile file(part);
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    const bool ok = file.open(QIODevice::ReadOnly) && hash.addData(&file) && hash.result().toHex() == sha256;
+    file.close();
+    if (!ok) {
+        QFile::remove(part);
+        return false;
+    }
+    QFile::remove(to);
+    return QFile::rename(part, to);
+}
+} // namespace
+
 bool Worker::placeDirectMl(const Job& job)
 {
-    if (!job.directMl)
-        return true;
     const directml::Source source = directml::source();
+    if (!job.directMl) {
+        // Nur abgewählt entfernen (Ändern, Aktualisieren); sonst bleibt eine vorhandene DLL
+        if (job.removeDirectMl)
+            for (const QString& name : {directml::dllName(), source.licenseFile})
+                if (QFile::remove(QDir(job.folder).filePath(name)))
+                    log(QStringLiteral("Entfernt: %1").arg(name));
+        return true;
+    }
     if (directml::present(job.folder, source)) {
         log(QStringLiteral("DirectML %1 schon vorhanden").arg(source.version));
         return true;
+    }
+    // Im Offline-Setup enthalten (ROKA 18.12.2026) bzw. vor dem MSI gesichert: kopieren, Prüfsummen wie beim Laden
+    for (const char* sub : {"directml", "directml-keep"}) {
+        const QDir from(QDir(m_payload).filePath(QLatin1String(sub)));
+        if (!QFileInfo::exists(from.filePath(directml::dllName())))
+            continue;
+        report(QStringLiteral("model"), QStringLiteral("DirectML"));
+        const bool dll = copyChecked(from.filePath(directml::dllName()), QDir(job.folder).filePath(directml::dllName()), source.sha256);
+        const bool license = copyChecked(from.filePath(source.licenseFile), QDir(job.folder).filePath(source.licenseFile), source.licenseSha256);
+        log(QStringLiteral("DirectML %1 aus %2: %3").arg(source.version, QLatin1String(sub), dll && license ? QStringLiteral("abgelegt") : QStringLiteral("Prüfsumme falsch")));
+        if (dll && license)
+            return true;
     }
     report(QStringLiteral("download"), QStringLiteral("DirectML"), 0, source.packed);
     QNetworkProxyFactory::setUseSystemConfiguration(true);
@@ -741,20 +790,9 @@ int Worker::runQuiet(const QStringList& args)
     plan.setInstalled(sys::detect(m_manifest));
     if (plan.installed().newerInstalled)
         return 1638;
-    const auto has = [&args](std::initializer_list<const char*> names) {
-        for (const QString& a : args)
-            for (const char* n : names)
-                if (a.compare(QLatin1String(n), Qt::CaseInsensitive) == 0)
-                    return true;
-        return false;
-    };
-    if (has({"--uninstall", "/uninstall", "/x"})) {
-        if (!plan.installed().installed)
-            return 0;
-        plan.action = Action::Uninstall;
-    } else if (has({"--repair", "/repair"}) && plan.installed().sameVersion) {
-        plan.action = Action::Repair;
-    }
+    // --uninstall, --repair wie im Fenster (SetupPlan::applyMaintenance); --uninstall ohne Installation: nichts zu tun
+    if (!plan.applyMaintenance(SetupPlan::maintenanceSwitch(args)))
+        return 0;
     QStringList errors;
     if (plan.action != Action::Uninstall && !plan.applyCommandLine(args, &errors)) {
         const QString path = QDir(logFolder()).filePath(QStringLiteral("setup-%1-%2.log").arg(m_manifest.version, nowStamp()));

@@ -61,6 +61,16 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://tangenta.ch/feedback.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tangenta.ch/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tangenta.ch/en/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tangenta.ch/fr/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tangenta.ch/it/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tangenta.ch/feedback.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://tangenta.ch/en/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tangenta.ch/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tangenta.ch/en/"/>
@@ -117,6 +127,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://tangenta.ch/fr/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://tangenta.ch/it/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tangenta.ch/datenschutz.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/en/feedback.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tangenta.ch/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tangenta.ch/en/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tangenta.ch/fr/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tangenta.ch/it/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tangenta.ch/feedback.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -181,6 +201,16 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://tangenta.ch/fr/feedback.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tangenta.ch/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tangenta.ch/en/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tangenta.ch/fr/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tangenta.ch/it/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tangenta.ch/feedback.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://tangenta.ch/it/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tangenta.ch/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tangenta.ch/en/"/>
@@ -237,6 +267,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://tangenta.ch/fr/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://tangenta.ch/it/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tangenta.ch/datenschutz.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/it/feedback.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tangenta.ch/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tangenta.ch/en/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tangenta.ch/fr/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tangenta.ch/it/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tangenta.ch/feedback.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>

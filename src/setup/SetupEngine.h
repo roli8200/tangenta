@@ -28,6 +28,7 @@ struct Job {
     qint64 totalBytes = 0;    // installierter Umfang (Grösse in «Apps»)
     bool keepSetup = true;    // Setup-Kopie im Zwischenspeicher behalten bzw. ablegen
     QString setupUrl;         // Herkunft des Setups für «Ändern» ohne Kopie (leer = Release)
+    bool removeDirectMl = false; // beim Ändern/Aktualisieren abgewählt: vorhandene DirectML.dll entfernen
     bool directMl = false;    // DirectML.dll von nuget.org in den Zielordner laden (SetupWorker::placeDirectMl)
 
     static Job fromPlan(const SetupPlan& plan);

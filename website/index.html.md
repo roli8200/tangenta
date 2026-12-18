@@ -10,7 +10,7 @@ Freie Vektorgrafik für Windows, macOS und Linux
 
 TANGENTA bringt die Werkzeuge, die Sie kennen, als freie Software. Dazu kommt ein KI-Assistent, der nicht nur redet, sondern zeichnet.
 
-[Herunterladen](https://tangenta.ch/download.html) [Quellcode auf GitHub](https://github.com/roli8200/tangenta)
+[Herunterladen](https://tangenta.ch/download.html) [Quellcode auf GitHub](https://github.com/roli8200/tangenta) [Feedback geben](https://tangenta.ch/feedback.html)
 
 Windows 10 / 11 · macOS 13+ · Debian · Ubuntu · Fedora · RHEL · openSUSE · Flatpak
 

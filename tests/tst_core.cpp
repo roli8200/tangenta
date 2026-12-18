@@ -10776,7 +10776,7 @@ private slots:
     void basicLayoutsFitEveryPage()
     {
         using namespace basiclayout;
-        QCOMPARE(int(all().size()), 95); // 40 Grundlayouts, 55 nach Anlass und Raster (17.12.)
+        QCOMPARE(int(all().size()), 245); // 40 Grundlayouts, 55 nach Anlass und Raster (17.12.), 150 mehr je Kategorie (18.12.)
         QHash<int, int> perGroup;
         QSet<QString> ids;
         for (const Layout& l : all()) {
@@ -10794,10 +10794,10 @@ private slots:
             if (l.group == Group::ColorBlock)
                 QVERIFY2(std::any_of(l.fields.begin(), l.fields.end(), [](const Field& f) { return f.kind == Kind::Block; }), qPrintable(l.id));
         }
-        QCOMPARE(perGroup.value(int(Group::Photos)), 25);
-        QCOMPARE(perGroup.value(int(Group::PhotoText)), 11);
-        QCOMPARE(perGroup.value(int(Group::Text)), 7);
-        QCOMPARE(perGroup.value(int(Group::ColorBlock)), 7);
+        QCOMPARE(perGroup.value(int(Group::Photos)), 30);
+        QCOMPARE(perGroup.value(int(Group::PhotoText)), 21);
+        QCOMPARE(perGroup.value(int(Group::Text)), 17);
+        QCOMPARE(perGroup.value(int(Group::ColorBlock)), 17);
         QVERIFY(find(QStringLiteral("photos-3l")) && photoCount(*find(QStringLiteral("photos-3l"))) == 3); // D:\layouts.jpg
         QCOMPARE(inGroup(Group::Photos).first()->id, QStringLiteral("photos-3l"));
 

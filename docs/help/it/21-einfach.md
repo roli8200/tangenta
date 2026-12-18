@@ -170,7 +170,7 @@ Adobe, Illustrator e InDesign sono marchi di Adobe Inc. TANGENTA non ha alcun le
 | Barra dei menu | in alto | menu brevi con i comandi principali, a destra il cambio di prospettiva |
 | [Barra superiore](#simple-topbar) | sotto | Home, Annulla, nome e formato del documento, **Ridimensiona …**, **Scarica** |
 | [Barra contestuale](#simple-context) | sotto | colore, carattere, dimensione e altro per ciò che è selezionato; inoltre il breve [menu contestuale](#simple-contextmenu) con il tasto destro del mouse |
-| [Barra laterale](#simple-sidebar) | a sinistra | modelli, layout, elementi, testo, foto, ricerca immagini, marchio, IA e livelli |
+| [Barra laterale](#simple-sidebar) | a sinistra | modelli, marchio, layout, elementi, testo, foto, ricerca immagini, IA e livelli |
 | Area di disegno | al centro | la pagina |
 | [Striscia delle pagine](#simple-pages) | in basso | tutte le pagine come miniature, nuove pagine, zoom |
 | Barra di stato | in fondo | posizione del mouse, informazioni sulla selezione, messaggi |
@@ -244,12 +244,12 @@ La barra laterale a sinistra contiene tutto ciò che si porta sulla pagina. È f
 | Scheda | Contenuto |
 |---|---|
 | [Modelli](#simple-vorlagen) | composizioni pronte per la pagina, come nuova pagina o come nuovo documento |
+| [Marchio](#simple-marke) | colori del marchio, caratteri, loghi e stili di paragrafo del pacchetto CI; [palette di colori e coppie di caratteri](#simple-marke-styles) per tutto il documento |
 | [Layout](#simple-layouts) | layout di base con aree foto, testi e campiture per la pagina corrente |
 | [Elementi](#simple-elemente) | forme, linee, icone, adesivi, cornici foto, griglie, grafici, sfondi, tabella, codice QR |
 | [Testo](#simple-text) | titolo, sottotitolo, testo, gli stili di paragrafo del documento e [combinazioni di caratteri](#simple-text-combos) pronte |
 | [Foto](#simple-fotos) | immagini proprie e le immagini che sono già nel documento |
 | [Ricerca immagini](#simple-bildersuche) | foto e icone libere da Internet, con autore e licenza |
-| [Marchio](#simple-marke) | colori del marchio, caratteri, loghi e stili di paragrafo del pacchetto CI; [palette di colori e coppie di caratteri](#simple-marke-styles) per tutto il documento |
 | [IA](#simple-ki) | disegnare, migliorare, estendere e scontornare immagini con l'IA, tradurre testi |
 | [Livelli](#simple-ebenen) | gli oggetti della pagina come elenco: selezionare, ordinare, nascondere, bloccare |
 

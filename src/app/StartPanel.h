@@ -13,6 +13,7 @@ class QAbstractButton;
 class QButtonGroup;
 class QLabel;
 class QLineEdit;
+class QLocale;
 class QScrollArea;
 class QStackedWidget;
 class QThreadPool;
@@ -32,6 +33,9 @@ class BusyStripe;
 // über Formate mit echten Massen und die Vorlagen (Name, Kategorie, Stichwörter in der Sprache der Oberfläche),
 // Kategorie-Chips und Filter nach Hauptfarbe (je Vorschaubild einmal gerechnet und zwischengespeichert). Die Treffer
 // folgen dem Tippen; Enter öffnet den ersten, Pfeil nach unten springt in die Treffer.
+//
+// Leere Seite (ROKA 18.12.2026): unter den Zweck-Kacheln eine ruhigere Reihe mit A3–A6 (in den USA und Kanada auch
+// Letter und Legal), dem Schalter «Hochformat | Querformat» (gemerkt) und «Eigene Grösse …».
 class StartPanel : public QWidget {
     Q_OBJECT
 
@@ -56,13 +60,17 @@ public:
         QString keywords; // weitere Suchwörter
     };
     static QList<Format> formats();
+    // Reihe «Leere Seite»: Papierformate im Hochformat, Letter und Legal nur in den USA und Kanada; zuletzt «Eigene Grösse …»
+    static QList<Format> blankFormats(const QLocale& locale);
+    bool blankLandscape() const { return m_blankLandscape; }
+    void setBlankLandscape(bool landscape); // auch gemerkt (Einstellungen)
     // Vorlagen neu einlesen (geschieht beim Zeigen der Startseite von selbst)
     void reloadTemplates();
     // Öffnet den ersten Treffer (Enter im Suchfeld); false = keiner
     bool openFirstHit();
     // Für Tests
     QLineEdit* searchField() const { return m_search; }
-    QStringList visibleFormats() const;   // ids, in der gezeigten Reihenfolge
+    QStringList visibleFormats() const;   // ids (Zweck-Kacheln, dann «Leere Seite»), in der gezeigten Reihenfolge
     QStringList visibleTemplates() const; // Pfade, in der gezeigten Reihenfolge
     // Kachel einer Vorlage; eine Seite weiterblättern wie beim Überfahren (liefert die gezeigte Seite, -1 = keine Kachel);
     // Stern der Kachel (Kachelkoordinaten)
@@ -113,6 +121,7 @@ private:
     void renderMissingPreview();
     QList<QAbstractButton*> visibleHits() const;
     void moveFocus(QAbstractButton* from, int key);
+    bool isFormatTile(const QObject* object) const;
 
     QStackedWidget* m_pages = nullptr;
     QScrollArea* m_home = nullptr;
@@ -132,6 +141,11 @@ private:
     QWidget* m_formatBox = nullptr;
     QList<std::pair<Format, QAbstractButton*>> m_formatTiles;
     QList<templates::SearchFields> m_formatFields;
+    QWidget* m_blankRow = nullptr; // «Leere Seite»: Überschrift, Schalter, Kacheln
+    QWidget* m_blankBox = nullptr;
+    QAbstractButton* m_portrait = nullptr;
+    QAbstractButton* m_landscape = nullptr;
+    bool m_blankLandscape = false;
     QWidget* m_chipBox = nullptr;
     QButtonGroup* m_chips = nullptr;
     QList<QAbstractButton*> m_swatches;

@@ -198,4 +198,4 @@ Ja. **Datei > Öffnen …** liest CDR- und CMX-Dateien als bearbeitbare Kurven u
 ## Weitere Hilfe
 
 - Tutorial-Videos: https://tangenta.ch/tutorials.html
-- Fehler melden und Vorschläge: https://github.com/roli8200/tangenta/issues
+- Fehler melden und Vorschläge: **Hilfe > Feedback senden …** (siehe [Feedback senden](00-index.md#dlg-feedback)), https://tangenta.ch/feedback.html oder https://github.com/roli8200/tangenta/issues

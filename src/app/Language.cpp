@@ -3,6 +3,7 @@
 #include "TemplateFields.h"
 
 #include <QApplication>
+#include <QMutex>
 #include <QFont>
 #include <QLibraryInfo>
 #include <QLocale>
@@ -68,6 +69,35 @@ QList<Language> languages()
             {QStringLiteral("zh"), QStringLiteral("简体中文")}};
 }
 
+QList<Language> installedLanguages()
+{
+    const QStringList packs = resourcepacks::languages();
+    QList<Language> out;
+    for (const Language& l : languages())
+        if (l.code == QLatin1String("de") || packs.contains(l.code))
+            out << l;
+    return out;
+}
+
+QString resolveLanguage(const QString& chosen, const QStringList& systemLanguages, const QStringList& installed)
+{
+    const auto have = [&installed](const QString& code) { return code == QLatin1String("de") || installed.contains(code); };
+    if (!chosen.isEmpty() && have(chosen))
+        return chosen;
+    // Erste Systemsprache, die TANGENTA kann ("de-CH" -> "de")
+    for (const QString& ui : systemLanguages) {
+        // Traditionelles Chinesisch (Taiwan, Hongkong) nicht mit der vereinfachten Fassung bedienen
+        if (ui.startsWith(QLatin1String("zh"), Qt::CaseInsensitive)
+            && (ui.contains(QLatin1String("Hant"), Qt::CaseInsensitive) || ui.contains(QLatin1String("TW"), Qt::CaseInsensitive)
+                || ui.contains(QLatin1String("HK"), Qt::CaseInsensitive) || ui.contains(QLatin1String("MO"), Qt::CaseInsensitive)))
+            continue;
+        const QString code = ui.left(2).toLower();
+        if (supported(code) && have(code))
+            return code;
+    }
+    return have(QStringLiteral("en")) ? QStringLiteral("en") : QStringLiteral("de");
+}
+
 QString languageSetting()
 {
     const QString code = QSettings().value(kSettingsKey).toString();
@@ -85,21 +115,23 @@ void setLanguageSetting(const QString& code)
 
 QString activeLanguage()
 {
-    const QString chosen = languageSetting();
-    if (!chosen.isEmpty())
-        return chosen;
-    // Erste Systemsprache, die TANGENTA kann ("de-CH" -> "de")
-    for (const QString& ui : QLocale::system().uiLanguages()) {
-        // Traditionelles Chinesisch (Taiwan, Hongkong) nicht mit der vereinfachten Fassung bedienen
-        if (ui.startsWith(QLatin1String("zh"), Qt::CaseInsensitive)
-            && (ui.contains(QLatin1String("Hant"), Qt::CaseInsensitive) || ui.contains(QLatin1String("TW"), Qt::CaseInsensitive)
-                || ui.contains(QLatin1String("HK"), Qt::CaseInsensitive) || ui.contains(QLatin1String("MO"), Qt::CaseInsensitive)))
-            continue;
-        const QString code = ui.left(2).toLower();
-        if (supported(code))
-            return code;
+    // Fehlt das Sprachpaket der Wahl (im Setup abgewählt): Systemsprache, Englisch, Deutsch, ohne Meldung. Die Pakete
+    // ändern sich nicht während des Laufs: einmal nachsehen (uiLocale() wird oft gerufen)
+    static QMutex mutex;
+    static QStringList installed;
+    static bool known = false;
+    QStringList codes;
+    {
+        QMutexLocker lock(&mutex);
+        if (!known) {
+            installed.clear();
+            for (const Language& l : installedLanguages())
+                installed << l.code;
+            known = QCoreApplication::instance() != nullptr; // vor der QApplication: noch kein Programmordner
+        }
+        codes = installed;
     }
-    return QStringLiteral("en");
+    return resolveLanguage(languageSetting(), QLocale::system().uiLanguages(), codes);
 }
 
 QLocale uiLocale()

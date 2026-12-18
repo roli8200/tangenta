@@ -170,7 +170,7 @@ Adobe, Illustrator e InDesign son marcas de Adobe Inc. TANGENTA no tiene ninguna
 | Barra de menús | arriba | menús cortos con los comandos más importantes; a la derecha, el cambio de perspectiva |
 | [Barra superior](#simple-topbar) | debajo | Inicio, Deshacer, nombre y formato del documento, **Cambiar tamaño …**, **Descargar** |
 | [Barra contextual](#simple-context) | debajo | color, fuente, tamaño y más para lo que está seleccionado; además, el [menú contextual](#simple-contextmenu) breve con el botón derecho del ratón |
-| [Barra lateral](#simple-sidebar) | izquierda | plantillas, diseños, elementos, texto, fotos, búsqueda de imágenes, marca, IA y capas |
+| [Barra lateral](#simple-sidebar) | izquierda | plantillas, marca, diseños, elementos, texto, fotos, búsqueda de imágenes, IA y capas |
 | Área de dibujo | centro | la página |
 | [Tira de páginas](#simple-pages) | abajo | todas las páginas en miniatura, páginas nuevas, zoom |
 | Barra de estado | en el extremo inferior | posición del ratón, información sobre la selección, mensajes |
@@ -244,12 +244,12 @@ La barra lateral de la izquierda contiene todo lo que puede llevar a la página.
 | Pestaña | Contenido |
 |---|---|
 | [Plantillas](#simple-vorlagen) | composiciones listas para la página, como página nueva o como documento nuevo |
+| [Marca](#simple-marke) | colores corporativos, fuentes, logotipos y estilos de párrafo del paquete de CI; [paletas de colores y pares de fuentes](#simple-marke-styles) para todo el documento |
 | [Diseños](#simple-layouts) | diseños básicos con campos de foto, textos y superficies de color para la página actual |
 | [Elementos](#simple-elemente) | formas, líneas, iconos, pegatinas, marcos de foto, cuadrículas, gráficos, fondos, tabla, código QR |
 | [Texto](#simple-text) | título, subtítulo, texto normal, los estilos de párrafo del documento y [combinaciones de fuentes](#simple-text-combos) ya preparadas |
 | [Fotos](#simple-fotos) | imágenes propias y las imágenes que ya están en el documento |
 | [Búsqueda de imágenes](#simple-bildersuche) | fotos e iconos libres de Internet, con autor y licencia |
-| [Marca](#simple-marke) | colores corporativos, fuentes, logotipos y estilos de párrafo del paquete de CI; [paletas de colores y pares de fuentes](#simple-marke-styles) para todo el documento |
 | [IA](#simple-ki) | dibujar, mejorar y ampliar imágenes con IA, quitarles el fondo, traducir textos |
 | [Capas](#simple-ebenen) | los objetos de la página como lista: seleccionar, ordenar, ocultar, bloquear |
 

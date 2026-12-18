@@ -34,6 +34,7 @@ Pour la désactiver, décochez **Rechercher les nouvelles versions au démarrage
 | Matériaux et HDRI (3D) | « Autres matériaux … » ou « Autres HDRI … » | ambientCG, Poly Haven | téléchargement du catalogue et des fichiers choisis ; terme de recherche seulement à ambientCG |
 | Ouvrir depuis une adresse | « Ouvrir depuis une adresse … » ou un lien `tangenta:` | le serveur que vous indiquez (WebDAV, p. ex. ThurWiki ou SharePoint) | le document et votre connexion ; tant qu’il est ouvert, TANGENTA renouvelle le verrou toutes les 20 minutes |
 | Liens | un clic sur un lien, p. ex. « TANGENTA sur le Web », « Vidéos tutoriels » ou une source de police | votre navigateur (tangenta.ch, YouTube, Google Fonts et autres) | comme toute page ouverte dans le navigateur |
+| Envoyer un feedback | « Aide › Envoyer un feedback … » et votre clic sur « Envoyer » | tangenta.ch (InterSoft Networks) | type et texte du message, votre adresse e-mail si vous l’indiquez ; avec la case cochée, version, numéro de build, système d’exploitation, langue de l’interface et perspective |
 
 TANGENTA enregistre les clés et les mots de passe uniquement sur votre ordinateur et ne les envoie qu’au service auquel ils appartiennent ; sous Windows, les mots de passe des serveurs sont conservés dans le Gestionnaire d’identification. L’interface MCP pour d’autres programmes d’IA est désactivée et, même activée, n’est accessible que depuis votre propre ordinateur.
 
@@ -68,10 +69,20 @@ Ce qu’un service fait des données qu’il reçoit relève de sa propre politi
 
 Les pages ne déposent aucun cookie et ne chargent ni scripts ni polices de tiers. Lorsqu’une page affiche une vidéo, le lecteur provient de YouTube ; YouTube (Google) reçoit alors votre adresse IP et peut déposer ses propres cookies.
 
-**05** / Contact
+**05** / Feedback
+
+## Quand vous nous écrivez.
+
+Avec **Aide › Envoyer un feedback …** dans le programme ou le [formulaire de feedback](https://tangenta.ch/fr/feedback.html) de ce site, vous nous envoyez un message. Sont transmis : le type (bug, souhait, compliment ou question), votre texte et, si vous l’indiquez, votre adresse e-mail. Avec la case « Joindre la version, le build et la version de Windows », s’y ajoutent le numéro de version, le numéro de build, le système d’exploitation, la langue de l’interface et la perspective ; le formulaire du site envoie à la place l’identification de votre navigateur et la langue de la page. Le dialogue et le formulaire montrent exactement ce qui sera envoyé.
+
+Nous lisons votre message pour corriger des bugs, examiner des souhaits et vous répondre si vous avez indiqué une adresse e-mail. Il est envoyé par e-mail à l’équipe TANGENTA (InterSoft Networks) et enregistré en plus comme fichier sur le serveur de tangenta.ch, où il est supprimé après 12 mois. Nous ne le transmettons pas à des tiers et ne l’utilisons pas pour de la publicité.
+
+Protection contre les abus sans services tiers : avant l’envoi, votre ordinateur résout une petite tâche de calcul (environ une seconde). Pour éviter que le service soit inondé, le serveur accepte au plus cinq messages par heure d’une même connexion ; pour cela, il enregistre une empreinte salée (hash) de votre adresse IP, pas l’adresse elle-même. Il n’y a ni captcha, ni cookies, ni script de tiers.
+
+**06** / Contact
 
 ## Des questions ?
 
-Éditeur : Roland Käser (InterSoft Networks), [intersoft-networks.ch](https://intersoft-networks.ch). Posez vos questions sur TANGENTA sur [GitHub](https://github.com/roli8200/tangenta/issues) ; les messages y sont publics.
+Éditeur : Roland Käser (InterSoft Networks), [intersoft-networks.ch](https://intersoft-networks.ch). Posez vos questions sur TANGENTA sur [GitHub](https://github.com/roli8200/tangenta/issues) ; les messages y sont publics. Pour nous écrire de manière confidentielle, utilisez le [formulaire de feedback](https://tangenta.ch/fr/feedback.html).
 
-Mise à jour : 16 décembre 2026
+Mise à jour : 18 décembre 2026

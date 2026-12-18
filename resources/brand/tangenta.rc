@@ -2,12 +2,13 @@
 IDI_ICON1 ICON "tangenta.ico"
 
 // Versionsangaben für die Dateieigenschaften von Windows (Herausgeber, Copyright; ROKA 15.12.2026).
-// tangenta-version-rc.h erzeugt CMakeLists.txt aus project(... VERSION ...).
+// tangenta-version-rc.h erzeugt CMakeLists.txt aus project(... VERSION ...); das 4. Feld ist die Baunummer (VEK_RC_BUILD),
+// damit Windows Installer einen neuen Bau derselben Version ersetzt.
 #include "tangenta-version-rc.h"
 
 1 VERSIONINFO
-FILEVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
-PRODUCTVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
+FILEVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, VEK_RC_BUILD
+PRODUCTVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, VEK_RC_BUILD
 FILEOS 0x40004
 FILETYPE 0x1
 BEGIN
@@ -17,7 +18,7 @@ BEGIN
         BEGIN
             VALUE "CompanyName", L"Roland K\x00E4ser (InterSoft Networks)"
             VALUE "FileDescription", "TANGENTA"
-            VALUE "FileVersion", VEK_RC_VERSION
+            VALUE "FileVersion", VEK_RC_FILEVERSION
             VALUE "InternalName", "tangenta"
             VALUE "LegalCopyright", L"\x00A9 2026 Roland K\x00E4ser (InterSoft Networks), GPLv3"
             VALUE "OriginalFilename", "tangenta.exe"

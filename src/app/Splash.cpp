@@ -1,14 +1,19 @@
 #include "Splash.h"
+#include "BuildInfo.h"
+#include "DirectMlDownload.h"
 #include "StartupTrace.h"
 
 #include "Perspective.h"
+#include "Season.h"
 #include "SimpleElements.h"
 #include "SimpleGraphics.h"
 #include "Theme.h"
 
 #include <QApplication>
+#include <QFileInfo>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QFontMetricsF>
 #include <QGridLayout>
 #include <QLabel>
 #include <QPainter>
@@ -17,6 +22,7 @@
 #include <QSvgRenderer>
 #include <QVBoxLayout>
 
+#include <algorithm>
 #include <cmath>
 #include <numbers>
 #include <tuple>
@@ -32,6 +38,9 @@ const QColor kRed(0xd6, 0x26, 0x24);
 const QColor kOrange(0xff, 0x8c, 0x42);
 const QColor kWhite(0xf2, 0xf4, 0xf6);
 const QColor kMuted(0x9a, 0xa4, 0xb2);
+// Name der Ausgabe: warmes Gold, oben heller (passt zu Rot und Orange)
+const QColor kGoldLight(0xff, 0xe2, 0xa6);
+const QColor kGold(0xf3, 0xae, 0x52);
 
 QColor mixColor(const QColor& a, const QColor& b, double t)
 {
@@ -88,11 +97,55 @@ void drawArt(QPainter& p)
     p.restore();
 }
 
+// Name der Ausgabe (ROKA 18.12.2026) unter der Versionszeile, rechtsbündig an deren Ende (right): Kapitälchen in Gold
+// mit kleinem Funkeln davor
+void drawReleaseName(QPainter& p, qreal right, qreal baseline, const QString& name)
+{
+    const double spacing = 1.3;
+    QFont f = font(14.5, QFont::DemiBold, spacing);
+    f.setCapitalization(QFont::SmallCaps);
+    const QFontMetricsF fm(f);
+    const qreal x = std::max(48.0 + 16.0, right - (fm.horizontalAdvance(name) - spacing));
+    QLinearGradient gold(0, baseline - fm.capHeight(), 0, baseline);
+    gold.setColorAt(0, kGoldLight);
+    gold.setColorAt(1, kGold);
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setFont(f);
+    p.setPen(QPen(QBrush(gold), 1));
+    p.drawText(QPointF(x, baseline), name);
+    // Funkeln: vierzackiger Stern mit eingezogenen Seiten, dazu ein kleiner Punkt
+    const QPointF c(x - 10.5, baseline - fm.capHeight() * 0.55);
+    const double r = 4.6;
+    QPainterPath star;
+    star.moveTo(c.x(), c.y() - r);
+    star.quadTo(c, QPointF(c.x() + r * 0.8, c.y()));
+    star.quadTo(c, QPointF(c.x(), c.y() + r));
+    star.quadTo(c, QPointF(c.x() - r * 0.8, c.y()));
+    star.quadTo(c, QPointF(c.x(), c.y() - r));
+    p.setPen(Qt::NoPen);
+    p.setBrush(kGoldLight);
+    p.drawPath(star);
+    p.setBrush(kGold);
+    p.drawEllipse(QPointF(c.x() - 6.2, c.y() - 3.6), 0.9, 0.9);
+    p.restore();
+}
+
 } // namespace
 
 QSize size()
 {
     return {680, 420};
+}
+
+QString versionLine()
+{
+    const QString version = QApplication::applicationVersion();
+    if (version.isEmpty())
+        return QStringLiteral("TANGENTA");
+    // «Build» wie in der Dateiversion, nicht übersetzt
+    const QString line = QObject::tr("Version %1").arg(version);
+    return buildNumber() > 0 ? line + QStringLiteral(" · Build %1").arg(buildNumber()) : line;
 }
 
 QPixmap render(qreal dpr, const QString& status)
@@ -124,6 +177,8 @@ QPixmap render(qreal dpr, const QString& status)
     // Zeichen und Name
     QSvgRenderer mark(QStringLiteral(":/brand/tangenta-mark.svg"));
     mark.render(&p, QRectF(48, 52, 88, 88));
+    // Saison (Season.h): Mütze auf der Fläche der Linien (22..98 von 120)
+    season::overlayMark(p, QRectF(48 + 88.0 * 22 / 120, 52 + 88.0 * 22 / 120, 88.0 * 76 / 120, 88.0 * 76 / 120));
     p.setPen(kWhite);
     p.setFont(font(50, QFont::ExtraBold, 6));
     p.drawText(QPointF(156, 108), QStringLiteral("TANGENTA"));
@@ -137,12 +192,19 @@ QPixmap render(qreal dpr, const QString& status)
     bar.setColorAt(1, kOrange);
     p.fillRect(QRectF(48, 182, 180, 4), bar);
     p.setPen(kWhite);
-    p.setFont(font(19, QFont::DemiBold));
-    const QString version = QApplication::applicationVersion();
-    p.drawText(QPointF(48, 222), version.isEmpty() ? QStringLiteral("TANGENTA") : QObject::tr("Version %1").arg(version));
+    const QFont versionFont = font(19, QFont::DemiBold);
+    const QString version = versionLine();
+    p.setFont(versionFont);
+    p.drawText(QPointF(48, 222), version);
+    // Name der Ausgabe darunter, die Zeile «Frei und kostenlos …» rückt dafür etwas nach unten
+    qreal freeLine = 248;
+    if (const QString release = releaseName(); !release.isEmpty()) {
+        drawReleaseName(p, 48 + QFontMetricsF(versionFont).horizontalAdvance(version), 245, release);
+        freeLine = 280;
+    }
     p.setPen(kMuted);
     p.setFont(font(14.5, QFont::Normal));
-    p.drawText(QPointF(48, 248), QObject::tr("Frei und kostenlos für Windows, Linux und macOS"));
+    p.drawText(QPointF(48, freeLine), QObject::tr("Frei und kostenlos für Windows, Linux und macOS"));
 
     // Fusszeile
     p.setPen(QColor(255, 255, 255, 28));
@@ -231,7 +293,8 @@ void showAbout(QWidget* parent)
                               "© Roland Käser (InterSoft Networks), Frauenfeld</p>"
                               "<p><a href=\"https://tangenta.ch\">tangenta.ch</a> · "
                               "<a href=\"https://github.com/roli8200/tangenta\">Quellcode auf GitHub</a></p>")
-                      .arg(QApplication::applicationVersion(), QString::fromLatin1(qVersion()), QSysInfo::prettyProductName()));
+                      .arg(versionWithRelease(QApplication::applicationVersion()).toHtmlEscaped(), QString::fromLatin1(qVersion()),
+                           QSysInfo::prettyProductName()));
     layout->addWidget(text);
     // Links sichtbar halten: Stylesheet und Schema überschreiben die Link-Farbe der Palette (die verlinkten Namen standen
     // weiss auf weiss). Darum die Farbe direkt an jedes <a> schreiben; die übersetzten Texte bleiben gleich.
@@ -286,6 +349,11 @@ void showAbout(QWidget* parent)
 #ifdef Q_OS_WIN
     rows.append({QStringLiteral("Ghostscript"), QStringLiteral("https://www.ghostscript.com"), QString(), QStringLiteral("AGPL-3.0"),
                  QObject::tr("EPS- und PostScript-Import")});
+    // DirectML (Microsoft, nicht quelloffen): nur wenn installiert (Offline-Setup, Setup oder Programm); die Lizenz liegt
+    // als DirectML-LICENSE.txt daneben
+    if (QFileInfo::exists(QCoreApplication::applicationDirPath() + QLatin1Char('/') + directml::dllName()))
+        rows.append({QStringLiteral("DirectML"), QStringLiteral("https://github.com/microsoft/DirectML"), directml::source().version,
+                     QStringLiteral("Microsoft DirectML License"), QObject::tr("KI auf der Grafikkarte")});
 #endif
     for (const Row& row : rows) {
         cell(QStringLiteral("<a style=\"color:%1\" href=\"%2\">%3</a>").arg(linkColor, row.url, row.name.toHtmlEscaped()), r, 0);

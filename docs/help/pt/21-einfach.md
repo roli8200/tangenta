@@ -170,7 +170,7 @@ Adobe, Illustrator e InDesign são marcas da Adobe Inc. O TANGENTA não tem nenh
 | Barra de menus | em cima | menus curtos com os comandos mais importantes; à direita, a troca de perspectiva |
 | [Barra superior](#simple-topbar) | abaixo dela | Início, Desfazer, nome e formato do documento, **Redimensionar …**, **Baixar** |
 | [Barra contextual](#simple-context) | logo abaixo | cor, fonte, tamanho e mais para o que estiver selecionado; além disso, o [menu de contexto](#simple-contextmenu) curto, com o botão direito do mouse |
-| [Barra lateral](#simple-sidebar) | à esquerda | Modelos, Layouts, Elementos, Texto, Fotos, Pesquisa de imagens, Marca, IA e Camadas |
+| [Barra lateral](#simple-sidebar) | à esquerda | Modelos, Marca, Layouts, Elementos, Texto, Fotos, Pesquisa de imagens, IA e Camadas |
 | Área de desenho | no centro | a página |
 | [Faixa de páginas](#simple-pages) | embaixo | todas as páginas como miniaturas, novas páginas, zoom |
 | Barra de status | totalmente embaixo | posição do mouse, informações sobre a seleção, mensagens |
@@ -244,12 +244,12 @@ A barra lateral à esquerda contém tudo o que você coloca na página. Ela cons
 | Aba | Conteúdo |
 |---|---|
 | [Modelos](#simple-vorlagen) | criações prontas para a página, como nova página ou como novo documento |
+| [Marca](#simple-marke) | cores da marca, fontes, logotipos e estilos de parágrafo do pacote de CI; [paletas de cores e pares de fontes](#simple-marke-styles) para o documento inteiro |
 | [Layouts](#simple-layouts) | layouts básicos com campos de foto, textos e blocos de cor para a página atual |
 | [Elementos](#simple-elemente) | formas, linhas, ícones, adesivos, molduras de foto, grades, gráficos, fundos, tabela, código QR |
 | [Texto](#simple-text) | título, subtítulo, texto corrido, os estilos de parágrafo do documento e [combinações de fontes](#simple-text-combos) prontas |
 | [Fotos](#simple-fotos) | imagens próprias e as imagens que já estão no documento |
 | [Pesquisa de imagens](#simple-bildersuche) | fotos e ícones gratuitos da internet, com autor e licença |
-| [Marca](#simple-marke) | cores da marca, fontes, logotipos e estilos de parágrafo do pacote de CI; [paletas de cores e pares de fontes](#simple-marke-styles) para o documento inteiro |
 | [IA](#simple-ki) | desenhar, melhorar e expandir imagens com IA, remover o fundo, traduzir textos |
 | [Camadas](#simple-ebenen) | os objetos da página como lista: selecionar, ordenar, ocultar, bloquear |
 

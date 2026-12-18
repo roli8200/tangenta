@@ -34,6 +34,7 @@ Abschalten: unter **Extras › Optionen › Arbeitsbereich › Allgemein** den H
 | Materialien und HDRIs (3D) | „Weitere Materialien …“ oder „Weitere HDRIs …“ | ambientCG, Poly Haven | Abruf des Katalogs und der gewählten Dateien; Suchbegriff nur an ambientCG |
 | Von Adresse öffnen | „Von Adresse öffnen …“ oder ein Link `tangenta:` | der Server, den Sie angeben (WebDAV, z. B. ThurWiki oder SharePoint) | das Dokument und Ihre Anmeldung; solange es offen ist, erneuert TANGENTA die Sperre alle 20 Minuten |
 | Links | Klick auf einen Link, z. B. „TANGENTA im Web“, „Tutorial-Videos“ oder eine Schriftquelle | Ihr Browser (tangenta.ch, YouTube, Google Fonts und andere) | wie bei jedem Seitenaufruf im Browser |
+| Feedback senden | „Hilfe › Feedback senden …“ und Ihr Klick auf „Senden“ | tangenta.ch (InterSoft Networks) | Art und Text der Nachricht, auf Wunsch Ihre E-Mail-Adresse; mit dem Haken Version, Buildnummer, Betriebssystem, Sprache der Oberfläche und Perspektive |
 
 Schlüssel und Kennwörter speichert TANGENTA nur auf Ihrem Rechner und sendet sie nur an den Dienst, zu dem sie gehören; Kennwörter für Server liegen unter Windows in der Windows-Anmeldeverwaltung. Die MCP-Schnittstelle für andere KI-Programme ist ausgeschaltet und auch eingeschaltet nur auf Ihrem eigenen Rechner erreichbar.
 
@@ -68,10 +69,20 @@ Was ein Dienst mit den Daten macht, die er erhält, regelt seine eigene Datensch
 
 Die Seiten setzen keine Cookies und laden keine fremden Skripte oder Schriften. Wo eine Seite ein Video zeigt, kommt der Player von YouTube; YouTube (Google) erhält dabei Ihre IP-Adresse und kann eigene Cookies setzen.
 
-**05** / Kontakt
+**05** / Feedback
+
+## Wenn Sie uns schreiben.
+
+Mit **Hilfe › Feedback senden …** im Programm oder dem [Feedback-Formular](https://tangenta.ch/feedback.html) dieser Webseite schicken Sie uns eine Nachricht. Übertragen werden die Art (Fehler, Wunsch, Lob oder Frage), Ihr Text und, wenn Sie sie angeben, Ihre E-Mail-Adresse. Mit dem Haken „Version, Build und Windows-Version mitsenden“ kommen Versionsnummer, Buildnummer, Betriebssystem, Sprache der Oberfläche und Perspektive dazu, im Formular der Webseite stattdessen die Kennung Ihres Browsers und die Sprache der Seite. Was genau gesendet wird, zeigen Dialog und Formular vor dem Senden.
+
+Wir lesen die Nachricht, um Fehler zu beheben, Wünsche zu prüfen und Ihnen zu antworten, wenn Sie eine E-Mail-Adresse angegeben haben. Sie geht per E-Mail an das TANGENTA-Team (InterSoft Networks) und liegt zusätzlich als Datei auf dem Server von tangenta.ch; dort wird sie nach 12 Monaten gelöscht. Wir geben sie nicht an Dritte weiter und nutzen sie nicht für Werbung.
+
+Schutz vor Missbrauch ohne fremde Dienste: Vor dem Senden löst Ihr Rechner eine kleine Rechenaufgabe (etwa eine Sekunde). Damit niemand den Dienst überflutet, nimmt der Server von einem Anschluss höchstens fünf Nachrichten pro Stunde an; dafür speichert er einen gesalzenen Hashwert Ihrer IP-Adresse, nicht die Adresse selbst. Es gibt kein Captcha, keine Cookies und keine Skripte von Dritten.
+
+**06** / Kontakt
 
 ## Fragen?
 
-Herausgeber: Roland Käser (InterSoft Networks), [intersoft-networks.ch](https://intersoft-networks.ch). Fragen zu TANGENTA stellen Sie auf [GitHub](https://github.com/roli8200/tangenta/issues); Beiträge dort sind öffentlich.
+Herausgeber: Roland Käser (InterSoft Networks), [intersoft-networks.ch](https://intersoft-networks.ch). Fragen zu TANGENTA stellen Sie auf [GitHub](https://github.com/roli8200/tangenta/issues); Beiträge dort sind öffentlich. Vertraulich erreichen Sie uns über das [Feedback-Formular](https://tangenta.ch/feedback.html).
 
-Stand: 16. Dezember 2026
+Stand: 18. Dezember 2026

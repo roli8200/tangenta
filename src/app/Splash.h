@@ -12,6 +12,8 @@ namespace splash {
 // Anfassern, unten Statuszeile, Version und Herausgeber
 QSize size();
 QPixmap render(qreal devicePixelRatio, const QString& status = {});
+// Zeile unter dem Namen: «Version 0.95 · Build 673» (ohne Baunummer «Version 0.95»)
+QString versionLine();
 } // namespace splash
 
 // Startbild während des Programmstarts; setStatus zeichnet die Statuszeile neu

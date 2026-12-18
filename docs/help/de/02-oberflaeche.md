@@ -38,7 +38,7 @@ Welche Leisten sichtbar sind, stellen Sie unter **Extras > Optionen > Arbeitsber
 | Tabelle | Tabellen einfügen, auswählen, löschen, verteilen, Zellen verbinden |
 | Extras | Optionen, KI-Assistent, Skripte |
 | Fenster | Dokumentfenster anordnen und wechseln, Andockfenster, Perspektive |
-| Hilfe | Hilfe-Inhalt, TANGENTA im Web, Nach neuer Version suchen, Über TANGENTA |
+| Hilfe | Hilfe-Inhalt, TANGENTA im Web, Nach neuer Version suchen, Feedback senden, Über TANGENTA |
 
 Neben den meisten Menübefehlen stehen ein Symbol und, falls vorhanden, das Tastenkürzel. Einen Rechtsklick auf Objekte beantwortet TANGENTA mit einem Kontextmenü: Gruppieren, In Kurven konvertieren, Kombination aufheben, Rückgängig, Ausschneiden, Kopieren, Löschen, Objekt sperren und Anordnung.
 

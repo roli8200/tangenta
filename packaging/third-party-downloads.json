@@ -53,7 +53,7 @@
       "version": "1.15.4",
       "license": "Microsoft DirectML License (Weitergabe mit Anwendungen erlaubt, nicht quelloffen)",
       "proprietary": true,
-      "comment": "Nicht in den signierten Paketen (ROKA 16.12.2026): Setup, MSI (DIRECTML=1) und Programm laden die DLL bei Bedarf von nuget.org, nur den Eintrag dllEntry per HTTP-Teilabruf, sonst das ganze Paket, und prüfen dllSha256. CMakeLists.txt erzeugt daraus generated/directml-source.h. Mitliefern nur mit build-windows.ps1 -BundleDirectML.",
+      "comment": "Offline-Setup (ROKA 18.12.2026, signiert über SSL.com): DLL und LICENSE.txt stecken im Setup (tools/package-windows.ps1, geprüft mit dllSha256 und licenseSha256) und kommen mit Grafikkarte als DirectML.dll und DirectML-LICENSE.txt neben das Programm. Online-Setup, MSI (DIRECTML=1) und Programm laden die DLL bei Bedarf von nuget.org, nur den Eintrag dllEntry per HTTP-Teilabruf, sonst das ganze Paket, und prüfen dllSha256. CMakeLists.txt erzeugt daraus generated/directml-source.h. Im Programmordner des MSI nur mit build-windows.ps1 -BundleDirectML.",
       "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ai.directml/1.15.4/microsoft.ai.directml.1.15.4.nupkg",
       "sha256": "4e7cb7ddce8cf837a7a75dc029209b520ca0101470fcdf275c1f49736a3615b9",
       "bytes": 202292617,

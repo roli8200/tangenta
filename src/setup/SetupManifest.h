@@ -41,6 +41,13 @@ struct TemplateInfo {
     qint64 bytes = 0;
 };
 
+// Sprachpaket des Programms (lang/<code>.rcc), im Setup wählbar (ROKA 18.12.2026). Deutsch (Quellsprache, Rückfall der
+// Hilfe) ist immer dabei und steht nicht in der Liste.
+struct UiLanguageInfo {
+    QString code; // en, fr, it, es, pt, zh
+    qint64 bytes = 0;
+};
+
 struct Slide {
     QString image;   // relativ zum ui-Ordner
     QString caption; // Schlüssel des Bildtexts (SetupTexts)
@@ -58,9 +65,12 @@ struct Manifest {
     QString setupFile; // Name des Setups dieser Fassung im Release (TANGENTA-0.95-x64-setup[-offline].exe)
     QString setupUrl;  // Herkunft zum Laden, wenn «Ändern» ohne Kopie das Setup braucht
     qint64 programBytes = 0;
+    int build = 0;   // Baunummer (4. Feld der Dateiversion), 0 = unbekannt
+    bool directMlEmbedded = false; // offline: DirectML.dll und Lizenz im Paket (directml/…, ROKA 18.12.2026)
     QList<ModelInfo> models;
     QList<FontInfo> fonts;
     QList<TemplateInfo> templates;
+    QList<UiLanguageInfo> uiLanguages;
     QList<Slide> slides;
     QString folder; // Ordner, aus dem das Manifest gelesen wurde (ui)
 
@@ -70,6 +80,7 @@ struct Manifest {
     QString setupDownloadUrl() const;
     QStringList templateLanguages() const;  // in Paketreihenfolge
     QStringList templateCategories() const; // Schlüssel, sortiert
+    QStringList uiLanguageCodes() const;    // wählbare Sprachen des Programms in Paketreihenfolge (ohne de)
     QStringList modelGroups() const;
     const ModelInfo* model(const QString& file) const;
     const FontInfo* font(const QString& name) const;

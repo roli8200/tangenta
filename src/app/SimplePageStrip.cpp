@@ -7,6 +7,7 @@
 #include "Serialization.h"
 #include "Theme.h"
 
+#include <QActionGroup>
 #include <QComboBox>
 #include <QCryptographicHash>
 #include <QDockWidget>
@@ -17,6 +18,7 @@
 #include <QMenu>
 #include <QPainter>
 #include <QScrollBar>
+#include <QSettings>
 #include <QStyle>
 #include <QTimer>
 #include <QToolButton>
@@ -51,22 +53,21 @@ SimplePageStrip::SimplePageStrip(Editor& editor, Canvas& canvas, QWidget* parent
     auto* row = new QHBoxLayout(this);
     row->setContentsMargins(8, 4, 8, 4);
     row->setSpacing(8);
+    m_row = row;
+    m_placement = storedPlacement();
 
     m_list = new PageThumbnailList(this);
     m_list->setObjectName(QStringLiteral("simplePageList"));
     m_list->setViewMode(QListView::IconMode);
-    m_list->setFlow(QListView::LeftToRight);
     m_list->setWrapping(false);
     m_list->setMovement(QListView::Static);
     m_list->setDragEnabled(false); // eigenes Ziehen (PageThumbnailList), wie im Andockfenster Seiten
     m_list->setDragDropMode(QAbstractItemView::NoDragDrop);
     m_list->setSpacing(4);
-    m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    m_list->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_list->setFrameShape(QFrame::NoFrame);
     m_list->setContextMenuPolicy(Qt::CustomContextMenu);
-    // so breit wie die Seiten (rebuild), «+» gleich dahinter; bei vielen Seiten rollt der Streifen
-    m_list->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
+    // Richtung, Rollbalken und Grösse je Lage (applyOrientation): so lang wie die Seiten (fitList), «+» gleich dahinter;
+    // bei vielen Seiten rollt der Streifen
     {
         // Höhe und Raster nach der Grösse der Miniaturen (applyExtent); keine weisse Fläche um die Liste
         theme::bind(m_list, [this] {
@@ -77,7 +78,7 @@ SimplePageStrip::SimplePageStrip(Editor& editor, Canvas& canvas, QWidget* parent
                 "QListWidget#simplePageList::item:hover:!selected { background: @hover; }")));
         });
     }
-    row->addWidget(m_list);
+    row->addWidget(m_list, 100); // nimmt den Platz bis zu seiner Länge, den Rest der Abstand dahinter
 
     m_add = new QToolButton(this);
     m_add->setObjectName(QStringLiteral("simpleAddPage"));
@@ -99,6 +100,30 @@ SimplePageStrip::SimplePageStrip(Editor& editor, Canvas& canvas, QWidget* parent
         m_canvas.fitPage();
     });
     row->addWidget(m_add, 0, Qt::AlignVCenter);
+    // Lage des Streifens: Ansicht › Seiten rechts / Seiten unten, auch im Kontextmenü des Streifens
+    auto* placements = new QActionGroup(this);
+    placements->setExclusive(true);
+    auto placementAction = [this, placements](const QString& iconName, const QString& text, const QString& tip, const QString& name,
+                                              Placement p) {
+        auto* a = new QAction(icon(iconName), text, this);
+        a->setObjectName(name);
+        a->setStatusTip(tip);
+        a->setCheckable(true);
+        a->setChecked(p == m_placement);
+        placements->addAction(a);
+        connect(a, &QAction::triggered, this, [this, p] { setPlacement(p); });
+        return a;
+    };
+    m_rightAction = placementAction(QStringLiteral("pagestrip-right"), tr("Seiten rechts"),
+                                    tr("Seitenstreifen senkrecht rechts: mehr Höhe für die Seite (Hochformate, Breitbildschirme)"),
+                                    QStringLiteral("viewPageStripRight"), Placement::Right);
+    m_bottomAction = placementAction(QStringLiteral("pagestrip-bottom"), tr("Seiten unten"),
+                                     tr("Seitenstreifen waagrecht unter der Seite: mehr Breite für die Seite (Querformate)"),
+                                     QStringLiteral("viewPageStripBottom"), Placement::Bottom);
+    setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(this, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) { showStripMenu(mapToGlobal(pos)); });
+    // feine Linie zur Zeichenfläche hin (paintEvent)
+    theme::bind(this, [this] { update(); });
     row->addStretch(1);
     row->addSpacing(12);
 
@@ -164,10 +189,17 @@ SimplePageStrip::SimplePageStrip(Editor& editor, Canvas& canvas, QWidget* parent
                 m_canvas.fitPage();
         }
     });
+    // Doppelklick: die Seite einpassen (wie im Andockfenster Seiten)
+    connect(m_list, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem* item) {
+        m_editor.setCurrentPageIndex(PagesDocker::pageOf(item));
+        m_canvas.multiPageView() ? m_canvas.fitAllPages() : m_canvas.fitPage();
+    });
     connect(m_list, &PageThumbnailList::pageMoveRequested, this, [this](int from, int to) { m_editor.movePage(from, to); });
     connect(m_list, &QListWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
         if (const QListWidgetItem* item = m_list->itemAt(pos))
             showPageMenu(PagesDocker::pageOf(item), m_list->viewport()->mapToGlobal(pos));
+        else
+            showStripMenu(m_list->viewport()->mapToGlobal(pos));
     });
     connect(&m_editor, &Editor::documentChanged, this, &SimplePageStrip::rebuild);
     connect(&m_editor, &Editor::documentReplaced, this, [this] {
@@ -180,10 +212,100 @@ SimplePageStrip::SimplePageStrip(Editor& editor, Canvas& canvas, QWidget* parent
             m_list->setCurrentItem(item);
     });
     connect(&m_canvas, &Canvas::viewChanged, this, &SimplePageStrip::syncZoom);
-    connect(m_list->horizontalScrollBar(), &QScrollBar::rangeChanged, this, [this] { fitListHeight(); });
+    // Rollbalken nötig oder nicht mehr: Platz dafür (fitList)
+    connect(m_list->horizontalScrollBar(), &QScrollBar::rangeChanged, this, [this] { fitList(); });
+    connect(m_list->verticalScrollBar(), &QScrollBar::rangeChanged, this, [this] { fitList(); });
+    applyOrientation();
+    syncZoom();
+}
+
+SimplePageStrip::Placement SimplePageStrip::storedPlacement()
+{
+    QSettings s;
+    // Ältere Versionen hatten den Streifen nur unten: einmal auf die neue Vorgabe rechts, danach gilt die Wahl
+    if (s.value(QLatin1String(kPlacementVersionKey)).toInt() < kPlacementVersion) {
+        s.setValue(QLatin1String(kPlacementVersionKey), kPlacementVersion);
+        s.setValue(QLatin1String(kPlacementKey), QStringLiteral("right"));
+        return Placement::Right;
+    }
+    return s.value(QLatin1String(kPlacementKey)).toString() == QLatin1String("bottom") ? Placement::Bottom : Placement::Right;
+}
+
+void SimplePageStrip::setPlacement(Placement placement)
+{
+    QSettings s;
+    s.setValue(QLatin1String(kPlacementKey), placement == Placement::Right ? QStringLiteral("right") : QStringLiteral("bottom"));
+    s.setValue(QLatin1String(kPlacementVersionKey), kPlacementVersion);
+    if (placement != m_placement) {
+        m_placement = placement;
+        applyOrientation();
+        updateCompact();
+    }
+    applyPlacement();
+}
+
+void SimplePageStrip::applyOrientation()
+{
+    const bool vertical = isVertical();
+    m_list->setFlow(vertical ? QListView::TopToBottom : QListView::LeftToRight);
+    m_list->setHorizontalScrollBarPolicy(vertical ? Qt::ScrollBarAlwaysOff : Qt::ScrollBarAsNeeded);
+    m_list->setVerticalScrollBarPolicy(vertical ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff);
+    m_list->setSizePolicy(vertical ? QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred) : QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed));
+    m_row->setDirection(vertical ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight);
+    m_row->setAlignment(m_add, vertical ? Qt::AlignHCenter : Qt::AlignVCenter);
+    m_rightAction->setChecked(vertical);
+    m_bottomAction->setChecked(!vertical);
     applyExtent();
     rebuild();
-    syncZoom();
+    update();
+}
+
+void SimplePageStrip::applyPlacement()
+{
+    auto* main = m_dock ? qobject_cast<QMainWindow*>(m_dock->parentWidget()) : nullptr;
+    // Nur der gezeigte Streifen («Einfach»): die Lagen der anderen Perspektiven bleiben unberührt
+    if (!main || !m_dock->isVisibleTo(main))
+        return;
+    const Qt::DockWidgetArea area = isVertical() ? Qt::RightDockWidgetArea : Qt::BottomDockWidgetArea;
+    if (main->dockWidgetArea(m_dock) == area)
+        return;
+    if (isVertical())
+        main->addDockWidget(area, m_dock, Qt::Horizontal); // eigene Spalte am Rand: andere Andockfenster rechts bleiben daneben
+    else
+        main->addDockWidget(area, m_dock);
+    fitDock();
+}
+
+void SimplePageStrip::fitDock()
+{
+    // Das Andockfenster behält sonst seine Grösse: auf die des Streifens bringen
+    QTimer::singleShot(0, this, [this] {
+        auto* main = m_dock ? qobject_cast<QMainWindow*>(m_dock->parentWidget()) : nullptr;
+        if (!main || !m_dock->isVisible())
+            return;
+        if (isVertical())
+            main->resizeDocks({m_dock.data()}, {sizeHint().width()}, Qt::Horizontal);
+        else
+            main->resizeDocks({m_dock.data()}, {sizeHint().height()}, Qt::Vertical);
+    });
+}
+
+void SimplePageStrip::updateCompact()
+{
+    if (m_watched)
+        setCompact(isVertical() ? m_watched->width() < kCompactNarrowerThan : m_watched->height() < kCompactBelow);
+}
+
+void SimplePageStrip::paintEvent(QPaintEvent* e)
+{
+    QWidget::paintEvent(e);
+    // feine Linie zur Zeichenfläche hin
+    QPainter p(this);
+    p.setPen(QPen(theme::color(theme::Ui::BarBorder), 1));
+    if (isVertical())
+        p.drawLine(0, 0, 0, height() - 1);
+    else
+        p.drawLine(0, 0, width() - 1, 0);
 }
 
 void SimplePageStrip::applyExtent()
@@ -193,25 +315,51 @@ void SimplePageStrip::applyExtent()
     m_list->setIconSize(QSize(m_extent, m_extent));
     // Zeile so hoch wie eine Miniatur mit Nummer (kompakt: Nummer in der Miniatur)
     m_list->setGridSize(m_compact ? QSize(m_extent + 12, m_extent + 8) : QSize(m_extent + 18, m_extent + line + 10));
-    fitListHeight();
-    m_add->setFixedSize(m_extent * 3 / 4, m_extent);
-    m_grid->setToolButtonStyle(m_compact ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
-    if (m_right)
-        m_right->setDirection(m_compact ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom);
-    if (auto* row = qobject_cast<QBoxLayout*>(layout()))
-        row->setContentsMargins(8, m_compact ? 2 : 4, 8, m_compact ? 2 : 4);
+    const bool vertical = isVertical();
+    m_add->setFixedSize(vertical ? QSize(m_extent, m_extent * 3 / 4) : QSize(m_extent * 3 / 4, m_extent));
+    // Rechts: Rasteransicht und Zoom untereinander (kompakt nur das Symbol); unten kompakt in einer Zeile
+    m_grid->setToolButtonStyle(m_compact ? Qt::ToolButtonIconOnly : vertical ? Qt::ToolButtonTextUnderIcon : Qt::ToolButtonTextBesideIcon);
+    m_right->setDirection(m_compact && !vertical ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom);
+    m_right->setAlignment(m_grid, vertical ? Qt::AlignHCenter : Qt::Alignment());
+    if (vertical)
+        m_row->setContentsMargins(m_compact ? 4 : 6, 8, m_compact ? 4 : 6, 8);
+    else
+        m_row->setContentsMargins(8, m_compact ? 2 : 4, 8, m_compact ? 2 : 4);
+    fitList();
 }
 
-void SimplePageStrip::fitListHeight()
+void SimplePageStrip::fitList()
 {
-    const int line = m_list->fontMetrics().lineSpacing();
+    const QSize grid = m_list->gridSize();
+    const int spacing = m_list->spacing();
+    const int pages = std::max(1, m_list->count());
+    const int scrollBar = style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, m_list);
+    if (isVertical()) {
+        // Breite fest: eine Miniatur, Platz für den Rollbalken nur, wenn die Seiten nicht in den Streifen passen
+        const bool overflow = m_list->verticalScrollBar()->maximum() > 0;
+        const int width = grid.width() + 2 * spacing + 8 + (overflow ? scrollBar : 0);
+        m_list->setFixedWidth(width);
+        m_list->setMinimumHeight(grid.height() + spacing + 8);
+        m_list->setMaximumHeight(pages * (grid.height() + spacing) + 2 * spacing + 8);
+        m_zoom->setMinimumWidth(0);
+        m_zoom->setFixedWidth(width);
+        const QMargins m = m_row->contentsMargins();
+        setFixedWidth(width + m.left() + m.right());
+        return;
+    }
+    setMinimumWidth(0);
+    setMaximumWidth(QWIDGETSIZE_MAX);
+    m_zoom->setMaximumWidth(QWIDGETSIZE_MAX);
+    m_zoom->setMinimumWidth(110);
+    m_list->setMinimumWidth(grid.width() + spacing + 8);
+    m_list->setMaximumWidth(pages * (grid.width() + spacing) + 2 * spacing + 8);
     if (!m_compact) {
-        m_list->setFixedHeight(m_extent + 2 * line + 14);
+        m_list->setFixedHeight(m_extent + 2 * m_list->fontMetrics().lineSpacing() + 14);
         return;
     }
     // Kompakt: Platz für den Rollbalken nur, wenn die Seiten nicht in den Streifen passen
     const bool overflow = m_list->horizontalScrollBar()->maximum() > 0;
-    m_list->setFixedHeight(m_extent + 12 + (overflow ? style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, m_list) : 0));
+    m_list->setFixedHeight(m_extent + 12 + (overflow ? scrollBar : 0));
 }
 
 void SimplePageStrip::setCompact(bool on)
@@ -224,19 +372,13 @@ void SimplePageStrip::setCompact(bool on)
     rebuild();
     updateThumbnails();
     updateGeometry();
-    // Das Andockfenster behält sonst seine Höhe: auf die neue Höhe des Streifens bringen
-    QTimer::singleShot(0, this, [this] {
-        auto* dock = qobject_cast<QDockWidget*>(parentWidget());
-        auto* main = dock ? qobject_cast<QMainWindow*>(dock->parentWidget()) : nullptr;
-        if (main && dock->isVisible())
-            main->resizeDocks({dock}, {sizeHint().height()}, Qt::Vertical);
-    });
+    fitDock();
 }
 
 bool SimplePageStrip::eventFilter(QObject* watched, QEvent* event)
 {
     if (watched == m_watched && (event->type() == QEvent::Resize || event->type() == QEvent::Show))
-        setCompact(m_watched->height() < kCompactBelow);
+        updateCompact();
     return QWidget::eventFilter(watched, event);
 }
 
@@ -245,10 +387,12 @@ QDockWidget* SimplePageStrip::createDock(QMainWindow* window, SimplePageStrip* s
     auto* dock = new QDockWidget(tr("Seiten"), window);
     dock->setObjectName(QStringLiteral("simplePageStrip"));
     dock->setFeatures(QDockWidget::NoDockWidgetFeatures);
-    dock->setAllowedAreas(Qt::BottomDockWidgetArea);
+    dock->setAllowedAreas(Qt::RightDockWidgetArea | Qt::BottomDockWidgetArea);
     dock->setTitleBarWidget(new QWidget(dock)); // ohne Titel: ein Streifen wie in Web-Programmen
     dock->setWidget(strip);
+    // Zuerst unten wie bisher (Vorgaben der Perspektiven); rechts erst, wenn «Einfach» ihn zeigt (applyPlacement)
     window->addDockWidget(Qt::BottomDockWidgetArea, dock);
+    strip->m_dock = dock;
     return dock;
 }
 
@@ -265,6 +409,18 @@ void SimplePageStrip::showPageMenu(int index, const QPoint& globalPos)
     QAction* remove = menu.addAction(icon(QStringLiteral("page-delete")), tr("Löschen"), this, [this, index] { m_editor.deletePage(index); });
     remove->setObjectName(QStringLiteral("simplePageDelete"));
     remove->setEnabled(m_editor.document().pageCount() > 1);
+    menu.addSeparator();
+    menu.addAction(m_rightAction);
+    menu.addAction(m_bottomAction);
+    menu.exec(globalPos);
+}
+
+void SimplePageStrip::showStripMenu(const QPoint& globalPos)
+{
+    QMenu menu(this);
+    menu.setObjectName(QStringLiteral("simpleStripMenu"));
+    menu.addAction(m_rightAction);
+    menu.addAction(m_bottomAction);
     menu.exec(globalPos);
 }
 
@@ -291,9 +447,7 @@ void SimplePageStrip::rebuild()
     }
     if (QListWidgetItem* item = m_list->item(m_editor.currentPageIndex()))
         m_list->setCurrentItem(item);
-    const int cell = m_list->gridSize().width() + m_list->spacing();
-    m_list->setMinimumWidth(cell + 8);
-    m_list->setMaximumWidth(std::max(1, doc.pageCount()) * cell + 2 * m_list->spacing() + 8);
+    fitList();
     m_grid->setChecked(m_canvas.multiPageView());
     m_dirty = true;
     scheduleThumbnails();
@@ -314,8 +468,7 @@ void SimplePageStrip::showEvent(QShowEvent* e)
         m_watched = top;
         top->installEventFilter(this);
     }
-    if (m_watched)
-        setCompact(m_watched->height() < kCompactBelow);
+    updateCompact();
     if (m_dirty)
         m_timer->start();
 }

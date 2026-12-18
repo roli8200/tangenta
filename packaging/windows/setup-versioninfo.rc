@@ -1,7 +1,8 @@
 // Versionsangaben für die Dateieigenschaften der Setup-Programme (Herausgeber, Copyright; ROKA 15.12.2026), wie
 // resources/brand/tangenta.rc. Vor dem #include setzt die einbindende Datei VEK_RC_FILE und VEK_RC_DESCRIPTION,
 // bei DLLs VEK_RC_FILETYPE 0x2 (tangenta-thumbs.dll, tangenta-msi.dll: Produktname und -version braucht jede über
-// SignPath signierte Datei); tangenta-version-rc.h (VEK_RC_MAJOR/MINOR/PATCH/VERSION) erzeugt CMakeLists.txt bzw.
+// SignPath signierte Datei); tangenta-version-rc.h (VEK_RC_MAJOR/MINOR/PATCH/BUILD/VERSION/FILEVERSION; BUILD = Baunummer
+// im 4. Feld, damit Windows Installer einen neuen Bau derselben Version ersetzt) erzeugt CMakeLists.txt bzw.
 // tools/package-windows.ps1.
 #include "tangenta-version-rc.h"
 #ifndef VEK_RC_FILETYPE
@@ -9,8 +10,8 @@
 #endif
 
 1 VERSIONINFO
-FILEVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
-PRODUCTVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
+FILEVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, VEK_RC_BUILD
+PRODUCTVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, VEK_RC_BUILD
 FILEOS 0x40004
 FILETYPE VEK_RC_FILETYPE
 BEGIN
@@ -20,7 +21,7 @@ BEGIN
         BEGIN
             VALUE "CompanyName", L"Roland K\x00E4ser (InterSoft Networks)"
             VALUE "FileDescription", VEK_RC_DESCRIPTION
-            VALUE "FileVersion", VEK_RC_VERSION
+            VALUE "FileVersion", VEK_RC_FILEVERSION
             VALUE "InternalName", VEK_RC_FILE
             VALUE "LegalCopyright", L"\x00A9 2026 Roland K\x00E4ser (InterSoft Networks), GPLv3"
             VALUE "OriginalFilename", VEK_RC_FILE

@@ -1,3 +1,4 @@
+#include "tangenta-build.h" // VEK_BUILD_TEXT (CMakeLists.txt)
 #include "BundledFonts.h"
 #include "DirectMlOffer.h"
 #include "FontBox.h"
@@ -41,7 +42,7 @@ int main(int argc, char* argv[])
                                                 "--template-shrink-images",
                                                 "--fonts-dialog", "--mcp", "--startup-trace", "--screen"};
         if (a == "--help" || a == "-h" || a == "/?" || a == "--version") {
-            std::fputs("TANGENTA " VEK_VERSION "\n"
+            std::fputs("TANGENTA " VEK_VERSION " Build " VEK_BUILD_TEXT VEK_RELEASE_SUFFIX "\n"
                        "  tangenta [Datei …]                 Dateien oder tangenta:-Links öffnen\n"
                        "  tangenta --mcp[=PORT]              MCP-Schnittstelle einschalten\n"
                        "  tangenta --template-refresh …      Vorlagen-Werkzeug (Vorschaubild, Bericht; ohne Fenster)\n"
