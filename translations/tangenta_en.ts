@@ -35131,6 +35131,18 @@ name@example.com
         <translation>The CI “%1” allows only its fonts.</translation>
     </message>
     <message>
+        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>The fonts of the font pairs are not installed on this computer. TANGENTA includes them; the setup installs them.</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>Grey: one font of the pair is not installed on this computer. TANGENTA includes it; the setup installs it.</translation>
+    </message>
+    <message>
+        <source>Schriften installieren …</source>
+        <translation>Install fonts …</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
         <translation>Font pair “%1”: titles in %2, text in %3</translation>
     </message>

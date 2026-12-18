@@ -252,7 +252,7 @@ void SimplePageStrip::applyOrientation()
     m_list->setVerticalScrollBarPolicy(vertical ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff);
     m_list->setSizePolicy(vertical ? QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred) : QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed));
     m_row->setDirection(vertical ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight);
-    m_row->setAlignment(m_add, vertical ? Qt::AlignHCenter : Qt::AlignVCenter);
+    m_row->setAlignment(m_add, vertical ? Qt::AlignLeft : Qt::AlignVCenter); // rechts: unter den Miniaturen (fitList)
     m_rightAction->setChecked(vertical);
     m_bottomAction->setChecked(!vertical);
     applyExtent();
@@ -350,6 +350,16 @@ void SimplePageStrip::fitList()
         const bool overflow = m_list->verticalScrollBar()->maximum() > 0;
         const int width = grid.width() + 2 * spacing + 8 + (overflow ? scrollBar : 0);
         m_list->setFixedWidth(width);
+        // «+» genau unter den Miniaturen (ROKA 18.12.2026: es stand rechts daneben): QListView setzt sie an den linken Rand
+        // der Liste, das «+» ist so breit wie eine Miniatur und steht links bündig. Gemessen erst nach dem Auslegen der
+        // Liste (fitList läuft auch mitten darin; die Liste dort zu befragen, stört ihre Auslegung)
+        QTimer::singleShot(0, this, [this] {
+            if (!isVertical() || m_list->count() == 0)
+                return;
+            const int item = m_list->visualItemRect(m_list->item(0)).width();
+            if (item >= m_list->iconSize().width() && item <= m_list->gridSize().width())
+                m_add->setFixedWidth(item);
+        });
         m_list->setMinimumHeight(grid.height() + spacing + 8);
         m_list->setMaximumHeight(pages * (grid.height() + spacing) + 2 * spacing + 8);
         m_zoom->setMinimumWidth(0);
@@ -454,7 +464,9 @@ void SimplePageStrip::rebuild()
         item->setData(Qt::AccessibleTextRole, QString::number(i + 1));
         item->setToolTip(m_canvas.pageTitle(i));
         item->setTextAlignment(Qt::AlignHCenter | Qt::AlignTop);
-        if (!m_thumbnails.contains(doc.page(i).id())) {
+        // Neuer Eintrag ohne Bild (eine Seite davor eingefügt: die Miniatur der Seite liegt schon bereit) auch mit Platzhalter:
+        // die Liste nimmt die Grösse aller Einträge vom letzten (gleich grosse Einträge), ohne Bild wären alle winzig
+        if (!m_thumbnails.contains(doc.page(i).id()) || item->icon().isNull()) {
             // Platzhalter in der Grösse der Miniatur (gleich grosse Einträge), die Miniatur folgt kurz danach
             QPixmap empty(m_extent, m_extent);
             empty.fill(Qt::transparent);

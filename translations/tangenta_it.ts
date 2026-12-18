@@ -35131,6 +35131,18 @@ nome@esempio.it
         <translation>Il CI «%1» consente solo i suoi caratteri.</translation>
     </message>
     <message>
+        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>I caratteri delle coppie di caratteri non sono installati su questo computer. TANGENTA li include, il programma di installazione li installa.</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>In grigio: un carattere della coppia non è installato su questo computer. TANGENTA lo include, il programma di installazione lo installa.</translation>
+    </message>
+    <message>
+        <source>Schriften installieren …</source>
+        <translation>Installa caratteri …</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
         <translation>Coppia di caratteri «%1»: titoli in %2, testo in %3</translation>
     </message>

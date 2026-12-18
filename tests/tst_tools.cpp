@@ -31824,6 +31824,12 @@ private slots:
         const QString starsGroup = SimpleSidebar::tr("Sterne und Siegel");
         QToolButton* stars = visibleGroupButton(reg, starsGroup);
         QVERIFY(stars);
+        // weiter unten in der Liste: zurück aus der Gruppe wieder dort (ROKA 18.12.2026)
+        QScrollBar* groupsBar = reg->findChild<QScrollArea*>(QStringLiteral("simpleElementsSectionScroll"))->verticalScrollBar();
+        QTRY_VERIFY(groupsBar->maximum() > 100);
+        groupsBar->setValue(groupsBar->maximum() * 2 / 3);
+        const int groupsAt = groupsBar->value();
+        QVERIFY(groupsAt > 0);
         QTest::mouseClick(stars, Qt::LeftButton);
         QTest::qWait(30); // Kacheln der neuen Liste einpassen (fit danach noch einmal)
         QCOMPARE(reg->currentGroup(), starsGroup);
@@ -31846,10 +31852,11 @@ private slots:
         // Umfärben wie jede Fläche
         ed.setSelectionFill(Fill::solid(Color(190, 30, 80)));
         QCOMPARE(ed.selectedObjects().first()->style().fill, Fill::solid(Color(190, 30, 80)));
-        // Zurück: erst alle Gruppen, dann die Übersicht
+        // Zurück: erst alle Gruppen (an der Stelle von vorher), dann die Übersicht
         QTest::mouseClick(reg->backButton(), Qt::LeftButton);
         QVERIFY(reg->currentGroup().isEmpty());
         QCOMPARE(reg->sectionViews().size(), 16);
+        QTRY_COMPARE(groupsBar->value(), groupsAt);
         QTest::mouseClick(reg->backButton(), Qt::LeftButton);
         QCOMPARE(reg->currentPage(), QStringLiteral("overview"));
         // Eine Form aus einer anderen Gruppe (öffnet die Gruppe)
@@ -38486,6 +38493,18 @@ private slots:
         QCOMPARE(canvaFill(ed, s.star), Color(0x6e, 0x3a, 0x78));
         // Schriftpaar
         pane->setShowAll(false, true);
+        // Hinweis genau dann, wenn ein Paar grau ist (es fehlt eine Schrift), mit dem Weg zu den Schriften (ROKA 18.12.2026)
+        {
+            bool anyGrey = false;
+            for (const ds::FontPair& p : ds::fontPairs())
+                if (QToolButton* b = pane->fontPairButton(p.id); b && !b->isEnabled())
+                    anyGrey = true;
+            auto* note = pane->findChild<QLabel*>(QStringLiteral("simpleStyleFontsMissing"));
+            auto* install = pane->findChild<QToolButton*>(QStringLiteral("simpleStyleFontsInstall"));
+            QCOMPARE(note != nullptr, anyGrey);
+            QCOMPARE(install != nullptr, anyGrey);
+            QVERIFY(window.findChild<QAction*>(QStringLiteral("installFonts")));
+        }
         QToolButton* pair = nullptr;
         for (const ds::FontPair& p : ds::fontPairs())
             if (QToolButton* b = pane->fontPairButton(p.id); b && b->isEnabled()) {
@@ -40109,6 +40128,33 @@ private slots:
         // (die Leisten können nach dem Wechsel hell/dunkel der Bildschirmfotos einige Punkte höher sein)
         QTRY_VERIFY2(canvas->height() > heightBottom + 60, qPrintable(QStringLiteral("%1 %2").arg(canvas->height()).arg(heightBottom)));
         QTRY_COMPARE(dock->width(), stripWidth);
+        // Miniaturen und «+» auf einer Mittelachse (ROKA 18.12.2026: «+» stand rechts der Seite), auch wenn der Streifen rollt
+        auto offAxis = [strip, list] {
+            const QRect item = list->visualItemRect(list->item(0)).translated(list->viewport()->mapTo(strip, QPoint()));
+            return std::abs(item.center().x() - strip->addPageButton()->geometry().center().x());
+        };
+        auto axisInfo = [strip, list] {
+            return QStringLiteral("count %6 icon %7 text %8 hint %9 item %1 viewport %2 list %3 add %4 grid %5")
+                .arg(QDebug::toString(list->visualItemRect(list->item(0))), QDebug::toString(list->viewport()->geometry()),
+                     QDebug::toString(list->geometry()), QDebug::toString(strip->addPageButton()->geometry()),
+                     QDebug::toString(list->gridSize()))
+                .arg(list->count())
+                .arg(list->item(0)->icon().isNull())
+                .arg(list->item(0)->text(), QDebug::toString(list->sizeHintForIndex(list->model()->index(0, 0))));
+        };
+        QTRY_VERIFY2(offAxis() <= 1, qPrintable(axisInfo()));
+        // Rollt der Streifen (viele Seiten), bleibt das «+» unter den Miniaturen; danach wieder eine Seite
+        int added = 0;
+        for (; added < 16 && list->verticalScrollBar()->maximum() == 0; ++added) {
+            window.canvas()->editor().insertPage(0);
+            QCoreApplication::processEvents();
+        }
+        QTRY_VERIFY(list->verticalScrollBar()->maximum() > 0 && list->verticalScrollBar()->isVisible());
+        QTRY_VERIFY2(offAxis() <= 1, qPrintable(axisInfo()));
+        QVERIFY2(list->visualItemRect(list->item(0)).width() >= list->iconSize().width(), qPrintable(axisInfo()));
+        for (int i = 0; i < added; ++i)
+            window.canvas()->editor().document().undo();
+        QTRY_COMPARE(list->count(), window.canvas()->editor().document().pageCount());
         if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
             // hell links, dunkel rechts
             auto part = [&window, strip] {

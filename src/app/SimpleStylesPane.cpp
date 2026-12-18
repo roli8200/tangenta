@@ -478,6 +478,34 @@ void StylesPane::rebuild()
     } else {
         m_box->addWidget(hintLabel(SimpleSidebar::tr("Das CI «%1» erlaubt nur seine Schriften.").arg(ed.ciLink().name), this));
     }
+    // Graue Paare: eine ihrer Schriften fehlt auf diesem Computer (ROKA 18.12.2026: ohne Hinweis unverständlich); das
+    // Setup installiert die mitgelieferten Schriften, Extras › Schriften installieren führt dorthin
+    QList<bool> pairUsable;
+    for (const FontPair& pair : pairs)
+        pairUsable << pairAvailable(pair);
+    if (const qsizetype missing = pairUsable.count(false); missing > 0) {
+        auto* note = hintLabel(missing == pairUsable.size()
+                                   ? SimpleSidebar::tr("Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. "
+                                                       "TANGENTA bringt sie mit, das Setup installiert sie.")
+                                   : SimpleSidebar::tr("Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. "
+                                                       "TANGENTA bringt sie mit, das Setup installiert sie."),
+                               this);
+        note->setObjectName(QStringLiteral("simpleStyleFontsMissing"));
+        m_box->addWidget(note);
+        auto* install = new QToolButton(this);
+        install->setObjectName(QStringLiteral("simpleStyleFontsInstall"));
+        install->setAutoRaise(true);
+        install->setCursor(Qt::PointingHandCursor);
+        install->setText(SimpleSidebar::tr("Schriften installieren …"));
+        connect(install, &QToolButton::clicked, this, [this] {
+            QWidget* top = window();
+            if (top->parentWidget()) // Leiste ausserhalb des Hauptfensters
+                top = top->parentWidget()->window();
+            if (QAction* a = top->findChild<QAction*>(QStringLiteral("installFonts")))
+                a->trigger();
+        });
+        m_box->addWidget(install, 0, Qt::AlignLeft);
+    }
     auto* fontHolder = new QWidget(this);
     auto* fontGrid = new QGridLayout(fontHolder);
     fontGrid->setContentsMargins(0, 0, 0, 0);
@@ -485,7 +513,7 @@ void StylesPane::rebuild()
     const QSize sampleSize(118, 48);
     for (int i = 0; i < pairs.size(); ++i) {
         const FontPair& pair = pairs[i];
-        const bool available = pairAvailable(pair);
+        const bool available = pairUsable[i];
         QToolButton* b = tileButton(fontHolder);
         b->setObjectName(QStringLiteral("simpleStyleFonts-") + pair.id);
         b->setIcon(QIcon(fontPairSample(pair, sampleSize, dpr, available)));

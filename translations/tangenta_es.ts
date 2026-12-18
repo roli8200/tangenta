@@ -35131,6 +35131,18 @@ nombre@ejemplo.es
         <translation>El CI «%1» solo permite sus fuentes.</translation>
     </message>
     <message>
+        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>Las fuentes de los pares de fuentes no están instaladas en este equipo. TANGENTA las incluye; el instalador las instala.</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>En gris: una fuente del par no está instalada en este equipo. TANGENTA la incluye; el instalador la instala.</translation>
+    </message>
+    <message>
+        <source>Schriften installieren …</source>
+        <translation>Instalar fuentes …</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
         <translation>Par de fuentes «%1»: títulos en %2, texto en %3</translation>
     </message>
