@@ -76,7 +76,7 @@ a { color: #1f5fae; }
 <ol>
 <li><strong>许可证：</strong> TANGENTA 是依据 GNU General Public License 第 3 版发布的自由软件。您可以出于任何目的使用、分发和修改本程序。勾选 <strong>我已阅读许可条款</strong>，然后单击 <strong>下一步</strong>。您无需接受任何条款：GPL 只规定在什么条件下可以分发和修改 TANGENTA。</li>
 <li><strong>您希望如何安装 TANGENTA？</strong> 选择 <strong>典型安装</strong>（推荐）或 <strong>自定义安装…</strong>。下方显示程序、AI 模型、字体和模板需要多少空间，以及驱动器上还有多少可用空间。</li>
-<li><strong>自定义安装</strong>（仅在选择时出现）：<strong>AI 模型</strong>、<strong>字体</strong> 和 <strong>模板</strong> 选项卡，见下文。</li>
+<li><strong>自定义安装</strong>（仅在选择时出现）：<strong>AI 模型</strong>、<strong>字体</strong> 和 <strong>语言和模板</strong> 选项卡，见下文。</li>
 <li><strong>目标文件夹和选项：</strong> <strong>安装到：</strong>（默认为 <code>C:\Program Files\TANGENTA</code>，<strong>浏览…</strong> 可选择其他文件夹）、<strong>桌面快捷方式</strong>、<strong>用 TANGENTA 打开绘图 (.vek) 和模板 (.vte)</strong>、<strong>保留安装文件以便日后更改</strong>（附有以 MB 为单位的大小，见下文）以及 <strong>自动检查新版本</strong>（默认开启，见 <a href="#setup-updatecheck">新版本</a>）。</li>
 <li><strong>安装：</strong> 一组幻灯片展示 TANGENTA 的功能；您可以用下方的圆点自行翻页。再下方显示当前正在安装的文件（“正在安装：…”“正在安装字体：…”“正在下载：…”）以及带百分比的进度条。<strong>取消</strong> 会撤销所有更改。</li>
 <li><strong>完成：</strong> <strong>启动 TANGENTA</strong> 以您的普通权限启动程序，<strong>观看视频教程</strong> 打开教程。</li>
@@ -134,9 +134,9 @@ a { color: #1f5fae; }
 <td>所有分组中约 30 个常用字体系列</td>
 </tr>
 <tr>
-<td><strong>模板</strong></td>
-<td>顶部为 <strong>语言</strong>（Deutsch、English、Français、Italiano），下方为 <strong>类别</strong>，带有数量和大小</td>
-<td>Windows 的语言，所有类别</td>
+<td><strong>语言和模板</strong></td>
+<td>顶部为 <strong>程序语言</strong>（Deutsch 始终包含，另有 English、Français、Italiano、Español、Português、简体中文；合计约 6 MB），其下与之分开的是 <strong>模板语言</strong>（Deutsch、English、Français、Italiano）和 <strong>类别</strong>，带有数量和大小。两种语言选择相互独立，例如程序使用法语，模板使用德语和法语。</td>
+<td>全部程序语言；模板为 Windows 的语言，所有类别</td>
 </tr>
 </tbody>
 </table>
@@ -218,6 +218,10 @@ a { color: #1f5fae; }
 <td><code>TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All</code></td>
 </tr>
 <tr>
+<td>程序仅含德语和法语，模板为德语和法语</td>
+<td><code>TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr</code></td>
+</tr>
+<tr>
 <td>用于学校：“简单”，不询问</td>
 <td><code>TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0</code></td>
 </tr>
@@ -244,6 +248,10 @@ a { color: #1f5fae; }
 <tr>
 <td>MSI，含法语和意大利语模板</td>
 <td><code>msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it</code></td>
+</tr>
+<tr>
+<td>MSI，程序仅含德语和英语</td>
+<td><code>msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en</code></td>
 </tr>
 <tr>
 <td>MSI，生成日志文件</td>
@@ -296,6 +304,11 @@ a { color: #1f5fae; }
 <td>空：更新时使用已安装版本的语言，否则使用 Windows 的显示语言（<code>de</code>、<code>fr</code>、<code>it</code>，其他任何语言均为 <code>en</code>）</td>
 </tr>
 <tr>
+<td><code>UILANG</code></td>
+<td>程序语言：<code>en</code>、<code>fr</code>、<code>it</code>、<code>es</code>、<code>pt</code>、<code>zh</code>、列表（例如 <code>fr,it</code>）、<code>All</code> 或 <code>None</code>（仅德语）。德语始终包含：它是源语言，也是帮助的备用语言。与 <code>TEMPLATELANG</code> 相互独立。如果用户设置的语言缺失，TANGENTA 会使用 Windows 的语言启动，否则使用英语，再否则使用德语；<strong>语言</strong>菜单只显示已安装的语言。</td>
+<td>空：更新时以及使用<strong>更改</strong>时保留原有选择，否则为 <code>All</code></td>
+</tr>
+<tr>
 <td><code>TEMPLATECATS</code></td>
 <td>用英文文件夹名称表示的类别，例如 <code>Flyers,Business-Cards,Calendars</code>；此外还有 Brochures、Cards、Clubs、Household、Invitations、Labels、Menus、Office、Posters、School、Social-Media 和 Vouchers-and-Certificates</td>
 <td>空或 <code>All</code>：全部（更新时为之前的类别）</td>
@@ -332,7 +345,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>所选的值保存在 <code>HKLM\Software\TANGENTA</code> 中（例如 <code>TemplateLanguages</code>、<code>TemplateCategories</code>、<code>DefaultPerspective</code>、<code>AskPerspective</code>、<code>UpdateCheck</code>）。安装程序的日志位于 <code>C:\Windows\Logs\TANGENTA</code>。</p>
+<p>所选的值保存在 <code>HKLM\Software\TANGENTA</code> 中（例如 <code>TemplateLanguages</code>、<code>UiLanguages</code>、<code>TemplateCategories</code>、<code>DefaultPerspective</code>、<code>AskPerspective</code>、<code>UpdateCheck</code>）。安装程序的日志位于 <code>C:\Windows\Logs\TANGENTA</code>。</p>
 <blockquote>
 <p><strong>注意：</strong> 如果安装在系统账户下运行（Intune、组策略），则以该账户的语言为准，通常是安装 Windows 时所用的语言。因此请在这种情况下明确指定 <code>TEMPLATELANG</code>。从 0.94（模板尚无语言文件夹）更新时，会替换旧的附带模板；IT 部门另外放入的文件会保留。</p>
 </blockquote>

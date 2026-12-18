@@ -172,7 +172,7 @@ Adobe, Illustrator and InDesign are trademarks of Adobe Inc. TANGENTA is not aff
 | [Context bar](#simple-context) | below it | color, font, size and more for whatever is selected; plus the short [context menu](#simple-contextmenu) with the right mouse button |
 | [Sidebar](#simple-sidebar) | left | templates, brand, layouts, elements, text, photos, image search, AI and layers |
 | Drawing area | center | the page |
-| [Page strip](#simple-pages) | bottom | all pages as thumbnails, new pages, zoom |
+| [Page strip](#simple-pages) | right (or bottom) | all pages as thumbnails, new pages, zoom |
 | Status bar | very bottom | mouse position, information about the selection, messages |
 
 ### Menus and shortcuts {#simple-menus}
@@ -183,7 +183,7 @@ The menus in "Simple" show only the most important commands:
 |---|---|
 | **File** | New, New from Template, Open, Open Recent, Save, Save As, Save as Template, **Resize …**, **Download …**, **Check Before Printing …**, Share as PDF, Export, Print, Exit |
 | **Edit** | Undo, Redo, Cut, Copy, Paste, Duplicate, Delete, Select All, **Link …** (`Ctrl+H`), **Alt Text …** |
-| **View** | Zoom In, Zoom Out, Zoom to Page, Book View, **Show Safety Margin**, Guidelines, **Columns and Margins …**, Language |
+| **View** | Zoom In, Zoom Out, Zoom to Page, Book View, **Pages right** or **Pages below**, **Show Safety Margin**, Guidelines, **Columns and Margins …**, Language |
 | **Arrange** | forward and backward, Group, Ungroup |
 | **Window** | Perspective |
 | **Help** | as in "Advanced" (at the top, **Command Search …**), plus **Show Hints Again** |
@@ -209,7 +209,8 @@ The start page helps you get started: it asks "What would you like to design?" a
 | Calendar A3 landscape | 420 × 297 mm |
 | Instagram post | 1080 × 1350 px |
 | Presentation 16:9 | 1920 × 1080 px |
-| Custom Size … | opens the dialog [Create a New Document](01-erste-schritte.md#dlg-new-document) |
+
+**Empty page:** The calmer row below creates an empty document in a paper size: **A3**, **A4**, **A5** and **A6**; if Windows is set to the USA or Canada, also **Letter** and **Legal**. The **Portrait | Landscape** switch turns the preview of the tiles and the new page (A4 landscape = 297 × 210 mm); TANGENTA remembers your choice. **Custom Size …** at the end of the row opens the dialog [Create a New Document](01-erste-schritte.md#dlg-new-document). The search also finds these formats ("A4", "empty").
 
 **On the left** are **New Document …**, **New from Template …** and **Open …**, below them the recently opened files and the help (**Getting Started**, **Tutorial Videos**). You can also simply drag files onto the start page.
 
@@ -315,23 +316,23 @@ Each group shows the most important layouts; **Show all ›** opens the whole gr
 
 ### Photo Collage and Grid {#simple-layouts-photos}
 
-One to sixteen photo fields: one large photo, two side by side or one above the other, a large one on the left or right with two next to it, three columns, a large photo with a strip or small photos around it, a mosaic, grids with four to sixteen fields and three tilted Polaroids. Many are also available full-bleed. The gap between the fields is the same everywhere.
+One to sixteen photo fields: one large photo, two side by side or one above the other, a large one on the left or right with two next to it, three columns, a large photo with a strip or small photos around it, a mosaic, a pinwheel of five fields, a staircase of three photos, two offset portrait photos, three round photos, grids with four to sixteen fields and three or four tilted Polaroids. Many are also available full-bleed. The gap between the fields is the same everywhere.
 
 ### Photo and Text {#simple-layouts-phototext}
 
-A photo with a title and text: photo at the top and text below, photo on the left and text on the right, a full-page photo with a title box, a photo with a caption, two photos with a title, three photos each with a text, a round photo with text and a magazine page with two text columns.
+A photo with a title and text: photo at the top and text below, photo on the left and text on the right, a full-page photo with a title box, a photo with a caption, two photos with a title, three photos each with a text, a round photo with text, a magazine page with two text columns, a Swiss grid with a side column, a portrait with a round photo, a Polaroid with text, a gallery photo with lots of white space, a photo strip, an offset title box on the photo and text between two photos.
 
 ### Text {#simple-layouts-text}
 
-Pages with text only: title and subtitle, title and text, title with two or three columns, a quote, a list and a program with times (a tab between the time and the program item).
+Pages with text only: title and subtitle, title and text, title with two or three columns, a quote, a list and a program with times (a tab between the time and the program item). Also asymmetric pages with a side column, large type, questions and answers, three numbered steps, two articles one above the other, two lists compared and a title at the bottom with lots of white space.
 
 ### With Color Block {#simple-layouts-color}
 
-Layouts with an area in the main color of the document (with a CI package, its brand color): color band at the top, photo with a color band at the bottom, half photo and half color, color area on the left, an invitation card on a softly tinted background, a photo on a color area and a quote between two photos. The texts on the color area are light. You change the color as for any object in the [context bar](#simple-context).
+Layouts with an area in the main color of the document (with a CI package, its brand color): color band at the top, photo with a color band at the bottom, half photo and half color, color area on the left, an invitation card on a softly tinted background, a photo on a color area, a quote between two photos, a photo on an offset color area, a narrow color stripe, a title box in the middle of the photo, a colored frame, a color corner, a checkerboard of photos and color areas, three color cards, a color label and a color band across the photo. The texts on the color area are light. You change the color as for any object in the [context bar](#simple-context).
 
 ### Layouts by Occasion {#simple-layouts-occasions}
 
-Further categories set up a page for a specific purpose: **Flyer**, **Poster**, **Invitation**, **Greeting Card**, **Business Card**, **Letter**, **Invoice and Quote**, **Menu**, **Social Media** and **Presentation**. They are arrangements of placeholders, not finished templates: photo fields, sample texts, lines and color areas within the type area, with a margin to the edge.
+Further categories set up a page for a specific purpose: **Flyer**, **Poster**, **Invitation**, **Greeting Card**, **Business Card**, **Letter**, **Invoice and Quote**, **Menu**, **Social Media** and **Presentation**. They are arrangements of placeholders, not finished templates: photo fields, sample texts, lines and color areas within the type area, with a margin to the edge. Each category offers 13 to 21 different arrangements, for example Swiss grid, magazine title, split pages, color frames, Polaroids and round photos, price lists, programs with times, voucher, invoice by time spent, payment reminder, delivery note, festive menu, team and timeline slides.
 
 - Each layout is meant for certain formats, such as "Business card 85 × 55 mm" or "Slide 16:9 or 4:3"; the tooltip of the tile names them. The layouts for the orientation of your page (portrait, landscape, square) come first in each category. They still adapt to other formats.
 - **Letter** and **Invoice and Quote** place the address according to the Swiss standard (SN 010130) on the right in the window of a C5/C6 envelope: 118 mm from the left and 50 mm from the top edge. **Invoice with QR-bill** adds the payment part with receipt at the bottom (210 × 105 mm), with payee, currency and language from **Tools › Options › Global › QR-bill**; the other fields end above it. On a page smaller than A4 portrait, the payment part is left out.
@@ -1014,18 +1015,30 @@ Choose a style (**Pencil**, **Charcoal**, **Ink**, **Watercolor**, **Impressioni
 
 ## Pages: the page strip {#simple-pages}
 
-The page strip at the bottom shows all pages as thumbnails. The current page is highlighted.
+The page strip to the right of the page shows all pages as small thumbnails one below the other. The current page is highlighted.
 
 | Part | Effect |
 |---|---|
 | Click a page thumbnail | switches to this page |
+| Double-click a page thumbnail | switches to this page and fits it in the window |
+| Arrow keys | to the next or previous page |
 | Drag a page thumbnail | reorders the pages (one undo step) |
-| Right-click | **Duplicate** or **Delete** the page |
+| Right-click a page thumbnail | **Duplicate** or **Delete** the page, plus **Pages right** and **Pages below** |
+| Right-click next to it | **Pages right** and **Pages below** |
 | **+** | inserts a page of the same size after the current page |
 | **Grid View** | shows all pages side by side (Multi-Page View); you can also edit them there |
 | Zoom | **Zoom to Page** or a fixed level from 25% to 400% |
 
-In a low window (for example on a small notebook), the strip becomes narrower: the page thumbnails get smaller and carry their own number. This leaves more space for the page.
+### Right or bottom {#simple-pages-placement}
+
+Widescreens (16:9) have little height, and portrait formats such as flyers, posters and letters follow the height. That is why the strip is on the right from the start: the page becomes larger. If you mostly work in landscape, you may prefer it below the page.
+
+- **View › Pages below**: the strip lies horizontally below the page, the thumbnails side by side.
+- **View › Pages right**: vertical on the right again.
+
+The same two commands are in the context menu of the strip. TANGENTA remembers your choice for the next start. If you open a docking window such as **Object Properties** via **More …**, it sits to the left of the strip; the strip keeps its width.
+
+In a small window the strip becomes more compact: the thumbnails get smaller and carry their own number. On the right this happens in a narrow window (less than 1400 pixels wide), below in a low one (less than 900 pixels high). This leaves more space for the page.
 
 ## Resize {#simple-resize}
 

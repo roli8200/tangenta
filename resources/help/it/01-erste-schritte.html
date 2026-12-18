@@ -76,7 +76,7 @@ a { color: #1f5fae; }
 <ol>
 <li><strong>Licenza:</strong> TANGENTA è software libero distribuito con la GNU General Public License, versione 3. Il programma si può usare per qualsiasi scopo, distribuire e modificare. Selezionare la casella <strong>Ho letto le condizioni di licenza</strong> e fare clic su <strong>Avanti</strong>. Non c'è nulla da accettare: la GPL stabilisce solo a quali condizioni si può distribuire e modificare TANGENTA.</li>
 <li><strong>Come volete installare TANGENTA?</strong> Scegliere <strong>Installazione tipica</strong> (consigliata) oppure <strong>Installazione personalizzata …</strong>. Sotto è indicato quanto spazio occupano programma, modelli IA, font e modelli e quanto spazio è libero sull'unità.</li>
-<li><strong>Installazione personalizzata</strong> (solo se scelta): le schede <strong>Modelli IA</strong>, <strong>Font</strong> e <strong>Modelli</strong>, vedere sotto.</li>
+<li><strong>Installazione personalizzata</strong> (solo se scelta): le schede <strong>Modelli IA</strong>, <strong>Font</strong> e <strong>Lingue e modelli</strong>, vedere sotto.</li>
 <li><strong>Cartella di destinazione e opzioni:</strong> <strong>Installa in:</strong> (predefinito <code>C:\Program Files\TANGENTA</code>, <strong>Sfoglia …</strong> sceglie un'altra cartella), <strong>Collegamento sul desktop</strong>, <strong>Aprire disegni (.vek) e modelli (.vte) con TANGENTA</strong>, <strong>Conserva i file di setup per modifiche successive</strong> (con la dimensione in MB, vedere sotto) e <strong>Cercare automaticamente nuove versioni</strong> (attivo per impostazione predefinita, vedere <a href="#setup-updatecheck">Nuove versioni</a>).</li>
 <li><strong>Installazione:</strong> una serie di immagini mostra che cosa sa fare TANGENTA; con i punti sotto si sfogliano a mano. Sotto compaiono il file in corso di installazione («Installazione: …», «Installazione del font: …», «Download: …») e una barra con la percentuale. <strong>Annulla</strong> annulla tutte le modifiche.</li>
 <li><strong>Fine:</strong> <strong>Avvia TANGENTA</strong> avvia il programma con i normali diritti dell'utente, <strong>Guarda i video tutorial</strong> apre i tutorial.</li>
@@ -134,9 +134,9 @@ a { color: #1f5fae; }
 <td>circa 30 famiglie popolari di tutti i gruppi</td>
 </tr>
 <tr>
-<td><strong>Modelli</strong></td>
-<td>in alto le <strong>Lingue</strong> (Deutsch, English, Français, Italiano), sotto le <strong>Categorie</strong> con numero e dimensione</td>
-<td>la lingua di Windows, tutte le categorie</td>
+<td><strong>Lingue e modelli</strong></td>
+<td>in alto le <strong>Lingue del programma</strong> (Deutsch è sempre inclusa, più English, Français, Italiano, Español, Português, 简体中文; circa 6 MB in tutto), sotto, separate da queste, le <strong>Lingue dei modelli</strong> (Deutsch, English, Français, Italiano) e le <strong>Categorie</strong> con numero e dimensione. Le due scelte di lingua sono indipendenti, ad esempio il programma in francese con modelli tedeschi e francesi.</td>
+<td>tutte le lingue del programma; modelli nella lingua di Windows, tutte le categorie</td>
 </tr>
 </tbody>
 </table>
@@ -218,6 +218,10 @@ a { color: #1f5fae; }
 <td><code>TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All</code></td>
 </tr>
 <tr>
+<td>programma solo in tedesco e francese, modelli in tedesco e francese</td>
+<td><code>TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr</code></td>
+</tr>
+<tr>
 <td>per una scuola: «Semplice», senza domanda</td>
 <td><code>TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0</code></td>
 </tr>
@@ -244,6 +248,10 @@ a { color: #1f5fae; }
 <tr>
 <td>MSI con modelli francesi e italiani</td>
 <td><code>msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it</code></td>
+</tr>
+<tr>
+<td>MSI con il programma solo in tedesco e inglese</td>
+<td><code>msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en</code></td>
 </tr>
 <tr>
 <td>MSI con file di log</td>
@@ -296,6 +304,11 @@ a { color: #1f5fae; }
 <td>vuoto: in caso di aggiornamento le lingue della versione installata, altrimenti la lingua di visualizzazione di Windows (<code>de</code>, <code>fr</code>, <code>it</code>, qualsiasi altra lingua <code>en</code>)</td>
 </tr>
 <tr>
+<td><code>UILANG</code></td>
+<td>lingue del programma: <code>en</code>, <code>fr</code>, <code>it</code>, <code>es</code>, <code>pt</code>, <code>zh</code>, un elenco come <code>fr,it</code>, <code>All</code> oppure <code>None</code> (solo tedesco). Il tedesco è sempre incluso: lingua di origine e riserva per la guida. Indipendente da <code>TEMPLATELANG</code>. Se manca la lingua impostata da un utente, TANGENTA si avvia nella lingua di Windows, altrimenti in inglese, altrimenti in tedesco; il menu <strong>Lingua</strong> mostra solo le lingue installate.</td>
+<td>vuoto: in caso di aggiornamento e con <strong>Modifica</strong> la selezione precedente, altrimenti <code>All</code></td>
+</tr>
+<tr>
 <td><code>TEMPLATECATS</code></td>
 <td>categorie con i loro nomi di cartella inglesi, ad esempio <code>Flyers,Business-Cards,Calendars</code>; ne fanno parte anche Brochures, Cards, Clubs, Household, Invitations, Labels, Menus, Office, Posters, School, Social-Media e Vouchers-and-Certificates</td>
 <td>vuoto o <code>All</code>: tutte (in caso di aggiornamento quelle precedenti)</td>
@@ -332,7 +345,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>I valori scelti sono memorizzati in <code>HKLM\Software\TANGENTA</code> (ad esempio <code>TemplateLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>, <code>UpdateCheck</code>). Il log del setup si trova in <code>C:\Windows\Logs\TANGENTA</code>.</p>
+<p>I valori scelti sono memorizzati in <code>HKLM\Software\TANGENTA</code> (ad esempio <code>TemplateLanguages</code>, <code>UiLanguages</code>, <code>TemplateCategories</code>, <code>DefaultPerspective</code>, <code>AskPerspective</code>, <code>UpdateCheck</code>). Il log del setup si trova in <code>C:\Windows\Logs\TANGENTA</code>.</p>
 <blockquote>
 <p><strong>Attenzione:</strong> Se l'installazione viene eseguita con l'account di sistema (Intune, Criteri di gruppo), vale la lingua di quest'ultimo, di solito la lingua con cui è stato installato Windows. In questo caso indicare esplicitamente <code>TEMPLATELANG</code>. Un aggiornamento dalla 0.94 (modelli ancora senza cartelle per lingua) sostituisce i vecchi modelli forniti; i file aggiunti dall'IT vengono mantenuti.</p>
 </blockquote>

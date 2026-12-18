@@ -36,7 +36,7 @@ Le setup associe les dessins `.vek` et les modèles `.vte` à TANGENTA. L'Explor
 
 1. **Licence :** TANGENTA est un logiciel libre sous licence GNU General Public License, version 3. Vous pouvez utiliser le programme à toutes fins, le redistribuer et le modifier. Cochez **J’ai lu les conditions de la licence** et cliquez sur **Suivant**. Vous n'avez rien à accepter : la GPL règle uniquement les conditions auxquelles vous pouvez redistribuer et modifier TANGENTA.
 2. **Comment souhaitez-vous installer TANGENTA ?** Choisissez **Installation standard** (recommandée) ou **Installation personnalisée …**. En dessous figurent l'espace nécessaire au programme, aux modèles d'IA, aux polices et aux modèles, ainsi que l'espace libre sur le lecteur.
-3. **Installation personnalisée** (uniquement si vous l'avez choisie) : les onglets **Modèles d’IA**, **Polices** et **Gabarits**, voir ci-dessous.
+3. **Installation personnalisée** (uniquement si vous l'avez choisie) : les onglets **Modèles d’IA**, **Polices** et **Langues et gabarits**, voir ci-dessous.
 4. **Dossier de destination et options :** **Installer dans :** (par défaut `C:\Program Files\TANGENTA` ; **Parcourir …** permet de choisir un autre dossier), **Raccourci sur le Bureau**, **Ouvrir les dessins (.vek) et gabarits (.vte) avec TANGENTA**, **Conserver les fichiers d'installation pour des modifications ultérieures** (avec la taille en Mo, voir ci-dessous) et **Rechercher automatiquement les nouvelles versions** (activé par défaut, voir [Nouvelles versions](#setup-updatecheck)).
 5. **Installation :** une série d'images montre ce que TANGENTA sait faire ; les points en dessous permettent de les faire défiler vous-même. Plus bas figurent le fichier en cours d'installation (« Installation : … », « Installation de la police : … », « Téléchargement : … ») et une barre avec le pourcentage. **Annuler** annule toutes les modifications.
 6. **Terminé :** **Démarrer TANGENTA** lance le programme avec vos droits normaux, **Voir les tutoriels vidéo** ouvre les tutoriels.
@@ -59,7 +59,7 @@ Dans le setup, les modèles de documents s'appellent « gabarits », pour les di
 |---|---|---|
 | **Modèles d’IA** | chaque modèle d'IA avec **Modèle**, **Usage**, **Licence** et **Taille**. Les modèles s'exécutent sur votre ordinateur sans envoyer de données. Le transfert de style est « toujours inclus ». Avec une carte graphique, **Utiliser la carte graphique : télécharger DirectML de Microsoft** figure en dessous (voir [DirectML](#setup-directml)). | tous les modèles |
 | **Polices** | les familles de polices par groupes (Sans empattement, Avec empattement, Titres et affiches, Manuscrites et pinceau, Techniques et machine à écrire, Décoratives, Historiques). Chaque nom est affiché dans sa propre police ; l'info-bulle indique la licence et les styles. **Rechercher …** trouve une famille. | une trentaine de familles populaires de tous les groupes |
-| **Gabarits** | en haut les **Langues** (Deutsch, English, Français, Italiano), en dessous les **Catégories** avec leur nombre et leur taille | la langue de Windows, toutes les catégories |
+| **Langues et gabarits** | en haut les **Langues du programme** (Deutsch est toujours incluse, plus English, Français, Italiano, Español, Português, 简体中文 ; environ 6 Mo au total), en dessous, séparées de celles-ci, les **Langues des gabarits** (Deutsch, English, Français, Italiano) et les **Catégories** avec leur nombre et leur taille. Les deux choix de langue sont indépendants, par exemple le programme en français avec des gabarits allemands et français. | toutes les langues du programme ; gabarits dans la langue de Windows, toutes les catégories |
 
 Le setup installe les polices choisies dans Windows ; elles sont disponibles pour tous les programmes. Les polices non choisies ne sont pas installées, pas même dans le dossier du programme. Si vous ouvrez un modèle qui utilise une telle police, TANGENTA affiche une police semblable. Le setup ne touche pas aux polices déjà présentes sur l'ordinateur par une autre source. Lors de la désinstallation de TANGENTA, ce sont exactement les polices installées par le setup qui sont supprimées.
 
@@ -105,6 +105,7 @@ Sans DirectML, les modèles calculent avec **WebGPU** sur la carte graphique ou 
 | sans modèles de dessin ni de détourage | `TANGENTA-0.96-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
 | uniquement les polices recommandées | `TANGENTA-0.96-x64-setup.exe /quiet FONTS=Recommended` |
 | modèles dans toutes les langues | `TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All` |
+| programme seulement en allemand et en français, gabarits allemands et français | `TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr` |
 | pour une école : « Simple », sans question | `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
 | Désinstaller le setup | `TANGENTA-0.96-x64-setup.exe /uninstall /quiet` |
 | MSI, sans questions | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
@@ -112,6 +113,7 @@ Sans DirectML, les modèles calculent avec **WebGPU** sur la carte graphique ou 
 | MSI sans modèles d'IA | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
 | MSI sans recherche de nouvelles versions et sans DirectML | `msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
 | MSI avec les modèles français et italiens | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI avec le programme seulement en allemand et en anglais | `msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en` |
 | MSI avec fichier journal | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
 | Désinstaller le MSI | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
 
@@ -125,6 +127,7 @@ Autres options du setup : `/lang 1033` choisit la langue du setup (1031 allemand
 | `FONTS` | `All`, `None`, `Recommended` (une trentaine de familles populaires), groupes `Sans`, `Serif`, `Display`, `Script`, `Mono`, `Decorative`, `Historic`, noms de familles (`Open Sans,Lora`, aussi mélangés avec des groupes, séparés par `,` ou `;`) ou `@C:\Chemin\polices.txt` (une entrée par ligne) | vide ou `Default` : lors d'une mise à jour, la sélection précédente, sinon toutes |
 | `MODELS` | `All`, `None` ou des groupes : `Drawing` (dessin, esquisse et profondeur), `Matting` (détourer l'image), `Upscale` (augmenter la résolution avec l'IA), aussi combinés, comme `Drawing,Matting`. Le transfert de style est toujours inclus. Avec le setup, `InstallDrawingModels=0`, `InstallMattingModel=0` et `InstallUpscaleModels=0` fonctionnent aussi. | `All` |
 | `TEMPLATELANG` | `de`, `en`, `fr`, `it`, une liste comme `de,fr`, `All` ou `None` | vide : lors d'une mise à jour, les langues de la version installée, sinon la langue d'affichage de Windows (`de`, `fr`, `it`, et `en` pour toute autre langue) |
+| `UILANG` | langues du programme : `en`, `fr`, `it`, `es`, `pt`, `zh`, une liste comme `fr,it`, `All` ou `None` (allemand seulement). L’allemand est toujours inclus : langue source et langue de secours de l’aide. Indépendant de `TEMPLATELANG`. Si la langue choisie par un utilisateur manque, TANGENTA démarre dans la langue de Windows, sinon en anglais, sinon en allemand ; le menu **Langue** n’affiche que les langues installées. | vide : lors d’une mise à jour et avec **Modifier**, la sélection précédente, sinon `All` |
 | `TEMPLATECATS` | catégories avec leurs noms de dossier anglais, par exemple `Flyers,Business-Cards,Calendars` ; existent aussi Brochures, Cards, Clubs, Household, Invitations, Labels, Menus, Office, Posters, School, Social-Media et Vouchers-and-Certificates | vide ou `All` : toutes (lors d'une mise à jour, les précédentes) |
 | `PERSPECTIVE` | `Simple`, `Advanced`, `Illustrator` ou `InDesign` : perspective dans laquelle TANGENTA démarre pour chaque utilisateur qui n'en a encore utilisé aucune (voir [Deux façons de travailler](21-einfach.md#simple-perspectives) et [Pour ceux qui changent](21-einfach.md#perspective-adobe)) | vide : aucun réglage par défaut |
 | `ASKPERSPECTIVE` | `0` ou `1` : valeur par défaut de « Demander la perspective lors de la création et de l’ouverture » | vide : demander |
@@ -133,7 +136,7 @@ Autres options du setup : `/lang 1033` choisit la langue du setup (1031 allemand
 | `KEEPSETUP` | setup uniquement : `0` ne conserve aucune copie du setup ; **Modifier** demande alors le setup ou le télécharge | `1` |
 | `SETUPURL` | setup uniquement : adresse web (`https://…`) depuis laquelle **Modifier** télécharge le setup en l'absence de copie conservée, par exemple un serveur propre dans le réseau de l'entreprise | la publication de cette version sur GitHub |
 
-Les valeurs choisies sont enregistrées dans `HKLM\Software\TANGENTA` (par exemple `TemplateLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`, `UpdateCheck`). Le journal du setup se trouve dans `C:\Windows\Logs\TANGENTA`.
+Les valeurs choisies sont enregistrées dans `HKLM\Software\TANGENTA` (par exemple `TemplateLanguages`, `UiLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`, `UpdateCheck`). Le journal du setup se trouve dans `C:\Windows\Logs\TANGENTA`.
 
 > **Attention :** Si l'installation s'exécute sous le compte système (Intune, stratégie de groupe), c'est la langue de ce compte qui s'applique, en général la langue dans laquelle Windows a été installé. Indiquez-y donc `TEMPLATELANG` explicitement. Une mise à jour depuis la version 0.94 (modèles encore sans dossiers de langue) remplace les anciens modèles fournis ; les fichiers ajoutés par le service informatique sont conservés.
 

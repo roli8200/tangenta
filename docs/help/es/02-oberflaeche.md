@@ -38,7 +38,7 @@ Qué barras se muestran se elige en **Herramientas > Opciones > Espacio de traba
 | Tabla | insertar, seleccionar, eliminar y distribuir tablas, combinar celdas |
 | Herramientas | Opciones, Asistente de IA, Scripts |
 | Ventana | organizar y cambiar ventanas de documento, Ventanas acoplables, Perspectiva |
-| Ayuda | Contenido de la ayuda, TANGENTA en la Web, Buscar nueva versión, Acerca de TANGENTA |
+| Ayuda | Contenido de la ayuda, TANGENTA en la Web, Buscar nueva versión, Enviar opinión, Acerca de TANGENTA |
 
 La mayoría de los comandos de menú muestran un icono y, si lo hay, el atajo de teclado. Al hacer clic con el botón derecho en los objetos, TANGENTA muestra un menú contextual: Agrupar, Convertir en curvas, Separar, Deshacer, Cortar, Copiar, Eliminar, Bloquear objeto y Orden.
 

@@ -38,7 +38,7 @@ Para escolher quais barras ficam visíveis, use **Ferramentas > Opções > Área
 | Tabela | inserir, selecionar, excluir e distribuir tabelas, mesclar células |
 | Ferramentas | Opções, Assistente de IA, Scripts |
 | Janela | organizar e alternar janelas de documento, Janelas de encaixe, Perspectiva |
-| Ajuda | Conteúdo da ajuda, TANGENTA na Web, Procurar nova versão, Sobre o TANGENTA |
+| Ajuda | Conteúdo da ajuda, TANGENTA na Web, Procurar nova versão, Enviar feedback, Sobre o TANGENTA |
 
 A maioria dos comandos de menu mostra um ícone e, se houver, o atalho. Quando você clica com o botão direito em objetos, o TANGENTA mostra um menu de contexto: Agrupar, Converter em curvas, Separar, Desfazer, Recortar, Copiar, Excluir, Bloquear objeto e Ordem.
 

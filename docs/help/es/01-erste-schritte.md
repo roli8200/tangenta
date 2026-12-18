@@ -36,7 +36,7 @@ El instalador asocia los dibujos `.vek` y las plantillas `.vte` con TANGENTA. El
 
 1. **Licencia:** TANGENTA es software libre bajo la GNU General Public License, versión 3. Puede usar el programa para cualquier fin, distribuirlo y modificarlo. Marque la casilla **He leído las condiciones de la licencia** y haga clic en **Siguiente**. No tiene que aceptar nada: la GPL solo regula en qué condiciones puede distribuir y modificar TANGENTA.
 2. **¿Cómo desea instalar TANGENTA?** Elija **Instalación típica** (recomendada) o **Instalación personalizada …**. Debajo se indica cuánto espacio necesitan el programa, los modelos de IA, las fuentes y las plantillas, y cuánto queda libre en la unidad.
-3. **Instalación personalizada** (solo si la ha elegido): las pestañas **Modelos IA**, **Fuentes** y **Plantillas**; véase más abajo.
+3. **Instalación personalizada** (solo si la ha elegido): las pestañas **Modelos IA**, **Fuentes** y **Idiomas y plantillas**; véase más abajo.
 4. **Carpeta de destino y opciones:** **Instalar en:** (predeterminado `C:\Program Files\TANGENTA`; **Examinar …** elige otra carpeta), **Acceso directo en el escritorio**, **Abrir dibujos (.vek) y plantillas (.vte) con TANGENTA**, **Conservar los archivos de instalación para cambios posteriores** (con el tamaño en MB; véase más abajo) y **Buscar nuevas versiones automáticamente** (activado de forma predeterminada; véase [Nuevas versiones](#setup-updatecheck)).
 5. **Instalación:** una serie de imágenes muestra lo que puede hacer TANGENTA; con los puntos de debajo puede pasarlas usted mismo. Debajo aparecen el archivo que se está instalando («Instalando: …», «Instalando fuente: …», «Descargando: …») y una barra con el porcentaje. **Cancelar** deshace todos los cambios.
 6. **Fin:** **Iniciar TANGENTA** inicia el programa con sus derechos normales y **Ver los vídeos tutoriales** abre los tutoriales.
@@ -59,7 +59,7 @@ Cada pestaña tiene abajo los botones **Todos**, **Ninguno** y **Recomendados**.
 |---|---|---|
 | **Modelos IA** | cada modelo de IA con **Modelo**, **Uso**, **Licencia** y **Tamaño**. Los modelos se ejecutan en su equipo sin enviar datos. La transferencia de estilo aparece como «siempre incluido». Con tarjeta gráfica, debajo aparece **Usar la tarjeta gráfica: descargar DirectML de Microsoft** (véase [DirectML](#setup-directml)). | todos los modelos |
 | **Fuentes** | las familias de fuentes por grupos (Sin serifa, Con serifa, Títulos y carteles, Manuscritas y pincel, Técnicas y máquina de escribir, Decorativas, Históricas). Cada nombre aparece en su propia fuente; la información sobre herramientas indica la licencia y los estilos. **Buscar …** encuentra una familia. | unas 30 familias populares de todos los grupos |
-| **Plantillas** | arriba, los **Idiomas** (Deutsch, English, Français, Italiano); debajo, las **Categorías** con número y tamaño | el idioma de Windows, todas las categorías |
+| **Idiomas y plantillas** | arriba, los **Idiomas del programa** (Deutsch siempre está incluido, además de English, Français, Italiano, Español, Português, 简体中文; unos 6 MB en total); debajo, separados de ellos, los **Idiomas de las plantillas** (Deutsch, English, Français, Italiano) y las **Categorías** con número y tamaño. Ambas elecciones de idioma son independientes, por ejemplo el programa en francés con plantillas en alemán y francés. | todos los idiomas del programa; plantillas en el idioma de Windows, todas las categorías |
 
 El instalador instala en Windows las fuentes elegidas; quedan disponibles para todos los programas. Las fuentes no elegidas no se instalan, tampoco en la carpeta del programa. Si abre una plantilla que usa una de esas fuentes, TANGENTA muestra en su lugar una fuente parecida. El instalador no toca las fuentes que ya estaban en el equipo por otra vía. Al desinstalar TANGENTA, se quitan exactamente las fuentes que instaló el instalador.
 
@@ -105,6 +105,7 @@ Sin DirectML, los modelos calculan con **WebGPU** en la tarjeta gráfica o en el
 | sin modelos de dibujo ni de eliminación de fondo | `TANGENTA-0.96-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
 | solo las fuentes recomendadas | `TANGENTA-0.96-x64-setup.exe /quiet FONTS=Recommended` |
 | plantillas en todos los idiomas | `TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All` |
+| programa solo en alemán y francés, plantillas en alemán y francés | `TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr` |
 | para una escuela: «Sencillo», sin pregunta | `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
 | Desinstalar con el instalador | `TANGENTA-0.96-x64-setup.exe /uninstall /quiet` |
 | MSI, sin preguntas | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
@@ -112,6 +113,7 @@ Sin DirectML, los modelos calculan con **WebGPU** en la tarjeta gráfica o en el
 | MSI sin modelos de IA | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
 | MSI sin búsqueda de nuevas versiones y sin DirectML | `msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
 | MSI con plantillas en francés e italiano | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI con el programa solo en alemán e inglés | `msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en` |
 | MSI con archivo de registro | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
 | Desinstalar el MSI | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
 
@@ -125,6 +127,7 @@ Otros modificadores del instalador: `/lang 1033` elige el idioma del instalador 
 | `FONTS` | `All`, `None`, `Recommended` (unas 30 familias populares), los grupos `Sans`, `Serif`, `Display`, `Script`, `Mono`, `Decorative`, `Historic`, nombres de familias (`Open Sans,Lora`, también mezclados con grupos, separados por `,` o `;`) o `@C:\ruta\fuentes.txt` (una entrada por línea) | vacío o `Default`: en una actualización, la selección anterior; si no, todas |
 | `MODELS` | `All`, `None` o grupos: `Drawing` (dibujo, boceto y profundidad), `Matting` (quitar el fondo de una imagen), `Upscale` (aumentar la resolución con IA), también combinados, como `Drawing,Matting`. La transferencia de estilo se incluye siempre. Con el instalador también funcionan `InstallDrawingModels=0`, `InstallMattingModel=0` e `InstallUpscaleModels=0`. | `All` |
 | `TEMPLATELANG` | `de`, `en`, `fr`, `it`, una lista como `de,fr`, `All` o `None` | vacío: en una actualización, los idiomas de la versión instalada; si no, el idioma de visualización de Windows (`de`, `fr`, `it`; cualquier otro idioma, `en`) |
+| `UILANG` | idiomas del programa: `en`, `fr`, `it`, `es`, `pt`, `zh`, una lista como `fr,it`, `All` o `None` (solo alemán). El alemán siempre está incluido: idioma de origen y respaldo de la ayuda. Independiente de `TEMPLATELANG`. Si falta el idioma elegido por un usuario, TANGENTA se inicia en el idioma de Windows, si no en inglés, si no en alemán; el menú **Idioma** muestra solo los idiomas instalados. | vacío: en una actualización y con **Modificar** la selección anterior, si no `All` |
 | `TEMPLATECATS` | categorías con sus nombres de carpeta en inglés, por ejemplo `Flyers,Business-Cards,Calendars`; además existen Brochures, Cards, Clubs, Household, Invitations, Labels, Menus, Office, Posters, School, Social-Media y Vouchers-and-Certificates | vacío o `All`: todas (en una actualización, las anteriores) |
 | `PERSPECTIVE` | `Simple`, `Advanced`, `Illustrator` o `InDesign`: perspectiva con la que se inicia TANGENTA para cada usuario que todavía no haya usado ninguna (véase [Dos formas de trabajar](21-einfach.md#simple-perspectives) y [Para quienes cambian](21-einfach.md#perspective-adobe)) | vacío: sin valor predeterminado |
 | `ASKPERSPECTIVE` | `0` o `1`: valor predeterminado de «Preguntar por la perspectiva al crear y abrir» | vacío: preguntar |
@@ -133,7 +136,7 @@ Otros modificadores del instalador: `/lang 1033` elige el idioma del instalador 
 | `KEEPSETUP` | solo el instalador: `0` no guarda ninguna copia del instalador; **Cambiar** pide entonces el instalador o lo descarga | `1` |
 | `SETUPURL` | solo el instalador: dirección web (`https://…`) desde la que **Cambiar** descarga el instalador si no hay ninguna copia guardada, por ejemplo un servidor propio de la red de la empresa | la publicación de esta versión en GitHub |
 
-Los valores elegidos se guardan en `HKLM\Software\TANGENTA` (por ejemplo, `TemplateLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`, `UpdateCheck`). El registro del instalador está en `C:\Windows\Logs\TANGENTA`.
+Los valores elegidos se guardan en `HKLM\Software\TANGENTA` (por ejemplo, `TemplateLanguages`, `UiLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`, `UpdateCheck`). El registro del instalador está en `C:\Windows\Logs\TANGENTA`.
 
 > **Atención:** Si la instalación se ejecuta con la cuenta del sistema (Intune, directiva de grupo), se aplica el idioma de esa cuenta, normalmente el idioma con el que se instaló Windows. En ese caso, indique `TEMPLATELANG` de forma explícita. Una actualización desde la 0.94 (plantillas todavía sin carpetas de idioma) sustituye las plantillas incluidas antiguas; los archivos añadidos por el departamento de TI se conservan.
 

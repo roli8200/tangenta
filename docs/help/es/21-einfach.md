@@ -172,7 +172,7 @@ Adobe, Illustrator e InDesign son marcas de Adobe Inc. TANGENTA no tiene ninguna
 | [Barra contextual](#simple-context) | debajo | color, fuente, tamaño y más para lo que está seleccionado; además, el [menú contextual](#simple-contextmenu) breve con el botón derecho del ratón |
 | [Barra lateral](#simple-sidebar) | izquierda | plantillas, marca, diseños, elementos, texto, fotos, búsqueda de imágenes, IA y capas |
 | Área de dibujo | centro | la página |
-| [Tira de páginas](#simple-pages) | abajo | todas las páginas en miniatura, páginas nuevas, zoom |
+| [Tira de páginas](#simple-pages) | a la derecha (o abajo) | todas las páginas en miniatura, páginas nuevas, zoom |
 | Barra de estado | en el extremo inferior | posición del ratón, información sobre la selección, mensajes |
 
 ### Menús y atajos de teclado {#simple-menus}
@@ -183,7 +183,7 @@ Los menús de «Sencillo» solo muestran los comandos más importantes:
 |---|---|
 | **Archivo** | Nuevo, Nuevo desde plantilla, Abrir, Abiertos recientemente, Guardar, Guardar como, Guardar como plantilla, **Cambiar tamaño …**, **Descargar …**, **Comprobar antes de imprimir …**, Compartir como PDF, Exportar, Imprimir, Salir |
 | **Edición** | Deshacer, Rehacer, Cortar, Copiar, Pegar, Duplicar, Eliminar, Seleccionar todo, **Enlace …** (`Ctrl+H`), **Texto alternativo …** |
-| **Ver** | Acercar, Alejar, Ajustar a la página, Vista de libro, **Mostrar margen de seguridad**, Líneas guía, **Columnas y márgenes …**, Idioma |
+| **Ver** | Acercar, Alejar, Ajustar a la página, Vista de libro, **Páginas a la derecha** o **Páginas abajo**, **Mostrar margen de seguridad**, Líneas guía, **Columnas y márgenes …**, Idioma |
 | **Organizar** | hacia delante y hacia atrás, Agrupar, Desagrupar |
 | **Ventana** | Perspectiva |
 | **Ayuda** | como en «Avanzado» (arriba del todo, la **Búsqueda de comandos …**), además de **Volver a mostrar las sugerencias** |
@@ -209,7 +209,8 @@ La página de inicio le ayuda a empezar: pregunta «¿Qué desea diseñar?» y m
 | Calendario A3 horizontal | 420 × 297 mm |
 | Publicación de Instagram | 1080 × 1350 px |
 | Presentación 16:9 | 1920 × 1080 px |
-| Tamaño personalizado … | abre el cuadro de diálogo [Crear un documento nuevo](01-erste-schritte.md#dlg-new-document) |
+
+**Página vacía:** La fila más discreta de debajo crea un documento vacío en un tamaño de papel: **A3**, **A4**, **A5** y **A6**; si Windows está configurado para EE. UU. o Canadá, también **Letter** y **Legal**. El conmutador **Vertical | Horizontal** gira la vista previa de las tarjetas y la página nueva (A4 horizontal = 297 × 210 mm); TANGENTA recuerda su elección. **Tamaño personalizado …** al final de la fila abre el cuadro de diálogo [Crear un documento nuevo](01-erste-schritte.md#dlg-new-document). La búsqueda también encuentra estos formatos («A4», «vacía»).
 
 **A la izquierda** están **Nuevo documento …**, **Nuevo desde plantilla …** y **Abrir …**; debajo, los archivos abiertos recientemente y la ayuda (**Primeros pasos**, **Vídeos tutoriales**). También puede arrastrar archivos directamente a la página de inicio.
 
@@ -315,23 +316,23 @@ Cada grupo muestra los diseños más importantes; **Ver todo ›** abre el grupo
 
 ### Collage de fotos y cuadrícula {#simple-layouts-photos}
 
-De una a dieciséis casillas de foto: una foto grande, dos una al lado de otra o una encima de otra, una grande a la izquierda o a la derecha con dos al lado, tres columnas, una foto grande con una franja o con fotos pequeñas alrededor, un mosaico, cuadrículas de cuatro a dieciséis casillas y tres Polaroid inclinadas. Muchos existen también a sangre. Entre las casillas queda en todas partes la misma separación.
+De uno a dieciséis campos de foto: una foto grande, dos una junto a otra o una encima de otra, una grande a la izquierda o a la derecha con dos al lado, tres columnas, una foto grande con una franja o con fotos pequeñas alrededor, un mosaico, un molinillo de cinco campos, una escalera de tres fotos, dos formatos verticales desplazados, tres fotos redondas, cuadrículas de cuatro a dieciséis campos y tres o cuatro Polaroids inclinados. Muchos existen también a sangre. La separación entre los campos es la misma en todas partes.
 
 ### Foto y texto {#simple-layouts-phototext}
 
-Una foto con título y texto: foto arriba y texto debajo, foto a la izquierda y texto a la derecha, foto a página completa con un campo de título, foto con pie de foto, dos fotos con título, tres fotos con un texto cada una, una foto redonda con texto y una página de revista con dos columnas de texto.
+Una foto con título y texto: foto arriba y texto debajo, foto a la izquierda y texto a la derecha, foto a página completa con un cuadro de título, foto con pie de foto, dos fotos con título, tres fotos con un texto cada una, una foto redonda con texto, una página de revista con dos columnas de texto, una retícula suiza con columna lateral, un retrato con foto redonda, un Polaroid con texto, una foto de galería con mucho espacio en blanco, una franja de fotos, un cuadro de título desplazado sobre la foto y texto entre dos fotos.
 
 ### Texto {#simple-layouts-text}
 
-Páginas solo con texto: título y subtítulo, título y texto, título con dos o tres columnas, una cita, una lista y un programa con horas (tabulación entre la hora y el punto del programa).
+Páginas solo con texto: título y subtítulo, título y texto, título con dos o tres columnas, una cita, una lista y un programa con horas (tabulación entre la hora y el punto del programa). Además, páginas asimétricas con columna lateral, letra grande, preguntas y respuestas, tres pasos numerados, dos artículos uno encima de otro, dos listas comparadas y un título abajo con mucho espacio en blanco.
 
 ### Con bloque de color {#simple-layouts-color}
 
-Diseños con una superficie en el color principal del documento (con paquete de CI, su color corporativo): franja de color arriba, foto con franja de color abajo, mitad foto y mitad color, superficie de color a la izquierda, una tarjeta de invitación sobre un fondo ligeramente tintado, una foto sobre una superficie de color y una cita entre dos fotos. Los textos sobre la superficie de color son claros. El color se cambia como en cualquier objeto, en la [barra contextual](#simple-context).
+Diseños con una superficie en el color principal del documento (con un paquete CI, su color corporativo): banda de color arriba, foto con banda de color abajo, mitad foto y mitad color, superficie de color a la izquierda, una tarjeta de invitación sobre fondo ligeramente teñido, una foto sobre una superficie de color, una cita entre dos fotos, una foto sobre una superficie de color desplazada, una franja de color estrecha, un cuadro de título en el centro de la foto, un marco de color, una esquina de color, un tablero de fotos y superficies de color, tres tarjetas de color, una etiqueta de color y una banda de color sobre la foto. Los textos sobre la superficie de color son claros. El color se cambia como en cualquier objeto en la [barra contextual](#simple-context).
 
 ### Diseños por ocasión {#simple-layouts-occasions}
 
-Otras categorías preparan una página para un fin concreto: **Folleto**, **Cartel**, **Invitación**, **Tarjeta de felicitación**, **Tarjeta de visita**, **Carta**, **Factura y presupuesto**, **Menú**, **Redes sociales** y **Presentación**. Son disposiciones de marcadores de posición, no plantillas terminadas: casillas de foto, textos de muestra, líneas y superficies de color dentro de la caja tipográfica, con distancia al borde.
+Otras categorías preparan una página para un fin concreto: **Folleto**, **Cartel**, **Invitación**, **Tarjeta de felicitación**, **Tarjeta de visita**, **Carta**, **Factura y presupuesto**, **Menú**, **Redes sociales** y **Presentación**. Son disposiciones de marcadores de posición, no plantillas terminadas: casillas de foto, textos de muestra, líneas y superficies de color dentro de la caja tipográfica, con distancia al borde. Cada categoría ofrece de 13 a 21 disposiciones distintas, por ejemplo retícula suiza, título de revista, páginas divididas, marcos de color, Polaroids y fotos redondas, listas de precios, programas con horarios, vale, factura por tiempo dedicado, recordatorio de pago, albarán, menú de gala, diapositivas de equipo y de calendario.
 
 - Cada diseño está pensado para determinados formatos, por ejemplo «Tarjeta de visita 85 × 55 mm» o «Diapositiva 16:9 o 4:3»; la información sobre herramientas de la miniatura los indica. Los diseños para la orientación de su página (vertical, horizontal, cuadrada) aparecen primero en cada categoría. En otros formatos se adaptan igualmente.
 - **Carta** y **Factura y presupuesto** colocan la dirección según la norma suiza (SN 010130) a la derecha, en la ventana del sobre C5/C6: a 118 mm del borde izquierdo y a 50 mm del borde superior. **Factura con factura QR** añade abajo la parte de pago con el recibo (210 × 105 mm), con beneficiario, moneda e idioma de **Herramientas › Opciones › Global › Factura QR**; los demás campos terminan por encima. En una página más pequeña que A4 vertical falta la parte de pago.
@@ -1014,18 +1015,30 @@ Elija un estilo (**Lápiz**, **Carboncillo**, **Tinta**, **Acuarela**, **Impresi
 
 ## Páginas: la tira de páginas {#simple-pages}
 
-La tira de páginas de abajo muestra todas las páginas en miniatura. La página actual aparece resaltada.
+La tira de páginas a la derecha de la página muestra todas las páginas como miniaturas pequeñas una debajo de otra. La página actual aparece resaltada.
 
 | Parte | Efecto |
 |---|---|
 | Clic en una miniatura | cambia a esa página |
+| Doble clic en una miniatura | cambia a esa página y la ajusta a la ventana |
+| Teclas de flecha | a la página siguiente o anterior |
 | Arrastrar una miniatura | reordena las páginas (un paso de deshacer) |
-| Clic con el botón derecho | **Duplicar** o **Eliminar** la página |
+| Clic derecho en una miniatura | **Duplicar** o **Eliminar** la página, además de **Páginas a la derecha** y **Páginas abajo** |
+| Clic derecho al lado | **Páginas a la derecha** y **Páginas abajo** |
 | **+** | inserta después de la página actual una página del mismo tamaño |
 | **Vista de cuadrícula** | muestra todas las páginas una junto a otra (vista de varias páginas); allí también puede editarlas |
 | Zoom | **Ajustar a la página** o un nivel fijo del 25 % al 400 % |
 
-En una ventana baja (por ejemplo, en un portátil pequeño), la tira se estrecha: las miniaturas se hacen más pequeñas y llevan su número dentro. Así queda más espacio para la página.
+### A la derecha o abajo {#simple-pages-placement}
+
+Las pantallas panorámicas (16:9) tienen poca altura, y los formatos verticales como folletos, carteles y cartas dependen de la altura. Por eso la tira está desde el principio a la derecha: la página resulta más grande. Quien trabaja sobre todo en horizontal quizá la prefiera debajo de la página.
+
+- **Ver › Páginas abajo**: la tira queda horizontal bajo la página, con las miniaturas una junto a otra.
+- **Ver › Páginas a la derecha**: de nuevo vertical a la derecha.
+
+Los mismos dos comandos están en el menú contextual de la tira. TANGENTA recuerda su elección para el próximo inicio. Si abre con **Más …** una ventana acoplable como **Propiedades del objeto**, queda a la izquierda de la tira; la tira conserva su anchura.
+
+En una ventana pequeña la tira se vuelve más compacta: las miniaturas se hacen más pequeñas y llevan su propio número. A la derecha ocurre en una ventana estrecha (menos de 1400 píxeles de ancho), abajo en una ventana baja (menos de 900 píxeles de alto). Así queda más espacio para la página.
 
 ## Cambiar tamaño {#simple-resize}
 

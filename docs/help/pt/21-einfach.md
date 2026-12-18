@@ -172,7 +172,7 @@ Adobe, Illustrator e InDesign são marcas da Adobe Inc. O TANGENTA não tem nenh
 | [Barra contextual](#simple-context) | logo abaixo | cor, fonte, tamanho e mais para o que estiver selecionado; além disso, o [menu de contexto](#simple-contextmenu) curto, com o botão direito do mouse |
 | [Barra lateral](#simple-sidebar) | à esquerda | Modelos, Marca, Layouts, Elementos, Texto, Fotos, Pesquisa de imagens, IA e Camadas |
 | Área de desenho | no centro | a página |
-| [Faixa de páginas](#simple-pages) | embaixo | todas as páginas como miniaturas, novas páginas, zoom |
+| [Faixa de páginas](#simple-pages) | à direita (ou embaixo) | todas as páginas como miniaturas, novas páginas, zoom |
 | Barra de status | totalmente embaixo | posição do mouse, informações sobre a seleção, mensagens |
 
 ### Menus e atalhos de teclado {#simple-menus}
@@ -183,7 +183,7 @@ Os menus na perspectiva "Simples" mostram apenas os comandos mais importantes:
 |---|---|
 | **Arquivo** | Novo, Novo a partir de modelo, Abrir, Abertos recentemente, Salvar, Salvar como, Salvar como modelo, **Redimensionar …**, **Baixar …**, **Verificar antes de imprimir …**, Compartilhar como PDF, Exportar, Imprimir, Sair |
 | **Editar** | Desfazer, Repetir, Recortar, Copiar, Colar, Duplicar, Excluir, Selecionar tudo, **Link …** (`Ctrl+H`), **Texto alternativo …** |
-| **Exibir** | Ampliar, Reduzir, Ajustar à página, Visualização de livro, **Mostrar margem de segurança**, Linhas-guia, **Colunas e margens …**, Idioma |
+| **Exibir** | Ampliar, Reduzir, Ajustar à página, Visualização de livro, **Páginas à direita** ou **Páginas embaixo**, **Mostrar margem de segurança**, Linhas-guia, **Colunas e margens …**, Idioma |
 | **Organizar** | para a frente e para trás, Agrupar, Desagrupar |
 | **Janela** | Perspectiva |
 | **Ajuda** | como em "Avançado" (no topo, a **Pesquisa de comandos …**), mais **Mostrar dicas novamente** |
@@ -209,7 +209,8 @@ A página inicial ajuda a começar: ela pergunta "O que você quer criar?" e mos
 | Calendário A3 paisagem | 420 × 297 mm |
 | Post do Instagram | 1080 × 1350 px |
 | Apresentação 16:9 | 1920 × 1080 px |
-| Tamanho personalizado … | abre a caixa de diálogo [Criar um novo documento](01-erste-schritte.md#dlg-new-document) |
+
+**Página vazia:** A linha mais discreta abaixo cria um documento vazio em um formato de papel: **A3**, **A4**, **A5** e **A6**; se o Windows estiver configurado para os EUA ou o Canadá, também **Letter** e **Legal**. A chave **Retrato | Paisagem** gira a visualização dos blocos e a nova página (A4 paisagem = 297 × 210 mm); o TANGENTA lembra a sua escolha. **Tamanho personalizado …** no fim da linha abre a caixa de diálogo [Criar um novo documento](01-erste-schritte.md#dlg-new-document). A pesquisa também encontra esses formatos ("A4", "vazia").
 
 **À esquerda** ficam **Novo documento …**, **Novo a partir de modelo …** e **Abrir …**; abaixo deles, os arquivos abertos recentemente e a ajuda (**Primeiros passos**, **Vídeos tutoriais**). Você também pode simplesmente arrastar arquivos para a página inicial.
 
@@ -315,23 +316,23 @@ Cada grupo mostra os layouts mais importantes; **Ver tudo ›** abre o grupo int
 
 ### Colagem de fotos e grade {#simple-layouts-photos}
 
-De um a dezesseis campos de foto: uma foto grande, duas lado a lado ou uma sobre a outra, uma grande à esquerda ou à direita com duas ao lado, três colunas, uma foto grande com uma faixa ou com fotos pequenas ao redor, um mosaico, grades de quatro a dezesseis campos e três Polaroids inclinadas. Muitos existem também sangrados. O espaçamento entre os campos é o mesmo em toda parte.
+De um a dezesseis campos de foto: uma foto grande, duas lado a lado ou uma acima da outra, uma grande à esquerda ou à direita com duas ao lado, três colunas, uma foto grande com uma faixa ou com fotos pequenas ao redor, um mosaico, um cata-vento de cinco campos, uma escada de três fotos, dois formatos retrato deslocados, três fotos redondas, grades de quatro a dezesseis campos e três ou quatro Polaroids inclinados. Muitos existem também sem margens. O espaço entre os campos é o mesmo em toda parte.
 
 ### Foto e texto {#simple-layouts-phototext}
 
-Uma foto com título e texto: foto em cima e texto embaixo, foto à esquerda e texto à direita, foto de página inteira com uma caixa de título, foto com legenda, duas fotos com título, três fotos com um texto cada, uma foto redonda com texto e uma página de revista com duas colunas de texto.
+Uma foto com título e texto: foto no alto e texto abaixo, foto à esquerda e texto à direita, foto em página inteira com uma caixa de título, foto com legenda, duas fotos com título, três fotos com um texto cada uma, uma foto redonda com texto, uma página de revista com duas colunas de texto, uma grade suíça com coluna lateral, um retrato com foto redonda, um Polaroid com texto, uma foto de galeria com muito espaço em branco, uma faixa de fotos, uma caixa de título deslocada sobre a foto e texto entre duas fotos.
 
 ### Texto {#simple-layouts-text}
 
-Páginas só com texto: título e subtítulo, título e texto, título com duas ou três colunas, uma citação, uma lista e uma programação com horários (tabulação entre o horário e o item da programação).
+Páginas só com texto: título e subtítulo, título e texto, título com duas ou três colunas, uma citação, uma lista e uma programação com horários (tabulação entre o horário e o item da programação). Além disso, páginas assimétricas com coluna lateral, letras grandes, perguntas e respostas, três passos numerados, dois artigos um acima do outro, duas listas comparadas e um título embaixo com muito espaço em branco.
 
 ### Com bloco de cor {#simple-layouts-color}
 
-Layouts com um bloco na cor principal do documento (com pacote de CI, na cor da marca dele): faixa de cor em cima, foto com faixa de cor embaixo, metade foto e metade cor, bloco de cor à esquerda, um cartão de convite sobre fundo levemente tingido, uma foto sobre um bloco de cor e uma citação entre duas fotos. Os textos sobre o bloco de cor são claros. A cor é alterada, como em qualquer objeto, na [barra contextual](#simple-context).
+Layouts com uma área na cor principal do documento (com um pacote de CI, a cor da marca): faixa de cor no alto, foto com faixa de cor embaixo, metade foto e metade cor, área de cor à esquerda, um cartão de convite sobre fundo levemente tingido, uma foto sobre uma área de cor, uma citação entre duas fotos, uma foto sobre uma área de cor deslocada, uma faixa de cor estreita, uma caixa de título no meio da foto, uma moldura colorida, um canto colorido, um tabuleiro de fotos e áreas de cor, três cartões coloridos, uma etiqueta colorida e uma faixa de cor atravessando a foto. Os textos sobre a área de cor são claros. Você muda a cor como em qualquer objeto na [barra contextual](#simple-context).
 
 ### Layouts por ocasião {#simple-layouts-occasions}
 
-Outras categorias preparam uma página para uma finalidade específica: **Folheto**, **Cartaz**, **Convite**, **Cartão de felicitações**, **Cartão de visita**, **Carta**, **Fatura e orçamento**, **Cardápio**, **Redes sociais** e **Apresentação**. São arranjos de espaços reservados, não modelos prontos: campos de foto, textos de exemplo, linhas e áreas de cor dentro da mancha gráfica, com distância da borda.
+Outras categorias preparam uma página para uma finalidade específica: **Folheto**, **Cartaz**, **Convite**, **Cartão de felicitações**, **Cartão de visita**, **Carta**, **Fatura e orçamento**, **Cardápio**, **Redes sociais** e **Apresentação**. São arranjos de espaços reservados, não modelos prontos: campos de foto, textos de exemplo, linhas e áreas de cor dentro da mancha gráfica, com distância da borda. Cada categoria oferece de 13 a 21 disposições diferentes, por exemplo grade suíça, título de revista, páginas divididas, molduras coloridas, Polaroids e fotos redondas, listas de preços, programações com horários, vale, fatura por horas trabalhadas, lembrete de pagamento, nota de entrega, menu festivo, slides de equipe e de cronograma.
 
 - Cada layout é pensado para determinados formatos, como "Cartão de visita 85 × 55 mm" ou "Slide 16:9 ou 4:3"; a dica de ferramenta da miniatura os indica. Os layouts para a orientação da sua página (retrato, paisagem, quadrado) aparecem primeiro em cada categoria. Em outros formatos eles se adaptam mesmo assim.
 - **Carta** e **Fatura e orçamento** posicionam o endereço conforme a norma suíça (SN 010130) à direita, na janela do envelope C5/C6: a 118 mm da borda esquerda e a 50 mm da borda superior. **Fatura com fatura QR** traz embaixo a parte de pagamento com o recibo (210 × 105 mm), com beneficiário, moeda e idioma de **Ferramentas › Opções › Global › Fatura QR**; os demais campos terminam acima dela. Em uma página menor que A4 retrato, a parte de pagamento não aparece.
@@ -1014,18 +1015,30 @@ Escolha um estilo (**Lápis**, **Carvão**, **Nanquim**, **Aquarela**, **Impress
 
 ## Páginas: a faixa de páginas {#simple-pages}
 
-A faixa de páginas, embaixo, mostra todas as páginas como miniaturas. A página atual fica destacada.
+A faixa de páginas à direita da página mostra todas as páginas como pequenas miniaturas, uma abaixo da outra. A página atual fica destacada.
 
 | Parte | Efeito |
 |---|---|
 | Clique em uma miniatura | vai para essa página |
+| Clique duplo em uma miniatura | muda para essa página e a ajusta à janela |
+| Teclas de seta | para a página seguinte ou anterior |
 | Arrastar uma miniatura | reorganiza as páginas (uma etapa de desfazer) |
-| Clique com o botão direito | **Duplicar** ou **Excluir** a página |
+| Clique com o botão direito em uma miniatura | **Duplicar** ou **Excluir** a página, além de **Páginas à direita** e **Páginas embaixo** |
+| Clique com o botão direito ao lado | **Páginas à direita** e **Páginas embaixo** |
 | **+** | insere, depois da página atual, uma página do mesmo tamanho |
 | **Exibição em grade** | mostra todas as páginas lado a lado (exibição de várias páginas); ali você também pode editá-las |
 | Zoom | **Ajustar à página** ou um nível fixo de 25 % a 400 % |
 
-Em uma janela baixa (por exemplo, em um notebook pequeno), a faixa fica mais estreita: as miniaturas ficam menores e trazem o próprio número. Assim sobra mais espaço para a página.
+### À direita ou embaixo {#simple-pages-placement}
+
+Telas largas (16:9) têm pouca altura, e formatos retrato como folhetos, pôsteres e cartas dependem da altura. Por isso a faixa fica desde o início à direita: a página fica maior. Quem trabalha principalmente em paisagem talvez prefira a faixa abaixo da página.
+
+- **Exibir › Páginas embaixo**: a faixa fica na horizontal abaixo da página, com as miniaturas lado a lado.
+- **Exibir › Páginas à direita**: de novo na vertical, à direita.
+
+Os mesmos dois comandos estão no menu de contexto da faixa. O TANGENTA lembra a sua escolha na próxima inicialização. Se você abrir, com **Mais …**, uma janela de encaixe como **Propriedades do objeto**, ela fica à esquerda da faixa; a faixa mantém a sua largura.
+
+Em uma janela pequena, a faixa fica mais compacta: as miniaturas diminuem e trazem o próprio número. À direita isso acontece em uma janela estreita (menos de 1400 pixels de largura), embaixo em uma janela baixa (menos de 900 pixels de altura). Assim sobra mais espaço para a página.
 
 ## Redimensionar {#simple-resize}
 

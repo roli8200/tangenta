@@ -198,4 +198,4 @@ Oui. **Fichier > Ouvrir …** lit les fichiers CDR et CMX sous forme de courbes 
 ## Aide supplémentaire
 
 - Vidéos tutorielles : https://tangenta.ch/tutorials.html
-- Signaler des bogues et faire des suggestions : https://github.com/roli8200/tangenta/issues
+- Signaler des erreurs et faire des suggestions : **Aide > Envoyer un avis …** (voir [Envoyer un avis](00-index.md#dlg-feedback)), https://tangenta.ch/feedback.html ou https://github.com/roli8200/tangenta/issues

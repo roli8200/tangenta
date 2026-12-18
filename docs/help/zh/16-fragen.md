@@ -198,4 +198,4 @@ TANGENTA 会报告未知选项并退出，而不是将其当作文件名。
 ## 更多帮助
 
 - 教程视频：https://tangenta.ch/tutorials.html
-- 报告错误和提出建议：https://github.com/roli8200/tangenta/issues
+- 报告错误和提出建议：**帮助 > 发送反馈…**（见[发送反馈](00-index.md#dlg-feedback)）、https://tangenta.ch/feedback.html 或 https://github.com/roli8200/tangenta/issues
