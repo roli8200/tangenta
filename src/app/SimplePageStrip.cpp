@@ -269,6 +269,17 @@ void SimplePageStrip::applyPlacement()
     const Qt::DockWidgetArea area = isVertical() ? Qt::RightDockWidgetArea : Qt::BottomDockWidgetArea;
     if (main->dockWidgetArea(m_dock) == area)
         return;
+    // Nie vor dem ersten Zeigen umhängen (ROKA 18.12.2026: Absturz beim Start, sonst der Streifen wieder unten): Qt
+    // behält die verborgen wiederhergestellte Lage eines maximierten Fensters bis nach dem Zeigen (restoredState, mit
+    // Zeigern auf die Einträge der Andockfenster) und spielt sie dann ein; addDockWidget löscht den alten Eintrag des
+    // Streifens, die Kopie zeigt ins Leere. Qt verwirft sie spätestens 150 ms nach dem Zeigen, darum etwas danach.
+    if (!main->isVisible()) {
+        if (!m_placementPending) {
+            m_placementPending = true;
+            main->installEventFilter(this);
+        }
+        return;
+    }
     if (isVertical())
         main->addDockWidget(area, m_dock, Qt::Horizontal); // eigene Spalte am Rand: andere Andockfenster rechts bleiben daneben
     else
@@ -379,6 +390,12 @@ bool SimplePageStrip::eventFilter(QObject* watched, QEvent* event)
 {
     if (watched == m_watched && (event->type() == QEvent::Resize || event->type() == QEvent::Show))
         updateCompact();
+    if (m_placementPending && m_dock && watched == m_dock->parentWidget() && event->type() == QEvent::Show) {
+        m_placementPending = false;
+        if (watched != m_watched)
+            watched->removeEventFilter(this);
+        QTimer::singleShot(kPlacementSettleMs, this, [this] { applyPlacement(); });
+    }
     return QWidget::eventFilter(watched, event);
 }
 

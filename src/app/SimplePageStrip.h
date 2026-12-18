@@ -44,7 +44,7 @@ public:
     // Lage wählen: Streifen umordnen, Andockfenster verlegen, in den Einstellungen merken
     void setPlacement(Placement placement);
     // Andockfenster in den Bereich der Lage (nach restoreState: gespeicherte Lagen älterer Versionen haben es unten);
-    // nur, solange es gezeigt wird
+    // nur, solange es gezeigt wird, und erst, wenn das Hauptfenster steht (vor dem ersten Zeigen: danach)
     void applyPlacement();
     // Gespeicherte Lage; ältere Einstellungen (ohne Version) einmal auf die Vorgabe rechts
     static Placement storedPlacement();
@@ -106,6 +106,8 @@ private:
     QPointer<QWidget> m_watched; // Fenster, dessen Grösse den kompakten Streifen bestimmt
     QPointer<QDockWidget> m_dock;
     Placement m_placement = Placement::Right;
+    bool m_placementPending = false; // applyPlacement wartet, bis das Hauptfenster gezeigt ist
+    static constexpr int kPlacementSettleMs = 300;
     QAction* m_rightAction = nullptr;
     QAction* m_bottomAction = nullptr;
     void applyOrientation();

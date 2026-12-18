@@ -27400,11 +27400,11 @@ private slots:
         QCOMPARE(bar->registers(), (QStringList{QStringLiteral("vorlagen"), QStringLiteral("marke"), QStringLiteral("layouts"),
                                                 QStringLiteral("elemente"), QStringLiteral("text"), QStringLiteral("fotos"), QStringLiteral("bildersuche"),
                                                 QStringLiteral("ki"), QStringLiteral("ebenen")}));
-        // Trennlinie zwischen Design (Vorlagen, Marke) und den einfügenden Registern (ROKA 18.12.2026)
+        // Trennlinie zwischen der Grundgestaltung (Vorlagen, Marke, Layouts) und den einfügenden Registern (ROKA 18.12.2026)
         auto* separator = bar->findChild<QFrame*>(QStringLiteral("simpleRailSeparator"));
         QVERIFY(separator && separator->isVisible());
-        QVERIFY(separator->geometry().top() > bar->registerButton(QStringLiteral("marke"))->geometry().bottom());
-        QVERIFY(separator->geometry().bottom() < bar->registerButton(QStringLiteral("layouts"))->geometry().top());
+        QVERIFY(separator->geometry().top() > bar->registerButton(QStringLiteral("layouts"))->geometry().bottom());
+        QVERIFY(separator->geometry().bottom() < bar->registerButton(QStringLiteral("elemente"))->geometry().top());
         if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
             bar->grab().save(dir + QStringLiteral("/einfach-leiste.png"));
         QStringList titles;
@@ -40244,6 +40244,47 @@ private slots:
             QVERIFY(window.findChild<QAction*>(QStringLiteral("viewPageStripRight"))->isChecked());
             simpleCleanUp(window);
         }
+    }
+    // Start maximiert mit der Lage einer älteren Version (Streifen unten), neue Vorgabe rechts (ROKA 18.12.2026: Absturz
+    // beim ersten Start in Qt6Widgets, beim zweiten der senkrechte Streifen unten). Qt behält die vor dem Zeigen
+    // wiederhergestellte Lage eines maximierten Fensters bis nach dem Zeigen; der Streifen darf erst danach umziehen.
+    void simplePageStripMaximizedStart()
+    {
+        using Placement = SimplePageStrip::Placement;
+        PerspectiveScope scope;
+        const QVariant geometry = QSettings().value(QStringLiteral("window/geometry"));
+        auto dockOf = [](MainWindow& w) { return w.findChild<QDockWidget*>(QStringLiteral("simplePageStrip")); };
+        {
+            MainWindow window;
+            QVERIFY(simpleOpen(window));
+            window.simplePageStrip()->setPlacement(Placement::Bottom);
+            QTRY_COMPARE(window.dockWidgetArea(dockOf(window)), Qt::BottomDockWidgetArea);
+            window.showMaximized();
+            QTRY_VERIFY(window.isMaximized());
+            QSettings().setValue(QStringLiteral("window/geometry"), window.saveGeometry());
+            window.perspectives()->saveSettings();
+            simpleCleanUp(window);
+        }
+        QSettings().remove(QLatin1String(SimplePageStrip::kPlacementKey));
+        QSettings().remove(QLatin1String(SimplePageStrip::kPlacementVersionKey));
+        {
+            MainWindow window; // stellt die Lage von «Einfach» verborgen und maximiert wieder her
+            QVERIFY(window.windowState() & Qt::WindowMaximized);
+            QCOMPARE(window.simplePageStrip()->placement(), Placement::Right);
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            QTRY_COMPARE(window.dockWidgetArea(dockOf(window)), Qt::RightDockWidgetArea);
+            QTest::qWait(400); // nach Qts Frist für die wiederhergestellte Lage (150 ms) bleibt er rechts
+            QCOMPARE(window.dockWidgetArea(dockOf(window)), Qt::RightDockWidgetArea);
+            QTRY_VERIFY(dockOf(window)->isVisible());
+            QVERIFY2(dockOf(window)->geometry().left() > window.width() / 2,
+                     qPrintable(QStringLiteral("%1 / %2").arg(dockOf(window)->geometry().left()).arg(window.width())));
+            simpleCleanUp(window);
+        }
+        if (geometry.isValid())
+            QSettings().setValue(QStringLiteral("window/geometry"), geometry);
+        else
+            QSettings().remove(QStringLiteral("window/geometry"));
     }
     // --- Hilfe › Feedback senden (ROKA 18.12.2026) ---------------------------------------------------------------
 private:

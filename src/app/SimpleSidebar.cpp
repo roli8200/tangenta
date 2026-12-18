@@ -412,10 +412,13 @@ void SimpleSidebar::createRegisters()
     startuptrace::Steps steps;
     steps.next("Register vorlagen");
     addRegister(QStringLiteral("vorlagen"), tr("Vorlagen"), icon(QStringLiteral("doc-template")), new simple::TemplatesRegister(*this));
-    // Marke gleich unter Vorlagen (ROKA 18.12.2026): beides legt das Design fest; eine dezente Linie trennt es von den
-    // Registern, die etwas einfügen
+    // Marke gleich unter Vorlagen, danach Layouts (ROKA 18.12.2026): diese drei legen die Grundgestaltung fest; eine dezente
+    // Linie nach Layouts trennt sie von den Registern, die etwas einfügen
     steps.next("Register marke");
     addRegister(QStringLiteral("marke"), tr("Marke"), icon(QStringLiteral("color-palettes")), simple::createBrandRegister(*this));
+    // Layouts und Elemente mit eigenen Rollbereichen (Übersicht, Suchergebnisse, «Alle anzeigen», die lange Liste der Symbole)
+    steps.next("Register layouts");
+    addRegister(QStringLiteral("layouts"), tr("Layouts"), icon(QStringLiteral("pages-grid")), new simple::LayoutsRegister(*this), false);
     {
         auto* line = new QFrame(m_rail);
         line->setObjectName(QStringLiteral("simpleRailSeparator"));
@@ -425,9 +428,6 @@ void SimpleSidebar::createRegisters()
         m_railLayout->insertWidget(at + 1, line);
         m_railLayout->insertSpacing(at + 2, 6);
     }
-    // Layouts und Elemente mit eigenen Rollbereichen (Übersicht, Suchergebnisse, «Alle anzeigen», die lange Liste der Symbole)
-    steps.next("Register layouts");
-    addRegister(QStringLiteral("layouts"), tr("Layouts"), icon(QStringLiteral("pages-grid")), new simple::LayoutsRegister(*this), false);
     steps.next("Register elemente");
     addRegister(QStringLiteral("elemente"), tr("Elemente"), icon(QStringLiteral("perfect-basic")), simple::createElementsRegister(*this), false);
     steps.next("Register text");
