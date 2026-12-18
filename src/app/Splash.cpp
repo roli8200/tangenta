@@ -1,4 +1,6 @@
 #include "Splash.h"
+#include "BuildInfo.h"
+#include "DirectMlDownload.h"
 #include "StartupTrace.h"
 
 #include "Perspective.h"
@@ -7,6 +9,7 @@
 #include "Theme.h"
 
 #include <QApplication>
+#include <QFileInfo>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QGridLayout>
@@ -95,6 +98,16 @@ QSize size()
     return {680, 420};
 }
 
+QString versionLine()
+{
+    const QString version = QApplication::applicationVersion();
+    if (version.isEmpty())
+        return QStringLiteral("TANGENTA");
+    // «Build» wie in der Dateiversion, nicht übersetzt
+    const QString line = QObject::tr("Version %1").arg(version);
+    return buildNumber() > 0 ? line + QStringLiteral(" · Build %1").arg(buildNumber()) : line;
+}
+
 QPixmap render(qreal dpr, const QString& status)
 {
     startuptrace::Steps steps;
@@ -138,8 +151,7 @@ QPixmap render(qreal dpr, const QString& status)
     p.fillRect(QRectF(48, 182, 180, 4), bar);
     p.setPen(kWhite);
     p.setFont(font(19, QFont::DemiBold));
-    const QString version = QApplication::applicationVersion();
-    p.drawText(QPointF(48, 222), version.isEmpty() ? QStringLiteral("TANGENTA") : QObject::tr("Version %1").arg(version));
+    p.drawText(QPointF(48, 222), versionLine());
     p.setPen(kMuted);
     p.setFont(font(14.5, QFont::Normal));
     p.drawText(QPointF(48, 248), QObject::tr("Frei und kostenlos für Windows, Linux und macOS"));
@@ -231,7 +243,7 @@ void showAbout(QWidget* parent)
                               "© Roland Käser (InterSoft Networks), Frauenfeld</p>"
                               "<p><a href=\"https://tangenta.ch\">tangenta.ch</a> · "
                               "<a href=\"https://github.com/roli8200/tangenta\">Quellcode auf GitHub</a></p>")
-                      .arg(QApplication::applicationVersion(), QString::fromLatin1(qVersion()), QSysInfo::prettyProductName()));
+                      .arg(versionWithBuild(QApplication::applicationVersion()), QString::fromLatin1(qVersion()), QSysInfo::prettyProductName()));
     layout->addWidget(text);
     // Links sichtbar halten: Stylesheet und Schema überschreiben die Link-Farbe der Palette (die verlinkten Namen standen
     // weiss auf weiss). Darum die Farbe direkt an jedes <a> schreiben; die übersetzten Texte bleiben gleich.
@@ -286,6 +298,11 @@ void showAbout(QWidget* parent)
 #ifdef Q_OS_WIN
     rows.append({QStringLiteral("Ghostscript"), QStringLiteral("https://www.ghostscript.com"), QString(), QStringLiteral("AGPL-3.0"),
                  QObject::tr("EPS- und PostScript-Import")});
+    // DirectML (Microsoft, nicht quelloffen): nur wenn installiert (Offline-Setup, Setup oder Programm); die Lizenz liegt
+    // als DirectML-LICENSE.txt daneben
+    if (QFileInfo::exists(QCoreApplication::applicationDirPath() + QLatin1Char('/') + directml::dllName()))
+        rows.append({QStringLiteral("DirectML"), QStringLiteral("https://github.com/microsoft/DirectML"), directml::source().version,
+                     QStringLiteral("Microsoft DirectML License"), QObject::tr("KI auf der Grafikkarte")});
 #endif
     for (const Row& row : rows) {
         cell(QStringLiteral("<a style=\"color:%1\" href=\"%2\">%3</a>").arg(linkColor, row.url, row.name.toHtmlEscaped()), r, 0);

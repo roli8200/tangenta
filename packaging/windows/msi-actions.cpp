@@ -3,6 +3,8 @@
 //   NormalizeSelection   (immediate, vor CostFinalize, beide Folgen)  FONTS und TEMPLATECATS in Listen für die Bedingungen
 //                        der Komponenten: FONTSLIST=",sans,lora," bzw. FONTSALL=1, TEMPLATECATSLIST, TEMPLATECATSALL.
 //                        FONTS leer, Default oder Ask: bisherige Auswahl (Registry FontSelection), sonst All.
+//                        Ebenso UILANG (Sprachen des Programms, lang\<code>.rcc): UILANGLIST, UILANGALL, UILANGSELECTION;
+//                        leer = bisherige Auswahl (Registry UiLanguages), sonst All.
 //   SkipPresentFonts     (immediate, vor CostFinalize)  Schriften, die schon anders im System sind (gleicher Dateiname
 //                        in C:\Windows\Fonts oder gleicher Name in der Registry), installiert das MSI nicht: es würde sie
 //                        sonst überschreiben und beim Entfernen löschen. Was das alte Setup (bis 0.94) installiert hat
@@ -248,6 +250,7 @@ extern "C" __declspec(dllexport) UINT __stdcall NormalizeSelection(MSIHANDLE ins
 {
     normalize(install, L"FONTS", L"PREVIOUSFONTS", L"FONTSLIST", L"FONTSALL", L"FONTSELECTION");
     normalize(install, L"TEMPLATECATS", L"PREVIOUSTEMPLATECATS", L"TEMPLATECATSLIST", L"TEMPLATECATSALL", L"TEMPLATECATSELECTION");
+    normalize(install, L"UILANG", L"PREVIOUSUILANG", L"UILANGLIST", L"UILANGALL", L"UILANGSELECTION");
     return ERROR_SUCCESS;
 }
 

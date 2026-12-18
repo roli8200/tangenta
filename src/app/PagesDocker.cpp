@@ -214,7 +214,8 @@ int PageThumbnailList::insertionAt(const QPoint& pos) const
         return last + 1;
     }
     const QRect r = visualItemRect(it);
-    const bool after = viewMode() == QListView::IconMode ? pos.x() > r.center().x() : pos.y() > r.center().y();
+    // nebeneinander (Raster, waagrechter Seitenstreifen) nach x, untereinander (Liste, senkrechter Streifen) nach y
+    const bool after = flow() == QListView::LeftToRight ? pos.x() > r.center().x() : pos.y() > r.center().y();
     return PagesDocker::pageOf(it) + (after ? 1 : 0);
 }
 
@@ -282,7 +283,7 @@ void PageThumbnailList::paintEvent(QPaintEvent* e)
     }
     QPainter p(viewport());
     p.setPen(QPen(Canvas::previewColor(), 2));
-    const bool grid = viewMode() == QListView::IconMode;
+    const bool grid = flow() == QListView::LeftToRight; // nebeneinander: senkrechte Marke
     if (before) {
         const QRect r = visualItemRect(before);
         grid ? p.drawLine(r.topLeft(), r.bottomLeft()) : p.drawLine(r.topLeft(), r.topRight());

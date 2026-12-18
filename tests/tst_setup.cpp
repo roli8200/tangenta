@@ -84,7 +84,7 @@ QJsonObject fixtureManifest()
 }
 
 // ui-Ordner: Manifest, Lizenz, Bilder, eine Schriftprobe (Inter aus dem Setup, keine Windows-Schrift)
-QString makeUiFolder(const QTemporaryDir& tmp)
+QString makeUiFolder(const QTemporaryDir& tmp, const QJsonObject& manifestJson = fixtureManifest())
 {
     const QString ui = tmp.filePath(QStringLiteral("ui"));
     QDir().mkpath(ui + QStringLiteral("/slides"));
@@ -92,7 +92,7 @@ QString makeUiFolder(const QTemporaryDir& tmp)
     QFile manifest(ui + QStringLiteral("/setup-manifest.json"));
     if (!manifest.open(QIODevice::WriteOnly))
         return {};
-    manifest.write(QJsonDocument(fixtureManifest()).toJson());
+    manifest.write(QJsonDocument(manifestJson).toJson());
     manifest.close();
     QFile::copy(QStringLiteral(VEK_SOURCE_DIR "/LICENSE"), ui + QStringLiteral("/LICENSE.txt"));
     QFile::copy(QStringLiteral(VEK_SOURCE_DIR "/packaging/windows/setup-ui/Inter-600.ttf"), ui + QStringLiteral("/fonts/Inter.ttf"));
@@ -113,6 +113,16 @@ QString msiProp(const SetupPlan& plan, const QString& key)
         if (p.first == key)
             return p.second;
     return QStringLiteral("<fehlt>");
+}
+
+// Paket mit wählbaren Sprachen des Programms (UILANG, ROKA 18.12.2026): je 1 MB; de überspringt das Manifest
+QJsonObject withUiLanguages(QJsonObject o)
+{
+    QJsonArray langs;
+    for (const char* code : {"de", "en", "fr", "it", "es", "pt", "zh"})
+        langs.append(QJsonObject{{QStringLiteral("code"), QLatin1String(code)}, {QStringLiteral("bytes"), 1e6}});
+    o.insert(QStringLiteral("uiLanguages"), langs);
+    return o;
 }
 
 // Kleiner HTTP-Server nur auf 127.0.0.1 (Tests laden nie aus dem Internet): liefert «file», mit Bereichen (206,
@@ -1234,6 +1244,273 @@ private slots:
         error.clear();
         QVERIFY(!directml::fetch(&net, dir5.path(), gone, {}, {}, &error));
         QVERIFY(!error.isEmpty());
+    }
+
+    // --- Sprachen des Programms wählbar (UILANG, ROKA 18.12.2026): Plan, Befehlszeile, Aktualisieren, Register ---
+    void uiLanguagePlan()
+    {
+        const Manifest m = Manifest::fromJson(QJsonDocument(withUiLanguages(fixtureManifest())).toJson());
+        QCOMPARE(m.uiLanguageCodes(), (QStringList{QStringLiteral("en"), QStringLiteral("fr"), QStringLiteral("it"), QStringLiteral("es"),
+                                                   QStringLiteral("pt"), QStringLiteral("zh")}));
+        const qint64 mb = 1024 * 1024;
+        // Typisch: alle Sprachen des Programms, Vorlagen in der Sprache von Windows
+        SetupPlan plan(m);
+        plan.setUiLanguage(QStringLiteral("fr"));
+        QCOMPARE(msiProp(plan, QStringLiteral("UILANG")), QStringLiteral("All"));
+        QCOMPARE(msiProp(plan, QStringLiteral("TEMPLATELANG")), QStringLiteral("en")); // fr-Vorlagen fehlen im Testpaket
+        QCOMPARE(plan.programBytes(), 300 * mb + qint64(6e6));
+        // Angepasst: nur Französisch dazu (Biel), Vorlagen unabhängig davon
+        plan.typical = false;
+        plan.uiLangs = {QStringLiteral("fr")};
+        plan.templateLangs = {QStringLiteral("de"), QStringLiteral("en")};
+        QCOMPARE(msiProp(plan, QStringLiteral("UILANG")), QStringLiteral("fr"));
+        QCOMPARE(msiProp(plan, QStringLiteral("TEMPLATELANG")), QStringLiteral("All"));
+        QCOMPARE(plan.programBytes(), 300 * mb + qint64(1e6));
+        plan.uiLangs = {QStringLiteral("zh"), QStringLiteral("en")};
+        QCOMPARE(msiProp(plan, QStringLiteral("UILANG")), QStringLiteral("en,zh")); // Paketreihenfolge
+        plan.uiLangs.clear();
+        QCOMPARE(msiProp(plan, QStringLiteral("UILANG")), QStringLiteral("de")); // nur Deutsch, das immer dabei ist
+        // Pakete ohne wählbare Sprachen: keine Eigenschaft
+        SetupPlan old(Manifest::fromJson(QJsonDocument(fixtureManifest()).toJson()));
+        QCOMPARE(msiProp(old, QStringLiteral("UILANG")), QStringLiteral("<fehlt>"));
+        QCOMPARE(old.programBytes(), 300 * mb);
+
+        // Befehlszeile: UiLang=… wie TemplateLang=…
+        SetupPlan cmd(m);
+        cmd.setUiLanguage(QStringLiteral("de"));
+        QStringList errors;
+        QVERIFY(cmd.applyCommandLine({QStringLiteral("UiLang=de,fr"), QStringLiteral("TemplateLang=de,en")}, &errors));
+        QCOMPARE(msiProp(cmd, QStringLiteral("UILANG")), QStringLiteral("fr"));
+        QCOMPARE(msiProp(cmd, QStringLiteral("TEMPLATELANG")), QStringLiteral("All"));
+        QVERIFY(cmd.applyCommandLine({QStringLiteral("UILANG=\"All\"")}, &errors));
+        QCOMPARE(msiProp(cmd, QStringLiteral("UILANG")), QStringLiteral("All"));
+        QVERIFY(cmd.applyCommandLine({QStringLiteral("uilang=None")}, &errors));
+        QCOMPARE(msiProp(cmd, QStringLiteral("UILANG")), QStringLiteral("de"));
+        QVERIFY(cmd.applyCommandLine({QStringLiteral("UiLang=IT;es")}, &errors));
+        QCOMPARE(msiProp(cmd, QStringLiteral("UILANG")), QStringLiteral("it,es"));
+        QVERIFY(cmd.applyCommandLine({QStringLiteral("UiLang=")}, &errors)); // leer: bleibt
+        QCOMPARE(msiProp(cmd, QStringLiteral("UILANG")), QStringLiteral("it,es"));
+        QVERIFY(errors.isEmpty());
+        QVERIFY(!cmd.applyCommandLine({QStringLiteral("UiLang=nl")}, &errors));
+        QVERIFY(errors.join(QLatin1Char(' ')).contains(QStringLiteral("nl")));
+        QCOMPARE(cmd.extraProperties.value(QStringLiteral("UiLang"), QStringLiteral("-")), QStringLiteral("-")); // nicht doppelt ans MSI
+        QCOMPARE(cmd.msiCommandLine().count(QStringLiteral("UILANG=")), 1);
+
+        // Aktualisieren und Ändern: die bisherige Auswahl (Registry UiLanguages); fehlt sie (bis 0.96): alle
+        InstalledState s;
+        s.installed = true;
+        s.version = QStringLiteral("0.95");
+        s.folder = QStringLiteral("C:\\Program Files\\TANGENTA");
+        s.uiLangs = QStringLiteral("fr,it");
+        SetupPlan up(m);
+        up.setUiLanguage(QStringLiteral("de"));
+        up.setInstalled(s);
+        QCOMPARE(up.action, Action::Upgrade);
+        QCOMPARE(msiProp(up, QStringLiteral("UILANG")), QStringLiteral("fr,it"));
+        s.sameVersion = true;
+        s.uiLangs = QStringLiteral("de");
+        SetupPlan mod(m);
+        mod.setInstalled(s);
+        QCOMPARE(mod.action, Action::Modify);
+        QCOMPARE(msiProp(mod, QStringLiteral("UILANG")), QStringLiteral("de"));
+        s.uiLangs.clear();
+        SetupPlan older(m);
+        older.setInstalled(s);
+        QCOMPARE(msiProp(older, QStringLiteral("UILANG")), QStringLiteral("All"));
+    }
+
+    void uiLanguageTab()
+    {
+        QTemporaryDir tmp;
+        const QString ui = makeUiFolder(tmp, withUiLanguages(fixtureManifest()));
+        QVERIFY(!ui.isEmpty());
+        setLanguage(QStringLiteral("de"));
+        SetupPlan plan(Manifest::load(ui + QStringLiteral("/setup-manifest.json")));
+        plan.setUiLanguage(QStringLiteral("de"));
+        plan.setInstalled({});
+        SetupWindow::Options options;
+        options.uiFolder = ui;
+        options.dryRun = true;
+        SetupWindow w(plan, options);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        QTest::mouseClick(w.licenseCheck(), Qt::LeftButton, {}, QPoint(8, w.licenseCheck()->height() / 2));
+        QTest::mouseClick(w.nextButton(), Qt::LeftButton);
+        w.chooseTypical(false);
+        QTest::mouseClick(w.nextButton(), Qt::LeftButton);
+        QCOMPARE(w.page(), SetupWindow::Custom);
+        QCOMPARE(w.tabs()->tabText(2), QStringLiteral("Sprachen und Vorlagen"));
+        w.tabs()->setCurrentIndex(2);
+        // Deutsch immer dabei (nicht abwählbar), die übrigen wie typisch angehakt
+        auto* german = w.findChild<QCheckBox*>(QStringLiteral("uiLang-de"));
+        QVERIFY(german);
+        QVERIFY(german->isChecked());
+        QVERIFY(!german->isEnabled());
+        for (const QString& code : plan.manifest().uiLanguageCodes()) {
+            auto* check = w.findChild<QCheckBox*>(QStringLiteral("uiLang-") + code);
+            QVERIFY2(check && check->isChecked() && check->isVisible(), qPrintable(code));
+        }
+        QVERIFY(w.findChild<QLabel*>(QStringLiteral("languagesHint")));
+        QCOMPARE(msiProp(w.plan(), QStringLiteral("UILANG")), QStringLiteral("All"));
+        // Chinesisch und Portugiesisch abwählen: Vorlagen bleiben, wie sie sind
+        for (const char* code : {"zh", "pt"}) {
+            auto* check = w.findChild<QCheckBox*>(QStringLiteral("uiLang-") + QLatin1String(code));
+            QTest::mouseClick(check, Qt::LeftButton, {}, QPoint(8, check->height() / 2));
+            QVERIFY(!check->isChecked());
+        }
+        QCOMPARE(msiProp(w.plan(), QStringLiteral("UILANG")), QStringLiteral("en,fr,it,es"));
+        QCOMPARE(msiProp(w.plan(), QStringLiteral("TEMPLATELANG")), QStringLiteral("de"));
+        // Französische Vorlagen gibt es im Testpaket nicht; Englisch dazu ändert die Sprachen des Programms nicht
+        auto* en = w.findChild<QCheckBox*>(QStringLiteral("templateLang-en"));
+        QTest::mouseClick(en, Qt::LeftButton, {}, QPoint(8, en->height() / 2));
+        QCOMPARE(msiProp(w.plan(), QStringLiteral("TEMPLATELANG")), QStringLiteral("All"));
+        QCOMPARE(msiProp(w.plan(), QStringLiteral("UILANG")), QStringLiteral("en,fr,it,es"));
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!shots.isEmpty())
+            w.grab().save(shots + QStringLiteral("/tst-setup-uilang.png"));
+        // Zurücksetzen: wieder alle
+        QTest::mouseClick(w.findChild<QPushButton*>(QStringLiteral("resetButton")), Qt::LeftButton);
+        QCOMPARE(msiProp(w.plan(), QStringLiteral("UILANG")), QStringLiteral("All"));
+        QVERIFY(w.findChild<QCheckBox*>(QStringLiteral("uiLang-zh"))->isChecked());
+    }
+
+    // --- Baunummer (4. Feld der Dateiversion) und DirectML im Offline-Setup (ROKA 18.12.2026) ---
+    void buildNumberAndDirectMl()
+    {
+        const auto restore = qScopeGuard([] {
+            qunsetenv("TANGENTA_SETUP_FAKE_INSTALLED");
+            qunsetenv("TANGENTA_SETUP_FAKE_GPU");
+        });
+        QJsonObject o = fixtureManifest();
+        o.insert(QStringLiteral("build"), 8400);
+        const Manifest m = Manifest::fromJson(QJsonDocument(o).toJson());
+        QCOMPARE(m.build, 8400);
+        const auto actionFor = [&m](const char* fake) {
+            qputenv("TANGENTA_SETUP_FAKE_INSTALLED", fake);
+            SetupPlan plan(m);
+            plan.setInstalled(sys::detect(m));
+            return plan.action;
+        };
+        QCOMPARE(actionFor("0.95;build=8300"), Action::Upgrade); // neuer Bau derselben Version: Aktualisieren
+        QCOMPARE(actionFor("0.95;build=8400"), Action::Modify);
+        QCOMPARE(actionFor("0.95"), Action::Modify); // Baunummer unbekannt (bis 0.96): ProductCode entscheidet
+        QCOMPARE(actionFor("0.94;build=9000"), Action::Upgrade);
+
+        // Offline-Setup mit DirectML: mit Grafikkarte typisch dabei
+        QJsonObject off = fixtureManifest();
+        off.insert(QStringLiteral("variant"), QStringLiteral("offline"));
+        off.insert(QStringLiteral("directMl"), true);
+        const Manifest mo = Manifest::fromJson(QJsonDocument(off).toJson());
+        QVERIFY(mo.offline() && mo.directMlEmbedded);
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "");
+        qputenv("TANGENTA_SETUP_FAKE_GPU", "1");
+        SetupPlan fresh(mo);
+        fresh.setInstalled(sys::detect(mo));
+        QVERIFY(fresh.directMlAvailable());
+        QVERIFY(fresh.directMl);
+        Job j = Job::fromPlan(fresh);
+        QVERIFY(j.directMl && !j.removeDirectMl);
+        QCOMPARE(msiProp(fresh, QStringLiteral("DIRECTML")), QStringLiteral("0")); // das Setup legt sie selbst ab
+        // Älteres Offline-Setup ohne DirectML im Paket: nicht angeboten
+        off.remove(QStringLiteral("directMl"));
+        const Manifest oldOffline = Manifest::fromJson(QJsonDocument(off).toJson());
+        SetupPlan older(oldOffline);
+        older.setInstalled(sys::detect(oldOffline));
+        QVERIFY(!older.directMlAvailable());
+        QVERIFY(!older.directMl);
+
+        // Aktualisieren ohne erkannte Grafikkarte, DirectML.dll liegt schon da: bleibt (VM-Test 18.12.)
+        qputenv("TANGENTA_SETUP_FAKE_GPU", "0");
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.94;directml");
+        SetupPlan up(mo);
+        up.setInstalled(sys::detect(mo));
+        QCOMPARE(up.action, Action::Upgrade);
+        QVERIFY(!up.directMlAvailable());
+        QVERIFY(up.directMlOffered());
+        QVERIFY(up.directMl);
+        up.reset();
+        QVERIFY(up.directMl);
+        j = Job::fromPlan(up);
+        QVERIFY(j.directMl && !j.removeDirectMl);
+        // Abgewählt (Haken oder DIRECTML=0): entfernen
+        QVERIFY(up.applyCommandLine({QStringLiteral("DIRECTML=0")}));
+        j = Job::fromPlan(up);
+        QVERIFY(!j.directMl && j.removeDirectMl);
+        const Job back = Job::fromJson(QJsonDocument::fromJson(message(j.toJson())).object());
+        QVERIFY(back.removeDirectMl && !back.directMl);
+        // Neu installieren: nichts zu entfernen
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "");
+        SetupPlan none(mo);
+        none.setInstalled(sys::detect(mo));
+        none.directMl = false;
+        QVERIFY(!Job::fromPlan(none).removeDirectMl);
+    }
+
+    // --- «--uninstall /passive», «--repair /passive», «--uninstall /quiet»: nur Plan und Aktion (VM-Test 18.12.2026) ---
+    void maintenanceSwitchesPassiveQuiet()
+    {
+        const auto restore = qScopeGuard([] { qunsetenv("TANGENTA_SETUP_FAKE_INSTALLED"); });
+        const Manifest m = Manifest::load(m_ui + QStringLiteral("/setup-manifest.json"));
+        QCOMPARE(SetupPlan::maintenanceSwitch({QStringLiteral("--uninstall"), QStringLiteral("/passive")}), QStringLiteral("uninstall"));
+        QCOMPARE(SetupPlan::maintenanceSwitch({QStringLiteral("/X")}), QStringLiteral("uninstall"));
+        QCOMPARE(SetupPlan::maintenanceSwitch({QStringLiteral("/repair"), QStringLiteral("/quiet")}), QStringLiteral("repair"));
+        QCOMPARE(SetupPlan::maintenanceSwitch({QStringLiteral("/quiet")}), QString());
+        // Fenster mit /passive: die Wahl gilt, bevor die Installation startet (nichts läuft: Probelauf, keine Ereignisschleife)
+        const auto passive = [this, &m](const char* fake, const QStringList& args) {
+            qputenv("TANGENTA_SETUP_FAKE_INSTALLED", fake);
+            SetupPlan plan(m);
+            plan.setUiLanguage(QStringLiteral("de"));
+            plan.setInstalled(sys::detect(m));
+            SetupWindow::Options options;
+            options.uiFolder = m_ui;
+            options.dryRun = true;
+            options.passive = true;
+            options.preselect = SetupPlan::maintenanceSwitch(args);
+            SetupWindow w(plan, options);
+            return std::make_pair(w.plan().action, msiProp(w.plan(), QStringLiteral("REMOVE")) + QLatin1Char('|') + msiProp(w.plan(), QStringLiteral("REINSTALLMODE")));
+        };
+        auto r = passive("0.95", {QStringLiteral("--uninstall"), QStringLiteral("/passive")});
+        QCOMPARE(r.first, Action::Uninstall);
+        QCOMPARE(r.second, QStringLiteral("ALL|<fehlt>"));
+        r = passive("0.95", {QStringLiteral("--repair"), QStringLiteral("/passive")});
+        QCOMPARE(r.first, Action::Repair);
+        QCOMPARE(r.second, QStringLiteral("<fehlt>|vemus"));
+        r = passive("0.94", {QStringLiteral("--repair"), QStringLiteral("/passive")}); // andere Version: Aktualisieren
+        QCOMPARE(r.first, Action::Upgrade);
+        r = passive("0.95", {QStringLiteral("/passive")}); // ohne Schalter: Ändern wie bisher
+        QCOMPARE(r.first, Action::Modify);
+        // Still (/quiet, SetupWorker::runQuiet): dieselbe Wahl
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "0.95");
+        SetupPlan quiet(m);
+        quiet.setInstalled(sys::detect(m));
+        QVERIFY(quiet.applyMaintenance(SetupPlan::maintenanceSwitch({QStringLiteral("--uninstall"), QStringLiteral("/quiet")})));
+        QCOMPARE(quiet.action, Action::Uninstall);
+        QCOMPARE(Job::fromPlan(quiet).properties.value(0).first, QStringLiteral("REMOVE"));
+        qputenv("TANGENTA_SETUP_FAKE_INSTALLED", "");
+        SetupPlan nothing(m);
+        nothing.setInstalled(sys::detect(m));
+        QVERIFY(!nothing.applyMaintenance(QStringLiteral("uninstall"))); // nichts installiert: nichts zu tun
+        QCOMPARE(nothing.action, Action::Install);
+    }
+
+    // Baunummer im Kopf des Setups (ROKA 18.12.2026): «Version 0.95 · Build 673»
+    void buildNumberInHeader()
+    {
+        QJsonObject o = fixtureManifest();
+        o.insert(QStringLiteral("build"), 673);
+        QTemporaryDir tmp;
+        const QString ui = makeUiFolder(tmp, o);
+        setLanguage(QStringLiteral("de"));
+        SetupPlan plan(Manifest::load(ui + QStringLiteral("/setup-manifest.json")));
+        plan.setInstalled({});
+        SetupWindow::Options options;
+        options.uiFolder = ui;
+        options.dryRun = true;
+        SetupWindow w(plan, options);
+        bool found = false;
+        for (QLabel* label : w.findChildren<QLabel*>())
+            found = found || label->text() == QStringLiteral("Version 0.95 · Build 673");
+        QVERIFY(found);
     }
 };
 

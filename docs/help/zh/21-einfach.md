@@ -170,7 +170,7 @@ Adobe、Illustrator 和 InDesign 是 Adobe Inc. 的商标。TANGENTA 与 Adobe �
 | 菜单栏 | 顶部 | 包含最重要命令的精简菜单，右侧为界面模式切换 |
 | [顶部栏](#simple-topbar) | 菜单栏下方 | 首页、撤销、文档名称和格式、**调整尺寸…**、**下载** |
 | [上下文栏](#simple-context) | 顶部栏下方 | 针对所选内容的颜色、字体、大小等；另有通过鼠标右键打开的精简[上下文菜单](#simple-contextmenu) |
-| [侧边栏](#simple-sidebar) | 左侧 | 模板、版式、元素、文本、照片、图片搜索、品牌、AI 和图层 |
+| [侧边栏](#simple-sidebar) | 左侧 | 模板、品牌、版式、元素、文本、照片、图片搜索、AI 和图层 |
 | 绘图区 | 中间 | 页面 |
 | [页面条](#simple-pages) | 底部 | 以缩略图显示所有页面、新页面、缩放 |
 | 状态栏 | 最底部 | 鼠标位置、所选内容的信息、消息 |
@@ -244,12 +244,12 @@ Adobe、Illustrator 和 InDesign 是 Adobe Inc. 的商标。TANGENTA 与 Adobe �
 | 选项卡 | 内容 |
 |---|---|
 | [模板](#simple-vorlagen) | 用于页面的现成设计，可作为新页面或新文档 |
+| [品牌](#simple-marke) | CI 包中的品牌色、字体、徽标和段落样式；用于整个文档的[配色方案和字体搭配](#simple-marke-styles) |
 | [版式](#simple-layouts) | 带有照片区域、文本和色块的基本版式，用于当前页面 |
 | [元素](#simple-elemente) | 形状、线条、图标、贴纸、照片框、网格、图表、背景、表格、二维码 |
 | [文本](#simple-text) | 标题、副标题、正文、文档的段落样式以及现成的[字体组合](#simple-text-combos) |
 | [照片](#simple-fotos) | 自己的图片以及文档中已有的图片 |
 | [图片搜索](#simple-bildersuche) | 来自互联网的免费照片和图标，附有作者和许可证 |
-| [品牌](#simple-marke) | CI 包中的品牌色、字体、徽标和段落样式；用于整个文档的[配色方案和字体搭配](#simple-marke-styles) |
 | [AI](#simple-ki) | 用 AI 绘制、优化和扩展图像，抠图，翻译文本 |
 | [图层](#simple-ebenen) | 以列表形式显示页面上的对象：选择、排序、隐藏、锁定 |
 

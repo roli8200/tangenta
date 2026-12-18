@@ -45,6 +45,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QPushButton>
+#include <QFrame>
 #include <QScrollArea>
 #include <QSet>
 #include <QStackedWidget>
@@ -315,6 +316,7 @@ SimpleSidebar::SimpleSidebar(QMainWindow* window, Editor& editor, Canvas& canvas
         QWidget#simpleRail QToolButton:checked { background: @checked; color: @text; }
         QWidget#simpleRail[density="compact"] QToolButton { padding: 3px 0px 2px 0px; font-size: 10px; }
         QWidget#simpleRail[density="tight"] QToolButton { padding: 4px 0px 4px 0px; }
+        QFrame#simpleRailSeparator { background: @barBorder; border: none; margin: 0px 12px; }
         QScrollArea#simpleRailScroll { background: @bar; border: none; }
         QWidget#simpleDrawer { background: @panel; border-right: 1px solid @barBorder; }
         QWidget#simpleDrawer QScrollArea, QWidget#simpleDrawer QScrollArea > QWidget > QWidget { background: transparent; }
@@ -410,6 +412,19 @@ void SimpleSidebar::createRegisters()
     startuptrace::Steps steps;
     steps.next("Register vorlagen");
     addRegister(QStringLiteral("vorlagen"), tr("Vorlagen"), icon(QStringLiteral("doc-template")), new simple::TemplatesRegister(*this));
+    // Marke gleich unter Vorlagen (ROKA 18.12.2026): beides legt das Design fest; eine dezente Linie trennt es von den
+    // Registern, die etwas einfügen
+    steps.next("Register marke");
+    addRegister(QStringLiteral("marke"), tr("Marke"), icon(QStringLiteral("color-palettes")), simple::createBrandRegister(*this));
+    {
+        auto* line = new QFrame(m_rail);
+        line->setObjectName(QStringLiteral("simpleRailSeparator"));
+        line->setFixedHeight(1);
+        const int at = m_railLayout->count() - 1; // vor dem Dehnraum am Ende
+        m_railLayout->insertSpacing(at, 6);
+        m_railLayout->insertWidget(at + 1, line);
+        m_railLayout->insertSpacing(at + 2, 6);
+    }
     // Layouts und Elemente mit eigenen Rollbereichen (Übersicht, Suchergebnisse, «Alle anzeigen», die lange Liste der Symbole)
     steps.next("Register layouts");
     addRegister(QStringLiteral("layouts"), tr("Layouts"), icon(QStringLiteral("pages-grid")), new simple::LayoutsRegister(*this), false);
@@ -422,8 +437,6 @@ void SimpleSidebar::createRegisters()
     // Bildersuche: die Trefferliste rollt selbst (lädt unten angekommen weitere Treffer)
     steps.next("Register bildersuche");
     addRegister(QStringLiteral("bildersuche"), tr("Bildersuche"), icon(QStringLiteral("image-search")), new simple::ImageSearchRegister(*this), false);
-    steps.next("Register marke");
-    addRegister(QStringLiteral("marke"), tr("Marke"), icon(QStringLiteral("color-palettes")), simple::createBrandRegister(*this));
     // Inhalt setzt das Hauptfenster: SimpleKiPanel (Bild und KI, SimpleImageWidgets.h) mit eigenem Rollbereich
     steps.next("Register ki");
     addRegister(QStringLiteral("ki"), tr("KI"), icon(QStringLiteral("ai-assistant")), new QWidget, false);

@@ -170,7 +170,7 @@ Adobe, Illustrator et InDesign sont des marques d’Adobe Inc. TANGENTA n’a au
 | Barre de menus | en haut | menus courts avec les commandes les plus importantes, à droite le changement de perspective |
 | [Barre supérieure](#simple-topbar) | en dessous | accueil, annuler, nom et format du document, **Redimensionner …**, **Télécharger** |
 | [Barre contextuelle](#simple-context) | en dessous | couleur, police, taille et plus pour ce qui est sélectionné ; en plus le [menu contextuel](#simple-contextmenu) court avec le bouton droit de la souris |
-| [Barre latérale](#simple-sidebar) | à gauche | modèles, mises en page, éléments, texte, photos, recherche d'images, marque, IA et calques |
+| [Barre latérale](#simple-sidebar) | à gauche | modèles, marque, mises en page, éléments, texte, photos, recherche d'images, IA et calques |
 | Zone de dessin | au centre | la page |
 | [Bande des pages](#simple-pages) | en bas | toutes les pages en miniatures, nouvelles pages, zoom |
 | Barre d'état | tout en bas | position de la souris, informations sur la sélection, messages |
@@ -244,12 +244,12 @@ La barre latérale à gauche contient tout ce que vous placez sur la page. Elle 
 | Onglet | Contenu |
 |---|---|
 | [Modèles](#simple-vorlagen) | créations prêtes à l'emploi pour la page, comme nouvelle page ou comme nouveau document |
+| [Marque](#simple-marke) | couleurs de marque, polices, logos et styles de paragraphe du paquet CI ; [palettes de couleurs et paires de polices](#simple-marke-styles) pour tout le document |
 | [Mises en page](#simple-layouts) | mises en page de base avec emplacements de photo, textes et aplats de couleur pour la page actuelle |
 | [Éléments](#simple-elemente) | formes, lignes, icônes, autocollants, cadres photo, grilles, graphiques, arrière-plans, tableau, code QR |
 | [Texte](#simple-text) | titre, sous-titre, texte courant, les styles de paragraphe du document et des [combinaisons de polices](#simple-text-combos) prêtes à l'emploi |
 | [Photos](#simple-fotos) | vos propres images et les images qui se trouvent déjà dans le document |
 | [Recherche d'images](#simple-bildersuche) | photos et icônes libres d'Internet, avec auteur et licence |
-| [Marque](#simple-marke) | couleurs de marque, polices, logos et styles de paragraphe du paquet CI ; [palettes de couleurs et paires de polices](#simple-marke-styles) pour tout le document |
 | [IA](#simple-ki) | dessiner, améliorer, agrandir et détourer des images avec l'IA, traduire des textes |
 | [Calques](#simple-ebenen) | les objets de la page sous forme de liste : sélectionner, ordonner, masquer, verrouiller |
 

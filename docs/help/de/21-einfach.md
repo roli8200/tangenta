@@ -170,9 +170,9 @@ Adobe, Illustrator und InDesign sind Marken von Adobe Inc. TANGENTA steht in kei
 | Menüleiste | oben | kurze Menüs mit den wichtigsten Befehlen, rechts der Wechsel der Perspektive |
 | [Obere Leiste](#simple-topbar) | darunter | Startseite, Rückgängig, Name und Format des Dokuments, **Grösse ändern …**, **Herunterladen** |
 | [Kontextleiste](#simple-context) | darunter | Farbe, Schrift, Grösse und mehr für das, was ausgewählt ist; dazu das kurze [Kontextmenü](#simple-contextmenu) mit der rechten Maustaste |
-| [Seitenleiste](#simple-sidebar) | links | Vorlagen, Layouts, Elemente, Text, Fotos, Bildersuche, Marke, KI und Ebenen |
+| [Seitenleiste](#simple-sidebar) | links | Vorlagen, Marke, Layouts, Elemente, Text, Fotos, Bildersuche, KI und Ebenen |
 | Zeichenfläche | Mitte | die Seite |
-| [Seitenstreifen](#simple-pages) | unten | alle Seiten als kleine Bilder, neue Seiten, Zoom |
+| [Seitenstreifen](#simple-pages) | rechts (wahlweise unten) | alle Seiten als kleine Bilder, neue Seiten, Zoom |
 | Statusleiste | ganz unten | Mausposition, Angaben zur Auswahl, Meldungen |
 
 ### Menüs und Tastenkürzel {#simple-menus}
@@ -183,7 +183,7 @@ Die Menüs in «Einfach» zeigen nur die wichtigsten Befehle:
 |---|---|
 | **Datei** | Neu, Neu aus Vorlage, Öffnen, Zuletzt geöffnete, Speichern, Speichern unter, Als Vorlage speichern, **Grösse ändern …**, **Herunterladen …**, **Vor dem Druck prüfen …**, Als PDF freigeben, Exportieren, Drucken, Beenden |
 | **Bearbeiten** | Rückgängig, Wiederholen, Ausschneiden, Kopieren, Einfügen, Duplizieren, Löschen, Alles auswählen, **Link …** (`Strg+H`), **Alternativtext …** |
-| **Ansicht** | Vergrössern, Verkleinern, Seite einpassen, Buchansicht, **Sicherheitsabstand anzeigen**, Hilfslinien, **Spalten und Ränder …**, Sprache |
+| **Ansicht** | Vergrössern, Verkleinern, Seite einpassen, Buchansicht, **Seiten rechts** oder **Seiten unten**, **Sicherheitsabstand anzeigen**, Hilfslinien, **Spalten und Ränder …**, Sprache |
 | **Anordnen** | nach vorn und nach hinten, Gruppieren, Gruppierung aufheben |
 | **Fenster** | Perspektive |
 | **Hilfe** | wie in «Fortgeschritten» (zuoberst die **Befehlssuche …**), dazu **Hinweise wieder anzeigen** |
@@ -244,12 +244,12 @@ Die Seitenleiste links enthält alles, was Sie auf die Seite bringen. Sie besteh
 | Register | Inhalt |
 |---|---|
 | [Vorlagen](#simple-vorlagen) | fertige Gestaltungen für die Seite, als neue Seite oder als neues Dokument |
+| [Marke](#simple-marke) | Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; [Farbpaletten und Schriftpaare](#simple-marke-styles) fürs ganze Dokument |
 | [Layouts](#simple-layouts) | Grundlayouts mit Fotofeldern, Texten und Farbflächen für die aktuelle Seite |
 | [Elemente](#simple-elemente) | Formen, Linien, Symbole, Sticker, Fotorahmen, Raster, Diagramme, Hintergründe, Tabelle, QR-Code |
 | [Text](#simple-text) | Überschrift, Untertitel, Fliesstext, die Absatzstile des Dokuments und fertige [Schriftkombinationen](#simple-text-combos) |
 | [Fotos](#simple-fotos) | eigene Bilder und die Bilder, die schon im Dokument sind |
 | [Bildersuche](#simple-bildersuche) | freie Fotos und Symbole aus dem Internet, mit Urheber und Lizenz |
-| [Marke](#simple-marke) | Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; [Farbpaletten und Schriftpaare](#simple-marke-styles) fürs ganze Dokument |
 | [KI](#simple-ki) | Bilder mit KI zeichnen, verbessern, erweitern, freistellen, Texte übersetzen |
 | [Ebenen](#simple-ebenen) | die Objekte der Seite als Liste: auswählen, ordnen, ausblenden, sperren |
 
@@ -1014,18 +1014,30 @@ Wählen Sie einen Stil (**Bleistift**, **Kohle**, **Tusche**, **Aquarell**, **Im
 
 ## Seiten: der Seitenstreifen {#simple-pages}
 
-Der Seitenstreifen unten zeigt alle Seiten als kleine Bilder. Die aktuelle Seite ist hervorgehoben.
+Der Seitenstreifen rechts neben der Seite zeigt alle Seiten als kleine Bilder untereinander. Die aktuelle Seite ist hervorgehoben.
 
 | Teil | Wirkung |
 |---|---|
 | Klick auf ein Seitenbild | wechselt zu dieser Seite |
+| Doppelklick auf ein Seitenbild | wechselt zu dieser Seite und passt sie ins Fenster ein |
+| Pfeiltasten | zur nächsten oder vorherigen Seite |
 | Ziehen eines Seitenbilds | ordnet die Seiten neu (ein Rückgängig-Schritt) |
-| Rechtsklick | **Duplizieren** oder **Löschen** der Seite |
+| Rechtsklick auf ein Seitenbild | **Duplizieren** oder **Löschen** der Seite, dazu **Seiten rechts** und **Seiten unten** |
+| Rechtsklick daneben | **Seiten rechts** und **Seiten unten** |
 | **+** | fügt nach der aktuellen Seite eine Seite in derselben Grösse ein |
 | **Rasteransicht** | zeigt alle Seiten nebeneinander (Mehrseitenansicht); dort bearbeiten Sie sie auch |
 | Zoom | **Seite einpassen** oder eine feste Stufe von 25 % bis 400 % |
 
-In einem niedrigen Fenster (zum Beispiel auf einem kleinen Notebook) wird der Streifen schmaler: Die Seitenbilder werden kleiner und tragen ihre Nummer selbst. So bleibt mehr Platz für die Seite.
+### Rechts oder unten {#simple-pages-placement}
+
+Breitbildschirme (16:9) haben wenig Höhe, und Hochformate wie Flyer, Plakate und Briefe richten sich nach der Höhe. Deshalb steht der Streifen von Anfang an rechts: Die Seite wird so grösser. Wer meist im Querformat arbeitet, legt ihn lieber unter die Seite.
+
+- **Ansicht › Seiten unten**: der Streifen liegt waagrecht unter der Seite, die Seitenbilder nebeneinander.
+- **Ansicht › Seiten rechts**: wieder senkrecht rechts.
+
+Dieselben zwei Befehle stehen im Kontextmenü des Streifens. TANGENTA merkt sich die Wahl für den nächsten Start. Öffnen Sie über **Mehr …** ein Andockfenster wie **Objekteigenschaften**, steht es links neben dem Streifen; der Streifen behält seine Breite.
+
+In einem kleinen Fenster wird der Streifen kompakter: Die Seitenbilder werden kleiner und tragen ihre Nummer selbst. Rechts geschieht das in einem schmalen Fenster (weniger als 1400 Pixel breit), unten in einem niedrigen (weniger als 900 Pixel hoch). So bleibt mehr Platz für die Seite.
 
 ## Grösse ändern {#simple-resize}
 

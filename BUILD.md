@@ -143,9 +143,9 @@ otherwise `%USERPROFILE%`): ONNX Runtime with DirectML 1.24.4
 (`Microsoft.ML.OnnxRuntime.DirectML`, the newest DirectML build) and the WebGPU plugin 0.6.0
 (`Microsoft.ML.OnnxRuntime.EP.WebGpu`, `onnxruntime_providers_webgpu.dll` plus `dxcompiler.dll`), so that the models
 run on the graphics card (see "AI models on the graphics card" in 5.1). `DirectML.dll` 1.15.4 itself
-(`Microsoft.AI.DirectML`, Microsoft license, not open source) is **not** in the packages (decision 16.12.2026, SignPath
-Foundation): the setup, the MSI (`DIRECTML=1`) and TANGENTA download it from nuget.org when needed (see "DirectML" in
-5.2). `build-windows.ps1 -BundleDirectML` still bundles it, for internal builds only. `build-windows.ps1 -CpuOnlyAi`
+(`Microsoft.AI.DirectML`, Microsoft license, not open source) is **not** in the program folder or the MSI (decision
+16.12.2026); the offline setup carries it (18.12.2026), the online setup, the MSI (`DIRECTML=1`) and TANGENTA download
+it from nuget.org when needed (see "DirectML" in 5.2). `build-windows.ps1 -BundleDirectML` still bundles it, for internal builds only. `build-windows.ps1 -CpuOnlyAi`
 (also `package-windows.ps1 -CpuOnlyAi`) takes ONNX Runtime 1.32.0 without graphics card support instead. On
 Linux, TANGENTA uses the system Ghostscript (`libgs10`); the Linux packages bring their own ONNX
 Runtime 1.32.0 and its WebGPU plugin.
@@ -732,6 +732,38 @@ installation runs as SYSTEM, for example from Intune or a GPO, set `TEMPLATELANG
 language versions of a template contain the same images; every template group gets its own cabinet so
 that the compression stores them only once (227 instead of 445 MB, measured 07.12.2026).
 
+**Build number.** The fourth field of `FILEVERSION`/`PRODUCTVERSION` of every own binary (`tangenta.exe`,
+`tangenta-thumbs.dll`, `tangenta-setup.exe`, `tangenta-setup-helper.exe`, the stub, `tangenta-msi.dll`) is a build
+number, a continuous count since TANGENTA began (ROKA 18.12.2026), in this order: `-DVEK_BUILD_NUMBER=<n>`, else the
+file `BUILD_NUMBER` in the source root (written for the GitHub snapshot, whose history is squashed), else
+`git rev-list --count HEAD`, else 0 (0..65535; CMake configures again when HEAD moves). It is shown as «Version 0.95 ·
+Build 673» in the splash and the setup header, «TANGENTA 0.95 Build 673» in **About** and `tangenta --version`
+(`src/core/BuildInfo.h`, `<build>/generated/tangenta-build.h`, `VEK_RC_BUILD` in `tangenta-version-rc.h`). The MSI
+`ProductVersion` and the **Apps** `DisplayVersion` stay `0.95` (the setup compares them). Without it Windows
+Installer keeps the files of an older build of the same version on an update («Won't Overwrite; Existing file is of an
+equal version», VM test 18.12.2026). The MSI stores it as `HKLM\Software\TANGENTA` `Build`, the setup manifest as
+`build`; a different build of the same version is **Update** in the setup, not **Change** (`MajorUpgrade` with
+`AllowSameVersionUpgrades`).
+
+**Program languages.** Each language pack of the program (`lang\<code>.rcc` with translation and help:
+`en`, `fr`, `it`, `es`, `pt`, `zh`, about 6 MB together) is a component of its own; the property `UILANG`
+chooses them, independently of the template languages (Biel: program in French, templates in German and
+French). `lang\de.rcc` (German is the source language and the fallback of the help) and
+`lang\help-images.rcc` are always installed.
+
+| Value | Effect |
+|---|---|
+| `UILANG` empty (default) | on an update or **Change** the languages of the installed version (`HKLM\Software\TANGENTA` `UiLanguages`); otherwise `All` |
+| `UILANG=All` | all languages |
+| `UILANG=en,fr`, `de,fr` | German and these languages |
+| `UILANG=None` or `de` | German only |
+
+The custom action `NormalizeSelection` (`tangenta-msi.dll`, before `CostFinalize`) turns the value into
+`UILANGLIST`/`UILANGALL` for the component conditions and stores the choice as `UiLanguages`. If the
+chosen language of a user is no longer installed, TANGENTA falls back to the display language of Windows
+if installed, else English if installed, else German, without an error message; the language menu and
+the options list only the installed languages.
+
 **AI models in the MSI.** The property `MODELS` chooses which models the standalone MSI installs:
 `All` (default), `None` or groups `Drawing` (line art, sketch and depth), `Matting` (Remove background),
 `Upscale` (Increase resolution with AI, Real-ESRGAN, license in `packaging/LICENSE-RealESRGAN.txt`) … (`Drawing,Matting`).
@@ -751,8 +783,10 @@ before 0.96) TANGENTA asks once after the start: «Automatically check for new v
 configuration file (`/Library/Preferences/ch.tangenta.Tangenta.plist`, `/etc/tangenta/tangenta.ini`, as for the
 perspective).
 
-**DirectML (decision 16.12.2026).** `DirectML.dll` (Microsoft DirectML license, not open source, so not allowed in the
-packages signed by the SignPath Foundation; its license §3e does not allow offering it on its own from our server, and
+**DirectML (decisions 16.12. and 18.12.2026).** The offline setup carries `DirectML.dll` 1.15.4 and its `LICENSE.txt`
+in its payload (`directml/`, taken by `package-windows.ps1` from the fixed NuGet entry and checked with `dllSha256` and
+`licenseSha256`; signing is now done with SSL.com). Everything else stays as described here: `DirectML.dll` (Microsoft
+DirectML license, not open source, so not in the MSI's program folder; its license §3e does not allow offering it on its own from our server, and
 the inbox `DirectML.dll` of Windows 11, even 24H2/25H2, is 1.8 and too old) comes from the fixed nuget.org address of
 `Microsoft.AI.DirectML` 1.15.4. Address, entry name, sizes and SHA-256 of the DLL and of `LICENSE.txt` are in
 `packaging/third-party-downloads.json` (entry `directml`); CMake generates `<build>/generated/directml-source.h` from
@@ -764,7 +798,8 @@ with WebGPU or on the processor.
 
 | Where | When | How |
 |---|---|---|
-| Setup | graphics card present and online setup; announced in the summary and in the **Models** tab (can be switched off) | `SetupWorker::placeDirectMl` after the MSI; failures do not stop the installation; silently `DIRECTML=0` |
+| Setup | graphics card present (online and offline setup); announced in the summary and in the **Models** tab (can be switched off) | `SetupWorker::placeDirectMl` after the MSI: offline copied from the payload, online downloaded; failures do not stop the installation; silently `DIRECTML=0` |
+| Setup, update and **Change** | `DirectML.dll` already in the target folder, also without a detected graphics card | stays: the setup keeps the box ticked, saves the DLL before the MSI (an older MSI with the DLL as a component removes it) and puts it back afterwards; only unticking (or `DIRECTML=0`) removes it |
 | MSI | `DIRECTML=1` (default), only with a hardware graphics card | custom action `DownloadDirectML` in `tangenta-msi.dll` (WinHTTP, deferred, `Return="ignore"`); the setup passes `DIRECTML=0` and downloads itself |
 | TANGENTA | DLL missing (offline setup, MSI without network, portable) and «Graphics card for AI models» is not «Processor»: once, at the first model run on a card | asks with source, size and license, downloads into `%LOCALAPPDATA%\Tangenta\Tangenta\directml` (`VEK_DIRECTML_DIR`) and loads it before ONNX Runtime (`src/app/DirectMlOffer.h`) |
 
@@ -781,7 +816,7 @@ the MSI:
 | `--modify`, `--repair`, `--uninstall` | start with this maintenance action |
 | `InstallFolder=…`, `DesktopShortcut=1` | as `INSTALLFOLDER`, `DESKTOPSHORTCUT` (silent default 0; with the user interface the desktop shortcut is preselected on a new installation) |
 | `InstallDrawingModels=0`, `InstallMattingModel=0`, `Install<Group>Models=0`, `MODELS=…` | leave out models |
-| `FONTS=…`, `TemplateLang=…`, `TEMPLATECATS=…`, `ASSOCIATE=0` | as for the MSI |
+| `FONTS=…`, `TemplateLang=…`, `UiLang=…`, `TEMPLATECATS=…`, `ASSOCIATE=0` | as for the MSI (`UiLang` = `UILANG`; typical: all program languages) |
 | `UPDATECHECK=0` | TANGENTA does not check for new versions automatically (default `1`, on an upgrade the previous choice); passed to the MSI |
 | `DIRECTML=0` | do not download `DirectML.dll` from nuget.org (default `1` with a graphics card); the setup downloads it itself and passes `DIRECTML=0` to the MSI |
 | `KEEPSETUP=0` | do not keep the setup copy (default `1`); **Change** then asks for the setup or downloads it |
@@ -809,6 +844,7 @@ flowchart LR
 | Without downloading the AI models | `TANGENTA-0.95-x64-setup.exe /quiet MODELS=None` |
 | Only the recommended fonts | `TANGENTA-0.95-x64-setup.exe /quiet FONTS=Recommended` |
 | Templates in all languages | `TANGENTA-0.95-x64-setup.exe /quiet TemplateLang=All` |
+| Program in German and French only, German and French templates | `TANGENTA-0.95-x64-setup.exe /quiet UiLang=fr TemplateLang=de,fr` |
 | Without keeping the setup copy | `TANGENTA-0.95-x64-setup.exe /quiet KEEPSETUP=0` |
 | Uninstall | `"%ProgramData%\TANGENTA-Setup\TANGENTA-0.95-x64-setup.exe" --uninstall --quiet` |
 | Uninstall without setup copy | `MsiExec.exe /X{ProductCode} /qn` (`QuietUninstallString` of the **Apps** entry) |
@@ -818,6 +854,7 @@ flowchart LR
 | MSI without fonts | `msiexec /i TANGENTA-0.95-x64.msi /qn FONTS=None` |
 | MSI without update check and without download from nuget.org | `msiexec /i TANGENTA-0.95-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
 | MSI with French and Italian templates | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI with the program in German and English only | `msiexec /i TANGENTA-0.95-x64.msi /qn UILANG=en` |
 | MSI with log file | `msiexec /i TANGENTA-0.95-x64.msi /qn /l*v C:\Temp\tangenta.log` |
 | Remove MSI | `msiexec /x TANGENTA-0.95-x64.msi /qn` |
 

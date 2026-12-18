@@ -1,4 +1,5 @@
 #include "SetupSystem.h"
+#include "DirectMlDownload.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -40,6 +41,12 @@ bool hardwareGpu()
 #else
     return false;
 #endif
+}
+
+// Derselbe Bau? Unbekannte Baunummer (0: Paket oder Installation bis 0.96) zählt als gleich, dann entscheidet der ProductCode
+bool sameBuild(int installed, int package)
+{
+    return installed == 0 || package == 0 || installed == package;
 }
 
 int compareVersions(const QString& a, const QString& b)
@@ -172,10 +179,14 @@ InstalledState detect(const Manifest& manifest)
             }
             s.folder = SetupPlan::defaultFolder();
             s.setupKept = !parts.contains(QLatin1String("nocopy")); // «0.95;nocopy»: ohne Setup-Kopie
+            s.directMlPresent = parts.contains(QLatin1String("directml")); // «0.95;directml»: DirectML.dll liegt da
             if (parts.contains(QLatin1String("update0")) || parts.contains(QLatin1String("update1"))) // Wahl gespeichert
                 s.updateCheck = parts.contains(QLatin1String("update1")) ? 1 : 0;
+            for (const QString& part : parts) // «0.95;build=8400»: Baunummer der installierten Fassung
+                if (part.startsWith(QLatin1String("build=")))
+                    s.build = part.mid(6).toInt();
             const int cmp = compareVersions(s.version, manifest.version);
-            s.sameVersion = cmp == 0;
+            s.sameVersion = cmp == 0 && sameBuild(s.build, manifest.build);
             s.newerInstalled = cmp > 0;
         }
         return s;
@@ -206,6 +217,7 @@ InstalledState detect(const Manifest& manifest)
     s.folder = QDir::toNativeSeparators(value(QStringLiteral("InstallFolder")).toString());
     if (s.folder.endsWith(QLatin1Char('\\')) && s.folder.size() > 3)
         s.folder.chop(1);
+    s.directMlPresent = !s.folder.isEmpty() && QFileInfo::exists(QDir(s.folder).filePath(directml::dllName()));
     s.fonts = value(QStringLiteral("FontSelection")).toString();
     if (s.fonts.isEmpty() && hklmKeyExists(L"SOFTWARE\\TANGENTA\\InstalledFonts")) {
         // Altes Setup (bis 0.94): keine FontSelection, aber die Liste der installierten Schriften. Daraus die Familien,
@@ -228,6 +240,8 @@ InstalledState detect(const Manifest& manifest)
     }
     s.templateLangs = value(QStringLiteral("TemplateLanguages")).toString();
     s.templateCats = value(QStringLiteral("TemplateCategories")).toString();
+    s.uiLangs = value(QStringLiteral("UiLanguages")).toString();
+    s.build = value(QStringLiteral("Build")).toInt();
     s.desktopShortcut = value(QStringLiteral("DesktopShortcut")).toInt() == 1;
     // Automatisch nach neuen Versionen suchen: Wahl der letzten Installation (fehlt bis 0.95: noch nie gefragt)
     if (const QString update = value(QStringLiteral("UpdateCheck")).toString().trimmed(); !update.isEmpty())
@@ -261,8 +275,9 @@ InstalledState detect(const Manifest& manifest)
     }
     if (s.installed || !s.legacyBundleKey.isEmpty()) {
         const int cmp = compareVersions(s.version, manifest.version);
-        // Gleich nur mit demselben MSI (ProductCode); ein neu gebautes Setup derselben Version aktualisiert
-        s.sameVersion = s.installed && cmp == 0
+        // Gleich nur mit demselben MSI (ProductCode) und derselben Baunummer; ein neu gebautes Setup derselben Version
+        // aktualisiert (MajorUpgrade, die eigenen Dateien haben eine höhere Dateiversion)
+        s.sameVersion = s.installed && cmp == 0 && sameBuild(s.build, manifest.build)
                         && (manifest.productCode.isEmpty() || manifest.productCode.compare(s.productCode, Qt::CaseInsensitive) == 0);
         s.newerInstalled = cmp > 0;
     }

@@ -17,11 +17,13 @@ enum class Action { Install, Upgrade, Modify, Repair, Uninstall };
 struct InstalledState {
     bool installed = false;      // ein TANGENTA-MSI mit unserem UpgradeCode
     QString version;
+    int build = 0;               // HKLM\Software\TANGENTA Build (4. Feld der Dateiversion), 0 = unbekannt (bis 0.96)
     QString productCode;
     QString folder;              // HKLM\Software\TANGENTA InstallFolder
     QString fonts;               // FontSelection (FONTS der letzten Installation), leer = unbekannt
     QString templateLangs;       // TemplateLanguages
     QString templateCats;        // TemplateCategories
+    QString uiLangs;             // UiLanguages (Sprachen des Programms), leer = alle
     QStringList models;          // Modelldateien in <Zielordner>\models
     bool desktopShortcut = false;
     bool associate = true;
@@ -31,6 +33,7 @@ struct InstalledState {
     QString legacyQuietUninstall;
     bool sameVersion = false;
     bool newerInstalled = false;
+    bool directMlPresent = false; // DirectML.dll liegt im Zielordner: beim Aktualisieren und Ändern behalten
     bool setupKept = true;       // Setup-Kopie im Zwischenspeicher (KeepSetup im «Apps»-Eintrag; fehlt er: ja)
 };
 
@@ -64,12 +67,18 @@ public:
     // eine Grafikkarte da ist und das Setup online ist. Das Setup lädt selbst (Fortschritt, Protokoll) und gibt dem MSI
     // DIRECTML=0; still DIRECTML=0|1. Liegt sie schon da, lädt das Setup nichts (SetupWorker prüft nach dem MSI: eine
     // ältere Fassung mit eingebauter DLL entfernt sie beim Aktualisieren). Gehört zur typischen Auswahl.
+    // Offline (ROKA 18.12.2026): DirectML.dll steckt im Setup und wird mit Grafikkarte ebenso installiert. Eine vorhandene
+    // DirectML.dll bleibt beim Aktualisieren und Ändern, ausser der Haken wird abgewählt (auch ohne erkannte Grafikkarte).
     bool directMl = false;
-    bool directMlAvailable() const; // Grafikkarte da und nicht offline
+    bool directMlAvailable() const; // Grafikkarte da und online oder im Offline-Setup enthalten
+    bool directMlOffered() const;   // Haken sichtbar: verfügbar oder schon installiert
     QSet<QString> models;        // gewählte Modelldateien (ohne die immer installierten)
     QSet<QString> fonts;         // gewählte Familien
     QSet<QString> templateLangs; // de, en, fr, it
     QSet<QString> templateCats;  // Kategorie-Schlüssel
+    // Sprachen des Programms (lang/<code>.rcc, ROKA 18.12.2026) ohne Deutsch, das immer dabei ist: en, fr, it, es, pt, zh.
+    // Unabhängig von den Sprachen der Vorlagen (Biel: Programm französisch, Vorlagen deutsch und französisch).
+    QSet<QString> uiLangs;
     QMap<QString, QString> extraProperties; // weitere PROPERTY=Wert von der Befehlszeile, unverändert ans MSI
     // Setup-Dateien für spätere Änderungen behalten (ROKA 15.12.2026, Vorgabe ja; still KEEPSETUP=0). Ohne Kopie fragt
     // «Ändern» in «Apps» nach dem Setup derselben Version oder lädt es (SETUPURL) und prüft den SHA-256.
@@ -77,7 +86,8 @@ public:
     qint64 setupBytes = 0;       // Grösse der Kopie (Paketdatei), für die Anzeige und den Platzbedarf
     QString setupUrl;            // SETUPURL=…: Herkunft des Setups für «Ändern» ohne Kopie; leer = Release auf GitHub
 
-    // Typische Installation: alle Modelle, alle Schriften, Vorlagen in der Sprache von Windows (sonst en, dann de)
+    // Typische Installation: alle Modelle, alle Schriften, alle Sprachen des Programms, Vorlagen in der Sprache von
+    // Windows (sonst en, dann de)
     void applyTypical();
     // «Zurücksetzen»: neu wie typisch, beim Ändern wie installiert
     void reset();
@@ -90,10 +100,12 @@ public:
     QString fontsSpec() const;        // FONTS=… (All, None, Gruppen + Familien)
     QString templateLangSpec() const; // TEMPLATELANG=… (All, None, de,fr)
     QString templateCatSpec() const;  // TEMPLATECATS=… (All, None, Kategorien)
+    QString uiLangSpec() const;       // UILANG=… (All, de = nur Deutsch, Liste en,fr)
     QStringList selectedModelFiles() const;  // zu ladende bzw. abzulegende Modelle
     QStringList removedModelFiles() const;   // beim Ändern abgewählt
 
-    qint64 programBytes() const;
+    qint64 programBytes() const;      // mit den gewählten Sprachen des Programms
+    qint64 uiLangBytes() const;
     qint64 fontBytes() const;
     qint64 templateBytes() const;
     qint64 templateBytes(const QString& lang, const QString& category) const;
@@ -109,6 +121,12 @@ public:
     QString msiCommandLine() const;
     static QString quoteProperty(const QString& value);
 
+    // Wartung aus der Befehlszeile: «uninstall» (--uninstall, /uninstall, /x), «repair», «modify» oder leer
+    static QString maintenanceSwitch(const QStringList& args);
+    // Diese Wahl übernehmen (still, /passive und Fenster gleich; VM-Test 18.12.2026: «--uninstall /passive» reparierte):
+    // Entfernen, wenn installiert; Reparieren nur bei derselben Version; sonst bleibt die Aktion aus setInstalled.
+    // false: --uninstall, aber nichts installiert (nichts zu tun)
+    bool applyMaintenance(const QString& preselect);
     // Stille Installation: Schalter und PROPERTY=Wert (wie beim alten Setup.exe und beim MSI). false bei Fehlern.
     bool applyCommandLine(const QStringList& args, QStringList* errors = nullptr);
     // Typische Vorlagensprache: erste passende aus uiLanguages, sonst en, sonst de, sonst die erste vorhandene

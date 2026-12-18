@@ -7,6 +7,10 @@
 #                                                     selbst in C:\Windows\Fonts (ROKA 14.12.2026);
 #                                                     TEMPLATELANG=de|en|fr|it|de,fr|All|None = Sprachen der Vorlagen,
 #                                                     leer = bisherige Auswahl, sonst Anzeigesprache von Windows;
+#                                                     UILANG=All|None|en,fr,… = Sprachen des Programms (lang\<code>.rcc
+#                                                     für en, fr, it, es, pt, zh, je eine Komponente; lang\de.rcc und
+#                                                     lang\help-images.rcc immer, None = nur Deutsch); Vorgabe All, leer
+#                                                     beim Aktualisieren und Ändern = bisherige Auswahl (ROKA 18.12.2026);
 #                                                     TEMPLATECATS=All|Flyers,Cards,… = Kategorien; ASSOCIATE=0|1 Dateitypen;
 #                                                     UPDATECHECK=1|0 (automatisch nach neuen Versionen suchen, Vorgabe 1),
 #                                                     DIRECTML=1|0 (DirectML.dll von nuget.org laden, Vorgabe 1),
@@ -16,7 +20,8 @@
 #   build\packages\TANGENTA-<version>-x64-setup.exe  (eigenes Setup, ROKA 14.12.2026: Qt-Oberfläche tangenta-setup.exe
 #                                                     in einem selbstentpackenden Stub mit dem MSI; lädt die KI-Modelle
 #                                                     beim Installieren, SHA-256 geprüft)
-#   build\packages\TANGENTA-<version>-x64-setup-offline.exe  (dasselbe mit eingebauten Modellen, ohne Internet)
+#   build\packages\TANGENTA-<version>-x64-setup-offline.exe  (dasselbe mit eingebauten Modellen und DirectML.dll samt
+#                                                     Lizenz, ohne Internet; ROKA 18.12.2026)
 #   mit -LegacyBundles zusätzlich die bisherigen Burn-Setups …-x64-burn-setup.exe und …-x64-burn-setup-offline.exe
 #
 #   powershell -ExecutionPolicy Bypass -File tools\package-windows.ps1 [-SkipBuild] [-SkipTests] [-CpuOnlyAi]
@@ -34,11 +39,12 @@
 #   -QtRoot <ordner>        Ordner von aqtinstall (Vorgabe Variable VEK_QT_ROOT, sonst %USERPROFILE%\Qt)
 #
 # Setup.exe (packaging\windows\setup-stub.cpp, src\setup): Lizenz, Typisch/Angepasst mit den Registern Modelle, Fonts,
-#   Vorlagen, Zielordner, Installation mit Bilderschau; ist TANGENTA installiert: Aktualisieren, Ändern, Reparieren,
+#   Sprachen und Vorlagen (Sprachen des Programms und der Vorlagen getrennt), Zielordner, Installation mit Bilderschau; ist TANGENTA installiert: Aktualisieren, Ändern, Reparieren,
 #   Entfernen. Schalter: /quiet, /passive, /lang <LCID>, --uninstall, --repair, --modify, InstallFolder=<ordner>,
 #   DesktopShortcut=1, InstallDrawingModels=0, InstallMattingModel=0, Install<Gruppe>Models=0, MODELS=…, FONTS=…,
-#   TemplateLang=…, TEMPLATECATS=…, ASSOCIATE=0, PERSPECTIVE=Simple|Advanced|Illustrator|InDesign, ASKPERSPECTIVE=0|1,
-#   UPDATECHECK=0|1 (ans MSI), DIRECTML=0|1 (das Setup lädt DirectML.dll selbst und gibt dem MSI DIRECTML=0),
+#   TemplateLang=…, UiLang=… (UILANG ans MSI), TEMPLATECATS=…, ASSOCIATE=0, PERSPECTIVE=Simple|Advanced|Illustrator|InDesign, ASKPERSPECTIVE=0|1,
+#   UPDATECHECK=0|1 (ans MSI), DIRECTML=0|1 (das Setup lädt DirectML.dll selbst bzw. legt sie offline aus dem Paket ab und
+#   gibt dem MSI DIRECTML=0; eine vorhandene bleibt beim Aktualisieren, ausser DIRECTML=0),
 #   KEEPSETUP=0 (keine Setup-Kopie für «Ändern» behalten), SETUPURL=… (Herkunft des Setups für «Ändern» ohne Kopie) und
 #   jede weitere
 #   EIGENSCHAFT=Wert (unverändert ans MSI). Die Burn-Setups (-LegacyBundles) nehmen Perspective=…, AskPerspective=….
@@ -146,7 +152,8 @@ foreach ($gfx in 'LICENSE-FluentEmoji.txt', 'LICENSE-OpenMoji.txt', 'LICENSE-Sim
 # Mockup-Fotos (eigene, KI-erzeugt, rund 17 MB; build-windows.ps1 legt sie nach mockups\mockups.tgm, das MSI nimmt den Ordner mit)
 if (-not (Test-Path (Join-Path $dist 'mockups\mockups.tgm'))) { Write-Warning 'Mockup-Fotos fehlen (resources\mockups\mockups.tgm): Paket ohne Mockups' }
 # Sprachpakete und Daten für «Einfach» (lang\*.rcc, data\*.rcc; build-windows.ps1 aus dem Bauordner): das MSI nimmt die
-# Ordner mit, je Sprache eine Datei (später als Komponente wählbar)
+# Ordner mit, je Sprache eine Datei. lang\<code>.rcc ausser de ist je eine Komponente mit Bedingung UILANG (unten,
+# Emit-Directory); lang\de.rcc (Quellsprache, Rückfall der Hilfe) und lang\help-images.rcc immer
 # Elemente, Layouts und Paletten je Abschnitt (data\elements-<abschnitt>.rcc), Trennmuster, Schriftlisten, Exportvorlagen
 $elementPacks = 'shapes', 'lines', 'strokes', 'stickers', 'frames', 'backgrounds', 'more', 'textdesigns', 'layouts', 'palettes' | ForEach-Object { "data\elements-$_.rcc" }
 foreach ($pack in @('lang\de.rcc', 'lang\help-images.rcc', 'data\elements.rcc', 'data\styles.rcc', 'data\rt.rcc', 'data\hyphenation.rcc',
@@ -168,10 +175,16 @@ $ui = Join-Path $setupWork 'ui'
 New-Item -ItemType Directory -Force $runtime, $ui | Out-Null
 $runtime = (Get-Item -LiteralPath $runtime).FullName
 $ui = (Get-Item -LiteralPath $ui).FullName
-# Versionsnummern für die Dateieigenschaften von Stub, Hilfsprogramm und tangenta-msi.dll (setup-versioninfo.rc)
-$verParts = @($version -split '\.') + @('0', '0')
-[IO.File]::WriteAllText((Join-Path $setupWork 'tangenta-version-rc.h'),
-    "#define VEK_RC_MAJOR $($verParts[0])`n#define VEK_RC_MINOR $($verParts[1])`n#define VEK_RC_PATCH $($verParts[2])`n#define VEK_RC_VERSION `"$version`"`n")
+# Versionsnummern für die Dateieigenschaften von Stub, Hilfsprogramm und tangenta-msi.dll (setup-versioninfo.rc): die
+# Kopfdatei aus dem Bauordner, mit derselben Baunummer im 4. Feld wie tangenta.exe (VEK_RC_BUILD, CMakeLists.txt; ohne
+# sie ersetzt Windows Installer beim Aktualisieren auf einen neuen Bau derselben Version die eigenen Dateien nicht)
+$versionHeader = Join-Path $build 'generated\tangenta-version-rc.h'
+if (-not (Test-Path $versionHeader) -or (Get-Content $versionHeader -Raw) -notmatch '#define VEK_RC_BUILD (\d+)') {
+    throw "Baunummer VEK_RC_BUILD fehlt in $versionHeader (CMake-Konfiguration)"
+}
+$buildNumber = [int]$Matches[1]
+Copy-Item $versionHeader (Join-Path $setupWork 'tangenta-version-rc.h') -Force
+Write-Host "Baunummer $buildNumber (Dateiversion $version.$buildNumber)"
 # tangenta-msi.dll mit den Custom Actions (MinGW, statisch: läuft ohne MinGW-DLLs aus dem MSI):
 # DetectTemplateLanguage (template-language.cpp), NormalizeSelection, SkipPresentFonts, PrepareLegacyFonts,
 # RemoveLegacyFonts, RemoveDownloadedModels, DownloadDirectML (msi-actions.cpp; DirectML von nuget.org mit
@@ -294,11 +307,24 @@ function Next-Disk([int64]$bytes) {
 # Fremdformate, die TANGENTA öffnet (MainWindow::vectorImportSuffixes): erscheinen unter «Öffnen mit»
 $openWith = @('cdr', 'cmx', 'svg', 'ai', 'eps', 'ps', 'dxf', 'pdf')
 $sb = New-Object Text.StringBuilder
+# Wählbare Sprachpakete des Programms (Code, Grösse) fürs Setup-Manifest
+$uiLangPacks = New-Object System.Collections.ArrayList
 function Emit-Directory([string]$dir, [string]$indent) {
     foreach ($file in Get-ChildItem -LiteralPath $dir -File | Sort-Object Name) {
         $rel = $file.FullName.Substring($dist.Length + 1)
         $fileId = if ($rel -eq 'tangenta.exe') { 'MainExe' } else { Id 'f' $rel }
-        [void]$sb.AppendLine("$indent<Component Id=`"$(Id 'c' $rel)`" Bitness=`"always64`" DiskId=`"$(Next-Disk $file.Length)`">")
+        # Sprachpaket lang\<code>.rcc (ausser de): nur mit UILANG=All oder dem Code in der Liste (NormalizeSelection setzt
+        # UILANGALL/UILANGLIST); transitiv, damit «Ändern» Sprachen hinzufügt oder entfernt
+        $langCondition = ''
+        if ($rel -match '^lang\\([a-z]{2})\.rcc$') {
+            $code = $Matches[1]
+            if ($code -ne 'de') {
+                [void]$uiLangPacks.Add([ordered]@{ code = $code; bytes = [int64]$file.Length })
+                $cond = Esc "UILANGALL OR UILANGLIST ~>< `",$code,`""
+                $langCondition = " Condition=`"$cond`" Transitive=`"yes`""
+            }
+        }
+        [void]$sb.AppendLine("$indent<Component Id=`"$(Id 'c' $rel)`"$langCondition Bitness=`"always64`" DiskId=`"$(Next-Disk $file.Length)`">")
         [void]$sb.AppendLine("$indent  <File Id=`"$fileId`" Source=`"$(Esc $file.FullName)`" KeyPath=`"yes`">")
         if ($rel -eq 'tangenta.exe') {
             # Startmenü: eigene Komponente StartMenuShortcut (nicht angekündigt, siehe unten)
@@ -427,6 +453,9 @@ Emit-Directory $dist '        '
 $icon = Join-Path $source 'resources\brand\tangenta.ico'
 $programMedia = 1..$script:disk
 $programBytes = (Get-ChildItem -LiteralPath $dist -Recurse -File | Where-Object { $_.FullName -notlike "$modelDir\*" } | Measure-Object Length -Sum).Sum
+# Die wählbaren Sprachpakete zählt das Setup je nach Auswahl dazu (Manifest uiLanguages)
+foreach ($langPack in $uiLangPacks) { $programBytes -= $langPack.bytes }
+if ($uiLangPacks.Count -eq 0) { throw 'Keine Sprachpakete lang\<code>.rcc im Programmordner (build-windows.ps1)' }
 
 $categoryKeys = @{ san = 'sans'; ser = 'serif'; dis = 'display'; hand = 'script'; tech = 'mono'; dek = 'decorative'; hist = 'historic' }
 $fontXml = New-Object Text.StringBuilder
@@ -603,6 +632,12 @@ $product = @"
       <RegistrySearch Id="FindFontSelection" Root="HKLM" Key="Software\TANGENTA" Name="FontSelection" Type="raw" Bitness="always64" />
     </Property>
     <Property Id="TEMPLATECATS" Secure="yes" />
+    <!-- Sprachen des Programms (ROKA 18.12.2026): UILANG=All|None|en,fr,… (lang\<code>.rcc; Deutsch immer), Vorgabe All;
+         leer = Auswahl der installierten Version (UiLanguages), NormalizeSelection setzt UILANGLIST/UILANGALL -->
+    <Property Id="UILANG" Secure="yes" />
+    <Property Id="PREVIOUSUILANG" Secure="yes">
+      <RegistrySearch Id="FindUiLanguages" Root="HKLM" Key="Software\TANGENTA" Name="UiLanguages" Type="raw" Bitness="always64" />
+    </Property>
     <Property Id="PREVIOUSTEMPLATECATS" Secure="yes">
       <RegistrySearch Id="FindTemplateCategories" Root="HKLM" Key="Software\TANGENTA" Name="TemplateCategories" Type="raw" Bitness="always64" />
     </Property>
@@ -690,6 +725,9 @@ $($fontXml.ToString())    </StandardDirectory>
             <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="TemplateLanguages" Type="string" Value="[TEMPLATELANG]" />
             <!-- Auswahl für das nächste Setup (Aktualisieren, Ändern, Reparieren) -->
             <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="TemplateCategories" Type="string" Value="[TEMPLATECATSELECTION]" />
+            <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="UiLanguages" Type="string" Value="[UILANGSELECTION]" />
+            <!-- Baunummer (4. Feld der Dateiversion): ein neuer Bau derselben Version ist im Setup «Aktualisieren» -->
+            <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="Build" Type="integer" Value="$buildNumber" />
             <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="FontSelection" Type="string" Value="[FONTSELECTION]" />
             <RegistryValue Root="HKLM" Key="Software\TANGENTA" Name="UpdateCheck" Type="string" Value="[UPDATECHECK]" />
           </Component>
@@ -911,13 +949,29 @@ function New-Manifest([string]$variant) {
         product = 'TANGENTA'; version = $version; upgradeCode = "{$upgradeMsi}"; manufacturer = $manufacturer
         productCode = (Get-ProductCode $msi) # gleiche Version, anderer Bau: Aktualisieren statt Ändern
         variant = $variant; msi = 'TANGENTA.msi'; programBytes = [int64]$programBytes
+        build = $buildNumber # Baunummer: anderer Bau derselben Version = Aktualisieren
+        directMl = ($variant -eq 'offline') # DirectML.dll und Lizenz im Paket (directml/…)
         # Für «Ändern» ohne Setup-Kopie: so heisst das Setup im Release, dort lädt es das Hilfsprogramm
         setupFile = $(if ($variant -eq 'offline') { "TANGENTA-$version-x64-setup-offline.exe" } else { "TANGENTA-$version-x64-setup.exe" })
         setupUrl = "$releaseBase/$(if ($variant -eq 'offline') { "TANGENTA-$version-x64-setup-offline.exe" } else { "TANGENTA-$version-x64-setup.exe" })"
         models = @($allModels | ForEach-Object { [ordered]@{ id = $_.id; file = $_.file; name = $_.name; url = $_.url; sha256 = $_.sha256
                                                              license = $_.license; group = $_.group; bytes = $_.bytes; always = $_.always } })
         fonts = $families; templates = $tpl; slides = @($assets.slides)
+        # Sprachen des Programms, im Setup wählbar (UILANG); Deutsch immer dabei
+        uiLanguages = @($uiLangPacks | ForEach-Object { [ordered]@{ code = $_.code; bytes = $_.bytes } })
     }
+}
+# DirectML.dll 1.15.4 und ihre Lizenz im Offline-Setup (ROKA 18.12.2026; signiert wird über SSL.com): aus dem festen
+# NuGet-Eintrag «directml» in packaging\third-party-downloads.json (Paket mit sha256 geprüft), DLL und Lizenz zusätzlich
+# mit dllSha256/licenseSha256. Das Setup legt sie mit Grafikkarte neben das Programm (SetupWorker::placeDirectMl), die
+# Lizenz als DirectML-LICENSE.txt daneben; das Online-Setup lädt sie weiter von nuget.org. Nicht im MSI.
+$dmlEntry = Get-ThirdPartyEntry 'directml'
+$dmlDir = Get-ThirdParty 'directml'
+$dmlDll = Join-Path $dmlDir ($dmlEntry.dllEntry -replace '/', '\')
+$dmlLicense = Join-Path $dmlDir ($dmlEntry.licenseEntry -replace '/', '\')
+foreach ($pair in @(@($dmlDll, $dmlEntry.dllSha256), @($dmlLicense, $dmlEntry.licenseSha256))) {
+    if (-not (Test-Path -LiteralPath $pair[0])) { throw "DirectML fehlt: $($pair[0])" }
+    if ((Get-FileHash -LiteralPath $pair[0] -Algorithm SHA256).Hash -ne $pair[1].ToUpperInvariant()) { throw "Prüfsumme falsch: $($pair[0])" }
 }
 function Build-Setup([string]$variant, [string]$fileName) {
     $manifest = New-Manifest $variant
@@ -937,6 +991,8 @@ function Build-Setup([string]$variant, [string]$fileName) {
     [void]$lines.AppendLine("all`t1`ttangenta-setup-helper.exe`t$setupHelper")
     if ($variant -eq 'offline') {
         foreach ($m in $downloadModels) { [void]$lines.AppendLine("all`t0`tmodels/$($m.file)`t$(Join-Path $modelCache $m.file)") }
+        [void]$lines.AppendLine("all`t1`tdirectml/DirectML.dll`t$dmlDll")
+        [void]$lines.AppendLine("all`t1`tdirectml/$($dmlEntry.licenseFile)`t$dmlLicense")
     }
     $list = Join-Path $setupWork "$variant.txt"
     [IO.File]::WriteAllText($list, $lines.ToString(), $utf8)
@@ -1034,6 +1090,8 @@ $($variables.ToString())    <!-- Schriften installiert das MSI selbst (Vorgabe A
     <Variable Name="FONTS" Type="string" Value="" bal:Overridable="yes" Persisted="yes" />
     <!-- Sprachen der Vorlagen wie TEMPLATELANG beim MSI (de, en, fr, it, de,fr, All, None); leer = automatisch -->
     <Variable Name="TemplateLang" bal:Overridable="yes" Persisted="yes" />
+    <!-- Sprachen des Programms wie UILANG beim MSI (All, None, en,fr, …); leer = bisherige Auswahl bzw. alle -->
+    <Variable Name="UiLang" bal:Overridable="yes" Persisted="yes" />
     <!-- Perspektive für alle Benutzer wie PERSPECTIVE / ASKPERSPECTIVE beim MSI; leer = nichts vorgeben -->
     <Variable Name="Perspective" bal:Overridable="yes" Persisted="yes" />
     <Variable Name="AskPerspective" bal:Overridable="yes" Persisted="yes" />
@@ -1050,6 +1108,7 @@ $($searches.ToString())    <Chain>
         <MsiProperty Name="DESKTOPSHORTCUT" Value="[DesktopShortcut]" />
         <MsiProperty Name="FONTS" Value="[FONTS]" Condition="FONTS" />
         <MsiProperty Name="TEMPLATELANG" Value="[TemplateLang]" Condition="TemplateLang" />
+        <MsiProperty Name="UILANG" Value="[UiLang]" Condition="UiLang" />
         <MsiProperty Name="PERSPECTIVE" Value="[Perspective]" Condition="Perspective" />
         <MsiProperty Name="ASKPERSPECTIVE" Value="[AskPerspective]" Condition="AskPerspective = &quot;0&quot; OR AskPerspective = &quot;1&quot;" />
         <MsiProperty Name="UPDATECHECK" Value="[UpdateCheck]" Condition="UpdateCheck = &quot;0&quot; OR UpdateCheck = &quot;1&quot;" />

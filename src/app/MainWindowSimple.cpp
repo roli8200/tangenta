@@ -93,7 +93,7 @@ void MainWindow::setupSimpleBars()
     connect(m_simpleTopBar, &SimpleTopBar::searchRequested, this, [this] { showCommandSearch(); });
     m_perspectives->registerWidget(m_simpleTopBar, Perspective::Simple);
 
-    // Seitenstreifen unten
+    // Seitenstreifen rechts oder unten (Ansicht › Seiten rechts / Seiten unten)
     m_simplePageStrip = new SimplePageStrip(m_editor, *m_canvas, this);
     m_simplePageDock = SimplePageStrip::createDock(this, m_simplePageStrip);
     m_perspectives->registerWidget(m_simplePageDock, Perspective::Simple);
@@ -116,6 +116,8 @@ void MainWindow::setupSimpleBars()
         m_canvas->setBeginnerHandles(simple); // Drehgriff, Text ohne Strecken (PickTool)
         if (m_pageNavigator)
             m_pageNavigator->setVisible(!simple); // in «Einfach» zeigt der Seitenstreifen die Seiten
+        // Gespeicherte Lagen (auch älterer Versionen) haben den Streifen dort, wo er damals war: die gewählte Lage gilt
+        m_simplePageStrip->applyPlacement();
         if (!simple && m_startOverlay)
             showStartPage(false);
     });
@@ -268,6 +270,8 @@ void MainWindow::showStartPage(bool show)
         m_stateBeforeDocumentless.clear();
         if (m_perspectives)
             m_perspectives->refreshWidgets();
+        if (m_simplePageStrip)
+            m_simplePageStrip->applyPlacement(); // die gewählte Lage des Seitenstreifens gilt
         for (const QPointer<QAction>& a : std::as_const(m_lockedActions))
             if (a)
                 a->setEnabled(true);

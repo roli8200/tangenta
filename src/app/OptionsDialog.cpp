@@ -523,7 +523,7 @@ void OptionsDialog::buildWorkspace()
         auto* combo = new QComboBox(m_pageWidget);
         combo->setObjectName(QStringLiteral("language"));
         combo->addItem(tr("Wie das System"), QString());
-        for (const Language& language : languages())
+        for (const Language& language : installedLanguages()) // nur installierte Sprachpakete
             combo->addItem(language.name, language.code);
         combo->setCurrentIndex(std::max(0, combo->findData(languageSetting())));
         r->addWidget(combo);

@@ -36,7 +36,7 @@ Das Setup verknüpft `.vek`-Zeichnungen und `.vte`-Vorlagen mit TANGENTA. Der Ex
 
 1. **Lizenz:** TANGENTA ist freie Software unter der GNU General Public License, Version 3. Sie dürfen das Programm für jeden Zweck nutzen, weitergeben und verändern. Setzen Sie den Haken **Ich habe die Lizenzbedingungen gelesen** und klicken Sie **Weiter**. Annehmen müssen Sie nichts: Die GPL regelt nur, unter welchen Bedingungen Sie TANGENTA weitergeben und verändern.
 2. **Wie möchten Sie TANGENTA installieren?** Wählen Sie **Typische Installation** (empfohlen) oder **Angepasste Installation …**. Darunter steht, wie viel Platz Programm, KI-Modelle, Schriften und Vorlagen brauchen und wie viel auf dem Laufwerk frei ist.
-3. **Angepasste Installation** (nur wenn gewählt): die Register **Modelle**, **Fonts** und **Vorlagen**, siehe unten.
+3. **Angepasste Installation** (nur wenn gewählt): die Register **Modelle**, **Fonts** und **Sprachen und Vorlagen**, siehe unten.
 4. **Zielordner und Optionen:** **Installieren in:** (Vorgabe `C:\Program Files\TANGENTA`, **Durchsuchen …** wählt einen anderen Ordner), **Verknüpfung auf dem Desktop**, **Zeichnungen (.vek) und Vorlagen (.vte) mit TANGENTA öffnen**, **Setup-Dateien für spätere Änderungen behalten** (mit der Grösse in MB, siehe unten) und **Automatisch nach neuen Versionen suchen** (Vorgabe ein, siehe [Neue Versionen](#setup-updatecheck)).
 5. **Installation:** Eine Bilderreihe zeigt, was TANGENTA kann; mit den Punkten darunter blättern Sie selbst. Darunter stehen die Datei, die gerade installiert wird («Wird installiert: …», «Schrift wird installiert: …», «Wird geladen: …»), und ein Balken mit Prozent. **Abbrechen** macht alle Änderungen rückgängig.
 6. **Fertig:** **TANGENTA starten** startet das Programm mit Ihren normalen Rechten, **Video-Anleitungen ansehen** öffnet die Tutorials.
@@ -59,7 +59,7 @@ Jedes Register hat unten die Knöpfe **Alle**, **Keine** und **Empfohlen**. Unte
 |---|---|---|
 | **Modelle** | jedes KI-Modell mit **Modell**, **Wofür**, **Lizenz** und **Grösse**. Die Modelle laufen auf Ihrem Computer, ohne Daten zu senden. Der Stiltransfer ist «immer dabei». Mit Grafikkarte steht darunter **Grafikkarte nutzen: DirectML von Microsoft laden** (siehe [DirectML](#setup-directml)). | alle Modelle |
 | **Fonts** | die Schriftfamilien nach Gruppen (Serifenlose Schriften, Serifenschriften, Titel- und Plakatschriften, Handschriften und Pinsel, Technisch und Schreibmaschine, Dekorative Schriften, Historische Schriften). Jeder Name steht in seiner eigenen Schrift; die Kurzinfo nennt Lizenz und Schnitte. **Suchen …** findet eine Familie. | rund 30 beliebte Familien aus allen Gruppen |
-| **Vorlagen** | oben die **Sprachen** (Deutsch, English, Français, Italiano), darunter die **Kategorien** mit Anzahl und Grösse | die Sprache von Windows, alle Kategorien |
+| **Sprachen und Vorlagen** | oben die **Sprachen des Programms** (Deutsch ist immer dabei, dazu English, Français, Italiano, Español, Português, 简体中文; zusammen rund 6 MB), darunter getrennt davon die **Sprachen der Vorlagen** (Deutsch, English, Français, Italiano) und die **Kategorien** mit Anzahl und Grösse. Beide Sprachauswahlen sind unabhängig, zum Beispiel das Programm auf Französisch mit deutschen und französischen Vorlagen. | alle Sprachen des Programms; Vorlagen in der Sprache von Windows, alle Kategorien |
 
 Gewählte Schriften installiert das Setup in Windows; sie stehen allen Programmen zur Verfügung. Nicht gewählte Schriften werden nicht installiert, auch nicht im Programmordner. Öffnen Sie eine Vorlage, die eine solche Schrift verwendet, zeigt TANGENTA dafür eine ähnliche Schrift. Schriften, die schon aus einer anderen Quelle auf dem Rechner sind, lässt das Setup unangetastet. Beim Entfernen von TANGENTA verschwinden genau die Schriften wieder, die das Setup installiert hat.
 
@@ -105,6 +105,7 @@ Ohne DirectML rechnen die Modelle mit **WebGPU** auf der Grafikkarte oder auf de
 | ohne Zeichen- und Freistellmodelle | `TANGENTA-0.96-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
 | nur die empfohlenen Schriften | `TANGENTA-0.96-x64-setup.exe /quiet FONTS=Recommended` |
 | Vorlagen in allen Sprachen | `TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All` |
+| Programm nur auf Deutsch und Französisch, Vorlagen deutsch und französisch | `TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr` |
 | für eine Schule: «Einfach», ohne Frage | `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
 | Setup entfernen | `TANGENTA-0.96-x64-setup.exe /uninstall /quiet` |
 | MSI, ohne Fragen | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
@@ -112,6 +113,7 @@ Ohne DirectML rechnen die Modelle mit **WebGPU** auf der Grafikkarte oder auf de
 | MSI ohne KI-Modelle | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
 | MSI ohne Suche nach neuen Versionen und ohne DirectML | `msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
 | MSI mit französischen und italienischen Vorlagen | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI mit dem Programm nur auf Deutsch und Englisch | `msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en` |
 | MSI mit Protokolldatei | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
 | MSI entfernen | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
 
@@ -125,6 +127,7 @@ Weitere Schalter des Setups: `/lang 1033` wählt die Sprache des Setups (1031 De
 | `FONTS` | `All`, `None`, `Recommended` (rund 30 beliebte Familien), Gruppen `Sans`, `Serif`, `Display`, `Script`, `Mono`, `Decorative`, `Historic`, Namen von Familien (`Open Sans,Lora`, auch gemischt mit Gruppen, getrennt durch `,` oder `;`) oder `@C:\Pfad\schriften.txt` (ein Eintrag je Zeile) | leer bzw. `Default`: bei einer Aktualisierung die bisherige Auswahl, sonst alle |
 | `MODELS` | `All`, `None` oder Gruppen: `Drawing` (Zeichnen, Skizze und Tiefe), `Matting` (Bild freistellen), `Upscale` (Auflösung mit KI erhöhen), auch kombiniert wie `Drawing,Matting`. Der Stiltransfer ist immer dabei. Beim Setup gehen auch `InstallDrawingModels=0`, `InstallMattingModel=0` und `InstallUpscaleModels=0`. | `All` |
 | `TEMPLATELANG` | `de`, `en`, `fr`, `it`, eine Liste wie `de,fr`, `All` oder `None` | leer: bei einer Aktualisierung die Sprachen der installierten Version, sonst die Anzeigesprache von Windows (`de`, `fr`, `it`, jede andere Sprache `en`) |
+| `UILANG` | Sprachen des Programms: `en`, `fr`, `it`, `es`, `pt`, `zh`, eine Liste wie `fr,it`, `All` oder `None` (nur Deutsch). Deutsch ist immer dabei: Ausgangssprache und Rückfall der Hilfe. Unabhängig von `TEMPLATELANG`. Fehlt die eingestellte Sprache eines Benutzers, startet TANGENTA in der Sprache von Windows, sonst Englisch, sonst Deutsch; das Menü **Sprache** zeigt nur die installierten Sprachen. | leer: bei einer Aktualisierung und bei **Ändern** die bisherige Auswahl, sonst `All` |
 | `TEMPLATECATS` | Kategorien mit ihren englischen Ordnernamen, zum Beispiel `Flyers,Business-Cards,Calendars`; dazu gehören Brochures, Cards, Clubs, Household, Invitations, Labels, Menus, Office, Posters, School, Social-Media und Vouchers-and-Certificates | leer bzw. `All`: alle (bei einer Aktualisierung die bisherigen) |
 | `PERSPECTIVE` | `Simple`, `Advanced`, `Illustrator` oder `InDesign`: Perspektive, mit der TANGENTA für jeden Benutzer startet, der noch keine verwendet hat (siehe [Zwei Arbeitsweisen](21-einfach.md#simple-perspectives) und [Für Umsteiger](21-einfach.md#perspective-adobe)) | leer: keine Vorgabe |
 | `ASKPERSPECTIVE` | `0` oder `1`: Vorgabe für «Beim Anlegen und Öffnen nach der Perspektive fragen» | leer: fragen |
@@ -133,7 +136,7 @@ Weitere Schalter des Setups: `/lang 1033` wählt die Sprache des Setups (1031 De
 | `KEEPSETUP` | nur Setup: `0` bewahrt keine Kopie des Setups auf; **Ändern** fragt dann nach dem Setup oder lädt es herunter | `1` |
 | `SETUPURL` | nur Setup: Webadresse (`https://…`), von der **Ändern** ohne aufbewahrte Kopie das Setup lädt, zum Beispiel ein eigener Server im Firmennetz | die Veröffentlichung dieser Version auf GitHub |
 
-Die gewählten Werte stehen in `HKLM\Software\TANGENTA` (zum Beispiel `TemplateLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`, `UpdateCheck`). Das Protokoll des Setups liegt in `C:\Windows\Logs\TANGENTA`.
+Die gewählten Werte stehen in `HKLM\Software\TANGENTA` (zum Beispiel `TemplateLanguages`, `UiLanguages`, `TemplateCategories`, `DefaultPerspective`, `AskPerspective`, `UpdateCheck`). Das Protokoll des Setups liegt in `C:\Windows\Logs\TANGENTA`.
 
 > **Achtung:** Läuft die Installation unter dem Systemkonto (Intune, Gruppenrichtlinie), gilt dessen Sprache, meist die Sprache, in der Windows installiert wurde. Geben Sie `TEMPLATELANG` dort ausdrücklich an. Eine Aktualisierung von 0.94 (Vorlagen noch ohne Sprachordner) ersetzt die alten mitgelieferten Vorlagen; von der IT dazugelegte Dateien bleiben.
 

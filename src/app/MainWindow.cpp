@@ -90,6 +90,7 @@
 #include "PerspectiveDialog.h"
 #include "SimpleHints.h"
 #include "SimpleImageTools.h"
+#include "SimplePageStrip.h"
 #include "SimpleSidebar.h"
 #include "PickTool.h"
 #include "PlacePageDialog.h"
@@ -1471,7 +1472,7 @@ void MainWindow::createMenusAndToolbars()
     QAction* systemLanguage = languageMenu->addAction(tr("Wie das &System"));
     systemLanguage->setData(QString());
     languageMenu->addSeparator();
-    for (const Language& l : languages()) {
+    for (const Language& l : installedLanguages()) { // nur installierte Sprachpakete
         QAction* a = languageMenu->addAction(l.name);
         a->setData(l.code);
     }
@@ -3731,6 +3732,8 @@ void MainWindow::setDocumentless(bool on)
         m_stateBeforeDocumentless.clear();
         if (m_perspectives)
             m_perspectives->refreshWidgets(); // Bedienelemente nur einer Perspektive
+        if (m_simplePageStrip)
+            m_simplePageStrip->applyPlacement(); // die gewählte Lage des Seitenstreifens gilt
         for (const QPointer<QAction>& a : std::as_const(m_lockedActions))
             if (a)
                 a->setEnabled(true);

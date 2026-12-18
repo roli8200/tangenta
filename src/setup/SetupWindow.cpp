@@ -487,18 +487,20 @@ SetupWindow::SetupWindow(const SetupPlan& plan, const Options& options, QWidget*
     // Startseite
     const InstalledState& s = m_plan.installed();
     const bool installed = s.installed || !s.legacyBundleKey.isEmpty();
+    if (installed) {
+        // Wahl der Befehlszeile (--uninstall, --repair) auch bei /passive (VM-Test 18.12.2026: «--uninstall /passive»
+        // startete «Ändern» mit REINSTALL=ALL). Still bleiben Ändern und Aktualisieren ohne reset(): die Eigenschaften
+        // der Befehlszeile gelten.
+        SetupPlan chosen = m_plan;
+        chosen.applyMaintenance(m_options.preselect);
+        const Action action = chosen.action != m_plan.action ? chosen.action : s.sameVersion ? Action::Modify : Action::Upgrade;
+        if (!m_options.passive || action == Action::Uninstall || action == Action::Repair)
+            chooseMaintenance(action);
+    }
     if (m_options.passive) {
         QTimer::singleShot(0, this, [this] { startInstallation(); });
         m_page = Progress;
     } else if (installed) {
-        if (m_options.preselect == QLatin1String("uninstall"))
-            chooseMaintenance(Action::Uninstall);
-        else if (m_options.preselect == QLatin1String("repair") && s.sameVersion)
-            chooseMaintenance(Action::Repair);
-        else if (s.sameVersion)
-            chooseMaintenance(Action::Modify);
-        else
-            chooseMaintenance(Action::Upgrade);
         m_page = Maintenance;
     } else {
         m_page = License;
@@ -522,7 +524,9 @@ QWidget* SetupWindow::buildHeader()
     hl->addStretch(1);
     auto* right = new QVBoxLayout;
     right->setSpacing(2);
-    auto* version = new QLabel(text("version").arg(m_plan.manifest().version), header);
+    // Mit Baunummer aus dem Paket (ROKA 18.12.2026): «Version 0.95 · Build 673»
+    const Manifest& pkg = m_plan.manifest();
+    auto* version = new QLabel(text("version").arg(pkg.build > 0 ? QStringLiteral("%1 · Build %2").arg(pkg.version).arg(pkg.build) : pkg.version), header);
     version->setObjectName(QStringLiteral("setupVersion"));
     right->addWidget(version, 0, Qt::AlignRight);
     if (m_options.dryRun) {
@@ -701,7 +705,8 @@ QWidget* SetupWindow::buildCustomPage()
     m_tabs->setDocumentMode(false);
     m_tabs->addTab(buildModelsTab(), text("tab.models"));
     m_tabs->addTab(buildFontsTab(), text("tab.fonts"));
-    m_tabs->addTab(buildTemplatesTab(), text("tab.templates"));
+    // Mit wählbaren Sprachen des Programms (ROKA 18.12.2026): «Sprachen und Vorlagen»
+    m_tabs->addTab(buildTemplatesTab(), text(m_plan.manifest().uiLanguages.isEmpty() ? "tab.templates" : "tab.languages"));
     l->addWidget(m_tabs, 1);
     m_customSpace = muted(QString(), page);
     m_customSpace->setObjectName(QStringLiteral("customSpace"));
@@ -757,16 +762,18 @@ QWidget* SetupWindow::buildModelsTab()
     // DirectML für die Grafikkarte (ROKA 16.12.2026): von Microsoft, nicht im Paket; angekündigt mit Herkunft, Grösse und
     // Lizenz. Nur mit Grafikkarte und online (sonst rechnet TANGENTA mit WebGPU bzw. dem Prozessor)
     const directml::Source dml = directml::source();
-    m_directMl = new QCheckBox(text("models.directml").arg(formatBytes(dml.packed)), tab);
+    const bool dmlEmbedded = m_plan.manifest().offline() && m_plan.manifest().directMlEmbedded; // im Offline-Setup
+    m_directMl = new QCheckBox(dmlEmbedded ? text("models.directml.offline").arg(formatBytes(dml.bytes))
+                                           : text("models.directml").arg(formatBytes(dml.packed)), tab);
     m_directMl->setObjectName(QStringLiteral("directMl"));
     m_directMl->setChecked(m_plan.directMl);
-    m_directMl->setVisible(m_plan.directMlAvailable());
+    m_directMl->setVisible(m_plan.directMlOffered()); // auch ohne erkannte Grafikkarte, wenn schon installiert
     m_directMl->setContentsMargins(12, 0, 12, 0);
     l->addWidget(m_directMl);
     auto* dmlNote = muted(text("models.directml.note"), tab);
     dmlNote->setObjectName(QStringLiteral("directMlNote"));
     dmlNote->setContentsMargins(36, 0, 12, 2);
-    dmlNote->setVisible(m_plan.directMlAvailable());
+    dmlNote->setVisible(m_plan.directMlOffered());
     l->addWidget(dmlNote);
     connect(m_directMl, &QCheckBox::toggled, this, [this](bool on) {
         m_plan.directMl = on;
@@ -865,17 +872,43 @@ QWidget* SetupWindow::buildTemplatesTab()
     auto* l = new QVBoxLayout(tab);
     l->setContentsMargins(0, 8, 0, 0);
     l->setSpacing(4);
-    auto* intro = muted(text("templates.intro"), tab);
-    intro->setContentsMargins(12, 0, 12, 2);
-    l->addWidget(intro);
-    auto* langs = new QHBoxLayout;
-    langs->setContentsMargins(12, 2, 12, 4);
-    langs->setSpacing(18);
-    auto* langLabel = new QLabel(text("templates.languages") + QLatin1Char(':'), tab);
-    QFont bold = langLabel->font();
-    bold.setWeight(QFont::DemiBold);
-    langLabel->setFont(bold);
-    langs->addWidget(langLabel);
+    // Zwei getrennte Gruppen (ROKA 18.12.2026): Sprachen des Programms und Sprachen der Vorlagen sind unabhängig
+    const auto group = [tab, l](const char* key) {
+        auto* label = new QLabel(text(key), tab);
+        QFont bold = label->font();
+        bold.setWeight(QFont::DemiBold);
+        label->setFont(bold);
+        label->setContentsMargins(12, 2, 12, 0);
+        l->addWidget(label);
+        auto* row = new QHBoxLayout;
+        row->setContentsMargins(12, 0, 12, 4);
+        row->setSpacing(18);
+        l->addLayout(row);
+        return row;
+    };
+    if (!m_plan.manifest().uiLanguages.isEmpty()) {
+        QHBoxLayout* uiRow = group("languages.program");
+        // Deutsch: Ausgangssprache und Rückfall der Hilfe, immer installiert
+        auto* german = new QCheckBox(text("lang.de"), tab);
+        german->setObjectName(QStringLiteral("uiLang-de"));
+        german->setChecked(true);
+        german->setEnabled(false);
+        german->setToolTip(text("languages.always"));
+        uiRow->addWidget(german);
+        for (const QString& lang : m_plan.manifest().uiLanguageCodes()) {
+            auto* check = new QCheckBox(text(QStringLiteral("lang.") + lang), tab);
+            check->setObjectName(QStringLiteral("uiLang-") + lang);
+            check->setProperty("lang", lang);
+            m_uiLangChecks << check;
+            uiRow->addWidget(check);
+            connect(check, &QCheckBox::toggled, this, [this] {
+                if (!m_filling)
+                    syncFromTrees();
+            });
+        }
+        uiRow->addStretch(1);
+    }
+    QHBoxLayout* langs = group("languages.templates");
     for (const QString& lang : m_plan.manifest().templateLanguages()) {
         auto* check = new QCheckBox(text(QStringLiteral("lang.") + lang), tab);
         check->setObjectName(QStringLiteral("templateLang-") + lang);
@@ -888,7 +921,15 @@ QWidget* SetupWindow::buildTemplatesTab()
         });
     }
     langs->addStretch(1);
-    l->addLayout(langs);
+    if (!m_plan.manifest().uiLanguages.isEmpty()) {
+        auto* hint = muted(text("languages.hint"), tab);
+        hint->setObjectName(QStringLiteral("languagesHint"));
+        hint->setContentsMargins(12, 0, 12, 4);
+        l->addWidget(hint);
+    }
+    auto* intro = muted(text("templates.intro"), tab);
+    intro->setContentsMargins(12, 0, 12, 2);
+    l->addWidget(intro);
     m_templateTree = makeTree(tab, {text("col.category"), text("col.count"), text("col.size")});
     m_templateTree->setObjectName(QStringLiteral("templateTree"));
     m_templateTree->header()->setSectionResizeMode(0, QHeaderView::Stretch);
@@ -1231,6 +1272,13 @@ void SetupWindow::filterFonts(const QString& needleText)
 void SetupWindow::fillTemplates()
 {
     m_filling = true;
+    for (QCheckBox* check : std::as_const(m_uiLangChecks)) {
+        const QString lang = check->property("lang").toString();
+        check->setChecked(m_plan.uiLangs.contains(lang));
+        for (const UiLanguageInfo& u : m_plan.manifest().uiLanguages)
+            if (u.code == lang)
+                check->setToolTip(formatBytes(u.bytes));
+    }
     for (QCheckBox* check : std::as_const(m_langChecks)) {
         const QString lang = check->property("lang").toString();
         check->setChecked(m_plan.templateLangs.contains(lang));
@@ -1285,6 +1333,10 @@ void SetupWindow::syncFromTrees()
             if (item->checkState(0) == Qt::Checked)
                 m_plan.fonts.insert(item->data(0, kFamilyRole).toString());
         }
+    m_plan.uiLangs.clear();
+    for (QCheckBox* check : std::as_const(m_uiLangChecks))
+        if (check->isChecked())
+            m_plan.uiLangs.insert(check->property("lang").toString());
     m_plan.templateLangs.clear();
     for (QCheckBox* check : std::as_const(m_langChecks))
         if (check->isChecked())
@@ -1346,8 +1398,11 @@ void SetupWindow::refreshSizes()
         parts += row(text("part.fonts").arg(typical.manifest().fonts.size()), formatBytes(typical.fontBytes()));
     parts += row(text("part.templates").arg(langNames.join(QStringLiteral(", "))), formatBytes(typical.templateBytes()));
     // DirectML (Microsoft) für die Grafikkarte: wird geladen, mit Herkunft und Lizenz angekündigt
-    if (m_plan.directMlAvailable())
-        parts += row(text("part.directml"), formatBytes(directml::source().packed), text("part.directml.note"));
+    if (m_plan.directMlOffered()) {
+        const bool embedded = m_plan.manifest().offline() && m_plan.manifest().directMlEmbedded;
+        parts += row(text("part.directml"), formatBytes(embedded ? directml::source().bytes : directml::source().packed),
+                     text(embedded ? "part.directml.offline" : "part.directml.note"));
+    }
     parts += QStringLiteral("<tr><td style='padding:4px 24px 0 0'><b>%1</b></td><td align='right' style='padding:4px 0 0 0'><b>%2</b></td></tr></table>")
                  .arg(text("part.total"), formatBytes(typical.totalBytes()));
     m_typicalParts->setText(parts);

@@ -3,6 +3,7 @@
 #include <QList>
 #include <QLocale>
 #include <QString>
+#include <QStringList>
 
 namespace vek {
 
@@ -15,10 +16,16 @@ struct Language {
 };
 
 QList<Language> languages();
+// Installierte Sprachen (Auswahl im Menü und in den Optionen): Deutsch (Quelltext) und jede mit Sprachpaket
+// lang/<code>.rcc neben dem Programm; das Setup installiert die Sprachen einzeln (UILANG, ROKA 18.12.2026)
+QList<Language> installedLanguages();
+// Sprache aus Wahl, Systemsprachen (QLocale::uiLanguages) und installierten Codes: die Wahl, wenn installiert; sonst
+// die erste installierte Systemsprache, sonst Englisch, wenn installiert, sonst Deutsch. Ohne Fehlermeldung.
+QString resolveLanguage(const QString& chosen, const QStringList& systemLanguages, const QStringList& installed);
 // Gespeicherte Wahl, leer = Sprache des Systems
 QString languageSetting();
 void setLanguageSetting(const QString& code);
-// Tatsächlich verwendete Sprache: Wahl, sonst Systemsprache, sonst Englisch
+// Tatsächlich verwendete Sprache: Wahl, sonst Systemsprache, sonst Englisch, sonst Deutsch (je nur installierte)
 QString activeLanguage();
 // Zahlen in der Sprache der Oberfläche (Deutsch: 338,7), ohne Tausendertrennung; für Masse und Werte in den Anzeigen von
 // «Einfach», der Startseite und den Abstandsmarken (die Regionaleinstellung des Systems kann davon abweichen)

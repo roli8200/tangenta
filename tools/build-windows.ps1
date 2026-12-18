@@ -5,8 +5,9 @@
 
 # -CpuOnlyAi: KI-Modelle nur auf dem Prozessor (ONNX Runtime 1.32.0 ohne Grafikkarte, wie bis 0.96); Vorgabe ist die
 #             Fassung für die Grafikkarte: ONNX Runtime mit DirectML-Anbindung und die WebGPU-Erweiterung (ROKA 14.12.2026),
-#             aber ohne DirectML.dll (ROKA 16.12.2026: nicht quelloffen; Setup, MSI DIRECTML=1 und TANGENTA laden sie)
-# -BundleDirectML: DirectML.dll doch mitliefern (interne Pakete; nicht für die über SignPath signierten)
+#             aber ohne DirectML.dll im Programmordner (das Offline-Setup bringt sie mit, ROKA 18.12.2026; Online-Setup,
+#             MSI DIRECTML=1 und TANGENTA laden sie)
+# -BundleDirectML: DirectML.dll doch in den Programmordner und damit ins MSI (interne Pakete)
 # -QtRoot:    Ordner von aqtinstall (Vorgabe Variable VEK_QT_ROOT, sonst %USERPROFILE%\Qt; GitHub Actions)
 # Fremddateien (Ghostscript, ONNX Runtime, DirectML) mit Adresse und SHA-256 in packaging\third-party-downloads.json
 param([string]$Target = (Join-Path $env:USERPROFILE 'Tangenta'), [switch]$SkipTests, [switch]$CpuOnlyAi, [switch]$BundleDirectML,
@@ -104,8 +105,9 @@ foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
 # (Direct3D 12; braucht dxcompiler.dll, nicht aber die D3D12-Vorschau aus dem Paket).
 # DirectML.dll steht unter der Microsoft-Lizenz für DirectML (Weitergabe mit Anwendungen für Windows erlaubt, Lizenztext
 # liegt bei); TANGENTA lädt sie nicht selbst, ONNX Runtime tut es (verzögert: ohne DirectML.dll läuft ONNX Runtime mit
-# WebGPU bzw. auf dem Prozessor). DirectML ist nicht quelloffen und darum nur mit -BundleDirectML im Paket; sonst lädt sie
-# das Setup bzw. das MSI (DIRECTML=1) von nuget.org, oder TANGENTA selbst auf Wunsch (ROKA 16.12.2026).
+# WebGPU bzw. auf dem Prozessor). DirectML ist nicht quelloffen und darum nur mit -BundleDirectML im Programmordner; das
+# Offline-Setup bringt sie mit (tools\package-windows.ps1, ROKA 18.12.2026), sonst lädt sie das Setup bzw. das MSI
+# (DIRECTML=1) von nuget.org, oder TANGENTA selbst auf Wunsch (ROKA 16.12.2026).
 # NuGet-Pakete, Fassungen und Prüfsummen: packaging\third-party-downloads.json
 $gpuFiles = 'DirectML.dll', 'onnxruntime_providers_shared.dll', 'onnxruntime_providers_webgpu.dll', 'dxcompiler.dll'
 if ($CpuOnlyAi) {

@@ -43,7 +43,8 @@ env:
   VEK_MODEL_CACHE: C:\tg\models
   VEK_BUILD: C:\tg\build
   # gpu (Vorgabe) oder cpu; bei Tags und Pushes aus der Variable TANGENTA_AI. Beide ohne DirectML.dll (Microsoft, nicht
-  # quelloffen, ROKA 16.12.2026): Setup, MSI (DIRECTML=1) und Programm laden sie bei Bedarf von nuget.org
+  # quelloffen, ROKA 16.12.2026) im Programmordner; das Offline-Setup bringt sie mit (package-windows.ps1 aus dem
+  # Fremddateien-Cache, ROKA 18.12.2026), Online-Setup, MSI (DIRECTML=1) und Programm laden sie von nuget.org
   TANGENTA_AI: ${{ inputs.ai || vars.TANGENTA_AI || 'gpu' }}
   # Signieren (ROKA 17.12.2026): SSL.com eSigner mit dem Zertifikat auf Roland Käser, wenn die Repository-Variable
   # SSLCOM_ENABLED = true ist (Secrets ES_USERNAME, ES_PASSWORD, ES_CREDENTIAL_ID, ES_TOTP_SECRET); sonst SignPath mit
@@ -120,7 +121,7 @@ jobs:
         run: |
           $a = @('-ExecutionPolicy', 'Bypass', '-File', 'tools\build-windows.ps1', '-Target', 'build\dist\TANGENTA',
                  '-Build', $env:VEK_BUILD, '-SkipTests')
-          # nie -BundleDirectML: DirectML.dll gehört nicht in die signierten Pakete
+          # nie -BundleDirectML: DirectML.dll nicht ins MSI; das Offline-Setup nimmt sie selbst auf (package-windows.ps1)
           if ($env:TANGENTA_AI -eq 'cpu') { $a += '-CpuOnlyAi' }
           & powershell @a
           if ($LASTEXITCODE -ne 0) { throw 'Bau fehlgeschlagen' }

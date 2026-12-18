@@ -1,5 +1,6 @@
 #include "TemplateRefresh.h"
 #include "ResourcePacks.h"
+#include "BuildInfo.h"
 #include "CiDialogs.h"
 #include "CiEditor.h"
 #include "CiSupport.h"
@@ -8,6 +9,7 @@
 #include "StyleDialog.h"
 #include "TextDockers.h"
 #include "TemplateFields.h"
+#include <QActionGroup>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include "QrBill.h"
@@ -24705,7 +24707,7 @@ private:
         {
             QSettings s;
             for (const char* key : {"ui/perspective", "ui/perspectiveCustom", "perspectives", "options/ws/general/startPerspective",
-                                    "options/ws/general/askPerspective"})
+                                    "options/ws/general/askPerspective", SimplePageStrip::kPlacementKey, SimplePageStrip::kPlacementVersionKey})
                 s.remove(QString::fromLatin1(key));
         }
     };
@@ -26594,9 +26596,10 @@ private slots:
         QVERIFY(bar->isCompact() && bar->isVisible());
         QVERIFY(!simpleVisible(bar, QStringLiteral("documentUnits")));
         QTRY_VERIFY(simpleVisible(bar, QStringLiteral("compactPageFormat")));
-        // unter der Menüleiste, über der Kontextleiste; der Streifen unten; fest
+        // unter der Menüleiste, über der Kontextleiste; der Streifen rechts (Vorgabe seit 18.12.2026); fest
         QVERIFY(top->geometry().bottom() <= bar->geometry().top());
         QVERIFY(stripDock->geometry().top() >= bar->geometry().bottom());
+        QTRY_COMPARE(window.dockWidgetArea(stripDock), Qt::RightDockWidgetArea);
         QVERIFY(!top->isMovable());
         QVERIFY(!(stripDock->features() & (QDockWidget::DockWidgetClosable | QDockWidget::DockWidgetFloatable)));
         // Name und Format, laufend nachgeführt
@@ -26919,7 +26922,8 @@ private slots:
         const QRect a = list->visualItemRect(list->item(0));
         const QRect b = list->visualItemRect(list->item(2));
         const QPoint start = a.center();
-        const QPoint end(b.right() - 3, b.center().y());
+        // Streifen rechts (Vorgabe): untereinander, die Einfügestelle nach y
+        const QPoint end = list->flow() == QListView::LeftToRight ? QPoint(b.right() - 3, b.center().y()) : QPoint(b.center().x(), b.bottom() - 3);
         QTest::mousePress(list->viewport(), Qt::LeftButton, {}, start);
         for (int i = 1; i <= 8; ++i)
             QTest::mouseMove(list->viewport(), start + (end - start) * i / 8);
@@ -27291,17 +27295,24 @@ private slots:
         window.perspectives()->setCurrent(Perspective::Simple);
         QTRY_VERIFY(bar->isVisible());
         QCOMPARE(window.dockWidgetArea(bar), Qt::LeftDockWidgetArea);
-        QCOMPARE(bar->registers(), (QStringList{QStringLiteral("vorlagen"), QStringLiteral("layouts"), QStringLiteral("elemente"),
-                                                QStringLiteral("text"), QStringLiteral("fotos"), QStringLiteral("bildersuche"), QStringLiteral("marke"),
+        QCOMPARE(bar->registers(), (QStringList{QStringLiteral("vorlagen"), QStringLiteral("marke"), QStringLiteral("layouts"),
+                                                QStringLiteral("elemente"), QStringLiteral("text"), QStringLiteral("fotos"), QStringLiteral("bildersuche"),
                                                 QStringLiteral("ki"), QStringLiteral("ebenen")}));
+        // Trennlinie zwischen Design (Vorlagen, Marke) und den einfügenden Registern (ROKA 18.12.2026)
+        auto* separator = bar->findChild<QFrame*>(QStringLiteral("simpleRailSeparator"));
+        QVERIFY(separator && separator->isVisible());
+        QVERIFY(separator->geometry().top() > bar->registerButton(QStringLiteral("marke"))->geometry().bottom());
+        QVERIFY(separator->geometry().bottom() < bar->registerButton(QStringLiteral("layouts"))->geometry().top());
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            bar->grab().save(dir + QStringLiteral("/einfach-leiste.png"));
         QStringList titles;
         for (const QString& id : bar->registers()) {
             QToolButton* b = bar->registerButton(id);
             QVERIFY2(b && b->isVisible() && !b->icon().isNull(), qPrintable(id));
             titles << b->text();
         }
-        QCOMPARE(titles, (QStringList{QStringLiteral("Vorlagen"), QStringLiteral("Layouts"), QStringLiteral("Elemente"), QStringLiteral("Text"),
-                                      QStringLiteral("Fotos"), QStringLiteral("Bildersuche"), QStringLiteral("Marke"), QStringLiteral("KI"),
+        QCOMPARE(titles, (QStringList{QStringLiteral("Vorlagen"), QStringLiteral("Marke"), QStringLiteral("Layouts"), QStringLiteral("Elemente"),
+                                      QStringLiteral("Text"), QStringLiteral("Fotos"), QStringLiteral("Bildersuche"), QStringLiteral("KI"),
                                       QStringLiteral("Ebenen")}));
         QCOMPARE(bar->current(), QStringLiteral("vorlagen"));
         auto* drawer = bar->findChild<QWidget*>(QStringLiteral("simpleDrawer"));
@@ -29808,7 +29819,8 @@ private slots:
         QVERIFY(dialog.styleSheet().contains(QStringLiteral("QRadioButton::indicator")));
     }
 
-    // Seitenstreifen: bei 768 px Fensterhöhe kompakt (die Seite bleibt gross), bei 1080 px wie bisher
+    // Seitenstreifen: rechts (Vorgabe) bei 1366 px Fensterbreite kompakt, bei 1920 px wie bisher; unten bei 768 px
+    // Fensterhöhe kompakt (die Seite bleibt gross), bei 1080 px wie bisher
     void simplePageStripCompact()
     {
         PerspectiveScope scope;
@@ -29820,6 +29832,16 @@ private slots:
         SimplePageStrip* strip = window.simplePageStrip();
         QDockWidget* dock = window.findChild<QDockWidget*>(QStringLiteral("simplePageStrip"));
         QVERIFY(strip && dock);
+        QCOMPARE(strip->placement(), SimplePageStrip::Placement::Right);
+        window.resize(1366, 768);
+        QTRY_VERIFY(strip->isCompact());
+        QTRY_VERIFY2(dock->width() <= 90, qPrintable(QString::number(dock->width())));
+        window.resize(1920, 1080);
+        QTRY_VERIFY(!strip->isCompact());
+        QTRY_VERIFY2(dock->width() > 90 && dock->width() < 140, qPrintable(QString::number(dock->width())));
+        // unten: nach der Höhe
+        strip->setPlacement(SimplePageStrip::Placement::Bottom);
+        QTRY_COMPARE(window.dockWidgetArea(dock), Qt::BottomDockWidgetArea);
         window.resize(1366, 768);
         QTRY_VERIFY(strip->isCompact());
         QTRY_VERIFY2(dock->height() <= 76, qPrintable(QString::number(dock->height())));
@@ -30705,7 +30727,7 @@ private slots:
         QVERIFY(bar);
         window.createDocument(QSizeF(210, 297), 1);
         Editor& ed = window.canvas()->editor();
-        QCOMPARE(bar->registers().indexOf(QStringLiteral("layouts")), bar->registers().indexOf(QStringLiteral("vorlagen")) + 1);
+        QCOMPARE(bar->registers().indexOf(QStringLiteral("layouts")), bar->registers().indexOf(QStringLiteral("marke")) + 1); // Vorlagen, Marke, Linie, Layouts (ROKA 18.12.2026)
         QCOMPARE(bar->registers().indexOf(QStringLiteral("bildersuche")), bar->registers().indexOf(QStringLiteral("fotos")) + 1);
         QToolButton* button = bar->registerButton(QStringLiteral("layouts"));
         QVERIFY(button && button->text() == QStringLiteral("Layouts") && !button->icon().isNull());
@@ -39757,6 +39779,363 @@ private slots:
         simple::elementdata::setSourceDirectory(QString());
         QVERIFY(simple::elementdata::available(QStringLiteral("shapes")));
         QVERIFY(simple::library::makeShape(QStringLiteral("shape-heart-round"), 40.0, simple::ElementColors()));
+    }
+
+    // --- Sprachen des Programms einzeln installiert (UILANG, ROKA 18.12.2026): Rückfall bei fehlendem Sprachpaket ---
+    void uiLanguageFallbackMissingPack()
+    {
+        // Gewählt Französisch, lang/fr.rcc fehlt: Sprache von Windows, wenn installiert
+        const QStringList withoutFr{QStringLiteral("en"), QStringLiteral("it")};
+        QCOMPARE(vek::resolveLanguage(QStringLiteral("fr"), {QStringLiteral("it-CH"), QStringLiteral("de-CH")}, withoutFr), QStringLiteral("it"));
+        // Sprache von Windows fehlt ebenfalls: Englisch
+        QCOMPARE(vek::resolveLanguage(QStringLiteral("fr"), {QStringLiteral("fr-CH")}, withoutFr), QStringLiteral("en"));
+        // Ohne Englisch: Deutsch (immer installiert)
+        QCOMPARE(vek::resolveLanguage(QStringLiteral("fr"), {QStringLiteral("fr-CH"), QStringLiteral("es-ES")}, {QStringLiteral("it")}), QStringLiteral("de"));
+        QCOMPARE(vek::resolveLanguage(QString(), {QStringLiteral("es-ES")}, {}), QStringLiteral("de"));
+        QCOMPARE(vek::resolveLanguage(QStringLiteral("de"), {QStringLiteral("en-US")}, {}), QStringLiteral("de"));
+        // Installiert: die Wahl, ohne Wahl die Sprache von Windows
+        QCOMPARE(vek::resolveLanguage(QStringLiteral("fr"), {QStringLiteral("de-CH")}, {QStringLiteral("fr")}), QStringLiteral("fr"));
+        QCOMPARE(vek::resolveLanguage(QString(), {QStringLiteral("pt-BR")}, {QStringLiteral("pt"), QStringLiteral("en")}), QStringLiteral("pt"));
+        // Traditionelles Chinesisch nicht mit der vereinfachten Fassung
+        QCOMPARE(vek::resolveLanguage(QString(), {QStringLiteral("zh-Hant-TW"), QStringLiteral("en-US")}, {QStringLiteral("zh"), QStringLiteral("en")}),
+                 QStringLiteral("en"));
+        // Auswahl: nur installierte Pakete, Deutsch immer; der Bauordner hat alle
+        QStringList installed;
+        for (const vek::Language& l : vek::installedLanguages())
+            installed << l.code;
+        QVERIFY(installed.contains(QStringLiteral("de")));
+        for (const QString& code : std::as_const(installed))
+            QVERIFY2(code == QLatin1String("de") || resourcepacks::languages().contains(code), qPrintable(code));
+        QVERIFY(installed.contains(vek::activeLanguage()));
+        // Hilfe: fehlt die Sprache, Englisch, sonst Deutsch (ohne Meldung)
+        QCOMPARE(HelpWindow::helpLanguage(QStringLiteral("nl")), installed.contains(QStringLiteral("en")) ? QStringLiteral("en") : QStringLiteral("de"));
+        // Menü Ansicht › Sprache: «Wie das System» und die installierten
+        MainWindow window;
+        auto* menu = window.findChild<QMenu*>(QStringLiteral("menu-ui-language"));
+        QVERIFY(menu);
+        QStringList shown;
+        for (QAction* a : menu->actions())
+            if (!a->isSeparator() && !a->data().toString().isEmpty())
+                shown << a->data().toString();
+        QCOMPARE(shown, installed);
+    }
+
+    // --- Baunummer sichtbar und in der Dateiversion (ROKA 18.12.2026): Startbild, «Über TANGENTA», --version ---
+    void buildNumberShown()
+    {
+        const int build = vek::buildNumber();
+        QVERIFY(build > 0); // Bauordner aus einem Git-Stand (git rev-list --count HEAD) oder BUILD_NUMBER
+        const QString tag = QStringLiteral("Build %1").arg(build);
+        const QString before = QApplication::applicationVersion();
+        const auto restore = qScopeGuard([before] { QApplication::setApplicationVersion(before); });
+        QApplication::setApplicationVersion(QStringLiteral("0.95"));
+        QCOMPARE(vek::versionWithBuild(QStringLiteral("0.95")), QStringLiteral("0.95 ") + tag);
+        // Startbild: «Version 0.95 · Build 673»
+        QCOMPARE(splash::versionLine(), QStringLiteral("Version 0.95 · ") + tag);
+        // Über TANGENTA: «TANGENTA 0.95 Build 673»
+        QString about;
+        QTimer::singleShot(150, [&about] {
+            if (auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+                if (auto* label = dialog->findChild<QLabel*>(QStringLiteral("aboutText")))
+                    about = label->text();
+                dialog->reject();
+            }
+        });
+        showAbout(nullptr);
+        QVERIFY2(about.contains(QStringLiteral("TANGENTA 0.95 ") + tag), qPrintable(about.left(80)));
+        // tangenta --version (Werkzeugschalter, kein Fenster)
+        const QString exe = QCoreApplication::applicationDirPath() + QStringLiteral("/tangenta.exe");
+        if (!QFileInfo::exists(exe))
+            QSKIP("tangenta.exe nicht im Bauordner");
+        QProcess version;
+        version.start(exe, {QStringLiteral("--version")});
+        QVERIFY(version.waitForFinished(30000));
+        const QString out = QString::fromUtf8(version.readAllStandardOutput());
+        QVERIFY2(out.startsWith(QStringLiteral("TANGENTA ")) && out.section(QLatin1Char('\n'), 0, 0).trimmed().endsWith(QStringLiteral(" ") + tag), qPrintable(out.left(60)));
+#ifdef Q_OS_WIN
+        // 4. Feld von FILEVERSION und PRODUCTVERSION (VS_FIXEDFILEINFO) = Baunummer, in jeder eigenen Datei
+        for (const char* name : {"tangenta.exe", "tangenta-thumbs.dll", "tangenta-setup.exe"}) {
+            QFile file(QCoreApplication::applicationDirPath() + QLatin1Char('/') + QLatin1String(name));
+            if (!file.open(QIODevice::ReadOnly))
+                continue;
+            const QByteArray bytes = file.readAll();
+            const QByteArray signature("\xBD\x04\xEF\xFE", 4);
+            const qsizetype at = bytes.indexOf(signature);
+            QVERIFY2(at >= 0 && at + 24 <= bytes.size(), name);
+            const auto dword = [&bytes](qsizetype offset) {
+                return quint32(quint8(bytes[offset])) | quint32(quint8(bytes[offset + 1])) << 8 | quint32(quint8(bytes[offset + 2])) << 16
+                       | quint32(quint8(bytes[offset + 3])) << 24;
+            };
+            QCOMPARE(int(dword(at + 12) & 0xffff), build); // dwFileVersionLS: 3. Feld oben, 4. Feld unten
+            QCOMPARE(int(dword(at + 20) & 0xffff), build); // dwProductVersionLS
+        }
+#endif
+    }
+    // --- Seitenstreifen rechts oder unten (ROKA 18.12.2026) -------------------------------------------------------------
+    // Vorgabe rechts (senkrecht, fein abgesetzt), Ansicht › Seiten rechts / Seiten unten und das Kontextmenü des Streifens
+    // schalten um; rechts hat die Seite mehr Höhe; andere Andockfenster rechts bekommen eine eigene Spalte daneben
+    void simplePageStripPlacement()
+    {
+        using Placement = SimplePageStrip::Placement;
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        window.resize(1600, 900);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        ed.insertPages(1, 2);
+        SimplePageStrip* strip = window.simplePageStrip();
+        auto* dock = window.findChild<QDockWidget*>(QStringLiteral("simplePageStrip"));
+        QVERIFY(strip && dock);
+        PageThumbnailList* list = strip->list();
+        QTRY_VERIFY(strip->isVisible());
+        QCOMPARE(strip->placement(), Placement::Right);
+        QTRY_COMPARE(window.dockWidgetArea(dock), Qt::RightDockWidgetArea);
+        QCOMPARE(list->flow(), QListView::TopToBottom);
+        QTRY_VERIFY(!strip->isCompact()); // 1600 px breit
+        QTest::qWait(50);
+        QCOMPARE(QSettings().value(QLatin1String(SimplePageStrip::kPlacementKey)).toString(), QStringLiteral("right"));
+        QWidget* canvas = window.canvas();
+        auto canvasRect = [&] { return QRect(canvas->mapTo(&window, QPoint(0, 0)), canvas->size()); };
+        // senkrecht: schmal, Miniaturen untereinander, «+» darunter, die Zeichenfläche links davon
+        QTRY_VERIFY2(dock->width() > 60 && dock->width() < 140 && dock->height() > 3 * dock->width(),
+                     qPrintable(QStringLiteral("%1x%2").arg(dock->width()).arg(dock->height())));
+        QTRY_VERIFY(canvasRect().right() <= dock->geometry().left());
+        QTRY_COMPARE(list->count(), 3);
+        const QRect r0 = list->visualItemRect(list->item(0));
+        const QRect r1 = list->visualItemRect(list->item(1));
+        QVERIFY(r1.top() > r0.bottom() && r1.left() == r0.left());
+        QVERIFY(strip->addPageButton()->geometry().top() >= list->geometry().bottom());
+        // feine Linie zur Zeichenfläche hin
+        const QColor line = theme::color(theme::Ui::BarBorder);
+        QImage shot = strip->grab().toImage();
+        QCOMPARE(shot.pixelColor(0, shot.height() / 2).rgb(), line.rgb());
+        const int heightRight = canvas->height();
+        const int stripWidth = dock->width();
+
+        // Andere Andockfenster rechts: eigene Spalte neben dem Streifen, der gleich breit bleibt
+        auto* props = window.findChild<QDockWidget*>(QStringLiteral("objectProperties"));
+        QVERIFY(props);
+        props->show();
+        QTRY_VERIFY(props->isVisible() && props->width() > 150);
+        QTRY_VERIFY2(props->geometry().right() < dock->geometry().left(),
+                     qPrintable(QStringLiteral("%1 %2").arg(props->geometry().right()).arg(dock->geometry().left())));
+        QCOMPARE(dock->width(), stripWidth);
+        QCOMPARE(window.dockWidgetArea(props), Qt::RightDockWidgetArea);
+        props->hide();
+
+        // Ansicht › Seiten rechts / Seiten unten: ein Paar, eines gewählt
+        QMenu* view = window.menuBar()->findChild<QMenu*>(QStringLiteral("simple-menu-view"));
+        QVERIFY(view);
+        QAction* right = nullptr;
+        QAction* bottom = nullptr;
+        for (QAction* a : view->actions()) {
+            if (a->objectName() == QLatin1String("viewPageStripRight"))
+                right = a;
+            if (a->objectName() == QLatin1String("viewPageStripBottom"))
+                bottom = a;
+        }
+        QVERIFY(right && bottom && right->isCheckable() && bottom->isCheckable());
+        QVERIFY(right->isChecked() && !bottom->isChecked());
+        QVERIFY(right->actionGroup() && right->actionGroup() == bottom->actionGroup() && right->actionGroup()->isExclusive());
+        QCOMPARE(right->text(), QStringLiteral("Seiten rechts"));
+        QCOMPARE(bottom->text(), QStringLiteral("Seiten unten"));
+        bottom->trigger();
+        QCOMPARE(strip->placement(), Placement::Bottom);
+        QTRY_COMPARE(window.dockWidgetArea(dock), Qt::BottomDockWidgetArea);
+        QVERIFY(bottom->isChecked() && !right->isChecked());
+        QCOMPARE(list->flow(), QListView::LeftToRight);
+        QCOMPARE(QSettings().value(QLatin1String(SimplePageStrip::kPlacementKey)).toString(), QStringLiteral("bottom"));
+        QTRY_VERIFY(dock->width() > 3 * dock->height());
+        QTRY_VERIFY(canvasRect().bottom() <= dock->geometry().top());
+        // rechts hat die Seite mehr Höhe
+        QTRY_VERIFY2(canvas->height() + 60 < heightRight, qPrintable(QStringLiteral("%1 %2").arg(canvas->height()).arg(heightRight)));
+        const int heightBottom = canvas->height();
+        shot = strip->grab().toImage();
+        QCOMPARE(shot.pixelColor(shot.width() / 2, 0).rgb(), line.rgb());
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            // hell oben, dunkel unten
+            auto part = [&window, strip] {
+                QTest::qWait(80);
+                strip->updateThumbnails();
+                const QImage w = window.grab().toImage();
+                return w.copy(QRect(0, w.height() - 260, w.width(), 260));
+            };
+            const QImage light = part();
+            theme::apply(theme::Scheme::Dark);
+            const QImage dark = part();
+            theme::apply(theme::Scheme::Light);
+            QImage both(light.width(), light.height() * 2 + 8, QImage::Format_RGB32);
+            both.fill(Qt::magenta);
+            QPainter p(&both);
+            p.drawImage(0, 0, light);
+            p.drawImage(0, light.height() + 8, dark);
+            p.end();
+            both.save(dir + QStringLiteral("/seitenstreifen-unten.png"));
+        }
+
+        // Kontextmenü des Streifens (auch die einer Seite): zurück nach rechts
+        auto menuCommand = [](const QString& name, QStringList* seen = nullptr) {
+            QTimer::singleShot(0, [name, seen] {
+                if (auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget())) {
+                    for (QAction* a : menu->actions()) {
+                        if (seen && !a->isSeparator())
+                            *seen << a->objectName();
+                        if (a->objectName() == name)
+                            a->trigger();
+                    }
+                    menu->close();
+                }
+            });
+        };
+        QStringList pageMenu;
+        menuCommand(QString(), &pageMenu);
+        strip->showPageMenu(0, list->viewport()->mapToGlobal(list->visualItemRect(list->item(0)).center()));
+        QCOMPARE(pageMenu, (QStringList{QStringLiteral("simplePageDuplicate"), QStringLiteral("simplePageDelete"),
+                                        QStringLiteral("viewPageStripRight"), QStringLiteral("viewPageStripBottom")}));
+        menuCommand(QStringLiteral("viewPageStripRight"));
+        strip->showStripMenu(strip->mapToGlobal(QPoint(strip->width() - 4, 4)));
+        QCOMPARE(strip->placement(), Placement::Right);
+        QTRY_COMPARE(window.dockWidgetArea(dock), Qt::RightDockWidgetArea);
+        QVERIFY(right->isChecked());
+        // (die Leisten können nach dem Wechsel hell/dunkel der Bildschirmfotos einige Punkte höher sein)
+        QTRY_VERIFY2(canvas->height() > heightBottom + 60, qPrintable(QStringLiteral("%1 %2").arg(canvas->height()).arg(heightBottom)));
+        QTRY_COMPARE(dock->width(), stripWidth);
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            // hell links, dunkel rechts
+            auto part = [&window, strip] {
+                QTest::qWait(80);
+                strip->updateThumbnails();
+                const QImage w = window.grab().toImage();
+                return w.copy(QRect(w.width() - 480, 0, 480, w.height()));
+            };
+            const QImage light = part();
+            theme::apply(theme::Scheme::Dark);
+            const QImage dark = part();
+            theme::apply(theme::Scheme::Light);
+            QImage both(light.width() * 2 + 8, light.height(), QImage::Format_RGB32);
+            both.fill(Qt::magenta);
+            QPainter p(&both);
+            p.drawImage(0, 0, light);
+            p.drawImage(light.width() + 8, 0, dark);
+            p.end();
+            both.save(dir + QStringLiteral("/seitenstreifen-rechts.png"));
+        }
+        simpleCleanUp(window);
+    }
+
+    // Ziehen, Pfeiltasten und Doppelklick in beiden Lagen: senkrecht zählt y, waagrecht x
+    void simplePageStripDragKeys()
+    {
+        using Placement = SimplePageStrip::Placement;
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        Document& doc = ed.document();
+        ed.insertPages(1, 2);
+        SimplePageStrip* strip = window.simplePageStrip();
+        PageThumbnailList* list = strip->list();
+        QTRY_VERIFY(strip->isVisible());
+        for (const Placement placement : {Placement::Right, Placement::Bottom}) {
+            const bool vertical = placement == Placement::Right;
+            const char* what = vertical ? "rechts" : "unten";
+            strip->setPlacement(placement);
+            QCOMPARE(strip->isVertical(), vertical);
+            QTRY_COMPARE(list->count(), 3);
+            QTest::qWait(30);
+            ed.setCurrentPageIndex(0);
+            const QRect a = list->visualItemRect(list->item(0));
+            const QRect b = list->visualItemRect(list->item(2));
+            QVERIFY2(vertical ? b.top() > a.bottom() && b.left() == a.left() : b.left() > a.right() && b.top() == a.top(), what);
+            QVERIFY2(list->viewport()->rect().contains(b), what);
+            // Seite 1 hinter Seite 3 ziehen: ein Rückgängig-Schritt
+            const NodeId first = doc.page(0).id();
+            const int undo = doc.undoCount();
+            const QPoint start = a.center();
+            const QPoint end = vertical ? QPoint(b.center().x(), b.bottom() - 3) : QPoint(b.right() - 3, b.center().y());
+            QTest::mousePress(list->viewport(), Qt::LeftButton, {}, start);
+            for (int i = 1; i <= 8; ++i)
+                QTest::mouseMove(list->viewport(), start + (end - start) * i / 8);
+            QCOMPARE(list->insertionAt(end), 3);
+            // senkrecht wäre dieselbe Stelle oben im Eintrag eine Einfügestelle davor
+            if (vertical)
+                QCOMPARE(list->insertionAt(QPoint(b.center().x(), b.top() + 3)), 2);
+            QTest::mouseRelease(list->viewport(), Qt::LeftButton, {}, end);
+            QVERIFY2(doc.page(2).id() == first, what);
+            QCOMPARE(doc.undoCount(), undo + 1);
+            doc.undo();
+            QCOMPARE(doc.page(0).id(), first);
+            // Pfeiltasten in Richtung des Streifens
+            ed.setCurrentPageIndex(0);
+            QTest::keyClick(list, vertical ? Qt::Key_Down : Qt::Key_Right);
+            QVERIFY2(ed.currentPageIndex() == 1, what);
+            QTest::keyClick(list, vertical ? Qt::Key_Up : Qt::Key_Left);
+            QCOMPARE(ed.currentPageIndex(), 0);
+            // Klick markiert und wechselt, Doppelklick passt die Seite ein
+            QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(2)).center());
+            QCOMPARE(ed.currentPageIndex(), 2);
+            QCOMPARE(list->currentItem(), list->item(2));
+            window.canvas()->setZoomPercent(400);
+            QTest::mouseDClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(2)).center());
+            QVERIFY2(window.canvas()->zoomPercent() < 300, what);
+            // Seite von aussen gewechselt: der Streifen folgt
+            ed.setCurrentPageIndex(1);
+            QCOMPARE(list->currentItem(), list->item(1));
+        }
+        simpleCleanUp(window);
+    }
+
+    // Lage in den Einstellungen; eine gespeicherte Lage älterer Versionen (Streifen unten, ohne Versionsangabe) kommt
+    // einmal nach rechts, danach bleibt die Wahl
+    void simplePageStripPersistence()
+    {
+        using Placement = SimplePageStrip::Placement;
+        PerspectiveScope scope;
+        auto area = [](MainWindow& w) { return w.dockWidgetArea(w.findChild<QDockWidget*>(QStringLiteral("simplePageStrip"))); };
+        {
+            MainWindow window;
+            QVERIFY(simpleOpen(window));
+            window.simplePageStrip()->setPlacement(Placement::Bottom);
+            QTRY_COMPARE(area(window), Qt::BottomDockWidgetArea);
+            window.perspectives()->saveSettings();
+            simpleCleanUp(window);
+        }
+        // So hinterlässt es eine ältere Version: Lage von «Einfach» mit dem Streifen unten, keine eigenen Schlüssel
+        QSettings().remove(QLatin1String(SimplePageStrip::kPlacementKey));
+        QSettings().remove(QLatin1String(SimplePageStrip::kPlacementVersionKey));
+        {
+            MainWindow window;
+            QCOMPARE(window.simplePageStrip()->placement(), Placement::Right);
+            QCOMPARE(QSettings().value(QLatin1String(SimplePageStrip::kPlacementVersionKey)).toInt(), SimplePageStrip::kPlacementVersion);
+            QVERIFY(simpleOpen(window));
+            QTRY_COMPARE(area(window), Qt::RightDockWidgetArea);
+            QVERIFY(window.simplePageStrip()->isVertical());
+            // Wahl unten
+            window.simplePageStrip()->setPlacement(Placement::Bottom);
+            QTRY_COMPARE(area(window), Qt::BottomDockWidgetArea);
+            window.perspectives()->saveSettings();
+            simpleCleanUp(window);
+        }
+        {
+            // nur einmal umgestellt: die Wahl bleibt
+            MainWindow window;
+            QCOMPARE(window.simplePageStrip()->placement(), Placement::Bottom);
+            QVERIFY(simpleOpen(window));
+            QTRY_COMPARE(area(window), Qt::BottomDockWidgetArea);
+            QCOMPARE(window.simplePageStrip()->list()->flow(), QListView::LeftToRight);
+            QVERIFY(window.findChild<QAction*>(QStringLiteral("viewPageStripBottom"))->isChecked());
+            window.simplePageStrip()->setPlacement(Placement::Right);
+            window.perspectives()->saveSettings();
+            simpleCleanUp(window);
+        }
+        {
+            MainWindow window;
+            QVERIFY(simpleOpen(window));
+            QTRY_COMPARE(area(window), Qt::RightDockWidgetArea);
+            QVERIFY(window.findChild<QAction*>(QStringLiteral("viewPageStripRight"))->isChecked());
+            simpleCleanUp(window);
+        }
     }
 };
 

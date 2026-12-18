@@ -397,7 +397,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-sidebar">Seitenleiste</a></td>
 <td>links</td>
-<td>Vorlagen, Layouts, Elemente, Text, Fotos, Bildersuche, Marke, KI und Ebenen</td>
+<td>Vorlagen, Marke, Layouts, Elemente, Text, Fotos, Bildersuche, KI und Ebenen</td>
 </tr>
 <tr>
 <td>Zeichenfläche</td>
@@ -406,7 +406,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-pages">Seitenstreifen</a></td>
-<td>unten</td>
+<td>rechts (wahlweise unten)</td>
 <td>alle Seiten als kleine Bilder, neue Seiten, Zoom</td>
 </tr>
 <tr>
@@ -436,7 +436,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><strong>Ansicht</strong></td>
-<td>Vergrössern, Verkleinern, Seite einpassen, Buchansicht, <strong>Sicherheitsabstand anzeigen</strong>, Hilfslinien, <strong>Spalten und Ränder …</strong>, Sprache</td>
+<td>Vergrössern, Verkleinern, Seite einpassen, Buchansicht, <strong>Seiten rechts</strong> oder <strong>Seiten unten</strong>, <strong>Sicherheitsabstand anzeigen</strong>, Hilfslinien, <strong>Spalten und Ränder …</strong>, Sprache</td>
 </tr>
 <tr>
 <td><strong>Anordnen</strong></td>
@@ -564,6 +564,10 @@ AskPerspective=0
 <td>fertige Gestaltungen für die Seite, als neue Seite oder als neues Dokument</td>
 </tr>
 <tr>
+<td><a href="#simple-marke">Marke</a></td>
+<td>Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; <a href="#simple-marke-styles">Farbpaletten und Schriftpaare</a> fürs ganze Dokument</td>
+</tr>
+<tr>
 <td><a href="#simple-layouts">Layouts</a></td>
 <td>Grundlayouts mit Fotofeldern, Texten und Farbflächen für die aktuelle Seite</td>
 </tr>
@@ -582,10 +586,6 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-bildersuche">Bildersuche</a></td>
 <td>freie Fotos und Symbole aus dem Internet, mit Urheber und Lizenz</td>
-</tr>
-<tr>
-<td><a href="#simple-marke">Marke</a></td>
-<td>Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; <a href="#simple-marke-styles">Farbpaletten und Schriftpaare</a> fürs ganze Dokument</td>
 </tr>
 <tr>
 <td><a href="#simple-ki">KI</a></td>
@@ -1932,7 +1932,7 @@ AskPerspective=0
 <h3 id="simple-image-draw"><a name="simple-image-draw"></a>Mit KI zeichnen lassen</h3>
 <p>Wählen Sie einen Stil (<strong>Bleistift</strong>, <strong>Kohle</strong>, <strong>Tusche</strong>, <strong>Aquarell</strong>, <strong>Impressionismus</strong>) und schreiben Sie auf Wunsch dazu, was Sie möchten, zum Beispiel «weicher Strich» oder «mehr Farbe». <strong>Zeichnen lassen</strong> schickt das Bild an das Bildmodell. Mehr dazu: <a href="08-bitmaps.html#dlg-ai-art">Mit KI zeichnen lassen</a>.</p>
 <h2 id="simple-pages"><a name="simple-pages"></a>Seiten: der Seitenstreifen</h2>
-<p>Der Seitenstreifen unten zeigt alle Seiten als kleine Bilder. Die aktuelle Seite ist hervorgehoben.</p>
+<p>Der Seitenstreifen rechts neben der Seite zeigt alle Seiten als kleine Bilder untereinander. Die aktuelle Seite ist hervorgehoben.</p>
 <table>
 <thead>
 <tr>
@@ -1946,12 +1946,24 @@ AskPerspective=0
 <td>wechselt zu dieser Seite</td>
 </tr>
 <tr>
+<td>Doppelklick auf ein Seitenbild</td>
+<td>wechselt zu dieser Seite und passt sie ins Fenster ein</td>
+</tr>
+<tr>
+<td>Pfeiltasten</td>
+<td>zur nächsten oder vorherigen Seite</td>
+</tr>
+<tr>
 <td>Ziehen eines Seitenbilds</td>
 <td>ordnet die Seiten neu (ein Rückgängig-Schritt)</td>
 </tr>
 <tr>
-<td>Rechtsklick</td>
-<td><strong>Duplizieren</strong> oder <strong>Löschen</strong> der Seite</td>
+<td>Rechtsklick auf ein Seitenbild</td>
+<td><strong>Duplizieren</strong> oder <strong>Löschen</strong> der Seite, dazu <strong>Seiten rechts</strong> und <strong>Seiten unten</strong></td>
+</tr>
+<tr>
+<td>Rechtsklick daneben</td>
+<td><strong>Seiten rechts</strong> und <strong>Seiten unten</strong></td>
 </tr>
 <tr>
 <td><strong>+</strong></td>
@@ -1967,7 +1979,14 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>In einem niedrigen Fenster (zum Beispiel auf einem kleinen Notebook) wird der Streifen schmaler: Die Seitenbilder werden kleiner und tragen ihre Nummer selbst. So bleibt mehr Platz für die Seite.</p>
+<h3 id="simple-pages-placement"><a name="simple-pages-placement"></a>Rechts oder unten</h3>
+<p>Breitbildschirme (16:9) haben wenig Höhe, und Hochformate wie Flyer, Plakate und Briefe richten sich nach der Höhe. Deshalb steht der Streifen von Anfang an rechts: Die Seite wird so grösser. Wer meist im Querformat arbeitet, legt ihn lieber unter die Seite.</p>
+<ul>
+<li><strong>Ansicht › Seiten unten</strong>: der Streifen liegt waagrecht unter der Seite, die Seitenbilder nebeneinander.</li>
+<li><strong>Ansicht › Seiten rechts</strong>: wieder senkrecht rechts.</li>
+</ul>
+<p>Dieselben zwei Befehle stehen im Kontextmenü des Streifens. TANGENTA merkt sich die Wahl für den nächsten Start. Öffnen Sie über <strong>Mehr …</strong> ein Andockfenster wie <strong>Objekteigenschaften</strong>, steht es links neben dem Streifen; der Streifen behält seine Breite.</p>
+<p>In einem kleinen Fenster wird der Streifen kompakter: Die Seitenbilder werden kleiner und tragen ihre Nummer selbst. Rechts geschieht das in einem schmalen Fenster (weniger als 1400 Pixel breit), unten in einem niedrigen (weniger als 900 Pixel hoch). So bleibt mehr Platz für die Seite.</p>
 <h2 id="simple-resize"><a name="simple-resize"></a>Grösse ändern</h2>
 <p><strong>Grösse ändern …</strong> in der oberen Leiste oder im Menü <strong>Datei</strong> macht aus Ihrem Dokument dasselbe in einem anderen Format, zum Beispiel aus einem A4-Plakat einen Instagram-Beitrag.</p>
 <ol>

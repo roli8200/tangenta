@@ -170,7 +170,7 @@ Adobe, Illustrator and InDesign are trademarks of Adobe Inc. TANGENTA is not aff
 | Menu bar | top | short menus with the most important commands; on the right, switching the perspective |
 | [Top bar](#simple-topbar) | below it | start page, undo, name and format of the document, **Resize …**, **Download** |
 | [Context bar](#simple-context) | below it | color, font, size and more for whatever is selected; plus the short [context menu](#simple-contextmenu) with the right mouse button |
-| [Sidebar](#simple-sidebar) | left | templates, layouts, elements, text, photos, image search, brand, AI and layers |
+| [Sidebar](#simple-sidebar) | left | templates, brand, layouts, elements, text, photos, image search, AI and layers |
 | Drawing area | center | the page |
 | [Page strip](#simple-pages) | bottom | all pages as thumbnails, new pages, zoom |
 | Status bar | very bottom | mouse position, information about the selection, messages |
@@ -244,12 +244,12 @@ The sidebar on the left contains everything you put on the page. It consists of 
 | Tab | Contents |
 |---|---|
 | [Templates](#simple-vorlagen) | ready-made designs for the page, as a new page or as a new document |
+| [Brand](#simple-marke) | brand colors, fonts, logos and paragraph styles from the CI package; [color palettes and font pairs](#simple-marke-styles) for the whole document |
 | [Layouts](#simple-layouts) | basic layouts with photo fields, texts and color areas for the current page |
 | [Elements](#simple-elemente) | shapes, lines, icons, stickers, photo frames, grids, charts, backgrounds, table, QR code |
 | [Text](#simple-text) | heading, subtitle, body text, the document's paragraph styles and ready-made [font combinations](#simple-text-combos) |
 | [Photos](#simple-fotos) | your own images and the images that are already in the document |
 | [Image Search](#simple-bildersuche) | free photos and icons from the internet, with author and license |
-| [Brand](#simple-marke) | brand colors, fonts, logos and paragraph styles from the CI package; [color palettes and font pairs](#simple-marke-styles) for the whole document |
 | [AI](#simple-ki) | draw images with AI, enhance, expand, cut out, translate texts |
 | [Layers](#simple-ebenen) | the objects on the page as a list: select, order, hide, lock |
 

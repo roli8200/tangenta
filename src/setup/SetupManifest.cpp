@@ -19,6 +19,14 @@ QStringList Manifest::templateLanguages() const
     return out;
 }
 
+QStringList Manifest::uiLanguageCodes() const
+{
+    QStringList out;
+    for (const UiLanguageInfo& l : uiLanguages)
+        out << l.code;
+    return out;
+}
+
 QStringList Manifest::templateCategories() const
 {
     QStringList out;
@@ -103,6 +111,8 @@ Manifest Manifest::fromJson(const QByteArray& json, QString* error)
     m.setupFile = str(o, "setupFile");
     m.setupUrl = str(o, "setupUrl");
     m.programBytes = num(o, "programBytes");
+    m.build = o.value(QStringLiteral("build")).toInt();
+    m.directMlEmbedded = o.value(QStringLiteral("directMl")).toBool();
     for (const QJsonValue& v : o.value(QStringLiteral("models")).toArray()) {
         const QJsonObject x = v.toObject();
         ModelInfo mi;
@@ -142,6 +152,12 @@ Manifest Manifest::fromJson(const QByteArray& json, QString* error)
         t.bytes = num(x, "bytes");
         if (!t.lang.isEmpty() && !t.category.isEmpty())
             m.templates << t;
+    }
+    for (const QJsonValue& v : o.value(QStringLiteral("uiLanguages")).toArray()) {
+        const QJsonObject x = v.toObject();
+        const QString code = str(x, "code").toLower();
+        if (!code.isEmpty() && code != QLatin1String("de"))
+            m.uiLanguages << UiLanguageInfo{code, num(x, "bytes")};
     }
     for (const QJsonValue& v : o.value(QStringLiteral("slides")).toArray()) {
         const QJsonObject x = v.toObject();
