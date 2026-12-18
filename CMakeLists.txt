@@ -115,9 +115,25 @@ endif()
 if(NOT VEK_RC_BUILD MATCHES "^[0-9]+$" OR VEK_RC_BUILD GREATER 65535)
     message(FATAL_ERROR "Baunummer «${VEK_RC_BUILD}» ungültig (0..65535; VEK_BUILD_NUMBER bzw. BUILD_NUMBER)")
 endif()
+# Name der Ausgabe (ROKA 18.12.2026): Eigenname, in keiner Sprache übersetzt, im Startbild unter der Versionszeile, in
+# «Über TANGENTA» und bei tangenta --version. Leer = keiner. Gilt nur für die Version, für die er gesetzt ist.
+if(NOT DEFINED VEK_RELEASE_NAME)
+    if(PROJECT_VERSION VERSION_EQUAL 0.95)
+        set(VEK_RELEASE_NAME "Christmas Release")
+    else()
+        set(VEK_RELEASE_NAME "")
+    endif()
+endif()
+if(VEK_RELEASE_NAME MATCHES "[\"\\]")
+    message(FATAL_ERROR "VEK_RELEASE_NAME ohne Anführungszeichen und Backslash")
+endif()
+set(VEK_RELEASE_SUFFIX "")
+if(NOT "${VEK_RELEASE_NAME}" STREQUAL "")
+    set(VEK_RELEASE_SUFFIX " – ${VEK_RELEASE_NAME}")
+endif()
 # Für den Programmcode (src/core/BuildInfo.cpp, src/app/main.cpp): nur diese Dateien übersetzt eine neue Nummer neu
 file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-build.h CONTENT
-    "#define VEK_BUILD_NUMBER ${VEK_RC_BUILD}\n#define VEK_BUILD_TEXT \"${VEK_RC_BUILD}\"\n")
+    "#define VEK_BUILD_NUMBER ${VEK_RC_BUILD}\n#define VEK_BUILD_TEXT \"${VEK_RC_BUILD}\"\n#define VEK_RELEASE_NAME \"${VEK_RELEASE_NAME}\"\n#define VEK_RELEASE_SUFFIX \"${VEK_RELEASE_SUFFIX}\"\n")
 set(VEK_RC_PATCH 0)
 if(NOT "${PROJECT_VERSION_PATCH}" STREQUAL "")
     set(VEK_RC_PATCH ${PROJECT_VERSION_PATCH})
@@ -631,6 +647,7 @@ if(VEK_BUILD_APP)
         src/app/TangentaStyle.cpp
         src/app/Theme.cpp
         src/app/Splash.cpp
+        src/app/Season.cpp
         src/app/StartPanel.cpp
         src/app/TemplateSearch.cpp
         src/app/BusyStripe.cpp
@@ -638,6 +655,7 @@ if(VEK_BUILD_APP)
         src/app/LanguagePicker.cpp
         src/app/PageTranslator.cpp
         src/app/UpdateCheck.cpp
+        src/app/FeedbackDialog.cpp
         src/app/MaterialDownloader.cpp
         src/app/HelpWindow.cpp
         src/app/HelpButton.cpp
@@ -713,7 +731,7 @@ if(VEK_BUILD_APP)
     set_source_files_properties(src/app/SimpleGraphics.cpp PROPERTIES COMPILE_DEFINITIONS VEK_GRAPHICS_SOURCE="${VEK_GRAPHICS_SOURCE}")
     qt_add_resources(vekapp "claude-skill" PREFIX "/claude-skill" BASE resources/claude-skill FILES resources/claude-skill/SKILL.md)
     qt_add_resources(vekapp "brand" PREFIX "/brand" BASE resources/brand FILES
-        resources/brand/tangenta.svg resources/brand/tangenta-mark.svg
+        resources/brand/tangenta.svg resources/brand/tangenta-mark.svg resources/brand/santa-hat.svg
         resources/brand/tangenta-16.png resources/brand/tangenta-24.png
         resources/brand/tangenta-32.png resources/brand/tangenta-48.png
         resources/brand/tangenta-64.png resources/brand/tangenta-128.png

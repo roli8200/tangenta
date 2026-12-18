@@ -6,6 +6,7 @@
 #include "BusyStripe.h"
 #include "DocumentIO.h"
 #include "Icons.h"
+#include "Season.h"
 #include "SimpleUsage.h"
 #include "TemplatePages.h"
 #include "TemplatesEmptyState.h"
@@ -672,7 +673,9 @@ StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
         auto* head = new QHBoxLayout;
         head->setSpacing(14);
         auto* mark = new QLabel(column);
-        mark->setPixmap(QIcon(QStringLiteral(":/brand/tangenta.svg")).pixmap(QSize(44, 44)));
+        mark->setObjectName(QStringLiteral("startLoadingMark"));
+        // in der Saison mit Mütze (Season.h)
+        season::setBrandMark(mark, 44, m_loading);
         head->addWidget(mark);
         auto* names = new QVBoxLayout;
         names->setSpacing(0);
@@ -765,7 +768,8 @@ QWidget* StartPanel::buildHome()
     brand->setSpacing(10);
     brand->addStretch(1);
     auto* mark = new QLabel(hero);
-    mark->setPixmap(QIcon(QStringLiteral(":/brand/tangenta.svg")).pixmap(QSize(30, 30)));
+    mark->setObjectName(QStringLiteral("startMark"));
+    season::setBrandMark(mark, 30, hero);
     brand->addWidget(mark);
     auto* title = new QLabel(QStringLiteral("TANGENTA"), hero);
     title->setObjectName(QStringLiteral("startTitle"));

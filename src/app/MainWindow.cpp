@@ -82,6 +82,7 @@
 #include "CdrImport.h"
 #include "DxfImport.h"
 #include "FontFile.h"
+#include "FeedbackDialog.h"
 #include "FontInstallDialog.h"
 #include "FontMatchDialog.h"
 #include "ImpositionDialog.h"
@@ -2255,6 +2256,13 @@ void MainWindow::createMenusAndToolbars()
     });
     videos->setObjectName(QStringLiteral("tutorialVideos"));
     help->addAction(icon(QStringLiteral("help-update")), tr("Nach neuer &Version suchen …"), this, [this] { checkForUpdates(true); });
+    // Rückmeldung an tangenta.ch (ROKA 18.12.2026)
+    QAction* feedbackAction = help->addAction(icon(QStringLiteral("help-feedback")), tr("&Feedback senden …"), this, [this] {
+        auto* dialog = new FeedbackDialog(feedback::SystemInfo::current(perspective::key(m_perspectives->current())), this);
+        dialog->setAttribute(Qt::WA_DeleteOnClose);
+        dialog->open();
+    });
+    feedbackAction->setObjectName(QStringLiteral("helpFeedback"));
     help->addSeparator();
     QAction* about = help->addAction(icon(QStringLiteral("help-about")), tr("Ü&ber TANGENTA …"), this, [this] { showAbout(this); });
     about->setObjectName(QStringLiteral("about"));
@@ -6469,6 +6477,7 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("vek::AiExpandDialog"), QStringLiteral("dlg-ai-expand")},
         {QStringLiteral("vek::AiImageDialog"), QStringLiteral("dlg-ai-image")},
         {QStringLiteral("vek::AiGenerateDialog"), QStringLiteral("dlg-ai-generate")},
+        {QStringLiteral("vek::FeedbackDialog"), QStringLiteral("dlg-feedback")},
         {QStringLiteral("vek::UpscaleDialog"), QStringLiteral("dlg-ai-upscale")},
         {QStringLiteral("vek::PrintCheckDialog"), QStringLiteral("simple-print-check")},
         {QStringLiteral("vek::SimpleColumnsDialog"), QStringLiteral("simple-columns")},

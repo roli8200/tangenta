@@ -21,7 +21,7 @@ from tutorials import VIDEOS
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 LANGS = ['de', 'en', 'fr', 'it']
-PAGES = ['index', 'features', 'tutorials', 'ai', 'download', 'privacy']
+PAGES = ['index', 'features', 'tutorials', 'ai', 'download', 'privacy', 'feedback']
 DOMAIN = 'https://tangenta.ch'
 GITHUB = 'https://github.com/roli8200/tangenta'
 RELEASES = GITHUB + '/releases/latest'
@@ -39,7 +39,8 @@ EXTRAS = ['templates', 'fonts', 'models']
 PUBLISHER = {'@type': 'Organization', 'name': 'Roland Käser (InterSoft Networks)', 'url': 'https://intersoft-networks.ch'}
 # Vorschaubild je Seite (Open Graph, Twitter, JSON-LD)
 OG_IMAGE = {'index': '01-hauptfenster.png', 'features': '06-andockfenster.png', 'tutorials': '01-hauptfenster.png',
-            'ai': '02-ki-assistent.png', 'download': '01-hauptfenster.png', 'privacy': '01-hauptfenster.png'}
+            'ai': '02-ki-assistent.png', 'download': '01-hauptfenster.png', 'privacy': '01-hauptfenster.png',
+            'feedback': '01-hauptfenster.png'}
 # Code signing policy (Bedingung der SignPath Foundation: Begriff auf Start- und Downloadseite, beide Namen verlinkt,
 # Rollen, Datenschutz). Platzhalter in den Texten: {signpath}, {roka}, {privacy}, {download}
 SIGNPATH_IO = '<a href="https://about.signpath.io">SignPath.io</a>'
@@ -70,6 +71,9 @@ PRIVACY_LINKS = [
 ]
 # Stand der Gestaltung im Link: Browser halten styles.css 7 Tage, eine Änderung soll sofort gelten
 CSS_VERSION = hashlib.sha256(open(os.path.join(SITE, 'styles.css'), 'rb').read()).hexdigest()[:10]
+# Ebenso das Skript des Feedback-Formulars (eigenes Skript, auch als Worker für den Arbeitsnachweis)
+FEEDBACK_JS_VERSION = hashlib.sha256(open(os.path.join(SITE, 'feedback.js'), 'rb').read()).hexdigest()[:10]
+FEEDBACK_KINDS = ['bug', 'wish', 'praise', 'question']  # wie feedback.php und Hilfe › Feedback senden im Programm
 SYSTEMS = ('Windows 10, Windows 11, macOS 13 or later, Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04, Fedora 43, '
            'AlmaLinux, Rocky Linux and RHEL 9 and 10, openSUSE Tumbleweed, openSUSE Leap 16')
 # Tutorials: Rubriken in dieser Reihenfolge; Videos und Vorschaubilder erzeugt web_tutorials.py (YouTube-Werkzeuge)
@@ -138,7 +142,8 @@ def links(lang, s):
     """Setzt die Links der Code signing policy in Texte ein."""
     sentence = SIGNPATH_SENTENCE if lang == 'en' else f'<span lang="en">{SIGNPATH_SENTENCE}</span>'
     for key, value in (('{signpath}', sentence), ('{roka}', DEVELOPER),
-                       ('{privacy}', rel(lang, lang, 'privacy')), ('{download}', rel(lang, lang, 'download'))):
+                       ('{privacy}', rel(lang, lang, 'privacy')), ('{download}', rel(lang, lang, 'download')),
+                       ('{feedback}', rel(lang, lang, 'feedback'))):
         s = s.replace(key, value)
     return s
 
@@ -250,7 +255,7 @@ def footer(t, lang):
       <p>{f['claim']}</p>
     </div>
     <div><h4>{f['program']}</h4><a href="{r('features')}">{t['nav']['features']}</a><a href="{r('tutorials')}">{t['nav']['tutorials']}</a><a href="{r('ai')}">{t['nav']['ai']}</a><a href="{help_rel(lang)}">{t['nav']['help']}</a><a href="{r('download')}">{t['nav']['download']}</a></div>
-    <div><h4>{f['project']}</h4><a href="{GITHUB}">GitHub</a><a href="{CHANNEL}">YouTube</a><a href="{GITHUB}/blob/main/BUILD.md">{f['build']}</a><a href="{GITHUB}/issues">{f['issues']}</a></div>
+    <div><h4>{f['project']}</h4><a href="{GITHUB}">GitHub</a><a href="{CHANNEL}">YouTube</a><a href="{GITHUB}/blob/main/BUILD.md">{f['build']}</a><a href="{GITHUB}/issues">{f['issues']}</a><a href="{r('feedback')}">{f['feedback']}</a></div>
     <div><h4>{f['publisher']}</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="{GITHUB}/blob/main/LICENSE">{f['license']}</a><a href="{r('privacy')}">{f['privacy']}</a></div>
   </div>
   <p class="fine">© 2026 Roland Käser (InterSoft Networks) · {f['fine']}</p>
@@ -803,10 +808,10 @@ def privacy_page(t, lang):
     th = ''.join(f'<th>{x}</th>' for x in p['request']['th'])
     rows = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in p['request']['rows'])
     services = ''.join(f'<li><a href="{url}">{esc(name)}</a></li>' for name, url in PRIVACY_LINKS)
-    section = lambda num, key: f'''<section class="section narrow">
+    section = lambda num, key: f'''<section class="section narrow" id="{key}">
     {label(num, p[key]['label'])}
     <h2>{p[key]['h2']}</h2>
-    {'\n    '.join(f'<p class="sub{" small" if i else ""}">{s}</p>' for i, s in enumerate(p[key]['text']))}
+    {'\n    '.join(f'<p class="sub{" small" if i else ""}">{links(lang, s)}</p>' for i, s in enumerate(p[key]['text']))}
   </section>'''
     return f'''<main id="top">
   {page_hero(p['hero'])}
@@ -829,8 +834,48 @@ def privacy_page(t, lang):
 
   {section('04', 'site')}
 
-  {section('05', 'contact')}
+  {section('05', 'feedback')}
+
+  {section('06', 'contact')}
 </main>
+'''
+
+
+def feedback_page(t, lang):
+    """Feedback-Formular: gleiche Felder wie Hilfe › Feedback senden im Programm; feedback.js holt die Aufgabe von
+    feedback.php, löst den Arbeitsnachweis (ALTCHA-Schema) in einem Worker und sendet JSON. Ohne fremde Dienste."""
+    p = t['feedback']
+    pre = prefix(lang)
+    kinds = ''.join(f'<label class="fb-kind"><input type="radio" name="kind" value="{k}"{" checked" if i == 0 else ""}><span>{name}</span></label>'
+                    for i, (k, name) in enumerate(zip(FEEDBACK_KINDS, p['kinds'])))
+    texts = esc(json.dumps(p['js'], ensure_ascii=False))
+    script = f'{pre}feedback.js?v={FEEDBACK_JS_VERSION}'
+    return f'''<main id="top">
+  {page_hero(p['hero'])}
+
+  <section class="section narrow fb-section">
+    <form class="fb-form" id="feedback-form" action="{pre}feedback.php" method="post" novalidate data-lang="{lang}" data-worker="{script}" data-texts="{texts}">
+      <fieldset class="fb-kinds"><legend>{p['kind']}</legend>{kinds}</fieldset>
+      <label class="fb-field" for="fb-message">{p['message']}</label>
+      <textarea id="fb-message" name="message" rows="8" maxlength="5000" required placeholder="{esc(p['placeholder'])}"></textarea>
+      <p class="fb-count" id="fb-count">0 / 5000</p>
+      <label class="fb-field" for="fb-email">{p['email']}</label>
+      <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="{esc(p['email_ph'])}">
+      <div class="fb-hp" aria-hidden="true"><label for="fb-homepage">{p['honeypot']}</label><input id="fb-homepage" name="homepage" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="fb-check"><input id="fb-system" name="system" type="checkbox" checked> {p['system']}</label>
+      <details class="fb-details"><summary>{p['what']}</summary><pre id="fb-system-text"></pre></details>
+      <p class="fb-privacy">{links(lang, p['privacy'])}</p>
+      <div class="fb-actions">
+        <button class="btn btn-primary" type="submit" id="fb-send">{p['send']}</button>
+        <span class="fb-status" id="fb-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="fb-fallback" id="fb-fallback" hidden><button class="btn btn-ghost btn-small" type="button" id="fb-copy">{p['copy']}</button><a class="btn btn-ghost btn-small" id="fb-mail" href="mailto:info@intersoft-networks.ch">{p['mail']}</a></div>
+      <noscript><p class="fb-privacy">{p['noscript']}</p></noscript>
+    </form>
+    <div class="fb-done" id="fb-done" hidden tabindex="-1"><div class="fb-mark" aria-hidden="true"></div><h2>{p['done_h']}</h2><p class="sub">{p['done_p']}</p></div>
+  </section>
+</main>
+<script src="{script}" defer></script>
 '''
 
 
@@ -1013,7 +1058,7 @@ def sitemap():
         for p in PAGES:
             alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{a}" href="{page_url(a, p)}"/>' for a in LANGS)
             alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("de", p)}"/>'
-            prio = '1.0' if p == 'index' else '0.3' if p == 'privacy' else '0.8'
+            prio = '1.0' if p == 'index' else '0.3' if p in ('privacy', 'feedback') else '0.8'
             entries.append(f'  <url>\n    <loc>{page_url(l, p)}</loc>{alts}\n    <changefreq>monthly</changefreq>\n'
                            f'    <priority>{prio}</priority>\n  </url>')
     for url in HELP_URLS:
@@ -1111,7 +1156,7 @@ def main():
         out = SITE if l == 'de' else os.path.join(SITE, l)
         os.makedirs(out, exist_ok=True)
         bodies = {'index': home, 'features': features, 'tutorials': tutorials_page, 'ai': ai_page, 'download': download_page,
-                  'privacy': privacy_page}
+                  'privacy': privacy_page, 'feedback': feedback_page}
         for page in PAGES:
             title, description = t['meta'][page]
             body = bodies[page](t, l)

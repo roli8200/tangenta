@@ -74,6 +74,7 @@
 #include "TangentaStyle.h"
 #include "Theme.h"
 #include "Splash.h"
+#include "Season.h"
 #include "StartPanel.h"
 #include "TemplateSearch.h"
 #include "LanguageBar.h"
@@ -108,6 +109,13 @@
 #include <QTreeWidget>
 #include <QTextBrowser>
 #include "UpdateCheck.h"
+#include "FeedbackDialog.h"
+#include <QDateTime>
+#include <QSysInfo>
+#include <QCryptographicHash>
+#include <QDesktopServices>
+#include <QMessageAuthenticationCode>
+#include <QNetworkProxyFactory>
 #include "DirectMlOffer.h"
 #include <QMenuBar>
 #include <QStyleFactory>
@@ -462,6 +470,100 @@ public:
         }
         return done(405, "Method Not Allowed");
     }
+};
+
+// Kleiner Feedback-Server für Hilfe › Feedback senden: GET ?challenge (ALTCHA-Format) und POST mit Prüfung der Lösung
+class FakeFeedback : public QTcpServer {
+public:
+    QByteArray key = "fake-feedback-key";
+    QByteArray salt;
+    qint64 number = 777;
+    int failStatus = 0;        // gesetzt: POST antwortet mit diesem Status und failCode
+    QByteArray failCode;
+    QJsonObject lastBody;      // zuletzt empfangene Nachricht
+    bool solutionOk = false;   // Lösung der letzten Nachricht stimmte
+    QStringList log;
+
+    FakeFeedback()
+    {
+        salt = "0123456789abcdef01234567?expires=" + QByteArray::number(QDateTime::currentSecsSinceEpoch() + 600) + "&";
+        connect(this, &QTcpServer::newConnection, this, [this] {
+            while (QTcpSocket* socket = nextPendingConnection()) {
+                auto* buffer = new QByteArray;
+                connect(socket, &QTcpSocket::readyRead, socket, [this, socket, buffer] {
+                    buffer->append(socket->readAll());
+                    const int end = buffer->indexOf("\r\n\r\n");
+                    if (end < 0)
+                        return;
+                    const QList<QByteArray> lines = buffer->left(end).split('\n');
+                    int length = 0;
+                    for (const QByteArray& line : lines)
+                        if (line.toLower().startsWith("content-length:"))
+                            length = line.mid(15).trimmed().toInt();
+                    if (buffer->size() < end + 4 + length)
+                        return;
+                    const QList<QByteArray> first = lines.first().split(' ');
+                    const QByteArray body = buffer->mid(end + 4, length);
+                    buffer->remove(0, end + 4 + length);
+                    socket->write(answer(first.value(0), first.value(1), body));
+                    socket->flush();
+                    socket->disconnectFromHost();
+                });
+                connect(socket, &QTcpSocket::disconnected, socket, [socket, buffer] {
+                    delete buffer;
+                    socket->deleteLater();
+                });
+            }
+        });
+    }
+
+    QByteArray challenge() const { return QCryptographicHash::hash(salt + QByteArray::number(number), QCryptographicHash::Sha256).toHex(); }
+
+    static QByteArray reply(int status, const QJsonObject& o)
+    {
+        const QByteArray body = QJsonDocument(o).toJson(QJsonDocument::Compact);
+        return "HTTP/1.1 " + QByteArray::number(status) + " X\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "
+               + QByteArray::number(body.size()) + "\r\n\r\n" + body;
+    }
+
+    QByteArray answer(const QByteArray& verb, const QByteArray& path, const QByteArray& body)
+    {
+        log << QString::fromLatin1(verb + ' ' + path);
+        if (verb == "GET" && path.endsWith("?challenge")) {
+            const QByteArray c = challenge();
+            return reply(200, {{QStringLiteral("algorithm"), QStringLiteral("SHA-256")},
+                               {QStringLiteral("challenge"), QString::fromLatin1(c)},
+                               {QStringLiteral("maxnumber"), 5000},
+                               {QStringLiteral("salt"), QString::fromLatin1(salt)},
+                               {QStringLiteral("signature"),
+                                QString::fromLatin1(QMessageAuthenticationCode::hash(c, key, QCryptographicHash::Sha256).toHex())}});
+        }
+        if (verb != "POST")
+            return reply(405, {{QStringLiteral("ok"), false}, {QStringLiteral("code"), QStringLiteral("method_not_allowed")}});
+        lastBody = QJsonDocument::fromJson(body).object();
+        const QJsonObject solution = QJsonDocument::fromJson(QByteArray::fromBase64(lastBody.value(QStringLiteral("altcha")).toString().toLatin1())).object();
+        const QByteArray c = solution.value(QStringLiteral("challenge")).toString().toLatin1();
+        solutionOk = solution.value(QStringLiteral("number")).toInteger() == number && c == challenge()
+                     && QCryptographicHash::hash(solution.value(QStringLiteral("salt")).toString().toLatin1()
+                                                     + QByteArray::number(solution.value(QStringLiteral("number")).toInteger()),
+                                                 QCryptographicHash::Sha256).toHex() == c
+                     && solution.value(QStringLiteral("signature")).toString().toLatin1()
+                            == QMessageAuthenticationCode::hash(c, key, QCryptographicHash::Sha256).toHex();
+        if (failStatus)
+            return reply(failStatus, {{QStringLiteral("ok"), false}, {QStringLiteral("code"), QString::fromLatin1(failCode)}});
+        if (!solutionOk)
+            return reply(403, {{QStringLiteral("ok"), false}, {QStringLiteral("code"), QStringLiteral("challenge_invalid")}});
+        return reply(200, {{QStringLiteral("ok"), true}, {QStringLiteral("code"), QStringLiteral("ok")}});
+    }
+};
+
+// Fängt mailto-Adressen ab, statt ein Mailprogramm zu öffnen
+class FeedbackUrlCatcher : public QObject {
+    Q_OBJECT
+public:
+    QList<QUrl> urls;
+public slots:
+    void open(const QUrl& url) { urls << url; }
 };
 
 class TestTools : public QObject {
@@ -39851,7 +39953,9 @@ private slots:
         version.start(exe, {QStringLiteral("--version")});
         QVERIFY(version.waitForFinished(30000));
         const QString out = QString::fromUtf8(version.readAllStandardOutput());
-        QVERIFY2(out.startsWith(QStringLiteral("TANGENTA ")) && out.section(QLatin1Char('\n'), 0, 0).trimmed().endsWith(QStringLiteral(" ") + tag), qPrintable(out.left(60)));
+        // mit Name der Ausgabe: «TANGENTA 0.95 Build 673 – Christmas Release»
+        const QString release = vek::releaseName().isEmpty() ? QString() : QStringLiteral(" – ") + vek::releaseName();
+        QVERIFY2(out.startsWith(QStringLiteral("TANGENTA ")) && out.section(QLatin1Char('\n'), 0, 0).trimmed().endsWith(QStringLiteral(" ") + tag + release), qPrintable(out.left(60)));
 #ifdef Q_OS_WIN
         // 4. Feld von FILEVERSION und PRODUCTVERSION (VS_FIXEDFILEINFO) = Baunummer, in jeder eigenen Datei
         for (const char* name : {"tangenta.exe", "tangenta-thumbs.dll", "tangenta-setup.exe"}) {
@@ -40136,6 +40240,404 @@ private slots:
             QVERIFY(window.findChild<QAction*>(QStringLiteral("viewPageStripRight"))->isChecked());
             simpleCleanUp(window);
         }
+    }
+    // --- Hilfe › Feedback senden (ROKA 18.12.2026) ---------------------------------------------------------------
+private:
+    static feedback::SystemInfo feedbackTestInfo()
+    {
+        feedback::SystemInfo info;
+        info.version = QStringLiteral("0.95");
+        info.build = QStringLiteral("4711");
+        info.os = QStringLiteral("Windows 11 Version 24H2 (10.0.26100, x86_64)");
+        info.language = QStringLiteral("de");
+        info.perspective = QStringLiteral("Simple");
+        return info;
+    }
+
+private slots:
+    void feedbackDialogFields()
+    {
+        FeedbackDialog dialog(feedbackTestInfo());
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QCOMPARE(dialog.property("helpTopic").toString(), QStringLiteral("dlg-feedback"));
+        // Art: vier Knöpfe, «Fehler» vorgewählt
+        for (const char* k : {"bug", "wish", "praise", "question"})
+            QVERIFY(dialog.findChild<QPushButton*>(QStringLiteral("feedbackKind-") + QLatin1String(k)));
+        QVERIFY(dialog.findChild<QPushButton*>(QStringLiteral("feedbackKind-bug"))->isChecked());
+        QCOMPARE(dialog.message().kind, feedback::Kind::Bug);
+        QTest::mouseClick(dialog.findChild<QPushButton*>(QStringLiteral("feedbackKind-wish")), Qt::LeftButton);
+        QCOMPARE(dialog.message().kind, feedback::Kind::Wish);
+        auto* text = dialog.findChild<QPlainTextEdit*>(QStringLiteral("feedbackMessage"));
+        auto* email = dialog.findChild<QLineEdit*>(QStringLiteral("feedbackEmail"));
+        auto* system = dialog.findChild<QCheckBox*>(QStringLiteral("feedbackSystem"));
+        auto* send = dialog.findChild<QPushButton*>(QStringLiteral("feedbackSend"));
+        auto* count = dialog.findChild<QLabel*>(QStringLiteral("feedbackCount"));
+        QVERIFY(text && email && system && send && count);
+        QVERIFY(text->placeholderText().contains(QStringLiteral("Funktion")));
+        QVERIFY(system->isChecked());
+        QVERIFY(email->text().isEmpty());
+        QCOMPARE(count->text(), QStringLiteral("0 / 5000"));
+        QVERIFY(!send->isEnabled()); // leer: nichts zu senden
+        text->setFocus();
+        QTest::keyClicks(text, QStringLiteral("Bitte Ebenen sperren"));
+        QVERIFY(send->isEnabled());
+        QCOMPARE(count->text(), QStringLiteral("20 / 5000"));
+        // E-Mail freiwillig, aber wenn, dann gültig
+        QTest::keyClicks(email, QStringLiteral("anna@"));
+        QVERIFY(!send->isEnabled());
+        QVERIFY(dialog.findChild<QLabel*>(QStringLiteral("feedbackEmailHint"))->isVisible());
+        QTest::keyClicks(email, QStringLiteral("example.org"));
+        QVERIFY(send->isEnabled());
+        QVERIFY(!dialog.findChild<QLabel*>(QStringLiteral("feedbackEmailHint"))->isVisible());
+        // Länge
+        text->setPlainText(QString(5001, QLatin1Char('x')));
+        QVERIFY(!send->isEnabled());
+        text->setPlainText(QString(5000, QChar(0xe4)));
+        QVERIFY(send->isEnabled());
+        // Datenschutz-Link
+        auto* privacy = dialog.findChild<QLabel*>(QStringLiteral("feedbackPrivacy"));
+        QVERIFY(privacy && privacy->text().contains(QStringLiteral("tangenta.ch/")) && privacy->text().contains(QStringLiteral("#feedback")));
+        // Nachricht ohne Systemangaben
+        system->setChecked(false);
+        QVERIFY(!dialog.message().system);
+        QVERIFY(!dialog.message().toJson().contains(QStringLiteral("system")));
+        QCOMPARE(dialog.message().toJson().value(QStringLiteral("kind")).toString(), QStringLiteral("wish"));
+        QCOMPARE(dialog.message().toJson().value(QStringLiteral("source")).toString(), QStringLiteral("app"));
+        QCOMPARE(dialog.message().subject(), QStringLiteral("TANGENTA-Feedback: Wunsch (Programm)"));
+    }
+
+    void feedbackSystemInfoPreview()
+    {
+        FeedbackDialog dialog(feedbackTestInfo());
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        auto* toggle = dialog.findChild<QToolButton*>(QStringLiteral("feedbackDetailsToggle"));
+        auto* details = dialog.findChild<QLabel*>(QStringLiteral("feedbackDetails"));
+        QVERIFY(toggle && details);
+        QVERIFY(!details->isVisible()); // zugeklappt
+        QTest::mouseClick(toggle, Qt::LeftButton);
+        QVERIFY(details->isVisible());
+        // Genau das, was gesendet wird
+        QCOMPARE(details->text(), QStringLiteral("Version: 0.95\nBuild: 4711\nBetriebssystem: Windows 11 Version 24H2 (10.0.26100, x86_64)\n"
+                                                 "Sprache: de\nPerspektive: Simple"));
+        const QJsonObject sent = dialog.message().toJson().value(QStringLiteral("system")).toObject();
+        QCOMPARE(sent.keys(), (QStringList{QStringLiteral("build"), QStringLiteral("language"), QStringLiteral("os"), QStringLiteral("perspective"),
+                                           QStringLiteral("version")}));
+        for (const auto& [label, value] : feedbackTestInfo().lines())
+            QVERIFY2(details->text().contains(label + QStringLiteral(": ") + value), qPrintable(label));
+        QCOMPARE(sent.value(QStringLiteral("build")).toString(), QStringLiteral("4711"));
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            dialog.findChild<QPlainTextEdit*>(QStringLiteral("feedbackMessage"))->setPlainText(QStringLiteral("Beim Export nach PDF fehlt die Ebene «Hintergrund»."));
+            dialog.adjustSize();
+            dialog.grab().save(dir + QStringLiteral("/feedback-hell.png"));
+            theme::apply(theme::Scheme::Dark);
+            QCoreApplication::processEvents();
+            dialog.grab().save(dir + QStringLiteral("/feedback-dunkel.png"));
+            theme::apply(theme::Scheme::Light);
+        }
+        // Angaben dieses Rechners: nichts leer, Buildnummer mit Ersatzwert
+        const feedback::SystemInfo here = feedback::SystemInfo::current(QStringLiteral("Advanced"));
+        QVERIFY(!here.version.isEmpty() && !here.build.isEmpty() && !here.language.isEmpty());
+        QVERIFY(here.os.contains(QSysInfo::kernelVersion()));
+        QCOMPARE(here.perspective, QStringLiteral("Advanced"));
+        QCOMPARE(here.language, activeLanguage());
+        // Im Hauptfenster: Hilfe › Feedback senden … in jeder Perspektive
+        PerspectiveScope scope;
+        MainWindow window;
+        auto* menu = window.findChild<QMenu*>(QStringLiteral("menu-help"));
+        auto* action = window.findChild<QAction*>(QStringLiteral("helpFeedback"));
+        QVERIFY(menu && action);
+        QVERIFY(menu->actions().contains(action));
+        QCOMPARE(action->text(), MainWindow::tr("&Feedback senden …"));
+        action->trigger();
+        auto* opened = window.findChild<FeedbackDialog*>();
+        QVERIFY(opened);
+        QVERIFY(opened->message().system);
+        QCOMPARE(opened->message().system->perspective, perspective::key(window.findChild<PerspectiveManager*>()->current()));
+        opened->close();
+    }
+
+    void feedbackPowVector()
+    {
+        // ALTCHA-Schema: SHA-256(salt + Zahl) == challenge, Signatur HMAC-SHA256(Schlüssel, challenge); Vektor unabhängig
+        // mit Python hashlib/hmac gerechnet (wie website/tests/feedback_test.py)
+        const QByteArray json = R"({"algorithm":"SHA-256","challenge":"e9f35879a0f91466612e7ecdf965bd99435685dd27072a816324d1cc1deebc59",)"
+                                R"("maxnumber":50000,"salt":"a1b2c3d4e5f6a7b8c9d0e1f2?expires=1700000000&",)"
+                                R"("signature":"dab9f3d10fd3614133b2f9bda800403cfd938cc21a850de05d7950651b02820e"})";
+        const std::optional<feedback::Challenge> c = feedback::Challenge::fromJson(json);
+        QVERIFY(c);
+        QCOMPARE(c->maxNumber, qint64(50000));
+        QCOMPARE(QMessageAuthenticationCode::hash(c->challenge.toLatin1(), "altcha-test-key", QCryptographicHash::Sha256).toHex(),
+                 c->signature.toLatin1());
+        QElapsedTimer timer;
+        timer.start();
+        QCOMPARE(feedback::solve(*c), qint64(41234));
+        QVERIFY2(timer.elapsed() < 2000, qPrintable(QString::number(timer.elapsed())));
+        // Grenze: hinter maxnumber wird nicht gesucht
+        feedback::Challenge small = *c;
+        small.maxNumber = 41233;
+        QCOMPARE(feedback::solve(small), qint64(-1));
+        // Abbrechen
+        std::atomic_bool cancel{true};
+        QCOMPARE(feedback::solve(*c, &cancel), qint64(-1));
+        // Lösung wie das ALTCHA-Widget: Base64-JSON
+        const QJsonObject p = QJsonDocument::fromJson(QByteArray::fromBase64(feedback::solutionPayload(*c, 41234, 12))).object();
+        QCOMPARE(p.value(QStringLiteral("number")).toInteger(), qint64(41234));
+        QCOMPARE(p.value(QStringLiteral("salt")).toString(), c->salt);
+        QCOMPARE(p.value(QStringLiteral("signature")).toString(), c->signature);
+        QCOMPARE(p.value(QStringLiteral("algorithm")).toString(), QStringLiteral("SHA-256"));
+        // Unbrauchbare Aufgaben
+        QVERIFY(!feedback::Challenge::fromJson(R"({"algorithm":"SHA-1","challenge":"ab","salt":"x","signature":"y","maxnumber":5})"));
+        QVERIFY(!feedback::Challenge::fromJson("kein json"));
+    }
+
+    void feedbackSendMock()
+    {
+        FakeFeedback server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        qputenv("VEK_FEEDBACK_URL", QStringLiteral("http://127.0.0.1:%1/feedback.php").arg(server.serverPort()).toUtf8());
+        QCOMPARE(feedback::challengeUrl().query(), QStringLiteral("challenge"));
+        FeedbackUrlCatcher catcher;
+        QDesktopServices::setUrlHandler(QStringLiteral("mailto"), &catcher, "open");
+        auto fill = [](FeedbackDialog& d) {
+            d.show();
+            d.findChild<QPlainTextEdit*>(QStringLiteral("feedbackMessage"))->setPlainText(QStringLiteral("Der Export nach PDF verliert die Ebene «Hintergrund»."));
+            QTest::keyClicks(d.findChild<QLineEdit*>(QStringLiteral("feedbackEmail")), QStringLiteral("anna@example.org"));
+        };
+        auto page = [](FeedbackDialog& d) { return d.findChild<QStackedWidget*>()->currentIndex(); };
+        // Erfolg: Aufgabe holen, lösen, senden, Dankesseite
+        {
+            FeedbackDialog dialog(feedbackTestInfo());
+            fill(dialog);
+            QTest::mouseClick(dialog.findChild<QPushButton*>(QStringLiteral("feedbackSend")), Qt::LeftButton);
+            QTRY_COMPARE_WITH_TIMEOUT(page(dialog), 1, 10000);
+            QVERIFY(server.solutionOk);
+            QCOMPARE(server.log, (QStringList{QStringLiteral("GET /feedback.php?challenge"), QStringLiteral("POST /feedback.php")}));
+            QCOMPARE(server.lastBody.value(QStringLiteral("kind")).toString(), QStringLiteral("bug"));
+            QCOMPARE(server.lastBody.value(QStringLiteral("email")).toString(), QStringLiteral("anna@example.org"));
+            QCOMPARE(server.lastBody.value(QStringLiteral("source")).toString(), QStringLiteral("app"));
+            QVERIFY(server.lastBody.value(QStringLiteral("message")).toString().contains(QStringLiteral("«Hintergrund»")));
+            QCOMPARE(server.lastBody.value(QStringLiteral("system")).toObject().value(QStringLiteral("build")).toString(), QStringLiteral("4711"));
+            bool thanked = false; // Dankestext nennt die Adresse für die Antwort
+            for (QLabel* l : dialog.findChildren<QLabel*>(QStringLiteral("feedbackLead")))
+                thanked = thanked || (l->isVisible() && l->text().contains(QStringLiteral("anna@example.org")));
+            QVERIFY(thanked);
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+                dialog.grab().save(dir + QStringLiteral("/feedback-dank.png"));
+            QTest::mouseClick(dialog.findChild<QPushButton*>(QStringLiteral("feedbackClose")), Qt::LeftButton);
+            QVERIFY(!dialog.isVisible());
+        }
+        // Fehler vom Server: Meldung und Auswege
+        {
+            server.failStatus = 429;
+            server.failCode = "rate_limited";
+            FeedbackDialog dialog(feedbackTestInfo());
+            fill(dialog);
+            auto* status = dialog.findChild<QLabel*>(QStringLiteral("feedbackStatus"));
+            auto* copy = dialog.findChild<QPushButton*>(QStringLiteral("feedbackCopy"));
+            QTest::mouseClick(dialog.findChild<QPushButton*>(QStringLiteral("feedbackSend")), Qt::LeftButton);
+            QTRY_VERIFY_WITH_TIMEOUT(copy->isVisible(), 10000);
+            QCOMPARE(page(dialog), 0);
+            QVERIFY2(status->text().contains(QStringLiteral("letzten Stunde")), qPrintable(status->text()));
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+                dialog.grab().save(dir + QStringLiteral("/feedback-fehler.png"));
+            QCOMPARE(dialog.findChild<QPushButton*>(QStringLiteral("feedbackSend"))->text(), FeedbackDialog::tr("Erneut senden"));
+            QTest::mouseClick(copy, Qt::LeftButton);
+            const QString clip = QGuiApplication::clipboard()->text();
+            QVERIFY2(clip.startsWith(QStringLiteral("TANGENTA-Feedback: Fehler (Programm)")), qPrintable(clip));
+            QVERIFY(clip.contains(QStringLiteral("«Hintergrund»")) && clip.contains(QStringLiteral("Build: 4711")));
+            QTest::mouseClick(dialog.findChild<QPushButton*>(QStringLiteral("feedbackMail")), Qt::LeftButton);
+            QCOMPARE(catcher.urls.size(), 1);
+            const QUrl mail = catcher.urls.first();
+            QCOMPARE(mail.scheme(), QStringLiteral("mailto"));
+            QCOMPARE(mail.path(), QStringLiteral("info@intersoft-networks.ch"));
+            const QUrlQuery q(mail);
+            QCOMPARE(q.queryItemValue(QStringLiteral("subject"), QUrl::FullyDecoded), QStringLiteral("TANGENTA-Feedback: Fehler (Programm)"));
+            QVERIFY(q.queryItemValue(QStringLiteral("body"), QUrl::FullyDecoded).contains(QStringLiteral("«Hintergrund»")));
+            server.failStatus = 0;
+        }
+        // Keine Verbindung: Server weg
+        {
+            const quint16 port = server.serverPort();
+            server.close();
+            qputenv("VEK_FEEDBACK_URL", QStringLiteral("http://127.0.0.1:%1/feedback.php").arg(port).toUtf8());
+            FeedbackDialog dialog(feedbackTestInfo());
+            fill(dialog);
+            auto* status = dialog.findChild<QLabel*>(QStringLiteral("feedbackStatus"));
+            QTest::mouseClick(dialog.findChild<QPushButton*>(QStringLiteral("feedbackSend")), Qt::LeftButton);
+            QTRY_VERIFY_WITH_TIMEOUT(dialog.findChild<QPushButton*>(QStringLiteral("feedbackMail"))->isVisible(), 15000);
+            QVERIFY2(status->text().contains(QStringLiteral("Keine Verbindung")), qPrintable(status->text()));
+            QVERIFY(dialog.findChild<QPushButton*>(QStringLiteral("feedbackSend"))->isEnabled()); // nochmals versuchen
+        }
+        QDesktopServices::unsetUrlHandler(QStringLiteral("mailto"));
+        qunsetenv("VEK_FEEDBACK_URL");
+        QCOMPARE(feedback::endpoint(), QUrl(QStringLiteral("https://tangenta.ch/feedback.php")));
+        QNetworkProxyFactory::setUseSystemConfiguration(false);
+    }
+    // --- Name der Ausgabe und Weihnachtsmütze (ROKA 18.12.2026) ----------------------------------------------------------
+    // «Christmas Release» (Eigenname, nie übersetzt) unter der Versionszeile des Startbilds, in «Über TANGENTA» und bei
+    // tangenta --version; Mütze auf dem Zeichen vom 1.12. bis 6.1., VEK_SEASON=christmas|none erzwingt sie bzw. schaltet
+    // sie ab; unter season::kMinHatSize bleibt das Zeichen schlicht
+    void christmasReleaseAndHat()
+    {
+        const QByteArray seasonBefore = qgetenv("VEK_SEASON");
+        const QString versionBefore = QApplication::applicationVersion();
+        const auto restore = qScopeGuard([&] {
+            if (seasonBefore.isNull())
+                qunsetenv("VEK_SEASON");
+            else
+                qputenv("VEK_SEASON", seasonBefore);
+            QApplication::setApplicationVersion(versionBefore);
+            theme::apply(theme::Scheme::System);
+        });
+        QApplication::setApplicationVersion(QStringLiteral("0.95"));
+        const QString name = vek::releaseName();
+        QCOMPARE(name, QStringLiteral("Christmas Release")); // 0.95 (CMakeLists.txt: VEK_RELEASE_NAME)
+        const QString withBuild = vek::versionWithBuild(QStringLiteral("0.95"));
+        QCOMPARE(vek::versionWithRelease(QStringLiteral("0.95"), QString()), withBuild);
+        QCOMPARE(vek::versionWithRelease(QStringLiteral("0.95")), withBuild + QStringLiteral(" · Christmas Release"));
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+
+        // Datum: 1. Dezember bis 6. Januar
+        using season::Season;
+        QCOMPARE(season::forDate(QDate(2026, 11, 30)), Season::None);
+        QCOMPARE(season::forDate(QDate(2026, 12, 1)), Season::Christmas);
+        QCOMPARE(season::forDate(QDate(2026, 12, 24)), Season::Christmas);
+        QCOMPARE(season::forDate(QDate(2027, 1, 6)), Season::Christmas);
+        QCOMPARE(season::forDate(QDate(2027, 1, 7)), Season::None);
+        QCOMPARE(season::forDate(QDate()), Season::None);
+        qunsetenv("VEK_SEASON");
+        QCOMPARE(season::current(), season::forDate(QDate::currentDate()));
+
+        // Startbild: Mütze über dem Zeichen (rote Punkte über der Fläche der Linien), Name in Gold unter der Versionszeile
+        const auto hatPixels = [](const QImage& img) {
+            int n = 0;
+            for (int x = 56; x < 150; ++x)
+                for (int y = 16; y < 66; ++y) {
+                    const QColor c = img.pixelColor(x, y);
+                    n += c.red() > 150 && c.green() < 90 && c.blue() < 90;
+                }
+            return n;
+        };
+        const auto goldPixels = [](const QImage& img) {
+            int n = 0;
+            for (int x = 48; x < 340; ++x)
+                for (int y = 230; y < 252; ++y) {
+                    const QColor c = img.pixelColor(x, y);
+                    n += c.red() > 200 && c.green() > 140 && c.green() < 236 && c.blue() < 190 && c.red() - c.blue() > 60;
+                }
+            return n;
+        };
+        qputenv("VEK_SEASON", "none");
+        QCOMPARE(season::current(), Season::None);
+        const QImage plain = splash::render(1.0).toImage();
+        QCOMPARE(hatPixels(plain), 0);
+        QVERIFY2(goldPixels(plain) > 60, qPrintable(QString::number(goldPixels(plain))));
+        if (!shots.isEmpty())
+            splash::render(2.0, QStringLiteral("Wird gestartet")).save(shots + QStringLiteral("/startbild-ohne-saison.png"));
+        qputenv("VEK_SEASON", "christmas");
+        QCOMPARE(season::current(), Season::Christmas);
+        const QImage festive = splash::render(1.0).toImage();
+        QVERIFY2(hatPixels(festive) > 300, qPrintable(QString::number(hatPixels(festive))));
+        QCOMPARE(goldPixels(festive), goldPixels(plain));
+        if (!shots.isEmpty())
+            splash::render(2.0, QStringLiteral("Wird gestartet")).save(shots + QStringLiteral("/startbild-weihnachten.png"));
+        {
+            // nur ab kMinHatSize; ragt oben und rechts über das Zeichen hinaus, nicht links und unten
+            QImage canvas(200, 200, QImage::Format_ARGB32_Premultiplied);
+            canvas.fill(Qt::transparent);
+            QPainter p(&canvas);
+            QVERIFY(!season::overlayMark(p, QRectF(100, 100, season::kMinHatSize - 2, season::kMinHatSize - 2)));
+            QVERIFY(season::overlayMark(p, QRectF(100, 100, 60, 60)));
+            const QRectF bounds = season::hatBounds(QRectF(100, 100, 60, 60));
+            QVERIFY(bounds.top() < 100 && bounds.right() > 160 && bounds.left() > 100 && bounds.bottom() < 160);
+        }
+        {
+            // Zeichen-Label: Kachel bleibt side x side, die Mütze liegt als eigenes Bild darüber; unter kMinHatSize keine
+            QWidget host;
+            auto* small = new QLabel(&host);
+            auto* big = new QLabel(&host);
+            QVERIFY(!season::setBrandMark(small, 24, &host));
+            QCOMPARE(small->pixmap().deviceIndependentSize().toSize(), QSize(24, 24));
+            QVERIFY(season::setBrandMark(big, 44, &host));
+            QCOMPARE(big->pixmap().deviceIndependentSize().toSize(), QSize(44, 44));
+        }
+
+        // Über TANGENTA: Name in der Kopfzeile, Startbild mit Mütze; hell und dunkel
+        for (const bool dark : {false, true}) {
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            QString about;
+            QSize image;
+            QTimer::singleShot(150, [&] {
+                if (auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+                    if (auto* label = dialog->findChild<QLabel*>(QStringLiteral("aboutText")))
+                        about = label->text();
+                    if (auto* splashLabel = dialog->findChild<QLabel*>(QStringLiteral("splash")))
+                        image = splashLabel->pixmap().deviceIndependentSize().toSize();
+                    if (!shots.isEmpty())
+                        dialog->grab().save(shots + (dark ? QStringLiteral("/ueber-dunkel.png") : QStringLiteral("/ueber-hell.png")));
+                    dialog->reject();
+                }
+            });
+            showAbout(nullptr);
+            QVERIFY2(about.contains(QStringLiteral("TANGENTA ") + withBuild + QStringLiteral(" · Christmas Release")), qPrintable(about.left(90)));
+            QCOMPARE(image, QSize(680, 366));
+        }
+
+        // Startseite: Zeichen mit Mütze (Kopf 30 Punkte, beim Laden 44), ohne Saison wie bisher
+        for (const bool on : {true, false}) {
+            qputenv("VEK_SEASON", on ? "christmas" : "none");
+            for (const bool dark : {false, true}) {
+                if (!on && dark)
+                    continue;
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                StartPanel panel;
+                panel.resize(1200, 720);
+                panel.show();
+                QVERIFY(QTest::qWaitForWindowExposed(&panel));
+                auto* mark = panel.findChild<QLabel*>(QStringLiteral("startMark"));
+                QVERIFY(mark);
+                QCOMPARE(mark->pixmap().deviceIndependentSize().toSize(), QSize(30, 30)); // Layout wie ohne Saison
+                const QList<QLabel*> hats = panel.findChildren<QLabel*>(QStringLiteral("seasonHat"));
+                QCOMPARE(hats.size(), on ? 2 : 0);
+                // sichtbare Mütze über der Oberkante des Zeichens
+                const auto hatOn = [&hats](QLabel* m) {
+                    for (QLabel* h : hats) {
+                        const QRect r(m->mapTo(h->parentWidget(), QPoint(0, 0)), m->size());
+                        if (h->isVisible() && h->geometry().top() < r.top() && h->geometry().intersects(r))
+                            return true;
+                    }
+                    return false;
+                };
+                QCOMPARE(hatOn(mark), on);
+                const QString suffix = !on ? QStringLiteral("-ohne-saison") : dark ? QStringLiteral("-dunkel") : QStringLiteral("-hell");
+                if (!shots.isEmpty())
+                    panel.grab().save(shots + QStringLiteral("/startseite") + suffix + QStringLiteral(".png"));
+                if (on && !dark) {
+                    panel.showLoading(QStringLiteral("Weihnachtskarte.vek"));
+                    auto* loadingMark = panel.findChild<QLabel*>(QStringLiteral("startLoadingMark"));
+                    QVERIFY(loadingMark && loadingMark->pixmap().deviceIndependentSize().toSize() == QSize(44, 44));
+                    QTRY_VERIFY(hatOn(loadingMark));
+                    QVERIFY(!hatOn(mark)); // die Mütze des Kopfs geht mit ihm weg
+                    if (!shots.isEmpty()) {
+                        QTest::qWait(50);
+                        panel.grab().save(shots + QStringLiteral("/startseite-laden.png"));
+                    }
+                }
+            }
+        }
+
+        // tangenta --version (Werkzeugschalter, kein Fenster): «TANGENTA 0.95 Build 673 – Christmas Release»
+        const QString exe = QCoreApplication::applicationDirPath() + QStringLiteral("/tangenta.exe");
+        if (!QFileInfo::exists(exe))
+            QSKIP("tangenta.exe nicht im Bauordner");
+        QProcess version;
+        version.start(exe, {QStringLiteral("--version")});
+        QVERIFY(version.waitForFinished(30000));
+        const QString first = QString::fromUtf8(version.readAllStandardOutput()).section(QLatin1Char('\n'), 0, 0).trimmed();
+        QVERIFY2(first.startsWith(QStringLiteral("TANGENTA ")) && first.endsWith(QStringLiteral(" Build %1 – Christmas Release").arg(vek::buildNumber())),
+                 qPrintable(first));
     }
 };
 
