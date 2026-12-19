@@ -78,7 +78,18 @@ cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
 DMG="$BUILD/TANGENTA-$VERSION-macos.dmg"
 rm -f "$DMG"
-hdiutil create -volname "TANGENTA $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO "$DMG"
+# hdiutil create scheitert auf den GitHub-Runnern zufaellig mit "Resource busy" (Spotlight oder ein Volume-Dienst
+# haelt das Quellvolume): bis zu 5 Versuche mit wachsender Pause, vorher ein halbfertiges Image und haengende
+# Volumes wegraeumen
+if [ -n "${CI:-}" ]; then sudo mdutil -a -i off >/dev/null 2>&1 || true; fi
+for attempt in 1 2 3 4 5; do
+    rm -f "$DMG" "$DMG.dmg"
+    if hdiutil create -volname "TANGENTA $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO "$DMG"; then break; fi
+    [ "$attempt" -lt 5 ] || { echo "hdiutil create: 5 Versuche fehlgeschlagen"; exit 1; }
+    echo "hdiutil create fehlgeschlagen (Versuch $attempt), neuer Versuch in $((attempt * 10)) s"
+    hdiutil info | grep -E '^/dev/disk' | awk '{print $1}' | sort -u | while read -r d; do hdiutil detach "$d" -force >/dev/null 2>&1 || true; done || true
+    sleep $((attempt * 10))
+done
 rm -rf "$STAGE"
 echo "$DMG"
 
