@@ -118,7 +118,8 @@ ensure_builder() {
         # unter /var/tmp an; vier gleichzeitig liessen den freien Platz um 5 GB einbrechen
         (
             flock 8
-            "$ENGINE" commit --change "LABEL tangenta.created=$(date +%s)" "$name" "$tag" >> "$log" 2>&1
+            "$ENGINE" commit --change "LABEL tangenta.created=$(date +%s)" "$name" "$tag" >> "$log" 2>&1 \
+                || { echo "Bau-Abbild $t: commit fehlgeschlagen, siehe $log" >&2; exit 1; }
             "$ENGINE" rm "$name" >/dev/null
         ) 8> "$CACHE/locks/commit.lock"
         # Ältere Bau-Abbilder dieses Ziels entfernen
