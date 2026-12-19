@@ -12,7 +12,7 @@ name: Windows
 
 on:
   push:
-    branches: ['ci/**']
+    branches: ['ci/**', '!ci/linux']
     tags: ['v*']
   workflow_dispatch:
     inputs:

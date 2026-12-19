@@ -6,7 +6,7 @@ Bienvenue dans TANGENTA. Cette aide explique comment dessiner, mettre en page, r
 
 TANGENTA est un logiciel de dessin vectoriel gratuit pour Windows, macOS et Linux. Il s'adresse à tous ceux qui travaillent avec le dessin vectoriel classique : les menus, les raccourcis, les menus fixes et les outils se trouvent là où vous les attendez. `F6` dessine un rectangle, `Ctrl+Q` convertit en courbes, `G` lance le remplissage interactif.
 
-Si vous voulez simplement créer rapidement un flyer, une invitation ou une publication pour les réseaux sociaux, choisissez la perspective **Simple** : modèles, formes, texte et photos en quelques clics, et **Télécharger** selon l'usage. L'interface complète s'appelle **Avancé** ; vous changez à tout moment en haut à droite, à côté des menus (voir [Travailler simplement](21-einfach.md)).
+Si vous voulez simplement créer rapidement un flyer, une invitation ou une publication pour les réseaux sociaux, choisissez la perspective **Simple** : modèles, formes, texte et photos en quelques clics, et **Fichier > Télécharger …** selon l'usage. L'interface complète s'appelle **Avancé** ; vous changez à tout moment en haut à droite, à côté des menus (voir [Travailler simplement](21-einfach.md)).
 
 - **Dessin et formes** : rectangle, ellipse, polygone, étoile, spirale, main levée, Bézier, média artistique, formes parfaites, tableaux, graphiques, cotes et connecteurs ; édition des nœuds, souder, découper, couteau et gomme.
 - **Remplissage, contour et effets** : dégradés, motifs, textures, remplissage maillé, mélange, contour, extrusion, enveloppe, ombre, transparence, lentille et SuperClip.

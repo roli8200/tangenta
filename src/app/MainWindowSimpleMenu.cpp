@@ -18,13 +18,27 @@ QAction* MainWindow::fillSimpleContextMenu(QMenu& menu, const QPoint&)
 {
     updateActions();
     menu.setObjectName(QStringLiteral("simpleContextMenu"));
-    const bool any = !m_editor.selection().isEmpty();
+    // Der gewählte Seitenhintergrund zählt wie ein Klick ins Leere (er hat sein eigenes Menü unten)
+    const bool any = !m_editor.selection().isEmpty() && !m_editor.pageBackgroundSelected();
     const bool movable = any && m_editor.selectionHasUnlocked();
     if (!any) {
         // Ins Leere geklickt: einfügen oder alles auswählen
         menu.addAction(m_paste);
         if (auto* all = findChild<QAction*>(QStringLiteral("editSelectAll")))
             menu.addAction(all);
+        // Hintergrund der Seite (ROKA 19.12.2026): wählen (Kontextleiste «Hintergrund») oder entfernen
+        if (m_editor.pageBackground()) {
+            menu.addSeparator();
+            QAction* edit = menu.addAction(icon(QStringLiteral("fill-bucket")), tr("Hintergrund bearbeiten"), this, [this] {
+                if (m_canvas->toolId() != ToolId::Pick)
+                    m_canvas->setTool(ToolId::Pick);
+                m_editor.selectPageBackground();
+            });
+            edit->setObjectName(QStringLiteral("simpleMenuEditBackground"));
+            QAction* remove = menu.addAction(icon(QStringLiteral("edit-delete")), tr("Hintergrund entfernen"), this,
+                                             [this] { m_editor.removePageBackground(tr("Hintergrund entfernen")); });
+            remove->setObjectName(QStringLiteral("simpleMenuRemoveBackground"));
+        }
     } else {
         // Diagramm: seine Daten zuoberst (wie im vollen Menü und in der Kontextleiste)
         if (const QList<const DrawObject*> sel = m_editor.selectedObjects(); sel.size() == 1 && node_cast<ChartObject>(sel.first())) {

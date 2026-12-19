@@ -47,6 +47,8 @@ public:
     virtual QString tileDragData(int item) const = 0;
     // Bereich für Favoriten (SimpleUsage.h: «layouts», «elemente»); leer = Kacheln ohne Stern
     virtual QString tileUsageArea() const { return {}; }
+    // Markiert wie eine gewählte Kachel (z. B. der aktuelle Hintergrund der Seite)
+    virtual bool tileMarked(int) const { return false; }
 };
 
 // Kacheln eines Abschnitts: virtuelle Liste (QListView im Symbolmodus, gleich grosse Kacheln) mit Vorschaubildern aus dem
@@ -159,7 +161,11 @@ public:
     QPixmap tileThumbnail(int item, const QSize& size, qreal dpr) override { return thumbnail(item, size, dpr); }
     QString tileDragData(int item) const override;
     QString tileUsageArea() const override { return QStringLiteral("elemente"); }
+    bool tileMarked(int item) const override;
     void refreshStates(); // Diagrammbefehle neu suchen, Kacheln neu zeichnen
+    // Kachel des aktuellen Hintergrunds der Seite (markiert), solange er unverändert dem Eintrag entspricht; leer = keine
+    // (ROKA 19.12.2026). Folgt Änderungen am Dokument mit kurzer Verzögerung
+    QString markedBackground() const { return m_markedBackground; }
 
 protected:
     void showEvent(QShowEvent* event) override;
@@ -222,6 +228,8 @@ private:
     QTimer* m_contextTimer = nullptr;
     QString m_context; // Farben, Schrift, Seitengrösse, Schema
     ElementColors m_colors;
+    QString m_markedBackground;
+    void updateMarkedBackground();
     struct Renderer;
     std::unique_ptr<Renderer> m_renderer;
 };

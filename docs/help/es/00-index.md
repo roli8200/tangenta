@@ -6,7 +6,7 @@ Bienvenido a TANGENTA. Esta ayuda explica cómo dibujar, diseñar, editar imáge
 
 TANGENTA es un programa gratuito de gráficos vectoriales para Windows, macOS y Linux. Está pensado para todas las personas que trabajan con gráficos vectoriales clásicos: los menús, los atajos, las ventanas acoplables y las herramientas están donde usted espera encontrarlos. `F6` dibuja un rectángulo, `Ctrl+Q` convierte en curvas, `G` inicia el relleno interactivo.
 
-Si solo quiere diseñar rápidamente un folleto, una invitación o una publicación para redes sociales, elija la perspectiva **Sencillo**: plantillas, formas, texto y fotos con pocos clics y **Descargar** según la finalidad. La interfaz completa se llama **Avanzado**; puede cambiar en cualquier momento arriba a la derecha, junto a los menús (véase [Trabajar de forma sencilla](21-einfach.md)).
+Si solo quiere diseñar rápidamente un folleto, una invitación o una publicación para redes sociales, elija la perspectiva **Sencillo**: plantillas, formas, texto y fotos con pocos clics y **Archivo > Descargar …** según la finalidad. La interfaz completa se llama **Avanzado**; puede cambiar en cualquier momento arriba a la derecha, junto a los menús (véase [Trabajar de forma sencilla](21-einfach.md)).
 
 - **Dibujo y formas**: rectángulo, elipse, polígono, estrella, espiral, mano alzada, Bézier, medios artísticos, formas perfectas, tablas, gráficos, cotas y conectores; edición de nodos, soldar, recortar, cuchillo y borrador.
 - **Relleno, contorno y efectos**: rellenos degradados, patrones, texturas, relleno de malla, mezcla, silueta, extrusión, envoltura, sombra, transparencia, lente y SuperClip.

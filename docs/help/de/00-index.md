@@ -6,7 +6,7 @@ Willkommen bei TANGENTA. Diese Hilfe erklärt, wie Sie mit dem Programm zeichnen
 
 TANGENTA ist ein freies Vektorgrafikprogramm für Windows, macOS und Linux. Es richtet sich an alle, die mit klassischer Vektorgrafik arbeiten: Menüs, Tastenkürzel, Andockfenster und Werkzeuge liegen dort, wo Sie sie erwarten. `F6` zeichnet ein Rechteck, `Strg+Q` wandelt in Kurven um, `G` startet die interaktive Füllung.
 
-Wer nur schnell einen Flyer, eine Einladung oder einen Beitrag für soziale Medien gestalten will, wählt die Perspektive **Einfach**: Vorlagen, Formen, Text und Fotos mit wenigen Klicks und **Herunterladen** nach Zweck. Die volle Oberfläche heisst **Fortgeschritten**; Sie wechseln jederzeit oben rechts neben den Menüs (siehe [Einfach arbeiten](21-einfach.md)).
+Wer nur schnell einen Flyer, eine Einladung oder einen Beitrag für soziale Medien gestalten will, wählt die Perspektive **Einfach**: Vorlagen, Formen, Text und Fotos mit wenigen Klicks und **Datei > Herunterladen …** nach Zweck. Die volle Oberfläche heisst **Fortgeschritten**; Sie wechseln jederzeit oben rechts neben den Menüs (siehe [Einfach arbeiten](21-einfach.md)).
 
 - **Zeichnen und Formen**: Rechteck, Ellipse, Polygon, Stern, Spirale, Freihand, Bézier, künstlerische Medien, perfekte Formen, Tabellen, Diagramme, Bemassung und Verbindungen; Knotenbearbeitung, Verschmelzen, Zuschneiden, Messer und Radierer.
 - **Füllung, Kontur und Effekte**: Verläufe, Muster, Texturen, Maschenfüllung, Überblendung, Kontur, Extrusion, Hülle, Schatten, Transparenz, Linse und SuperClip.

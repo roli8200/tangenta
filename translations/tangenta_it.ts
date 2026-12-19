@@ -6826,7 +6826,7 @@ Viene restituito il valore dell’ultima espressione (per i dati usare JSON.stri
     </message>
     <message>
         <source>Wie stark man von oben auf das Diagramm sieht</source>
-        <translation>Quanto si guarda il grafico dall'alto</translation>
+        <translation>Quanto si guarda il grafico dall&apos;alto</translation>
     </message>
     <message>
         <source>3D:</source>
@@ -12843,16 +12843,8 @@ Le modifiche sono ancora presenti: salvare di nuovo o conservarle con «Salva co
         <translation>Finito?</translation>
     </message>
     <message>
-        <source>Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
-        <translation>Qui salvi in PDF per la tipografia o come immagine per il web e i social media.</translation>
-    </message>
-    <message>
         <source>Hinweise wieder anzeigen</source>
         <translation>Mostra di nuovo i suggerimenti</translation>
-    </message>
-    <message>
-        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen</source>
-        <translation>Mostra di nuovo i tre suggerimenti su barra laterale, barra contestuale e «Scarica»</translation>
     </message>
     <message>
         <source>Seite einrichten …</source>
@@ -12877,6 +12869,14 @@ Le modifiche sono ancora presenti: salvare di nuovo o conservarle con «Salva co
     <message>
         <source>Seiten verwalten …</source>
         <translation>Gestisci pagine …</translation>
+    </message>
+    <message>
+        <source>Hintergrund bearbeiten</source>
+        <translation>Modifica sfondo</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Rimuovi sfondo</translation>
     </message>
     <message>
         <source>Diagrammdaten bearbeiten …</source>
@@ -12916,6 +12916,14 @@ Le modifiche sono ancora presenti: salvare di nuovo o conservarle con «Salva co
     <message>
         <source>Das volle Kontextmenü wie in «Fortgeschritten»</source>
         <translation>Il menu contestuale completo come in «Avanzato»</translation>
+    </message>
+    <message>
+        <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
+        <translation>Con File › Scarica … salvate come PDF per la tipografia o come immagine per web e social media.</translation>
+    </message>
+    <message>
+        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Datei › Herunterladen …» noch einmal zeigen</source>
+        <translation>Mostra di nuovo i tre suggerimenti su barra laterale, barra contestuale e «File › Scarica …»</translation>
     </message>
     <message>
         <source>In Formen und Texte umwandeln</source>
@@ -23568,8 +23576,140 @@ Modificare la scelta rapida: a destra in &apos;Scelte rapide da tastiera&apos;</
         <translation>Sfumato verso i bordi</translation>
     </message>
     <message>
+        <source>Von oben</source>
+        <translation>Dall’alto</translation>
+    </message>
+    <message>
+        <source>Diagonal</source>
+        <translation>Diagonale</translation>
+    </message>
+    <message>
+        <source>Von links</source>
+        <translation>Da sinistra</translation>
+    </message>
+    <message>
+        <source>Kreisförmig</source>
+        <translation>Circolare</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>Personalizzato</translation>
+    </message>
+    <message>
+        <source>Verlauf</source>
+        <translation>Sfumatura</translation>
+    </message>
+    <message>
+        <source>Farbe des Hintergrunds</source>
+        <translation>Colore dello sfondo</translation>
+    </message>
+    <message>
+        <source>Farbe 1</source>
+        <translation>Colore 1</translation>
+    </message>
+    <message>
+        <source>Erste Farbe des Verlaufs</source>
+        <translation>Primo colore della sfumatura</translation>
+    </message>
+    <message>
+        <source>Erste Verlaufsfarbe</source>
+        <translation>Primo colore della sfumatura</translation>
+    </message>
+    <message>
+        <source>Farbe 2</source>
+        <translation>Colore 2</translation>
+    </message>
+    <message>
+        <source>Zweite Farbe des Verlaufs</source>
+        <translation>Secondo colore della sfumatura</translation>
+    </message>
+    <message>
+        <source>Zweite Verlaufsfarbe</source>
+        <translation>Secondo colore della sfumatura</translation>
+    </message>
+    <message>
+        <source>Richtung</source>
+        <translation>Direzione</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs</source>
+        <translation>Direzione della sfumatura</translation>
+    </message>
+    <message>
+        <source>Verlaufsrichtung</source>
+        <translation>Direzione della sfumatura</translation>
+    </message>
+    <message>
         <source>Muster</source>
         <translation>Motivo</translation>
+    </message>
+    <message>
+        <source>Farbe des Musters</source>
+        <translation>Colore del motivo</translation>
+    </message>
+    <message>
+        <source>Musterfarbe</source>
+        <translation>Colore del motivo</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <translation>Base</translation>
+    </message>
+    <message>
+        <source>Grundfarbe hinter dem Muster</source>
+        <translation>Colore di base dietro il motivo</translation>
+    </message>
+    <message>
+        <source>Grundfarbe</source>
+        <translation>Colore di base</translation>
+    </message>
+    <message>
+        <source>Grösse</source>
+        <translation>Dimensione</translation>
+    </message>
+    <message>
+        <source>Grösse des Musters</source>
+        <translation>Dimensione del motivo</translation>
+    </message>
+    <message>
+        <source>Mustergrösse</source>
+        <translation>Dimensione del motivo</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs: %1</source>
+        <translation>Direzione della sfumatura: %1</translation>
+    </message>
+    <message>
+        <source>Ändern …</source>
+        <translation>Cambia …</translation>
+    </message>
+    <message>
+        <source>Einen anderen Hintergrund wählen (Elemente › Hintergründe)</source>
+        <translation>Scegli un altro sfondo (Elementi › Sfondi)</translation>
+    </message>
+    <message>
+        <source>Lösen</source>
+        <translation>Stacca</translation>
+    </message>
+    <message>
+        <source>Zum gewöhnlichen Objekt machen: lässt sich dann verschieben, skalieren und drehen</source>
+        <translation>Trasforma in oggetto normale: potrà poi essere spostato, scalato e ruotato</translation>
+    </message>
+    <message>
+        <source>Hintergrund lösen</source>
+        <translation>Stacca sfondo</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Rimuovi</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen (Entf)</source>
+        <translation>Rimuovi sfondo (Canc)</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Rimuovi sfondo</translation>
     </message>
     <message>
         <source>Anfang:</source>
@@ -24071,11 +24211,11 @@ Modificare la scelta rapida: a destra in &apos;Scelte rapide da tastiera&apos;</
     </message>
     <message>
         <source>Leicht von oben</source>
-        <translation>Leggermente dall'alto</translation>
+        <translation>Leggermente dall&apos;alto</translation>
     </message>
     <message>
         <source>Steil von oben</source>
-        <translation>Molto dall'alto</translation>
+        <translation>Molto dall&apos;alto</translation>
     </message>
     <message>
         <source>Neigung</source>
@@ -25213,6 +25353,18 @@ Modificare la scelta rapida: a destra in &apos;Scelte rapide da tastiera&apos;</
     <message>
         <source>%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen</source>
         <translation>Sostituisci %1 con il colore scelto non solo qui, ma ovunque nel documento</translation>
+    </message>
+    <message>
+        <source>Farbverläufe</source>
+        <translation>Sfumature</translation>
+    </message>
+    <message>
+        <source>Weniger</source>
+        <translation>Meno</translation>
+    </message>
+    <message>
+        <source>Alle anzeigen</source>
+        <translation>Mostra tutto</translation>
     </message>
     <message>
         <source>%1 (Hausfarbe, %2)</source>
@@ -27334,6 +27486,10 @@ nome@esempio.it</translation>
         <translation>Colori del documento</translation>
     </message>
     <message>
+        <source>%1: klicken wählt eine neue Farbe, die diese im ganzen Dokument ersetzt</source>
+        <translation>%1: fate clic per scegliere un nuovo colore che sostituisce questo in tutto il documento</translation>
+    </message>
+    <message>
         <source>Noch keine Farben im Dokument.</source>
         <translation>Ancora nessun colore nel documento.</translation>
     </message>
@@ -28372,6 +28528,12 @@ Natale</translation>
     <message>
         <source>Zurück zu allen Gruppen</source>
         <translation>Torna a tutti i gruppi</translation>
+    </message>
+    <message>
+        <source>%1
+Der aktuelle Hintergrund dieser Seite</source>
+        <translation>%1
+Lo sfondo attuale di questa pagina</translation>
     </message>
     <message>
         <source>%1
@@ -29754,7 +29916,7 @@ Un clic imposta lo sfondo della pagina</translation>
     </message>
     <message>
         <source>Herbstblatt «Herbst»</source>
-        <translation>Foglia d'autunno «Autunno»</translation>
+        <translation>Foglia d&apos;autunno «Autunno»</translation>
     </message>
     <message>
         <source>WINTER</source>
@@ -29906,7 +30068,7 @@ Un clic imposta lo sfondo della pagina</translation>
     </message>
     <message>
         <source>Ausweiskarte</source>
-        <translation>Tessera d'identità</translation>
+        <translation>Tessera d&apos;identità</translation>
     </message>
     <message>
         <source>Ballon</source>
@@ -30311,6 +30473,270 @@ Un clic imposta lo sfondo della pagina</translation>
     <message>
         <source>Zierleiste</source>
         <translation>Listello decorativo</translation>
+    </message>
+    <message>
+        <source>Verlauf Sonnenuntergang</source>
+        <translation>Sfumatura Tramonto</translation>
+    </message>
+    <message>
+        <source>Verlauf Goldene Stunde</source>
+        <translation>Sfumatura Ora dorata</translation>
+    </message>
+    <message>
+        <source>Verlauf Kupfer</source>
+        <translation>Sfumatura Rame</translation>
+    </message>
+    <message>
+        <source>Verlauf Rotwein</source>
+        <translation>Sfumatura Vino rosso</translation>
+    </message>
+    <message>
+        <source>Verlauf Brandung</source>
+        <translation>Sfumatura Risacca</translation>
+    </message>
+    <message>
+        <source>Verlauf Karibik</source>
+        <translation>Sfumatura Caraibi</translation>
+    </message>
+    <message>
+        <source>Verlauf Fjord</source>
+        <translation>Sfumatura Fiordo</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Nordsee</source>
+        <translation>Alone Mare del Nord</translation>
+    </message>
+    <message>
+        <source>Verlauf Moos</source>
+        <translation>Sfumatura Muschio</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wald</source>
+        <translation>Alone Foresta</translation>
+    </message>
+    <message>
+        <source>Verlauf Farn</source>
+        <translation>Sfumatura Felce</translation>
+    </message>
+    <message>
+        <source>Verlauf Olive</source>
+        <translation>Sfumatura Oliva</translation>
+    </message>
+    <message>
+        <source>Verlauf Zuckerwatte</source>
+        <translation>Sfumatura Zucchero filato</translation>
+    </message>
+    <message>
+        <source>Verlauf Vanille</source>
+        <translation>Sfumatura Vaniglia</translation>
+    </message>
+    <message>
+        <source>Verlauf Bonbon</source>
+        <translation>Sfumatura Caramella</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wolke</source>
+        <translation>Alone Nuvola</translation>
+    </message>
+    <message>
+        <source>Verlauf Malve</source>
+        <translation>Sfumatura Malva</translation>
+    </message>
+    <message>
+        <source>Verlauf Silber</source>
+        <translation>Sfumatura Argento</translation>
+    </message>
+    <message>
+        <source>Verlauf Titan</source>
+        <translation>Sfumatura Titanio</translation>
+    </message>
+    <message>
+        <source>Verlauf Bronze</source>
+        <translation>Sfumatura Bronzo</translation>
+    </message>
+    <message>
+        <source>Verlauf Roségold</source>
+        <translation>Sfumatura Oro rosa</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Platin</source>
+        <translation>Alone Platino</translation>
+    </message>
+    <message>
+        <source>Verlauf Mitternacht</source>
+        <translation>Sfumatura Mezzanotte</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Obsidian</source>
+        <translation>Alone Ossidiana</translation>
+    </message>
+    <message>
+        <source>Verlauf Burgunder</source>
+        <translation>Sfumatura Borgogna</translation>
+    </message>
+    <message>
+        <source>Verlauf Waldnacht</source>
+        <translation>Sfumatura Notte nel bosco</translation>
+    </message>
+    <message>
+        <source>Verlauf Königsblau</source>
+        <translation>Sfumatura Blu reale</translation>
+    </message>
+    <message>
+        <source>Verlauf Türkis</source>
+        <translation>Sfumatura Turchese</translation>
+    </message>
+    <message>
+        <source>Verlauf Mandarine</source>
+        <translation>Sfumatura Mandarino</translation>
+    </message>
+    <message>
+        <source>Verlauf Rubin</source>
+        <translation>Sfumatura Rubino</translation>
+    </message>
+    <message>
+        <source>Galerie</source>
+        <translation>Galleria</translation>
+    </message>
+    <message>
+        <source>Salon</source>
+        <translation>Salotto</translation>
+    </message>
+    <message>
+        <source>Manuskript</source>
+        <translation>Manoscritto</translation>
+    </message>
+    <message>
+        <source>Hanse</source>
+        <translation>Anseatico</translation>
+    </message>
+    <message>
+        <source>Werkstatt</source>
+        <translation>Officina</translation>
+    </message>
+    <message>
+        <source>Magazin</source>
+        <translation>Rivista</translation>
+    </message>
+    <message>
+        <source>Start-up</source>
+        <translation>Start-up</translation>
+    </message>
+    <message>
+        <source>Geometrie</source>
+        <translation>Geometria</translation>
+    </message>
+    <message>
+        <source>Lexikon</source>
+        <translation>Enciclopedia</translation>
+    </message>
+    <message>
+        <source>Bauhaus</source>
+        <translation>Bauhaus</translation>
+    </message>
+    <message>
+        <source>Kontor</source>
+        <translation>Emporio</translation>
+    </message>
+    <message>
+        <source>Kunst</source>
+        <translation>Arte</translation>
+    </message>
+    <message>
+        <source>Festtag</source>
+        <translation>Giorno di festa</translation>
+    </message>
+    <message>
+        <source>Weihnacht</source>
+        <translation>Natale</translation>
+    </message>
+    <message>
+        <source>Kindergarten</source>
+        <translation>Scuola materna</translation>
+    </message>
+    <message>
+        <source>Schreibmaschine</source>
+        <translation>Macchina da scrivere</translation>
+    </message>
+    <message>
+        <source>Kino</source>
+        <translation>Cinema</translation>
+    </message>
+    <message>
+        <source>Disco</source>
+        <translation>Disco</translation>
+    </message>
+    <message>
+        <source>Skizzenbuch</source>
+        <translation>Taccuino di schizzi</translation>
+    </message>
+    <message>
+        <source>Bergwelt</source>
+        <translation>Montagna</translation>
+    </message>
+    <message>
+        <source>Kanzlei</source>
+        <translation>Studio legale</translation>
+    </message>
+    <message>
+        <source>Industrie</source>
+        <translation>Industria</translation>
+    </message>
+    <message>
+        <source>Wissenschaft</source>
+        <translation>Scienza</translation>
+    </message>
+    <message>
+        <source>Domizil</source>
+        <translation>Residenza</translation>
+    </message>
+    <message>
+        <source>Spielplatz</source>
+        <translation>Parco giochi</translation>
+    </message>
+    <message>
+        <source>Redaktion</source>
+        <translation>Redazione</translation>
+    </message>
+    <message>
+        <source>Professionell</source>
+        <translation>Professionale</translation>
+    </message>
+    <message>
+        <source>Broschüre</source>
+        <translation>Brochure</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Caldo</translation>
+    </message>
+    <message>
+        <source>Kühl</source>
+        <translation>Freddo</translation>
+    </message>
+    <message>
+        <source>Frühling</source>
+        <translation>Primavera</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>Inverno</translation>
+    </message>
+    <message>
+        <source>Winterwald</source>
+        <translation>Bosco invernale</translation>
+    </message>
+    <message>
+        <source>Weihnachtsrot</source>
+        <translation>Rosso Natale</translation>
+    </message>
+    <message>
+        <source>Hochzeit in Rosa</source>
+        <translation>Matrimonio in rosa</translation>
+    </message>
+    <message>
+        <source>Gala</source>
+        <translation>Gala</translation>
     </message>
     <message>
         <source>Drei runde Fotos</source>
@@ -30870,7 +31296,7 @@ Nome</translation>
     </message>
     <message>
         <source>Das Jahr in Zahlen</source>
-        <translation>L'anno in cifre</translation>
+        <translation>L&apos;anno in cifre</translation>
     </message>
     <message>
         <source>+18 %</source>
@@ -30878,7 +31304,7 @@ Nome</translation>
     </message>
     <message>
         <source>gegenüber Vorjahr</source>
-        <translation>rispetto all'anno scorso</translation>
+        <translation>rispetto all&apos;anno scorso</translation>
     </message>
     <message>
         <source>126</source>
@@ -30982,7 +31408,7 @@ Migliore panoramica</translation>
         <source>Einführung braucht Zeit
 Schulung nötig
 Einmalige Investition</source>
-        <translation>L'introduzione richiede tempo
+        <translation>L&apos;introduzione richiede tempo
 Formazione necessaria
 Investimento una tantum</translation>
     </message>
@@ -31062,7 +31488,7 @@ Investimento una tantum</translation>
     </message>
     <message>
         <source>Über zwanzig Jahre im Markt</source>
-        <translation>Oltre vent'anni sul mercato</translation>
+        <translation>Oltre vent&apos;anni sul mercato</translation>
     </message>
     <message>
         <source>Nähe</source>
@@ -31114,7 +31540,7 @@ Investimento una tantum</translation>
     </message>
     <message>
         <source>Angebot prüfen und Termin festlegen</source>
-        <translation>Esaminare l'offerta e fissare un appuntamento</translation>
+        <translation>Esaminare l&apos;offerta e fissare un appuntamento</translation>
     </message>
     <message>
         <source>Umsetzung starten und begleiten</source>
@@ -31162,7 +31588,7 @@ Adattamento individuale</translation>
     </message>
     <message>
         <source>für Ihre Aufmerksamkeit</source>
-        <translation>per l'attenzione</translation>
+        <translation>per l&apos;attenzione</translation>
     </message>
     <message>
         <source>Vorname Name
@@ -31184,7 +31610,7 @@ www.esempio.ch</translation>
     </message>
     <message>
         <source>Einladungsbrief mit Programm</source>
-        <translation>Lettera d'invito con programma</translation>
+        <translation>Lettera d&apos;invito con programma</translation>
     </message>
     <message>
         <source>18:00	Apéro
@@ -31255,7 +31681,7 @@ nome@esempio.ch</translation>
     <message>
         <source>Firmenname
 Ort</source>
-        <translation>Nome dell'azienda
+        <translation>Nome dell&apos;azienda
 Luogo</translation>
     </message>
     <message>
@@ -31265,7 +31691,7 @@ Luogo</translation>
     <message>
         <source>Firmenname
 Strasse und Nr. · PLZ Ort</source>
-        <translation>Nome dell'azienda
+        <translation>Nome dell&apos;azienda
 Via e n. · CAP Luogo</translation>
     </message>
     <message>
@@ -35365,11 +35791,11 @@ nome@esempio.it
     </message>
     <message>
         <source>Vereinskasse</source>
-        <translation>Cassa dell'associazione</translation>
+        <translation>Cassa dell&apos;associazione</translation>
     </message>
     <message>
         <source>Vereinskasse 2026</source>
-        <translation>Cassa dell'associazione 2026</translation>
+        <translation>Cassa dell&apos;associazione 2026</translation>
     </message>
     <message>
         <source>Mitgliederbeiträge</source>
@@ -35397,7 +35823,7 @@ nome@esempio.it
     </message>
     <message>
         <source>Vereinsreise</source>
-        <translation>Gita dell'associazione</translation>
+        <translation>Gita dell&apos;associazione</translation>
     </message>
     <message>
         <source>Total Ausgaben</source>
@@ -35985,11 +36411,11 @@ nome@esempio.it
     </message>
     <message>
         <source>+8,3 % zum Vorjahr</source>
-        <translation>+8,3 % rispetto all'anno scorso</translation>
+        <translation>+8,3 % rispetto all&apos;anno scorso</translation>
     </message>
     <message>
         <source>+13,3 % zum Vorjahr</source>
-        <translation>+13,3 % rispetto all'anno scorso</translation>
+        <translation>+13,3 % rispetto all&apos;anno scorso</translation>
     </message>
     <message>
         <source>+0,2 Punkte</source>
@@ -36001,7 +36427,7 @@ nome@esempio.it
     </message>
     <message>
         <source>Auslastung Kursraum</source>
-        <translation>Utilizzo dell'aula corsi</translation>
+        <translation>Utilizzo dell&apos;aula corsi</translation>
     </message>
     <message>
         <source>Spielabend</source>
@@ -37888,6 +38314,10 @@ nome@esempio.it
         <translation>Caratteri «%1»</translation>
     </message>
     <message>
+        <source>CI «%1»</source>
+        <translation>CI «%1»</translation>
+    </message>
+    <message>
         <source>Farbpalette «%1»</source>
         <translation>Palette di colori «%1»</translation>
     </message>
@@ -37896,8 +38326,16 @@ nome@esempio.it
         <translation>Cambia %1</translation>
     </message>
     <message>
+        <source>Eigene Farben</source>
+        <translation>Colori personalizzati</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»</source>
         <translation>Coppia di caratteri «%1»</translation>
+    </message>
+    <message>
+        <source>Branding «%1»</source>
+        <translation>Branding «%1»</translation>
     </message>
     <message>
         <source>Farbe überall ändern</source>
@@ -37927,16 +38365,43 @@ nome@esempio.it
         <translation>Cambia gli altri</translation>
     </message>
     <message>
-        <source>Fliesstext und Angaben</source>
-        <translation>Testo di base e dettagli</translation>
-    </message>
-    <message>
         <source>Welche Farbe ersetzen?</source>
         <translation>Quale colore sostituire?</translation>
     </message>
     <message>
         <source>Danach die neue Farbe wählen: sie ersetzt diese überall, auf allen Seiten.</source>
         <translation>Poi scegli il nuovo colore: lo sostituisce ovunque, su tutte le pagine.</translation>
+    </message>
+    <message>
+        <source>Untertitel in der Titelschrift</source>
+        <translation>Sottotitolo nel carattere dei titoli</translation>
+    </message>
+    <message>
+        <source>Farben und Schriften gelten für das ganze Dokument. Ein Klick genügt.</source>
+        <translation>Colori e caratteri valgono per l’intero documento. Basta un clic.</translation>
+    </message>
+    <message>
+        <source>Mehr erfahren</source>
+        <translation>Scopri di più</translation>
+    </message>
+    <message>
+        <source>Eine Schrift ist nicht installiert</source>
+        <translation>Un carattere non è installato</translation>
+    </message>
+    <message>
+        <source>Schrift suchen</source>
+        <translation>Cerca carattere</translation>
+    </message>
+    <message numerus="yes">
+        <source>Branding «%1»: %n Objekt(e) geändert.</source>
+        <translation>
+            <numerusform>Branding «%1»: %n oggetto/i modificato/i.</numerusform>
+            <numerusform>Branding «%1»: %n oggetto/i modificato/i.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Branding «%1» gewählt: neue Elemente kommen in diesen Farben und Schriften.</source>
+        <translation>Branding «%1» scelto: i nuovi elementi useranno questi colori e caratteri.</translation>
     </message>
     <message>
         <source>Stil des Dokuments</source>
@@ -37955,16 +38420,122 @@ nome@esempio.it
         <translation>%1 %2 (il CI consente solo i suoi colori del marchio)</translation>
     </message>
     <message>
-        <source>%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit</source>
-        <translation>%1 %2: un clic lo cambia in tutto il documento, insieme alle tonalità più chiare e più scure</translation>
+        <source>%1 %2: klicken wählt eine andere Farbe, im ganzen Dokument; hellere und dunklere Töne gehen mit</source>
+        <translation>%1 %2: fate clic per scegliere un altro colore in tutto il documento; le tinte più chiare e più scure seguono</translation>
     </message>
     <message>
-        <source>Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten</source>
-        <translation>Sfondo: ancora nessuno; un clic imposta il colore di sfondo delle pagine</translation>
+        <source>%1: noch nicht im Dokument; klicken wählt die Farbe, neue Elemente kommen in ihr</source>
+        <translation>%1: non ancora nel documento; fate clic per scegliere il colore, i nuovi elementi lo useranno</translation>
     </message>
     <message>
-        <source>%1: kommt im Dokument noch nicht vor</source>
-        <translation>%1: non è ancora presente nel documento</translation>
+        <source>Noch kein Text</source>
+        <translation>Ancora nessun testo</translation>
+    </message>
+    <message>
+        <source>Titelschrift</source>
+        <translation>Carattere dei titoli</translation>
+    </message>
+    <message>
+        <source>Textschrift</source>
+        <translation>Carattere del testo</translation>
+    </message>
+    <message>
+        <source>Das CI erlaubt nur seine Schriften</source>
+        <translation>Il CI consente solo i propri caratteri</translation>
+    </message>
+    <message>
+        <source>Noch kein Text im Dokument: ein Branding oder eine Schrift beim Text wählen</source>
+        <translation>Ancora nessun testo nel documento: scegliete un branding o un carattere per il testo</translation>
+    </message>
+    <message>
+        <source>Titelschrift %1: klicken wählt eine andere, für alle Titel</source>
+        <translation>Carattere dei titoli %1: fate clic per sceglierne un altro, per tutti i titoli</translation>
+    </message>
+    <message>
+        <source>Textschrift %1: klicken wählt eine andere, für allen Fliesstext</source>
+        <translation>Carattere del testo %1: fate clic per sceglierne un altro, per tutto il testo corrente</translation>
+    </message>
+    <message>
+        <source>Brandings</source>
+        <translation>Branding</translation>
+    </message>
+    <message>
+        <source>Ein Branding ist ein Satz aus Farben und Schriften. Darüberfahren zeigt eine Beispielseite.</source>
+        <translation>Un branding è un insieme di colori e caratteri. Passandoci sopra il mouse si vede una pagina di esempio.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben und Schriften.</source>
+        <translation>Il CI «%1» consente solo i propri colori aziendali e caratteri.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben: Brandings ändern nur die Schriften.</source>
+        <translation>Il CI «%1» consente solo i propri colori aziendali: i branding modificano soltanto i caratteri.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Schriften: Brandings ändern nur die Farben.</source>
+        <translation>Il CI «%1» consente solo i propri caratteri: i branding modificano soltanto i colori.</translation>
+    </message>
+    <message>
+        <source>Die Schriften der Brandings sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>I caratteri dei branding non sono installati su questo computer. TANGENTA li include, il setup li installa.</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Brandings ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>Grigio: un carattere del branding non è installato su questo computer. TANGENTA lo include, il setup lo installa.</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: Titel in %2, Text in %3; aufs ganze Dokument</source>
+        <translation>Branding «%1»: titoli in %2, testo in %3; applicato all’intero documento</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
+        <translation>Branding «%1»: manca %2 (Strumenti › Installa caratteri)</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt eine Schrift (Extras › Schriften installieren)</source>
+        <translation>Branding «%1»: manca un carattere (Strumenti › Installa caratteri)</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: eine Schrift ist nicht installiert (Extras › Schriften installieren).</source>
+        <translation>Branding «%1»: un carattere non è installato (Strumenti › Installa caratteri).</translation>
+    </message>
+    <message>
+        <source>Aus dem CI-Paket</source>
+        <translation>Dal pacchetto CI</translation>
+    </message>
+    <message>
+        <source>Alle %1 Brandings «%2» zeigen</source>
+        <translation>Mostra tutti i %1 branding «%2»</translation>
+    </message>
+    <message>
+        <source>‹ Alle Brandings</source>
+        <translation>‹ Tutti i branding</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Brandings</source>
+        <translation>Torna alla panoramica dei branding</translation>
+    </message>
+    <message>
+        <source>%1 gewählt: neue Elemente kommen in dieser Farbe.</source>
+        <translation>%1 scelto: i nuovi elementi useranno questo colore.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Titelschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>Carattere dei titoli %1: %n testo/i modificato/i.</numerusform>
+            <numerusform>Carattere dei titoli %1: %n testo/i modificato/i.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Textschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>Carattere del testo %1: %n testo/i modificato/i.</numerusform>
+            <numerusform>Carattere del testo %1: %n testo/i modificato/i.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Schrift %1 gewählt.</source>
+        <translation>Carattere %1 scelto.</translation>
     </message>
     <message>
         <source>Farbe überall ändern …</source>
@@ -37973,37 +38544,6 @@ nome@esempio.it
     <message>
         <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
         <translation>Scegli un colore del documento e sostituiscilo con uno nuovo su tutte le pagine: campiture, contorni, sfumature e testo</translation>
-    </message>
-    <message>
-        <source>Farbpaletten</source>
-        <translation>Palette di colori</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Hausfarben.</source>
-        <translation>Il CI «%1» consente solo i suoi colori del marchio.</translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1»: aufs ganze Dokument</source>
-        <translation>Palette di colori «%1»: su tutto il documento</translation>
-    </message>
-    <message numerus="yes">
-        <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
-        <translation>
-            <numerusform>Palette di colori «%1»: %n oggetto ricolorato.</numerusform>
-            <numerusform>Palette di colori «%1»: %n oggetti ricolorati.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
-        <translation>Palette di colori «%1» scelta: i nuovi elementi arrivano in questi colori.</translation>
-    </message>
-    <message>
-        <source>Weniger anzeigen</source>
-        <translation>Mostra meno</translation>
-    </message>
-    <message>
-        <source>Alle %1 Paletten anzeigen ›</source>
-        <translation>Mostra tutte le %1 palette ›</translation>
     </message>
     <message>
         <source>%1 aus den Fotos: klicken färbt das markierte Objekt</source>
@@ -38029,47 +38569,8 @@ nome@esempio.it
         </translation>
     </message>
     <message>
-        <source>Schriftpaare</source>
-        <translation>Coppie di caratteri</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Schriften.</source>
-        <translation>Il CI «%1» consente solo i suoi caratteri.</translation>
-    </message>
-    <message>
-        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>I caratteri delle coppie di caratteri non sono installati su questo computer. TANGENTA li include, il programma di installazione li installa.</translation>
-    </message>
-    <message>
-        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>In grigio: un carattere della coppia non è installato su questo computer. TANGENTA lo include, il programma di installazione lo installa.</translation>
-    </message>
-    <message>
         <source>Schriften installieren …</source>
         <translation>Installa caratteri …</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
-        <translation>Coppia di caratteri «%1»: titoli in %2, testo in %3</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
-        <translation>Coppia di caratteri «%1»: manca %2 (Strumenti › Installa caratteri)</translation>
-    </message>
-    <message numerus="yes">
-        <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
-        <translation>
-            <numerusform>Coppia di caratteri «%1»: %n testo modificato.</numerusform>
-            <numerusform>Coppia di caratteri «%1»: %n testi modificati.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
-        <translation>Coppia di caratteri «%1» scelta: i nuovi testi arrivano in questi caratteri.</translation>
-    </message>
-    <message>
-        <source>Alle %1 Schriftpaare anzeigen ›</source>
-        <translation>Mostra tutte le %1 coppie di caratteri ›</translation>
     </message>
     <message numerus="yes">
         <source>%1: %n Objekt(e) umgefärbt.</source>
@@ -39658,14 +40159,6 @@ ora!</translation>
     <message>
         <source>Befehle und Hilfe suchen (/ oder %1)</source>
         <translation>Cerca comandi e argomenti della guida (/ o %1)</translation>
-    </message>
-    <message>
-        <source>Herunterladen</source>
-        <translation>Scarica</translation>
-    </message>
-    <message>
-        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
-        <translation>PDF per la tipografia, PDF da inviare, immagine o SVG</translation>
     </message>
     <message>
         <source>Format der aktuellen Seite: %1</source>

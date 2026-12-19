@@ -290,7 +290,7 @@ Você quer gerar um gráfico, uma publicação ou um banner como imagem para um 
 
 > **Dica:** Várias páginas como um pequeno site são gravadas por **Arquivo > Publicar na web: HTML …**.
 
-> **Dica:** Na perspectiva "Simples" é mais rápido: **Redimensionar …** transforma, por exemplo, um cartaz em um post do Instagram (1080 × 1350 px), e **Baixar > Imagem PNG** grava cada página exatamente com esses pixels. Veja [Redimensionar](21-einfach.md#simple-resize) e [Baixar](21-einfach.md#simple-download).
+> **Dica:** Na perspectiva "Simples" é mais rápido: **Redimensionar …** transforma, por exemplo, um cartaz em um post do Instagram (1080 × 1350 px), e **Arquivo > Baixar … > Imagem PNG** grava cada página exatamente com esses pixels. Veja [Redimensionar](21-einfach.md#simple-resize) e [Baixar](21-einfach.md#simple-download).
 
 Saiba mais: [Exportando](12-dateien.md#dlg-export).
 
@@ -305,7 +305,7 @@ Você quer criar rapidamente um folheto, por exemplo para a festa de uma associa
 5. **Inserir fotos:** abra a aba **Fotos**, pesquise um motivo e arraste a foto para uma moldura de foto do modelo ou para um espaço livre. As suas próprias fotos você arrasta do Explorer para a página ou insere com **Inserir imagem …**. Um clique duplo na moldura seleciona a foto dentro dela; mova-a ou amplie-a até o enquadramento ficar certo.
 6. **Decorar (se quiser):** na aba **Elementos** você encontra adesivos como "Novo" ou "Inauguração", ícones e fundos. Um clique insere o elemento; a cor é alterada na barra contextual.
 7. **Verificar a sangria:** clique em um lugar vazio ao lado da página, para que nada fique selecionado. A barra contextual mostra **Sangria:**; digite o valor da gráfica (geralmente 3 mm). Fundos e fotos que vão até a borda precisam ultrapassar a borda da página.
-8. **Baixar:** clique em **Baixar** no canto superior direito e depois em **PDF para a gráfica**. Deixe **Todas** as páginas selecionadas e clique em **Baixar**. Salve o arquivo; o TANGENTA sugere "Nome – pronto-para-impressao.pdf".
+8. **Baixar:** escolha **Arquivo > Baixar …** e depois em **PDF para a gráfica**. Deixe **Todas** as páginas selecionadas e clique em **Baixar**. Salve o arquivo; o TANGENTA sugere "Nome – pronto-para-impressao.pdf".
 9. **Salvar:** salve também o folheto com **Arquivo > Salvar** (`Ctrl+S`) como arquivo `.vek`. Só assim você poderá alterá-lo depois.
 
 > **Atenção:** Textos e logotipos importantes precisam de alguns milímetros de distância da borda da página; caso contrário, a gráfica pode cortá-los.

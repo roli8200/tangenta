@@ -10,7 +10,7 @@ A **perspective** is a saved working environment. It only determines what you se
 
 | Perspective | For whom | What you see |
 |---|---|---|
-| **Simple** | beginners, schools, clubs, quick designs | a sidebar with templates, elements, text and photos, a slim context bar, the page strip and the **Download** button; short menus |
+| **Simple** | beginners, schools, clubs, quick designs | a sidebar with templates, elements, text and photos, a slim context bar, the page strip and **File > Download …**; short menus |
 | **Advanced** | everyone who works with classic vector graphics | all tools, menus, dockers and the color palette as before |
 
 Both perspectives work on the same document. The selection, the undo steps and the options are kept when you switch. So you can switch in the middle of your work, for example for a single command, and then switch back.
@@ -168,7 +168,7 @@ Adobe, Illustrator and InDesign are trademarks of Adobe Inc. TANGENTA is not aff
 | Area | Position | Purpose |
 |---|---|---|
 | Menu bar | top | short menus with the most important commands; on the right, switching the perspective |
-| [Top bar](#simple-topbar) | below it | start page, undo, name and format of the document, **Resize …**, **Download** |
+| [Top bar](#simple-topbar) | below it | start page, undo, name and format of the document, **Resize …**, **Search** |
 | [Context bar](#simple-context) | below it | color, font, size and more for whatever is selected; plus the short [context menu](#simple-contextmenu) with the right mouse button |
 | [Sidebar](#simple-sidebar) | left | templates, brand, layouts, elements, text, photos, image search, AI and layers |
 | Drawing area | center | the page |
@@ -236,7 +236,6 @@ The top bar exists only in "Simple". From left to right:
 | Name and format | name of the document and format of the current page, for example "A3 Portrait · 297 × 420 mm" |
 | **Resize …** | the same document in a different format, see [Resize](#simple-resize) |
 | **Search** | opens the [Command Search](#simple-command-search): find every command and the help, also with `/` |
-| **Download** | PDF for the print shop, PDF for sending, image or SVG, see [Download](#simple-download) |
 
 ## The sidebar {#simple-sidebar}
 
@@ -245,7 +244,7 @@ The sidebar on the left contains everything you put on the page. It consists of 
 | Tab | Contents |
 |---|---|
 | [Templates](#simple-vorlagen) | ready-made designs for the page, as a new page or as a new document |
-| [Brand](#simple-marke) | brand colors, fonts, logos and paragraph styles from the CI package; [color palettes and font pairs](#simple-marke-styles) for the whole document |
+| [Brand](#simple-marke) | brand colors, fonts, logos and paragraph styles from the CI package; [Brandings, colors and fonts](#simple-marke-styles) for the whole document |
 | [Layouts](#simple-layouts) | basic layouts with photo fields, texts and color areas for the current page |
 | [Elements](#simple-elemente) | shapes, lines, icons, stickers, photo frames, grids, charts, backgrounds, table, QR code |
 | [Text](#simple-text) | heading, subtitle, body text, the document's paragraph styles and ready-made [font combinations](#simple-text-combos) |
@@ -524,12 +523,26 @@ Everything else is described under [Charts](04-objekte.md#charts) and [Chart dat
 
 ### Backgrounds {#simple-elemente-backgrounds}
 
-One click puts a background on the current page: **Colors** (first the colors of the document or the CI, then 36 light, medium and dark base tones), **Gradients** (including "Gradient in the main color" and "Main and secondary color gradient", plus over 40 coordinated gradients and radial glows) and 36 **Patterns** such as dots, stripes, checks, diamonds and waves: some subtle in the main color of the document, others in fixed color worlds such as Sand, Sage, Sky, Rosé, Night or Chalk.
+One click puts a background on the current page: **Colors** (first the colors of the document or the CI, then 66 light, medium and dark base tones), **Gradients** (including "Gradient in the main color" and "Main and secondary color gradient", plus over 70 coordinated gradients and radial glows) and 36 **Patterns** such as dots, stripes, checks, diamonds and waves: some subtle in the main color of the document, others in fixed color worlds such as Sand, Sage, Sky, Rosé, Night or Chalk.
 
 - The background covers the whole page including the bleed.
 - It lies at the very bottom on the layer "Background" and is locked. This way you do not move it by accident when you click on the page.
-- Another background replaces the previous one.
+- Another background replaces the previous one. The tile of the current background is marked as long as you have not changed it.
 - **Remove Background** (first entry) takes it away again.
+
+**Adjusting the background:** Click a spot on the page where only the background lies. It is then selected: a colored frame around the page shows it. It stays locked: the arrow keys do not move it, and dragging draws a selection frame as usual. The [context bar](#simple-context) now shows the **Background** group:
+
+| Button | Effect |
+|---|---|
+| **Color** | for a color: the color of the background; under **Gradients** also a gradient |
+| **Color 1**, **Color 2**, **Direction** | for a gradient: its two colors and the direction (**From top**, **Diagonal**, **From left**, **Radial**); under **Gradients** another gradient |
+| **Pattern**, **Base**, **Size** | for a pattern: the color of the pattern, the base color behind it and the size of the tile |
+| **Transparency** | as for other objects, 0 % = opaque |
+| **Change …** | opens **Elements › Backgrounds**; a click on a tile replaces it, and it stays selected |
+| **Detach** | turns it into an ordinary object in the same place, at the very bottom of the page. Afterwards it can be moved, scaled and rotated |
+| **Remove** | takes it away (also with `Del`) |
+
+Every change is an undo step. `Esc` or a click on another object ends the selection. The [context menu](#simple-contextmenu) of an empty spot also offers **Edit Background** and **Remove Background**. Recoloring via the [Brand](#simple-marke-styles) still works.
 
 ### Mockups {#simple-elemente-mockups}
 
@@ -636,7 +649,7 @@ All texts are sample texts: as long as you do not change one, [Check Before Prin
 - **Clicking** inserts the design in the middle of the page, at most three fifths as wide as the page. **Dragging** places it where you release it. Both are one undo step.
 - **Changing text:** Double-click a text in the group and type your own.
 - **Colors:** The designs come in the colors of the document (CI package or [color palette](#simple-marke-styles)); change them afterwards with **Change Colors** in the context bar.
-- **Fonts:** By default, each design uses free fonts that come with TANGENTA. If the document has a CI package or a [font pair](#simple-marke-fonts), the **In the CI fonts** or **In the document fonts** switch appears above the designs: when it is on, titles come in the title font and the other texts in the text font. If the CI does not allow other fonts, the switch is always on.
+- **Fonts:** By default, each design uses free fonts that come with TANGENTA. If the document has a CI package or a [branding](#simple-marke-brandings), the **In the CI fonts** or **In the document fonts** switch appears above the designs: when it is on, titles come in the title font and the other texts in the text font. If the CI does not allow other fonts, the switch is always on.
 
 If one of the intended fonts is missing on your computer, TANGENTA uses a similar one that is installed. Under **Tools > Install fonts …**, you add the fonts included with TANGENTA.
 
@@ -674,7 +687,7 @@ The **Brand** tab shows the corporate design of your company or club from the [C
 | **Logos** | one click inserts the logo |
 | **Paragraph styles** | the styles of the CI, as in the Text tab |
 
-If the document is not linked to a CI package, the tab says so and offers **Link CI Package …** (see [Linking a document to a CI](17-ci-projekte.md#dlg-ci-link)). Below it are the **Document colors** to click.
+If the document is not linked to a CI package, the tab says so and offers **Link CI Package …** (see [Linking a document to a CI](17-ci-projekte.md#dlg-ci-link)). Below it are the **Document colors**: a click on a color opens the color selection, and the chosen color replaces it in the whole document, on all pages, in one undo step (like [Change Color Everywhere](#simple-color-replace)).
 
 ### Document Style {#simple-marke-styles}
 
@@ -692,23 +705,27 @@ TANGENTA assigns the colors of the document to five roles and shows them as roun
 | **Background** | Back | the background color of the pages or the [background](#simple-elemente-backgrounds) |
 | **Text** | Text | the color of most of the text |
 
-A click on a swatch opens the color selection; the new color replaces the role in the whole document. Lighter and darker shades of the same color change along with it: a soft tint of the main color becomes a soft tint of the new one. A dashed swatch means that the role is still missing in the document; for the background, a click then sets the background color of the pages.
+A click on a swatch opens the color selection (with **More Colors …**); the new color replaces the role in the whole document. Lighter and darker shades of the same color change along with it: a soft tint of the main color becomes a soft tint of the new one. A dashed swatch means that the role is still missing in the document; a click opens the color selection then too: for the background it sets the background color of the pages, for the other roles new elements, layouts and texts come in this color.
 
-#### Color Palettes {#simple-marke-palettes}
+#### Document Fonts {#simple-marke-fonts}
 
-Almost 100 palettes of five colors each, one for each role; in every palette the text stands out clearly from the background. A click recolors the document: fills, gradients, patterns, outlines, text, block shadows, tables and charts, plus the paragraph styles, the [document palette](05-fuellung-kontur.md) and the background color of the pages. If the document does not have a background yet and the background color of the palette is not white, the pages get it as their background color, so that, for example, the light text of a dark palette stays legible. If, on the other hand, the background is dark or strongly colored (such as a red poster with white text) and the palette is light, light and dark stay as they are: the background takes the main color of the palette (or its dark text color), the text takes its light background color. **Show all … palettes ›** shows all of them. The selected palette is outlined.
+Below the color roles are the **Title font** (the largest font in the document) and the **Text font** (the font with the most characters), each written in its own font. A click opens a list with a search field; the chosen font applies to all titles or to all the remaining text, the paragraph styles change along with it, in one undo step. Titles are texts that are clearly larger than the body text (at least a quarter), paragraphs with a title style and the texts "Heading" and "Subtitle" from the Text tab.
 
-The palette then counts as the style of the document and is saved with it: new shapes, stickers, layouts, texts and font combinations come in its colors.
+#### Brandings {#simple-marke-brandings}
 
-#### Font Pairs {#simple-marke-fonts}
+A **branding** is a set of colors and fonts: a color palette of five colors, one for each role, and a font pair of title font and text font. There are about 100 brandings, sorted by category: **Professional**, **Modern**, **Elegant**, **Brochure**, **Warm**, **Cool**, **Nature**, **Playful**, **Spring**, **Summer**, **Autumn**, **Winter**, **Retro** and **Festive**. Each category shows a row of three examples; **Show all ›** shows the whole category, **‹ All Brandings** leads back. The tiles show a small page in the colors of the branding with a title in the title font.
 
-About 20 pairs of a title font and a text font, for example **Classic**, **Modern**, **Poster**, **Elegant** or **Handwritten**. A click sets all titles in the title font and the remaining text in the text font. Titles are texts that are clearly larger than the body text (at least a quarter), paragraphs with a title style and the texts "Heading" and "Subtitle" from the Text tab. The paragraph styles change along with them. New texts then come in the font pair. A pair shown in gray needs a font that is missing on your computer; its tooltip names it.
+If you hold the mouse over a branding for a moment, a large sample page appears next to the page strip: title and subtitle in the title font, a paragraph in the text font, the colored areas in the main, secondary and accent color, the background color as the page and a photo field as a placeholder. This way you see colors and fonts exactly without changing anything. The preview disappears as soon as the mouse leaves the tile.
+
+A click applies the branding to the whole document, in one undo step. The colors recolor the document: fills, gradients, patterns, outlines, text, block shadows, tables and charts, plus the paragraph styles, the [document palette](05-fuellung-kontur.md) and the background color of the pages. If the document does not have a background yet and the background color of the palette is not white, the pages get it as their background color, so that, for example, the light text of a dark palette stays legible. If, on the other hand, the background is dark or strongly colored (such as a red poster with white text) and the palette is light, light and dark stay as they are: the background takes the main color of the palette (or its dark text color), the text takes its light background color. The fonts: all titles come in the title font, the remaining text in the text font.
+
+The chosen branding then counts as the style of the document and is saved with it: new shapes, stickers, layouts, texts and font combinations come in its colors and fonts. The chosen branding is outlined. A tile shown in gray needs a font that is missing on your computer; its tooltip and the note above lead to **Install fonts …**.
 
 #### What stays {#simple-marke-keep}
 
 Locked objects and layers keep their colors and fonts (the locked background on the layer "Background" is recolored along with the rest), and so do photos and mockups. Colors that are linked to a brand color of the CI stay connected to the CI.
 
-With a CI package, the **Brand colors** come first as a palette and the **Fonts** of the CI as a pair. If the CI does not allow other colors or fonts, only these are offered.
+With a CI package, the **CI** comes first as a branding (brand colors and fonts of the CI). If the CI does not allow other colors and fonts, only this one is offered; if it allows only one of the two, the brandings change only the permitted part.
 
 ### Colors from Photos {#simple-photo-colors}
 
@@ -808,14 +825,15 @@ The context bar at the top shows only the essentials for what you have selected.
 | Image | the image tools, see [Editing images](#simple-image); plus **Border**, **Transparency** and **Mirror** |
 | Chart | **Type**, **Edit Data …**, **Colors**, **Legend**, show values, stacked, **3D**, **Transparency** |
 | Table | **Style**, **Color**, **Lines**, **Transparency**, see [Tables](#simple-elemente-tables) |
+| Page background | **Color** or **Color 1**, **Color 2** and **Direction** or **Pattern**, **Base** and **Size**, plus **Transparency**, **Change …**, **Detach** and **Remove**, see [Backgrounds](#simple-elemente-backgrounds) |
 
-For every selection there are also: **Position** (forward and backward, align to the page, see [Position](#simple-position)), **Format Painter** (see [Format Painter](#simple-format-painter)), **Duplicate** (`Ctrl+D`), **Delete** (`Del`), **Lock** or **Unlock** and **More …**.
+For every selection (except the background) there are also: **Position** (forward and backward, align to the page, see [Position](#simple-position)), **Format Painter** (see [Format Painter](#simple-format-painter)), **Duplicate** (`Ctrl+D`), **Delete** (`Del`), **Lock** or **Unlock** and **More …**.
 
 If the window is narrow, the buttons show only their icon (the name is then in the tooltip), and the font field becomes narrower.
 
 **More …** opens the full dialogs as in "Advanced", depending on the selection for example **Character and Paragraph …**, **Styles …**, **Fill …**, **Fountain Fill …**, **Outline Pen …**, **Corners …**, **Transform …** and **Object Properties …**. With nothing selected, it offers **Page Setup …**, **Background …** and **Manage Pages …**; for an image, all commands of the **Bitmaps** menu.
 
-**Choosing colors:** A color button opens a selection with the CI's **Brand colors**, the **Document colors**, the **Photo colors** (main colors of the photos in the document, see [Colors from Photos](#simple-photo-colors)) and the **Basic colors** (40 colors: gray tones, then one hue per column in the steps light, strong, deep and dark); **None** removes the color, **More Colors …** opens the full color dialog. A brand color stays linked to the CI. If the previous color also occurs elsewhere in the document, the **Change Everywhere** switch appears at the bottom: when it is on, the chosen color replaces the previous one on all pages, see [Change Color Everywhere](#simple-color-replace).
+**Choosing colors:** A color button opens a selection with the CI's **Brand colors**, the **Document colors**, the **Photo colors** (main colors of the photos in the document, see [Colors from Photos](#simple-photo-colors)) and the **Basic colors** (40 colors: gray tones, then one hue per column in the steps light, strong, deep and dark); **None** removes the color, **More Colors …** opens the full color dialog. A brand color stays linked to the CI. For a **fill** (not for outline and text), the **Gradients** follow as under [Backgrounds](#simple-elemente-backgrounds), the first two from the colors of the document; **Show all** shows all of them. A click fills the selected objects with the gradient; its direction depends on the object. The current gradient is marked. If the previous color also occurs elsewhere in the document, the **Change Everywhere** switch appears at the bottom: when it is on, the chosen color replaces the previous one on all pages, see [Change Color Everywhere](#simple-color-replace).
 
 **Bleed:** How far backgrounds and images may extend beyond the page edge. Print shops usually require 3 mm. The value also applies to **PDF for the print shop**.
 
@@ -928,7 +946,7 @@ In "Simple", a right-click on an object opens a short menu:
 | **Group** or **Ungroup** | combines several selected objects into a group or dissolves it again |
 | **All Commands …** | opens the full context menu as in "Advanced" at the same spot |
 
-A right-click on an empty spot offers **Paste**, **Select All** and **All Commands …**.
+A right-click on an empty spot offers **Paste**, **Select All** and **All Commands …**; if the page has a [background](#simple-elemente-backgrounds), also **Edit Background** (selects it, the context bar shows its buttons) and **Remove Background**.
 
 ## Editing images {#simple-image}
 
@@ -1044,6 +1062,10 @@ Widescreens (16:9) have little height, and portrait formats such as flyers, post
 
 The same two commands are in the context menu of the strip. TANGENTA remembers your choice for the next start. If you open a docking window such as **Object Properties** via **More …**, it sits to the left of the strip; the strip keeps its width.
 
+### Size of the strip {#simple-pages-size}
+
+Drag the strip by its edge toward the page to make it wider or narrower (at the bottom, higher or lower): the thumbnails grow and shrink with it and stay sharp. With a very narrow strip, the page number is shown in the thumbnail. TANGENTA remembers the size separately for right and below.
+
 In a small window the strip becomes more compact: the thumbnails get smaller and carry their own number. On the right this happens in a narrow window (less than 1400 pixels wide), below in a low one (less than 900 pixels high). This leaves more space for the page.
 
 ## Resize {#simple-resize}
@@ -1069,7 +1091,7 @@ The content is scaled proportionally and centered; nothing is distorted. If the 
 
 ## Download {#simple-download}
 
-**Download** in the top bar (or **File > Download …**) does not ask for file formats but for the purpose:
+**File > Download …** does not ask for file formats but for the purpose:
 
 | Purpose | Result |
 |---|---|
@@ -1079,7 +1101,7 @@ The content is scaled proportionally and centered; nothing is distorted. If the 
 | **JPG image** | for photos and email, small files, one image per page |
 | **SVG** | vector graphics for the web, one file per page |
 
-1. Click **Download** and choose the purpose.
+1. Choose **File > Download …** and then the purpose.
 2. Under **Pages:**, choose **All** or **Only** and enter the pages, for example `1-3, 5`.
 3. Click **Download** and choose the folder and file name. For the print shop, TANGENTA suggests "Name – print-ready.pdf".
 
@@ -1100,7 +1122,7 @@ Before TANGENTA writes a **PDF for the print shop**, it checks the selected page
 - **Fix** corrects the problem with one click where possible; TANGENTA then checks again. Each **Fix** is one undo step.
 - **Download Anyway** writes the PDF as it is; **Cancel** writes nothing.
 
-You can also open the list without downloading: **Check Before Printing …** in the **Download** pop-up under **PDF for the print shop**, or **File > Check Before Printing …**. There, **Download PDF for the print shop …** then downloads without any further check.
+You can also open the list without downloading: **Check Before Printing …** in the pop-up of **File > Download …** under **PDF for the print shop**, or **File > Check Before Printing …**. There, **Download PDF for the print shop …** then downloads without any further check.
 
 | What is checked | Why | **Fix** |
 |---|---|---|
@@ -1147,7 +1169,7 @@ The first time you work in "Simple", TANGENTA shows three short hints with an ar
 
 1. **Everything to insert** points to the sidebar.
 2. **Edit** points to the context bar.
-3. **Done?** points to **Download**.
+3. **Done?** points to the menu bar and names **File > Download …**.
 
 **Next** goes to the next hint, **Done** closes the last one, **Skip** closes all of them. The hints appear only when a document is open, never over the start page and never together with the question about the perspective. They do not block anything: you can keep working next to them.
 

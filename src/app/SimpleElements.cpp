@@ -37,6 +37,7 @@
 #include <array>
 #include <cmath>
 #include <numbers>
+#include <tuple>
 
 namespace vek::simple {
 
@@ -451,11 +452,11 @@ QList<int> Catalog::section(Section section) const
 
 bool Catalog::setBackgroundColors(const QList<Color>& documentColors)
 {
-    // Dokument- bzw. CI-Farben zuerst, dann angenehme Grundfarben (helle, mittlere, dunkle; Daten); höchstens 48
+    // Dokument- bzw. CI-Farben zuerst, dann angenehme Grundfarben (helle, mittlere, dunkle; Daten); höchstens 80
     QList<Color> defaults;
     for (const QJsonValue v : elementdata::readJson(QStringLiteral("backgrounds"), QStringLiteral("index.json")).value(QLatin1String("colors")).toArray())
         defaults << Color::fromHex(v.toString()).value_or(Color(255, 255, 255));
-    constexpr int kMaxColors = 48;
+    constexpr int kMaxColors = 80;
     QList<Color> colors;
     for (const Color& c : documentColors) {
         const Color opaque(c.r, c.g, c.b);
@@ -711,6 +712,50 @@ int backgroundPatternCount()
     return backgroundCount("pattern");
 }
 
+namespace {
+// Achse der vier Verlaufsarten (relativ zur Fläche)
+constexpr int kGradientKinds = 4;
+std::pair<QPointF, QPointF> gradientAxis(int kind)
+{
+    switch (kind) {
+    case 0: return {QPointF(0.5, 0.0), QPointF(0.5, 1.0)};
+    case 1: return {QPointF(0.0, 0.0), QPointF(1.0, 1.0)};
+    case 2: return {QPointF(0.0, 0.5), QPointF(1.0, 0.5)};
+    default: return {QPointF(0.5, 0.45), QPointF(1.25, 0.45)}; // radial: bis in die Ecken
+    }
+}
+} // namespace
+
+Fill backgroundGradient(const Color& from, const Color& to, int kind)
+{
+    kind = std::clamp(kind, 0, kGradientKinds - 1);
+    Fill f = Fill::gradient(kind == 3 ? Fill::Type::Radial : Fill::Type::Linear, from, to);
+    std::tie(f.start, f.end) = gradientAxis(kind);
+    return f;
+}
+
+int backgroundGradientKind(const Fill& fill)
+{
+    if (fill.type != Fill::Type::Linear && fill.type != Fill::Type::Radial)
+        return -1;
+    auto same = [](const QPointF& a, const QPointF& b) { return std::abs(a.x() - b.x()) < 1e-6 && std::abs(a.y() - b.y()) < 1e-6; };
+    for (int kind = 0; kind < kGradientKinds; ++kind) {
+        const auto [start, end] = gradientAxis(kind);
+        if ((fill.type == Fill::Type::Radial) == (kind == 3) && same(fill.start, start) && same(fill.end, end))
+            return kind;
+    }
+    return -1;
+}
+
+QList<std::pair<QString, QString>> backgroundGradients()
+{
+    QList<std::pair<QString, QString>> out;
+    for (const elementdata::Entry& e : elementdata::entries(QStringLiteral("backgrounds")))
+        if (e.id.startsWith(QLatin1String("bg-grad-")))
+            out.append({e.id, e.name});
+    return out;
+}
+
 std::optional<Fill> backgroundFill(const QString& id, const ElementColors& colors)
 {
     if (id.startsWith(QLatin1String("bg-solid-"))) {
@@ -718,16 +763,7 @@ std::optional<Fill> backgroundFill(const QString& id, const ElementColors& color
             return Fill::solid(*c);
         return std::nullopt;
     }
-    auto linear = [](const Color& a, const Color& b, int kind) {
-        Fill f = Fill::gradient(kind == 3 ? Fill::Type::Radial : Fill::Type::Linear, a, b);
-        switch (kind) {
-        case 0: f.start = QPointF(0.5, 0.0); f.end = QPointF(0.5, 1.0); break;
-        case 1: f.start = QPointF(0.0, 0.0); f.end = QPointF(1.0, 1.0); break;
-        case 2: f.start = QPointF(0.0, 0.5); f.end = QPointF(1.0, 0.5); break;
-        default: f.start = QPointF(0.5, 0.45); f.end = QPointF(1.25, 0.45); break; // radial: bis in die Ecken
-        }
-        return f;
-    };
+    auto linear = [](const Color& a, const Color& b, int kind) { return backgroundGradient(a, b, kind); };
     if (id == QLatin1String("bg-grad-doc0"))
         return linear(mix(colors.primary, Color(255, 255, 255), 0.55), colors.primary, 3);
     if (id == QLatin1String("bg-grad-doc1"))

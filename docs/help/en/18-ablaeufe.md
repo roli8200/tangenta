@@ -290,7 +290,7 @@ You want to create a graphic, a post or a banner as an image for a website or so
 
 > **Tip:** **File > Publish to the Web: HTML …** writes several pages as a small website.
 
-> **Tip:** In "Simple" it is quicker: **Resize …** turns a poster into an Instagram post (1080 × 1350 px), for example, and **Download > PNG image** writes each page with exactly these pixels. See [Resize](21-einfach.md#simple-resize) and [Download](21-einfach.md#simple-download).
+> **Tip:** In "Simple" it is quicker: **Resize …** turns a poster into an Instagram post (1080 × 1350 px), for example, and **File > Download … > PNG image** writes each page with exactly these pixels. See [Resize](21-einfach.md#simple-resize) and [Download](21-einfach.md#simple-download).
 
 More information: [Exporting](12-dateien.md#dlg-export).
 
@@ -305,7 +305,7 @@ You want to design a flyer quickly, for example for a club party, and send it to
 5. **Insert photos:** Open the **Photos** tab, search for a subject and drag the photo onto a photo frame of the template or to a free spot. Drag your own photos from File Explorer onto the page or get them with **Insert Image …**. A double-click on the frame selects the photo inside it; move or enlarge it until the section is right.
 6. **Decorate (if you like):** In the **Elements** tab you find stickers such as "New" or "Grand Opening", icons and backgrounds. One click inserts; change the color in the context bar.
 7. **Check the bleed:** Click an empty spot next to the page so that nothing is selected. The context bar shows **Bleed:**; enter the print shop's value (usually 3 mm). Backgrounds and photos that go up to the edge must extend beyond the page edge.
-8. **Download:** Click **Download** at the top right, then **PDF for the print shop**. Leave **All** pages selected and click **Download**. Save the file; TANGENTA suggests "Name – print-ready.pdf".
+8. **Download:** Choose **File > Download …**, then **PDF for the print shop**. Leave **All** pages selected and click **Download**. Save the file; TANGENTA suggests "Name – print-ready.pdf".
 9. **Save:** Also save the flyer with **File > Save** (`Ctrl+S`) as a `.vek` file. Only then can you change it later.
 
 > **Caution:** Important text and logos need a few millimeters of distance from the page edge; otherwise the print shop may cut into them.

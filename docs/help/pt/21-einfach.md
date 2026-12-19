@@ -10,7 +10,7 @@ Uma **perspectiva** é um ambiente de trabalho salvo. Ela determina apenas o que
 
 | Perspectiva | Para quem | O que você vê |
 |---|---|---|
-| **Simples** | iniciantes, escolas, associações, criações rápidas | barra lateral com modelos, elementos, texto e fotos, uma barra contextual enxuta, a faixa de páginas e o botão **Baixar**; menus curtos |
+| **Simples** | iniciantes, escolas, associações, criações rápidas | barra lateral com modelos, elementos, texto e fotos, uma barra contextual enxuta, a faixa de páginas e **Arquivo > Baixar …**; menus curtos |
 | **Avançado** | todos que trabalham com gráficos vetoriais clássicos | todas as ferramentas, menus, janelas de encaixe e a paleta de cores, como antes |
 
 As duas perspectivas trabalham no mesmo documento. A seleção, as etapas de desfazer e as opções são mantidas ao alternar. Assim, você pode alternar no meio do trabalho, por exemplo para um único comando, e depois voltar.
@@ -168,7 +168,7 @@ Adobe, Illustrator e InDesign são marcas da Adobe Inc. O TANGENTA não tem nenh
 | Área | Localização | Finalidade |
 |---|---|---|
 | Barra de menus | em cima | menus curtos com os comandos mais importantes; à direita, a troca de perspectiva |
-| [Barra superior](#simple-topbar) | abaixo dela | Início, Desfazer, nome e formato do documento, **Redimensionar …**, **Baixar** |
+| [Barra superior](#simple-topbar) | abaixo dela | Início, Desfazer, nome e formato do documento, **Redimensionar …**, **Pesquisar** |
 | [Barra contextual](#simple-context) | logo abaixo | cor, fonte, tamanho e mais para o que estiver selecionado; além disso, o [menu de contexto](#simple-contextmenu) curto, com o botão direito do mouse |
 | [Barra lateral](#simple-sidebar) | à esquerda | Modelos, Marca, Layouts, Elementos, Texto, Fotos, Pesquisa de imagens, IA e Camadas |
 | Área de desenho | no centro | a página |
@@ -236,7 +236,6 @@ A barra superior existe somente na perspectiva "Simples". Da esquerda para a dir
 | Nome e formato | nome do documento e formato da página atual, por exemplo "A3 Retrato · 297 × 420 mm" |
 | **Redimensionar …** | o mesmo documento em outro formato, veja [Redimensionar](#simple-resize) |
 | **Pesquisar** | abre a [Pesquisa de comandos](#simple-command-search): encontrar qualquer comando e a ajuda, também com `/` |
-| **Baixar** | PDF para a gráfica, PDF para enviar, imagem ou SVG, veja [Baixar](#simple-download) |
 
 ## A barra lateral {#simple-sidebar}
 
@@ -245,7 +244,7 @@ A barra lateral à esquerda contém tudo o que você coloca na página. Ela cons
 | Aba | Conteúdo |
 |---|---|
 | [Modelos](#simple-vorlagen) | criações prontas para a página, como nova página ou como novo documento |
-| [Marca](#simple-marke) | cores da marca, fontes, logotipos e estilos de parágrafo do pacote de CI; [paletas de cores e pares de fontes](#simple-marke-styles) para o documento inteiro |
+| [Marca](#simple-marke) | cores da marca, fontes, logotipos e estilos de parágrafo do pacote de CI; [brandings, cores e fontes](#simple-marke-styles) para o documento inteiro |
 | [Layouts](#simple-layouts) | layouts básicos com campos de foto, textos e blocos de cor para a página atual |
 | [Elementos](#simple-elemente) | formas, linhas, ícones, adesivos, molduras de foto, grades, gráficos, fundos, tabela, código QR |
 | [Texto](#simple-text) | título, subtítulo, texto corrido, os estilos de parágrafo do documento e [combinações de fontes](#simple-text-combos) prontas |
@@ -524,12 +523,26 @@ Todo o resto está em [Gráficos](04-objekte.md#charts) e [Dados do gráfico](04
 
 ### Fundos {#simple-elemente-backgrounds}
 
-Um clique coloca um fundo na página atual: **Cores** (primeiro as cores do documento ou do CI, depois 36 tons básicos claros, médios e escuros), **Gradientes** (entre eles "Gradiente na cor principal" e "Gradiente cor principal e secundária", além de mais de 40 gradientes e halos de luz combinados) e 36 **Padrões** como pontos, listras, xadrez, losangos e ondas: uns suaves na cor principal do documento, outros em paletas fixas como Areia, Sálvia, Céu, Rosé, Noite ou Giz.
+Um clique coloca um fundo na página atual: **Cores** (primeiro as cores do documento ou do CI, depois 66 tons básicos claros, médios e escuros), **Gradientes** (entre eles "Gradiente na cor principal" e "Gradiente cor principal e secundária", além de mais de 70 gradientes e halos de luz combinados) e 36 **Padrões** como pontos, listras, xadrez, losangos e ondas: uns suaves na cor principal do documento, outros em paletas fixas como Areia, Sálvia, Céu, Rosé, Noite ou Giz.
 
 - O fundo cobre a página inteira, inclusive a sangria.
 - Ele fica bem embaixo, na camada "Fundo", e está bloqueado. Assim você não o move sem querer ao clicar na página.
-- Outro fundo substitui o anterior.
+- Outro fundo substitui o anterior. O bloco do fundo atual fica marcado enquanto você não o alterar.
 - **Remover fundo** (primeiro item) o retira novamente.
+
+**Ajustar o fundo:** clique em um ponto da página onde só há fundo. Ele fica então selecionado: uma moldura colorida em volta da página mostra isso. Ele continua bloqueado: as teclas de seta não o movem, e arrastar desenha, como de costume, uma moldura de seleção. A [barra de contexto](#simple-context) mostra agora o grupo **Fundo**:
+
+| Botão | Efeito |
+|---|---|
+| **Cor** | em uma cor: a cor do fundo; em **Gradientes** também um gradiente |
+| **Cor 1**, **Cor 2**, **Direção** | em um gradiente: as suas duas cores e a direção (**De cima**, **Diagonal**, **Da esquerda**, **Radial**); em **Gradientes** outro gradiente |
+| **Padrão**, **Base**, **Tamanho** | em um padrão: a cor do padrão, a cor de base atrás dele e o tamanho do bloco |
+| **Transparência** | como nos outros objetos, 0 % = opaco |
+| **Alterar …** | abre **Elementos › Fundos**; um clique em um bloco o substitui, e ele continua selecionado |
+| **Desvincular** | transforma-o em um objeto comum no mesmo lugar, na parte mais baixa da página. Depois ele pode ser movido, dimensionado e girado |
+| **Remover** | tira-o (também com `Del`) |
+
+Cada alteração é uma etapa de desfazer. `Esc` ou um clique em outro objeto cancela a seleção. O [menu de contexto](#simple-contextmenu) de um ponto vazio também oferece **Editar fundo** e **Remover fundo**. Recolorir pela [Marca](#simple-marke-styles) continua funcionando.
 
 ### Mockups {#simple-elemente-mockups}
 
@@ -636,7 +649,7 @@ Todos os textos são textos de exemplo: enquanto você não alterar um deles, [V
 - **Clicar** insere a composição no centro da página, com no máximo três quintos da largura da página. **Arrastar** a coloca no lugar em que você soltar o botão do mouse. As duas ações são uma etapa de desfazer.
 - **Alterar o texto:** clique duas vezes em um texto do grupo e digite o seu.
 - **Cores:** as composições vêm nas cores do documento (pacote de CI ou [paleta de cores](#simple-marke-styles)); depois, altere-as com **Alterar cores** na barra contextual.
-- **Fontes:** de fábrica, cada composição usa fontes livres que acompanham o TANGENTA. Se o documento tiver um pacote de CI ou um [par de fontes](#simple-marke-fonts), aparece acima delas a opção **Nas fontes do CI** ou **Nas fontes do documento**: ativada, os títulos vêm na fonte de título e os demais textos na fonte de texto. Se o CI não permitir fontes externas, a opção fica sempre ativada.
+- **Fontes:** de fábrica, cada composição usa fontes livres que acompanham o TANGENTA. Se o documento tiver um pacote de CI ou um [branding](#simple-marke-brandings), aparece acima delas a opção **Nas fontes do CI** ou **Nas fontes do documento**: ativada, os títulos vêm na fonte de título e os demais textos na fonte de texto. Se o CI não permitir fontes externas, a opção fica sempre ativada.
 
 Se uma das fontes previstas faltar no seu computador, o TANGENTA usa uma parecida que esteja instalada. Em **Ferramentas > Instalar fontes …** você instala as fontes que acompanham o programa.
 
@@ -674,7 +687,7 @@ A aba **Marca** mostra a identidade visual da sua empresa ou associação a part
 | **Logotipos** | um clique insere o logotipo |
 | **Estilos de parágrafo** | os estilos do CI, como na aba Texto |
 
-Se o documento não estiver vinculado a nenhum pacote de CI, a aba informa isso e oferece **Vincular pacote de CI …** (veja [Vincular um documento a um CI](17-ci-projekte.md#dlg-ci-link)). Abaixo aparecem as **Cores do documento** para clicar.
+Se o documento não estiver vinculado a nenhum pacote de CI, a aba informa isso e oferece **Vincular pacote de CI …** (veja [Vincular um documento a um CI](17-ci-projekte.md#dlg-ci-link)). Abaixo aparecem as **Cores do documento**: um clique em uma cor abre a escolha de cor, e a cor escolhida a substitui no documento inteiro, em todas as páginas, em uma única etapa de desfazer (como [Alterar a cor em todo lugar](#simple-color-replace)).
 
 ### Estilo do documento {#simple-marke-styles}
 
@@ -692,23 +705,27 @@ O TANGENTA atribui as cores do documento a cinco funções e as mostra como camp
 | **Fundo** | Fundo | a cor de fundo das páginas ou o [fundo](#simple-elemente-backgrounds) |
 | **Texto** | Texto | a cor da maior parte do texto |
 
-Um clique em um campo abre a escolha de cor; a nova cor substitui a função no documento inteiro. Tons mais claros e mais escuros da mesma cor acompanham: um tom suave da cor principal vira um tom suave da nova cor. Um campo tracejado indica que a função ainda não existe no documento; no fundo, um clique define então a cor de fundo das páginas.
+Um clique em um campo abre a escolha de cor (com **Mais cores …**); a nova cor substitui a função no documento inteiro. Tons mais claros e mais escuros da mesma cor acompanham: um tom suave da cor principal vira um tom suave da nova cor. Um campo tracejado indica que a função ainda não existe no documento; também nesse caso um clique abre a escolha de cor: no fundo, ela define a cor de fundo das páginas; nas outras funções, novos elementos, layouts e textos passam a vir nessa cor.
 
-#### Paletas de cores {#simple-marke-palettes}
+#### Fontes do documento {#simple-marke-fonts}
 
-Quase 100 paletas de cinco cores cada, uma para cada função; em todas as paletas o texto se destaca bem do fundo. Um clique recolore o documento: áreas, gradientes, padrões, contornos, texto, sombras em bloco, tabelas e gráficos, além dos estilos de parágrafo, da [paleta do documento](05-fuellung-kontur.md) e da cor de fundo das páginas. Se o documento ainda não tiver fundo e o fundo da paleta não for branco, as páginas o recebem como cor de fundo, para que, por exemplo, o texto claro de uma paleta escura continue legível. Se, por outro lado, o fundo for escuro ou de uma cor forte (como um cartaz vermelho com texto branco) e a paleta for clara, o claro e o escuro ficam como estão: o fundo recebe a cor principal da paleta (ou a cor de texto escura dela), e o texto, o fundo claro dela. **Mostrar todas as … paletas ›** mostra todas. A paleta escolhida aparece com uma borda.
+Abaixo das funções de cor ficam a **fonte de título** (a maior fonte do documento) e a **fonte de texto** (a fonte com mais caracteres), cada uma escrita na sua própria fonte. Um clique abre uma lista com campo de busca; a fonte escolhida vale para todos os títulos ou para todo o restante do texto, os estilos de parágrafo mudam junto, em uma única etapa de desfazer. Contam como títulos os textos claramente maiores que o texto corrido (pelo menos um quarto), os parágrafos com estilo de título e os textos «Título» e «Subtítulo» da aba Texto.
 
-Depois disso, a paleta vale como estilo do documento e é salva com ele: novas formas, adesivos, layouts, textos e combinações de fontes vêm nas cores dela.
+#### Brandings {#simple-marke-brandings}
 
-#### Pares de fontes {#simple-marke-fonts}
+Um **branding** é um conjunto de cores e fontes: uma paleta de cinco cores, uma para cada função, e um par de fontes formado pela fonte de título e pela fonte de texto. Há cerca de 100 brandings, organizados por categorias: **Profissional**, **Moderno**, **Elegante**, **Brochura**, **Quente**, **Frio**, **Natureza**, **Divertido**, **Primavera**, **Verão**, **Outono**, **Inverno**, **Retrô** e **Festivo**. Cada categoria mostra uma fileira de três exemplos; **Mostrar tudo ›** mostra a categoria inteira, **‹ Todos os brandings** volta. Os blocos mostram uma página pequena nas cores do branding, com um título na fonte de título.
 
-Cerca de 20 pares de uma fonte de título e uma fonte de texto, por exemplo **Clássico**, **Moderno**, **Cartaz**, **Elegante** ou **Manuscrito**. Um clique coloca todos os títulos na fonte de título e o restante do texto na fonte de texto. Conta como título o que é claramente maior que o texto corrido (pelo menos um quarto), os parágrafos com um estilo de título e os textos "Título" e "Subtítulo" da aba Texto. Os estilos de parágrafo mudam junto. Depois disso, os novos textos vêm no par de fontes. Um par exibido em cinza precisa de uma fonte que falta no seu computador; a dica de ferramenta dele indica qual.
+Se você deixar o mouse por um instante sobre um branding, aparece ao lado da faixa de páginas uma página de exemplo grande: título e subtítulo na fonte de título, um parágrafo na fonte de texto, as áreas coloridas na cor principal, secundária e de destaque, a cor de fundo como página e um campo de foto como espaço reservado. Assim você vê cores e fontes com exatidão, sem alterar nada. A pré-visualização desaparece assim que o mouse sai do bloco.
+
+Um clique aplica o branding ao documento inteiro, em uma única etapa de desfazer. As cores recolorem o documento: preenchimentos, gradientes, padrões, contornos, texto, sombras em bloco, tabelas e gráficos, além dos estilos de parágrafo, da [paleta do documento](05-fuellung-kontur.md) e da cor de fundo das páginas. Se o documento ainda não tiver fundo e o fundo da paleta não for branco, as páginas o recebem como cor de fundo, para que, por exemplo, o texto claro de uma paleta escura continue legível. Se, por outro lado, o fundo for escuro ou de cor intensa (por exemplo, um cartaz vermelho com texto branco) e a paleta for clara, claro e escuro permanecem como estão: o fundo recebe a cor principal da paleta (ou a sua cor de texto escura), o texto recebe o seu fundo claro. As fontes: todos os títulos vêm na fonte de título, o restante do texto na fonte de texto.
+
+O branding escolhido passa então a valer como estilo do documento e é salvo com ele: novas formas, adesivos, layouts, textos e combinações de fontes vêm nas suas cores e fontes. O branding escolhido fica contornado. Um bloco exibido em cinza precisa de uma fonte que falta no seu computador; a dica da ferramenta e o aviso acima levam a **Instalar fontes …**.
 
 #### O que permanece {#simple-marke-keep}
 
 Objetos e camadas bloqueados mantêm cores e fontes (o fundo bloqueado na camada "Fundo" muda de cor junto), assim como fotos e mockups. Cores vinculadas a uma cor da marca do CI continuam ligadas ao CI.
 
-Com um pacote de CI, aparecem primeiro as **Cores da marca** como paleta e as **Fontes** do CI como par. Se o CI não permitir cores ou fontes externas, só há essas.
+Com um pacote de CI, aparece primeiro o **CI** como branding (cores da marca e fontes do CI). Se o CI não permitir cores e fontes externas, só há esse; se permitir apenas uma das duas coisas, os brandings alteram só a parte permitida.
 
 ### Cores das fotos {#simple-photo-colors}
 
@@ -808,14 +825,15 @@ A barra contextual em cima mostra apenas o essencial para o que você selecionou
 | Imagem | as ferramentas de imagem, veja [Editar imagens](#simple-image); além de **Borda**, **Transparência** e **Espelhar** |
 | Gráfico (diagrama) | **Tipo**, **Editar dados …**, **Cores**, **Legenda**, Mostrar valores, Empilhado, **3D**, **Transparência** |
 | Tabela | **Estilo**, **Cor**, **Linhas**, **Transparência**, veja [Tabelas](#simple-elemente-tables) |
+| Fundo da página | **Cor** ou **Cor 1**, **Cor 2** e **Direção** ou **Padrão**, **Base** e **Tamanho**, além de **Transparência**, **Alterar …**, **Desvincular** e **Remover**, veja [Fundos](#simple-elemente-backgrounds) |
 
-Em qualquer seleção, há também: **Posição** (para a frente e para trás, alinhar à página, veja [Posição](#simple-position)), **Pincel de Formatação** (veja [Pincel de Formatação](#simple-format-painter)), **Duplicar** (`Ctrl+D`), **Excluir** (`Del`), **Bloquear** ou **Desbloquear** e **Mais …**.
+Em qualquer seleção (exceto o fundo), há também: **Posição** (para a frente e para trás, alinhar à página, veja [Posição](#simple-position)), **Pincel de Formatação** (veja [Pincel de Formatação](#simple-format-painter)), **Duplicar** (`Ctrl+D`), **Excluir** (`Del`), **Bloquear** ou **Desbloquear** e **Mais …**.
 
 Se a janela for estreita, os botões mostram somente o ícone (o nome aparece então na dica de ferramenta), e o campo da fonte fica mais estreito.
 
 **Mais …** abre as caixas de diálogo completas, como em "Avançado"; conforme a seleção, por exemplo **Caractere e parágrafo …**, **Estilos …**, **Preenchimento …**, **Preenchimento gradiente …**, **Caneta de contorno …**, **Cantos …**, **Transformar …** e **Propriedades do objeto …**. Se nada estiver selecionado, ele oferece **Configurar página …**, **Fundo …** e **Gerenciar páginas …**; com uma imagem, todos os comandos do menu **Bitmaps**.
 
-**Escolher cores:** um botão de cor abre uma seleção com as **Cores da marca** do CI, as **Cores do documento**, as **Cores de fotos** (cores principais das fotos do documento, veja [Cores das fotos](#simple-photo-colors)) e as **Cores básicas** (40 cores: tons de cinza e depois um tom por coluna nos níveis claro, forte, profundo e escuro); **Nenhuma** remove a cor, **Mais cores …** abre a caixa de diálogo de cores completa. Uma cor da marca continua vinculada ao CI. Se a cor atual também aparecer em outros lugares do documento, embaixo há a opção **Alterar em todo lugar**: ativada, a cor escolhida a substitui em todas as páginas, veja [Alterar a cor em todo lugar](#simple-color-replace).
+**Escolher cores:** um botão de cor abre uma seleção com as **Cores da marca** do CI, as **Cores do documento**, as **Cores de fotos** (cores principais das fotos do documento, veja [Cores das fotos](#simple-photo-colors)) e as **Cores básicas** (40 cores: tons de cinza e depois um tom por coluna nos níveis claro, forte, profundo e escuro); **Nenhuma** remove a cor, **Mais cores …** abre a caixa de diálogo de cores completa. Uma cor da marca continua vinculada ao CI. Em um **preenchimento** (não em contorno e texto), seguem os **Gradientes** como em [Fundos](#simple-elemente-backgrounds), os dois primeiros com as cores do documento; **Mostrar tudo** mostra todos. Um clique preenche os objetos selecionados com o gradiente; a sua direção depende do objeto. O gradiente atual fica marcado. Se a cor atual também aparecer em outros lugares do documento, embaixo há a opção **Alterar em todo lugar**: ativada, a cor escolhida a substitui em todas as páginas, veja [Alterar a cor em todo lugar](#simple-color-replace).
 
 **Sangria:** até onde fundos e imagens podem ultrapassar a borda da página. As gráficas geralmente pedem 3 mm. O valor também vale para **PDF para a gráfica**.
 
@@ -928,7 +946,7 @@ Um clique com o botão direito do mouse em um objeto abre, na perspectiva "Simpl
 | **Agrupar** ou **Desagrupar** | reúne vários objetos selecionados em um grupo ou o desfaz |
 | **Todos os comandos …** | abre, no mesmo lugar, o menu de contexto completo, como em "Avançado" |
 
-Um clique com o botão direito em um lugar vazio oferece **Colar**, **Selecionar tudo** e **Todos os comandos …**.
+Um clique com o botão direito em um lugar vazio oferece **Colar**, **Selecionar tudo** e **Todos os comandos …**; se a página tiver um [fundo](#simple-elemente-backgrounds), também **Editar fundo** (seleciona-o, a barra de contexto mostra os seus botões) e **Remover fundo**.
 
 ## Editar imagens {#simple-image}
 
@@ -1044,6 +1062,10 @@ Telas largas (16:9) têm pouca altura, e formatos retrato como folhetos, pôster
 
 Os mesmos dois comandos estão no menu de contexto da faixa. O TANGENTA lembra a sua escolha na próxima inicialização. Se você abrir, com **Mais …**, uma janela de encaixe como **Propriedades do objeto**, ela fica à esquerda da faixa; a faixa mantém a sua largura.
 
+### Tamanho da faixa {#simple-pages-size}
+
+Arraste a faixa pela borda em direção à página para torná-la mais larga ou mais estreita (embaixo: mais alta ou mais baixa): as miniaturas crescem e diminuem junto e continuam nítidas. Com uma faixa muito estreita, o número da página aparece na miniatura. O TANGENTA lembra o tamanho separadamente para a direita e para baixo.
+
 Em uma janela pequena, a faixa fica mais compacta: as miniaturas diminuem e trazem o próprio número. À direita isso acontece em uma janela estreita (menos de 1400 pixels de largura), embaixo em uma janela baixa (menos de 900 pixels de altura). Assim sobra mais espaço para a página.
 
 ## Redimensionar {#simple-resize}
@@ -1069,7 +1091,7 @@ O conteúdo é dimensionado proporcionalmente e centralizado; nada é distorcido
 
 ## Baixar {#simple-download}
 
-**Baixar** na barra superior (ou **Arquivo > Baixar …**) não pergunta por formatos de arquivo, e sim pela finalidade:
+**Arquivo > Baixar …** não pergunta por formatos de arquivo, e sim pela finalidade:
 
 | Finalidade | Resultado |
 |---|---|
@@ -1079,7 +1101,7 @@ O conteúdo é dimensionado proporcionalmente e centralizado; nada é distorcido
 | **Imagem JPG** | para fotos e e-mail, arquivos pequenos, uma imagem por página |
 | **SVG** | gráfico vetorial para a web, um arquivo por página |
 
-1. Clique em **Baixar** e escolha a finalidade.
+1. Escolha **Arquivo > Baixar …** e depois a finalidade.
 2. Em **Páginas:**, escolha **Todas** ou **Somente** e digite as páginas, por exemplo `1-3, 5`.
 3. Clique em **Baixar** e escolha a pasta e o nome do arquivo. Para a gráfica, o TANGENTA sugere "Nome – pronto-para-impressao.pdf".
 
@@ -1100,7 +1122,7 @@ Antes de gerar um **PDF para a gráfica**, o TANGENTA verifica as páginas escol
 - **Corrigir** resolve o problema com um clique, quando possível; depois, o TANGENTA verifica de novo. Cada **Corrigir** é uma etapa de desfazer.
 - **Baixar mesmo assim** gera o PDF como está; **Cancelar** não gera nada.
 
-Você também abre a lista sem baixar: **Verificar antes de imprimir …** no painel suspenso **Baixar**, em **PDF para a gráfica**, ou **Arquivo > Verificar antes de imprimir …**. Ali, **Baixar PDF para a gráfica …** baixa em seguida, sem nova verificação.
+Você também abre a lista sem baixar: **Verificar antes de imprimir …** no painel suspenso de **Arquivo > Baixar …**, em **PDF para a gráfica**, ou **Arquivo > Verificar antes de imprimir …**. Ali, **Baixar PDF para a gráfica …** baixa em seguida, sem nova verificação.
 
 | O que é verificado | Por quê | **Corrigir** |
 |---|---|---|
@@ -1147,7 +1169,7 @@ Na primeira vez que você trabalha na perspectiva "Simples", o TANGENTA mostra t
 
 1. **Tudo para inserir** aponta para a barra lateral.
 2. **Editar** aponta para a barra contextual.
-3. **Pronto?** aponta para **Baixar**.
+3. **Pronto?** aponta para a barra de menus e cita **Arquivo > Baixar …**.
 
 **Avançar** leva à próxima dica, **Concluído** fecha a última, **Pular** fecha todas. As dicas só aparecem quando um documento está aberto, nunca sobre a página inicial e nunca junto com a pergunta sobre a perspectiva. Elas não bloqueiam nada: você pode continuar trabalhando ao lado delas.
 

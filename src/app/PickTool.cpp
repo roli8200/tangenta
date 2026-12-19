@@ -725,6 +725,13 @@ void PickTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
         m_clipDrop = ClipDrop::None;
         break;
     case Drag::Marquee: {
+        // «Einfach»: ein Klick (ohne Ziehen) auf eine Stelle, an der nur der Hintergrund liegt, wählt ihn (ROKA 19.12.2026)
+        if (const QPointF d = event->position() - m_pressScreen; beginner() && !m_addToSelection
+            && std::abs(d.x()) + std::abs(d.y()) < kDragThreshold) {
+            const DrawObject* bg = ed.pageBackground();
+            if (bg && bg->hitTest(m_pressDoc, m_canvas.pixelsToDoc(4.0), true) && ed.selectPageBackground())
+                break;
+        }
         // Nur vollständig umschlossene Objekte
         const QRectF area = QRectF(m_pressDoc, doc).normalized();
         QList<NodeId> ids = m_addToSelection ? ed.selection() : QList<NodeId>();
@@ -1263,6 +1270,8 @@ void PickTool::paintOverlay(QPainter& p)
         p.setPen(pen);
         p.setBrush(Qt::NoBrush);
         p.drawRect(QRectF(m_canvas.toScreen(m_pressDoc), m_canvas.toScreen(m_currentDoc)).normalized());
+    } else if (beginner() && ed.pageBackgroundSelected()) {
+        paintBackgroundMark(p);
     } else if (selectionFullyLocked()) {
         paintLockHandles(p, ed.selectionBounds());
     } else if (!ed.selection().isEmpty() && beginner()) {
@@ -1477,6 +1486,22 @@ void PickTool::paintLockHandles(QPainter& p, const QRectF& bounds) const
         p.setBrush(Qt::black);
         p.drawRect(QRectF(c.x() - 3.5, c.y() - 2.0, 7.0, 5.0));
     }
+    p.restore();
+}
+
+void PickTool::paintBackgroundMark(QPainter& p) const
+{
+    // Seitenumriss in der Akzentfarbe, knapp ausserhalb der Seite (der Hintergrund bleibt gesperrt: keine Griffe)
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing);
+    const QRectF page = m_canvas.viewTransform().mapRect(QRectF(QPointF(0, 0), editor().currentPage().size()));
+    QColor accent = theme::color(theme::Ui::Accent);
+    p.setPen(QPen(accent, 2.0));
+    p.setBrush(Qt::NoBrush);
+    p.drawRect(page.adjusted(-1.5, -1.5, 1.5, 1.5));
+    accent.setAlpha(70);
+    p.setPen(QPen(accent, 5.0));
+    p.drawRect(page.adjusted(-5.0, -5.0, 5.0, 5.0));
     p.restore();
 }
 

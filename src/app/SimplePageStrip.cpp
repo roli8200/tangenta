@@ -32,9 +32,6 @@ namespace vek {
 
 namespace {
 
-// Höhe der Miniaturen im Streifen (kompakt: kCompactExtent, die Nummer steht dann in der Miniatur)
-constexpr int kExtent = 64;
-constexpr int kCompactExtent = 40;
 // Eintrag hat seine Miniatur (sonst Platzhalter)
 constexpr int kRenderedRole = Qt::UserRole + 1;
 
@@ -57,6 +54,7 @@ SimplePageStrip::SimplePageStrip(Editor& editor, Canvas& canvas, QWidget* parent
     row->setSpacing(8);
     m_row = row;
     m_placement = storedPlacement();
+    loadExtent();
 
     m_list = new PageThumbnailList(this);
     m_list->setObjectName(QStringLiteral("simplePageList"));
@@ -66,6 +64,8 @@ SimplePageStrip::SimplePageStrip(Editor& editor, Canvas& canvas, QWidget* parent
     m_list->setDragEnabled(false); // eigenes Ziehen (PageThumbnailList), wie im Andockfenster Seiten
     m_list->setDragDropMode(QAbstractItemView::NoDragDrop);
     m_list->setSpacing(4);
+    // Einträge einzeln gross (nicht gleich gross): die Liste behält sonst die Grösse aus der Zeit vor einer Grössenänderung
+    m_list->setUniformItemSizes(false);
     m_list->setFrameShape(QFrame::NoFrame);
     m_list->setContextMenuPolicy(Qt::CustomContextMenu);
     // Richtung, Rollbalken und Grösse je Lage (applyOrientation): so lang wie die Seiten (fitList), «+» gleich dahinter;
@@ -183,6 +183,22 @@ SimplePageStrip::SimplePageStrip(Editor& editor, Canvas& canvas, QWidget* parent
     m_timer->setSingleShot(true);
     m_timer->setInterval(200);
     connect(m_timer, &QTimer::timeout, this, &SimplePageStrip::updateThumbnails);
+    // gezogene Grösse merken, erst wenn das Ziehen ruht
+    m_sizeTimer = new QTimer(this);
+    m_sizeTimer->setSingleShot(true);
+    m_sizeTimer->setInterval(250);
+    connect(m_sizeTimer, &QTimer::timeout, this, [this] { QSettings().setValue(extentKey(m_placement), m_extent); });
+    // Fenstergrösse ändert sich: das ist kein Ziehen am Streifen (eventFilter)
+    m_settleTimer = new QTimer(this);
+    m_settleTimer->setSingleShot(true);
+    m_settleTimer->setInterval(250);
+    connect(m_settleTimer, &QTimer::timeout, this, [this] {
+        m_windowSettling = false;
+        if (m_dockShifted) { // ein anderes Andockfenster hat den Streifen verdrängt: seine Breite bzw. Höhe gilt weiter
+            m_dockShifted = false;
+            fitDock();
+        }
+    });
 
     connect(m_list, &QListWidget::currentItemChanged, this, [this](QListWidgetItem* item) {
         if (item && PagesDocker::pageOf(item) != m_editor.currentPageIndex()) {
@@ -239,9 +255,15 @@ void SimplePageStrip::setPlacement(Placement placement)
     s.setValue(QLatin1String(kPlacementKey), placement == Placement::Right ? QStringLiteral("right") : QStringLiteral("bottom"));
     s.setValue(QLatin1String(kPlacementVersionKey), kPlacementVersion);
     if (placement != m_placement) {
+        if (m_sizeTimer->isActive()) { // gezogene Grösse noch ungemerkt: der alten Lage zuschreiben
+            m_sizeTimer->stop();
+            s.setValue(extentKey(m_placement), m_extent);
+        }
+        m_tracking = false; // die Lage wechselt: das Andockfenster hat vorübergehend eine fremde Grösse
         m_placement = placement;
+        loadExtent();
         applyOrientation();
-        updateCompact();
+        updateAutoExtent();
     }
     applyPlacement();
 }
@@ -255,6 +277,8 @@ void SimplePageStrip::applyOrientation()
     m_list->setSizePolicy(vertical ? QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred) : QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed));
     m_row->setDirection(vertical ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight);
     m_row->setAlignment(m_add, vertical ? Qt::AlignHCenter : Qt::AlignVCenter); // rechts: mittig unter den Miniaturen (fitList)
+    m_row->setAlignment(m_list, vertical ? Qt::AlignHCenter : Qt::Alignment()); // rechts breiter gezogen: Liste bleibt mittig
+    m_zoom->setMinimumWidth(vertical ? 0 : 110);
     if (!vertical)
         m_list->setLeftInset(0);
     m_rightAction->setChecked(vertical);
@@ -271,8 +295,6 @@ void SimplePageStrip::applyPlacement()
     if (!main || !m_dock->isVisibleTo(main))
         return;
     const Qt::DockWidgetArea area = isVertical() ? Qt::RightDockWidgetArea : Qt::BottomDockWidgetArea;
-    if (main->dockWidgetArea(m_dock) == area)
-        return;
     // Nie vor dem ersten Zeigen umhängen (ROKA 18.12.2026: Absturz beim Start, sonst der Streifen wieder unten): Qt
     // behält die verborgen wiederhergestellte Lage eines maximierten Fensters bis nach dem Zeigen (restoredState, mit
     // Zeigern auf die Einträge der Andockfenster) und spielt sie dann ein; addDockWidget löscht den alten Eintrag des
@@ -284,6 +306,10 @@ void SimplePageStrip::applyPlacement()
         }
         return;
     }
+    if (main->dockWidgetArea(m_dock) == area) {
+        fitDock(); // gemerkte Grösse (auch beim Start mit der Lage aus dem Zustand des Fensters)
+        return;
+    }
     if (isVertical())
         main->addDockWidget(area, m_dock, Qt::Horizontal); // eigene Spalte am Rand: andere Andockfenster rechts bleiben daneben
     else
@@ -293,22 +319,153 @@ void SimplePageStrip::applyPlacement()
 
 void SimplePageStrip::fitDock()
 {
-    // Das Andockfenster behält sonst seine Grösse: auf die des Streifens bringen
-    QTimer::singleShot(0, this, [this] {
+    // Das Andockfenster behält sonst seine Grösse: auf die des Streifens bringen. Bis sie steht, ist das Ziehen nicht zu
+    // lesen (sonst würde die vorläufige Grösse als Wahl gemerkt); die Nummer verwirft ältere, noch laufende Aufträge
+    m_tracking = false;
+    const int serial = ++m_fitSerial;
+    QTimer::singleShot(0, this, [this, serial] {
+        if (serial != m_fitSerial)
+            return;
         auto* main = m_dock ? qobject_cast<QMainWindow*>(m_dock->parentWidget()) : nullptr;
         if (!main || !m_dock->isVisible())
             return;
+        // Noch nicht in der Lage des Streifens (Start, applyPlacement wartet): nichts anfassen, das Umhängen ruft fitDock
+        if (main->dockWidgetArea(m_dock) != (isVertical() ? Qt::RightDockWidgetArea : Qt::BottomDockWidgetArea))
+            return;
+        const int length = perpLength(m_extent, m_overflow);
+        // Kurz auf genau diese Grösse festnageln: Qt nimmt resizeDocks sonst bei einem eben verlegten Andockfenster nicht an
         if (isVertical())
-            main->resizeDocks({m_dock.data()}, {sizeHint().width()}, Qt::Horizontal);
+            setFixedWidth(length);
         else
-            main->resizeDocks({m_dock.data()}, {sizeHint().height()}, Qt::Vertical);
+            setFixedHeight(length);
+        if (isVertical())
+            main->resizeDocks({m_dock.data()}, {length}, Qt::Horizontal);
+        else
+            main->resizeDocks({m_dock.data()}, {length}, Qt::Vertical);
+        QTimer::singleShot(150, this, [this, serial] {
+            if (serial != m_fitSerial)
+                return;
+            fitList(); // Grenzen statt fester Grösse: der Streifen lässt sich wieder ziehen
+            if (isVisible())
+                m_tracking = true;
+        });
     });
 }
 
-void SimplePageStrip::updateCompact()
+void SimplePageStrip::updateAutoExtent()
 {
-    if (m_watched)
-        setCompact(isVertical() ? m_watched->width() < kCompactNarrowerThan : m_watched->height() < kCompactBelow);
+    // Ohne eigene Wahl: kleine Miniaturen in kleinen Fenstern, damit die Seite gross bleibt
+    if (m_userSized || !m_watched)
+        return;
+    const bool small = isVertical() ? m_watched->width() < kCompactNarrowerThan : m_watched->height() < kCompactBelow;
+    const int extent = small ? kMinExtent : kDefaultExtent;
+    if (extent == m_extent)
+        return;
+    setExtent(extent);
+    fitDock();
+}
+
+QString SimplePageStrip::extentKey(Placement placement)
+{
+    return QLatin1String(placement == Placement::Right ? kExtentKeyRight : kExtentKeyBottom);
+}
+
+void SimplePageStrip::loadExtent()
+{
+    const int stored = QSettings().value(extentKey(m_placement)).toInt();
+    m_userSized = stored > 0;
+    m_extent = stored > 0 ? std::clamp(stored, kMinExtent, kMaxExtent) : kDefaultExtent;
+    m_compact = compactFor(m_extent);
+}
+
+int SimplePageStrip::perpLength(int extent, bool overflow) const
+{
+    const bool compact = compactFor(extent);
+    const int scrollBar = style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, m_list);
+    if (isVertical()) {
+        // Liste (Raster einer Miniatur, bei Rollbalken rechts dieser und links gleich viel Rand) und Ränder des Streifens
+        const int list = extent + (compact ? 12 : 18) + 2 * m_list->spacing() + 8 + (overflow ? 2 * scrollBar : 0);
+        return list + 2 * (compact ? 4 : 6);
+    }
+    const int list = compact ? extent + 12 + (overflow ? scrollBar : 0) : extent + 2 * m_list->fontMetrics().lineSpacing() + 14;
+    return list + 2 * (compact ? 2 : 4);
+}
+
+int SimplePageStrip::extentForLength(int length) const
+{
+    // Umkehrung von perpLength: erst die grossen Miniaturen (mit Nummer darunter), reicht es dafür nicht, die kompakten
+    const int big = length - (perpLength(kCompactBelowExtent, m_overflow) - kCompactBelowExtent);
+    if (big >= kCompactBelowExtent)
+        return std::clamp(big, kMinExtent, kMaxExtent);
+    const int small = length - (perpLength(kMinExtent, m_overflow) - kMinExtent);
+    return std::clamp(small, kMinExtent, kCompactBelowExtent - 1);
+}
+
+void SimplePageStrip::centerThumbnails(int listWidth, bool retry)
+{
+    QTimer::singleShot(0, this, [this, listWidth, retry] {
+        if (!isVertical() || m_list->count() == 0)
+            return;
+        m_list->doItemsLayout(); // nach einer Grössenänderung ist die Auslegung der Liste sonst noch die alte
+        m_list->horizontalScrollBar()->setValue(0); // war der Rand links zu breit, hat die Liste seitlich gerollt
+        const QRect item = m_list->visualItemRect(m_list->item(0));
+        if (item.width() < m_list->iconSize().width()) {
+            // Der alte Rand links klemmt die breiter gewordenen Miniaturen ein: ohne Rand noch einmal messen
+            if (retry && m_list->leftInset() > 0) {
+                m_list->setLeftInset(0);
+                centerThumbnails(listWidth, false);
+            }
+            return;
+        }
+        if (item.width() > m_list->gridSize().width())
+            return;
+        m_add->setFixedWidth(item.width());
+        m_list->setLeftInset(std::max(0, (listWidth - item.width()) / 2 - item.left()));
+    });
+}
+
+void SimplePageStrip::setExtent(int extent)
+{
+    extent = std::clamp(extent, kMinExtent, kMaxExtent);
+    if (extent == m_extent)
+        return;
+    const bool wasCompact = m_compact;
+    m_extent = extent;
+    applyExtent();
+    if (m_compact != wasCompact)
+        rebuild(); // Nummer unter bzw. in der Miniatur
+    m_dirty = true;
+    scheduleThumbnails(); // entprellt: in der neuen Auflösung neu zeichnen
+    updateGeometry();
+}
+
+void SimplePageStrip::resizeEvent(QResizeEvent* e)
+{
+    QWidget::resizeEvent(e);
+    // Gemessen erst nach der Auslegung (nicht mitten darin)
+    if (m_tracking && !m_measurePending) {
+        m_measurePending = true;
+        QTimer::singleShot(0, this, &SimplePageStrip::measureSize);
+    }
+}
+
+void SimplePageStrip::hideEvent(QHideEvent* e)
+{
+    QWidget::hideEvent(e);
+    m_tracking = false; // beim Zeigen setzt applyPlacement die Grösse neu
+}
+
+void SimplePageStrip::measureSize()
+{
+    m_measurePending = false;
+    if (!m_tracking || m_windowSettling || !isVisible())
+        return;
+    const int extent = extentForLength(isVertical() ? width() : height());
+    if (std::abs(extent - m_extent) < 2)
+        return; // ein Punkt Abweichung der Andockfenster-Grösse ist kein Ziehen
+    m_userSized = true; // am Streifen gezogen: die Wahl gilt, die Vorgabe nach dem Fenster nicht mehr
+    setExtent(extent);
+    m_sizeTimer->start();
 }
 
 void SimplePageStrip::paintEvent(QPaintEvent* e)
@@ -325,7 +482,7 @@ void SimplePageStrip::paintEvent(QPaintEvent* e)
 
 void SimplePageStrip::applyExtent()
 {
-    m_extent = m_compact ? kCompactExtent : kExtent;
+    m_compact = compactFor(m_extent);
     const int line = m_list->fontMetrics().lineSpacing();
     m_list->setIconSize(QSize(m_extent, m_extent));
     // Zeile so hoch wie eine Miniatur mit Nummer (kompakt: Nummer in der Miniatur)
@@ -333,7 +490,10 @@ void SimplePageStrip::applyExtent()
     const bool vertical = isVertical();
     m_add->setFixedSize(vertical ? QSize(m_extent, m_extent * 3 / 4) : QSize(m_extent * 3 / 4, m_extent));
     // Rechts: Rasteransicht und Zoom untereinander (kompakt nur das Symbol); unten kompakt in einer Zeile
-    m_grid->setToolButtonStyle(m_compact ? Qt::ToolButtonIconOnly : vertical ? Qt::ToolButtonTextUnderIcon : Qt::ToolButtonTextBesideIcon);
+    // (rechts nur bei genug Breite mit Text)
+    m_grid->setToolButtonStyle(m_compact || (vertical && m_extent < 60) ? Qt::ToolButtonIconOnly
+                               : vertical                              ? Qt::ToolButtonTextUnderIcon
+                                                                       : Qt::ToolButtonTextBesideIcon);
     m_right->setDirection(m_compact && !vertical ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom);
     m_right->setAlignment(m_grid, vertical ? Qt::AlignHCenter : Qt::Alignment());
     if (vertical)
@@ -350,32 +510,29 @@ void SimplePageStrip::fitList()
     const int pages = std::max(1, m_list->count());
     const int scrollBar = style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, m_list);
     if (isVertical()) {
-        // Breite fest: eine Miniatur; rollt der Streifen (die Seiten passen nicht hinein), rechts der Rollbalken und links
-        // gleich viel Rand, so bleiben Miniaturen und «+» in der Mitte
+        // Breite nach der Grösse der Miniaturen; rollt der Streifen (die Seiten passen nicht hinein), rechts der Rollbalken
+        // und links gleich viel Rand, so bleiben Miniaturen und «+» in der Mitte
         const bool overflow = m_list->verticalScrollBar()->maximum() > 0;
-        const int base = grid.width() + 2 * spacing + 8;
-        const int width = base + (overflow ? 2 * scrollBar : 0);
+        const bool overflowChanged = overflow != m_overflow;
+        m_overflow = overflow;
+        if (overflowChanged)
+            fitDock(); // der Rollbalken braucht Platz (oder gibt ihn frei): das Andockfenster folgt, die Miniaturen bleiben
+        const int width = grid.width() + 2 * spacing + 8 + (overflow ? 2 * scrollBar : 0);
         m_list->setFixedWidth(width);
         // Miniaturen und «+» mittig im Streifen (ROKA 18./19.12.2026: «+» rechts daneben, dann alles zu weit links):
         // QListView setzt die Miniaturen an den linken Rand ihrer Rasterzelle, der Rand links vor der Liste rückt sie in die
         // Mitte; das «+» ist so breit wie eine Miniatur und steht mittig. Gemessen erst nach dem Auslegen der Liste
         // (fitList läuft auch mitten darin; die Liste dort zu befragen, stört ihre Auslegung)
-        QTimer::singleShot(0, this, [this, base, scrollBar] {
-            if (!isVertical() || m_list->count() == 0)
-                return;
-            const QRect item = m_list->visualItemRect(m_list->item(0));
-            if (item.width() < m_list->iconSize().width() || item.width() > m_list->gridSize().width())
-                return;
-            m_add->setFixedWidth(item.width());
-            const bool rolls = m_list->verticalScrollBar()->maximum() > 0;
-            m_list->setLeftInset(std::max(0, (base - item.width()) / 2 - item.left()) + (rolls ? scrollBar : 0));
-        });
+        centerThumbnails(width, true);
         m_list->setMinimumHeight(grid.height() + spacing + 8);
         m_list->setMaximumHeight(pages * (grid.height() + spacing) + 2 * spacing + 8);
         m_zoom->setMinimumWidth(0);
         m_zoom->setFixedWidth(width);
-        const QMargins m = m_row->contentsMargins();
-        setFixedWidth(width + m.left() + m.right());
+        // Der Streifen lässt sich zwischen den kleinsten und grössten Miniaturen in der Breite ziehen
+        setMinimumHeight(0);
+        setMaximumHeight(QWIDGETSIZE_MAX);
+        setMinimumWidth(perpLength(kMinExtent, overflow));
+        setMaximumWidth(perpLength(kMaxExtent, overflow));
         return;
     }
     setMinimumWidth(0);
@@ -384,32 +541,33 @@ void SimplePageStrip::fitList()
     m_zoom->setMinimumWidth(110);
     m_list->setMinimumWidth(grid.width() + spacing + 8);
     m_list->setMaximumWidth(pages * (grid.width() + spacing) + 2 * spacing + 8);
-    if (!m_compact) {
-        m_list->setFixedHeight(m_extent + 2 * m_list->fontMetrics().lineSpacing() + 14);
-        return;
-    }
     // Kompakt: Platz für den Rollbalken nur, wenn die Seiten nicht in den Streifen passen
     const bool overflow = m_list->horizontalScrollBar()->maximum() > 0;
-    m_list->setFixedHeight(m_extent + 12 + (overflow ? scrollBar : 0));
-}
-
-void SimplePageStrip::setCompact(bool on)
-{
-    if (on == m_compact)
-        return;
-    m_compact = on;
-    applyExtent();
-    m_thumbnails.clear(); // Miniaturen in der neuen Grösse
-    rebuild();
-    updateThumbnails();
-    updateGeometry();
-    fitDock();
+    const bool overflowChanged = overflow != m_overflow && m_compact;
+    m_overflow = overflow;
+    if (overflowChanged)
+        fitDock();
+    m_list->setFixedHeight(m_compact ? m_extent + 12 + (overflow ? scrollBar : 0) : m_extent + 2 * m_list->fontMetrics().lineSpacing() + 14);
+    // Der Streifen lässt sich zwischen den kleinsten und grössten Miniaturen in der Höhe ziehen
+    setMinimumHeight(perpLength(kMinExtent, overflow));
+    setMaximumHeight(perpLength(kMaxExtent, overflow));
 }
 
 bool SimplePageStrip::eventFilter(QObject* watched, QEvent* event)
 {
-    if (watched == m_watched && (event->type() == QEvent::Resize || event->type() == QEvent::Show))
-        updateCompact();
+    // Andere Andockfenster erscheinen oder verschwinden: Qt verteilt den Platz neu, das ist kein Ziehen am Streifen
+    if ((event->type() == QEvent::Show || event->type() == QEvent::Hide) && watched != m_dock && qobject_cast<QDockWidget*>(watched)) {
+        m_windowSettling = true;
+        m_dockShifted = true;
+        m_settleTimer->start();
+    }
+    if (watched == m_watched && (event->type() == QEvent::Resize || event->type() == QEvent::Show)) {
+        if (event->type() == QEvent::Resize) {
+            m_windowSettling = true;
+            m_settleTimer->start();
+        }
+        updateAutoExtent();
+    }
     if (m_placementPending && m_dock && watched == m_dock->parentWidget() && event->type() == QEvent::Show) {
         m_placementPending = false;
         if (watched != m_watched)
@@ -507,7 +665,13 @@ void SimplePageStrip::showEvent(QShowEvent* e)
         m_watched = top;
         top->installEventFilter(this);
     }
-    updateCompact();
+    if (auto* main = qobject_cast<QMainWindow*>(window())) {
+        const auto docks = main->findChildren<QDockWidget*>(QString(), Qt::FindDirectChildrenOnly);
+        for (QDockWidget* dock : docks)
+            if (dock != m_dock)
+                dock->installEventFilter(this);
+    }
+    updateAutoExtent();
     if (m_dirty)
         m_timer->start();
 }
@@ -548,8 +712,8 @@ void SimplePageStrip::updateThumbnails()
         const NodeId id = doc.page(i).id();
         const QByteArray signature = pageSignature(doc, i);
         Thumbnail thumb = m_thumbnails.value(id);
-        if (thumb.image.isNull() || thumb.signature != signature) {
-            thumb = {renderThumbnail(i, m_extent), signature};
+        if (thumb.image.isNull() || thumb.signature != signature || thumb.extent != m_extent) {
+            thumb = {renderThumbnail(i, m_extent), signature, m_extent};
             ++m_rendered;
         }
         kept.insert(id, thumb);
@@ -585,6 +749,8 @@ void SimplePageStrip::updateThumbnails()
         m_list->item(i)->setData(kRenderedRole, true);
     }
     m_thumbnails = kept;
+    if (isVertical())
+        centerThumbnails(m_list->maximumWidth(), true); // die Bilder ändern die Grösse der Einträge
 }
 
 int SimplePageStrip::thumbnailCount() const

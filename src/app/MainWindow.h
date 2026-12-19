@@ -167,7 +167,7 @@ public:
     // «Startseite» der oberen Leiste: Startseite über den offenen Dokumenten zeigen bzw. zurück zum Dokument
     void showStartPage(bool show);
     bool isStartPageShown() const { return m_startOverlay; }
-    // «Herunterladen»: Aufklapper unter dem Knopf (Zweck, Seiten), danach Datei wählen und schreiben
+    // Datei › «Herunterladen …»: Aufklapper unter der Menüleiste (Zweck, Seiten), danach Datei wählen und schreiben
     void showDownloadPanel();
     // Ohne Aufklapper: purpose = download::Purpose, path leer = Dateidialog; liefert die geschriebenen Dateien.
     // error gesetzt = keine Meldung im Fenster (Tests), sonst Meldung bei Fehlern

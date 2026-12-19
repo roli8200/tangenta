@@ -3,7 +3,9 @@ name: macOS
 
 on:
   push:
-    branches: [main, 'ci/**']
+    # Wie Windows: nur ci/**, Tags und Handstart (nicht main: der Stand wird sonst doppelt gebaut);
+    # ci/linux ist der Zweig zum Erproben des Linux-Workflows
+    branches: ['ci/**', '!ci/linux']
     tags: ['v*']
   workflow_dispatch:
 

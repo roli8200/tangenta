@@ -139,6 +139,8 @@ QString PropertyBar::compactKind() const
     const QList<const DrawObject*> objects = m_editor.selectedObjects();
     if (objects.isEmpty())
         return QStringLiteral("page");
+    if (m_editor.pageBackgroundSelected())
+        return QStringLiteral("background");
     bool allText = true;
     bool allLines = true;
     for (const DrawObject* o : objects) {
@@ -335,6 +337,15 @@ QToolButton* PropertyBar::addCompactColorButton(const QString& label, const QStr
         if (!m_editor.selection().isEmpty() || m_canvas.textTool().editing())
             popup->setReplaceSource(current());
         connect(popup, &SimpleColorPopup::replacedEverywhere, this, [this] { refresh(); });
+        // Füllung: auch die Farbverläufe von Elemente › Hintergründe (ROKA 19.12.2026), Richtung relativ zum Objekt
+        if (!stroke && !forText) {
+            const QList<const DrawObject*> objects = m_editor.selectedObjects();
+            popup->setGradients(objects.isEmpty() ? std::nullopt : std::optional<Fill>(objects.first()->style().fill));
+            connect(popup, &SimpleColorPopup::gradientChosen, this, [this](const Fill& fill) {
+                m_editor.setSelectionFill(fill);
+                refresh();
+            });
+        }
         connect(popup, &SimpleColorPopup::colorChosen, this, [this, stroke, forText](std::optional<Color> c, const QString& ciName) {
             const bool reference = hasColorStyle(m_editor, ciName);
             if (forText) {
@@ -428,6 +439,10 @@ void PropertyBar::buildCompactSections()
     const QString kind = m_signature.mid(QStringLiteral("compact:").size());
     if (kind == QLatin1String("page")) {
         buildCompactPage();
+        return;
+    }
+    if (kind == QLatin1String("background")) {
+        buildCompactBackground(); // eigene Gruppe, ohne Position, Duplizieren, Sperren (PropertyBarBackground.cpp)
         return;
     }
     if (kind == QLatin1String("text")) {

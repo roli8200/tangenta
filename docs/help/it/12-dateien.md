@@ -379,4 +379,4 @@ Le tipografie vogliono di solito i dati come PDF nel **formato finito più abbon
 
 Il PDF contiene per ogni pagina il formato finito (TrimBox) e l'abbondanza (BleedBox), in modo che la tipografia rifili correttamente. Il formato della carta qui non ha importanza: ogni pagina diventa un foglio PDF a sé.
 
-> **Suggerimento:** Nella prospettiva «Semplice», **Scarica > PDF per la tipografia** fa la stessa cosa in un solo passaggio: abbondanza dalla barra contestuale (altrimenti 3 mm), abbondanza mancante riflessa, preimpostazione Prestampa. Vedere [Scarica](21-einfach.md#simple-download).
+> **Suggerimento:** Nella prospettiva «Semplice», **File > Scarica … > PDF per la tipografia** fa la stessa cosa in un solo passaggio: abbondanza dalla barra contestuale (altrimenti 3 mm), abbondanza mancante riflessa, preimpostazione Prestampa. Vedere [Scarica](21-einfach.md#simple-download).

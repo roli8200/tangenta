@@ -66,16 +66,31 @@ public:
     int thumbnailCount() const;
     // Neu gezeichnete Miniaturen seit dem Start (Tests: der Zwischenspeicher wirkt)
     int renderedCount() const { return m_rendered; }
-    // Kompakt (kleinere Miniaturen mit der Nummer darin, unten Rasteransicht und Zoom in einer Zeile): von selbst, solange
-    // das Fenster unten niedriger als kCompactBelow (ROKA 15.12.2026: bei 768 px Höhe) bzw. rechts schmaler als
-    // kCompactNarrowerThan ist, damit die Seite gross bleibt
-    void setCompact(bool on);
+    // Grösse der Miniaturen (ROKA 19.12.2026: Streifen verstellbar): rechts ziehbar in der Breite, unten in der Höhe; die
+    // Miniaturen, ihre Nummern, das «+» und die Raster-/Zoom-Bedienelemente skalieren mit. Je Lage in den Einstellungen
+    // gemerkt (kExtentKeyRight / kExtentKeyBottom); ohne eigene Wahl richtet sich die Vorgabe nach der Fenstergrösse
+    // (kompaktes Fenster: kleine Miniaturen, damit die Seite gross bleibt)
+    int extent() const { return m_extent; }
+    // Kompakt = kleine Miniaturen (unter kCompactBelowExtent): die Nummer steht in der Miniatur, unten Rasteransicht und
+    // Zoom in einer Zeile
     bool isCompact() const { return m_compact; }
+    // Streifen folgt dem Ziehen erst, wenn seine Grösse beim Start gesetzt ist (Tests warten darauf)
+    bool isSizeTracking() const { return m_tracking; }
+    static constexpr int kMinExtent = 40;
+    static constexpr int kMaxExtent = 240;
+    static constexpr int kDefaultExtent = 64;
+    static constexpr int kCompactBelowExtent = 52;
+    static constexpr auto kExtentKeyRight = "ui/simplePageStripExtentRight";
+    static constexpr auto kExtentKeyBottom = "ui/simplePageStripExtentBottom";
+    // Vorgabe nach der Fenstergrösse: rechts kompakt unter kCompactNarrowerThan Breite, unten unter kCompactBelow Höhe
+    // (ROKA 15.12.2026: bei 768 px Höhe)
     static constexpr int kCompactBelow = 900;
     static constexpr int kCompactNarrowerThan = 1400;
 
 protected:
     void showEvent(QShowEvent* e) override;
+    void resizeEvent(QResizeEvent* e) override;
+    void hideEvent(QHideEvent* e) override;
     void paintEvent(QPaintEvent* e) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
 
@@ -95,6 +110,7 @@ private:
     struct Thumbnail {
         QImage image;
         QByteArray signature;
+        int extent = 0; // Grösse, in der sie gezeichnet ist
     };
     QHash<NodeId, Thumbnail> m_thumbnails;
     bool m_dirty = true;
@@ -110,11 +126,29 @@ private:
     static constexpr int kPlacementSettleMs = 300;
     QAction* m_rightAction = nullptr;
     QAction* m_bottomAction = nullptr;
+    bool m_userSized = false; // eigene Grösse gewählt (sonst Vorgabe nach der Fenstergrösse)
+    bool m_tracking = false; // Ziehen wird gelesen (erst nach dem Setzen der Grösse beim Start)
+    bool m_overflow = false; // der Streifen rollt (Rollbalken braucht Platz)
+    bool m_measurePending = false;
+    bool m_dockShifted = false; // ein anderes Andockfenster kam oder ging
+    int m_fitSerial = 0;
+    bool m_windowSettling = false; // das Fenster ändert gerade seine Grösse: das ist kein Ziehen am Streifen
+    QTimer* m_sizeTimer = nullptr; // merkt die gezogene Grösse (entprellt)
+    QTimer* m_settleTimer = nullptr;
+    static QString extentKey(Placement placement);
+    static bool compactFor(int extent) { return extent < kCompactBelowExtent; }
+    // Länge des Streifens quer zur Richtung (rechts Breite, unten Höhe) für eine Miniaturgrösse, und zurück
+    int perpLength(int extent, bool overflow) const;
+    int extentForLength(int length) const;
+    void setExtent(int extent);
+    void measureSize();
+    void centerThumbnails(int listWidth, bool retry);
+    void loadExtent();
     void applyOrientation();
     void applyExtent();
     void fitList();
     void fitDock();
-    void updateCompact();
+    void updateAutoExtent();
 };
 
 } // namespace vek

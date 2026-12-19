@@ -7,6 +7,7 @@
 #include "DocumentPalette.h"
 #include "Editor.h"
 #include "Icons.h"
+#include "SimpleElements.h"
 #include "SimpleStyles.h"
 #include "Theme.h"
 
@@ -15,8 +16,11 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPainter>
+#include <QPainterPath>
 #include <QPushButton>
 #include <QScreen>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -28,6 +32,8 @@ namespace {
 
 constexpr int kColumns = 8;
 constexpr int kSwatch = 26;
+constexpr int kGradientRows = 2;    // ohne «Alle anzeigen»
+constexpr int kGradientRowsAll = 6; // mit: höchstens so hoch, dann rollen
 
 QIcon swatchIcon(const Color& c)
 {
@@ -38,6 +44,24 @@ QIcon swatchIcon(const Color& c)
     p.setPen(QPen(QColor(0, 0, 0, 90), 1));
     p.setBrush(c.toQColor());
     p.drawRoundedRect(QRectF(0.5, 0.5, pm.width() - 1, pm.height() - 1), 3, 3);
+    return QIcon(pm);
+}
+
+// Verlauf im Feld (wie die Farbfelder, mit doppelter Auflösung)
+QIcon gradientIcon(const Fill& fill)
+{
+    const QSize size(kSwatch - 6, kSwatch - 6);
+    QPixmap pm(size * 2);
+    pm.setDevicePixelRatio(2.0);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    const QRectF r(0.5, 0.5, size.width() - 1, size.height() - 1);
+    QPainterPath path;
+    path.addRoundedRect(r, 3, 3);
+    p.fillPath(path, fill.brush(r));
+    p.setPen(QPen(QColor(0, 0, 0, 90), 1));
+    p.drawPath(path);
     return QIcon(pm);
 }
 
@@ -57,6 +81,10 @@ SimpleColorPopup::SimpleColorPopup(Editor& editor, const QString& title, bool al
         QFrame#simpleColorPopup QToolButton#replaceEverywhere { padding: 2px 6px; color: @menuText; }
         QFrame#simpleColorPopup QToolButton#replaceEverywhere:checked { border-color: @accent; background: @checked; }
         QFrame#simpleColorPopup QLabel#replaceEverywhereHint { color: @accent; font-size: 11px; }
+        QFrame#simpleColorPopup QToolButton#gradient:checked { border: 2px solid @accent; background: @checked; }
+        QFrame#simpleColorPopup QToolButton#allGradients { border: none; color: @accent; padding: 0px 2px; font-size: 11px; }
+        QFrame#simpleColorPopup QToolButton#allGradients:hover { background: transparent; text-decoration: underline; }
+        QFrame#simpleColorPopup QScrollArea#gradientScroll, QFrame#simpleColorPopup QWidget#gradientTiles { background: transparent; border: none; }
     )");
     theme::bind(this, [this] { setStyleSheet(theme::css(kSheet)); });
     rebuild();
@@ -74,6 +102,7 @@ QList<Color> SimpleColorPopup::basicColors()
 void SimpleColorPopup::rebuild()
 {
     auto* layout = new QVBoxLayout(this);
+    m_layout = layout;
     layout->setContentsMargins(10, 8, 10, 10);
     layout->setSpacing(4);
     // Hausfarben: nur die, die als Farbstil im Dokument stehen (dann bleibt der Verweis), sonst als Wert
@@ -188,6 +217,123 @@ void SimpleColorPopup::setReplaceEverywhere(bool on)
 {
     if (m_replace && m_replace->isVisible())
         m_replace->setChecked(on);
+}
+
+void SimpleColorPopup::setGradients(const std::optional<Fill>& current)
+{
+    if (m_gradients)
+        return; // einmal
+    const QList<std::pair<QString, QString>> gradients = simple::backgroundGradients();
+    if (gradients.isEmpty())
+        return;
+    const simple::ElementColors colors = simple::elementColors(m_editor);
+    m_gradients = new QWidget(this);
+    m_gradients->setObjectName(QStringLiteral("gradients"));
+    auto* box = new QVBoxLayout(m_gradients);
+    box->setContentsMargins(0, 0, 0, 0);
+    box->setSpacing(4);
+    // Überschrift, rechts «Alle anzeigen»
+    auto* head = new QHBoxLayout;
+    auto* label = new QLabel(tr("Farbverläufe"), m_gradients);
+    QFont f = label->font();
+    f.setWeight(QFont::DemiBold);
+    label->setFont(f);
+    head->addWidget(label);
+    head->addStretch(1);
+    m_allGradients = new QToolButton(m_gradients);
+    m_allGradients->setObjectName(QStringLiteral("allGradients"));
+    m_allGradients->setCursor(Qt::PointingHandCursor);
+    head->addWidget(m_allGradients);
+    box->addLayout(head);
+    // Kacheln in einem Rollbereich: zuerst zwei Reihen, «Alle anzeigen» bis sechs Reihen, dann rollen
+    m_gradientScroll = new QScrollArea(m_gradients);
+    m_gradientScroll->setObjectName(QStringLiteral("gradientScroll"));
+    m_gradientScroll->setFrameShape(QFrame::NoFrame);
+    m_gradientScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_gradientScroll->setWidgetResizable(true);
+    auto* tiles = new QWidget(m_gradientScroll);
+    tiles->setObjectName(QStringLiteral("gradientTiles"));
+    auto* grid = new QGridLayout(tiles);
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setSpacing(2);
+    QToolButton* marked = nullptr;
+    int markedIndex = -1;
+    for (int i = 0; i < gradients.size(); ++i) {
+        const auto& [id, name] = gradients[i];
+        const std::optional<Fill> fill = simple::backgroundFill(id, colors);
+        if (!fill)
+            continue;
+        auto* b = new QToolButton(tiles);
+        b->setObjectName(QStringLiteral("gradient"));
+        b->setProperty("gradient", id);
+        b->setIcon(gradientIcon(*fill));
+        b->setIconSize(QSize(kSwatch - 6, kSwatch - 6));
+        b->setFixedSize(kSwatch + 4, kSwatch + 4);
+        b->setToolTip(name);
+        b->setAccessibleName(name);
+        b->setCheckable(true);
+        const bool same = current && *current == *fill;
+        b->setChecked(same);
+        if (same && !marked) {
+            marked = b;
+            markedIndex = grid->count();
+        }
+        const Fill chosen = *fill;
+        connect(b, &QToolButton::clicked, this, [this, b, chosen] {
+            b->setChecked(true);
+            close();
+            emit gradientChosen(chosen);
+        });
+        const int n = grid->count();
+        grid->addWidget(b, n / kColumns, n % kColumns);
+    }
+    grid->setColumnStretch(kColumns, 1);
+    m_gradientRows = (grid->count() + kColumns - 1) / kColumns;
+    m_gradientScroll->setWidget(tiles);
+    box->addWidget(m_gradientScroll);
+    m_allGradients->setVisible(m_gradientRows > kGradientRows);
+    connect(m_allGradients, &QToolButton::clicked, this, [this] { showAllGradients(m_allGradients->property("all").toBool() == false); });
+    // Vor «Überall ändern» und den Knöpfen
+    m_layout->insertWidget(m_layout->indexOf(m_replaceHint), m_gradients);
+    // Der aktuelle Verlauf liegt weiter unten: gleich alle zeigen und hinrollen
+    showAllGradients(markedIndex >= kGradientRows * kColumns);
+    if (marked)
+        m_gradientScroll->ensureWidgetVisible(marked, 0, 4);
+}
+
+void SimpleColorPopup::showAllGradients(bool all)
+{
+    if (!m_gradientScroll)
+        return;
+    m_allGradients->setProperty("all", all);
+    m_allGradients->setText(all ? tr("Weniger") : tr("Alle anzeigen"));
+    const int rows = std::max(1, std::min(m_gradientRows, all ? kGradientRowsAll : kGradientRows));
+    const int rowHeight = kSwatch + 4 + 2;
+    m_gradientScroll->setVerticalScrollBarPolicy(all && m_gradientRows > kGradientRowsAll ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff);
+    m_gradientScroll->setFixedHeight(rows * rowHeight - 2);
+    const int bar = all && m_gradientRows > kGradientRowsAll ? m_gradientScroll->verticalScrollBar()->sizeHint().width() + 2 : 0;
+    m_gradientScroll->setFixedWidth(kColumns * (kSwatch + 4) + (kColumns - 1) * 2 + bar);
+    if (!all)
+        m_gradientScroll->verticalScrollBar()->setValue(0);
+    adjustSize();
+}
+
+QStringList SimpleColorPopup::gradientIds() const
+{
+    QStringList ids;
+    if (m_gradients)
+        for (const QToolButton* b : m_gradients->findChildren<QToolButton*>(QStringLiteral("gradient")))
+            ids << b->property("gradient").toString();
+    return ids;
+}
+
+QString SimpleColorPopup::markedGradient() const
+{
+    if (m_gradients)
+        for (const QToolButton* b : m_gradients->findChildren<QToolButton*>(QStringLiteral("gradient")))
+            if (b->isChecked())
+                return b->property("gradient").toString();
+    return {};
 }
 
 void SimpleColorPopup::choose(const std::optional<Color>& color, const QString& ciName)

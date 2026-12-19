@@ -33,7 +33,7 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Simple</strong></td>
 <td>beginners, schools, clubs, quick designs</td>
-<td>a sidebar with templates, elements, text and photos, a slim context bar, the page strip and the <strong>Download</strong> button; short menus</td>
+<td>a sidebar with templates, elements, text and photos, a slim context bar, the page strip and <strong>File &gt; Download …</strong>; short menus</td>
 </tr>
 <tr>
 <td><strong>Advanced</strong></td>
@@ -387,7 +387,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-topbar">Top bar</a></td>
 <td>below it</td>
-<td>start page, undo, name and format of the document, <strong>Resize …</strong>, <strong>Download</strong></td>
+<td>start page, undo, name and format of the document, <strong>Resize …</strong>, <strong>Search</strong></td>
 </tr>
 <tr>
 <td><a href="#simple-context">Context bar</a></td>
@@ -540,10 +540,6 @@ AskPerspective=0
 <td><strong>Search</strong></td>
 <td>opens the <a href="#simple-command-search">Command Search</a>: find every command and the help, also with <code>/</code></td>
 </tr>
-<tr>
-<td><strong>Download</strong></td>
-<td>PDF for the print shop, PDF for sending, image or SVG, see <a href="#simple-download">Download</a></td>
-</tr>
 </tbody>
 </table>
 <h2 id="simple-sidebar"><a name="simple-sidebar"></a>The sidebar</h2>
@@ -562,7 +558,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-marke">Brand</a></td>
-<td>brand colors, fonts, logos and paragraph styles from the CI package; <a href="#simple-marke-styles">color palettes and font pairs</a> for the whole document</td>
+<td>brand colors, fonts, logos and paragraph styles from the CI package; <a href="#simple-marke-styles">Brandings, colors and fonts</a> for the whole document</td>
 </tr>
 <tr>
 <td><a href="#simple-layouts">Layouts</a></td>
@@ -1003,13 +999,53 @@ AskPerspective=0
 </ul>
 <p>Everything else is described under <a href="04-objekte.html#charts">Charts</a> and <a href="04-objekte.html#dlg-chart">Chart data</a>.</p>
 <h3 id="simple-elemente-backgrounds"><a name="simple-elemente-backgrounds"></a>Backgrounds</h3>
-<p>One click puts a background on the current page: <strong>Colors</strong> (first the colors of the document or the CI, then 36 light, medium and dark base tones), <strong>Gradients</strong> (including "Gradient in the main color" and "Main and secondary color gradient", plus over 40 coordinated gradients and radial glows) and 36 <strong>Patterns</strong> such as dots, stripes, checks, diamonds and waves: some subtle in the main color of the document, others in fixed color worlds such as Sand, Sage, Sky, Rosé, Night or Chalk.</p>
+<p>One click puts a background on the current page: <strong>Colors</strong> (first the colors of the document or the CI, then 66 light, medium and dark base tones), <strong>Gradients</strong> (including "Gradient in the main color" and "Main and secondary color gradient", plus over 70 coordinated gradients and radial glows) and 36 <strong>Patterns</strong> such as dots, stripes, checks, diamonds and waves: some subtle in the main color of the document, others in fixed color worlds such as Sand, Sage, Sky, Rosé, Night or Chalk.</p>
 <ul>
 <li>The background covers the whole page including the bleed.</li>
 <li>It lies at the very bottom on the layer "Background" and is locked. This way you do not move it by accident when you click on the page.</li>
-<li>Another background replaces the previous one.</li>
+<li>Another background replaces the previous one. The tile of the current background is marked as long as you have not changed it.</li>
 <li><strong>Remove Background</strong> (first entry) takes it away again.</li>
 </ul>
+<p><strong>Adjusting the background:</strong> Click a spot on the page where only the background lies. It is then selected: a colored frame around the page shows it. It stays locked: the arrow keys do not move it, and dragging draws a selection frame as usual. The <a href="#simple-context">context bar</a> now shows the <strong>Background</strong> group:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color</strong></td>
+<td>for a color: the color of the background; under <strong>Gradients</strong> also a gradient</td>
+</tr>
+<tr>
+<td><strong>Color 1</strong>, <strong>Color 2</strong>, <strong>Direction</strong></td>
+<td>for a gradient: its two colors and the direction (<strong>From top</strong>, <strong>Diagonal</strong>, <strong>From left</strong>, <strong>Radial</strong>); under <strong>Gradients</strong> another gradient</td>
+</tr>
+<tr>
+<td><strong>Pattern</strong>, <strong>Base</strong>, <strong>Size</strong></td>
+<td>for a pattern: the color of the pattern, the base color behind it and the size of the tile</td>
+</tr>
+<tr>
+<td><strong>Transparency</strong></td>
+<td>as for other objects, 0 % = opaque</td>
+</tr>
+<tr>
+<td><strong>Change …</strong></td>
+<td>opens <strong>Elements › Backgrounds</strong>; a click on a tile replaces it, and it stays selected</td>
+</tr>
+<tr>
+<td><strong>Detach</strong></td>
+<td>turns it into an ordinary object in the same place, at the very bottom of the page. Afterwards it can be moved, scaled and rotated</td>
+</tr>
+<tr>
+<td><strong>Remove</strong></td>
+<td>takes it away (also with <code>Del</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Every change is an undo step. <code>Esc</code> or a click on another object ends the selection. The <a href="#simple-contextmenu">context menu</a> of an empty spot also offers <strong>Edit Background</strong> and <strong>Remove Background</strong>. Recoloring via the <a href="#simple-marke-styles">Brand</a> still works.</p>
 <h3 id="simple-elemente-mockups"><a name="simple-elemente-mockups"></a>Mockups</h3>
 <p>A <strong>mockup</strong> shows your design on a photo: the flyer in two hands, the business card between fingers, the poster in a frame on the wall, the website on the laptop, the label on the mug. This way you and your customers see how the printed result will look before it goes to the print shop.</p>
 <p>The photos are sorted into groups:</p>
@@ -1211,7 +1247,7 @@ AskPerspective=0
 <li><strong>Clicking</strong> inserts the design in the middle of the page, at most three fifths as wide as the page. <strong>Dragging</strong> places it where you release it. Both are one undo step.</li>
 <li><strong>Changing text:</strong> Double-click a text in the group and type your own.</li>
 <li><strong>Colors:</strong> The designs come in the colors of the document (CI package or <a href="#simple-marke-styles">color palette</a>); change them afterwards with <strong>Change Colors</strong> in the context bar.</li>
-<li><strong>Fonts:</strong> By default, each design uses free fonts that come with TANGENTA. If the document has a CI package or a <a href="#simple-marke-fonts">font pair</a>, the <strong>In the CI fonts</strong> or <strong>In the document fonts</strong> switch appears above the designs: when it is on, titles come in the title font and the other texts in the text font. If the CI does not allow other fonts, the switch is always on.</li>
+<li><strong>Fonts:</strong> By default, each design uses free fonts that come with TANGENTA. If the document has a CI package or a <a href="#simple-marke-brandings">branding</a>, the <strong>In the CI fonts</strong> or <strong>In the document fonts</strong> switch appears above the designs: when it is on, titles come in the title font and the other texts in the text font. If the CI does not allow other fonts, the switch is always on.</li>
 </ul>
 <p>If one of the intended fonts is missing on your computer, TANGENTA uses a similar one that is installed. Under <strong>Tools &gt; Install fonts …</strong>, you add the fonts included with TANGENTA.</p>
 <h2 id="simple-fotos"><a name="simple-fotos"></a>Photos</h2>
@@ -1262,7 +1298,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>If the document is not linked to a CI package, the tab says so and offers <strong>Link CI Package …</strong> (see <a href="17-ci-projekte.html#dlg-ci-link">Linking a document to a CI</a>). Below it are the <strong>Document colors</strong> to click.</p>
+<p>If the document is not linked to a CI package, the tab says so and offers <strong>Link CI Package …</strong> (see <a href="17-ci-projekte.html#dlg-ci-link">Linking a document to a CI</a>). Below it are the <strong>Document colors</strong>: a click on a color opens the color selection, and the chosen color replaces it in the whole document, on all pages, in one undo step (like <a href="#simple-color-replace">Change Color Everywhere</a>).</p>
 <h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>Document Style</h3>
 <p>Under <strong>Document Style</strong>, you change colors and fonts for the whole document at once: all pages, one click, one undo step. This way you bring a template into the colors of your club or company in seconds, even without a CI package.</p>
 <h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>Color Roles</h4>
@@ -1303,15 +1339,17 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>A click on a swatch opens the color selection; the new color replaces the role in the whole document. Lighter and darker shades of the same color change along with it: a soft tint of the main color becomes a soft tint of the new one. A dashed swatch means that the role is still missing in the document; for the background, a click then sets the background color of the pages.</p>
-<h4 id="simple-marke-palettes"><a name="simple-marke-palettes"></a>Color Palettes</h4>
-<p>Almost 100 palettes of five colors each, one for each role; in every palette the text stands out clearly from the background. A click recolors the document: fills, gradients, patterns, outlines, text, block shadows, tables and charts, plus the paragraph styles, the <a href="05-fuellung-kontur.html">document palette</a> and the background color of the pages. If the document does not have a background yet and the background color of the palette is not white, the pages get it as their background color, so that, for example, the light text of a dark palette stays legible. If, on the other hand, the background is dark or strongly colored (such as a red poster with white text) and the palette is light, light and dark stay as they are: the background takes the main color of the palette (or its dark text color), the text takes its light background color. <strong>Show all … palettes ›</strong> shows all of them. The selected palette is outlined.</p>
-<p>The palette then counts as the style of the document and is saved with it: new shapes, stickers, layouts, texts and font combinations come in its colors.</p>
-<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Font Pairs</h4>
-<p>About 20 pairs of a title font and a text font, for example <strong>Classic</strong>, <strong>Modern</strong>, <strong>Poster</strong>, <strong>Elegant</strong> or <strong>Handwritten</strong>. A click sets all titles in the title font and the remaining text in the text font. Titles are texts that are clearly larger than the body text (at least a quarter), paragraphs with a title style and the texts "Heading" and "Subtitle" from the Text tab. The paragraph styles change along with them. New texts then come in the font pair. A pair shown in gray needs a font that is missing on your computer; its tooltip names it.</p>
+<p>A click on a swatch opens the color selection (with <strong>More Colors …</strong>); the new color replaces the role in the whole document. Lighter and darker shades of the same color change along with it: a soft tint of the main color becomes a soft tint of the new one. A dashed swatch means that the role is still missing in the document; a click opens the color selection then too: for the background it sets the background color of the pages, for the other roles new elements, layouts and texts come in this color.</p>
+<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Document Fonts</h4>
+<p>Below the color roles are the <strong>Title font</strong> (the largest font in the document) and the <strong>Text font</strong> (the font with the most characters), each written in its own font. A click opens a list with a search field; the chosen font applies to all titles or to all the remaining text, the paragraph styles change along with it, in one undo step. Titles are texts that are clearly larger than the body text (at least a quarter), paragraphs with a title style and the texts "Heading" and "Subtitle" from the Text tab.</p>
+<h4 id="simple-marke-brandings"><a name="simple-marke-brandings"></a>Brandings</h4>
+<p>A <strong>branding</strong> is a set of colors and fonts: a color palette of five colors, one for each role, and a font pair of title font and text font. There are about 100 brandings, sorted by category: <strong>Professional</strong>, <strong>Modern</strong>, <strong>Elegant</strong>, <strong>Brochure</strong>, <strong>Warm</strong>, <strong>Cool</strong>, <strong>Nature</strong>, <strong>Playful</strong>, <strong>Spring</strong>, <strong>Summer</strong>, <strong>Autumn</strong>, <strong>Winter</strong>, <strong>Retro</strong> and <strong>Festive</strong>. Each category shows a row of three examples; <strong>Show all ›</strong> shows the whole category, <strong>‹ All Brandings</strong> leads back. The tiles show a small page in the colors of the branding with a title in the title font.</p>
+<p>If you hold the mouse over a branding for a moment, a large sample page appears next to the page strip: title and subtitle in the title font, a paragraph in the text font, the colored areas in the main, secondary and accent color, the background color as the page and a photo field as a placeholder. This way you see colors and fonts exactly without changing anything. The preview disappears as soon as the mouse leaves the tile.</p>
+<p>A click applies the branding to the whole document, in one undo step. The colors recolor the document: fills, gradients, patterns, outlines, text, block shadows, tables and charts, plus the paragraph styles, the <a href="05-fuellung-kontur.html">document palette</a> and the background color of the pages. If the document does not have a background yet and the background color of the palette is not white, the pages get it as their background color, so that, for example, the light text of a dark palette stays legible. If, on the other hand, the background is dark or strongly colored (such as a red poster with white text) and the palette is light, light and dark stay as they are: the background takes the main color of the palette (or its dark text color), the text takes its light background color. The fonts: all titles come in the title font, the remaining text in the text font.</p>
+<p>The chosen branding then counts as the style of the document and is saved with it: new shapes, stickers, layouts, texts and font combinations come in its colors and fonts. The chosen branding is outlined. A tile shown in gray needs a font that is missing on your computer; its tooltip and the note above lead to <strong>Install fonts …</strong>.</p>
 <h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>What stays</h4>
 <p>Locked objects and layers keep their colors and fonts (the locked background on the layer "Background" is recolored along with the rest), and so do photos and mockups. Colors that are linked to a brand color of the CI stay connected to the CI.</p>
-<p>With a CI package, the <strong>Brand colors</strong> come first as a palette and the <strong>Fonts</strong> of the CI as a pair. If the CI does not allow other colors or fonts, only these are offered.</p>
+<p>With a CI package, the <strong>CI</strong> comes first as a branding (brand colors and fonts of the CI). If the CI does not allow other colors and fonts, only this one is offered; if it allows only one of the two, the brandings change only the permitted part.</p>
 <h3 id="simple-photo-colors"><a name="simple-photo-colors"></a>Colors from Photos</h3>
 <p>If the document has photos, the <strong>Colors from Photos</strong> section shows their main colors (the photos of the current page first). A click on a color colors the selected object. <strong>Apply as Color Palette</strong> turns them into a palette: the strongest colors become the primary and secondary color, the lightest (lightened) becomes the background, the darkest the text color. The same photo colors are in the color selection of the context bar under <strong>Photo colors</strong>. To use the colors of a single photo, right-click the photo: <strong>Use Photo Colors</strong>.</p>
 <h3 id="simple-color-replace"><a name="simple-color-replace"></a>Change Color Everywhere</h3>
@@ -1501,12 +1539,16 @@ AskPerspective=0
 <td>Table</td>
 <td><strong>Style</strong>, <strong>Color</strong>, <strong>Lines</strong>, <strong>Transparency</strong>, see <a href="#simple-elemente-tables">Tables</a></td>
 </tr>
+<tr>
+<td>Page background</td>
+<td><strong>Color</strong> or <strong>Color 1</strong>, <strong>Color 2</strong> and <strong>Direction</strong> or <strong>Pattern</strong>, <strong>Base</strong> and <strong>Size</strong>, plus <strong>Transparency</strong>, <strong>Change …</strong>, <strong>Detach</strong> and <strong>Remove</strong>, see <a href="#simple-elemente-backgrounds">Backgrounds</a></td>
+</tr>
 </tbody>
 </table>
-<p>For every selection there are also: <strong>Position</strong> (forward and backward, align to the page, see <a href="#simple-position">Position</a>), <strong>Format Painter</strong> (see <a href="#simple-format-painter">Format Painter</a>), <strong>Duplicate</strong> (<code>Ctrl+D</code>), <strong>Delete</strong> (<code>Del</code>), <strong>Lock</strong> or <strong>Unlock</strong> and <strong>More …</strong>.</p>
+<p>For every selection (except the background) there are also: <strong>Position</strong> (forward and backward, align to the page, see <a href="#simple-position">Position</a>), <strong>Format Painter</strong> (see <a href="#simple-format-painter">Format Painter</a>), <strong>Duplicate</strong> (<code>Ctrl+D</code>), <strong>Delete</strong> (<code>Del</code>), <strong>Lock</strong> or <strong>Unlock</strong> and <strong>More …</strong>.</p>
 <p>If the window is narrow, the buttons show only their icon (the name is then in the tooltip), and the font field becomes narrower.</p>
 <p><strong>More …</strong> opens the full dialogs as in "Advanced", depending on the selection for example <strong>Character and Paragraph …</strong>, <strong>Styles …</strong>, <strong>Fill …</strong>, <strong>Fountain Fill …</strong>, <strong>Outline Pen …</strong>, <strong>Corners …</strong>, <strong>Transform …</strong> and <strong>Object Properties …</strong>. With nothing selected, it offers <strong>Page Setup …</strong>, <strong>Background …</strong> and <strong>Manage Pages …</strong>; for an image, all commands of the <strong>Bitmaps</strong> menu.</p>
-<p><strong>Choosing colors:</strong> A color button opens a selection with the CI's <strong>Brand colors</strong>, the <strong>Document colors</strong>, the <strong>Photo colors</strong> (main colors of the photos in the document, see <a href="#simple-photo-colors">Colors from Photos</a>) and the <strong>Basic colors</strong> (40 colors: gray tones, then one hue per column in the steps light, strong, deep and dark); <strong>None</strong> removes the color, <strong>More Colors …</strong> opens the full color dialog. A brand color stays linked to the CI. If the previous color also occurs elsewhere in the document, the <strong>Change Everywhere</strong> switch appears at the bottom: when it is on, the chosen color replaces the previous one on all pages, see <a href="#simple-color-replace">Change Color Everywhere</a>.</p>
+<p><strong>Choosing colors:</strong> A color button opens a selection with the CI's <strong>Brand colors</strong>, the <strong>Document colors</strong>, the <strong>Photo colors</strong> (main colors of the photos in the document, see <a href="#simple-photo-colors">Colors from Photos</a>) and the <strong>Basic colors</strong> (40 colors: gray tones, then one hue per column in the steps light, strong, deep and dark); <strong>None</strong> removes the color, <strong>More Colors …</strong> opens the full color dialog. A brand color stays linked to the CI. For a <strong>fill</strong> (not for outline and text), the <strong>Gradients</strong> follow as under <a href="#simple-elemente-backgrounds">Backgrounds</a>, the first two from the colors of the document; <strong>Show all</strong> shows all of them. A click fills the selected objects with the gradient; its direction depends on the object. The current gradient is marked. If the previous color also occurs elsewhere in the document, the <strong>Change Everywhere</strong> switch appears at the bottom: when it is on, the chosen color replaces the previous one on all pages, see <a href="#simple-color-replace">Change Color Everywhere</a>.</p>
 <p><strong>Bleed:</strong> How far backgrounds and images may extend beyond the page edge. Print shops usually require 3 mm. The value also applies to <strong>PDF for the print shop</strong>.</p>
 <h3 id="simple-context-text"><a name="simple-context-text"></a>Formatting text</h3>
 <p>While you are editing a text, the buttons apply to the selection or to the paragraph containing the cursor; if the text is only selected, they apply to the entire text.</p>
@@ -1794,7 +1836,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>A right-click on an empty spot offers <strong>Paste</strong>, <strong>Select All</strong> and <strong>All Commands …</strong>.</p>
+<p>A right-click on an empty spot offers <strong>Paste</strong>, <strong>Select All</strong> and <strong>All Commands …</strong>; if the page has a <a href="#simple-elemente-backgrounds">background</a>, also <strong>Edit Background</strong> (selects it, the context bar shows its buttons) and <strong>Remove Background</strong>.</p>
 <h2 id="simple-image"><a name="simple-image"></a>Editing images</h2>
 <p>When you select an image, the context bar shows the image tools. They offer the image functions of "Advanced" in a simple form: one click or a few suggestions with a preview, at most a <strong>Strength</strong> slider, then <strong>Apply</strong>. <strong>More …</strong> opens the full dialog with all settings in each case. Each <strong>Apply</strong> is one undo step.</p>
 <table>
@@ -2001,6 +2043,8 @@ AskPerspective=0
 <li><strong>View › Pages right</strong>: vertical on the right again.</li>
 </ul>
 <p>The same two commands are in the context menu of the strip. TANGENTA remembers your choice for the next start. If you open a docking window such as <strong>Object Properties</strong> via <strong>More …</strong>, it sits to the left of the strip; the strip keeps its width.</p>
+<h3 id="simple-pages-size"><a name="simple-pages-size"></a>Size of the strip</h3>
+<p>Drag the strip by its edge toward the page to make it wider or narrower (at the bottom, higher or lower): the thumbnails grow and shrink with it and stay sharp. With a very narrow strip, the page number is shown in the thumbnail. TANGENTA remembers the size separately for right and below.</p>
 <p>In a small window the strip becomes more compact: the thumbnails get smaller and carry their own number. On the right this happens in a narrow window (less than 1400 pixels wide), below in a low one (less than 900 pixels high). This leaves more space for the page.</p>
 <h2 id="simple-resize"><a name="simple-resize"></a>Resize</h2>
 <p><strong>Resize …</strong> in the top bar or in the <strong>File</strong> menu turns your document into the same design in a different format, for example an A4 poster into an Instagram post.</p>
@@ -2038,7 +2082,7 @@ AskPerspective=0
 <p><strong>Tip:</strong> TANGENTA converts pixel formats to mm at 96 dpi. When you download as an image, the image is created with exactly these pixels.</p>
 </blockquote>
 <h2 id="simple-download"><a name="simple-download"></a>Download</h2>
-<p><strong>Download</strong> in the top bar (or <strong>File &gt; Download …</strong>) does not ask for file formats but for the purpose:</p>
+<p><strong>File &gt; Download …</strong> does not ask for file formats but for the purpose:</p>
 <table>
 <thead>
 <tr>
@@ -2070,7 +2114,7 @@ AskPerspective=0
 </tbody>
 </table>
 <ol>
-<li>Click <strong>Download</strong> and choose the purpose.</li>
+<li>Choose <strong>File &gt; Download …</strong> and then the purpose.</li>
 <li>Under <strong>Pages:</strong>, choose <strong>All</strong> or <strong>Only</strong> and enter the pages, for example <code>1-3, 5</code>.</li>
 <li>Click <strong>Download</strong> and choose the folder and file name. For the print shop, TANGENTA suggests "Name – print-ready.pdf".</li>
 </ol>
@@ -2088,7 +2132,7 @@ AskPerspective=0
 <li><strong>Fix</strong> corrects the problem with one click where possible; TANGENTA then checks again. Each <strong>Fix</strong> is one undo step.</li>
 <li><strong>Download Anyway</strong> writes the PDF as it is; <strong>Cancel</strong> writes nothing.</li>
 </ul>
-<p>You can also open the list without downloading: <strong>Check Before Printing …</strong> in the <strong>Download</strong> pop-up under <strong>PDF for the print shop</strong>, or <strong>File &gt; Check Before Printing …</strong>. There, <strong>Download PDF for the print shop …</strong> then downloads without any further check.</p>
+<p>You can also open the list without downloading: <strong>Check Before Printing …</strong> in the pop-up of <strong>File &gt; Download …</strong> under <strong>PDF for the print shop</strong>, or <strong>File &gt; Check Before Printing …</strong>. There, <strong>Download PDF for the print shop …</strong> then downloads without any further check.</p>
 <table>
 <thead>
 <tr>
@@ -2197,7 +2241,7 @@ AskPerspective=0
 <ol>
 <li><strong>Everything to insert</strong> points to the sidebar.</li>
 <li><strong>Edit</strong> points to the context bar.</li>
-<li><strong>Done?</strong> points to <strong>Download</strong>.</li>
+<li><strong>Done?</strong> points to the menu bar and names <strong>File &gt; Download …</strong>.</li>
 </ol>
 <p><strong>Next</strong> goes to the next hint, <strong>Done</strong> closes the last one, <strong>Skip</strong> closes all of them. The hints appear only when a document is open, never over the start page and never together with the question about the perspective. They do not block anything: you can keep working next to them.</p>
 <p>TANGENTA shows the hints only once. <strong>Help &gt; Show Hints Again</strong> (only in "Simple") shows them once more.</p>

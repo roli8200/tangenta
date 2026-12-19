@@ -21,6 +21,7 @@
 #include "RectangleObject.h"
 #include "SimpleElementsRegister.h"
 #include "SimpleFontCombos.h"
+#include "SimpleColorPopup.h"
 #include "SimpleSidebar.h"
 #include "SimpleWidgets.h"
 #include "TemplatePages.h"
@@ -1664,7 +1665,9 @@ private:
             for (const Color& c : documentColors) {
                 QToolButton* b = swatch(c, QString());
                 b->setObjectName(QStringLiteral("simpleDocumentColor"));
-                connect(b, &QToolButton::clicked, &m_bar, [this, c] { fill(c, QString()); });
+                b->setProperty("color", c.toHex());
+                b->setToolTip(SimpleSidebar::tr("%1: klicken wählt eine neue Farbe, die diese im ganzen Dokument ersetzt").arg(c.toHex().toUpper()));
+                connect(b, &QToolButton::clicked, &m_bar, [this, c, b] { replaceDocumentColor(c, b); });
                 flow->addWidget(b);
             }
             if (flow->count() == 0) {
@@ -1761,6 +1764,27 @@ private:
                 m_box->addWidget(b);
             }
         }
+    }
+
+    // «Farben des Dokuments»: Klick öffnet die Farbwahl, die gewählte Farbe ersetzt diese überall (wie «Farbe überall ändern»,
+    // ein Rückgängig-Schritt); eine Farbe, die nur in der Dokumentpalette steht, ändert nur dort
+    void replaceDocumentColor(const Color& from, QWidget* anchor)
+    {
+        auto* popup = new SimpleColorPopup(m_bar.editor(), SimpleSidebar::tr("Neue Farbe für %1").arg(from.toHex().toUpper()), false, anchor);
+        connect(popup, &SimpleColorPopup::colorChosen, this, [this, from](std::optional<Color> c, const QString&) {
+            if (!c)
+                return;
+            Editor& ed = m_bar.editor();
+            const Color source(from.r, from.g, from.b);
+            int n = 0;
+            if (docstyle::colorUsage(ed, source).objects == 0)
+                docstyle::replaceColor(ed, source, *c);
+            else if (!docstyle::replaceColorAsking(ed, source, *c, window(), &n))
+                return;
+            if (m_bar.hooks().message)
+                m_bar.hooks().message(SimpleSidebar::tr("Farbe %1 überall ersetzt: %n Objekt(e).", nullptr, n).arg(from.toHex().toUpper()));
+        });
+        popup->popup(anchor);
     }
 
     // Füllung der Auswahl: CI-Farbe als Verweis auf den Farbstil (wenn es ihn gibt), sonst als Wert

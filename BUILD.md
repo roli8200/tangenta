@@ -1130,6 +1130,18 @@ nine about 21 CPU hours, that is at least 80–90 minutes on this machine howeve
 Warm, the tests set the pace: one test program after the other per system and two systems at a time
 (see 4. above), 7–9 minutes per system. During both runs at least 10 GB of disk space stayed free.
 
+**GitHub Actions.** The workflow `.github/workflows/linux.yml` ("Linux") builds the same packages on GitHub with
+the same scripts, so no build machine is needed. It starts on pushes to `ci/**`, on tags `v*` and by hand
+(Actions, Linux, Run workflow: `tests` = `core` or `all`, `targets` = `alle` or a list such as `debian12 el9`).
+One job loads Qt once (aqtinstall, cached), one job builds the extra packages once (templates, fonts, models;
+`prepare-extras.sh` takes them from the repository and the model addresses in `src/core/Matting.cpp`), and one
+job per system builds its package with Docker, runs the tests, installs the package in a fresh base image and
+uploads it as artifact `tangenta-linux-<system>` with `SHA256SUMS` (the extra packages: `tangenta-linux-zusatzpakete`).
+ccache, the Qt build times and the TIFF plugin are cached per system. Environment variables for the scripts, also
+usable on the build machine: `TANGENTA_ENGINE` (`docker` or `podman`) and `TANGENTA_TESTS` (`full`: all tests must
+pass, the default; `core`: only `tst_core`; `all`: `tst_core` must pass, the others are only reported in the log
+as "Bericht übrige Tests"). A failing system does not stop the others. Flatpak (5.5) is not built on GitHub.
+
 ### 5.5 Linux: Flatpak
 
 For Arch, Mint and all other systems with Flatpak. Once:

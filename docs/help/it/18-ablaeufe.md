@@ -290,7 +290,7 @@ Si vuole creare una grafica, un post o un banner come immagine per un sito web o
 
 > **Suggerimento:** Più pagine come piccolo sito web si scrivono con **File > Pubblica sul Web: HTML …**.
 
-> **Suggerimento:** In «Semplice» si fa prima: **Ridimensiona …** trasforma ad esempio un manifesto in un post Instagram (1080 × 1350 px), **Scarica > Immagine PNG** scrive ogni pagina esattamente in questi pixel. Vedere [Ridimensiona](21-einfach.md#simple-resize) e [Scarica](21-einfach.md#simple-download).
+> **Suggerimento:** In «Semplice» si fa prima: **Ridimensiona …** trasforma ad esempio un manifesto in un post Instagram (1080 × 1350 px), **File > Scarica … > Immagine PNG** scrive ogni pagina esattamente in questi pixel. Vedere [Ridimensiona](21-einfach.md#simple-resize) e [Scarica](21-einfach.md#simple-download).
 
 Per saperne di più: [Esportare](12-dateien.md#dlg-export).
 
@@ -305,7 +305,7 @@ Si vuole creare in fretta un volantino, ad esempio per la festa di un'associazio
 5. **Inserire le foto:** aprire la scheda **Foto**, cercare un soggetto e trascinare la foto su una cornice foto del modello o in un punto libero. Le proprie foto si trascinano da Esplora file sulla pagina oppure si inseriscono con **Inserisci immagine …**. Un doppio clic sulla cornice seleziona la foto al suo interno; spostarla o ingrandirla finché l'inquadratura è giusta.
 6. **Decorare (se si vuole):** nella scheda **Elementi** si trovano adesivi come «Nuovo» o «Inaugurazione», icone e sfondi. Un clic li inserisce, il colore si cambia nella barra contestuale.
 7. **Controllare l'abbondanza:** fare clic in un punto vuoto accanto alla pagina, in modo che non sia selezionato nulla. La barra contestuale mostra **Abbondanza:**; inserire il valore indicato dalla tipografia (di solito 3 mm). Sfondi e foto che arrivano fino al bordo devono sporgere oltre il bordo della pagina.
-8. **Scaricare:** fare clic su **Scarica** in alto a destra, poi su **PDF per la tipografia**. Lasciare selezionate **Tutte** le pagine e fare clic su **Scarica**. Salvare il file; TANGENTA propone «Nome – pronto-per-la-stampa.pdf».
+8. **Scaricare:** scegliere **File > Scarica …**, poi su **PDF per la tipografia**. Lasciare selezionate **Tutte** le pagine e fare clic su **Scarica**. Salvare il file; TANGENTA propone «Nome – pronto-per-la-stampa.pdf».
 9. **Salvare:** salvare il volantino anche con **File > Salva** (`Ctrl+S`) come file `.vek`. Solo così lo si potrà modificare in seguito.
 
 > **Attenzione:** Testi e loghi importanti devono stare a qualche millimetro dal bordo della pagina, altrimenti la tipografia potrebbe tagliarli.

@@ -556,7 +556,8 @@ public:
     void setSelectionLocked(bool locked);
     bool selectionHasLocked() const;
     bool selectionHasUnlocked() const;
-    // true, wenn das Objekt oder eine Gruppe darüber gesperrt ist
+    // true, wenn das Objekt oder eine Gruppe darüber gesperrt ist; ebenso der Seitenhintergrund auf der gesperrten Ebene
+    // «Hintergrund» (wählbar in «Einfach», aber nie verschoben, skaliert oder über die Auswahl gelöscht)
     bool isLocked(NodeId id) const;
 
     // Anordnung (Stapelreihenfolge)
@@ -739,6 +740,21 @@ public:
     const Layer* pageBackgroundLayer() const;
     const DrawObject* pageBackground() const;
     static QString backgroundLayerName() { return QStringLiteral("Hintergrund"); }
+    // Hintergrund bearbeiten («Einfach», ROKA 19.12.2026): Liegt id auf der gesperrten Ebene «Hintergrund» (unterste Ebene
+    // einer Seite)? Ist genau der Hintergrund der aktuellen Seite gewählt?
+    bool isPageBackground(NodeId id) const;
+    bool pageBackgroundSelected() const;
+    // Hintergrund der aktuellen Seite wählen (bleibt gesperrt); false = keiner bzw. ausgeblendet
+    bool selectPageBackground();
+    // Hintergrund der aktuellen Seite ändern (Füllung, Transparenz), trotz Sperre; ein Rückgängig-Schritt.
+    // false = keiner oder nichts geändert
+    bool modifyPageBackground(const std::function<void(DrawObject&)>& fn, const QString& label);
+    // Füllung des Hintergrunds der aktuellen Seite; colorStyle: Hausfarbe als Verweis (nur bei gleichmässiger Füllung). Das
+    // CI kann fremde Farben ablehnen. Ein Rückgängig-Schritt; false = keiner, abgelehnt oder unverändert
+    bool setPageBackgroundFill(const Fill& fill, const QString& label, const QString& colorStyle = QString());
+    // «Lösen»: der Hintergrund wird ein gewöhnliches, entsperrtes Objekt zuunterst auf der untersten bearbeitbaren Ebene der
+    // Seite (gleiche Lage), die Ebene «Hintergrund» fällt weg; gewählt, ein Rückgängig-Schritt. InvalidNodeId = keiner
+    NodeId detachPageBackground(const QString& label);
     // Layout («Einfach» › Layouts, ROKA 15.12.2026): objects (Seitenkoordinaten) auf die aktuelle Seite, mit replace werden
     // vorher die Objekte der Seite entfernt (bearbeitbare Ebenen; der gesperrte Hintergrund bleibt). Ein Rückgängig-Schritt,
     // nichts gewählt; liefert die neuen Objekte (leer = nichts eingefügt)

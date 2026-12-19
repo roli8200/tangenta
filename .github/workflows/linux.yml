@@ -1,0 +1,239 @@
+# Linux-Pakete: .deb (Debian 12/13, Ubuntu 24.04/26.04) und .rpm (Fedora 43, AlmaLinux/Rocky/RHEL 9 und 10,
+# openSUSE Tumbleweed und Leap 16). Gebaut wird mit denselben Skripten wie auf der Bau-Box (packaging/linux), je Ziel
+# in einem Docker-Container mit dem Grundabbild der Distribution; danach Probeinstallation im frischen Grundabbild.
+#
+# Ablauf:
+#   plan     Ziele wählen (Eingabe «targets»)
+#   qt       Qt einmal laden (aqtinstall) und zwischenspeichern; alle Ziele teilen es
+#   extras   Zusatzpakete einmal bauen (Vorlagen, Schriften, KI-Modelle; noarch-rpm und _all-deb)
+#   packages je Ziel: bauen, testen, Probeinstallation, Pakete und Prüfsummen als Artefakt
+# Flatpak ist hier nicht enthalten (siehe BUILD.md, 5.5).
+name: Linux
+
+on:
+  push:
+    branches: ['ci/**']
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: 'Tests: core = tst_core (muss bestehen), all = zusätzlich alle übrigen als Bericht'
+        type: choice
+        options: [core, all]
+        default: core
+      targets:
+        description: 'Ziele: alle, oder eine Auswahl durch Leerzeichen getrennt (debian12 debian13 ubuntu24.04 ubuntu26.04 fedora43 el9 el10 tumbleweed leap16)'
+        type: string
+        default: alle
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  QT_VERSION: 6.10.3
+  TANGENTA_ENGINE: docker
+  TANGENTA_CACHE: /home/runner/tangenta-cache
+  TANGENTA_EXTRAS: ${{ github.workspace }}/build/extras
+  TANGENTA_TESTS: ${{ inputs.tests || 'core' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - name: Ziele
+        id: m
+        env:
+          INPUT_TARGETS: ${{ inputs.targets }}
+        run: |
+          ALL="debian12 debian13 ubuntu24.04 ubuntu26.04 fedora43 el9 el10 tumbleweed leap16"
+          SEL=${INPUT_TARGETS:-alle}
+          SEL=${SEL//,/ }
+          [ "$SEL" = alle ] && SEL=$ALL
+          json='['
+          for t in $SEL; do
+            case " $ALL " in *" $t "*) ;; *) echo "Unbekanntes Ziel: $t"; exit 1 ;; esac
+            case "$t" in debian*|ubuntu*) s=package-linux.sh ;; *) s=package-rpm.sh ;; esac
+            json="$json{\"target\":\"$t\",\"script\":\"$s\"},"
+          done
+          json="${json%,}]"
+          echo "matrix={\"include\":$json}" >> "$GITHUB_OUTPUT"
+          echo "Ziele: $SEL"
+
+  qt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Qt-Cache
+        id: qt-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.TANGENTA_CACHE }}/qt
+          key: qt-${{ env.QT_VERSION }}-linux-gcc64-imageformats
+
+      - name: Qt installieren (aqtinstall)
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        run: |
+          python3 -m venv ~/aqt
+          ~/aqt/bin/pip install aqtinstall==3.3.0
+          ~/aqt/bin/aqt install-qt linux desktop "$QT_VERSION" linux_gcc_64 -m qtimageformats -O "$TANGENTA_CACHE/qt"
+          ls "$TANGENTA_CACHE/qt/$QT_VERSION/gcc_64/bin/qmake"
+
+  extras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Platz schaffen
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+
+      - name: KI-Modell-Cache (src/core/Matting.cpp)
+        uses: actions/cache@v4
+        with:
+          path: build/extras/models
+          key: linux-models-${{ hashFiles('src/core/Matting.cpp') }}
+          restore-keys: linux-models-
+
+      - name: Schriften und KI-Modelle
+        run: packaging/linux/prepare-extras.sh build/extras alle
+
+      - name: Zusatzpakete .deb
+        run: packaging/linux/package-linux.sh --extras debian12
+
+      - name: Zusatzpakete .rpm
+        run: packaging/linux/package-rpm.sh --extras fedora43
+
+      - name: Prüfsummen
+        run: |
+          mkdir -p dist
+          cp build/packages/*_all.deb build/packages/*.noarch.rpm dist/
+          (cd dist && sha256sum * | tee SHA256SUMS)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tangenta-linux-zusatzpakete
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Protokollende bei Fehler
+        if: failure()
+        run: for f in build/packages/*.log; do echo "##### $f"; tail -n 60 "$f"; done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-zusatzpakete
+          path: build/packages/*.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  packages:
+    needs: [plan, qt, extras]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Platz schaffen
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+          free -g | head -2
+
+      - name: Qt-Cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.TANGENTA_CACHE }}/qt
+          key: qt-${{ env.QT_VERSION }}-linux-gcc64-imageformats
+
+      - name: Zwischenspeicher (ccache, Übersetzungsdauer, TIFF-Plugin, ONNX Runtime)
+        id: cc
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ env.TANGENTA_CACHE }}/ccache/${{ matrix.target }}
+            ${{ env.TANGENTA_CACHE }}/ninja-log/${{ matrix.target }}
+            ${{ env.TANGENTA_CACHE }}/imageformats-${{ matrix.target }}
+            ${{ env.TANGENTA_CACHE }}/*.nupkg
+          key: linux-${{ matrix.target }}-${{ github.run_id }}
+          restore-keys: linux-${{ matrix.target }}-
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: tangenta-linux-zusatzpakete
+          path: build/packages
+
+      - name: Zusätze (Schriften und Stiltransfer-Modelle aus dem Repository)
+        run: packaging/linux/prepare-extras.sh build/extras
+
+      - name: Bauen und testen
+        run: packaging/linux/${{ matrix.script }} --build ${{ matrix.target }}
+
+      - name: Probeinstallation
+        run: packaging/linux/${{ matrix.script }} --trial ${{ matrix.target }}
+
+      - name: Zwischenspeicher sichern
+        if: always()
+        run: |
+          sudo rm -rf "$TANGENTA_CACHE/qt" "$TANGENTA_CACHE"/qt-download.* "$TANGENTA_CACHE/locks" 2>/dev/null || true
+          sudo chown -R "$(id -u):$(id -g)" "$TANGENTA_CACHE" build/packages 2>/dev/null || true
+          du -sh "$TANGENTA_CACHE"/* 2>/dev/null || true
+
+      - uses: actions/cache/save@v4
+        if: always() && steps.cc.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ${{ env.TANGENTA_CACHE }}/ccache/${{ matrix.target }}
+            ${{ env.TANGENTA_CACHE }}/ninja-log/${{ matrix.target }}
+            ${{ env.TANGENTA_CACHE }}/imageformats-${{ matrix.target }}
+            ${{ env.TANGENTA_CACHE }}/*.nupkg
+          key: linux-${{ matrix.target }}-${{ github.run_id }}
+
+      - name: Bericht
+        if: always()
+        run: |
+          f=build/packages/build-${{ matrix.target }}.log
+          {
+            echo "### ${{ matrix.target }}"
+            echo '```'
+            grep -E 'tests passed|tests failed|Bericht übrige|^ *[0-9]+/[0-9]+ Test|\*\*\*Failed|ccache|Cacheable|Hits:' "$f" 2>/dev/null || echo "kein Protokoll"
+            grep -E 'Startprobe|Vorlagen: alle|Schriften entfernt|tangenta-fonts entfernt|ldd: alles' build/packages/install-${{ matrix.target }}.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Pakete und Prüfsummen
+        run: |
+          mkdir -p dist
+          cp build/packages/*_amd64.deb build/packages/*.x86_64.rpm dist/ 2>/dev/null || true
+          (cd dist && sha256sum * | tee SHA256SUMS)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tangenta-linux-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Protokollende bei Fehler
+        if: failure()
+        run: for f in build/packages/*.log; do echo "##### $f"; tail -n 60 "$f"; done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-${{ matrix.target }}
+          path: build/packages/*.log
+          if-no-files-found: ignore
+          retention-days: 7

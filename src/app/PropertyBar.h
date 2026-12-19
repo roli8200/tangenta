@@ -44,7 +44,8 @@ public:
     // mit eigener Leiste (Beschneiden, Knoten, interaktive Werkzeuge …) zeigen weiter die volle Leiste. Aus = wie bisher.
     void setCompact(bool on);
     bool isCompact() const { return m_compact; }
-    // Art der Auswahl in der kurzen Stufe: "page", "text", "rectangle", "shape", "line", "image", "chart"
+    // Art der Auswahl in der kurzen Stufe: "page", "text", "rectangle", "shape", "line", "image", "chart", "table", "mockup",
+    // "background" (gewählter Seitenhintergrund, PropertyBarBackground.cpp)
     QString compactKind() const;
     // Abschnitt für eine ausgewählte Bitmap in der kurzen Stufe (das Hauptfenster setzt SimpleImageBar). Die Leiste
     // übernimmt das Widget; nullptr = nur Transparenz und die gemeinsamen Knöpfe
@@ -65,6 +66,8 @@ signals:
     void objectActionRequested(const QString& id);
     // Ungültiger Wert in einem Textfeld eines Objekts (z.B. falsche Prüfziffer im Strichcode); leer = wieder gültig
     void problemReported(const QString& problem);
+    // Kontextleiste «Hintergrund» › «Ändern …»: das Hauptfenster öffnet Elemente › Hintergründe
+    void backgroundCatalogRequested();
 
 private:
     void rebuild();
@@ -95,6 +98,9 @@ private:
     void fillTableStyleMenu(QMenu* menu, QWidget* anchor, bool simple);
     void buildCompactTransparency();
     void buildCompactCommon(const QString& kind);
+    // Gewählter Seitenhintergrund (ROKA 19.12.2026, PropertyBarBackground.cpp): je nach Art Farbe, Verlauf (zwei Farben,
+    // Richtung) oder Muster (Farben, Grösse), Transparenz, «Ändern …», «Lösen», «Entfernen»
+    void buildCompactBackground();
     QToolButton* addCompactButton(const QString& iconName, const QString& text, const QString& tooltip, std::function<void()> onClick);
     QToolButton* addCompactColorButton(const QString& label, const QString& tooltip, bool stroke, bool forText);
     QToolButton* addCompactSlider(const QString& iconName, const QString& text, const QString& tooltip, int maximum,

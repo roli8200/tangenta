@@ -6,7 +6,7 @@ Welcome to TANGENTA. This help explains how to draw, design, edit images, and pr
 
 TANGENTA is a free vector graphics program for Windows, macOS, and Linux. It is made for everyone who works with classic vector graphics: menus, shortcuts, dockers, and tools are where you expect them. `F6` draws a rectangle, `Ctrl+Q` converts to curves, `G` starts the interactive fill.
 
-If you just want to design a flyer, an invitation or a social media post quickly, choose the **Simple** perspective: templates, shapes, text and photos with a few clicks, and **Download** by purpose. The full user interface is called **Advanced**; you can switch at any time at the top right next to the menus (see [Working in Simple](21-einfach.md)).
+If you just want to design a flyer, an invitation or a social media post quickly, choose the **Simple** perspective: templates, shapes, text and photos with a few clicks, and **File > Download …** by purpose. The full user interface is called **Advanced**; you can switch at any time at the top right next to the menus (see [Working in Simple](21-einfach.md)).
 
 - **Drawing and shapes**: rectangle, ellipse, polygon, star, spiral, freehand, Bézier, artistic media, perfect shapes, tables, charts, dimensions, and connectors; node editing, weld, trim, knife, and eraser.
 - **Fill, outline, and effects**: fountain fills, patterns, textures, mesh fill, blend, contour, extrude, envelope, shadow, transparency, lens, and SuperClip.

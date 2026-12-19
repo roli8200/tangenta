@@ -250,6 +250,8 @@ public:
 
 private:
     void add(Finding f) { m_out << std::move(f); }
+    // Gesperrt? Der Seitenhintergrund nicht: er ist nur gegen Verschieben gesperrt, «Beheben» darf ihn anpassen
+    bool lockedHere(NodeId id) const { return m_editor.isLocked(id) && !m_editor.isPageBackground(id); }
 
     void checkPage(int page)
     {
@@ -306,7 +308,7 @@ private:
         const double nearest = std::min({left, top, right, bottom});
         if (nearest >= m_s.safety - kEps)
             return;
-        const bool locked = m_editor.isLocked(o.id());
+        const bool locked = lockedHere(o.id());
         Finding f;
         f.page = page;
         f.object = o.id();
@@ -445,7 +447,7 @@ private:
     {
         if (o.hidden())
             return;
-        const bool locked = m_editor.isLocked(o.id());
+        const bool locked = lockedHere(o.id());
         if (const auto* image = node_cast<ImageObject>(&o)) {
             const double dpi = imageDpi(*image);
             if (dpi > 0 && dpi < m_s.printDpi - 0.5 && image->boundingRect().intersects(m_bleedRect)) {
@@ -642,7 +644,7 @@ bool apply(Editor& editor, const Finding& f)
 {
     Document& doc = editor.document();
     const auto* object = doc.findAs<DrawObject>(f.object);
-    if (!object || editor.isLocked(f.object))
+    if (!object || (editor.isLocked(f.object) && !editor.isPageBackground(f.object))) // Hintergrund: «Beheben» zieht ihn
         return false;
     switch (f.fix) {
     case Fix::MoveInside:

@@ -6814,7 +6814,7 @@ La valeur de la dernière expression est renvoyée (pour des données, utiliser 
     </message>
     <message>
         <source>Tiefe:</source>
-        <translation>Profondeur :</translation>
+        <translation>Profondeur&#xa0;:</translation>
     </message>
     <message>
         <source>50 % = Säulen so tief wie breit</source>
@@ -6822,7 +6822,7 @@ La valeur de la dernière expression est renvoyée (pour des données, utiliser 
     </message>
     <message>
         <source>Neigung:</source>
-        <translation>Inclinaison :</translation>
+        <translation>Inclinaison&#xa0;:</translation>
     </message>
     <message>
         <source>Wie stark man von oben auf das Diagramm sieht</source>
@@ -6830,7 +6830,7 @@ La valeur de la dernière expression est renvoyée (pour des données, utiliser 
     </message>
     <message>
         <source>3D:</source>
-        <translation>3D :</translation>
+        <translation>3D&#xa0;:</translation>
     </message>
     <message>
         <source>Quader</source>
@@ -6850,7 +6850,7 @@ La valeur de la dernière expression est renvoyée (pour des données, utiliser 
     </message>
     <message>
         <source>Körperform:</source>
-        <translation>Forme :</translation>
+        <translation>Forme&#xa0;:</translation>
     </message>
     <message>
         <source>Abstand der herausgezogenen Stücke in Prozent des Radius</source>
@@ -6858,7 +6858,7 @@ La valeur de la dernière expression est renvoyée (pour des données, utiliser 
     </message>
     <message>
         <source>Herausziehen:</source>
-        <translation>Extraction :</translation>
+        <translation>Extraction&#xa0;:</translation>
     </message>
     <message>
         <source>Ring</source>
@@ -12843,16 +12843,8 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
         <translation>Terminé ?</translation>
     </message>
     <message>
-        <source>Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
-        <translation>Enregistrez ici en PDF pour l’imprimerie ou en image pour le web et les réseaux sociaux.</translation>
-    </message>
-    <message>
         <source>Hinweise wieder anzeigen</source>
         <translation>Afficher à nouveau les conseils</translation>
-    </message>
-    <message>
-        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen</source>
-        <translation>Afficher encore une fois les trois conseils sur la barre latérale, la barre contextuelle et « Télécharger »</translation>
     </message>
     <message>
         <source>Seite einrichten …</source>
@@ -12877,6 +12869,14 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     <message>
         <source>Seiten verwalten …</source>
         <translation>Gérer les pages …</translation>
+    </message>
+    <message>
+        <source>Hintergrund bearbeiten</source>
+        <translation>Modifier l’arrière-plan</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Supprimer l’arrière-plan</translation>
     </message>
     <message>
         <source>Diagrammdaten bearbeiten …</source>
@@ -12916,6 +12916,14 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     <message>
         <source>Das volle Kontextmenü wie in «Fortgeschritten»</source>
         <translation>Le menu contextuel complet comme dans « Avancé »</translation>
+    </message>
+    <message>
+        <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
+        <translation>Sous Fichier › Télécharger …, vous enregistrez en PDF pour l’imprimeur ou en image pour le web et les réseaux sociaux.</translation>
+    </message>
+    <message>
+        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Datei › Herunterladen …» noch einmal zeigen</source>
+        <translation>Afficher à nouveau les trois conseils sur la barre latérale, la barre contextuelle et «Fichier › Télécharger …»</translation>
     </message>
     <message>
         <source>In Formen und Texte umwandeln</source>
@@ -23568,8 +23576,140 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
         <translation>Fondu vers les bords</translation>
     </message>
     <message>
+        <source>Von oben</source>
+        <translation>Du haut</translation>
+    </message>
+    <message>
+        <source>Diagonal</source>
+        <translation>Diagonale</translation>
+    </message>
+    <message>
+        <source>Von links</source>
+        <translation>De la gauche</translation>
+    </message>
+    <message>
+        <source>Kreisförmig</source>
+        <translation>Circulaire</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>Personnalisé</translation>
+    </message>
+    <message>
+        <source>Verlauf</source>
+        <translation>Dégradé</translation>
+    </message>
+    <message>
+        <source>Farbe des Hintergrunds</source>
+        <translation>Couleur de l’arrière-plan</translation>
+    </message>
+    <message>
+        <source>Farbe 1</source>
+        <translation>Couleur 1</translation>
+    </message>
+    <message>
+        <source>Erste Farbe des Verlaufs</source>
+        <translation>Première couleur du dégradé</translation>
+    </message>
+    <message>
+        <source>Erste Verlaufsfarbe</source>
+        <translation>Première couleur du dégradé</translation>
+    </message>
+    <message>
+        <source>Farbe 2</source>
+        <translation>Couleur 2</translation>
+    </message>
+    <message>
+        <source>Zweite Farbe des Verlaufs</source>
+        <translation>Deuxième couleur du dégradé</translation>
+    </message>
+    <message>
+        <source>Zweite Verlaufsfarbe</source>
+        <translation>Deuxième couleur du dégradé</translation>
+    </message>
+    <message>
+        <source>Richtung</source>
+        <translation>Direction</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs</source>
+        <translation>Direction du dégradé</translation>
+    </message>
+    <message>
+        <source>Verlaufsrichtung</source>
+        <translation>Direction du dégradé</translation>
+    </message>
+    <message>
         <source>Muster</source>
         <translation>Motif</translation>
+    </message>
+    <message>
+        <source>Farbe des Musters</source>
+        <translation>Couleur du motif</translation>
+    </message>
+    <message>
+        <source>Musterfarbe</source>
+        <translation>Couleur du motif</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <translation>Fond</translation>
+    </message>
+    <message>
+        <source>Grundfarbe hinter dem Muster</source>
+        <translation>Couleur de fond derrière le motif</translation>
+    </message>
+    <message>
+        <source>Grundfarbe</source>
+        <translation>Couleur de fond</translation>
+    </message>
+    <message>
+        <source>Grösse</source>
+        <translation>Taille</translation>
+    </message>
+    <message>
+        <source>Grösse des Musters</source>
+        <translation>Taille du motif</translation>
+    </message>
+    <message>
+        <source>Mustergrösse</source>
+        <translation>Taille du motif</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs: %1</source>
+        <translation>Direction du dégradé : %1</translation>
+    </message>
+    <message>
+        <source>Ändern …</source>
+        <translation>Changer …</translation>
+    </message>
+    <message>
+        <source>Einen anderen Hintergrund wählen (Elemente › Hintergründe)</source>
+        <translation>Choisir un autre arrière-plan (Éléments › Arrière-plans)</translation>
+    </message>
+    <message>
+        <source>Lösen</source>
+        <translation>Détacher</translation>
+    </message>
+    <message>
+        <source>Zum gewöhnlichen Objekt machen: lässt sich dann verschieben, skalieren und drehen</source>
+        <translation>Transformer en objet ordinaire : il peut alors être déplacé, redimensionné et pivoté</translation>
+    </message>
+    <message>
+        <source>Hintergrund lösen</source>
+        <translation>Détacher l’arrière-plan</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Retirer</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen (Entf)</source>
+        <translation>Supprimer l’arrière-plan (Suppr)</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Supprimer l’arrière-plan</translation>
     </message>
     <message>
         <source>Anfang:</source>
@@ -25213,6 +25353,18 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     <message>
         <source>%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen</source>
         <translation>Remplacer %1 par la couleur choisie non seulement ici, mais partout dans le document</translation>
+    </message>
+    <message>
+        <source>Farbverläufe</source>
+        <translation>Dégradés</translation>
+    </message>
+    <message>
+        <source>Weniger</source>
+        <translation>Moins</translation>
+    </message>
+    <message>
+        <source>Alle anzeigen</source>
+        <translation>Tout afficher</translation>
     </message>
     <message>
         <source>%1 (Hausfarbe, %2)</source>
@@ -27334,6 +27486,10 @@ nom@exemple.fr</translation>
         <translation>Couleurs du document</translation>
     </message>
     <message>
+        <source>%1: klicken wählt eine neue Farbe, die diese im ganzen Dokument ersetzt</source>
+        <translation>%1 : cliquez pour choisir une nouvelle couleur qui remplace celle-ci dans tout le document</translation>
+    </message>
+    <message>
         <source>Noch keine Farben im Dokument.</source>
         <translation>Pas encore de couleurs dans le document.</translation>
     </message>
@@ -28375,6 +28531,12 @@ Noël</translation>
     </message>
     <message>
         <source>%1
+Der aktuelle Hintergrund dieser Seite</source>
+        <translation>%1
+L’arrière-plan actuel de cette page</translation>
+    </message>
+    <message>
+        <source>%1
 Klick legt Ihre Seite ins Foto (auf eine neue Seite); ist ein Mockup gewählt, wechselt nur das Foto.</source>
         <translation>%1
 Un clic place votre page dans la photo (sur une nouvelle page) ; si une maquette est sélectionnée, seule la photo change.</translation>
@@ -29382,7 +29544,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Rosette «Garantie»</source>
-        <translation>Rosace « Garantie »</translation>
+        <translation>Rosace «&#xa0;Garantie&#xa0;»</translation>
     </message>
     <message>
         <source>Siegel und Qualität</source>
@@ -29394,7 +29556,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Siegel «Geprüft»</source>
-        <translation>Sceau « Contrôlé »</translation>
+        <translation>Sceau «&#xa0;Contrôlé&#xa0;»</translation>
     </message>
     <message>
         <source>PREMIUM</source>
@@ -29402,7 +29564,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Siegel «Premium»</source>
-        <translation>Sceau « Premium »</translation>
+        <translation>Sceau «&#xa0;Premium&#xa0;»</translation>
     </message>
     <message>
         <source>REGIONAL</source>
@@ -29414,7 +29576,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Siegel «Regional»</source>
-        <translation>Sceau « Régional »</translation>
+        <translation>Sceau «&#xa0;Régional&#xa0;»</translation>
     </message>
     <message>
         <source>SICHER</source>
@@ -29422,7 +29584,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Schild «Sicher»</source>
-        <translation>Panneau « Sûr »</translation>
+        <translation>Panneau «&#xa0;Sûr&#xa0;»</translation>
     </message>
     <message>
         <source>NEU EINGETROFFEN</source>
@@ -29430,7 +29592,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Schwalbenband «Neu eingetroffen»</source>
-        <translation>Ruban queue d'aronde « Nouveauté »</translation>
+        <translation>Ruban queue d&apos;aronde «&#xa0;Nouveauté&#xa0;»</translation>
     </message>
     <message>
         <source>Bänder und Ecken</source>
@@ -29442,7 +29604,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Bogenband «Sonderangebot»</source>
-        <translation>Ruban arqué « Offre spéciale »</translation>
+        <translation>Ruban arqué «&#xa0;Offre spéciale&#xa0;»</translation>
     </message>
     <message>
         <source>FAVORIT</source>
@@ -29450,7 +29612,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Medaillon-Band «Favorit»</source>
-        <translation>Ruban médaillon « Favori »</translation>
+        <translation>Ruban médaillon «&#xa0;Favori&#xa0;»</translation>
     </message>
     <message>
         <source>BEST</source>
@@ -29462,7 +29624,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Fahne «Bestpreis»</source>
-        <translation>Fanion « Meilleur prix »</translation>
+        <translation>Fanion «&#xa0;Meilleur prix&#xa0;»</translation>
     </message>
     <message>
         <source>−10 %</source>
@@ -29470,11 +29632,11 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Ecke «Rabatt»</source>
-        <translation>Coin « Remise »</translation>
+        <translation>Coin «&#xa0;Remise&#xa0;»</translation>
     </message>
     <message>
         <source>Lesezeichen «Tipp»</source>
-        <translation>Marque-page « Astuce »</translation>
+        <translation>Marque-page «&#xa0;Astuce&#xa0;»</translation>
     </message>
     <message>
         <source>JETZT</source>
@@ -29486,7 +29648,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Pfeilband «Jetzt entdecken»</source>
-        <translation>Ruban flèche « Découvrir maintenant »</translation>
+        <translation>Ruban flèche «&#xa0;Découvrir maintenant&#xa0;»</translation>
     </message>
     <message>
         <source>FÜR</source>
@@ -29498,7 +29660,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Anhänger «Für dich»</source>
-        <translation>Pendentif « Pour toi »</translation>
+        <translation>Pendentif «&#xa0;Pour toi&#xa0;»</translation>
     </message>
     <message>
         <source>Etiketten und Anhänger</source>
@@ -29510,7 +29672,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Anhänger «Preis»</source>
-        <translation>Pendentif « Prix »</translation>
+        <translation>Pendentif «&#xa0;Prix&#xa0;»</translation>
     </message>
     <message>
         <source>NEU IM</source>
@@ -29522,7 +29684,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Etikett «Neu im Sortiment»</source>
-        <translation>Étiquette « Nouveau au catalogue »</translation>
+        <translation>Étiquette «&#xa0;Nouveau au catalogue&#xa0;»</translation>
     </message>
     <message>
         <source>HALLO</source>
@@ -29534,7 +29696,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Namensschild «Hallo, ich bin»</source>
-        <translation>Badge « Bonjour, je suis »</translation>
+        <translation>Badge «&#xa0;Bonjour, je suis&#xa0;»</translation>
     </message>
     <message>
         <source>EINTRITT</source>
@@ -29546,7 +29708,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Ticket «Eintritt frei»</source>
-        <translation>Ticket « Entrée libre »</translation>
+        <translation>Ticket «&#xa0;Entrée libre&#xa0;»</translation>
     </message>
     <message>
         <source>!</source>
@@ -29554,7 +29716,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Plakette «Wichtig»</source>
-        <translation>Plaquette « Important »</translation>
+        <translation>Plaquette «&#xa0;Important&#xa0;»</translation>
     </message>
     <message>
         <source>Hinweise und Schilder</source>
@@ -29570,7 +29732,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Stempel «Bezahlt»</source>
-        <translation>Tampon « Payée »</translation>
+        <translation>Tampon «&#xa0;Payée&#xa0;»</translation>
     </message>
     <message>
         <source>Stempel</source>
@@ -29582,7 +29744,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Stempel «Erledigt»</source>
-        <translation>Tampon « Traité »</translation>
+        <translation>Tampon «&#xa0;Traité&#xa0;»</translation>
     </message>
     <message>
         <source>ORIGINAL</source>
@@ -29590,7 +29752,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Stempel «Original»</source>
-        <translation>Tampon « Original »</translation>
+        <translation>Tampon «&#xa0;Original&#xa0;»</translation>
     </message>
     <message>
         <source>MUSTER</source>
@@ -29598,7 +29760,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Stempel «Muster»</source>
-        <translation>Tampon « Échantillon »</translation>
+        <translation>Tampon «&#xa0;Échantillon&#xa0;»</translation>
     </message>
     <message>
         <source>GENEHMIGT</source>
@@ -29606,7 +29768,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Stempel «Genehmigt»</source>
-        <translation>Tampon « Approuvé »</translation>
+        <translation>Tampon «&#xa0;Approuvé&#xa0;»</translation>
     </message>
     <message>
         <source>ENTWURF</source>
@@ -29614,7 +29776,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Stempel «Entwurf»</source>
-        <translation>Tampon « Brouillon »</translation>
+        <translation>Tampon «&#xa0;Brouillon&#xa0;»</translation>
     </message>
     <message>
         <source>KONTROLLIERT</source>
@@ -29630,7 +29792,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Stempel «Kontrolliert»</source>
-        <translation>Tampon « Contrôlé »</translation>
+        <translation>Tampon «&#xa0;Contrôlé&#xa0;»</translation>
     </message>
     <message>
         <source>Rabatt −30 %</source>
@@ -29646,7 +29808,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Kreis «2 für 1»</source>
-        <translation>Cercle « 2 pour 1 »</translation>
+        <translation>Cercle «&#xa0;2 pour 1&#xa0;»</translation>
     </message>
     <message>
         <source>BLACK WEEK</source>
@@ -29654,11 +29816,11 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>BIS −50 %</source>
-        <translation>JUSQU'À −50 %</translation>
+        <translation>JUSQU&apos;À −50 %</translation>
     </message>
     <message>
         <source>Schild «Black Week»</source>
-        <translation>Panneau « Black Week »</translation>
+        <translation>Panneau «&#xa0;Black Week&#xa0;»</translation>
     </message>
     <message>
         <source>NUR</source>
@@ -29666,7 +29828,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Preisburst «Nur 9.90»</source>
-        <translation>Étoile de prix « Seulement 9.90 »</translation>
+        <translation>Étoile de prix «&#xa0;Seulement 9.90&#xa0;»</translation>
     </message>
     <message>
         <source>29.–</source>
@@ -29678,7 +29840,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Etikett «Neuer Preis»</source>
-        <translation>Étiquette « Nouveau prix »</translation>
+        <translation>Étiquette «&#xa0;Nouveau prix&#xa0;»</translation>
     </message>
     <message>
         <source>GRATIS DAZU</source>
@@ -29686,7 +29848,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Geschenkbox «Gratis dazu»</source>
-        <translation>Boîte cadeau « Offert »</translation>
+        <translation>Boîte cadeau «&#xa0;Offert&#xa0;»</translation>
     </message>
     <message>
         <source>JUBILÄUM</source>
@@ -29698,7 +29860,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Jubiläum «10 Jahre»</source>
-        <translation>Anniversaire « 10 ans »</translation>
+        <translation>Anniversaire «&#xa0;10 ans&#xa0;»</translation>
     </message>
     <message>
         <source>Anlässe und Saison</source>
@@ -29710,7 +29872,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Jubiläum «25 Jahre»</source>
-        <translation>Anniversaire « 25 ans »</translation>
+        <translation>Anniversaire «&#xa0;25 ans&#xa0;»</translation>
     </message>
     <message>
         <source>SEIT</source>
@@ -29722,7 +29884,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Jubiläum «50 Jahre»</source>
-        <translation>Anniversaire « 50 ans »</translation>
+        <translation>Anniversaire «&#xa0;50 ans&#xa0;»</translation>
     </message>
     <message>
         <source>FROHES</source>
@@ -29738,7 +29900,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Siegel «Frohes neues Jahr»</source>
-        <translation>Sceau « Bonne année »</translation>
+        <translation>Sceau «&#xa0;Bonne année&#xa0;»</translation>
     </message>
     <message>
         <source>OSTERN</source>
@@ -29746,7 +29908,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Osterei «Ostern»</source>
-        <translation>Œuf de Pâques « Pâques »</translation>
+        <translation>Œuf de Pâques «&#xa0;Pâques&#xa0;»</translation>
     </message>
     <message>
         <source>HERBST</source>
@@ -29754,7 +29916,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Herbstblatt «Herbst»</source>
-        <translation>Feuille d'automne « Automne »</translation>
+        <translation>Feuille d&apos;automne «&#xa0;Automne&#xa0;»</translation>
     </message>
     <message>
         <source>WINTER</source>
@@ -29762,7 +29924,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Schneeflocke «Winter»</source>
-        <translation>Flocon de neige « Hiver »</translation>
+        <translation>Flocon de neige «&#xa0;Hiver&#xa0;»</translation>
     </message>
     <message>
         <source>ERÖFFNET</source>
@@ -29770,7 +29932,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Schild «Neu eröffnet»</source>
-        <translation>Panneau « Nouvelle ouverture »</translation>
+        <translation>Panneau «&#xa0;Nouvelle ouverture&#xa0;»</translation>
     </message>
     <message>
         <source>HERZLICHEN</source>
@@ -29782,7 +29944,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Konfetti «Gratulation»</source>
-        <translation>Confettis « Félicitations »</translation>
+        <translation>Confettis «&#xa0;Félicitations&#xa0;»</translation>
     </message>
     <message>
         <source>ALLES</source>
@@ -29794,11 +29956,11 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Herz «Alles Liebe»</source>
-        <translation>Cœur « Avec amour »</translation>
+        <translation>Cœur «&#xa0;Avec amour&#xa0;»</translation>
     </message>
     <message>
         <source>Etikett «Live»</source>
-        <translation>Étiquette « Live »</translation>
+        <translation>Étiquette «&#xa0;Live&#xa0;»</translation>
     </message>
     <message>
         <source>Sprechblasen und Social</source>
@@ -29810,15 +29972,15 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Etikett «Neu im Shop»</source>
-        <translation>Étiquette « Nouveau en boutique »</translation>
+        <translation>Étiquette «&#xa0;Nouveau en boutique&#xa0;»</translation>
     </message>
     <message>
         <source>ABONNIEREN</source>
-        <translation>S'ABONNER</translation>
+        <translation>S&apos;ABONNER</translation>
     </message>
     <message>
         <source>Knopf «Abonnieren»</source>
-        <translation>Bouton « S'abonner »</translation>
+        <translation>Bouton «&#xa0;S&apos;abonner&#xa0;»</translation>
     </message>
     <message>
         <source>VIDEO</source>
@@ -29826,11 +29988,11 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Knopf «Video»</source>
-        <translation>Bouton « Vidéo »</translation>
+        <translation>Bouton «&#xa0;Vidéo&#xa0;»</translation>
     </message>
     <message>
         <source>Bewertung «5 Sterne»</source>
-        <translation>Évaluation « 5 étoiles »</translation>
+        <translation>Évaluation «&#xa0;5 étoiles&#xa0;»</translation>
     </message>
     <message>
         <source>TOP BEWERTET</source>
@@ -29846,15 +30008,15 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Medaille «Platz 1»</source>
-        <translation>Médaille « 1re place »</translation>
+        <translation>Médaille «&#xa0;1re place&#xa0;»</translation>
     </message>
     <message>
         <source>Medaille «Platz 2»</source>
-        <translation>Médaille « 2e place »</translation>
+        <translation>Médaille «&#xa0;2e place&#xa0;»</translation>
     </message>
     <message>
         <source>Medaille «Platz 3»</source>
-        <translation>Médaille « 3e place »</translation>
+        <translation>Médaille «&#xa0;3e place&#xa0;»</translation>
     </message>
     <message>
         <source>GEWINNER</source>
@@ -29862,7 +30024,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Siegel «Gewinner»</source>
-        <translation>Sceau « Gagnant »</translation>
+        <translation>Sceau «&#xa0;Gagnant&#xa0;»</translation>
     </message>
     <message>
         <source>SIEGER</source>
@@ -29870,7 +30032,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Pokal «Sieger»</source>
-        <translation>Coupe « Champion »</translation>
+        <translation>Coupe «&#xa0;Champion&#xa0;»</translation>
     </message>
     <message>
         <source>TEST</source>
@@ -29882,11 +30044,11 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Siegel «Testsieger»</source>
-        <translation>Sceau « Gagnant du test »</translation>
+        <translation>Sceau «&#xa0;Gagnant du test&#xa0;»</translation>
     </message>
     <message>
         <source>Plakette «Top 10»</source>
-        <translation>Plaquette « Top 10 »</translation>
+        <translation>Plaquette «&#xa0;Top 10&#xa0;»</translation>
     </message>
     <message>
         <source>Antenne</source>
@@ -29906,7 +30068,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Ausweiskarte</source>
-        <translation>Carte d'identité</translation>
+        <translation>Carte d&apos;identité</translation>
     </message>
     <message>
         <source>Ballon</source>
@@ -29926,7 +30088,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Bildschirmrand</source>
-        <translation>Bord d'écran</translation>
+        <translation>Bord d&apos;écran</translation>
     </message>
     <message>
         <source>Blätter</source>
@@ -29938,7 +30100,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Collage Bogenreihe</source>
-        <translation>Collage rangée d'arcs</translation>
+        <translation>Collage rangée d&apos;arcs</translation>
     </message>
     <message>
         <source>Collage Dreiecke 4</source>
@@ -29966,7 +30128,7 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Collage Waben 7</source>
-        <translation>Collage nid d'abeilles 7</translation>
+        <translation>Collage nid d&apos;abeilles 7</translation>
     </message>
     <message>
         <source>Collage schräg 2</source>
@@ -29982,11 +30144,11 @@ Un clic définit l’arrière-plan de la page</translation>
     </message>
     <message>
         <source>Digitalkamera Rückseite</source>
-        <translation>Dos d'appareil photo numérique</translation>
+        <translation>Dos d&apos;appareil photo numérique</translation>
     </message>
     <message>
         <source>Display-Rand</source>
-        <translation>Bord d'écran</translation>
+        <translation>Bord d&apos;écran</translation>
     </message>
     <message>
         <source>Feder</source>
@@ -30311,6 +30473,270 @@ Un clic définit l’arrière-plan de la page</translation>
     <message>
         <source>Zierleiste</source>
         <translation>Baguette décorative</translation>
+    </message>
+    <message>
+        <source>Verlauf Sonnenuntergang</source>
+        <translation>Dégradé Coucher de soleil</translation>
+    </message>
+    <message>
+        <source>Verlauf Goldene Stunde</source>
+        <translation>Dégradé Heure dorée</translation>
+    </message>
+    <message>
+        <source>Verlauf Kupfer</source>
+        <translation>Dégradé Cuivre</translation>
+    </message>
+    <message>
+        <source>Verlauf Rotwein</source>
+        <translation>Dégradé Vin rouge</translation>
+    </message>
+    <message>
+        <source>Verlauf Brandung</source>
+        <translation>Dégradé Ressac</translation>
+    </message>
+    <message>
+        <source>Verlauf Karibik</source>
+        <translation>Dégradé Caraïbes</translation>
+    </message>
+    <message>
+        <source>Verlauf Fjord</source>
+        <translation>Dégradé Fjord</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Nordsee</source>
+        <translation>Halo Mer du Nord</translation>
+    </message>
+    <message>
+        <source>Verlauf Moos</source>
+        <translation>Dégradé Mousse</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wald</source>
+        <translation>Halo Forêt</translation>
+    </message>
+    <message>
+        <source>Verlauf Farn</source>
+        <translation>Dégradé Fougère</translation>
+    </message>
+    <message>
+        <source>Verlauf Olive</source>
+        <translation>Dégradé Olive</translation>
+    </message>
+    <message>
+        <source>Verlauf Zuckerwatte</source>
+        <translation>Dégradé Barbe à papa</translation>
+    </message>
+    <message>
+        <source>Verlauf Vanille</source>
+        <translation>Dégradé Vanille</translation>
+    </message>
+    <message>
+        <source>Verlauf Bonbon</source>
+        <translation>Dégradé Bonbon</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wolke</source>
+        <translation>Halo Nuage</translation>
+    </message>
+    <message>
+        <source>Verlauf Malve</source>
+        <translation>Dégradé Mauve</translation>
+    </message>
+    <message>
+        <source>Verlauf Silber</source>
+        <translation>Dégradé Argent</translation>
+    </message>
+    <message>
+        <source>Verlauf Titan</source>
+        <translation>Dégradé Titane</translation>
+    </message>
+    <message>
+        <source>Verlauf Bronze</source>
+        <translation>Dégradé Bronze</translation>
+    </message>
+    <message>
+        <source>Verlauf Roségold</source>
+        <translation>Dégradé Or rose</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Platin</source>
+        <translation>Halo Platine</translation>
+    </message>
+    <message>
+        <source>Verlauf Mitternacht</source>
+        <translation>Dégradé Minuit</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Obsidian</source>
+        <translation>Halo Obsidienne</translation>
+    </message>
+    <message>
+        <source>Verlauf Burgunder</source>
+        <translation>Dégradé Bordeaux</translation>
+    </message>
+    <message>
+        <source>Verlauf Waldnacht</source>
+        <translation>Dégradé Nuit en forêt</translation>
+    </message>
+    <message>
+        <source>Verlauf Königsblau</source>
+        <translation>Dégradé Bleu roi</translation>
+    </message>
+    <message>
+        <source>Verlauf Türkis</source>
+        <translation>Dégradé Turquoise</translation>
+    </message>
+    <message>
+        <source>Verlauf Mandarine</source>
+        <translation>Dégradé Mandarine</translation>
+    </message>
+    <message>
+        <source>Verlauf Rubin</source>
+        <translation>Dégradé Rubis</translation>
+    </message>
+    <message>
+        <source>Galerie</source>
+        <translation>Galerie</translation>
+    </message>
+    <message>
+        <source>Salon</source>
+        <translation>Salon</translation>
+    </message>
+    <message>
+        <source>Manuskript</source>
+        <translation>Manuscrit</translation>
+    </message>
+    <message>
+        <source>Hanse</source>
+        <translation>Hanséatique</translation>
+    </message>
+    <message>
+        <source>Werkstatt</source>
+        <translation>Atelier</translation>
+    </message>
+    <message>
+        <source>Magazin</source>
+        <translation>Magazine</translation>
+    </message>
+    <message>
+        <source>Start-up</source>
+        <translation>Start-up</translation>
+    </message>
+    <message>
+        <source>Geometrie</source>
+        <translation>Géométrie</translation>
+    </message>
+    <message>
+        <source>Lexikon</source>
+        <translation>Encyclopédie</translation>
+    </message>
+    <message>
+        <source>Bauhaus</source>
+        <translation>Bauhaus</translation>
+    </message>
+    <message>
+        <source>Kontor</source>
+        <translation>Comptoir</translation>
+    </message>
+    <message>
+        <source>Kunst</source>
+        <translation>Art</translation>
+    </message>
+    <message>
+        <source>Festtag</source>
+        <translation>Jour de fête</translation>
+    </message>
+    <message>
+        <source>Weihnacht</source>
+        <translation>Noël</translation>
+    </message>
+    <message>
+        <source>Kindergarten</source>
+        <translation>Maternelle</translation>
+    </message>
+    <message>
+        <source>Schreibmaschine</source>
+        <translation>Machine à écrire</translation>
+    </message>
+    <message>
+        <source>Kino</source>
+        <translation>Cinéma</translation>
+    </message>
+    <message>
+        <source>Disco</source>
+        <translation>Disco</translation>
+    </message>
+    <message>
+        <source>Skizzenbuch</source>
+        <translation>Carnet de croquis</translation>
+    </message>
+    <message>
+        <source>Bergwelt</source>
+        <translation>Montagne</translation>
+    </message>
+    <message>
+        <source>Kanzlei</source>
+        <translation>Cabinet juridique</translation>
+    </message>
+    <message>
+        <source>Industrie</source>
+        <translation>Industrie</translation>
+    </message>
+    <message>
+        <source>Wissenschaft</source>
+        <translation>Science</translation>
+    </message>
+    <message>
+        <source>Domizil</source>
+        <translation>Résidence</translation>
+    </message>
+    <message>
+        <source>Spielplatz</source>
+        <translation>Aire de jeux</translation>
+    </message>
+    <message>
+        <source>Redaktion</source>
+        <translation>Rédaction</translation>
+    </message>
+    <message>
+        <source>Professionell</source>
+        <translation>Professionnel</translation>
+    </message>
+    <message>
+        <source>Broschüre</source>
+        <translation>Brochure</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Chaud</translation>
+    </message>
+    <message>
+        <source>Kühl</source>
+        <translation>Froid</translation>
+    </message>
+    <message>
+        <source>Frühling</source>
+        <translation>Printemps</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>Hiver</translation>
+    </message>
+    <message>
+        <source>Winterwald</source>
+        <translation>Forêt d’hiver</translation>
+    </message>
+    <message>
+        <source>Weihnachtsrot</source>
+        <translation>Rouge Noël</translation>
+    </message>
+    <message>
+        <source>Hochzeit in Rosa</source>
+        <translation>Mariage en rose</translation>
+    </message>
+    <message>
+        <source>Gala</source>
+        <translation>Gala</translation>
     </message>
     <message>
         <source>Drei runde Fotos</source>
@@ -30646,7 +31072,7 @@ Téléphone 00 00 00 00 00</translation>
     </message>
     <message>
         <source>Quer: Faltkarte, Vorderseite und Innenseite</source>
-        <translation>Paysage : carte pliée, recto et intérieur</translation>
+        <translation>Paysage&#xa0;: carte pliée, recto et intérieur</translation>
     </message>
     <message>
         <source>Frohe Ostern</source>
@@ -30690,7 +31116,7 @@ Prénom</translation>
     </message>
     <message>
         <source>Schön, dass es dich gibt!</source>
-        <translation>Quelle chance de t'avoir !</translation>
+        <translation>Quelle chance de t&apos;avoir&#xa0;!</translation>
     </message>
     <message>
         <source>Grosse Wunschzeile mit Farbstreifen</source>
@@ -30766,7 +31192,7 @@ Kirche und Festsaal</source>
     </message>
     <message>
         <source>Quer: Neujahr dunkel mit zwei Fotos</source>
-        <translation>Paysage : Nouvel An sombre avec deux photos</translation>
+        <translation>Paysage&#xa0;: Nouvel An sombre avec deux photos</translation>
     </message>
     <message>
         <source>Prosit Neujahr</source>
@@ -30802,7 +31228,7 @@ Prénom</translation>
     </message>
     <message>
         <source>Quer: Feriengruss mit Textkasten</source>
-        <translation>Paysage : salutations de vacances avec zone de texte</translation>
+        <translation>Paysage&#xa0;: salutations de vacances avec zone de texte</translation>
     </message>
     <message>
         <source>Liebe Grüsse</source>
@@ -30813,7 +31239,7 @@ Prénom</translation>
 Hier ist es traumhaft!
 Vorname</source>
         <translation>des vacances
-Ici, c'est magnifique !
+Ici, c&apos;est magnifique&#xa0;!
 Prénom</translation>
     </message>
     <message>
@@ -30840,7 +31266,7 @@ Prénom</translation>
     </message>
     <message>
         <source>Was bleibt, ist die Erinnerung.</source>
-        <translation>Ce qui reste, c'est le souvenir.</translation>
+        <translation>Ce qui reste, c&apos;est le souvenir.</translation>
     </message>
     <message>
         <source>In stillem Gedenken
@@ -30854,7 +31280,7 @@ Prénom</translation>
     </message>
     <message>
         <source>Bravo!</source>
-        <translation>Bravo !</translation>
+        <translation>Bravo&#xa0;!</translation>
     </message>
     <message>
         <source>Bestanden</source>
@@ -30870,7 +31296,7 @@ Prénom</translation>
     </message>
     <message>
         <source>Das Jahr in Zahlen</source>
-        <translation>L'année en chiffres</translation>
+        <translation>L&apos;année en chiffres</translation>
     </message>
     <message>
         <source>+18 %</source>
@@ -30878,7 +31304,7 @@ Prénom</translation>
     </message>
     <message>
         <source>gegenüber Vorjahr</source>
-        <translation>par rapport à l'an dernier</translation>
+        <translation>par rapport à l&apos;an dernier</translation>
     </message>
     <message>
         <source>126</source>
@@ -30902,7 +31328,7 @@ Prénom</translation>
     </message>
     <message>
         <source>Kennzahl neben grossem Foto</source>
-        <translation>Chiffre clé à côté d'une grande photo</translation>
+        <translation>Chiffre clé à côté d&apos;une grande photo</translation>
     </message>
     <message>
         <source>3 von 4</source>
@@ -30914,7 +31340,7 @@ Prénom</translation>
     </message>
     <message>
         <source>Quelle: Kundenumfrage 2026</source>
-        <translation>Source : enquête clients 2026</translation>
+        <translation>Source&#xa0;: enquête clients 2026</translation>
     </message>
     <message>
         <source>Kapitelfolie mit grosser Ziffer</source>
@@ -30950,7 +31376,7 @@ Weniger Aufwand
 Zufriedene Kundschaft
 Planbare Kosten</source>
         <translation>Processus clairs
-Moins d'efforts
+Moins d&apos;efforts
 Clientèle satisfaite
 Coûts prévisibles</translation>
     </message>
@@ -30976,13 +31402,13 @@ Tiefere Kosten
 Bessere Übersicht</source>
         <translation>Processus plus rapides
 Coûts réduits
-Meilleure vue d'ensemble</translation>
+Meilleure vue d&apos;ensemble</translation>
     </message>
     <message>
         <source>Einführung braucht Zeit
 Schulung nötig
 Einmalige Investition</source>
-        <translation>L'introduction prend du temps
+        <translation>L&apos;introduction prend du temps
 Formation nécessaire
 Investissement unique</translation>
     </message>
@@ -31110,11 +31536,11 @@ Investissement unique</translation>
     </message>
     <message>
         <source>Anfrage senden und Beratung vereinbaren</source>
-        <translation>Envoyer une demande et convenir d'un conseil</translation>
+        <translation>Envoyer une demande et convenir d&apos;un conseil</translation>
     </message>
     <message>
         <source>Angebot prüfen und Termin festlegen</source>
-        <translation>Examiner l'offre et fixer un rendez-vous</translation>
+        <translation>Examiner l&apos;offre et fixer un rendez-vous</translation>
     </message>
     <message>
         <source>Umsetzung starten und begleiten</source>
@@ -31184,7 +31610,7 @@ www.exemple.ch</translation>
     </message>
     <message>
         <source>Einladungsbrief mit Programm</source>
-        <translation>Lettre d'invitation avec programme</translation>
+        <translation>Lettre d&apos;invitation avec programme</translation>
     </message>
     <message>
         <source>18:00	Apéro
@@ -31200,7 +31626,7 @@ www.exemple.ch</translation>
     </message>
     <message>
         <source>Beilage: Kopie des Vertrags</source>
-        <translation>Annexe : copie du contrat</translation>
+        <translation>Annexe&#xa0;: copie du contrat</translation>
     </message>
     <message>
         <source>Brief mit Farbleiste links</source>
@@ -31208,7 +31634,7 @@ www.exemple.ch</translation>
     </message>
     <message>
         <source>Bank: Name der Bank · IBAN CH00 0000 0000 0000 0000 0</source>
-        <translation>Banque : nom de la banque · IBAN CH00 0000 0000 0000 0000 0</translation>
+        <translation>Banque&#xa0;: nom de la banque · IBAN CH00 0000 0000 0000 0000 0</translation>
     </message>
     <message>
         <source>Brief mit Randspalte</source>
@@ -31255,7 +31681,7 @@ nom@exemple.ch</translation>
     <message>
         <source>Firmenname
 Ort</source>
-        <translation>Nom de l'entreprise
+        <translation>Nom de l&apos;entreprise
 Lieu</translation>
     </message>
     <message>
@@ -31265,7 +31691,7 @@ Lieu</translation>
     <message>
         <source>Firmenname
 Strasse und Nr. · PLZ Ort</source>
-        <translation>Nom de l'entreprise
+        <translation>Nom de l&apos;entreprise
 Rue et n° · NPA Lieu</translation>
     </message>
     <message>
@@ -31274,7 +31700,7 @@ Rue et n° · NPA Lieu</translation>
     </message>
     <message>
         <source>Hoch: rundes Foto auf der Farbkante</source>
-        <translation>Portrait : photo ronde sur le bord de couleur</translation>
+        <translation>Portrait&#xa0;: photo ronde sur le bord de couleur</translation>
     </message>
     <message>
         <source>Hoch minimal, Name unten</source>
@@ -31286,7 +31712,7 @@ Rue et n° · NPA Lieu</translation>
     </message>
     <message>
         <source>Zwei Spalten: Name links, Kontakt rechts</source>
-        <translation>Deux colonnes : nom à gauche, contact à droite</translation>
+        <translation>Deux colonnes&#xa0;: nom à gauche, contact à droite</translation>
     </message>
     <message>
         <source>Strasse und Nr.
@@ -31368,7 +31794,7 @@ Gril et boissons sur place</translation>
     </message>
     <message>
         <source>Anmeldung bis 5. Juni bei Vorname Name</source>
-        <translation>Inscription jusqu'au 5 juin auprès de Prénom Nom</translation>
+        <translation>Inscription jusqu&apos;au 5 juin auprès de Prénom Nom</translation>
     </message>
     <message>
         <source>Kapitelanfang mit grosser Initiale</source>
@@ -31384,7 +31810,7 @@ Gril et boissons sur place</translation>
     </message>
     <message>
         <source>Hinweisblatt mit Kasten</source>
-        <translation>Feuille d'information avec encadré</translation>
+        <translation>Feuille d&apos;information avec encadré</translation>
     </message>
     <message>
         <source>Bitte beachten</source>
@@ -31394,7 +31820,7 @@ Gril et boissons sur place</translation>
         <source>Frist: 30. Juni
 Unterlagen vollständig einreichen
 Rückfragen an das Sekretariat</source>
-        <translation>Délai : 30 juin
+        <translation>Délai&#xa0;: 30 juin
 Déposer les documents complets
 Questions au secrétariat</translation>
     </message>
@@ -31404,11 +31830,11 @@ Questions au secrétariat</translation>
     </message>
     <message>
         <source>Was kostet es?</source>
-        <translation>Combien ça coûte ?</translation>
+        <translation>Combien ça coûte&#xa0;?</translation>
     </message>
     <message>
         <source>Wann beginnt es?</source>
-        <translation>Quand cela commence-t-il ?</translation>
+        <translation>Quand cela commence-t-il&#xa0;?</translation>
     </message>
     <message>
         <source>Gedicht in schmaler Spalte</source>
@@ -31422,11 +31848,11 @@ sinkt in den Wiesenrand.</source>
         <translation>Le soir vient tout doucement
 et se pose sur la campagne.
 Une lumière en silence
-s'éteint au bord du pré.</translation>
+s&apos;éteint au bord du pré.</translation>
     </message>
     <message>
         <source>Aus dem Heft «Stille Stunden»</source>
-        <translation>Extrait du cahier « Heures calmes »</translation>
+        <translation>Extrait du cahier «&#xa0;Heures calmes&#xa0;»</translation>
     </message>
     <message>
         <source>Inhaltsverzeichnis</source>
@@ -31470,7 +31896,7 @@ Dienstag	Kundentermine
 Mittwoch	Homeoffice
 Donnerstag	Workshop
 Freitag	Abschluss und Ausblick</source>
-        <translation>Lundi	Réunion d'équipe
+        <translation>Lundi	Réunion d&apos;équipe
 Mardi	Rendez-vous clients
 Mercredi	Télétravail
 Jeudi	Atelier
@@ -31548,7 +31974,7 @@ www.exemple.ch</translation>
     </message>
     <message>
         <source>Drei Fotos über einem Farbstreifen</source>
-        <translation>Trois photos au-dessus d'une bande de couleur</translation>
+        <translation>Trois photos au-dessus d&apos;une bande de couleur</translation>
     </message>
     <message>
         <source>Zitat auf Farbe mit kleinem Foto</source>
@@ -35297,7 +35723,7 @@ nom@exemple.fr
     </message>
     <message>
         <source>Umsatz nach Region</source>
-        <translation>Chiffre d'affaires par région</translation>
+        <translation>Chiffre d&apos;affaires par région</translation>
     </message>
     <message>
         <source>Region</source>
@@ -35305,7 +35731,7 @@ nom@exemple.fr
     </message>
     <message>
         <source>Umsatz 2026 (in 1000 CHF)</source>
-        <translation>Chiffre d'affaires 2026 (en 1000 CHF)</translation>
+        <translation>Chiffre d&apos;affaires 2026 (en 1000 CHF)</translation>
     </message>
     <message>
         <source>Ostschweiz</source>
@@ -35365,11 +35791,11 @@ nom@exemple.fr
     </message>
     <message>
         <source>Vereinskasse</source>
-        <translation>Caisse de l'association</translation>
+        <translation>Caisse de l&apos;association</translation>
     </message>
     <message>
         <source>Vereinskasse 2026</source>
-        <translation>Caisse de l'association 2026</translation>
+        <translation>Caisse de l&apos;association 2026</translation>
     </message>
     <message>
         <source>Mitgliederbeiträge</source>
@@ -35397,7 +35823,7 @@ nom@exemple.fr
     </message>
     <message>
         <source>Vereinsreise</source>
-        <translation>Sortie de l'association</translation>
+        <translation>Sortie de l&apos;association</translation>
     </message>
     <message>
         <source>Total Ausgaben</source>
@@ -35409,7 +35835,7 @@ nom@exemple.fr
     </message>
     <message>
         <source>Inventar Werkstatt</source>
-        <translation>Inventaire de l'atelier</translation>
+        <translation>Inventaire de l&apos;atelier</translation>
     </message>
     <message>
         <source>Einzelpreis</source>
@@ -35457,11 +35883,11 @@ nom@exemple.fr
     </message>
     <message>
         <source>Umsatz (CHF)</source>
-        <translation>Chiffre d'affaires (CHF)</translation>
+        <translation>Chiffre d&apos;affaires (CHF)</translation>
     </message>
     <message>
         <source>Betriebsgewinn (CHF)</source>
-        <translation>Bénéfice d'exploitation (CHF)</translation>
+        <translation>Bénéfice d&apos;exploitation (CHF)</translation>
     </message>
     <message>
         <source>Neukunden</source>
@@ -35557,7 +35983,7 @@ nom@exemple.fr
     </message>
     <message>
         <source>Stundenzettel</source>
-        <translation>Feuille d'heures</translation>
+        <translation>Feuille d&apos;heures</translation>
     </message>
     <message>
         <source>Vormittag</source>
@@ -35621,7 +36047,7 @@ nom@exemple.fr
     </message>
     <message>
         <source>Umsatz Soll und Ist</source>
-        <translation>Chiffre d'affaires objectif et réel</translation>
+        <translation>Chiffre d&apos;affaires objectif et réel</translation>
     </message>
     <message>
         <source>Abteilung</source>
@@ -35665,11 +36091,11 @@ nom@exemple.fr
     </message>
     <message>
         <source>Einsatzplan mit Blöcken</source>
-        <translation>Plan d'engagement avec blocs</translation>
+        <translation>Plan d&apos;engagement avec blocs</translation>
     </message>
     <message>
         <source>Einsatzplan</source>
-        <translation>Plan d'engagement</translation>
+        <translation>Plan d&apos;engagement</translation>
     </message>
     <message>
         <source>Lara Moser</source>
@@ -35725,7 +36151,7 @@ nom@exemple.fr
     </message>
     <message>
         <source>Keynote: Digitale Region</source>
-        <translation>Conférence : Région numérique</translation>
+        <translation>Conférence&#xa0;: Région numérique</translation>
     </message>
     <message>
         <source>Dr. Marco Brunner</source>
@@ -35985,11 +36411,11 @@ nom@exemple.fr
     </message>
     <message>
         <source>+8,3 % zum Vorjahr</source>
-        <translation>+8,3 % par rapport à l'an dernier</translation>
+        <translation>+8,3 % par rapport à l&apos;an dernier</translation>
     </message>
     <message>
         <source>+13,3 % zum Vorjahr</source>
-        <translation>+13,3 % par rapport à l'an dernier</translation>
+        <translation>+13,3 % par rapport à l&apos;an dernier</translation>
     </message>
     <message>
         <source>+0,2 Punkte</source>
@@ -35997,7 +36423,7 @@ nom@exemple.fr
     </message>
     <message>
         <source>Auslastung</source>
-        <translation>Taux d'occupation</translation>
+        <translation>Taux d&apos;occupation</translation>
     </message>
     <message>
         <source>Auslastung Kursraum</source>
@@ -37888,6 +38314,10 @@ nom@exemple.fr
         <translation>Polices « %1 »</translation>
     </message>
     <message>
+        <source>CI «%1»</source>
+        <translation>CI «%1»</translation>
+    </message>
+    <message>
         <source>Farbpalette «%1»</source>
         <translation>Palette de couleurs « %1 »</translation>
     </message>
@@ -37896,8 +38326,16 @@ nom@exemple.fr
         <translation>Modifier « %1 »</translation>
     </message>
     <message>
+        <source>Eigene Farben</source>
+        <translation>Couleurs personnalisées</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»</source>
         <translation>Paire de polices « %1 »</translation>
+    </message>
+    <message>
+        <source>Branding «%1»</source>
+        <translation>Branding «%1»</translation>
     </message>
     <message>
         <source>Farbe überall ändern</source>
@@ -37927,16 +38365,43 @@ nom@exemple.fr
         <translation>Changer les autres</translation>
     </message>
     <message>
-        <source>Fliesstext und Angaben</source>
-        <translation>Texte courant et informations</translation>
-    </message>
-    <message>
         <source>Welche Farbe ersetzen?</source>
         <translation>Quelle couleur remplacer ?</translation>
     </message>
     <message>
         <source>Danach die neue Farbe wählen: sie ersetzt diese überall, auf allen Seiten.</source>
         <translation>Choisissez ensuite la nouvelle couleur : elle remplace celle-ci partout, sur toutes les pages.</translation>
+    </message>
+    <message>
+        <source>Untertitel in der Titelschrift</source>
+        <translation>Sous-titre dans la police des titres</translation>
+    </message>
+    <message>
+        <source>Farben und Schriften gelten für das ganze Dokument. Ein Klick genügt.</source>
+        <translation>Les couleurs et les polices s’appliquent à tout le document. Un clic suffit.</translation>
+    </message>
+    <message>
+        <source>Mehr erfahren</source>
+        <translation>En savoir plus</translation>
+    </message>
+    <message>
+        <source>Eine Schrift ist nicht installiert</source>
+        <translation>Une police n’est pas installée</translation>
+    </message>
+    <message>
+        <source>Schrift suchen</source>
+        <translation>Chercher une police</translation>
+    </message>
+    <message numerus="yes">
+        <source>Branding «%1»: %n Objekt(e) geändert.</source>
+        <translation>
+            <numerusform>Branding «%1» : %n objet(s) modifié(s).</numerusform>
+            <numerusform>Branding «%1» : %n objet(s) modifié(s).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Branding «%1» gewählt: neue Elemente kommen in diesen Farben und Schriften.</source>
+        <translation>Branding «%1» choisi : les nouveaux éléments utilisent ces couleurs et ces polices.</translation>
     </message>
     <message>
         <source>Stil des Dokuments</source>
@@ -37955,16 +38420,122 @@ nom@exemple.fr
         <translation>%1 %2 (le CI n’autorise que ses couleurs de marque)</translation>
     </message>
     <message>
-        <source>%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit</source>
-        <translation>%1 %2 : un clic change cette couleur dans tout le document, les tons plus clairs et plus foncés suivent</translation>
+        <source>%1 %2: klicken wählt eine andere Farbe, im ganzen Dokument; hellere und dunklere Töne gehen mit</source>
+        <translation>%1 %2 : cliquez pour choisir une autre couleur dans tout le document ; les teintes plus claires et plus foncées suivent</translation>
     </message>
     <message>
-        <source>Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten</source>
-        <translation>Arrière-plan : aucun pour l’instant ; un clic définit la couleur d’arrière-plan des pages</translation>
+        <source>%1: noch nicht im Dokument; klicken wählt die Farbe, neue Elemente kommen in ihr</source>
+        <translation>%1 : pas encore dans le document ; cliquez pour choisir cette couleur, les nouveaux éléments l’utiliseront</translation>
     </message>
     <message>
-        <source>%1: kommt im Dokument noch nicht vor</source>
-        <translation>%1 : n’apparaît pas encore dans le document</translation>
+        <source>Noch kein Text</source>
+        <translation>Pas encore de texte</translation>
+    </message>
+    <message>
+        <source>Titelschrift</source>
+        <translation>Police des titres</translation>
+    </message>
+    <message>
+        <source>Textschrift</source>
+        <translation>Police du texte</translation>
+    </message>
+    <message>
+        <source>Das CI erlaubt nur seine Schriften</source>
+        <translation>Le CI n’autorise que ses polices</translation>
+    </message>
+    <message>
+        <source>Noch kein Text im Dokument: ein Branding oder eine Schrift beim Text wählen</source>
+        <translation>Pas encore de texte dans le document : choisissez un branding ou une police pour le texte</translation>
+    </message>
+    <message>
+        <source>Titelschrift %1: klicken wählt eine andere, für alle Titel</source>
+        <translation>Police des titres %1 : cliquez pour en choisir une autre, pour tous les titres</translation>
+    </message>
+    <message>
+        <source>Textschrift %1: klicken wählt eine andere, für allen Fliesstext</source>
+        <translation>Police du texte %1 : cliquez pour en choisir une autre, pour tout le texte courant</translation>
+    </message>
+    <message>
+        <source>Brandings</source>
+        <translation>Brandings</translation>
+    </message>
+    <message>
+        <source>Ein Branding ist ein Satz aus Farben und Schriften. Darüberfahren zeigt eine Beispielseite.</source>
+        <translation>Un branding est un ensemble de couleurs et de polices. Survolez-le pour voir une page d’exemple.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben und Schriften.</source>
+        <translation>Le CI «%1» n’autorise que ses couleurs maison et ses polices.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben: Brandings ändern nur die Schriften.</source>
+        <translation>Le CI «%1» n’autorise que ses couleurs maison : les brandings ne modifient que les polices.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Schriften: Brandings ändern nur die Farben.</source>
+        <translation>Le CI «%1» n’autorise que ses polices : les brandings ne modifient que les couleurs.</translation>
+    </message>
+    <message>
+        <source>Die Schriften der Brandings sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>Les polices des brandings ne sont pas installées sur cet ordinateur. TANGENTA les fournit, le programme d’installation les installe.</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Brandings ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>Gris : une police du branding n’est pas installée sur cet ordinateur. TANGENTA la fournit, le programme d’installation l’installe.</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: Titel in %2, Text in %3; aufs ganze Dokument</source>
+        <translation>Branding «%1» : titres en %2, texte en %3 ; appliqué à tout le document</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
+        <translation>Branding «%1» : %2 manque (Outils › Installer des polices)</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt eine Schrift (Extras › Schriften installieren)</source>
+        <translation>Branding «%1» : une police manque (Outils › Installer des polices)</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: eine Schrift ist nicht installiert (Extras › Schriften installieren).</source>
+        <translation>Branding «%1» : une police n’est pas installée (Outils › Installer des polices).</translation>
+    </message>
+    <message>
+        <source>Aus dem CI-Paket</source>
+        <translation>Du pack CI</translation>
+    </message>
+    <message>
+        <source>Alle %1 Brandings «%2» zeigen</source>
+        <translation>Afficher les %1 brandings «%2»</translation>
+    </message>
+    <message>
+        <source>‹ Alle Brandings</source>
+        <translation>‹ Tous les brandings</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Brandings</source>
+        <translation>Retour à l’aperçu des brandings</translation>
+    </message>
+    <message>
+        <source>%1 gewählt: neue Elemente kommen in dieser Farbe.</source>
+        <translation>%1 choisi : les nouveaux éléments utilisent cette couleur.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Titelschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>Police des titres %1 : %n texte(s) modifié(s).</numerusform>
+            <numerusform>Police des titres %1 : %n texte(s) modifié(s).</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Textschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>Police du texte %1 : %n texte(s) modifié(s).</numerusform>
+            <numerusform>Police du texte %1 : %n texte(s) modifié(s).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Schrift %1 gewählt.</source>
+        <translation>Police %1 choisie.</translation>
     </message>
     <message>
         <source>Farbe überall ändern …</source>
@@ -37973,37 +38544,6 @@ nom@exemple.fr
     <message>
         <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
         <translation>Choisir une couleur du document et la remplacer par une nouvelle sur toutes les pages : surfaces, contours, dégradés et texte</translation>
-    </message>
-    <message>
-        <source>Farbpaletten</source>
-        <translation>Palettes de couleurs</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Hausfarben.</source>
-        <translation>Le CI « %1 » n’autorise que ses couleurs de marque.</translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1»: aufs ganze Dokument</source>
-        <translation>Palette de couleurs « %1 » : sur tout le document</translation>
-    </message>
-    <message numerus="yes">
-        <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
-        <translation>
-            <numerusform>Palette de couleurs « %1 » : %n objet recoloré.</numerusform>
-            <numerusform>Palette de couleurs « %1 » : %n objets recolorés.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
-        <translation>Palette de couleurs « %1 » choisie : les nouveaux éléments prennent ces couleurs.</translation>
-    </message>
-    <message>
-        <source>Weniger anzeigen</source>
-        <translation>Afficher moins</translation>
-    </message>
-    <message>
-        <source>Alle %1 Paletten anzeigen ›</source>
-        <translation>Afficher les %1 palettes ›</translation>
     </message>
     <message>
         <source>%1 aus den Fotos: klicken färbt das markierte Objekt</source>
@@ -38029,47 +38569,8 @@ nom@exemple.fr
         </translation>
     </message>
     <message>
-        <source>Schriftpaare</source>
-        <translation>Paires de polices</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Schriften.</source>
-        <translation>Le CI « %1 » n’autorise que ses polices.</translation>
-    </message>
-    <message>
-        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>Les polices des paires de polices ne sont pas installées sur cet ordinateur. TANGENTA les fournit, le programme d’installation les installe.</translation>
-    </message>
-    <message>
-        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>En gris : une police de la paire n’est pas installée sur cet ordinateur. TANGENTA la fournit, le programme d’installation l’installe.</translation>
-    </message>
-    <message>
         <source>Schriften installieren …</source>
         <translation>Installer les polices …</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
-        <translation>Paire de polices « %1 » : titres en %2, texte en %3</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
-        <translation>Paire de polices « %1 » : il manque %2 (Outils › Installer des polices)</translation>
-    </message>
-    <message numerus="yes">
-        <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
-        <translation>
-            <numerusform>Paire de polices « %1 » : %n texte modifié.</numerusform>
-            <numerusform>Paire de polices « %1 » : %n textes modifiés.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
-        <translation>Paire de polices « %1 » choisie : les nouveaux textes prennent ces polices.</translation>
-    </message>
-    <message>
-        <source>Alle %1 Schriftpaare anzeigen ›</source>
-        <translation>Afficher les %1 paires de polices ›</translation>
     </message>
     <message numerus="yes">
         <source>%1: %n Objekt(e) umgefärbt.</source>
@@ -39658,14 +40159,6 @@ vite !</translation>
     <message>
         <source>Befehle und Hilfe suchen (/ oder %1)</source>
         <translation>Rechercher des commandes et de l’aide (/ ou %1)</translation>
-    </message>
-    <message>
-        <source>Herunterladen</source>
-        <translation>Télécharger</translation>
-    </message>
-    <message>
-        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
-        <translation>PDF pour l’imprimerie, PDF à envoyer, image ou SVG</translation>
     </message>
     <message>
         <source>Format der aktuellen Seite: %1</source>
