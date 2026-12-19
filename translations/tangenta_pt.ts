@@ -13560,16 +13560,8 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>Pronto?</translation>
     </message>
     <message>
-        <source>Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
-        <translation>Aqui você salva como PDF para a gráfica ou como imagem para a web e as redes sociais.</translation>
-    </message>
-    <message>
         <source>Hinweise wieder anzeigen</source>
         <translation>Mostrar dicas novamente</translation>
-    </message>
-    <message>
-        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen</source>
-        <translation>Mostrar mais uma vez as três dicas sobre a barra lateral, a barra contextual e “Baixar”</translation>
     </message>
     <message>
         <source>Seite einrichten …</source>
@@ -13590,6 +13582,14 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Seiten verwalten …</source>
         <translation>Gerenciar páginas …</translation>
+    </message>
+    <message>
+        <source>Hintergrund bearbeiten</source>
+        <translation>Editar fundo</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Remover fundo</translation>
     </message>
     <message>
         <source>Diagrammdaten bearbeiten …</source>
@@ -13629,6 +13629,14 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Das volle Kontextmenü wie in «Fortgeschritten»</source>
         <translation>O menu de contexto completo como em “Avançado”</translation>
+    </message>
+    <message>
+        <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
+        <translation>Em Arquivo › Baixar … você salva como PDF para a gráfica ou como imagem para web e redes sociais.</translation>
+    </message>
+    <message>
+        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Datei › Herunterladen …» noch einmal zeigen</source>
+        <translation>Mostrar novamente as três dicas sobre a barra lateral, a barra de contexto e «Arquivo › Baixar …»</translation>
     </message>
     <message>
         <source>In Formen und Texte umwandeln</source>
@@ -23568,8 +23576,140 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Esfumado para as margens</translation>
     </message>
     <message>
+        <source>Von oben</source>
+        <translation>De cima</translation>
+    </message>
+    <message>
+        <source>Diagonal</source>
+        <translation>Diagonal</translation>
+    </message>
+    <message>
+        <source>Von links</source>
+        <translation>Da esquerda</translation>
+    </message>
+    <message>
+        <source>Kreisförmig</source>
+        <translation>Circular</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <source>Verlauf</source>
+        <translation>Gradiente</translation>
+    </message>
+    <message>
+        <source>Farbe des Hintergrunds</source>
+        <translation>Cor do fundo</translation>
+    </message>
+    <message>
+        <source>Farbe 1</source>
+        <translation>Cor 1</translation>
+    </message>
+    <message>
+        <source>Erste Farbe des Verlaufs</source>
+        <translation>Primeira cor do gradiente</translation>
+    </message>
+    <message>
+        <source>Erste Verlaufsfarbe</source>
+        <translation>Primeira cor do gradiente</translation>
+    </message>
+    <message>
+        <source>Farbe 2</source>
+        <translation>Cor 2</translation>
+    </message>
+    <message>
+        <source>Zweite Farbe des Verlaufs</source>
+        <translation>Segunda cor do gradiente</translation>
+    </message>
+    <message>
+        <source>Zweite Verlaufsfarbe</source>
+        <translation>Segunda cor do gradiente</translation>
+    </message>
+    <message>
+        <source>Richtung</source>
+        <translation>Direção</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs</source>
+        <translation>Direção do gradiente</translation>
+    </message>
+    <message>
+        <source>Verlaufsrichtung</source>
+        <translation>Direção do gradiente</translation>
+    </message>
+    <message>
         <source>Muster</source>
         <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>Farbe des Musters</source>
+        <translation>Cor do padrão</translation>
+    </message>
+    <message>
+        <source>Musterfarbe</source>
+        <translation>Cor do padrão</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <translation>Base</translation>
+    </message>
+    <message>
+        <source>Grundfarbe hinter dem Muster</source>
+        <translation>Cor de base atrás do padrão</translation>
+    </message>
+    <message>
+        <source>Grundfarbe</source>
+        <translation>Cor de base</translation>
+    </message>
+    <message>
+        <source>Grösse</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <source>Grösse des Musters</source>
+        <translation>Tamanho do padrão</translation>
+    </message>
+    <message>
+        <source>Mustergrösse</source>
+        <translation>Tamanho do padrão</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs: %1</source>
+        <translation>Direção do gradiente: %1</translation>
+    </message>
+    <message>
+        <source>Ändern …</source>
+        <translation>Alterar …</translation>
+    </message>
+    <message>
+        <source>Einen anderen Hintergrund wählen (Elemente › Hintergründe)</source>
+        <translation>Escolher outro fundo (Elementos › Fundos)</translation>
+    </message>
+    <message>
+        <source>Lösen</source>
+        <translation>Desvincular</translation>
+    </message>
+    <message>
+        <source>Zum gewöhnlichen Objekt machen: lässt sich dann verschieben, skalieren und drehen</source>
+        <translation>Transformar em objeto normal: depois ele pode ser movido, dimensionado e girado</translation>
+    </message>
+    <message>
+        <source>Hintergrund lösen</source>
+        <translation>Desvincular fundo</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen (Entf)</source>
+        <translation>Remover fundo (Del)</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Remover fundo</translation>
     </message>
     <message>
         <source>Anfang:</source>
@@ -25213,6 +25353,18 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen</source>
         <translation>Substituir %1 pela cor escolhida não só aqui, mas em todo o documento</translation>
+    </message>
+    <message>
+        <source>Farbverläufe</source>
+        <translation>Gradientes</translation>
+    </message>
+    <message>
+        <source>Weniger</source>
+        <translation>Menos</translation>
+    </message>
+    <message>
+        <source>Alle anzeigen</source>
+        <translation>Mostrar tudo</translation>
     </message>
     <message>
         <source>%1 (Hausfarbe, %2)</source>
@@ -27334,6 +27486,10 @@ nome@exemplo.com.br</translation>
         <translation>Cores do documento</translation>
     </message>
     <message>
+        <source>%1: klicken wählt eine neue Farbe, die diese im ganzen Dokument ersetzt</source>
+        <translation>%1: clique para escolher uma nova cor que substitui esta em todo o documento</translation>
+    </message>
+    <message>
         <source>Noch keine Farben im Dokument.</source>
         <translation>Ainda não há cores no documento.</translation>
     </message>
@@ -28372,6 +28528,12 @@ Natal</translation>
     <message>
         <source>Zurück zu allen Gruppen</source>
         <translation>Voltar a todos os grupos</translation>
+    </message>
+    <message>
+        <source>%1
+Der aktuelle Hintergrund dieser Seite</source>
+        <translation>%1
+O fundo atual desta página</translation>
     </message>
     <message>
         <source>%1
@@ -30311,6 +30473,270 @@ Um clique define o fundo da página</translation>
     <message>
         <source>Zierleiste</source>
         <translation>Moldura decorativa</translation>
+    </message>
+    <message>
+        <source>Verlauf Sonnenuntergang</source>
+        <translation>Gradiente Pôr do sol</translation>
+    </message>
+    <message>
+        <source>Verlauf Goldene Stunde</source>
+        <translation>Gradiente Hora dourada</translation>
+    </message>
+    <message>
+        <source>Verlauf Kupfer</source>
+        <translation>Gradiente Cobre</translation>
+    </message>
+    <message>
+        <source>Verlauf Rotwein</source>
+        <translation>Gradiente Vinho tinto</translation>
+    </message>
+    <message>
+        <source>Verlauf Brandung</source>
+        <translation>Gradiente Ressaca</translation>
+    </message>
+    <message>
+        <source>Verlauf Karibik</source>
+        <translation>Gradiente Caribe</translation>
+    </message>
+    <message>
+        <source>Verlauf Fjord</source>
+        <translation>Gradiente Fiorde</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Nordsee</source>
+        <translation>Halo Mar do Norte</translation>
+    </message>
+    <message>
+        <source>Verlauf Moos</source>
+        <translation>Gradiente Musgo</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wald</source>
+        <translation>Halo Floresta</translation>
+    </message>
+    <message>
+        <source>Verlauf Farn</source>
+        <translation>Gradiente Samambaia</translation>
+    </message>
+    <message>
+        <source>Verlauf Olive</source>
+        <translation>Gradiente Oliva</translation>
+    </message>
+    <message>
+        <source>Verlauf Zuckerwatte</source>
+        <translation>Gradiente Algodão-doce</translation>
+    </message>
+    <message>
+        <source>Verlauf Vanille</source>
+        <translation>Gradiente Baunilha</translation>
+    </message>
+    <message>
+        <source>Verlauf Bonbon</source>
+        <translation>Gradiente Bala</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wolke</source>
+        <translation>Halo Nuvem</translation>
+    </message>
+    <message>
+        <source>Verlauf Malve</source>
+        <translation>Gradiente Malva</translation>
+    </message>
+    <message>
+        <source>Verlauf Silber</source>
+        <translation>Gradiente Prata</translation>
+    </message>
+    <message>
+        <source>Verlauf Titan</source>
+        <translation>Gradiente Titânio</translation>
+    </message>
+    <message>
+        <source>Verlauf Bronze</source>
+        <translation>Gradiente Bronze</translation>
+    </message>
+    <message>
+        <source>Verlauf Roségold</source>
+        <translation>Gradiente Ouro rosé</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Platin</source>
+        <translation>Halo Platina</translation>
+    </message>
+    <message>
+        <source>Verlauf Mitternacht</source>
+        <translation>Gradiente Meia-noite</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Obsidian</source>
+        <translation>Halo Obsidiana</translation>
+    </message>
+    <message>
+        <source>Verlauf Burgunder</source>
+        <translation>Gradiente Bordô</translation>
+    </message>
+    <message>
+        <source>Verlauf Waldnacht</source>
+        <translation>Gradiente Noite na floresta</translation>
+    </message>
+    <message>
+        <source>Verlauf Königsblau</source>
+        <translation>Gradiente Azul-real</translation>
+    </message>
+    <message>
+        <source>Verlauf Türkis</source>
+        <translation>Gradiente Turquesa</translation>
+    </message>
+    <message>
+        <source>Verlauf Mandarine</source>
+        <translation>Gradiente Tangerina</translation>
+    </message>
+    <message>
+        <source>Verlauf Rubin</source>
+        <translation>Gradiente Rubi</translation>
+    </message>
+    <message>
+        <source>Galerie</source>
+        <translation>Galeria</translation>
+    </message>
+    <message>
+        <source>Salon</source>
+        <translation>Salão</translation>
+    </message>
+    <message>
+        <source>Manuskript</source>
+        <translation>Manuscrito</translation>
+    </message>
+    <message>
+        <source>Hanse</source>
+        <translation>Hanseático</translation>
+    </message>
+    <message>
+        <source>Werkstatt</source>
+        <translation>Oficina</translation>
+    </message>
+    <message>
+        <source>Magazin</source>
+        <translation>Revista</translation>
+    </message>
+    <message>
+        <source>Start-up</source>
+        <translation>Start-up</translation>
+    </message>
+    <message>
+        <source>Geometrie</source>
+        <translation>Geometria</translation>
+    </message>
+    <message>
+        <source>Lexikon</source>
+        <translation>Enciclopédia</translation>
+    </message>
+    <message>
+        <source>Bauhaus</source>
+        <translation>Bauhaus</translation>
+    </message>
+    <message>
+        <source>Kontor</source>
+        <translation>Escritório</translation>
+    </message>
+    <message>
+        <source>Kunst</source>
+        <translation>Arte</translation>
+    </message>
+    <message>
+        <source>Festtag</source>
+        <translation>Dia de festa</translation>
+    </message>
+    <message>
+        <source>Weihnacht</source>
+        <translation>Natal</translation>
+    </message>
+    <message>
+        <source>Kindergarten</source>
+        <translation>Jardim de infância</translation>
+    </message>
+    <message>
+        <source>Schreibmaschine</source>
+        <translation>Máquina de escrever</translation>
+    </message>
+    <message>
+        <source>Kino</source>
+        <translation>Cinema</translation>
+    </message>
+    <message>
+        <source>Disco</source>
+        <translation>Discoteca</translation>
+    </message>
+    <message>
+        <source>Skizzenbuch</source>
+        <translation>Caderno de esboços</translation>
+    </message>
+    <message>
+        <source>Bergwelt</source>
+        <translation>Montanha</translation>
+    </message>
+    <message>
+        <source>Kanzlei</source>
+        <translation>Escritório de advocacia</translation>
+    </message>
+    <message>
+        <source>Industrie</source>
+        <translation>Indústria</translation>
+    </message>
+    <message>
+        <source>Wissenschaft</source>
+        <translation>Ciência</translation>
+    </message>
+    <message>
+        <source>Domizil</source>
+        <translation>Residência</translation>
+    </message>
+    <message>
+        <source>Spielplatz</source>
+        <translation>Parquinho</translation>
+    </message>
+    <message>
+        <source>Redaktion</source>
+        <translation>Redação</translation>
+    </message>
+    <message>
+        <source>Professionell</source>
+        <translation>Profissional</translation>
+    </message>
+    <message>
+        <source>Broschüre</source>
+        <translation>Folheto</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Quente</translation>
+    </message>
+    <message>
+        <source>Kühl</source>
+        <translation>Frio</translation>
+    </message>
+    <message>
+        <source>Frühling</source>
+        <translation>Primavera</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>Inverno</translation>
+    </message>
+    <message>
+        <source>Winterwald</source>
+        <translation>Floresta de inverno</translation>
+    </message>
+    <message>
+        <source>Weihnachtsrot</source>
+        <translation>Vermelho Natal</translation>
+    </message>
+    <message>
+        <source>Hochzeit in Rosa</source>
+        <translation>Casamento em rosa</translation>
+    </message>
+    <message>
+        <source>Gala</source>
+        <translation>Gala</translation>
     </message>
     <message>
         <source>Drei runde Fotos</source>
@@ -37888,6 +38314,10 @@ nome@exemplo.com.br
         <translation>Fontes “%1”</translation>
     </message>
     <message>
+        <source>CI «%1»</source>
+        <translation>CI «%1»</translation>
+    </message>
+    <message>
         <source>Farbpalette «%1»</source>
         <translation>Paleta de cores “%1”</translation>
     </message>
@@ -37896,8 +38326,16 @@ nome@exemplo.com.br
         <translation>Alterar %1</translation>
     </message>
     <message>
+        <source>Eigene Farben</source>
+        <translation>Cores personalizadas</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»</source>
         <translation>Par de fontes “%1”</translation>
+    </message>
+    <message>
+        <source>Branding «%1»</source>
+        <translation>Branding «%1»</translation>
     </message>
     <message>
         <source>Farbe überall ändern</source>
@@ -37927,16 +38365,43 @@ nome@exemplo.com.br
         <translation>Alterar os demais</translation>
     </message>
     <message>
-        <source>Fliesstext und Angaben</source>
-        <translation>Texto corrido e detalhes</translation>
-    </message>
-    <message>
         <source>Welche Farbe ersetzen?</source>
         <translation>Qual cor substituir?</translation>
     </message>
     <message>
         <source>Danach die neue Farbe wählen: sie ersetzt diese überall, auf allen Seiten.</source>
         <translation>Depois, escolha a nova cor: ela substitui esta em todo lugar, em todas as páginas.</translation>
+    </message>
+    <message>
+        <source>Untertitel in der Titelschrift</source>
+        <translation>Subtítulo na fonte de títulos</translation>
+    </message>
+    <message>
+        <source>Farben und Schriften gelten für das ganze Dokument. Ein Klick genügt.</source>
+        <translation>As cores e as fontes valem para todo o documento. Basta um clique.</translation>
+    </message>
+    <message>
+        <source>Mehr erfahren</source>
+        <translation>Saiba mais</translation>
+    </message>
+    <message>
+        <source>Eine Schrift ist nicht installiert</source>
+        <translation>Uma fonte não está instalada</translation>
+    </message>
+    <message>
+        <source>Schrift suchen</source>
+        <translation>Procurar fonte</translation>
+    </message>
+    <message numerus="yes">
+        <source>Branding «%1»: %n Objekt(e) geändert.</source>
+        <translation>
+            <numerusform>Branding «%1»: %n objeto(s) alterado(s).</numerusform>
+            <numerusform>Branding «%1»: %n objeto(s) alterado(s).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Branding «%1» gewählt: neue Elemente kommen in diesen Farben und Schriften.</source>
+        <translation>Branding «%1» escolhido: os novos elementos usarão estas cores e fontes.</translation>
     </message>
     <message>
         <source>Stil des Dokuments</source>
@@ -37955,16 +38420,122 @@ nome@exemplo.com.br
         <translation>%1 %2 (o CI permite apenas suas cores da marca)</translation>
     </message>
     <message>
-        <source>%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit</source>
-        <translation>%1 %2: clique para alterar esta cor em todo o documento; tons mais claros e mais escuros acompanham</translation>
+        <source>%1 %2: klicken wählt eine andere Farbe, im ganzen Dokument; hellere und dunklere Töne gehen mit</source>
+        <translation>%1 %2: clique para escolher outra cor em todo o documento; os tons mais claros e mais escuros acompanham</translation>
     </message>
     <message>
-        <source>Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten</source>
-        <translation>Fundo: ainda nenhum; clique para definir a cor de fundo das páginas</translation>
+        <source>%1: noch nicht im Dokument; klicken wählt die Farbe, neue Elemente kommen in ihr</source>
+        <translation>%1: ainda não está no documento; clique para escolher a cor, os novos elementos a usarão</translation>
     </message>
     <message>
-        <source>%1: kommt im Dokument noch nicht vor</source>
-        <translation>%1: ainda não aparece no documento</translation>
+        <source>Noch kein Text</source>
+        <translation>Ainda sem texto</translation>
+    </message>
+    <message>
+        <source>Titelschrift</source>
+        <translation>Fonte de títulos</translation>
+    </message>
+    <message>
+        <source>Textschrift</source>
+        <translation>Fonte do texto</translation>
+    </message>
+    <message>
+        <source>Das CI erlaubt nur seine Schriften</source>
+        <translation>O CI permite apenas suas próprias fontes</translation>
+    </message>
+    <message>
+        <source>Noch kein Text im Dokument: ein Branding oder eine Schrift beim Text wählen</source>
+        <translation>Ainda não há texto no documento: escolha um branding ou uma fonte para o texto</translation>
+    </message>
+    <message>
+        <source>Titelschrift %1: klicken wählt eine andere, für alle Titel</source>
+        <translation>Fonte de títulos %1: clique para escolher outra, para todos os títulos</translation>
+    </message>
+    <message>
+        <source>Textschrift %1: klicken wählt eine andere, für allen Fliesstext</source>
+        <translation>Fonte do texto %1: clique para escolher outra, para todo o texto corrido</translation>
+    </message>
+    <message>
+        <source>Brandings</source>
+        <translation>Brandings</translation>
+    </message>
+    <message>
+        <source>Ein Branding ist ein Satz aus Farben und Schriften. Darüberfahren zeigt eine Beispielseite.</source>
+        <translation>Um branding é um conjunto de cores e fontes. Passe o mouse sobre ele para ver uma página de exemplo.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben und Schriften.</source>
+        <translation>O CI «%1» permite apenas suas cores corporativas e fontes.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben: Brandings ändern nur die Schriften.</source>
+        <translation>O CI «%1» permite apenas suas cores corporativas: os brandings alteram só as fontes.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Schriften: Brandings ändern nur die Farben.</source>
+        <translation>O CI «%1» permite apenas suas fontes: os brandings alteram só as cores.</translation>
+    </message>
+    <message>
+        <source>Die Schriften der Brandings sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>As fontes dos brandings não estão instaladas neste computador. O TANGENTA as inclui e o instalador as instala.</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Brandings ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>Cinza: uma fonte do branding não está instalada neste computador. O TANGENTA a inclui e o instalador a instala.</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: Titel in %2, Text in %3; aufs ganze Dokument</source>
+        <translation>Branding «%1»: títulos em %2, texto em %3; aplicado a todo o documento</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
+        <translation>Branding «%1»: falta %2 (Ferramentas › Instalar fontes)</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt eine Schrift (Extras › Schriften installieren)</source>
+        <translation>Branding «%1»: falta uma fonte (Ferramentas › Instalar fontes)</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: eine Schrift ist nicht installiert (Extras › Schriften installieren).</source>
+        <translation>Branding «%1»: uma fonte não está instalada (Ferramentas › Instalar fontes).</translation>
+    </message>
+    <message>
+        <source>Aus dem CI-Paket</source>
+        <translation>Do pacote CI</translation>
+    </message>
+    <message>
+        <source>Alle %1 Brandings «%2» zeigen</source>
+        <translation>Mostrar os %1 brandings «%2»</translation>
+    </message>
+    <message>
+        <source>‹ Alle Brandings</source>
+        <translation>‹ Todos os brandings</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Brandings</source>
+        <translation>Voltar à visão geral dos brandings</translation>
+    </message>
+    <message>
+        <source>%1 gewählt: neue Elemente kommen in dieser Farbe.</source>
+        <translation>%1 escolhido: os novos elementos usarão esta cor.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Titelschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>Fonte de títulos %1: %n texto(s) alterado(s).</numerusform>
+            <numerusform>Fonte de títulos %1: %n texto(s) alterado(s).</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Textschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>Fonte do texto %1: %n texto(s) alterado(s).</numerusform>
+            <numerusform>Fonte do texto %1: %n texto(s) alterado(s).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Schrift %1 gewählt.</source>
+        <translation>Fonte %1 escolhida.</translation>
     </message>
     <message>
         <source>Farbe überall ändern …</source>
@@ -37973,37 +38544,6 @@ nome@exemplo.com.br
     <message>
         <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
         <translation>Escolher uma cor do documento e substituí-la por uma nova em todas as páginas: áreas, contornos, gradientes e texto</translation>
-    </message>
-    <message>
-        <source>Farbpaletten</source>
-        <translation>Paletas de cores</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Hausfarben.</source>
-        <translation>O CI “%1” permite apenas suas cores da marca.</translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1»: aufs ganze Dokument</source>
-        <translation>Paleta de cores “%1”: para o documento inteiro</translation>
-    </message>
-    <message numerus="yes">
-        <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
-        <translation>
-            <numerusform>Paleta de cores “%1”: %n objeto recolorido.</numerusform>
-            <numerusform>Paleta de cores “%1”: %n objetos recoloridos.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
-        <translation>Paleta de cores “%1” escolhida: novos elementos virão nessas cores.</translation>
-    </message>
-    <message>
-        <source>Weniger anzeigen</source>
-        <translation>Mostrar menos</translation>
-    </message>
-    <message>
-        <source>Alle %1 Paletten anzeigen ›</source>
-        <translation>Mostrar todas as %1 paletas ›</translation>
     </message>
     <message>
         <source>%1 aus den Fotos: klicken färbt das markierte Objekt</source>
@@ -38029,47 +38569,8 @@ nome@exemplo.com.br
         </translation>
     </message>
     <message>
-        <source>Schriftpaare</source>
-        <translation>Pares de fontes</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Schriften.</source>
-        <translation>O CI “%1” permite apenas suas fontes.</translation>
-    </message>
-    <message>
-        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>As fontes dos pares de fontes não estão instaladas neste computador. O TANGENTA as inclui; o instalador as instala.</translation>
-    </message>
-    <message>
-        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>Em cinza: uma fonte do par não está instalada neste computador. O TANGENTA a inclui; o instalador a instala.</translation>
-    </message>
-    <message>
         <source>Schriften installieren …</source>
         <translation>Instalar fontes …</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
-        <translation>Par de fontes “%1”: títulos em %2, texto em %3</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
-        <translation>Par de fontes “%1”: falta %2 (Ferramentas › Instalar fontes)</translation>
-    </message>
-    <message numerus="yes">
-        <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
-        <translation>
-            <numerusform>Par de fontes “%1”: %n texto alterado.</numerusform>
-            <numerusform>Par de fontes “%1”: %n textos alterados.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
-        <translation>Par de fontes “%1” escolhido: novos textos virão nessas fontes.</translation>
-    </message>
-    <message>
-        <source>Alle %1 Schriftpaare anzeigen ›</source>
-        <translation>Mostrar todos os %1 pares de fontes ›</translation>
     </message>
     <message numerus="yes">
         <source>%1: %n Objekt(e) umgefärbt.</source>
@@ -39658,14 +40159,6 @@ já!</translation>
     <message>
         <source>Befehle und Hilfe suchen (/ oder %1)</source>
         <translation>Pesquisar comandos e ajuda (/ ou %1)</translation>
-    </message>
-    <message>
-        <source>Herunterladen</source>
-        <translation>Baixar</translation>
-    </message>
-    <message>
-        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
-        <translation>PDF para a gráfica, PDF para enviar, imagem ou SVG</translation>
     </message>
     <message>
         <source>Format der aktuellen Seite: %1</source>

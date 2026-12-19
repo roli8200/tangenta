@@ -33,7 +33,7 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>简单</strong></td>
 <td>初学者、学校、协会、快速设计</td>
-<td>包含模板、元素、文本和照片的侧边栏、精简的上下文栏、页面条和 <strong>下载</strong> 按钮；精简的菜单</td>
+<td>包含模板、元素、文本和照片的侧边栏、精简的上下文栏、页面条和 <strong>文件 &gt; 下载…</strong>；精简的菜单</td>
 </tr>
 <tr>
 <td><strong>高级</strong></td>
@@ -387,7 +387,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-topbar">顶部栏</a></td>
 <td>菜单栏下方</td>
-<td>首页、撤销、文档名称和格式、<strong>调整尺寸…</strong>、<strong>下载</strong></td>
+<td>首页、撤销、文档名称和格式、<strong>调整尺寸…</strong>、<strong>搜索</strong></td>
 </tr>
 <tr>
 <td><a href="#simple-context">上下文栏</a></td>
@@ -540,10 +540,6 @@ AskPerspective=0
 <td><strong>搜索</strong></td>
 <td>打开<a href="#simple-command-search">命令搜索</a>：查找任何命令和帮助，也可以按 <code>/</code> 打开</td>
 </tr>
-<tr>
-<td><strong>下载</strong></td>
-<td>印刷用 PDF、发送用 PDF、图片或 SVG，参见<a href="#simple-download">下载</a></td>
-</tr>
 </tbody>
 </table>
 <h2 id="simple-sidebar"><a name="simple-sidebar"></a>侧边栏</h2>
@@ -562,7 +558,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-marke">品牌</a></td>
-<td>CI 包中的品牌色、字体、徽标和段落样式；用于整个文档的<a href="#simple-marke-styles">配色方案和字体搭配</a></td>
+<td>CI 包中的品牌色、字体、徽标和段落样式；用于整个文档的<a href="#simple-marke-styles">品牌方案、颜色和字体</a></td>
 </tr>
 <tr>
 <td><a href="#simple-layouts">版式</a></td>
@@ -1003,13 +999,53 @@ AskPerspective=0
 </ul>
 <p>更多信息请参见<a href="04-objekte.html#charts">图表</a>和<a href="04-objekte.html#dlg-chart">图表数据</a>。</p>
 <h3 id="simple-elemente-backgrounds"><a name="simple-elemente-backgrounds"></a>背景</h3>
-<p>单击即可为当前页面设置背景：<strong>颜色</strong>（首先是文档或 CI 的颜色，然后是 36 种浅、中、深基础色调）、<strong>渐变</strong>（其中包括“主色渐变”和“主色和辅色渐变”，另有 40 多种协调的渐变和光晕）以及 36 种 <strong>图案</strong>，如圆点、条纹、格子、菱形和波浪：一部分以文档主色淡雅呈现，另一部分采用固定的色彩主题，如沙丘、鼠尾草绿、天空蓝、玫瑰粉、夜色或粉笔白。</p>
+<p>单击即可为当前页面设置背景：<strong>颜色</strong>（首先是文档或 CI 的颜色，然后是 66 种浅、中、深基础色调）、<strong>渐变</strong>（其中包括“主色渐变”和“主色和辅色渐变”，另有 70 多种协调的渐变和光晕）以及 36 种 <strong>图案</strong>，如圆点、条纹、格子、菱形和波浪：一部分以文档主色淡雅呈现，另一部分采用固定的色彩主题，如沙丘、鼠尾草绿、天空蓝、玫瑰粉、夜色或粉笔白。</p>
 <ul>
 <li>背景覆盖整个页面，包括出血。</li>
 <li>它位于“背景”图层的最底层并被锁定。这样，在页面上单击时就不会意外移动它。</li>
-<li>新背景会替换原有背景。</li>
+<li>新背景会替换原有背景。在您修改它之前，当前背景的缩略图会保持标记。</li>
 <li><strong>移除背景</strong>（第一项）可再次去掉背景。</li>
 </ul>
+<p><strong>调整背景：</strong> 单击页面上只有背景的位置，背景即被选中：页面周围会出现彩色边框。它仍保持锁定：方向键不会移动它，拖动仍像往常一样拉出选择框。<a href="#simple-context">上下文栏</a>此时显示 <strong>背景</strong> 组：</p>
+<table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>颜色</strong></td>
+<td>纯色背景：背景的颜色；在 <strong>渐变</strong> 下也可选渐变</td>
+</tr>
+<tr>
+<td><strong>颜色 1</strong>、<strong>颜色 2</strong>、<strong>方向</strong></td>
+<td>渐变背景：它的两种颜色和方向（<strong>自上而下</strong>、<strong>对角</strong>、<strong>自左向右</strong>、<strong>径向</strong>）；在 <strong>渐变</strong> 下可换另一种渐变</td>
+</tr>
+<tr>
+<td><strong>图案</strong>、<strong>底色</strong>、<strong>大小</strong></td>
+<td>图案背景：图案的颜色、其后的底色和单元的大小</td>
+</tr>
+<tr>
+<td><strong>透明度</strong></td>
+<td>与其他对象相同，0 % = 不透明</td>
+</tr>
+<tr>
+<td><strong>更改…</strong></td>
+<td>打开 <strong>元素 › 背景</strong>；单击某个缩略图即可替换，背景仍保持选中</td>
+</tr>
+<tr>
+<td><strong>分离</strong></td>
+<td>将它变为同一位置的普通对象，位于页面最底层。之后可以移动、缩放和旋转</td>
+</tr>
+<tr>
+<td><strong>移除</strong></td>
+<td>去掉背景（也可按 <code>Del</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>每次更改都是一个撤销步骤。按 <code>Esc</code> 或单击其他对象即可取消选择。空白处的<a href="#simple-contextmenu">右键菜单</a>也提供 <strong>编辑背景</strong> 和 <strong>移除背景</strong>。通过<a href="#simple-marke-styles">品牌</a>重新着色仍然可用。</p>
 <h3 id="simple-elemente-mockups"><a name="simple-elemente-mockups"></a>样机</h3>
 <p><strong>样机</strong> 在照片上展示您的设计：双手拿着的传单、夹在指间的名片、挂在墙上相框里的海报、笔记本电脑上的网站、杯子上的标签。这样，在交付印刷之前，您和您的客户就能看到成品印刷后的效果。</p>
 <p>照片按分组排列：</p>
@@ -1211,7 +1247,7 @@ AskPerspective=0
 <li><strong>单击</strong> 会将设计插入到页面中央，宽度最多为页面宽度的五分之三。<strong>拖动</strong> 会将它放到您松开的位置。两者都是一个撤销步骤。</li>
 <li><strong>更改文本：</strong> 双击群组中的某个文本，然后输入您自己的内容。</li>
 <li><strong>颜色：</strong> 设计采用文档的颜色（CI 包或<a href="#simple-marke-styles">配色方案</a>）；之后可在上下文栏中用 <strong>更改颜色</strong> 更改。</li>
-<li><strong>字体：</strong> 默认情况下，每种设计都使用随 TANGENTA 提供的免费字体。如果文档有 CI 包或<a href="#simple-marke-fonts">字体搭配</a>，上方会显示开关 <strong>使用 CI 的字体</strong> 或 <strong>使用文档的字体</strong>：打开后，标题采用标题字体，其余文本采用正文字体。如果 CI 不允许使用其他字体，该开关始终打开。</li>
+<li><strong>字体：</strong> 默认情况下，每种设计都使用随 TANGENTA 提供的免费字体。如果文档有 CI 包或<a href="#simple-marke-brandings">品牌方案</a>，上方会显示开关 <strong>使用 CI 的字体</strong> 或 <strong>使用文档的字体</strong>：打开后，标题采用标题字体，其余文本采用正文字体。如果 CI 不允许使用其他字体，该开关始终打开。</li>
 </ul>
 <p>如果您的计算机上缺少某种预定的字体，TANGENTA 会使用已安装的类似字体。在 <strong>工具 &gt; 安装字体</strong> 下可以补装随附的字体。</p>
 <h2 id="simple-fotos"><a name="simple-fotos"></a>照片</h2>
@@ -1262,7 +1298,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>如果文档没有链接任何 CI 包，选项卡会说明这一点，并提供 <strong>链接 CI 包…</strong>（参见<a href="17-ci-projekte.html#dlg-ci-link">将文档链接到 CI</a>）。下方列出可单击的 <strong>文档颜色</strong>。</p>
+<p>如果文档没有链接任何 CI 包，选项卡会说明这一点，并提供 <strong>链接 CI 包…</strong>（参见<a href="17-ci-projekte.html#dlg-ci-link">将文档链接到 CI</a>）。下方列出 <strong>文档颜色</strong>：单击某种颜色会打开颜色选择，所选颜色会在整个文档的所有页面中替换它，只需一个撤销步骤（与<a href="#simple-color-replace">在各处更改颜色</a>相同）。</p>
 <h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>文档风格</h3>
 <p>在 <strong>文档风格</strong> 下，您可以一次性更改整个文档的颜色和字体：所有页面，单击一次，一个撤销步骤。这样，即使没有 CI 包，也能在几秒钟内将模板改成您的协会或公司的颜色。</p>
 <h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>颜色角色</h4>
@@ -1303,15 +1339,17 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>单击某个色块会打开颜色选择；新颜色会在整个文档中替换该角色。同一颜色的较浅和较深色调会随之更改：主色的淡色调会变成新颜色的淡色调。虚线色块表示文档中还没有该角色；对于背景，单击会设置页面的背景色。</p>
-<h4 id="simple-marke-palettes"><a name="simple-marke-palettes"></a>配色方案</h4>
-<p>近 100 个配色方案，每个由五种颜色组成，每个角色一种；每个方案中的文字都与底色形成鲜明对比。单击即可为文档重新着色：填充区域、渐变、图案、轮廓、文本、块阴影、表格和图表，以及段落样式、<a href="05-fuellung-kontur.html">文档调色板</a>和页面的背景色。如果文档还没有背景，而配色方案的背景色不是白色，页面会以它作为背景色，这样深色配色方案的浅色文字仍然清晰可读。反之，如果背景是深色或浓烈的颜色（例如白字红底的海报），而配色方案是浅色的，深浅关系保持不变：背景采用配色方案的主色（或其深色的文字颜色），文字采用其浅色的背景色。<strong>显示全部 … 个配色方案 ›</strong> 显示所有配色方案。所选的配色方案带有边框。</p>
-<p>之后，该配色方案作为文档风格随文档一起保存：新的形状、贴纸、版式、文本和字体组合都会采用其颜色。</p>
-<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>字体搭配</h4>
-<p>约 20 种由标题字体和正文字体组成的搭配，例如 <strong>经典</strong>、<strong>现代</strong>、<strong>海报</strong>、<strong>优雅</strong> 或 <strong>手写</strong>。单击会将所有标题设为标题字体，将其余文本设为正文字体。比正文明显大（至少大四分之一）的文本、使用标题样式的段落以及来自文本选项卡的“标题”和“副标题”文本都视为标题。段落样式也会随之更改。之后，新文本会采用该字体搭配。显示为灰色的搭配需要一种您的计算机上缺少的字体；其工具提示会说明是哪种字体。</p>
+<p>单击某个色块会打开颜色选择（含 <strong>更多颜色…</strong>）；新颜色会在整个文档中替换该角色。同一颜色的较浅和较深色调会随之更改：主色的淡色调会变成新颜色的淡色调。虚线色块表示文档中还没有该角色；此时单击同样会打开颜色选择：对于背景，会设置页面的背景色；对于其他角色，之后新添加的元素、版式和文本会采用这种颜色。</p>
+<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>文档字体</h4>
+<p>颜色角色下方是 <strong>标题字体</strong>（文档中最大的字体）和 <strong>正文字体</strong>（字符最多的字体），各自用自己的字体显示。单击会打开带搜索框的列表；所选字体适用于所有标题或其余全部文本，段落样式随之更改，只需一个撤销步骤。明显大于正文的文本（至少大四分之一）、使用标题样式的段落，以及“文本”选项卡中的“标题”和“副标题”文本都视为标题。</p>
+<h4 id="simple-marke-brandings"><a name="simple-marke-brandings"></a>品牌方案</h4>
+<p><strong>品牌方案</strong> 是一套颜色和字体：一个由五种颜色组成的配色方案（每个角色一种），加上由标题字体和正文字体组成的字体搭配。共有约 100 个品牌方案，按类别排列：<strong>专业</strong>、<strong>现代</strong>、<strong>优雅</strong>、<strong>宣传册</strong>、<strong>暖色</strong>、<strong>冷色</strong>、<strong>自然</strong>、<strong>俏皮</strong>、<strong>春季</strong>、<strong>夏季</strong>、<strong>秋季</strong>、<strong>冬季</strong>、<strong>复古</strong> 和 <strong>节庆</strong>。每个类别显示一行三个示例；<strong>显示全部 ›</strong> 显示整个类别，<strong>‹ 全部品牌方案</strong> 返回。缩略图显示一张采用该品牌方案颜色的小页面，标题使用标题字体。</p>
+<p>将鼠标在某个品牌方案上稍停片刻，页面条旁会出现一张大的示例页：标题和副标题使用标题字体，一个段落使用正文字体，色块采用主色、副色和强调色，背景色作为页面，照片框作为占位符。这样无需更改任何内容，就能准确看到颜色和字体。鼠标离开缩略图后，预览随即消失。</p>
+<p>单击会将品牌方案应用到整个文档，只需一个撤销步骤。颜色会为文档重新着色：填充、渐变、图案、轮廓、文本、块阴影、表格和图表，以及段落样式、<a href="05-fuellung-kontur.html">文档调色板</a>和页面的背景色。如果文档还没有背景，而配色方案的底色不是白色，页面会以它作为背景色，这样，例如深色方案中的浅色文字仍然清晰可读。相反，如果底色是深色或鲜艳的颜色（例如带白色文字的红色海报），而配色方案是浅色的，则深浅保持不变：底色采用配色方案的主色（或其深色文字色），文字采用其浅色底色。字体方面：所有标题使用标题字体，其余文本使用正文字体。</p>
+<p>所选品牌方案此后即为文档的样式，并随文档一起保存：新的形状、贴纸、版式、文本和字体组合都会采用它的颜色和字体。所选的品牌方案带有边框。灰色显示的缩略图需要一种您的电脑上缺少的字体；其提示和上方的说明会引导您前往 <strong>安装字体 …</strong>。</p>
 <h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>保留不变的内容</h4>
 <p>锁定的对象和图层保留其颜色和字体（“背景”图层上锁定的背景会一起着色），照片和样机也是如此。与 CI 品牌色关联的颜色仍与 CI 保持关联。</p>
-<p>有 CI 包时，最前面是作为配色方案的 <strong>品牌色</strong> 和作为搭配的 CI <strong>字体</strong>。如果 CI 不允许使用其他颜色或字体，则只有这些可用。</p>
+<p>有 CI 包时，最前面是作为品牌方案的 <strong>CI</strong>（CI 的品牌色和字体）。如果 CI 不允许使用其他颜色和字体，则只有这一个；如果只允许其中一项，品牌方案只会更改允许的部分。</p>
 <h3 id="simple-photo-colors"><a name="simple-photo-colors"></a>照片配色</h3>
 <p>如果文档中有照片，<strong>照片配色</strong> 部分会显示它们的主要颜色（当前页面的照片在前）。单击某种颜色会为所选对象着色。<strong>作为配色方案应用</strong> 会由此生成一个配色方案：最浓烈的颜色成为主色和辅助色，最浅的颜色（经提亮）成为背景，最深的颜色成为文字颜色。上下文栏的颜色选择中，<strong>照片颜色</strong> 下也有相同的照片颜色。要采用单张照片的颜色，请用鼠标右键单击该照片：<strong>采用照片颜色</strong>。</p>
 <h3 id="simple-color-replace"><a name="simple-color-replace"></a>全局更改颜色</h3>
@@ -1501,12 +1539,16 @@ AskPerspective=0
 <td>表格</td>
 <td><strong>样式</strong>、<strong>颜色</strong>、<strong>线条</strong>、<strong>透明度</strong>，参见<a href="#simple-elemente-tables">表格</a></td>
 </tr>
+<tr>
+<td>页面背景</td>
+<td><strong>颜色</strong>，或 <strong>颜色 1</strong>、<strong>颜色 2</strong> 和 <strong>方向</strong>，或 <strong>图案</strong>、<strong>底色</strong> 和 <strong>大小</strong>，另有 <strong>透明度</strong>、<strong>更改…</strong>、<strong>分离</strong> 和 <strong>移除</strong>，参见<a href="#simple-elemente-backgrounds">背景</a></td>
+</tr>
 </tbody>
 </table>
-<p>每种选择都另外提供：<strong>位置</strong>（前移和后移、与页面对齐，参见<a href="#simple-position">位置</a>）、<strong>格式刷</strong>（参见<a href="#simple-format-painter">格式刷</a>）、<strong>再制</strong>（<code>Ctrl+D</code>）、<strong>删除</strong>（<code>Del</code>）、<strong>锁定</strong> 或 <strong>解锁</strong> 以及 <strong>更多…</strong>。</p>
+<p>每种选择（背景除外）都另外提供：<strong>位置</strong>（前移和后移、与页面对齐，参见<a href="#simple-position">位置</a>）、<strong>格式刷</strong>（参见<a href="#simple-format-painter">格式刷</a>）、<strong>再制</strong>（<code>Ctrl+D</code>）、<strong>删除</strong>（<code>Del</code>）、<strong>锁定</strong> 或 <strong>解锁</strong> 以及 <strong>更多…</strong>。</p>
 <p>窗口较窄时，按钮只显示图标（名称显示在工具提示中），字体字段也会变窄。</p>
 <p><strong>更多…</strong> 打开与“高级”中相同的完整对话框，根据所选内容例如 <strong>字符和段落…</strong>、<strong>样式…</strong>、<strong>填充…</strong>、<strong>渐变填充…</strong>、<strong>轮廓笔…</strong>、<strong>角…</strong>、<strong>变换…</strong> 和 <strong>对象属性…</strong>。如果没有选中任何内容，它提供 <strong>页面设置…</strong>、<strong>背景…</strong> 和 <strong>管理页面…</strong>；对于图像，则提供 <strong>位图</strong> 菜单中的所有命令。</p>
-<p><strong>选择颜色：</strong> 颜色按钮会打开一个选择框，其中包括 CI 的 <strong>品牌色</strong>、<strong>文档颜色</strong>、<strong>照片颜色</strong>（文档中照片的主要颜色，参见<a href="#simple-photo-colors">照片配色</a>）和 <strong>基本颜色</strong>（40 种颜色：灰色调，然后每列一种色相，分为浅、鲜艳、深和暗四级）；<strong>无</strong> 移除颜色，<strong>更多颜色…</strong> 打开完整的颜色对话框。品牌色与 CI 保持关联。如果原来的颜色也出现在文档中的其他位置，底部会显示开关 <strong>全部更改</strong>：打开后，所选颜色会在所有页面上替换原来的颜色，参见<a href="#simple-color-replace">全局更改颜色</a>。</p>
+<p><strong>选择颜色：</strong> 颜色按钮会打开一个选择框，其中包括 CI 的 <strong>品牌色</strong>、<strong>文档颜色</strong>、<strong>照片颜色</strong>（文档中照片的主要颜色，参见<a href="#simple-photo-colors">照片配色</a>）和 <strong>基本颜色</strong>（40 种颜色：灰色调，然后每列一种色相，分为浅、鲜艳、深和暗四级）；<strong>无</strong> 移除颜色，<strong>更多颜色…</strong> 打开完整的颜色对话框。品牌色与 CI 保持关联。对于 <strong>填充</strong>（轮廓和文本除外），随后是与<a href="#simple-elemente-backgrounds">背景</a>中相同的 <strong>渐变</strong>，前两个取自文档的颜色；<strong>显示全部</strong> 会显示全部渐变。单击会用该渐变填充所选对象，渐变方向取决于对象。当前渐变带有标记。如果原来的颜色也出现在文档中的其他位置，底部会显示开关 <strong>全部更改</strong>：打开后，所选颜色会在所有页面上替换原来的颜色，参见<a href="#simple-color-replace">全局更改颜色</a>。</p>
 <p><strong>出血：</strong> 背景和图像可以超出页面边缘的距离。印刷厂通常要求 3 mm。该值也适用于 <strong>印刷用 PDF</strong>。</p>
 <h3 id="simple-context-text"><a name="simple-context-text"></a>设置文本格式</h3>
 <p>正在编辑文本时，按钮作用于所选内容或光标所在的段落；如果文本对象只是被选中，则作用于整个文本。</p>
@@ -1794,7 +1836,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>右键单击空白处会提供 <strong>粘贴</strong>、<strong>全选</strong> 和 <strong>全部命令…</strong>。</p>
+<p>右键单击空白处会提供 <strong>粘贴</strong>、<strong>全选</strong> 和 <strong>全部命令…</strong>；如果页面有<a href="#simple-elemente-backgrounds">背景</a>，还会提供 <strong>编辑背景</strong>（选中背景，上下文栏显示其按钮）和 <strong>移除背景</strong>。</p>
 <h2 id="simple-image"><a name="simple-image"></a>编辑图像</h2>
 <p>选中图像后，上下文栏会显示图像工具。它们以简化的形式提供“高级”中的图像功能：单击一下，或从几个带预览的建议中选择，最多再调整一个 <strong>强度</strong> 滑块，然后单击 <strong>应用</strong>。<strong>更多…</strong> 都会打开包含所有设置的完整对话框。每次 <strong>应用</strong> 都是一个撤销步骤。</p>
 <table>
@@ -2001,6 +2043,8 @@ AskPerspective=0
 <li><strong>视图 › 页面在右侧</strong>：重新在右侧竖向排列。</li>
 </ul>
 <p>页面条的右键菜单中也有这两条命令。TANGENTA 会记住您的选择，下次启动时沿用。如果通过 <strong>更多…</strong> 打开 <strong>对象属性</strong> 之类的泊坞窗，它会位于页面条左侧；页面条保持原有宽度。</p>
+<h3 id="simple-pages-size"><a name="simple-pages-size"></a>页面条的大小</h3>
+<p>拖动页面条朝向页面的边缘，可使其变宽或变窄（在底部时则变高或变矮）：缩略图随之放大或缩小，并保持清晰。页面条很窄时，页码显示在缩略图中。TANGENTA 会分别记住右侧和底部的大小。</p>
 <p>窗口较小时，页面条会变得更紧凑：缩略图变小，并自带页码。在右侧时，窗口较窄（宽度小于 1400 像素）就会如此；在底部时，窗口较矮（高度小于 900 像素）就会如此。这样页面可以获得更多空间。</p>
 <h2 id="simple-resize"><a name="simple-resize"></a>调整尺寸</h2>
 <p>顶部栏中或 <strong>文件</strong> 菜单中的 <strong>调整尺寸…</strong> 会将您的文档改为其他格式的同一设计，例如将 A4 海报改为 Instagram 帖子。</p>
@@ -2038,7 +2082,7 @@ AskPerspective=0
 <p><strong>提示：</strong> TANGENTA 以 96 dpi 将像素格式换算为 mm。下载为图片时，图片正好具有这些像素。</p>
 </blockquote>
 <h2 id="simple-download"><a name="simple-download"></a>下载</h2>
-<p>顶部栏中的 <strong>下载</strong>（或 <strong>文件 &gt; 下载…</strong>）不询问文件格式，而是询问用途：</p>
+<p><strong>文件 &gt; 下载…</strong> 不询问文件格式，而是询问用途：</p>
 <table>
 <thead>
 <tr>
@@ -2070,7 +2114,7 @@ AskPerspective=0
 </tbody>
 </table>
 <ol>
-<li>单击 <strong>下载</strong> 并选择用途。</li>
+<li>选择 <strong>文件 &gt; 下载…</strong>，然后选择用途。</li>
 <li>在 <strong>页面：</strong> 下选择 <strong>全部</strong> 或 <strong>仅</strong>，并输入页面，例如 <code>1-3, 5</code>。</li>
 <li>单击 <strong>下载</strong>，然后选择文件夹和文件名。对于印刷厂，TANGENTA 建议的文件名为“名称 – 印刷版.pdf”。</li>
 </ol>
@@ -2088,7 +2132,7 @@ AskPerspective=0
 <li><strong>修复</strong> 在可能的情况下一键更正问题；之后 TANGENTA 会重新检查。每次 <strong>修复</strong> 都是一个撤销步骤。</li>
 <li><strong>仍然下载</strong> 按原样写出 PDF；<strong>取消</strong> 不写出任何内容。</li>
 </ul>
-<p>不下载也可以打开该列表：在 <strong>下载</strong> 下拉面板中 <strong>印刷用 PDF</strong> 下方选择 <strong>打印前检查…</strong>，或选择 <strong>文件 &gt; 打印前检查…</strong>。在那里，<strong>下载印刷用 PDF…</strong> 随后会直接下载，不再进行检查。</p>
+<p>不下载也可以打开该列表：在 <strong>文件 &gt; 下载…</strong> 的下拉面板中 <strong>印刷用 PDF</strong> 下方选择 <strong>打印前检查…</strong>，或选择 <strong>文件 &gt; 打印前检查…</strong>。在那里，<strong>下载印刷用 PDF…</strong> 随后会直接下载，不再进行检查。</p>
 <table>
 <thead>
 <tr>
@@ -2197,7 +2241,7 @@ AskPerspective=0
 <ol>
 <li><strong>可插入的一切</strong> 指向侧边栏。</li>
 <li><strong>修改</strong> 指向上下文栏。</li>
-<li><strong>完成了？</strong> 指向 <strong>下载</strong>。</li>
+<li><strong>完成了？</strong> 指向菜单栏，并提到 <strong>文件 &gt; 下载…</strong>。</li>
 </ol>
 <p><strong>下一步</strong> 转到下一条提示，<strong>完成</strong> 关闭最后一条，<strong>跳过</strong> 关闭全部提示。只有在打开了文档时才会出现这些提示，绝不会显示在首页上方，也不会与界面模式的询问同时出现。它们不会锁定任何内容：您可以在旁边继续工作。</p>
 <p>TANGENTA 只显示一次这些提示。<strong>帮助 &gt; 再次显示提示</strong>（仅在“简单”中）会再次显示它们。</p>

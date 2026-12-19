@@ -22,21 +22,16 @@ SimpleTopBar::SimpleTopBar(Editor& editor, QAction* undo, QAction* redo, QWidget
     setFloatable(false);
     setContextMenuPolicy(Qt::PreventContextMenu);
     setIconSize(QSize(20, 20));
-    // Grosse Klickflächen; der Akzentknopf in der Markenfarbe (Farben aus dem Schema)
+    // Grosse Klickflächen (Farben aus dem Schema)
     static const QString kSheet = QStringLiteral(R"(
         QToolBar#simpleTopBar { padding: 3px 8px; spacing: 4px; }
         QToolBar#simpleTopBar QToolButton { padding: 4px 8px; min-height: 26px; }
         QToolBar#simpleTopBar QLabel#simpleDocName { color: @text; font-weight: 600; padding-left: 4px; }
         QToolBar#simpleTopBar QLabel#simpleDocFormat { color: @mutedText; padding: 0px 6px; }
-        QToolBar#simpleTopBar QToolButton#simpleDownload { background: @accent; color: #ffffff; border: 1px solid @accent;
-            border-radius: 5px; padding: 4px 14px; font-weight: 600; }
-        QToolBar#simpleTopBar QToolButton#simpleDownload:hover { background: @blue; border-color: @blue; }
-        QToolBar#simpleTopBar QToolButton#simpleDownload:pressed { background: @{#2559a8|#2559a8}; }
-        QToolBar#simpleTopBar QToolButton#simpleDownload:disabled { background: @barSeparator; border-color: @barSeparator; color: @disabledText; }
     )");
     theme::bind(this, [this] { setStyleSheet(theme::css(kSheet)); });
 
-    // Alles in einer Zeile (ein Widget): bei schmalem Fenster werden Name und Format gekürzt, «Herunterladen» bleibt
+    // Alles in einer Zeile (ein Widget): bei schmalem Fenster werden Name und Format gekürzt, «Suchen» bleibt
     // sichtbar (eine Leiste schöbe die hinteren Knöpfe sonst in ihr Erweiterungsmenü)
     auto* row = new QWidget(this);
     row->setObjectName(QStringLiteral("simpleTopRow"));
@@ -103,10 +98,6 @@ SimpleTopBar::SimpleTopBar(Editor& editor, QAction* undo, QAction* redo, QWidget
                           tr("Befehle und Hilfe suchen (/ oder %1)").arg(QKeySequence(Qt::CTRL | Qt::Key_F).toString(QKeySequence::NativeText)),
                           QStringLiteral("simpleSearch"));
     connect(m_search, &QToolButton::clicked, this, &SimpleTopBar::searchRequested);
-    m_download = textButton(QStringLiteral("download"), tr("Herunterladen"),
-                            tr("PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG"), QStringLiteral("simpleDownload"));
-    m_download->setAutoRaise(false);
-    connect(m_download, &QToolButton::clicked, this, &SimpleTopBar::downloadRequested);
     row->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     addWidget(row);
 
@@ -140,7 +131,6 @@ void SimpleTopBar::setStartPageShown(bool shown)
     m_start->setChecked(shown);
     // Auf der Startseite gibt es nichts herunterzuladen oder umzuformatieren
     m_resize->setEnabled(!shown);
-    m_download->setEnabled(!shown);
 }
 
 } // namespace vek

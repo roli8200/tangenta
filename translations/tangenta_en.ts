@@ -12843,16 +12843,8 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Done?</translation>
     </message>
     <message>
-        <source>Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
-        <translation>Save here as a PDF for the print shop or as an image for the web and social media.</translation>
-    </message>
-    <message>
         <source>Hinweise wieder anzeigen</source>
         <translation>Show Hints Again</translation>
-    </message>
-    <message>
-        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen</source>
-        <translation>Show the three hints about the sidebar, the context bar and “Download” once more</translation>
     </message>
     <message>
         <source>Seite einrichten …</source>
@@ -12877,6 +12869,14 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Seiten verwalten …</source>
         <translation>Manage Pages …</translation>
+    </message>
+    <message>
+        <source>Hintergrund bearbeiten</source>
+        <translation>Edit background</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Remove background</translation>
     </message>
     <message>
         <source>Diagrammdaten bearbeiten …</source>
@@ -12916,6 +12916,14 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Das volle Kontextmenü wie in «Fortgeschritten»</source>
         <translation>The full context menu as in “Advanced”</translation>
+    </message>
+    <message>
+        <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
+        <translation>Under File › Download … you can save as a PDF for the print shop or as an image for web and social media.</translation>
+    </message>
+    <message>
+        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Datei › Herunterladen …» noch einmal zeigen</source>
+        <translation>Show the three hints on the sidebar, context bar and «File › Download …» again</translation>
     </message>
     <message>
         <source>In Formen und Texte umwandeln</source>
@@ -23568,8 +23576,140 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Fade to edges</translation>
     </message>
     <message>
+        <source>Von oben</source>
+        <translation>From top</translation>
+    </message>
+    <message>
+        <source>Diagonal</source>
+        <translation>Diagonal</translation>
+    </message>
+    <message>
+        <source>Von links</source>
+        <translation>From left</translation>
+    </message>
+    <message>
+        <source>Kreisförmig</source>
+        <translation>Circular</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>Custom</translation>
+    </message>
+    <message>
+        <source>Verlauf</source>
+        <translation>Gradient</translation>
+    </message>
+    <message>
+        <source>Farbe des Hintergrunds</source>
+        <translation>Background color</translation>
+    </message>
+    <message>
+        <source>Farbe 1</source>
+        <translation>Color 1</translation>
+    </message>
+    <message>
+        <source>Erste Farbe des Verlaufs</source>
+        <translation>First color of the gradient</translation>
+    </message>
+    <message>
+        <source>Erste Verlaufsfarbe</source>
+        <translation>First gradient color</translation>
+    </message>
+    <message>
+        <source>Farbe 2</source>
+        <translation>Color 2</translation>
+    </message>
+    <message>
+        <source>Zweite Farbe des Verlaufs</source>
+        <translation>Second color of the gradient</translation>
+    </message>
+    <message>
+        <source>Zweite Verlaufsfarbe</source>
+        <translation>Second gradient color</translation>
+    </message>
+    <message>
+        <source>Richtung</source>
+        <translation>Direction</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs</source>
+        <translation>Direction of the gradient</translation>
+    </message>
+    <message>
+        <source>Verlaufsrichtung</source>
+        <translation>Gradient direction</translation>
+    </message>
+    <message>
         <source>Muster</source>
         <translation>Pattern</translation>
+    </message>
+    <message>
+        <source>Farbe des Musters</source>
+        <translation>Pattern color</translation>
+    </message>
+    <message>
+        <source>Musterfarbe</source>
+        <translation>Pattern color</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <translation>Base</translation>
+    </message>
+    <message>
+        <source>Grundfarbe hinter dem Muster</source>
+        <translation>Base color behind the pattern</translation>
+    </message>
+    <message>
+        <source>Grundfarbe</source>
+        <translation>Base color</translation>
+    </message>
+    <message>
+        <source>Grösse</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <source>Grösse des Musters</source>
+        <translation>Size of the pattern</translation>
+    </message>
+    <message>
+        <source>Mustergrösse</source>
+        <translation>Pattern size</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs: %1</source>
+        <translation>Gradient direction: %1</translation>
+    </message>
+    <message>
+        <source>Ändern …</source>
+        <translation>Change …</translation>
+    </message>
+    <message>
+        <source>Einen anderen Hintergrund wählen (Elemente › Hintergründe)</source>
+        <translation>Choose a different background (Elements › Backgrounds)</translation>
+    </message>
+    <message>
+        <source>Lösen</source>
+        <translation>Detach</translation>
+    </message>
+    <message>
+        <source>Zum gewöhnlichen Objekt machen: lässt sich dann verschieben, skalieren und drehen</source>
+        <translation>Turn into an ordinary object: it can then be moved, scaled and rotated</translation>
+    </message>
+    <message>
+        <source>Hintergrund lösen</source>
+        <translation>Detach background</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen (Entf)</source>
+        <translation>Remove background (Del)</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>Remove background</translation>
     </message>
     <message>
         <source>Anfang:</source>
@@ -25213,6 +25353,18 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen</source>
         <translation>Replace %1 with the selected color not just here but everywhere in the document</translation>
+    </message>
+    <message>
+        <source>Farbverläufe</source>
+        <translation>Gradients</translation>
+    </message>
+    <message>
+        <source>Weniger</source>
+        <translation>Less</translation>
+    </message>
+    <message>
+        <source>Alle anzeigen</source>
+        <translation>Show all</translation>
     </message>
     <message>
         <source>%1 (Hausfarbe, %2)</source>
@@ -27334,6 +27486,10 @@ name@example.com</translation>
         <translation>Document colors</translation>
     </message>
     <message>
+        <source>%1: klicken wählt eine neue Farbe, die diese im ganzen Dokument ersetzt</source>
+        <translation>%1: click to choose a new color that replaces this one throughout the document</translation>
+    </message>
+    <message>
         <source>Noch keine Farben im Dokument.</source>
         <translation>No colors in the document yet.</translation>
     </message>
@@ -28372,6 +28528,12 @@ Christmas</translation>
     <message>
         <source>Zurück zu allen Gruppen</source>
         <translation>Back to all groups</translation>
+    </message>
+    <message>
+        <source>%1
+Der aktuelle Hintergrund dieser Seite</source>
+        <translation>%1
+The current background of this page</translation>
     </message>
     <message>
         <source>%1
@@ -30313,6 +30475,270 @@ Click to set the page background</translation>
         <translation>Trim strip</translation>
     </message>
     <message>
+        <source>Verlauf Sonnenuntergang</source>
+        <translation>Sunset gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Goldene Stunde</source>
+        <translation>Golden hour gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Kupfer</source>
+        <translation>Copper gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Rotwein</source>
+        <translation>Red wine gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Brandung</source>
+        <translation>Surf gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Karibik</source>
+        <translation>Caribbean gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Fjord</source>
+        <translation>Fjord gradient</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Nordsee</source>
+        <translation>North Sea halo</translation>
+    </message>
+    <message>
+        <source>Verlauf Moos</source>
+        <translation>Moss gradient</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wald</source>
+        <translation>Forest halo</translation>
+    </message>
+    <message>
+        <source>Verlauf Farn</source>
+        <translation>Fern gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Olive</source>
+        <translation>Olive gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Zuckerwatte</source>
+        <translation>Cotton candy gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Vanille</source>
+        <translation>Vanilla gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Bonbon</source>
+        <translation>Candy gradient</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wolke</source>
+        <translation>Cloud halo</translation>
+    </message>
+    <message>
+        <source>Verlauf Malve</source>
+        <translation>Mauve gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Silber</source>
+        <translation>Silver gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Titan</source>
+        <translation>Titanium gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Bronze</source>
+        <translation>Bronze gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Roségold</source>
+        <translation>Rose gold gradient</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Platin</source>
+        <translation>Platinum halo</translation>
+    </message>
+    <message>
+        <source>Verlauf Mitternacht</source>
+        <translation>Midnight gradient</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Obsidian</source>
+        <translation>Obsidian halo</translation>
+    </message>
+    <message>
+        <source>Verlauf Burgunder</source>
+        <translation>Burgundy gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Waldnacht</source>
+        <translation>Forest night gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Königsblau</source>
+        <translation>Royal blue gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Türkis</source>
+        <translation>Turquoise gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Mandarine</source>
+        <translation>Tangerine gradient</translation>
+    </message>
+    <message>
+        <source>Verlauf Rubin</source>
+        <translation>Ruby gradient</translation>
+    </message>
+    <message>
+        <source>Galerie</source>
+        <translation>Gallery</translation>
+    </message>
+    <message>
+        <source>Salon</source>
+        <translation>Salon</translation>
+    </message>
+    <message>
+        <source>Manuskript</source>
+        <translation>Manuscript</translation>
+    </message>
+    <message>
+        <source>Hanse</source>
+        <translation>Hanseatic</translation>
+    </message>
+    <message>
+        <source>Werkstatt</source>
+        <translation>Workshop</translation>
+    </message>
+    <message>
+        <source>Magazin</source>
+        <translation>Magazine</translation>
+    </message>
+    <message>
+        <source>Start-up</source>
+        <translation>Start-up</translation>
+    </message>
+    <message>
+        <source>Geometrie</source>
+        <translation>Geometry</translation>
+    </message>
+    <message>
+        <source>Lexikon</source>
+        <translation>Encyclopedia</translation>
+    </message>
+    <message>
+        <source>Bauhaus</source>
+        <translation>Bauhaus</translation>
+    </message>
+    <message>
+        <source>Kontor</source>
+        <translation>Trading house</translation>
+    </message>
+    <message>
+        <source>Kunst</source>
+        <translation>Art</translation>
+    </message>
+    <message>
+        <source>Festtag</source>
+        <translation>Holiday</translation>
+    </message>
+    <message>
+        <source>Weihnacht</source>
+        <translation>Christmas</translation>
+    </message>
+    <message>
+        <source>Kindergarten</source>
+        <translation>Kindergarten</translation>
+    </message>
+    <message>
+        <source>Schreibmaschine</source>
+        <translation>Typewriter</translation>
+    </message>
+    <message>
+        <source>Kino</source>
+        <translation>Cinema</translation>
+    </message>
+    <message>
+        <source>Disco</source>
+        <translation>Disco</translation>
+    </message>
+    <message>
+        <source>Skizzenbuch</source>
+        <translation>Sketchbook</translation>
+    </message>
+    <message>
+        <source>Bergwelt</source>
+        <translation>Mountains</translation>
+    </message>
+    <message>
+        <source>Kanzlei</source>
+        <translation>Law firm</translation>
+    </message>
+    <message>
+        <source>Industrie</source>
+        <translation>Industry</translation>
+    </message>
+    <message>
+        <source>Wissenschaft</source>
+        <translation>Science</translation>
+    </message>
+    <message>
+        <source>Domizil</source>
+        <translation>Residence</translation>
+    </message>
+    <message>
+        <source>Spielplatz</source>
+        <translation>Playground</translation>
+    </message>
+    <message>
+        <source>Redaktion</source>
+        <translation>Editorial</translation>
+    </message>
+    <message>
+        <source>Professionell</source>
+        <translation>Professional</translation>
+    </message>
+    <message>
+        <source>Broschüre</source>
+        <translation>Brochure</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Warm</translation>
+    </message>
+    <message>
+        <source>Kühl</source>
+        <translation>Cool</translation>
+    </message>
+    <message>
+        <source>Frühling</source>
+        <translation>Spring</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>Winter</translation>
+    </message>
+    <message>
+        <source>Winterwald</source>
+        <translation>Winter forest</translation>
+    </message>
+    <message>
+        <source>Weihnachtsrot</source>
+        <translation>Christmas red</translation>
+    </message>
+    <message>
+        <source>Hochzeit in Rosa</source>
+        <translation>Pink wedding</translation>
+    </message>
+    <message>
+        <source>Gala</source>
+        <translation>Gala</translation>
+    </message>
+    <message>
         <source>Drei runde Fotos</source>
         <translation>Three round photos</translation>
     </message>
@@ -30774,7 +31200,7 @@ Church and banquet hall</translation>
     </message>
     <message>
         <source>auf ein gutes 2027</source>
-        <translation>here's to a good 2027</translation>
+        <translation>here&apos;s to a good 2027</translation>
     </message>
     <message>
         <source>Wir wünschen dir Glück,
@@ -31396,7 +31822,7 @@ Unterlagen vollständig einreichen
 Rückfragen an das Sekretariat</source>
         <translation>Deadline: 30 June
 Submit documents in full
-Questions to the secretary's office</translation>
+Questions to the secretary&apos;s office</translation>
     </message>
     <message>
         <source>Fragen links, Antworten rechts</source>
@@ -31422,7 +31848,7 @@ sinkt in den Wiesenrand.</source>
         <translation>Evening comes so softly
 and settles on the land.
 A light on a silent journey
-sinks into the meadow's edge.</translation>
+sinks into the meadow&apos;s edge.</translation>
     </message>
     <message>
         <source>Aus dem Heft «Stille Stunden»</source>
@@ -37888,6 +38314,10 @@ name@example.com
         <translation>Fonts “%1”</translation>
     </message>
     <message>
+        <source>CI «%1»</source>
+        <translation>CI «%1»</translation>
+    </message>
+    <message>
         <source>Farbpalette «%1»</source>
         <translation>Color palette “%1”</translation>
     </message>
@@ -37896,8 +38326,16 @@ name@example.com
         <translation>Change %1</translation>
     </message>
     <message>
+        <source>Eigene Farben</source>
+        <translation>Custom colors</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»</source>
         <translation>Font pair “%1”</translation>
+    </message>
+    <message>
+        <source>Branding «%1»</source>
+        <translation>Branding «%1»</translation>
     </message>
     <message>
         <source>Farbe überall ändern</source>
@@ -37927,16 +38365,43 @@ name@example.com
         <translation>Change the Rest</translation>
     </message>
     <message>
-        <source>Fliesstext und Angaben</source>
-        <translation>Body text and details</translation>
-    </message>
-    <message>
         <source>Welche Farbe ersetzen?</source>
         <translation>Which color to replace?</translation>
     </message>
     <message>
         <source>Danach die neue Farbe wählen: sie ersetzt diese überall, auf allen Seiten.</source>
         <translation>Then choose the new color: it replaces this one everywhere, on all pages.</translation>
+    </message>
+    <message>
+        <source>Untertitel in der Titelschrift</source>
+        <translation>Subtitle in the title font</translation>
+    </message>
+    <message>
+        <source>Farben und Schriften gelten für das ganze Dokument. Ein Klick genügt.</source>
+        <translation>Colors and fonts apply to the whole document. One click is enough.</translation>
+    </message>
+    <message>
+        <source>Mehr erfahren</source>
+        <translation>Learn more</translation>
+    </message>
+    <message>
+        <source>Eine Schrift ist nicht installiert</source>
+        <translation>A font is not installed</translation>
+    </message>
+    <message>
+        <source>Schrift suchen</source>
+        <translation>Find font</translation>
+    </message>
+    <message numerus="yes">
+        <source>Branding «%1»: %n Objekt(e) geändert.</source>
+        <translation>
+            <numerusform>Branding «%1»: %n object(s) changed.</numerusform>
+            <numerusform>Branding «%1»: %n object(s) changed.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Branding «%1» gewählt: neue Elemente kommen in diesen Farben und Schriften.</source>
+        <translation>Branding «%1» selected: new elements use these colors and fonts.</translation>
     </message>
     <message>
         <source>Stil des Dokuments</source>
@@ -37955,16 +38420,122 @@ name@example.com
         <translation>%1 %2 (the CI allows only its brand colors)</translation>
     </message>
     <message>
-        <source>%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit</source>
-        <translation>%1 %2: click to change it throughout the document; lighter and darker shades follow along</translation>
+        <source>%1 %2: klicken wählt eine andere Farbe, im ganzen Dokument; hellere und dunklere Töne gehen mit</source>
+        <translation>%1 %2: click to choose a different color, throughout the document; lighter and darker shades follow</translation>
     </message>
     <message>
-        <source>Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten</source>
-        <translation>Background: none yet; click to set the background color of the pages</translation>
+        <source>%1: noch nicht im Dokument; klicken wählt die Farbe, neue Elemente kommen in ihr</source>
+        <translation>%1: not yet in the document; click to choose the color, new elements will use it</translation>
     </message>
     <message>
-        <source>%1: kommt im Dokument noch nicht vor</source>
-        <translation>%1: not yet used in the document</translation>
+        <source>Noch kein Text</source>
+        <translation>No text yet</translation>
+    </message>
+    <message>
+        <source>Titelschrift</source>
+        <translation>Title font</translation>
+    </message>
+    <message>
+        <source>Textschrift</source>
+        <translation>Body font</translation>
+    </message>
+    <message>
+        <source>Das CI erlaubt nur seine Schriften</source>
+        <translation>The CI only allows its own fonts</translation>
+    </message>
+    <message>
+        <source>Noch kein Text im Dokument: ein Branding oder eine Schrift beim Text wählen</source>
+        <translation>No text in the document yet: choose a branding or a font for the text</translation>
+    </message>
+    <message>
+        <source>Titelschrift %1: klicken wählt eine andere, für alle Titel</source>
+        <translation>Title font %1: click to choose another one, for all titles</translation>
+    </message>
+    <message>
+        <source>Textschrift %1: klicken wählt eine andere, für allen Fliesstext</source>
+        <translation>Body font %1: click to choose another one, for all body text</translation>
+    </message>
+    <message>
+        <source>Brandings</source>
+        <translation>Brandings</translation>
+    </message>
+    <message>
+        <source>Ein Branding ist ein Satz aus Farben und Schriften. Darüberfahren zeigt eine Beispielseite.</source>
+        <translation>A branding is a set of colors and fonts. Hover over it to see a sample page.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben und Schriften.</source>
+        <translation>The CI «%1» only allows its own house colors and fonts.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben: Brandings ändern nur die Schriften.</source>
+        <translation>The CI «%1» only allows its house colors: brandings only change the fonts.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Schriften: Brandings ändern nur die Farben.</source>
+        <translation>The CI «%1» only allows its own fonts: brandings only change the colors.</translation>
+    </message>
+    <message>
+        <source>Die Schriften der Brandings sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>The fonts of the brandings are not installed on this computer. TANGENTA includes them, and the setup installs them.</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Brandings ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>Gray: A font of the branding is not installed on this computer. TANGENTA includes it, and the setup installs it.</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: Titel in %2, Text in %3; aufs ganze Dokument</source>
+        <translation>Branding «%1»: titles in %2, text in %3; applied to the whole document</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
+        <translation>Branding «%1»: %2 is missing (Tools › Install fonts)</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt eine Schrift (Extras › Schriften installieren)</source>
+        <translation>Branding «%1»: a font is missing (Tools › Install fonts)</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: eine Schrift ist nicht installiert (Extras › Schriften installieren).</source>
+        <translation>Branding «%1»: a font is not installed (Tools › Install fonts).</translation>
+    </message>
+    <message>
+        <source>Aus dem CI-Paket</source>
+        <translation>From the CI package</translation>
+    </message>
+    <message>
+        <source>Alle %1 Brandings «%2» zeigen</source>
+        <translation>Show all %1 brandings «%2»</translation>
+    </message>
+    <message>
+        <source>‹ Alle Brandings</source>
+        <translation>‹ All brandings</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Brandings</source>
+        <translation>Back to the overview of brandings</translation>
+    </message>
+    <message>
+        <source>%1 gewählt: neue Elemente kommen in dieser Farbe.</source>
+        <translation>%1 selected: new elements use this color.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Titelschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>Title font %1: %n text(s) changed.</numerusform>
+            <numerusform>Title font %1: %n text(s) changed.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Textschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>Body font %1: %n text(s) changed.</numerusform>
+            <numerusform>Body font %1: %n text(s) changed.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Schrift %1 gewählt.</source>
+        <translation>Font %1 selected.</translation>
     </message>
     <message>
         <source>Farbe überall ändern …</source>
@@ -37973,37 +38544,6 @@ name@example.com
     <message>
         <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
         <translation>Choose a color of the document and replace it with a new one on all pages: fills, outlines, gradients and text</translation>
-    </message>
-    <message>
-        <source>Farbpaletten</source>
-        <translation>Color Palettes</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Hausfarben.</source>
-        <translation>The CI “%1” allows only its brand colors.</translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1»: aufs ganze Dokument</source>
-        <translation>Color palette “%1”: apply to the whole document</translation>
-    </message>
-    <message numerus="yes">
-        <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
-        <translation>
-            <numerusform>Color palette “%1”: %n object recolored.</numerusform>
-            <numerusform>Color palette “%1”: %n objects recolored.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
-        <translation>Color palette “%1” selected: new elements come in these colors.</translation>
-    </message>
-    <message>
-        <source>Weniger anzeigen</source>
-        <translation>Show less</translation>
-    </message>
-    <message>
-        <source>Alle %1 Paletten anzeigen ›</source>
-        <translation>Show all %1 palettes ›</translation>
     </message>
     <message>
         <source>%1 aus den Fotos: klicken färbt das markierte Objekt</source>
@@ -38029,47 +38569,8 @@ name@example.com
         </translation>
     </message>
     <message>
-        <source>Schriftpaare</source>
-        <translation>Font Pairs</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Schriften.</source>
-        <translation>The CI “%1” allows only its fonts.</translation>
-    </message>
-    <message>
-        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>The fonts of the font pairs are not installed on this computer. TANGENTA includes them; the setup installs them.</translation>
-    </message>
-    <message>
-        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>Grey: one font of the pair is not installed on this computer. TANGENTA includes it; the setup installs it.</translation>
-    </message>
-    <message>
         <source>Schriften installieren …</source>
         <translation>Install fonts …</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
-        <translation>Font pair “%1”: titles in %2, text in %3</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
-        <translation>Font pair “%1”: %2 is missing (Tools › Install fonts)</translation>
-    </message>
-    <message numerus="yes">
-        <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
-        <translation>
-            <numerusform>Font pair “%1”: %n text changed.</numerusform>
-            <numerusform>Font pair “%1”: %n texts changed.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
-        <translation>Font pair “%1” selected: new texts come in these fonts.</translation>
-    </message>
-    <message>
-        <source>Alle %1 Schriftpaare anzeigen ›</source>
-        <translation>Show all %1 font pairs ›</translation>
     </message>
     <message numerus="yes">
         <source>%1: %n Objekt(e) umgefärbt.</source>
@@ -39658,14 +40159,6 @@ now!</translation>
     <message>
         <source>Befehle und Hilfe suchen (/ oder %1)</source>
         <translation>Search commands and help (/ or %1)</translation>
-    </message>
-    <message>
-        <source>Herunterladen</source>
-        <translation>Download</translation>
-    </message>
-    <message>
-        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
-        <translation>PDF for the print shop, PDF for sending, image or SVG</translation>
     </message>
     <message>
         <source>Format der aktuellen Seite: %1</source>

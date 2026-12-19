@@ -10,7 +10,7 @@ Eine **Perspektive** ist eine gespeicherte Arbeitsumgebung. Sie bestimmt nur, wa
 
 | Perspektive | Für wen | Was Sie sehen |
 |---|---|---|
-| **Einfach** | Einsteiger, Schulen, Vereine, schnelle Gestaltungen | Seitenleiste mit Vorlagen, Elementen, Text und Fotos, eine schlanke Kontextleiste, den Seitenstreifen und den Knopf **Herunterladen**; kurze Menüs |
+| **Einfach** | Einsteiger, Schulen, Vereine, schnelle Gestaltungen | Seitenleiste mit Vorlagen, Elementen, Text und Fotos, eine schlanke Kontextleiste, den Seitenstreifen und **Datei > Herunterladen …**; kurze Menüs |
 | **Fortgeschritten** | alle, die mit klassischer Vektorgrafik arbeiten | alle Werkzeuge, Menüs, Andockfenster und die Farbpalette wie bisher |
 
 Beide Perspektiven arbeiten am selben Dokument. Auswahl, Rückgängig-Schritte und Optionen bleiben beim Wechsel erhalten. Sie können also mitten in der Arbeit wechseln, etwa für einen einzelnen Befehl, und danach zurück.
@@ -168,7 +168,7 @@ Adobe, Illustrator und InDesign sind Marken von Adobe Inc. TANGENTA steht in kei
 | Bereich | Lage | Wozu |
 |---|---|---|
 | Menüleiste | oben | kurze Menüs mit den wichtigsten Befehlen, rechts der Wechsel der Perspektive |
-| [Obere Leiste](#simple-topbar) | darunter | Startseite, Rückgängig, Name und Format des Dokuments, **Grösse ändern …**, **Herunterladen** |
+| [Obere Leiste](#simple-topbar) | darunter | Startseite, Rückgängig, Name und Format des Dokuments, **Grösse ändern …**, **Suchen** |
 | [Kontextleiste](#simple-context) | darunter | Farbe, Schrift, Grösse und mehr für das, was ausgewählt ist; dazu das kurze [Kontextmenü](#simple-contextmenu) mit der rechten Maustaste |
 | [Seitenleiste](#simple-sidebar) | links | Vorlagen, Marke, Layouts, Elemente, Text, Fotos, Bildersuche, KI und Ebenen |
 | Zeichenfläche | Mitte | die Seite |
@@ -236,7 +236,6 @@ Die obere Leiste gibt es nur in «Einfach». Von links nach rechts:
 | Name und Format | Name des Dokuments und Format der aktuellen Seite, zum Beispiel «A3 Hochformat · 297 × 420 mm» |
 | **Grösse ändern …** | dasselbe Dokument in einem anderen Format, siehe [Grösse ändern](#simple-resize) |
 | **Suchen** | öffnet die [Befehlssuche](#simple-command-search): jeden Befehl und die Hilfe finden, auch mit `/` |
-| **Herunterladen** | PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG, siehe [Herunterladen](#simple-download) |
 
 ## Die Seitenleiste {#simple-sidebar}
 
@@ -245,7 +244,7 @@ Die Seitenleiste links enthält alles, was Sie auf die Seite bringen. Sie besteh
 | Register | Inhalt |
 |---|---|
 | [Vorlagen](#simple-vorlagen) | fertige Gestaltungen für die Seite, als neue Seite oder als neues Dokument |
-| [Marke](#simple-marke) | Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; [Farbpaletten und Schriftpaare](#simple-marke-styles) fürs ganze Dokument |
+| [Marke](#simple-marke) | Hausfarben, Schriften, Logos und Absatzstile aus dem CI-Paket; [Brandings, Farben und Schriften](#simple-marke-styles) fürs ganze Dokument |
 | [Layouts](#simple-layouts) | Grundlayouts mit Fotofeldern, Texten und Farbflächen für die aktuelle Seite |
 | [Elemente](#simple-elemente) | Formen, Linien, Symbole, Sticker, Fotorahmen, Raster, Diagramme, Hintergründe, Tabelle, QR-Code |
 | [Text](#simple-text) | Überschrift, Untertitel, Fliesstext, die Absatzstile des Dokuments und fertige [Schriftkombinationen](#simple-text-combos) |
@@ -524,12 +523,26 @@ Alles Weitere steht unter [Diagramme](04-objekte.md#charts) und [Diagrammdaten](
 
 ### Hintergründe {#simple-elemente-backgrounds}
 
-Ein Klick legt einen Hintergrund auf die aktuelle Seite: **Farben** (zuerst die Farben des Dokuments bzw. des CI, dann 36 helle, mittlere und dunkle Grundtöne), **Farbverläufe** (darunter «Verlauf in der Hauptfarbe» und «Verlauf Haupt- und Zweitfarbe», dazu über 40 abgestimmte Verläufe und Lichtkreise) und 36 **Muster** wie Punkte, Streifen, Karos, Rauten und Wellen: die einen zart in der Hauptfarbe des Dokuments, die anderen in festen Farbwelten wie Sand, Salbei, Himmel, Rosé, Nacht oder Kreide.
+Ein Klick legt einen Hintergrund auf die aktuelle Seite: **Farben** (zuerst die Farben des Dokuments bzw. des CI, dann 66 helle, mittlere und dunkle Grundtöne), **Farbverläufe** (darunter «Verlauf in der Hauptfarbe» und «Verlauf Haupt- und Zweitfarbe», dazu über 70 abgestimmte Verläufe und Lichtkreise) und 36 **Muster** wie Punkte, Streifen, Karos, Rauten und Wellen: die einen zart in der Hauptfarbe des Dokuments, die anderen in festen Farbwelten wie Sand, Salbei, Himmel, Rosé, Nacht oder Kreide.
 
 - Der Hintergrund bedeckt die ganze Seite samt Anschnitt.
 - Er liegt zuunterst auf der Ebene «Hintergrund» und ist gesperrt. So verschieben Sie ihn nicht aus Versehen, wenn Sie auf der Seite klicken.
-- Ein anderer Hintergrund ersetzt den bisherigen.
+- Ein anderer Hintergrund ersetzt den bisherigen. Die Kachel des aktuellen Hintergrunds ist markiert, solange Sie ihn nicht verändert haben.
 - **Hintergrund entfernen** (erster Eintrag) nimmt ihn wieder weg.
+
+**Hintergrund anpassen:** Klicken Sie auf eine Stelle der Seite, an der nur der Hintergrund liegt. Er ist dann gewählt: Ein farbiger Rahmen um die Seite zeigt es. Er bleibt gesperrt: Die Pfeiltasten verschieben ihn nicht, und Ziehen zieht wie gewohnt einen Auswahlrahmen auf. Die [Kontextleiste](#simple-context) zeigt nun die Gruppe **Hintergrund**:
+
+| Knopf | Wirkung |
+|---|---|
+| **Farbe** | bei einer Farbe: die Farbe des Hintergrunds; unter **Farbverläufe** auch ein Verlauf |
+| **Farbe 1**, **Farbe 2**, **Richtung** | bei einem Verlauf: seine beiden Farben und die Richtung (**Von oben**, **Diagonal**, **Von links**, **Kreisförmig**); unter **Farbverläufe** ein anderer Verlauf |
+| **Muster**, **Grund**, **Grösse** | bei einem Muster: die Farbe des Musters, die Grundfarbe dahinter und die Grösse der Kachel |
+| **Transparenz** | wie bei anderen Objekten, 0 % = deckend |
+| **Ändern …** | öffnet **Elemente › Hintergründe**; ein Klick auf eine Kachel ersetzt ihn, er bleibt gewählt |
+| **Lösen** | macht ihn zu einem gewöhnlichen Objekt an derselben Stelle, zuunterst auf der Seite. Danach lässt er sich verschieben, skalieren und drehen |
+| **Entfernen** | nimmt ihn weg (auch mit `Entf`) |
+
+Jede Änderung ist ein Rückgängig-Schritt. `Esc` oder ein Klick auf ein anderes Objekt hebt die Wahl auf. Auch das [Kontextmenü](#simple-contextmenu) einer leeren Stelle bietet **Hintergrund bearbeiten** und **Hintergrund entfernen**. Die Farben über die [Marke](#simple-marke-styles) umzufärben geht weiterhin.
 
 ### Mockups {#simple-elemente-mockups}
 
@@ -636,7 +649,7 @@ Alle Texte sind Mustertexte: Solange Sie einen nicht ändern, meldet ihn [Vor de
 - **Anklicken** fügt die Gestaltung in die Mitte der Seite ein, höchstens drei Fünftel so breit wie die Seite. **Ziehen** legt sie an die Stelle, an der Sie loslassen. Beides ist ein Rückgängig-Schritt.
 - **Text ändern:** Doppelklicken Sie auf einen Text in der Gruppe und tippen Sie Ihren eigenen.
 - **Farben:** Die Gestaltungen kommen in den Farben des Dokuments (CI-Paket oder [Farbpalette](#simple-marke-styles)); ändern Sie sie danach mit **Farben ändern** in der Kontextleiste.
-- **Schriften:** Ab Werk nimmt jede Gestaltung freie Schriften, die mit TANGENTA kommen. Hat das Dokument ein CI-Paket oder ein [Schriftpaar](#simple-marke-fonts), erscheint darüber der Schalter **In den Schriften des CI** bzw. **In den Schriften des Dokuments**: Eingeschaltet kommen die Titel in der Titelschrift, die übrigen Texte in der Textschrift. Erlaubt das CI keine fremden Schriften, ist der Schalter immer an.
+- **Schriften:** Ab Werk nimmt jede Gestaltung freie Schriften, die mit TANGENTA kommen. Hat das Dokument ein CI-Paket oder ein [Branding](#simple-marke-brandings), erscheint darüber der Schalter **In den Schriften des CI** bzw. **In den Schriften des Dokuments**: Eingeschaltet kommen die Titel in der Titelschrift, die übrigen Texte in der Textschrift. Erlaubt das CI keine fremden Schriften, ist der Schalter immer an.
 
 Fehlt eine der vorgesehenen Schriften auf Ihrem Rechner, nimmt TANGENTA eine ähnliche, die installiert ist. Unter **Extras > Schriften installieren …** holen Sie die mitgelieferten Schriften nach.
 
@@ -674,7 +687,7 @@ Das Register **Marke** zeigt das Erscheinungsbild Ihrer Firma oder Ihres Vereins
 | **Logos** | ein Klick fügt das Logo ein |
 | **Absatzstile** | die Stile des CI, wie im Register Text |
 
-Ist das Dokument mit keinem CI-Paket verknüpft, sagt das Register das und bietet **CI-Paket verknüpfen …** an (siehe [Dokument mit einem CI verknüpfen](17-ci-projekte.md#dlg-ci-link)). Darunter stehen die **Farben des Dokuments** zum Anklicken.
+Ist das Dokument mit keinem CI-Paket verknüpft, sagt das Register das und bietet **CI-Paket verknüpfen …** an (siehe [Dokument mit einem CI verknüpfen](17-ci-projekte.md#dlg-ci-link)). Darunter stehen die **Farben des Dokuments**: Ein Klick auf eine Farbe öffnet die Farbwahl, die gewählte Farbe ersetzt sie im ganzen Dokument, auf allen Seiten, in einem Rückgängig-Schritt (wie [Farbe überall ändern](#simple-color-replace)).
 
 ### Stil des Dokuments {#simple-marke-styles}
 
@@ -692,23 +705,27 @@ TANGENTA ordnet die Farben des Dokuments fünf Rollen zu und zeigt sie als runde
 | **Hintergrund** | Grund | die Hintergrundfarbe der Seiten bzw. der [Hintergrund](#simple-elemente-backgrounds) |
 | **Text** | Text | die Farbe des meisten Textes |
 
-Ein Klick auf ein Feld öffnet die Farbwahl; die neue Farbe ersetzt die Rolle im ganzen Dokument. Hellere und dunklere Töne derselben Farbe gehen mit: Eine zarte Tönung der Hauptfarbe wird eine zarte Tönung der neuen. Ein gestricheltes Feld heisst, dass die Rolle im Dokument noch fehlt; beim Hintergrund setzt ein Klick dann die Hintergrundfarbe der Seiten.
+Ein Klick auf ein Feld öffnet die Farbwahl (mit **Weitere Farben …**); die neue Farbe ersetzt die Rolle im ganzen Dokument. Hellere und dunklere Töne derselben Farbe gehen mit: Eine zarte Tönung der Hauptfarbe wird eine zarte Tönung der neuen. Ein gestricheltes Feld heisst, dass die Rolle im Dokument noch fehlt; auch dann öffnet ein Klick die Farbwahl: Beim Hintergrund setzt sie die Hintergrundfarbe der Seiten, bei den anderen Rollen kommen neue Elemente, Layouts und Texte in dieser Farbe.
 
-#### Farbpaletten {#simple-marke-palettes}
+#### Schriften des Dokuments {#simple-marke-fonts}
 
-Fast 100 Paletten aus je fünf Farben, eine für jede Rolle; die Schrift hebt sich in jeder Palette deutlich vom Grund ab. Ein Klick färbt das Dokument um: Flächen, Verläufe, Muster, Konturen, Text, Blockschatten, Tabellen und Diagramme, dazu die Absatzstile, die [Dokumentpalette](05-fuellung-kontur.md) und die Hintergrundfarbe der Seiten. Hat das Dokument noch keinen Hintergrund und ist der Grund der Palette nicht weiss, bekommen die Seiten ihn als Hintergrundfarbe, damit zum Beispiel helle Schrift einer dunklen Palette lesbar bleibt. Ist der Grund dagegen dunkel oder kräftig farbig (etwa ein rotes Plakat mit weisser Schrift) und die Palette hell, bleiben hell und dunkel, wie sie sind: Der Grund nimmt die Hauptfarbe der Palette (bzw. ihre dunkle Textfarbe), die Schrift ihren hellen Grund. **Alle … Paletten anzeigen ›** zeigt alle. Die gewählte Palette ist umrandet.
+Unter den Farbrollen stehen die **Titelschrift** (die grösste Schrift im Dokument) und die **Textschrift** (die Schrift mit den meisten Zeichen), jede in ihrer eigenen Schrift geschrieben. Ein Klick öffnet eine Liste mit Suchfeld; die gewählte Schrift gilt für alle Titel bzw. den ganzen übrigen Text, die Absatzstile ändern sich mit, ein Rückgängig-Schritt. Als Titel gilt, was deutlich grösser ist als der Fliesstext (mindestens ein Viertel), Absätze mit einem Titelstil und die Texte «Überschrift» und «Untertitel» aus dem Register Text.
 
-Die Palette gilt danach als Stil des Dokuments und wird mit ihm gespeichert: Neue Formen, Sticker, Layouts, Texte und Schriftkombinationen kommen in ihren Farben.
+#### Brandings {#simple-marke-brandings}
 
-#### Schriftpaare {#simple-marke-fonts}
+Ein **Branding** ist ein Satz aus Farben und Schriften: eine Farbpalette aus fünf Farben, eine für jede Rolle, und ein Schriftpaar aus Titel- und Textschrift. Es gibt rund 100 Brandings, nach Kategorien geordnet: **Professionell**, **Modern**, **Elegant**, **Broschüre**, **Warm**, **Kühl**, **Natur**, **Verspielt**, **Frühling**, **Sommer**, **Herbst**, **Winter**, **Retro** und **Festlich**. Jede Kategorie zeigt eine Reihe mit drei Beispielen; **Alle anzeigen ›** zeigt die ganze Kategorie, **‹ Alle Brandings** führt zurück. Die Kacheln zeigen eine kleine Seite in den Farben des Brandings mit Titel in der Titelschrift.
 
-Rund 20 Paare aus einer Titelschrift und einer Textschrift, zum Beispiel **Klassisch**, **Modern**, **Plakat**, **Elegant** oder **Handschrift**. Ein Klick setzt alle Titel in die Titelschrift und den übrigen Text in die Textschrift. Als Titel gilt, was deutlich grösser ist als der Fliesstext (mindestens ein Viertel), Absätze mit einem Titelstil und die Texte «Überschrift» und «Untertitel» aus dem Register Text. Die Absatzstile ändern sich mit. Neue Texte kommen danach im Schriftpaar. Ein grau dargestelltes Paar braucht eine Schrift, die auf Ihrem Rechner fehlt; ihre Kurzinfo nennt sie.
+Fahren Sie mit der Maus kurz über ein Branding, erscheint neben dem Seitenstreifen eine grosse Beispielseite: Titel und Untertitel in der Titelschrift, ein Absatz in der Textschrift, die Farbflächen in Haupt-, Zweit- und Akzentfarbe, die Hintergrundfarbe als Seite und ein Fotofeld als Platzhalter. So sehen Sie Farben und Schriften genau, ohne etwas zu ändern. Die Vorschau verschwindet, sobald die Maus die Kachel verlässt.
+
+Ein Klick wendet das Branding aufs ganze Dokument an, in einem Rückgängig-Schritt. Die Farben färben das Dokument um: Flächen, Verläufe, Muster, Konturen, Text, Blockschatten, Tabellen und Diagramme, dazu die Absatzstile, die [Dokumentpalette](05-fuellung-kontur.md) und die Hintergrundfarbe der Seiten. Hat das Dokument noch keinen Hintergrund und ist der Grund der Palette nicht weiss, bekommen die Seiten ihn als Hintergrundfarbe, damit zum Beispiel helle Schrift einer dunklen Palette lesbar bleibt. Ist der Grund dagegen dunkel oder kräftig farbig (etwa ein rotes Plakat mit weisser Schrift) und die Palette hell, bleiben hell und dunkel, wie sie sind: Der Grund nimmt die Hauptfarbe der Palette (bzw. ihre dunkle Textfarbe), die Schrift ihren hellen Grund. Die Schriften: Alle Titel kommen in die Titelschrift, der übrige Text in die Textschrift.
+
+Das gewählte Branding gilt danach als Stil des Dokuments und wird mit ihm gespeichert: Neue Formen, Sticker, Layouts, Texte und Schriftkombinationen kommen in seinen Farben und Schriften. Das gewählte Branding ist umrandet. Eine grau dargestellte Kachel braucht eine Schrift, die auf Ihrem Rechner fehlt; ihre Kurzinfo und der Hinweis darüber führen zu **Schriften installieren …**.
 
 #### Was bleibt {#simple-marke-keep}
 
 Gesperrte Objekte und Ebenen behalten Farben und Schriften (der gesperrte Hintergrund auf der Ebene «Hintergrund» färbt sich mit), ebenso Fotos und Mockups. Farben, die mit einer Hausfarbe des CI verknüpft sind, bleiben mit dem CI verbunden.
 
-Mit CI-Paket stehen zuerst die **Hausfarben** als Palette und die **Schriften** des CI als Paar. Erlaubt das CI keine fremden Farben bzw. Schriften, gibt es nur diese.
+Mit CI-Paket steht zuerst das **CI** als Branding (Hausfarben und Schriften des CI). Erlaubt das CI keine fremden Farben und Schriften, gibt es nur dieses; erlaubt es nur eines von beiden, ändern die Brandings nur den erlaubten Teil.
 
 ### Farben aus Fotos {#simple-photo-colors}
 
@@ -808,14 +825,15 @@ Die Kontextleiste oben zeigt nur das Nötigste für das, was Sie ausgewählt hab
 | Bild | die Bildwerkzeuge, siehe [Bilder bearbeiten](#simple-image); dazu **Rand**, **Transparenz** und **Spiegeln** |
 | Diagramm | **Typ**, **Daten bearbeiten …**, **Farben**, **Legende**, Werte anzeigen, Gestapelt, **3D**, **Transparenz** |
 | Tabelle | **Stil**, **Farbe**, **Linien**, **Transparenz**, siehe [Tabellen](#simple-elemente-tables) |
+| Hintergrund der Seite | **Farbe** bzw. **Farbe 1**, **Farbe 2** und **Richtung** bzw. **Muster**, **Grund** und **Grösse**, dazu **Transparenz**, **Ändern …**, **Lösen** und **Entfernen**, siehe [Hintergründe](#simple-elemente-backgrounds) |
 
-Bei jeder Auswahl kommen dazu: **Position** (nach vorne und nach hinten, an der Seite ausrichten, siehe [Position](#simple-position)), **Format übertragen** (siehe [Format übertragen](#simple-format-painter)), **Duplizieren** (`Strg+D`), **Löschen** (`Entf`), **Sperren** bzw. **Entsperren** und **Mehr …**.
+Bei jeder Auswahl (ausser dem Hintergrund) kommen dazu: **Position** (nach vorne und nach hinten, an der Seite ausrichten, siehe [Position](#simple-position)), **Format übertragen** (siehe [Format übertragen](#simple-format-painter)), **Duplizieren** (`Strg+D`), **Löschen** (`Entf`), **Sperren** bzw. **Entsperren** und **Mehr …**.
 
 Ist das Fenster schmal, zeigen die Knöpfe nur ihr Symbol (der Name steht dann in der Kurzinfo), und das Feld für die Schrift wird schmaler.
 
 **Mehr …** öffnet die vollen Dialoge wie in «Fortgeschritten», je nach Auswahl zum Beispiel **Zeichen und Absatz …**, **Stile …**, **Füllung …**, **Farbverlauf …**, **Konturstift …**, **Ecken …**, **Transformieren …** und **Objekteigenschaften …**. Ist nichts ausgewählt, bietet es **Seite einrichten …**, **Hintergrund …** und **Seiten verwalten …**; bei einem Bild alle Befehle des Menüs **Bitmaps**.
 
-**Farben wählen:** Ein Farbknopf öffnet eine Auswahl mit den **Hausfarben** des CI, den **Dokumentfarben**, den **Fotofarben** (Hauptfarben der Fotos im Dokument, siehe [Farben aus Fotos](#simple-photo-colors)) und den **Grundfarben** (40 Farben: Grautöne, dann je Spalte ein Farbton in den Stufen hell, kräftig, tief und dunkel); **Keine** entfernt die Farbe, **Weitere Farben …** öffnet den vollen Farbdialog. Eine Hausfarbe bleibt mit dem CI verbunden. Kommt die bisherige Farbe auch anderswo im Dokument vor, steht unten der Schalter **Überall ändern**: Eingeschaltet ersetzt die gewählte Farbe sie auf allen Seiten, siehe [Farbe überall ändern](#simple-color-replace).
+**Farben wählen:** Ein Farbknopf öffnet eine Auswahl mit den **Hausfarben** des CI, den **Dokumentfarben**, den **Fotofarben** (Hauptfarben der Fotos im Dokument, siehe [Farben aus Fotos](#simple-photo-colors)) und den **Grundfarben** (40 Farben: Grautöne, dann je Spalte ein Farbton in den Stufen hell, kräftig, tief und dunkel); **Keine** entfernt die Farbe, **Weitere Farben …** öffnet den vollen Farbdialog. Eine Hausfarbe bleibt mit dem CI verbunden. Bei einer **Füllung** (nicht bei Kontur und Text) folgen die **Farbverläufe** wie unter [Hintergründe](#simple-elemente-backgrounds), die ersten beiden aus den Farben des Dokuments; **Alle anzeigen** zeigt alle. Ein Klick füllt die ausgewählten Objekte mit dem Verlauf, seine Richtung richtet sich nach dem Objekt. Der jetzige Verlauf ist markiert. Kommt die bisherige Farbe auch anderswo im Dokument vor, steht unten der Schalter **Überall ändern**: Eingeschaltet ersetzt die gewählte Farbe sie auf allen Seiten, siehe [Farbe überall ändern](#simple-color-replace).
 
 **Anschnitt:** So weit dürfen Hintergründe und Bilder über den Seitenrand ragen. Druckereien verlangen meist 3 mm. Der Wert gilt auch für **PDF für die Druckerei**.
 
@@ -928,7 +946,7 @@ Ein Klick mit der rechten Maustaste auf ein Objekt öffnet in «Einfach» ein ku
 | **Gruppieren** bzw. **Gruppierung aufheben** | fasst mehrere ausgewählte Objekte zu einer Gruppe zusammen bzw. löst sie wieder |
 | **Alle Befehle …** | öffnet an derselben Stelle das volle Kontextmenü wie in «Fortgeschritten» |
 
-Ein Rechtsklick auf eine leere Stelle bietet **Einfügen**, **Alles auswählen** und **Alle Befehle …**.
+Ein Rechtsklick auf eine leere Stelle bietet **Einfügen**, **Alles auswählen** und **Alle Befehle …**; hat die Seite einen [Hintergrund](#simple-elemente-backgrounds), dazu **Hintergrund bearbeiten** (wählt ihn, die Kontextleiste zeigt seine Knöpfe) und **Hintergrund entfernen**.
 
 ## Bilder bearbeiten {#simple-image}
 
@@ -1044,6 +1062,10 @@ Breitbildschirme (16:9) haben wenig Höhe, und Hochformate wie Flyer, Plakate un
 
 Dieselben zwei Befehle stehen im Kontextmenü des Streifens. TANGENTA merkt sich die Wahl für den nächsten Start. Öffnen Sie über **Mehr …** ein Andockfenster wie **Objekteigenschaften**, steht es links neben dem Streifen; der Streifen behält seine Breite.
 
+### Grösse des Streifens {#simple-pages-size}
+
+Ziehen Sie den Streifen an seinem Rand zur Seite hin breiter oder schmaler (unten höher oder niedriger): Die Seitenbilder wachsen und schrumpfen mit und bleiben scharf. Bei sehr schmalem Streifen steht die Seitennummer im Bild. TANGENTA merkt sich die Grösse für rechts und unten getrennt.
+
 In einem kleinen Fenster wird der Streifen kompakter: Die Seitenbilder werden kleiner und tragen ihre Nummer selbst. Rechts geschieht das in einem schmalen Fenster (weniger als 1400 Pixel breit), unten in einem niedrigen (weniger als 900 Pixel hoch). So bleibt mehr Platz für die Seite.
 
 ## Grösse ändern {#simple-resize}
@@ -1069,7 +1091,7 @@ Der Inhalt wird gleichmässig skaliert und mittig gesetzt, nichts wird verzerrt.
 
 ## Herunterladen {#simple-download}
 
-**Herunterladen** in der oberen Leiste (oder **Datei > Herunterladen …**) fragt nicht nach Dateiformaten, sondern nach dem Zweck:
+**Datei > Herunterladen …** fragt nicht nach Dateiformaten, sondern nach dem Zweck:
 
 | Zweck | Ergebnis |
 |---|---|
@@ -1079,7 +1101,7 @@ Der Inhalt wird gleichmässig skaliert und mittig gesetzt, nichts wird verzerrt.
 | **Bild JPG** | für Fotos und Mail, kleine Dateien, je Seite ein Bild |
 | **SVG** | Vektorgrafik fürs Web, je Seite eine Datei |
 
-1. Klicken Sie **Herunterladen** und wählen Sie den Zweck.
+1. Wählen Sie **Datei > Herunterladen …** und dann den Zweck.
 2. Wählen Sie unter **Seiten:** **Alle** oder **Nur** und tragen Sie die Seiten ein, zum Beispiel `1-3, 5`.
 3. Klicken Sie **Herunterladen** und wählen Sie Ordner und Dateinamen. Für die Druckerei schlägt TANGENTA «Name – druckfertig.pdf» vor.
 
@@ -1100,7 +1122,7 @@ Bevor TANGENTA ein **PDF für die Druckerei** schreibt, prüft es die gewählten
 - **Beheben** korrigiert das Problem mit einem Klick, wo das geht; danach prüft TANGENTA neu. Jedes **Beheben** ist ein Rückgängig-Schritt.
 - **Trotzdem herunterladen** schreibt das PDF, wie es ist; **Abbrechen** schreibt nichts.
 
-Die Liste öffnen Sie auch ohne herunterzuladen: **Vor dem Druck prüfen …** im Aufklapper **Herunterladen** unter **PDF für die Druckerei** oder **Datei > Vor dem Druck prüfen …**. Dort lädt **PDF für die Druckerei herunterladen …** danach ohne weitere Prüfung herunter.
+Die Liste öffnen Sie auch ohne herunterzuladen: **Vor dem Druck prüfen …** im Aufklapper von **Datei > Herunterladen …** unter **PDF für die Druckerei** oder **Datei > Vor dem Druck prüfen …**. Dort lädt **PDF für die Druckerei herunterladen …** danach ohne weitere Prüfung herunter.
 
 | Geprüft wird | Warum | **Beheben** |
 |---|---|---|
@@ -1147,7 +1169,7 @@ Arbeiten Sie zum ersten Mal in «Einfach», zeigt TANGENTA drei kurze Hinweise m
 
 1. **Alles zum Einfügen** zeigt auf die Seitenleiste.
 2. **Ändern** zeigt auf die Kontextleiste.
-3. **Fertig?** zeigt auf **Herunterladen**.
+3. **Fertig?** zeigt auf die Menüleiste und nennt **Datei > Herunterladen …**.
 
 **Weiter** führt zum nächsten Hinweis, **Fertig** schliesst den letzten, **Überspringen** schliesst alle. Die Hinweise erscheinen erst, wenn ein Dokument offen ist, nie über der Startseite und nie zusammen mit der Frage nach der Perspektive. Sie sperren nichts: Sie können daneben weiterarbeiten.
 

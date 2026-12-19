@@ -33,7 +33,7 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Sencillo</strong></td>
 <td>principiantes, escuelas, asociaciones, trabajos rápidos</td>
-<td>la barra lateral con plantillas, elementos, texto y fotos, una barra contextual reducida, la tira de páginas y el botón <strong>Descargar</strong>; menús cortos</td>
+<td>la barra lateral con plantillas, elementos, texto y fotos, una barra contextual reducida, la tira de páginas y <strong>Archivo &gt; Descargar …</strong>; menús cortos</td>
 </tr>
 <tr>
 <td><strong>Avanzado</strong></td>
@@ -387,7 +387,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-topbar">Barra superior</a></td>
 <td>debajo</td>
-<td>Inicio, Deshacer, nombre y formato del documento, <strong>Cambiar tamaño …</strong>, <strong>Descargar</strong></td>
+<td>Inicio, Deshacer, nombre y formato del documento, <strong>Cambiar tamaño …</strong>, <strong>Buscar</strong></td>
 </tr>
 <tr>
 <td><a href="#simple-context">Barra contextual</a></td>
@@ -540,10 +540,6 @@ AskPerspective=0
 <td><strong>Buscar</strong></td>
 <td>abre la <a href="#simple-command-search">Búsqueda de comandos</a>: encontrar cualquier comando y la ayuda, también con <code>/</code></td>
 </tr>
-<tr>
-<td><strong>Descargar</strong></td>
-<td>PDF para la imprenta, PDF para enviar, imagen o SVG; véase <a href="#simple-download">Descargar</a></td>
-</tr>
 </tbody>
 </table>
 <h2 id="simple-sidebar"><a name="simple-sidebar"></a>La barra lateral</h2>
@@ -562,7 +558,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-marke">Marca</a></td>
-<td>colores corporativos, fuentes, logotipos y estilos de párrafo del paquete de CI; <a href="#simple-marke-styles">paletas de colores y pares de fuentes</a> para todo el documento</td>
+<td>colores corporativos, fuentes, logotipos y estilos de párrafo del paquete de CI; <a href="#simple-marke-styles">brandings, colores y fuentes</a> para todo el documento</td>
 </tr>
 <tr>
 <td><a href="#simple-layouts">Diseños</a></td>
@@ -1003,13 +999,53 @@ AskPerspective=0
 </ul>
 <p>Todo lo demás se explica en <a href="04-objekte.html#charts">Gráficos</a> y <a href="04-objekte.html#dlg-chart">Datos del gráfico</a>.</p>
 <h3 id="simple-elemente-backgrounds"><a name="simple-elemente-backgrounds"></a>Fondos</h3>
-<p>Un clic coloca un fondo en la página actual: <strong>Colores</strong> (primero los colores del documento o del CI, después 36 tonos básicos claros, medios y oscuros), <strong>Degradados</strong> (entre ellos «Degradado en el color principal» y «Degradado color principal y secundario», además de más de 40 degradados y halos de luz combinados) y 36 <strong>Patrones</strong> como puntos, rayas, cuadros, rombos y ondas: unos suaves en el color principal del documento, otros en mundos de color fijos como Arena, Salvia, Cielo, Rosado, Noche o Tiza.</p>
+<p>Un clic coloca un fondo en la página actual: <strong>Colores</strong> (primero los colores del documento o del CI, después 66 tonos básicos claros, medios y oscuros), <strong>Degradados</strong> (entre ellos «Degradado en el color principal» y «Degradado color principal y secundario», además de más de 70 degradados y halos de luz combinados) y 36 <strong>Patrones</strong> como puntos, rayas, cuadros, rombos y ondas: unos suaves en el color principal del documento, otros en mundos de color fijos como Arena, Salvia, Cielo, Rosado, Noche o Tiza.</p>
 <ul>
 <li>El fondo cubre toda la página, incluido el sangrado.</li>
 <li>Queda al fondo de todo, en la capa «Fondo», y está bloqueado. Así no lo moverá por descuido al hacer clic en la página.</li>
-<li>Otro fondo sustituye al anterior.</li>
+<li>Otro fondo sustituye al anterior. La miniatura del fondo actual aparece marcada mientras no lo haya modificado.</li>
 <li><strong>Quitar fondo</strong> (primera entrada) lo vuelve a quitar.</li>
 </ul>
+<p><strong>Ajustar el fondo:</strong> haga clic en un lugar de la página donde solo haya fondo. Entonces queda seleccionado: lo indica un marco de color alrededor de la página. Sigue bloqueado: las teclas de flecha no lo mueven, y arrastrar dibuja como siempre un marco de selección. La <a href="#simple-context">barra contextual</a> muestra ahora el grupo <strong>Fondo</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color</strong></td>
+<td>en un color: el color del fondo; en <strong>Degradados</strong> también un degradado</td>
+</tr>
+<tr>
+<td><strong>Color 1</strong>, <strong>Color 2</strong>, <strong>Dirección</strong></td>
+<td>en un degradado: sus dos colores y la dirección (<strong>Desde arriba</strong>, <strong>Diagonal</strong>, <strong>Desde la izquierda</strong>, <strong>Radial</strong>); en <strong>Degradados</strong> otro degradado</td>
+</tr>
+<tr>
+<td><strong>Motivo</strong>, <strong>Base</strong>, <strong>Tamaño</strong></td>
+<td>en un motivo: el color del motivo, el color de base detrás de él y el tamaño de la baldosa</td>
+</tr>
+<tr>
+<td><strong>Transparencia</strong></td>
+<td>como en otros objetos, 0 % = opaco</td>
+</tr>
+<tr>
+<td><strong>Cambiar …</strong></td>
+<td>abre <strong>Elementos › Fondos</strong>; un clic en una miniatura lo sustituye, y sigue seleccionado</td>
+</tr>
+<tr>
+<td><strong>Separar</strong></td>
+<td>lo convierte en un objeto normal en el mismo lugar, abajo del todo en la página. Después se puede mover, escalar y girar</td>
+</tr>
+<tr>
+<td><strong>Quitar</strong></td>
+<td>lo elimina (también con <code>Supr</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Cada cambio es un paso de deshacer. <code>Esc</code> o un clic en otro objeto anula la selección. El <a href="#simple-contextmenu">menú contextual</a> de un lugar vacío ofrece además <strong>Editar fondo</strong> y <strong>Quitar fondo</strong>. Recolorear mediante la <a href="#simple-marke-styles">Marca</a> sigue funcionando.</p>
 <h3 id="simple-elemente-mockups"><a name="simple-elemente-mockups"></a>Mockups</h3>
 <p>Un <strong>mockup</strong> muestra su diseño sobre una foto: el folleto en dos manos, la tarjeta de visita entre los dedos, el cartel enmarcado en la pared, el sitio web en el portátil, la etiqueta en la taza. Así usted y sus clientes ven cómo queda el resultado impreso antes de que vaya a la imprenta.</p>
 <p>Las fotos están ordenadas por grupos:</p>
@@ -1211,7 +1247,7 @@ AskPerspective=0
 <li><strong>Hacer clic</strong> inserta la composición en el centro de la página, como máximo con tres quintos de la anchura de la página. <strong>Arrastrar</strong> la coloca donde suelte el botón del ratón. Ambas acciones son un paso de deshacer.</li>
 <li><strong>Cambiar el texto:</strong> haga doble clic en un texto del grupo y escriba el suyo.</li>
 <li><strong>Colores:</strong> las composiciones llegan con los colores del documento (paquete de CI o <a href="#simple-marke-styles">paleta de colores</a>); después, cámbielos con <strong>Cambiar colores</strong> en la barra contextual.</li>
-<li><strong>Fuentes:</strong> de fábrica, cada composición usa fuentes libres que vienen con TANGENTA. Si el documento tiene un paquete de CI o un <a href="#simple-marke-fonts">par de fuentes</a>, encima aparece el interruptor <strong>Con las fuentes del CI</strong> o <strong>Con las fuentes del documento</strong>: activado, los títulos llegan con la fuente de títulos y los demás textos con la fuente de texto. Si el CI no permite fuentes ajenas, el interruptor está siempre activado.</li>
+<li><strong>Fuentes:</strong> de fábrica, cada composición usa fuentes libres que vienen con TANGENTA. Si el documento tiene un paquete de CI o un <a href="#simple-marke-brandings">branding</a>, encima aparece el interruptor <strong>Con las fuentes del CI</strong> o <strong>Con las fuentes del documento</strong>: activado, los títulos llegan con la fuente de títulos y los demás textos con la fuente de texto. Si el CI no permite fuentes ajenas, el interruptor está siempre activado.</li>
 </ul>
 <p>Si en su equipo falta alguna de las fuentes previstas, TANGENTA usa una similar que esté instalada. Con <strong>Herramientas &gt; Instalar fuentes</strong> puede instalar después las fuentes incluidas.</p>
 <h2 id="simple-fotos"><a name="simple-fotos"></a>Fotos</h2>
@@ -1262,7 +1298,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Si el documento no está vinculado a ningún paquete de CI, la pestaña lo indica y ofrece <strong>Vincular paquete de CI …</strong> (véase <a href="17-ci-projekte.html#dlg-ci-link">Vincular un documento a un CI</a>). Debajo aparecen los <strong>Colores del documento</strong>, listos para hacer clic.</p>
+<p>Si el documento no está vinculado a ningún paquete de CI, la pestaña lo indica y ofrece <strong>Vincular paquete de CI …</strong> (véase <a href="17-ci-projekte.html#dlg-ci-link">Vincular un documento a un CI</a>). Debajo aparecen los <strong>Colores del documento</strong>: un clic en un color abre la selección de color, y el color elegido lo sustituye en todo el documento, en todas las páginas, en un solo paso de deshacer (como <a href="#simple-color-replace">Cambiar el color en todas partes</a>).</p>
 <h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>Estilo del documento</h3>
 <p>En <strong>Estilo del documento</strong> cambia los colores y las fuentes de todo el documento de una vez: todas las páginas, un clic, un paso de deshacer. Así adapta una plantilla en segundos a los colores de su asociación o de su empresa, también sin paquete de CI.</p>
 <h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>Funciones de color</h4>
@@ -1303,15 +1339,17 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Un clic en un campo abre la selección de color; el color nuevo sustituye esa función en todo el documento. Los tonos más claros y más oscuros del mismo color cambian con él: un tono suave del color principal se convierte en un tono suave del nuevo. Un campo discontinuo significa que esa función aún falta en el documento; en el caso del fondo, un clic establece entonces el color de fondo de las páginas.</p>
-<h4 id="simple-marke-palettes"><a name="simple-marke-palettes"></a>Paletas de colores</h4>
-<p>Casi 100 paletas de cinco colores cada una, uno para cada función; en cada paleta el texto destaca claramente sobre el fondo. Un clic cambia los colores del documento: superficies, degradados, patrones, contornos, texto, sombras de bloque, tablas y gráficos, además de los estilos de párrafo, la <a href="05-fuellung-kontur.html">paleta del documento</a> y el color de fondo de las páginas. Si el documento aún no tiene fondo y el fondo de la paleta no es blanco, las páginas lo reciben como color de fondo, para que, por ejemplo, el texto claro de una paleta oscura siga siendo legible. En cambio, si el fondo es oscuro o de un color intenso (por ejemplo, un cartel rojo con texto blanco) y la paleta es clara, lo claro y lo oscuro se mantienen como están: el fondo toma el color principal de la paleta (o su color de texto oscuro) y el texto, su fondo claro. <strong>Mostrar las … paletas ›</strong> las muestra todas. La paleta elegida aparece enmarcada.</p>
-<p>Después, la paleta cuenta como estilo del documento y se guarda con él: las formas, pegatinas, diseños, textos y combinaciones de fuentes nuevos llegan con sus colores.</p>
-<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Pares de fuentes</h4>
-<p>Unos 20 pares de una fuente de títulos y una fuente de texto, por ejemplo <strong>Clásico</strong>, <strong>Moderno</strong>, <strong>Cartel</strong>, <strong>Elegante</strong> o <strong>Manuscrito</strong>. Un clic pone todos los títulos en la fuente de títulos y el resto del texto en la fuente de texto. Cuenta como título lo que es claramente más grande que el texto normal (al menos una cuarta parte), los párrafos con un estilo de título y los textos «Título» y «Subtítulo» de la pestaña Texto. Los estilos de párrafo cambian también. Después, los textos nuevos llegan con el par de fuentes. Un par que aparece en gris necesita una fuente que falta en su equipo; su información sobre herramientas la indica.</p>
+<p>Un clic en un campo abre la selección de color (con <strong>Más colores …</strong>); el color nuevo sustituye esa función en todo el documento. Los tonos más claros y más oscuros del mismo color cambian con él: un tono suave del color principal se convierte en un tono suave del nuevo. Un campo discontinuo significa que esa función aún falta en el documento; también entonces un clic abre la selección de color: en el fondo establece el color de fondo de las páginas, en las demás funciones los elementos, diseños y textos nuevos llevan ese color.</p>
+<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Fuentes del documento</h4>
+<p>Debajo de las funciones de color están la <strong>fuente de títulos</strong> (la fuente más grande del documento) y la <strong>fuente de texto</strong> (la que tiene más caracteres), cada una escrita con su propia fuente. Un clic abre una lista con un campo de búsqueda; la fuente elegida se aplica a todos los títulos o a todo el resto del texto, los estilos de párrafo cambian con ella, en un solo paso de deshacer. Cuentan como títulos los textos claramente más grandes que el texto corrido (al menos una cuarta parte), los párrafos con un estilo de título y los textos «Título» y «Subtítulo» de la pestaña Texto.</p>
+<h4 id="simple-marke-brandings"><a name="simple-marke-brandings"></a>Brandings</h4>
+<p>Un <strong>branding</strong> es un conjunto de colores y fuentes: una paleta de cinco colores, uno para cada función, y un par de fuentes formado por la fuente de títulos y la de texto. Hay unos 100 brandings, ordenados por categorías: <strong>Profesional</strong>, <strong>Moderno</strong>, <strong>Elegante</strong>, <strong>Folleto</strong>, <strong>Cálido</strong>, <strong>Frío</strong>, <strong>Naturaleza</strong>, <strong>Juguetón</strong>, <strong>Primavera</strong>, <strong>Verano</strong>, <strong>Otoño</strong>, <strong>Invierno</strong>, <strong>Retro</strong> y <strong>Festivo</strong>. Cada categoría muestra una fila de tres ejemplos; <strong>Mostrar todo ›</strong> muestra la categoría completa, <strong>‹ Todos los brandings</strong> vuelve atrás. Las miniaturas muestran una página pequeña con los colores del branding y un título en la fuente de títulos.</p>
+<p>Si deja el ratón un momento sobre un branding, junto a la tira de páginas aparece una página de muestra grande: título y subtítulo en la fuente de títulos, un párrafo en la fuente de texto, las superficies de color en el color principal, secundario y de acento, el color de fondo como página y un campo de foto como marcador de posición. Así ve con exactitud los colores y las fuentes sin cambiar nada. La vista previa desaparece en cuanto el ratón sale de la miniatura.</p>
+<p>Un clic aplica el branding a todo el documento, en un solo paso de deshacer. Los colores recolorean el documento: superficies, degradados, motivos, contornos, texto, sombras de bloque, tablas y gráficos, además de los estilos de párrafo, la <a href="05-fuellung-kontur.html">paleta del documento</a> y el color de fondo de las páginas. Si el documento aún no tiene fondo y el fondo de la paleta no es blanco, las páginas lo reciben como color de fondo, para que, por ejemplo, el texto claro de una paleta oscura siga siendo legible. Si, en cambio, el fondo es oscuro o de un color intenso (por ejemplo, un cartel rojo con texto blanco) y la paleta es clara, lo claro y lo oscuro se quedan como están: el fondo toma el color principal de la paleta (o su color de texto oscuro), el texto su fondo claro. Las fuentes: todos los títulos llevan la fuente de títulos, el resto del texto la fuente de texto.</p>
+<p>El branding elegido cuenta después como estilo del documento y se guarda con él: las formas, pegatinas, diseños, textos y combinaciones de fuentes nuevos llevan sus colores y fuentes. El branding elegido aparece enmarcado. Una miniatura en gris necesita una fuente que falta en su equipo; su información emergente y el aviso de arriba llevan a <strong>Instalar fuentes …</strong>.</p>
 <h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>Qué se mantiene</h4>
 <p>Los objetos y las capas bloqueados conservan sus colores y fuentes (el fondo bloqueado de la capa «Fondo» sí cambia de color), igual que las fotos y los mockups. Los colores vinculados a un color corporativo del CI siguen unidos al CI.</p>
-<p>Con paquete de CI aparecen primero los <strong>Colores corporativos</strong> como paleta y las <strong>Fuentes</strong> del CI como par. Si el CI no permite colores o fuentes ajenos, solo están estos.</p>
+<p>Con paquete de CI aparece primero el <strong>CI</strong> como branding (colores corporativos y fuentes del CI). Si el CI no permite colores ni fuentes ajenos, solo está este; si permite solo uno de los dos, los brandings cambian únicamente la parte permitida.</p>
 <h3 id="simple-photo-colors"><a name="simple-photo-colors"></a>Colores de las fotos</h3>
 <p>Si el documento tiene fotos, la sección <strong>Colores de las fotos</strong> muestra sus colores principales (primero los de las fotos de la página actual). Un clic en un color colorea el objeto seleccionado. <strong>Aplicar como paleta de colores</strong> crea con ellos una paleta: los colores más intensos pasan a ser el color principal y el secundario, el más claro (aclarado) el fondo y el más oscuro el color del texto. Los mismos colores de las fotos aparecen en la selección de color de la barra contextual, en <strong>Colores de fotos</strong>. Los colores de una sola foto se aplican con el botón derecho del ratón sobre la foto: <strong>Usar los colores de la foto</strong>.</p>
 <h3 id="simple-color-replace"><a name="simple-color-replace"></a>Cambiar el color en todas partes</h3>
@@ -1501,12 +1539,16 @@ AskPerspective=0
 <td>tabla</td>
 <td><strong>Estilo</strong>, <strong>Color</strong>, <strong>Líneas</strong>, <strong>Transparencia</strong>; véase <a href="#simple-elemente-tables">Tablas</a></td>
 </tr>
+<tr>
+<td>fondo de la página</td>
+<td><strong>Color</strong> o <strong>Color 1</strong>, <strong>Color 2</strong> y <strong>Dirección</strong> o <strong>Motivo</strong>, <strong>Base</strong> y <strong>Tamaño</strong>, además de <strong>Transparencia</strong>, <strong>Cambiar …</strong>, <strong>Separar</strong> y <strong>Quitar</strong>; véase <a href="#simple-elemente-backgrounds">Fondos</a></td>
+</tr>
 </tbody>
 </table>
-<p>Con cualquier selección se añaden: <strong>Posición</strong> (hacia delante y hacia atrás, alinear con la página; véase <a href="#simple-position">Posición</a>), <strong>Copiar formato</strong> (véase <a href="#simple-format-painter">Copiar formato</a>), <strong>Duplicar</strong> (<code>Ctrl+D</code>), <strong>Eliminar</strong> (<code>Del</code>), <strong>Bloquear</strong> o <strong>Desbloquear</strong> y <strong>Más …</strong>.</p>
+<p>Con cualquier selección (salvo el fondo) se añaden: <strong>Posición</strong> (hacia delante y hacia atrás, alinear con la página; véase <a href="#simple-position">Posición</a>), <strong>Copiar formato</strong> (véase <a href="#simple-format-painter">Copiar formato</a>), <strong>Duplicar</strong> (<code>Ctrl+D</code>), <strong>Eliminar</strong> (<code>Del</code>), <strong>Bloquear</strong> o <strong>Desbloquear</strong> y <strong>Más …</strong>.</p>
 <p>Si la ventana es estrecha, los botones solo muestran su icono (el nombre aparece entonces en la información sobre herramientas) y el campo de la fuente se estrecha.</p>
 <p><strong>Más …</strong> abre los cuadros de diálogo completos como en «Avanzado»; según la selección, por ejemplo <strong>Carácter y párrafo …</strong>, <strong>Estilos …</strong>, <strong>Relleno …</strong>, <strong>Relleno degradado …</strong>, <strong>Pluma de contorno …</strong>, <strong>Esquinas …</strong>, <strong>Transformar …</strong> y <strong>Propiedades de objeto …</strong>. Si no hay nada seleccionado, ofrece <strong>Configurar página …</strong>, <strong>Fondo …</strong> y <strong>Administrar páginas …</strong>; con una imagen, todos los comandos del menú <strong>Mapas de bits</strong>.</p>
-<p><strong>Elegir colores:</strong> un botón de color abre una selección con los <strong>Colores corporativos</strong> del CI, los <strong>Colores del documento</strong>, los <strong>Colores de fotos</strong> (colores principales de las fotos del documento; véase <a href="#simple-photo-colors">Colores de las fotos</a>) y los <strong>Colores básicos</strong> (40 colores: tonos de gris y luego un tono por columna en los grados claro, intenso, profundo y oscuro); <strong>Ninguno</strong> quita el color y <strong>Más colores …</strong> abre el cuadro de diálogo de color completo. Un color corporativo queda vinculado al CI. Si el color anterior aparece también en otras partes del documento, abajo aparece el interruptor <strong>Cambiar en todas partes</strong>: activado, el color elegido lo sustituye en todas las páginas; véase <a href="#simple-color-replace">Cambiar el color en todas partes</a>.</p>
+<p><strong>Elegir colores:</strong> un botón de color abre una selección con los <strong>Colores corporativos</strong> del CI, los <strong>Colores del documento</strong>, los <strong>Colores de fotos</strong> (colores principales de las fotos del documento; véase <a href="#simple-photo-colors">Colores de las fotos</a>) y los <strong>Colores básicos</strong> (40 colores: tonos de gris y luego un tono por columna en los grados claro, intenso, profundo y oscuro); <strong>Ninguno</strong> quita el color y <strong>Más colores …</strong> abre el cuadro de diálogo de color completo. Un color corporativo queda vinculado al CI. En un <strong>relleno</strong> (no en el contorno ni en el texto) siguen los <strong>Degradados</strong> como en <a href="#simple-elemente-backgrounds">Fondos</a>, los dos primeros con los colores del documento; <strong>Mostrar todo</strong> los muestra todos. Un clic rellena los objetos seleccionados con el degradado; su dirección depende del objeto. El degradado actual aparece marcado. Si el color anterior aparece también en otras partes del documento, abajo aparece el interruptor <strong>Cambiar en todas partes</strong>: activado, el color elegido lo sustituye en todas las páginas; véase <a href="#simple-color-replace">Cambiar el color en todas partes</a>.</p>
 <p><strong>Sangrado:</strong> hasta dónde pueden sobrepasar el borde de la página los fondos y las imágenes. Las imprentas suelen pedir 3 mm. El valor también se aplica a <strong>PDF para la imprenta</strong>.</p>
 <h3 id="simple-context-text"><a name="simple-context-text"></a>Dar formato al texto</h3>
 <p>Si está editando un texto, los botones actúan sobre la selección o sobre el párrafo que contiene el cursor; si el texto solo está seleccionado, sobre todo el texto.</p>
@@ -1794,7 +1836,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Un clic con el botón derecho en un lugar vacío ofrece <strong>Pegar</strong>, <strong>Seleccionar todo</strong> y <strong>Todos los comandos …</strong>.</p>
+<p>Un clic con el botón derecho en un lugar vacío ofrece <strong>Pegar</strong>, <strong>Seleccionar todo</strong> y <strong>Todos los comandos …</strong>; si la página tiene un <a href="#simple-elemente-backgrounds">fondo</a>, además <strong>Editar fondo</strong> (lo selecciona, la barra contextual muestra sus botones) y <strong>Quitar fondo</strong>.</p>
 <h2 id="simple-image"><a name="simple-image"></a>Editar imágenes</h2>
 <p>Cuando selecciona una imagen, la barra contextual muestra las herramientas de imagen. Ofrecen las funciones de imagen de «Avanzado» en forma sencilla: un clic o unas pocas propuestas con vista previa, como mucho un control deslizante <strong>Intensidad</strong> y luego <strong>Aplicar</strong>. <strong>Más …</strong> abre en cada caso el cuadro de diálogo completo con todos los ajustes. Cada <strong>Aplicar</strong> es un paso de deshacer.</p>
 <table>
@@ -2001,6 +2043,8 @@ AskPerspective=0
 <li><strong>Ver › Páginas a la derecha</strong>: de nuevo vertical a la derecha.</li>
 </ul>
 <p>Los mismos dos comandos están en el menú contextual de la tira. TANGENTA recuerda su elección para el próximo inicio. Si abre con <strong>Más …</strong> una ventana acoplable como <strong>Propiedades del objeto</strong>, queda a la izquierda de la tira; la tira conserva su anchura.</p>
+<h3 id="simple-pages-size"><a name="simple-pages-size"></a>Tamaño de la tira</h3>
+<p>Arrastre la tira por su borde hacia la página para hacerla más ancha o más estrecha (abajo: más alta o más baja): las miniaturas crecen y se reducen con ella y se mantienen nítidas. Con una tira muy estrecha, el número de página aparece en la miniatura. TANGENTA recuerda el tamaño por separado para la derecha y para abajo.</p>
 <p>En una ventana pequeña la tira se vuelve más compacta: las miniaturas se hacen más pequeñas y llevan su propio número. A la derecha ocurre en una ventana estrecha (menos de 1400 píxeles de ancho), abajo en una ventana baja (menos de 900 píxeles de alto). Así queda más espacio para la página.</p>
 <h2 id="simple-resize"><a name="simple-resize"></a>Cambiar tamaño</h2>
 <p><strong>Cambiar tamaño …</strong> en la barra superior o en el menú <strong>Archivo</strong> convierte su documento en el mismo documento con otro formato, por ejemplo un cartel A4 en una publicación de Instagram.</p>
@@ -2038,7 +2082,7 @@ AskPerspective=0
 <p><strong>Consejo:</strong> TANGENTA convierte los formatos en píxeles a mm con 96 ppp. Al descargar como imagen, la imagen se genera exactamente con esos píxeles.</p>
 </blockquote>
 <h2 id="simple-download"><a name="simple-download"></a>Descargar</h2>
-<p><strong>Descargar</strong> en la barra superior (o <strong>Archivo &gt; Descargar …</strong>) no pregunta por formatos de archivo, sino por la finalidad:</p>
+<p><strong>Archivo &gt; Descargar …</strong> no pregunta por formatos de archivo, sino por la finalidad:</p>
 <table>
 <thead>
 <tr>
@@ -2070,7 +2114,7 @@ AskPerspective=0
 </tbody>
 </table>
 <ol>
-<li>Haga clic en <strong>Descargar</strong> y elija la finalidad.</li>
+<li>Elija <strong>Archivo &gt; Descargar …</strong> y después la finalidad.</li>
 <li>En <strong>Páginas:</strong>, elija <strong>Todas</strong> o <strong>Solo</strong> e introduzca las páginas, por ejemplo <code>1-3, 5</code>.</li>
 <li>Haga clic en <strong>Descargar</strong> y elija la carpeta y el nombre del archivo. Para la imprenta, TANGENTA propone «Nombre – listo-para-imprimir.pdf».</li>
 </ol>
@@ -2088,7 +2132,7 @@ AskPerspective=0
 <li><strong>Corregir</strong> soluciona el problema con un clic, cuando es posible; después, TANGENTA vuelve a comprobar. Cada <strong>Corregir</strong> es un paso de deshacer.</li>
 <li><strong>Descargar de todos modos</strong> genera el PDF tal como está; <strong>Cancelar</strong> no genera nada.</li>
 </ul>
-<p>La lista también se abre sin descargar: <strong>Comprobar antes de imprimir …</strong> en el desplegable <strong>Descargar</strong>, debajo de <strong>PDF para la imprenta</strong>, o <strong>Archivo &gt; Comprobar antes de imprimir …</strong>. Allí, <strong>Descargar PDF para la imprenta …</strong> descarga después sin más comprobaciones.</p>
+<p>La lista también se abre sin descargar: <strong>Comprobar antes de imprimir …</strong> en el desplegable de <strong>Archivo &gt; Descargar …</strong>, debajo de <strong>PDF para la imprenta</strong>, o <strong>Archivo &gt; Comprobar antes de imprimir …</strong>. Allí, <strong>Descargar PDF para la imprenta …</strong> descarga después sin más comprobaciones.</p>
 <table>
 <thead>
 <tr>
@@ -2197,7 +2241,7 @@ AskPerspective=0
 <ol>
 <li><strong>Todo para insertar</strong> señala la barra lateral.</li>
 <li><strong>Editar</strong> señala la barra contextual.</li>
-<li><strong>¿Listo?</strong> señala <strong>Descargar</strong>.</li>
+<li><strong>¿Listo?</strong> señala la barra de menús y nombra <strong>Archivo &gt; Descargar …</strong>.</li>
 </ol>
 <p><strong>Siguiente</strong> pasa a la siguiente sugerencia, <strong>Listo</strong> cierra la última y <strong>Omitir</strong> las cierra todas. Las sugerencias solo aparecen cuando hay un documento abierto, nunca sobre la página de inicio y nunca junto con la pregunta por la perspectiva. No bloquean nada: puede seguir trabajando al lado.</p>
 <p>TANGENTA muestra las sugerencias solo una vez. <strong>Ayuda &gt; Volver a mostrar las sugerencias</strong> (solo en «Sencillo») las muestra de nuevo.</p>

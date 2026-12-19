@@ -14,6 +14,7 @@
 #include "PropertyBar.h"
 #include "ResizeDocumentDialog.h"
 #include "SimpleDownload.h"
+#include "SimpleElementsRegister.h"
 #include "SimpleHints.h"
 #include "SimpleImageWidgets.h"
 #include "SimplePageStrip.h"
@@ -22,6 +23,7 @@
 #include "StartPanel.h"
 #include "TransformDocker.h"
 
+#include <QMenuBar>
 #include <QAction>
 #include <QApplication>
 #include <QDir>
@@ -89,7 +91,6 @@ void MainWindow::setupSimpleBars()
     insertToolBarBreak(m_propertyBar);
     connect(m_simpleTopBar, &SimpleTopBar::startPageRequested, this, &MainWindow::showStartPage);
     connect(m_simpleTopBar, &SimpleTopBar::resizeRequested, this, &MainWindow::resizeDocument);
-    connect(m_simpleTopBar, &SimpleTopBar::downloadRequested, this, &MainWindow::showDownloadPanel);
     connect(m_simpleTopBar, &SimpleTopBar::searchRequested, this, [this] { showCommandSearch(); });
     m_perspectives->registerWidget(m_simpleTopBar, Perspective::Simple);
 
@@ -110,6 +111,14 @@ void MainWindow::setupSimpleBars()
     if (QToolButton* more = imageBar->button(QStringLiteral("more")))
         more->setVisible(false);
     bar->setImageSection(imageBar);
+    // Gewählter Seitenhintergrund › «Ändern …»: Elemente › Hintergründe
+    connect(bar, &PropertyBar::backgroundCatalogRequested, this, [this] {
+        m_simpleSidebar->setCurrent(QStringLiteral("elemente"));
+        if (auto* reg = qobject_cast<simple::ElementsRegister*>(m_simpleSidebar->registerWidget(QStringLiteral("elemente")))) {
+            reg->ensureBuilt();
+            reg->openSection(simple::Section::Backgrounds);
+        }
+    });
     connect(m_perspectives, &PerspectiveManager::changed, this, [this] {
         const bool simple = m_perspectives->current() == Perspective::Simple;
         propertyBar()->setCompact(simple);
@@ -144,8 +153,8 @@ void MainWindow::setupSimpleHints()
          tr("Hier finden Sie Vorlagen, Elemente, Text und Fotos: anklicken oder auf die Seite ziehen.")},
         {[this]() -> QWidget* { return m_propertyBar; }, tr("Ändern"),
          tr("Wählen Sie etwas auf der Seite aus – hier oben ändern Sie dann Farbe, Schrift und Grösse.")},
-        {[this]() -> QWidget* { return m_simpleTopBar ? static_cast<QWidget*>(m_simpleTopBar->downloadButton()) : nullptr; }, tr("Fertig?"),
-         tr("Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.")},
+        {[this]() -> QWidget* { return menuBar(); }, tr("Fertig?"),
+         tr("Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.")},
     });
     m_simpleHints->setReady([this] {
         return m_perspectives && m_perspectives->current() == Perspective::Simple && !m_documentless && !m_startOverlay && isVisible()
@@ -154,7 +163,7 @@ void MainWindow::setupSimpleHints()
     // Hilfe › «Hinweise wieder anzeigen» (nur in «Einfach»; das Menü Hilfe ist in beiden Perspektiven dasselbe)
     auto* again = new QAction(icon(QStringLiteral("help-contents")), tr("Hinweise wieder anzeigen"), this);
     again->setObjectName(QStringLiteral("helpShowHints"));
-    again->setStatusTip(tr("Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen"));
+    again->setStatusTip(tr("Die drei Hinweise zu Seitenleiste, Kontextleiste und «Datei › Herunterladen …» noch einmal zeigen"));
     connect(again, &QAction::triggered, this, [this] { m_simpleHints->reset(); });
     if (QMenu* help = findChild<QMenu*>(QStringLiteral("menu-help"))) {
         QAction* about = findChild<QAction*>(QStringLiteral("about"));
@@ -300,7 +309,7 @@ void MainWindow::showDownloadPanel()
     connect(panel, &DownloadPanel::downloadRequested, this,
             [this](download::Purpose purpose, const QList<int>& pages) { downloadFor(int(purpose), pages); });
     connect(panel, &DownloadPanel::checkRequested, this, [this](const QList<int>& pages) { showPrintCheck(pages); });
-    QWidget* anchor = m_simpleTopBar && m_simpleTopBar->isVisible() ? static_cast<QWidget*>(m_simpleTopBar->downloadButton()) : m_canvas;
+    QWidget* anchor = menuBar() && menuBar()->isVisible() ? static_cast<QWidget*>(menuBar()) : m_canvas;
     panel->popup(anchor);
 }
 

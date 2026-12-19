@@ -1395,7 +1395,7 @@ bool Editor::isLocked(NodeId id) const
         if (const auto* o = node_cast<DrawObject>(n); o && o->locked())
             return true;
     }
-    return false;
+    return isPageBackground(id); // gesperrte Ebene «Hintergrund» (EditorSimple.cpp)
 }
 
 void Editor::setSelectionLocked(bool locked)

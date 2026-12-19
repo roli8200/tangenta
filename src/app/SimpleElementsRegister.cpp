@@ -236,14 +236,17 @@ public:
     {
         const bool enabled = option.state & QStyle::State_Enabled;
         const bool hover = enabled && (option.state & QStyle::State_MouseOver);
-        const QRectF r = QRectF(option.rect).adjusted(0.5, 0.5, -0.5, -0.5);
+        const int item = index.data(Qt::UserRole).toInt();
+        // Markiert (aktueller Hintergrund): wie gewählte Kacheln anderswo, kräftiger Rahmen in der Akzentfarbe
+        const bool marked = m_source.tileMarked(item);
+        const double inset = marked ? 1.0 : 0.5;
+        const QRectF r = QRectF(option.rect).adjusted(inset, inset, -inset, -inset);
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
-        p->setPen(QPen(hover ? theme::color(theme::Ui::Accent) : theme::color(theme::Ui::FieldBorder), hover ? 1.5 : 1.0));
-        p->setBrush(hover ? theme::color(theme::Ui::Hover) : theme::color(theme::Ui::Field));
+        p->setPen(QPen(hover || marked ? theme::color(theme::Ui::Accent) : theme::color(theme::Ui::FieldBorder), marked ? 2.0 : hover ? 1.5 : 1.0));
+        p->setBrush(marked ? theme::color(theme::Ui::Checked) : hover ? theme::color(theme::Ui::Hover) : theme::color(theme::Ui::Field));
         const double radius = std::min(8.0, r.width() * 0.14);
         p->drawRoundedRect(r, radius, radius);
-        const int item = index.data(Qt::UserRole).toInt();
         const int pad = std::max(3, int(std::round(std::min(r.width(), r.height()) * 0.1)));
         const QSize inner = option.rect.size() - QSize(2 * pad, 2 * pad);
         const qreal dpr = m_view->devicePixelRatioF();
@@ -1258,6 +1261,8 @@ QString ElementsRegister::toolTip(int item) const
         return SimpleSidebar::tr("Diagramme folgen in dieser Version.");
     if (e.id.startsWith(QLatin1String("grid-")) || e.id.startsWith(QLatin1String("frame-")))
         return SimpleSidebar::tr("%1\nFoto darauf ziehen füllt den Rahmen").arg(e.name);
+    if (e.section == Section::Backgrounds && !e.id.isEmpty() && e.id == m_markedBackground)
+        return SimpleSidebar::tr("%1\nDer aktuelle Hintergrund dieser Seite").arg(e.name);
     if (e.section == Section::Backgrounds && e.id != QLatin1String("bg-none"))
         return SimpleSidebar::tr("%1\nKlick setzt den Hintergrund der Seite").arg(e.name);
     if (e.section == Section::Mockups)
@@ -1280,11 +1285,44 @@ QString ElementsRegister::tileDragData(int item) const
     return QStringLiteral("shape:") + tileId(item);
 }
 
+bool ElementsRegister::tileMarked(int item) const
+{
+    return !m_markedBackground.isEmpty() && tileId(item) == m_markedBackground;
+}
+
+void ElementsRegister::updateMarkedBackground()
+{
+    QString marked;
+    const Editor& ed = m_bar.editor();
+    const DrawObject* bg = ed.pageBackground();
+    // Unverändert: dieselbe Füllung wie der Eintrag (mit den Farben des Dokuments), deckend
+    if (bg && m_catalog && bg->effect(Effect::Transparency).maximum() <= 0.0) {
+        const Fill fill = bg->style().fill;
+        const ElementColors colors = elementColors(ed);
+        for (int i : m_catalog->section(Section::Backgrounds)) {
+            const QString& id = m_catalog->elements()[i].id;
+            if (id == QLatin1String("bg-none"))
+                continue;
+            if (const std::optional<Fill> f = backgroundFill(id, colors); f && *f == fill) {
+                marked = id;
+                break;
+            }
+        }
+    }
+    if (marked == m_markedBackground)
+        return;
+    m_markedBackground = marked;
+    if (m_built)
+        allViews([](TileView* v) { v->viewport()->update(); });
+}
+
 void ElementsRegister::activate(const QString& id)
 {
     if (const int i = m_catalog ? m_catalog->indexOf(id) : -1; i >= 0 && !isEnabled(i))
         return;
     m_bar.insertElement(id);
+    if (id.startsWith(QLatin1String("bg-")))
+        updateMarkedBackground(); // gleich markieren
     if (id != QLatin1String("bg-none"))
         Usage::instance().noteUsed(QStringLiteral("elemente"), id); // «Zuletzt verwendet»
 }
@@ -1316,6 +1354,7 @@ void ElementsRegister::updateContext(bool force)
         colors << link.colors();
     colors << ed.document().paletteColors();
     const bool backgrounds = m_catalog->setBackgroundColors(colors);
+    updateMarkedBackground();
     if (key == m_context && !force && !backgrounds)
         return;
     m_context = key;

@@ -152,6 +152,13 @@ double gridGap(const QRectF& area);
 // Hintergründe: Fläche über die Seite samt Anschnitt (mindestens 3 mm), Füllung zur Kennung
 QRectF backgroundArea(const Editor& editor);
 std::optional<Fill> backgroundFill(const QString& id, const ElementColors& colors);
+// Verlauf eines Hintergrunds von from nach to: von oben (0), diagonal (1), von links (2), kreisförmig (3); dazu die Art eines
+// vorhandenen Verlaufs (-1 = keine der vier, z. B. selbst gezogen). Kontextleiste «Hintergrund» (ROKA 19.12.2026)
+Fill backgroundGradient(const Color& from, const Color& to, int kind);
+int backgroundGradientKind(const Fill& fill);
+// Die Farbverläufe von Elemente › Hintergründe in der Reihenfolge der Daten (samt den zwei aus den Dokumentfarben): Kennung
+// und Name; die Füllung liefert backgroundFill. Farbwahl der Kontextleiste (SimpleColorPopup::setGradients)
+QList<std::pair<QString, QString>> backgroundGradients();
 int backgroundGradientCount();
 int backgroundPatternCount();
 

@@ -24809,7 +24809,8 @@ private:
         {
             QSettings s;
             for (const char* key : {"ui/perspective", "ui/perspectiveCustom", "perspectives", "options/ws/general/startPerspective",
-                                    "options/ws/general/askPerspective", SimplePageStrip::kPlacementKey, SimplePageStrip::kPlacementVersionKey})
+                                    "options/ws/general/askPerspective", SimplePageStrip::kPlacementKey, SimplePageStrip::kPlacementVersionKey,
+                                    SimplePageStrip::kExtentKeyRight, SimplePageStrip::kExtentKeyBottom})
                 s.remove(QString::fromLatin1(key));
         }
     };
@@ -26711,11 +26712,13 @@ private slots:
         ed.setPageSize(QSizeF(420, 297), true);
         QCOMPARE(top->formatLabel()->text(), QStringLiteral("A3 Querformat · 420 × 297 mm"));
         QCOMPARE(top->nameLabel()->text(), window.documentBaseName());
-        // schmales Fenster: Name und Format werden gekürzt, «Herunterladen» bleibt ganz sichtbar
+        // schmales Fenster: Name und Format werden gekürzt, «Suchen» bleibt ganz sichtbar
         window.resize(700, 700);
         QTRY_VERIFY(top->width() <= 700);
-        QTRY_VERIFY(top->downloadButton()->isVisible()
-                    && top->downloadButton()->mapTo(top, QPoint(top->downloadButton()->width(), 0)).x() <= top->width());
+        // der Knopf «Herunterladen» ist weg (ROKA 19.12.2026): Datei › Herunterladen …; rechts bleibt «Suchen» ganz sichtbar
+        QVERIFY(!top->findChild<QToolButton*>(QStringLiteral("simpleDownload")));
+        QTRY_VERIFY(top->searchButton()->isVisible()
+                    && top->searchButton()->mapTo(top, QPoint(top->searchButton()->width(), 0)).x() <= top->width());
         window.resize(1280, 860);
         // Rückgängig und Wiederholen über die Leiste
         const NodeId id = ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 30)), QStringLiteral("R"));
@@ -27099,7 +27102,7 @@ private slots:
         ed.setCurrentPageIndex(0);
         QCOMPARE(ed.document().pageCount(), 2);
 
-        QTest::mouseClick(window.simpleTopBar()->downloadButton(), Qt::LeftButton);
+        window.findChild<QAction*>(QStringLiteral("fileDownload"))->trigger();
         DownloadPanel* panel = nullptr;
         QTRY_VERIFY((panel = window.findChild<DownloadPanel*>()) && panel->isVisible());
         QCOMPARE(panel->purposeButton(download::Purpose::PrintPdf)->text(), QStringLiteral("PDF für die Druckerei"));
@@ -27288,14 +27291,14 @@ private slots:
         QCOMPARE(workspace->currentWidget(), start);
         QVERIFY(top->startButton()->isChecked());
         QVERIFY(!undo->isEnabled()); // Befehle für das Dokument ruhen
-        QVERIFY(top->isEnabled() && top->startButton()->isEnabled() && !top->downloadButton()->isEnabled());
+        QVERIFY(top->isEnabled() && top->startButton()->isEnabled());
         QCOMPARE(ed.documentCount(), documents);
         QVERIFY(ed.document().find(id));
         simpleShots(window, QStringLiteral("startseite"));
         QTest::mouseClick(top->startButton(), Qt::LeftButton);
         QVERIFY(!window.isStartPageShown());
         QCOMPARE(workspace->currentWidget(), mdi);
-        QVERIFY(undo->isEnabled() && top->downloadButton()->isEnabled());
+        QVERIFY(undo->isEnabled());
         // Ein neues Dokument beendet die Startseite
         QTest::mouseClick(top->startButton(), Qt::LeftButton);
         QVERIFY(window.isStartPageShown());
@@ -28363,8 +28366,8 @@ private slots:
                     QTest::qWait(60);
                     QCoreApplication::processEvents();
                     // Wesentliches sichtbar und nicht abgeschnitten
-                    QVERIFY2(top->downloadButton()->isVisible(), qPrintable(prefix + name));
-                    QVERIFY2(window.rect().contains(QRect(top->downloadButton()->mapTo(&window, QPoint(0, 0)), top->downloadButton()->size())),
+                    QVERIFY2(top->searchButton()->isVisible(), qPrintable(prefix + name));
+                    QVERIFY2(window.rect().contains(QRect(top->searchButton()->mapTo(&window, QPoint(0, 0)), top->searchButton()->size())),
                              qPrintable(prefix + name));
                     const QStringList clippedTop = simpleClipped(top);
                     QVERIFY2(clippedTop.isEmpty(), qPrintable(prefix + name + QStringLiteral(": ") + clippedTop.join(QStringLiteral(", "))));
@@ -28393,12 +28396,12 @@ private slots:
                     QTest::qWait(60);
                     simpleOverviewShot(window, prefix + QStringLiteral("zugeklappt"));
                 }
-                // Herunterladen: Aufklapper unter dem Knopf
+                // Herunterladen: Aufklapper unter der Menüleiste (Datei › Herunterladen …)
                 ed.clearSelection();
-                QTest::mouseClick(top->downloadButton(), Qt::LeftButton);
+                window.findChild<QAction*>(QStringLiteral("fileDownload"))->trigger();
                 DownloadPanel* panel = nullptr;
                 QTRY_VERIFY((panel = window.findChild<DownloadPanel*>()) != nullptr && panel->isVisible());
-                QToolButton* download = top->downloadButton();
+                QWidget* download = window.menuBar();
                 simpleOverviewShot(window, prefix + QStringLiteral("herunterladen"), panel,
                                    download->mapTo(&window, QPoint(download->width() - panel->width(), download->height() + 4)));
                 panel->close();
@@ -29514,6 +29517,476 @@ private slots:
         cleanDocuments(window);
     }
 
+    // Hintergrund bearbeiten (ROKA 19.12.2026): Klick auf eine Stelle, an der nur der Hintergrund liegt, wählt ihn; er bleibt
+    // gesperrt (Maus und Pfeiltasten verschieben ihn nicht). Kontextleiste «Hintergrund» je Art (Farbe, Verlauf, Muster),
+    // Transparenz, «Lösen», «Entfernen», je ein Rückgängig-Schritt; Kontextmenü; markierte Kachel; «Fortgeschritten» bleibt
+    void simpleBackgroundEdit()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        simple::ElementsRegister* reg = openElements(window);
+        QVERIFY(reg);
+        Editor& ed = window.canvas()->editor();
+        Canvas* canvas = window.canvas();
+        PropertyBar* pbar = window.propertyBar();
+        SimpleSidebar* bar = window.simpleSidebar();
+        canvas->setTool(ToolId::Pick);
+        canvas->fitPage();
+        QTest::qWait(50);
+        auto shown = [pbar](const char* name) { return simpleVisible(pbar, QLatin1String(name)) != nullptr; };
+        auto button = [pbar](const char* name) { return qobject_cast<QToolButton*>(simpleVisible(pbar, QLatin1String(name))); };
+        auto at = [canvas](double x, double y) { return canvas->toScreen(QPointF(x, y)).toPoint(); };
+        auto pickColor = [&window](const Color& color) {
+            SimpleColorPopup* popup = nullptr;
+            if (!QTest::qWaitFor([&] {
+                    for (SimpleColorPopup* p : window.findChildren<SimpleColorPopup*>())
+                        if (p->isVisible())
+                            popup = p;
+                    return popup != nullptr;
+                }))
+                return false;
+            for (QToolButton* b : popup->findChildren<QToolButton*>())
+                if (b->property("color").toString() == color.toHex().left(7)) {
+                    QTest::mouseClick(b, Qt::LeftButton);
+                    return true;
+                }
+            popup->close();
+            return false;
+        };
+        auto slide = [](QToolButton* b, int value) {
+            QMenu* menu = b ? b->menu() : nullptr;
+            if (!menu)
+                return false;
+            emit menu->aboutToShow();
+            auto* slider = menu->findChild<QSlider*>(QStringLiteral("compactSlider"));
+            if (!slider)
+                return false;
+            slider->setValue(value);
+            return true;
+        };
+        auto shots = [](QWidget& w, const QString& name) {
+            const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+            if (dir.isEmpty())
+                return;
+            for (const bool dark : {false, true}) {
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                QTest::qWait(60);
+                w.grab().save(dir + QStringLiteral("/hintergrund-%1-%2.png").arg(name, dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+            }
+            theme::apply(theme::Scheme::Light);
+            QTest::qWait(20);
+        };
+        const QList<Color> basic = SimpleColorPopup::basicColors();
+        QVERIFY(basic.size() >= 3);
+
+        // Ein Rechteck in der Mitte, dazu ein Verlauf als Hintergrund: seine Kachel ist markiert
+        const NodeId rect = bar->insertElement(QStringLiteral("rect"));
+        QVERIFY(rect != InvalidNodeId);
+        const QRectF rectBounds = ed.document().findAs<DrawObject>(rect)->boundingRect();
+        ed.clearSelection();
+        simple::TileView* view = sectionViewWith(reg, simple::Section::Backgrounds, QStringLiteral("bg-grad-3"));
+        QVERIFY(clickTile(view, QStringLiteral("bg-grad-3")));
+        QVERIFY(ed.pageBackground() && ed.pageBackground()->style().fill.isGradient());
+        const NodeId bg = ed.pageBackground()->id();
+        const QRectF bgBounds = ed.pageBackground()->boundingRect();
+        QTRY_COMPARE(reg->markedBackground(), QStringLiteral("bg-grad-3"));
+        QVERIFY(reg->tileMarked(view->items().at(view->rowOf(QStringLiteral("bg-grad-3")))));
+        int marked = 0;
+        for (simple::TileView* v : reg->sectionViews())
+            for (int item : v->items())
+                marked += reg->tileMarked(item) ? 1 : 0;
+        QCOMPARE(marked, 1);
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            for (QWidget* w = view->parentWidget(); w; w = w->parentWidget())
+                if (auto* area = qobject_cast<QScrollArea*>(w); area && area->widget()) {
+                    const QPoint c = view->viewport()->mapTo(area->widget(), view->tileRect(view->rowOf(QStringLiteral("bg-grad-3"))).center());
+                    area->ensureVisible(c.x(), c.y(), 40, 160);
+                    break;
+                }
+            reg->flushThumbnails();
+            shots(*bar, QStringLiteral("kachel-markiert"));
+        }
+        ed.clearSelection();
+
+        // Klick auf eine leere Stelle der Seite wählt den Hintergrund; er bleibt gesperrt
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, at(8, 8));
+        QVERIFY(ed.pageBackgroundSelected());
+        QCOMPARE(ed.selection(), QList<NodeId>{bg});
+        QVERIFY(ed.isLocked(bg) && ed.pageBackgroundLayer()->locked());
+        QTRY_COMPARE(pbar->compactKind(), QStringLiteral("background"));
+        // Ziehen von dort: weiter ein Auswahlrahmen (umschliesst das Rechteck)
+        QTest::mousePress(canvas, Qt::LeftButton, {}, at(4, 4));
+        QTest::mouseMove(canvas, at(100, 150));
+        QTest::mouseMove(canvas, at(205, 292));
+        QTest::mouseRelease(canvas, Qt::LeftButton, {}, at(205, 292));
+        QCOMPARE(ed.selection(), QList<NodeId>{rect});
+        // Ziehen und Pfeiltasten verschieben ihn nicht (kein Rückgängig-Schritt)
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, at(8, 8));
+        QVERIFY(ed.pageBackgroundSelected());
+        int undo = ed.document().undoCount();
+        QTest::mousePress(canvas, Qt::LeftButton, {}, at(8, 8));
+        QTest::mouseMove(canvas, at(20, 20));
+        QTest::mouseMove(canvas, at(40, 30));
+        QTest::mouseRelease(canvas, Qt::LeftButton, {}, at(40, 30));
+        QCOMPARE(ed.document().findAs<DrawObject>(bg)->boundingRect(), bgBounds);
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, at(8, 8));
+        QVERIFY(ed.pageBackgroundSelected());
+        canvas->setFocus();
+        QTest::keyClick(canvas, Qt::Key_Right);
+        QTest::keyClick(canvas, Qt::Key_Down, Qt::ShiftModifier);
+        QCOMPARE(ed.document().findAs<DrawObject>(bg)->boundingRect(), bgBounds);
+        QCOMPARE(ed.document().undoCount(), undo);
+        QVERIFY(ed.pageBackgroundSelected());
+        QCOMPARE(ed.document().findAs<DrawObject>(rect)->boundingRect(), rectBounds);
+        // Esc hebt die Wahl auf, ein Klick auf ein anderes Objekt ebenso
+        QTest::keyClick(canvas, Qt::Key_Escape);
+        QVERIFY(ed.selection().isEmpty());
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, at(8, 8));
+        QVERIFY(ed.pageBackgroundSelected());
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, canvas->toScreen(rectBounds.center()).toPoint());
+        QCOMPARE(ed.selection(), QList<NodeId>{rect});
+
+        // Kontextleiste beim Verlauf: zwei Farben und Richtung, keine Position, kein Duplizieren
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, at(8, 8));
+        QTRY_VERIFY(shown("compactBackgroundFrom"));
+        for (const char* name : {"compactBackgroundTitle", "compactBackgroundTo", "compactBackgroundDirection", "compactBackgroundTransparency",
+                                 "compactBackgroundChange", "compactBackgroundDetach", "compactBackgroundRemove"})
+            QVERIFY2(shown(name), name);
+        for (const char* name : {"compactBackgroundColor", "compactBackgroundPatternColor", "compactBackgroundTile", "compactPosition",
+                                 "compactDuplicate", "compactLock", "compactFillColor"})
+            QVERIFY2(!shown(name), name);
+        shots(*pbar, QStringLiteral("kontextleiste-verlauf"));
+        shots(window, QStringLiteral("fenster-verlauf"));
+        // Erste Farbe: ein Rückgängig-Schritt, die Ebene bleibt gesperrt; danach entspricht er keiner Kachel mehr
+        undo = ed.document().undoCount();
+        QTest::mouseClick(button("compactBackgroundFrom"), Qt::LeftButton);
+        QVERIFY(pickColor(basic[1]));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        auto bgFill = [&ed] { return ed.pageBackground()->style().fill; };
+        QCOMPARE(bgFill().stops.first().color.toHex().left(7), basic[1].toHex().left(7));
+        QVERIFY(ed.pageBackgroundLayer()->locked() && ed.pageBackgroundSelected());
+        QTRY_COMPARE(reg->markedBackground(), QString());
+        ed.document().undo();
+        QVERIFY(bgFill() == simple::backgroundFill(QStringLiteral("bg-grad-3"), simple::elementColors(ed)).value());
+        QTRY_COMPARE(reg->markedBackground(), QStringLiteral("bg-grad-3"));
+        // Richtung: von links
+        const int kind = simple::backgroundGradientKind(bgFill());
+        QVERIFY(kind >= 0);
+        undo = ed.document().undoCount();
+        QMenu* directions = button("compactBackgroundDirection")->menu();
+        emit directions->aboutToShow();
+        auto* left = directions->findChild<QAction*>(QStringLiteral("compactBackgroundDirection-2"));
+        QVERIFY(left);
+        QVERIFY(directions->findChild<QAction*>(QStringLiteral("compactBackgroundDirection-%1").arg(kind))->isChecked());
+        left->trigger();
+        QCOMPARE(simple::backgroundGradientKind(bgFill()), 2);
+        QCOMPARE(bgFill().type, Fill::Type::Linear);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        ed.document().undo();
+        QCOMPARE(simple::backgroundGradientKind(bgFill()), kind);
+        // Transparenz wie bei anderen Objekten
+        undo = ed.document().undoCount();
+        QVERIFY(slide(button("compactBackgroundTransparency"), 30));
+        QCOMPARE(ed.pageBackground()->effect(Effect::Transparency).maximum(), 30.0);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(ed.pageBackgroundLayer()->locked());
+        ed.document().undo();
+        QCOMPARE(ed.pageBackground()->effect(Effect::Transparency).maximum(), 0.0);
+
+        // Farbe: ein anderer Hintergrund aus dem Register bleibt gewählt; ein Farbfeld
+        QString solid;
+        for (simple::TileView* v : reg->sectionViews())
+            for (int row = 0; row < v->items().size() && solid.isEmpty(); ++row)
+                if (v->idAt(row).startsWith(QLatin1String("bg-solid-")))
+                    solid = v->idAt(row), view = v;
+        QVERIFY(!solid.isEmpty());
+        QVERIFY(clickTile(view, solid));
+        QVERIFY(ed.pageBackgroundSelected());
+        QTRY_VERIFY(shown("compactBackgroundColor"));
+        QVERIFY(!shown("compactBackgroundFrom") && !shown("compactBackgroundDirection") && !shown("compactBackgroundPatternColor"));
+        QTRY_COMPARE(reg->markedBackground(), solid);
+        shots(*pbar, QStringLiteral("kontextleiste-farbe"));
+        undo = ed.document().undoCount();
+        QTest::mouseClick(button("compactBackgroundColor"), Qt::LeftButton);
+        QVERIFY(pickColor(basic[2]));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(bgFill().type, Fill::Type::Solid);
+        QCOMPARE(bgFill().color.toHex().left(7), basic[2].toHex().left(7));
+        ed.document().undo();
+
+        // Muster: Muster- und Grundfarbe, Grösse
+        view = sectionViewWith(reg, simple::Section::Backgrounds, QStringLiteral("bg-pattern-0"));
+        QVERIFY(clickTile(view, QStringLiteral("bg-pattern-0")));
+        QVERIFY(ed.pageBackgroundSelected() && bgFill().isPattern());
+        QTRY_VERIFY(shown("compactBackgroundPatternColor"));
+        QVERIFY(shown("compactBackgroundPatternBase") && shown("compactBackgroundTile"));
+        QVERIFY(!shown("compactBackgroundColor") && !shown("compactBackgroundFrom"));
+        shots(*pbar, QStringLiteral("kontextleiste-muster"));
+        undo = ed.document().undoCount();
+        QVERIFY(slide(button("compactBackgroundTile"), 20));
+        QCOMPARE(bgFill().pattern.tile, 20.0);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QTest::mouseClick(button("compactBackgroundPatternBase"), Qt::LeftButton);
+        QVERIFY(pickColor(basic[0]));
+        QCOMPARE(bgFill().pattern.bg.toHex().left(7), basic[0].toHex().left(7));
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        QTest::mouseClick(button("compactBackgroundPatternColor"), Qt::LeftButton);
+        QVERIFY(pickColor(basic[1]));
+        QCOMPARE(bgFill().pattern.fg.toHex().left(7), basic[1].toHex().left(7));
+        QCOMPARE(ed.document().undoCount(), undo + 3);
+        QVERIFY(ed.pageBackgroundLayer()->locked());
+        for (int i = 0; i < 3; ++i)
+            ed.document().undo();
+
+        // «Ändern …» öffnet Elemente › Hintergründe
+        reg->showOverview();
+        QTest::mouseClick(button("compactBackgroundChange"), Qt::LeftButton);
+        QCOMPARE(bar->current(), QStringLiteral("elemente"));
+        QCOMPARE(reg->currentPage(), QStringLiteral("section:backgrounds"));
+
+        // «Lösen»: gewöhnliches Objekt auf der normalen Ebene, entsperrt, gleiche Lage, gewählt; ein Rückgängig-Schritt
+        const NodeId pattern = ed.pageBackground()->id();
+        const QRectF patternBounds = ed.pageBackground()->boundingRect();
+        undo = ed.document().undoCount();
+        QTest::mouseClick(button("compactBackgroundDetach"), Qt::LeftButton);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(!ed.pageBackgroundLayer());
+        QCOMPARE(ed.selection(), QList<NodeId>{pattern});
+        const auto* loose = ed.document().findAs<DrawObject>(pattern);
+        QVERIFY(loose && !ed.isLocked(pattern) && !loose->locked());
+        const auto* layer = node_cast<Layer>(loose->parent());
+        QVERIFY(layer && !layer->locked() && layer->name() != Editor::backgroundLayerName());
+        QCOMPARE(loose->indexInParent(), 0); // zuunterst, das Rechteck bleibt davor
+        QCOMPARE(loose->boundingRect(), patternBounds);
+        QVERIFY(ed.pickableObjects().contains(loose));
+        QTRY_COMPARE(pbar->compactKind(), QStringLiteral("rectangle"));
+        ed.document().undo();
+        QVERIFY(ed.pageBackgroundLayer() && ed.pageBackgroundLayer()->locked() && ed.isLocked(pattern));
+
+        // Entfernen: Knopf und Entf, je ein Rückgängig-Schritt
+        QVERIFY(ed.selectPageBackground());
+        QTRY_VERIFY(shown("compactBackgroundRemove"));
+        undo = ed.document().undoCount();
+        QTest::mouseClick(button("compactBackgroundRemove"), Qt::LeftButton);
+        QVERIFY(!ed.pageBackgroundLayer());
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        ed.document().undo();
+        QVERIFY(ed.selectPageBackground());
+        window.findChild<QAction*>(QStringLiteral("editDelete"))->trigger();
+        QVERIFY(!ed.pageBackgroundLayer());
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(ed.document().find(rect)); // nur der Hintergrund
+        ed.document().undo();
+        QVERIFY(ed.pageBackground());
+
+        // Kontextmenü auf der Seite: «Hintergrund bearbeiten» und «Hintergrund entfernen», nur mit Hintergrund
+        auto menuEntries = [&window](QMenu& menu) {
+            window.fillSimpleContextMenu(menu, QPoint());
+            QStringList names;
+            for (QAction* a : menu.actions())
+                names << a->objectName();
+            return names;
+        };
+        ed.clearSelection();
+        {
+            QMenu menu;
+            const QStringList names = menuEntries(menu);
+            QVERIFY2(names.contains(QStringLiteral("simpleMenuEditBackground")) && names.contains(QStringLiteral("simpleMenuRemoveBackground")),
+                     qPrintable(names.join(',')));
+            menu.findChild<QAction*>(QStringLiteral("simpleMenuEditBackground"))->trigger();
+            QVERIFY(ed.pageBackgroundSelected());
+        }
+        {
+            QMenu menu; // gewählter Hintergrund: dasselbe Menü, ohne die Befehle für Objekte
+            const QStringList names = menuEntries(menu);
+            QVERIFY(names.contains(QStringLiteral("simpleMenuRemoveBackground")));
+            QVERIFY(!names.contains(QStringLiteral("simpleMenuFormatPainter")) && !names.contains(QStringLiteral("editDuplicate")));
+            undo = ed.document().undoCount();
+            menu.findChild<QAction*>(QStringLiteral("simpleMenuRemoveBackground"))->trigger();
+            QVERIFY(!ed.pageBackgroundLayer());
+            QCOMPARE(ed.document().undoCount(), undo + 1);
+        }
+        {
+            QMenu menu; // ohne Hintergrund: keine Einträge dafür
+            const QStringList names = menuEntries(menu);
+            QVERIFY(!names.contains(QStringLiteral("simpleMenuEditBackground")) && !names.contains(QStringLiteral("simpleMenuRemoveBackground")));
+            QTest::mouseClick(canvas, Qt::LeftButton, {}, at(8, 8)); // und ein Klick wählt nichts
+            QVERIFY(ed.selection().isEmpty());
+        }
+        ed.document().undo();
+        QVERIFY(ed.pageBackground());
+
+        // «Fortgeschritten»: unverändert, ein Klick ins Leere wählt nichts, der Hintergrund ist nicht wählbar
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QTRY_VERIFY(!pbar->isCompact());
+        canvas->setTool(ToolId::Pick);
+        canvas->fitPage();
+        QTest::qWait(30);
+        ed.clearSelection();
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, at(8, 8));
+        QVERIFY(ed.selection().isEmpty());
+        QTest::mousePress(canvas, Qt::LeftButton, {}, at(4, 4));
+        QTest::mouseMove(canvas, at(100, 150));
+        QTest::mouseMove(canvas, at(205, 292));
+        QTest::mouseRelease(canvas, Qt::LeftButton, {}, at(205, 292));
+        QCOMPARE(ed.selection(), QList<NodeId>{rect});
+        QVERIFY(!ed.pickableObjects().contains(ed.pageBackground()));
+        cleanDocuments(window);
+    }
+
+    // Farbverläufe in der Farbwahl (ROKA 19.12.2026): bei der Füllung die Verläufe von Elemente › Hintergründe (aus den
+    // Daten, keine feste Anzahl), ein Klick füllt die Auswahl (ein Rückgängig-Schritt), der jetzige ist markiert; Kontur und
+    // Text ohne Verläufe; auch die Farbknöpfe des gewählten Hintergrunds
+    void simpleFillGradients()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        QVERIFY(simpleOpen(window));
+        Editor& ed = window.canvas()->editor();
+        PropertyBar* pbar = window.propertyBar();
+        auto shown = [pbar](const char* name) { return simpleVisible(pbar, QLatin1String(name)) != nullptr; };
+        auto button = [pbar](const char* name) { return qobject_cast<QToolButton*>(simpleVisible(pbar, QLatin1String(name))); };
+        auto openPopup = [&window]() -> SimpleColorPopup* {
+            SimpleColorPopup* popup = nullptr;
+            QTest::qWaitFor([&] {
+                for (SimpleColorPopup* p : window.findChildren<SimpleColorPopup*>())
+                    if (p->isVisible())
+                        popup = p;
+                return popup != nullptr;
+            });
+            return popup;
+        };
+        auto anyPopup = [&window] {
+            for (SimpleColorPopup* p : window.findChildren<SimpleColorPopup*>())
+                if (p->isVisible())
+                    return true;
+            return false;
+        };
+        auto tileOf = [](SimpleColorPopup* popup, const QString& id) -> QToolButton* {
+            for (QToolButton* b : popup->findChildren<QToolButton*>(QStringLiteral("gradient")))
+                if (b->property("gradient").toString() == id)
+                    return b;
+            return nullptr;
+        };
+        auto shots = [](QWidget& w, const QString& name) {
+            const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+            if (dir.isEmpty())
+                return;
+            for (const bool dark : {false, true}) {
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                QTest::qWait(60);
+                w.grab().save(dir + QStringLiteral("/farbverlaeufe-%1-%2.png").arg(name, dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+            }
+            theme::apply(theme::Scheme::Light);
+            QTest::qWait(20);
+        };
+        QStringList catalog;
+        for (const auto& [id, name] : simple::backgroundGradients()) {
+            QVERIFY2(!name.isEmpty(), qPrintable(id));
+            catalog << id;
+        }
+        QVERIFY(catalog.contains(QStringLiteral("bg-grad-doc0")) && catalog.contains(QStringLiteral("bg-grad-doc1")));
+        QVERIFY(catalog.size() > 16); // mehr als zwei Reihen: «Alle anzeigen»
+
+        auto shape = std::make_unique<RectangleObject>(QSizeF(60, 40));
+        shape->setTransform(QTransform::fromTranslate(60, 80));
+        Style st;
+        st.fill = Fill::solid(Color(0x15, 0x8a, 0x8c));
+        st.stroke.reset();
+        shape->setStyle(st);
+        const NodeId r = ed.addObject(std::move(shape), QStringLiteral("R"));
+        ed.setSelection({r});
+        auto fill = [&ed, r] { return ed.document().findAs<DrawObject>(r)->style().fill; };
+        QTRY_VERIFY(shown("compactFillColor"));
+        QTest::mouseClick(button("compactFillColor"), Qt::LeftButton);
+        SimpleColorPopup* popup = openPopup();
+        QVERIFY(popup);
+        QCOMPARE(popup->gradientIds(), catalog);
+        QVERIFY(popup->markedGradient().isEmpty());
+        auto* all = popup->findChild<QToolButton*>(QStringLiteral("allGradients"));
+        QVERIFY(all && all->isVisible());
+        QVERIFY(tileOf(popup, catalog.value(2))->isVisible());
+        shots(*popup, QStringLiteral("fuellung"));
+        QTest::mouseClick(all, Qt::LeftButton);
+        QTest::qWait(30);
+        shots(*popup, QStringLiteral("fuellung-alle"));
+        // Ein Verlauf aus den Daten: die Füllung samt Richtung, ein Rückgängig-Schritt
+        const QString pick = catalog.value(2);
+        int undo = ed.document().undoCount();
+        QTest::mouseClick(tileOf(popup, pick), Qt::LeftButton);
+        QTRY_VERIFY(!anyPopup());
+        const Fill expected = simple::backgroundFill(pick, simple::elementColors(ed)).value();
+        QVERIFY(expected.isGradient());
+        QVERIFY(fill() == expected);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        // Wieder geöffnet: der jetzige Verlauf ist markiert
+        QTest::mouseClick(button("compactFillColor"), Qt::LeftButton);
+        popup = openPopup();
+        QVERIFY(popup);
+        QCOMPARE(popup->markedGradient(), pick);
+        QVERIFY(tileOf(popup, pick)->isChecked());
+        // Der aus den Dokumentfarben
+        QTest::mouseClick(tileOf(popup, QStringLiteral("bg-grad-doc1")), Qt::LeftButton);
+        QVERIFY(fill() == simple::backgroundFill(QStringLiteral("bg-grad-doc1"), simple::elementColors(ed)).value());
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        ed.document().undo();
+        QVERIFY(fill() == expected);
+        ed.document().undo();
+        QCOMPARE(fill().type, Fill::Type::Solid);
+
+        // Kontur: keine Verläufe
+        QToolButton* outline = button("compactOutline");
+        QVERIFY(outline && outline->menu());
+        QAction* strokeColor = nullptr;
+        for (QAction* a : outline->menu()->actions())
+            if (a->text() == PropertyBar::tr("Konturfarbe …"))
+                strokeColor = a;
+        QVERIFY(strokeColor);
+        strokeColor->trigger();
+        popup = openPopup();
+        QVERIFY(popup);
+        QVERIFY(popup->gradientIds().isEmpty());
+        QVERIFY(popup->findChildren<QToolButton*>(QStringLiteral("gradient")).isEmpty());
+        popup->close();
+        QTRY_VERIFY(!anyPopup());
+
+        // Text: keine Verläufe
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        text->setPlainText(QStringLiteral("Verlauf"), CharFormat(simpleTestFamily(), 24));
+        text->applyTransform(xform::translation(QPointF(40, 200)));
+        const NodeId t = ed.addObject(std::move(text), QStringLiteral("T"));
+        ed.setSelection({t});
+        QTRY_VERIFY(shown("compactTextColor"));
+        QTest::mouseClick(button("compactTextColor"), Qt::LeftButton);
+        popup = openPopup();
+        QVERIFY(popup);
+        QVERIFY(popup->gradientIds().isEmpty());
+        popup->close();
+        QTRY_VERIFY(!anyPopup());
+
+        // Gewählter Hintergrund: die Farbwahl bietet die Verläufe ebenso (bleibt gesperrt und gewählt)
+        auto bg = std::make_unique<RectangleObject>(QSizeF(216, 303));
+        bg->setTransform(QTransform::fromTranslate(-3, -3));
+        Style bs;
+        bs.fill = Fill::solid(Color(0xf4, 0xf1, 0xea));
+        bs.stroke.reset();
+        bg->setStyle(bs);
+        QVERIFY(ed.setPageBackground(std::move(bg), QStringLiteral("Hintergrund")) != InvalidNodeId);
+        QVERIFY(ed.selectPageBackground());
+        QTRY_VERIFY(shown("compactBackgroundColor"));
+        QTest::mouseClick(button("compactBackgroundColor"), Qt::LeftButton);
+        popup = openPopup();
+        QVERIFY(popup);
+        QCOMPARE(popup->gradientIds(), catalog);
+        undo = ed.document().undoCount();
+        QTest::mouseClick(tileOf(popup, pick), Qt::LeftButton);
+        QVERIFY(ed.pageBackground()->style().fill == expected);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QVERIFY(ed.pageBackgroundSelected() && ed.pageBackgroundLayer()->locked());
+        QTRY_VERIFY(shown("compactBackgroundFrom"));
+        cleanDocuments(window);
+    }
+
     // Sticker: rund 90 eigene Entwürfe in Gruppen, alle Texte aus tr() (Etappe C2 übersetzt sie); jeder lässt sich bauen
     void simpleStickerTexts()
     {
@@ -29780,7 +30253,7 @@ private slots:
         theme::apply(theme::Scheme::Light);
         QTest::mouseClick(hints->nextButton(), Qt::LeftButton);
         QCOMPARE(hints->step(), 2);
-        QCOMPARE(hints->currentTarget(), static_cast<QWidget*>(window.simpleTopBar()->downloadButton()));
+        QCOMPARE(hints->currentTarget(), static_cast<QWidget*>(window.menuBar()));
         QCOMPARE(hints->nextButton()->text(), SimpleHints::tr("Fertig"));
         QVERIFY(!hints->skipButton()->isVisible());
         QVERIFY(near());
@@ -38085,7 +38558,7 @@ private slots:
             },
             &seen);
         window.resize(1280, 860);
-        QTest::mouseClick(window.simpleTopBar()->downloadButton(), Qt::LeftButton);
+        window.findChild<QAction*>(QStringLiteral("fileDownload"))->trigger();
         DownloadPanel* panel = nullptr;
         QTRY_VERIFY((panel = window.findChild<DownloadPanel*>()) && panel->isVisible());
         QVERIFY(panel->checkButton() && panel->checkButton()->isVisible());
@@ -38111,7 +38584,7 @@ private slots:
                 QTest::mouseClick(dialog->proceedButton(), Qt::LeftButton);
             },
             &seen);
-        QTest::mouseClick(window.simpleTopBar()->downloadButton(), Qt::LeftButton);
+        window.findChild<QAction*>(QStringLiteral("fileDownload"))->trigger();
         QTRY_VERIFY((panel = window.findChild<DownloadPanel*>()) && panel->isVisible());
         QTest::mouseClick(panel->checkButton(), Qt::LeftButton);
         QTRY_VERIFY(seen);
@@ -38689,11 +39162,254 @@ private slots:
         cleanDocuments(window);
     }
 
-    // Register «Marke» › Stil des Dokuments: Farbrollen (Klick ändert die Rolle), Paletten, Farben aus Fotos, Schriftpaare;
+    // Nur für Bildschirmfotos: die mitgelieferten Schriften der Brandings aus dem Quellbaum laden (die Testumgebung hat sie nicht)
+    static void loadBundledFontsForShots()
+    {
+        QFile index(QStringLiteral(QT_TESTCASE_SOURCEDIR "/packaging/fonts/bundled/fonts-index.json"));
+        if (!index.open(QIODevice::ReadOnly))
+            return;
+        QFont uiFont = QGuiApplication::font(); // die Oberfläche behält ihre Schrift (die wirkliche Familie, nicht die Ersatzliste)
+        uiFont.setFamily(QFontInfo(uiFont).family());
+        QSet<QString> wanted;
+        for (const simple::docstyle::FontPair& p : simple::docstyle::fontPairs())
+            wanted << p.heading << p.body;
+        for (const QJsonValue v : QJsonDocument::fromJson(index.readAll()).array()) {
+            const QJsonObject o = v.toObject();
+            if (wanted.contains(o.value(QStringLiteral("family")).toString()))
+                QFontDatabase::addApplicationFont(QStringLiteral(QT_TESTCASE_SOURCEDIR "/packaging/fonts/bundled/") + o.value(QStringLiteral("file")).toString());
+        }
+        QGuiApplication::setFont(uiFont);
+    }
+
+    // Brandings (ROKA 19.12.2026): rund 100, in Kategorien; jedes mit gültigen Farben (Text lesbar auf dem Grund) und einem
+    // Schriftpaar aus den mitgelieferten Schriften; alle Paletten und alle Schriftpaare kommen in einem Branding vor
+    void canvaBrandingsData()
+    {
+        namespace ds = simple::docstyle;
+        const QStringList approved = approvedFamilies();
+        QVERIFY(approved.size() > 200);
+        QCOMPARE(ds::brandings().size(), 100);
+        QCOMPARE(ds::brandingCategories().size(), 14);
+        auto luminance = [](const Color& c) {
+            auto lin = [](double v) { return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+            return 0.2126 * lin(c.r / 255.0) + 0.7152 * lin(c.g / 255.0) + 0.0722 * lin(c.b / 255.0);
+        };
+        QSet<QString> ids, palettes, pairs;
+        QSet<QString> categories;
+        for (const ds::BrandingCategory& c : ds::brandingCategories()) {
+            QVERIFY(!c.name.isEmpty());
+            QVERIFY(!categories.contains(c.id));
+            categories.insert(c.id);
+            QVERIFY2(ds::brandingsIn(c.id).size() >= 5, qPrintable(c.id));
+        }
+        for (const ds::Branding& b : ds::brandings()) {
+            QVERIFY2(!ids.contains(b.id), qPrintable(b.id));
+            ids.insert(b.id);
+            QVERIFY2(categories.contains(b.category), qPrintable(b.id));
+            QVERIFY(!b.name.isEmpty());
+            QVERIFY2(approved.contains(b.fonts.heading) && approved.contains(b.fonts.body), qPrintable(b.id));
+            const Color ground = b.palette.colors[std::size_t(ds::Role::Background)];
+            const Color ink = b.palette.colors[std::size_t(ds::Role::Text)];
+            const double la = luminance(ground), lb = luminance(ink);
+            QVERIFY2((std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05) >= 4.5, qPrintable(b.id)); // Text gut lesbar
+            QVERIFY2(b.palette.colors[std::size_t(ds::Role::Main)] != ground, qPrintable(b.id));
+            palettes.insert(b.palette.id);
+            pairs.insert(b.fonts.id);
+        }
+        QCOMPARE(palettes.size(), ds::palettes().size());
+        QCOMPARE(pairs.size(), ds::fontPairs().size());
+        QVERIFY(ds::findBranding(QStringLiteral("bergsee")));
+        QVERIFY(!ds::findBranding(QStringLiteral("gibtsnicht")));
+    }
+
+    // Branding anwenden: Farben und Schriften in einem Rückgängig-Schritt; die Seite für die Vorschau zeigt die Farben
+    void canvaBrandingApply()
+    {
+        namespace ds = simple::docstyle;
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
+        Editor& ed = *m_editor;
+        const CanvaSample s = canvaSample(ed);
+        StyleSheet sheet;
+        sheet.paragraphs << ParagraphStyle{QStringLiteral("Titel"), CharFormat(simpleTestFamily(), 30, true), {}, {}};
+        ed.setStyles(sheet, QStringLiteral("Stile"));
+        const ds::Branding* b = ds::findBranding(QStringLiteral("senf-petrol"));
+        QVERIFY(b);
+        const int undo = ed.document().undoCount();
+        QVERIFY(ds::applyBranding(ed, *b) > 0);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        QCOMPARE(canvaFill(ed, s.band), b->palette.colors[std::size_t(ds::Role::Main)]);
+        auto run = [&ed](NodeId id) { return ed.document().findAs<TextObject>(id)->paragraphs().first().runs.first().format; };
+        QCOMPARE(run(s.title).family, b->fonts.heading);
+        QCOMPARE(run(s.body).family, b->fonts.body);
+        QCOMPARE(ds::stored(ed.document()).palette->id, b->palette.id);
+        QCOMPARE(ds::stored(ed.document()).fonts->id, b->fonts.id);
+        // Titel- und Textschrift stehen im Dokument
+        const std::optional<ds::FontPair> now = ds::documentFonts(ed);
+        QVERIFY(now);
+        QCOMPARE(now->heading, b->fonts.heading);
+        QCOMPARE(now->body, b->fonts.body);
+        ed.document().undo();
+        QCOMPARE(run(s.title).family, simpleTestFamily());
+        QCOMPARE(canvaFill(ed, s.band), Color(0x13, 0x8d, 0x90));
+        QVERIFY(!ds::stored(ed.document()).palette);
+        QVERIFY(!ds::stored(ed.document()).fonts);
+        // Beispielseite: Grund, Hauptfarbe im Kopf, Zweitfarbe im Fotofeld, in den Farben des Brandings
+        const QImage page = ds::brandingPage(*b, QSize(300, 423), 1.0, true).toImage();
+        QCOMPARE(Color::fromHex(page.pixelColor(150, 340).name()), std::optional<Color>(b->palette.colors[std::size_t(ds::Role::Background)]));
+        QCOMPARE(Color::fromHex(page.pixelColor(150, 10).name()), std::optional<Color>(b->palette.colors[std::size_t(ds::Role::Main)]));
+        QCOMPARE(Color::fromHex(page.pixelColor(30, 180).name()), std::optional<Color>(b->palette.colors[std::size_t(ds::Role::Second)]));
+    }
+
+    // Hover-Vorschau: nach kurzer Verzögerung ein grosses Fenster mit der Beispielseite, ohne Fokus, im Bildschirm; beim
+    // Verlassen weg
+    void canvaBrandingHover()
+    {
+        namespace ds = simple::docstyle;
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty())
+            loadBundledFontsForShots();
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        canvaSample(ed);
+        bar->setCurrent(QStringLiteral("marke"));
+        auto* pane = bar->registerWidget(QStringLiteral("marke"))->findChild<ds::StylesPane*>();
+        QVERIFY(pane);
+        QTRY_VERIFY(pane->isVisible());
+        QTRY_VERIFY(pane->brandingButton(QStringLiteral("bergsee")));
+        QTest::qWait(500); // das Register ist fertig aufgebaut (Nachführen gebündelt), die Kacheln bleiben stehen
+        pane->setPreviewDelay(20);
+        QWidget* focusBefore = QApplication::focusWidget();
+        QToolButton* tile = pane->brandingButton(QStringLiteral("bergsee"));
+        // Liegt der Mauszeiger (aus früheren Tests) zufällig über einer Kachel, zeigt sie schon ihre Vorschau
+        pane->hidePreview();
+        QVERIFY(!pane->previewWindow());
+        QEnterEvent enter(QPointF(5, 5), QPointF(5, 5), QPointF(5, 5));
+        QApplication::sendEvent(tile, &enter);
+        QTRY_VERIFY(pane->previewWindow());
+        QCOMPARE(pane->previewBranding(), QStringLiteral("bergsee"));
+        QWidget* preview = pane->previewWindow();
+        QVERIFY(preview->width() >= 280 && preview->width() <= 360);
+        QVERIFY(preview->height() > preview->width()); // Hochformat
+        QVERIFY(preview->testAttribute(Qt::WA_ShowWithoutActivating));
+        QVERIFY(preview->testAttribute(Qt::WA_TransparentForMouseEvents));
+        QVERIFY(!preview->isActiveWindow());
+        QCOMPARE(QApplication::focusWidget(), focusBefore);
+        const QScreen* screen = tile->screen();
+        QVERIFY(screen->availableGeometry().contains(preview->geometry()));
+        QEvent leave(QEvent::Leave);
+        QApplication::sendEvent(tile, &leave);
+        QVERIFY(!pane->previewWindow());
+        // kurzes Darüberfahren: die Verzögerung hält die Vorschau zurück
+        pane->setPreviewDelay(400);
+        QApplication::sendEvent(tile, &enter);
+        QTest::qWait(60);
+        QVERIFY(!pane->previewWindow());
+        QApplication::sendEvent(tile, &leave);
+        QTest::qWait(450);
+        QVERIFY(!pane->previewWindow());
+        // Bildschirmfotos der Vorschau (hell, dunkel) und des Registers
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!dir.isEmpty()) {
+            pane->setPreviewDelay(10);
+            const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+            for (const bool dark : {false, true}) {
+                Options::instance().set(schemeKey, dark ? 2 : 1);
+                theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+                for (const QString& id : {QStringLiteral("bergsee"), QStringLiteral("neonnacht"), QStringLiteral("kirschbluete")}) {
+                    QToolButton* t = pane->brandingButton(id);
+                    if (!t)
+                        continue;
+                    QApplication::sendEvent(t, &enter);
+                    QTRY_COMPARE(pane->previewBranding(), id);
+                    QTest::qWait(50);
+                    pane->previewWindow()->grab().save(dir + QStringLiteral("/marke-vorschau-%1-%2.png").arg(id, dark ? QStringLiteral("dunkel") : QStringLiteral("hell")));
+                    QApplication::sendEvent(t, &leave);
+                }
+            }
+            Options::instance().set(schemeKey, 1);
+            theme::apply(theme::Scheme::Light);
+        }
+    }
+
+    // Oberer Bereich: Klick auf eine Farbe des Dokuments öffnet die Farbwahl, die Wahl ersetzt sie überall (ein
+    // Rückgängig-Schritt); eine leere Farbrolle lässt sich setzen
+    void canvaBrandTopEdit()
+    {
+        namespace ds = simple::docstyle;
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        const CanvaSample s = canvaSample(ed);
+        bar->setCurrent(QStringLiteral("marke"));
+        QWidget* brand = bar->registerWidget(QStringLiteral("marke"));
+        QTRY_VERIFY(brand->isVisible());
+        QToolButton* petrol = nullptr;
+        QTRY_VERIFY(!brand->findChildren<QToolButton*>(QStringLiteral("simpleDocumentColor")).isEmpty());
+        for (QToolButton* b : brand->findChildren<QToolButton*>(QStringLiteral("simpleDocumentColor")))
+            if (b->property("color").toString() == QLatin1String("#138d90"))
+                petrol = b;
+        QVERIFY(petrol);
+        const int undo = ed.document().undoCount();
+        QTest::mouseClick(petrol, Qt::LeftButton);
+        auto* popup = qobject_cast<SimpleColorPopup*>(QApplication::activePopupWidget());
+        QVERIFY(popup);
+        QToolButton* swatch = nullptr;
+        for (QToolButton* b : popup->findChildren<QToolButton*>(QStringLiteral("color")))
+            if (b->property("color").toString() == QLatin1String("#6e3a78"))
+                swatch = b;
+        QVERIFY(swatch);
+        QTest::mouseClick(swatch, Qt::LeftButton);
+        QCOMPARE(canvaFill(ed, s.band), Color(0x6e, 0x3a, 0x78));
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        ed.document().undo();
+        QCOMPARE(canvaFill(ed, s.band), Color(0x13, 0x8d, 0x90));
+        // Titel- und Textschrift stehen als Felder oben im Stil
+        auto* pane = brand->findChild<ds::StylesPane*>();
+        QVERIFY(pane);
+        QTRY_VERIFY(pane->fontButton(true) && pane->fontButton(false));
+        QVERIFY(pane->fontButton(true)->isEnabled());
+        QCOMPARE(pane->fontButton(true)->property("family").toString(), simpleTestFamily());
+        QTest::mouseClick(pane->fontButton(true), Qt::LeftButton);
+        QWidget* choice = QApplication::activePopupWidget();
+        QVERIFY(choice && choice->objectName() == QLatin1String("simpleFontChoice"));
+        choice->close();
+        // Leere Rolle (Dokument mit nur einer Farbe): Zweitfarbe setzen, neue Elemente nehmen sie
+        ed.setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
+        const NodeId band = ed.addObject(canvaRect(QRectF(0, 0, 210, 60), Color(0x13, 0x8d, 0x90)), QStringLiteral("Band"));
+        Q_UNUSED(band);
+        QTRY_VERIFY(!pane->roleButtons().at(int(ds::Role::Second))->property("color").isValid() || pane->roleButtons().at(int(ds::Role::Second))->property("color").toString().isEmpty());
+        QToolButton* second = pane->roleButtons().at(int(ds::Role::Second));
+        QVERIFY(second->isEnabled());
+        const int undo2 = ed.document().undoCount();
+        QTest::mouseClick(second, Qt::LeftButton);
+        popup = qobject_cast<SimpleColorPopup*>(QApplication::activePopupWidget());
+        QVERIFY(popup);
+        swatch = nullptr;
+        for (QToolButton* b : popup->findChildren<QToolButton*>(QStringLiteral("color")))
+            if (b->property("color").toString() == QLatin1String("#f2793a"))
+                swatch = b;
+        QVERIFY(swatch);
+        QTest::mouseClick(swatch, Qt::LeftButton);
+        QCOMPARE(ed.document().undoCount(), undo2 + 1);
+        QVERIFY(ds::stored(ed.document()).palette.has_value());
+        QCOMPARE(ds::stored(ed.document()).palette->colors[std::size_t(ds::Role::Second)], Color(0xf2, 0x79, 0x3a));
+        ed.document().undo();
+        QVERIFY(!ds::stored(ed.document()).palette);
+    }
+
+    // Register «Marke» › Stil des Dokuments: Farbrollen (Klick ändert die Rolle), Schriften, Brandings, Farben aus Fotos;
     // mit CI zuerst die Hausfarben, ein CI ohne fremde Farben zeigt nur diese
     void canvaStylesPaneUi()
     {
         namespace ds = simple::docstyle;
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty())
+            loadBundledFontsForShots();
         PerspectiveScope scope;
         MainWindow window;
         SimpleSidebar* bar = openSimple(window);
@@ -38708,18 +39424,38 @@ private slots:
         QTRY_VERIFY(pane->isVisible());
         QCOMPARE(pane->roleButtons().size(), 5);
         QTRY_COMPARE(pane->roleButtons().first()->property("color").toString(), QStringLiteral("#138d90"));
-        QVERIFY(pane->paletteButton(QStringLiteral("bergsee")));
-        QVERIFY(!pane->paletteButton(QStringLiteral("koenigsblau"))); // erst mit «Alle anzeigen»
-        auto* all = pane->findChild<QToolButton*>(QStringLiteral("simpleStylePalettesAll"));
+        // Brandings: je Kategorie drei Kacheln, der Rest erst mit «Alle anzeigen ›»
+        QVERIFY(pane->brandingButton(QStringLiteral("bergsee")));
+        QVERIFY(!pane->brandingButton(QStringLiteral("senf-petrol")));
+        QToolButton* all = nullptr;
+        for (QToolButton* b : pane->findChildren<QToolButton*>(QStringLiteral("simpleBrandingShowAll")))
+            if (b->property("category").toString() == QLatin1String("professionell"))
+                all = b;
         QVERIFY(all);
         QTest::mouseClick(all, Qt::LeftButton);
-        QTRY_VERIFY(pane->paletteButton(QStringLiteral("koenigsblau")));
-        // Klick auf eine Palette färbt das Dokument
-        QToolButton* mustard = pane->paletteButton(QStringLiteral("senf-petrol"));
+        QTRY_VERIFY(pane->brandingButton(QStringLiteral("senf-petrol")));
+        QVERIFY(!pane->brandingButton(QStringLiteral("bergsee"))); // andere Kategorie
+        QCOMPARE(pane->category(), QStringLiteral("professionell"));
+        // Klick auf ein Branding färbt das Dokument (und setzt die Schriften, wenn sie auf diesem Computer da sind)
+        QToolButton* mustard = pane->brandingButton(QStringLiteral("senf-petrol"));
         QVERIFY(mustard);
+        const bool mustardFonts = mustard->property("available").toBool();
+        const int undoBefore = ed.document().undoCount();
         QTest::mouseClick(mustard, Qt::LeftButton);
-        QCOMPARE(canvaFill(ed, s.band), ds::findPalette(QStringLiteral("senf-petrol"))->colors[0]);
-        QTRY_VERIFY(pane->paletteButton(QStringLiteral("senf-petrol")) && pane->paletteButton(QStringLiteral("senf-petrol"))->isChecked());
+        if (mustardFonts) {
+            QCOMPARE(canvaFill(ed, s.band), ds::findPalette(QStringLiteral("senf-petrol"))->colors[0]);
+            QCOMPARE(ed.document().undoCount(), undoBefore + 1);
+            QTRY_VERIFY(pane->brandingButton(QStringLiteral("senf-petrol")) && pane->brandingButton(QStringLiteral("senf-petrol"))->isChecked());
+        } else {
+            QCOMPARE(ed.document().undoCount(), undoBefore); // graue Kachel: nichts geändert
+            QVERIFY(ds::applyBranding(ed, *ds::findBranding(QStringLiteral("senf-petrol"))) > 0);
+        }
+        // zurück zur Übersicht
+        auto* back = pane->findChild<QToolButton*>(QStringLiteral("simpleBrandingBack"));
+        QVERIFY(back);
+        QTest::mouseClick(back, Qt::LeftButton);
+        QTRY_VERIFY(pane->category().isEmpty());
+        QTRY_VERIFY(pane->brandingButton(QStringLiteral("bergsee")));
         // Farbrolle: Klick öffnet die Farbwahl, die Farbe ersetzt die Rolle
         QTest::mouseClick(pane->roleButtons().at(int(ds::Role::Second)), Qt::LeftButton);
         auto* popup = qobject_cast<SimpleColorPopup*>(QApplication::activePopupWidget());
@@ -38731,29 +39467,17 @@ private slots:
         QVERIFY(swatch);
         QTest::mouseClick(swatch, Qt::LeftButton);
         QCOMPARE(canvaFill(ed, s.star), Color(0x6e, 0x3a, 0x78));
-        // Schriftpaar
-        pane->setShowAll(false, true);
-        // Hinweis genau dann, wenn ein Paar grau ist (es fehlt eine Schrift), mit dem Weg zu den Schriften (ROKA 18.12.2026)
+        // Hinweis genau dann, wenn eine Kachel grau ist (eine Schrift fehlt), mit dem Weg zu den Schriften (ROKA 18.12.2026)
         {
             bool anyGrey = false;
-            for (const ds::FontPair& p : ds::fontPairs())
-                if (QToolButton* b = pane->fontPairButton(p.id); b && !b->isEnabled())
+            for (const ds::Branding& br : ds::brandings())
+                if (QToolButton* b = pane->brandingButton(br.id); b && !b->property("available").toBool())
                     anyGrey = true;
             auto* note = pane->findChild<QLabel*>(QStringLiteral("simpleStyleFontsMissing"));
             auto* install = pane->findChild<QToolButton*>(QStringLiteral("simpleStyleFontsInstall"));
             QCOMPARE(note != nullptr, anyGrey);
             QCOMPARE(install != nullptr, anyGrey);
             QVERIFY(window.findChild<QAction*>(QStringLiteral("installFonts")));
-        }
-        QToolButton* pair = nullptr;
-        for (const ds::FontPair& p : ds::fontPairs())
-            if (QToolButton* b = pane->fontPairButton(p.id); b && b->isEnabled()) {
-                pair = b;
-                break;
-            }
-        if (pair) {
-            QTest::mouseClick(pair, Qt::LeftButton);
-            QVERIFY(ds::stored(ed.document()).fonts.has_value());
         }
         // Farbe überall ändern …: erst die Farbe des Dokuments, dann die neue
         QPushButton* replace = pane->findChild<QPushButton*>(QStringLiteral("simpleStyleReplace"));
@@ -38803,7 +39527,6 @@ private slots:
             ed.document().undo();
         }
         ed.clearSelection();
-        pane->setShowAll(false, false);
         canvaBWindowShots(window, QStringLiteral("marke-stil"), [bar] { bar->setCurrent(QStringLiteral("marke")); });
         // Ganz nach unten gerollt: Fotofarben und Schriftpaare
         canvaBWindowShots(window, QStringLiteral("marke-stil-unten"), [bar, pane] {
@@ -38819,10 +39542,9 @@ private slots:
         // CI ohne fremde Farben und Schriften: nur die Hausfarben bzw. die Schriften des CI
         ci::Package strict = ciCustomerPackage(true);
         ed.applyCi(ci::merge({strict}), {}, QStringLiteral("CI"));
-        QTRY_VERIFY(pane->paletteButton(QStringLiteral("ci")));
-        QVERIFY(!pane->paletteButton(QStringLiteral("bergsee")));
-        QVERIFY(pane->fontPairButton(QStringLiteral("ci")));
-        QVERIFY(!pane->fontPairButton(QStringLiteral("klassisch")));
+        QTRY_VERIFY(pane->brandingButton(QStringLiteral("ci")));
+        QVERIFY(!pane->brandingButton(QStringLiteral("bergsee")));
+        QVERIFY(!pane->fontButton(true)->isEnabled());
         QVERIFY(!pane->findChild<QPushButton*>(QStringLiteral("simpleStyleReplace"))->isEnabled());
         canvaBWindowShots(window, QStringLiteral("marke-stil-ci"), [bar, pane] {
             bar->setCurrent(QStringLiteral("marke"));
@@ -39771,9 +40493,13 @@ private slots:
         QVERIFY(!pane->overviewTiles(QStringLiteral("labels"))->isVisible());
         const QStringList labels = combos::inCategory(QStringLiteral("labels"));
         QCOMPARE(pane->tiles()->items().size(), labels.size());
-        pane->tileThumbnail(pane->tiles()->items().at(2), pane->tiles()->tileSize(), 1.0);
-        pane->flushThumbnails();
-        QVERIFY(!pane->tileThumbnail(pane->tiles()->items().at(2), pane->tiles()->tileSize(), 1.0).isNull());
+        // Vorschaubild nach und nach; die Kacheln können nach dem Öffnen noch einmal die Grösse wechseln (Seitenleiste
+        // und Seitenstreifen legen sich zurecht), dann gilt das Bild der neuen Grösse
+        QTRY_VERIFY([pane] {
+            pane->tileThumbnail(pane->tiles()->items().at(2), pane->tiles()->tileSize(), 1.0);
+            pane->flushThumbnails();
+            return !pane->tileThumbnail(pane->tiles()->items().at(2), pane->tiles()->tileSize(), 1.0).isNull();
+        }());
         const int undo = ed.document().undoCount();
         const int before = int(ed.pickableObjects().size());
         QTest::mouseClick(pane->tiles()->viewport(), Qt::LeftButton, {}, pane->tiles()->tileRect(2).center());
@@ -39863,7 +40589,7 @@ private slots:
                 patternNames.insert(e.name);
             }
         }
-        QCOMPARE(solids, 36);
+        QCOMPARE(solids, 66); // 36 + 30 weitere Farben
         QCOMPARE(gradients, simple::backgroundGradientCount());
         QCOMPARE(patterns, 36);
         QCOMPARE(patternNames.size(), 36); // jedes Muster mit eigenem Namen
@@ -40092,7 +40818,8 @@ private slots:
         QCOMPARE(simple::elementdata::entries(QStringLiteral("shapes")).size(), 295);
         QCOMPARE(simple::elementdata::entries(QStringLiteral("textdesigns")).size(), 102);
         QCOMPARE(simple::docstyle::palettes().size(), 96);
-        QCOMPARE(simple::docstyle::fontPairs().size(), 22);
+        QCOMPARE(simple::docstyle::fontPairs().size(), 51);
+        QCOMPARE(simple::docstyle::brandings().size(), 100);
         // Platzhalter: Farben, Breite und Schrift kommen an; Texte der Textdesigns bleiben Mustertext (Vor dem Druck prüfen)
         simple::ElementColors c;
         c.primary = Color(10, 90, 160);
@@ -40288,7 +41015,7 @@ private slots:
         QTRY_VERIFY(props->isVisible() && props->width() > 150);
         QTRY_VERIFY2(props->geometry().right() < dock->geometry().left(),
                      qPrintable(QStringLiteral("%1 %2").arg(props->geometry().right()).arg(dock->geometry().left())));
-        QCOMPARE(dock->width(), stripWidth);
+        QTRY_COMPARE(dock->width(), stripWidth); // (Qt verteilt kurz neu, der Streifen holt sich seine Breite zurück)
         QCOMPARE(window.dockWidgetArea(props), Qt::RightDockWidgetArea);
         props->hide();
 
@@ -40579,6 +41306,204 @@ private slots:
             QSettings().setValue(QStringLiteral("window/geometry"), geometry);
         else
             QSettings().remove(QStringLiteral("window/geometry"));
+    }
+    // Seitenstreifen verstellbar (ROKA 19.12.2026): rechts in der Breite, unten in der Höhe ziehbar; die Miniaturen
+    // skalieren mit (scharf neu gezeichnet), Achse und «+» bleiben mittig, die Grenzen gelten; die Grösse bleibt je Lage
+    void simplePageStripResize()
+    {
+        using Placement = SimplePageStrip::Placement;
+        PerspectiveScope scope;
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        auto dockOf = [](MainWindow& w) { return w.findChild<QDockWidget*>(QStringLiteral("simplePageStrip")); };
+        int rightExtent = 0;
+        int bottomExtent = 0;
+        {
+            MainWindow window;
+            QVERIFY(simpleOpen(window));
+            window.resize(1600, 900);
+            Editor& ed = window.canvas()->editor();
+            ed.setPageSize(QSizeF(210, 297), true);
+            ed.insertPages(1, 2);
+            SimplePageStrip* strip = window.simplePageStrip();
+            QDockWidget* dock = dockOf(window);
+            PageThumbnailList* list = strip->list();
+            QTRY_VERIFY(strip->isVisible() && strip->isSizeTracking());
+            QTRY_COMPARE(window.dockWidgetArea(dock), Qt::RightDockWidgetArea);
+            QTest::qWait(400); // Fenstergrösse hat sich gesetzt
+            QTRY_COMPARE(list->count(), 3);
+            QCOMPARE(strip->extent(), SimplePageStrip::kDefaultExtent);
+            const int width0 = dock->width();
+            // Miniaturen in der Grösse der Wahl gezeichnet (scharf)
+            auto sharp = [&](const QString& what) {
+                strip->updateThumbnails();
+                const QList<QSize> sizes = list->item(0)->icon().availableSizes();
+                QVERIFY2(!sizes.isEmpty() && sizes.first().width() >= strip->extent(), qPrintable(what));
+            };
+            // Achse der Miniaturen und des «+» in der Mitte des Streifens, «+» unter den Miniaturen
+            auto checkRight = [&](const QString& what) {
+                const QRect item = list->visualItemRect(list->item(0)).translated(list->viewport()->mapTo(strip, QPoint()));
+                const QRect last = list->visualItemRect(list->item(2)).translated(list->viewport()->mapTo(strip, QPoint()));
+                const QString info = what + QStringLiteral(" strip %1 item %2 add %3 extent %4 inset %5 vp %6 list %7 grid %8 hscroll %9")
+                                         .arg(strip->width())
+                                         .arg(QDebug::toString(item), QDebug::toString(strip->addPageButton()->geometry()))
+                                         .arg(strip->extent())
+                                         .arg(list->leftInset())
+                                         .arg(QDebug::toString(list->viewport()->geometry()), QDebug::toString(list->geometry()),
+                                              QDebug::toString(list->gridSize()))
+                                         .arg(list->horizontalScrollBar()->value());
+                QVERIFY2(std::abs(item.center().x() - strip->addPageButton()->geometry().center().x()) <= 1, qPrintable(info));
+                QVERIFY2(std::abs(item.left() + item.width() / 2.0 - strip->width() / 2.0) <= 1.0, qPrintable(info));
+                QVERIFY2(strip->addPageButton()->geometry().top() >= list->geometry().bottom() && last.top() > item.top(), qPrintable(info));
+                QVERIFY2(list->iconSize().width() == strip->extent() && item.width() >= strip->extent(), qPrintable(info));
+            };
+            QTRY_VERIFY2((checkRight(QStringLiteral("start")), !QTest::currentTestFailed()), "start");
+            // breiter: Miniaturen wachsen mit, mehrere Breiten
+            int previous = strip->extent();
+            for (const int more : {40, 90, 140}) {
+                window.resizeDocks({dock}, {width0 + more}, Qt::Horizontal);
+                QTRY_VERIFY2(strip->extent() > previous, qPrintable(QStringLiteral("%1 %2").arg(strip->extent()).arg(previous)));
+                QTest::qWait(350);
+                previous = strip->extent();
+                QVERIFY2(strip->extent() >= width0 + more - 100 && strip->extent() <= width0 + more, qPrintable(QString::number(strip->extent())));
+                checkRight(QStringLiteral("breiter"));
+                if (QTest::currentTestFailed())
+                    return;
+                sharp(QStringLiteral("scharf breiter"));
+                if (QTest::currentTestFailed())
+                    return;
+            }
+            rightExtent = strip->extent();
+            if (!dir.isEmpty()) {
+                QTest::qWait(80);
+                const QImage w = window.grab().toImage();
+                w.copy(QRect(w.width() - 480, 0, 480, w.height())).save(dir + QStringLiteral("/seitenstreifen-rechts-breit.png"));
+            }
+            // schmaler als die Vorgabe: kleiner, kompakt (Nummer in der Miniatur)
+            window.resizeDocks({dock}, {width0 - 30}, Qt::Horizontal);
+            QTRY_VERIFY2(strip->extent() < SimplePageStrip::kDefaultExtent, qPrintable(QString::number(strip->extent())));
+            QTest::qWait(350);
+            checkRight(QStringLiteral("schmaler"));
+            if (QTest::currentTestFailed())
+                return;
+            sharp(QStringLiteral("scharf schmaler"));
+            if (QTest::currentTestFailed())
+                return;
+            // Grenzen
+            window.resizeDocks({dock}, {20}, Qt::Horizontal);
+            QTRY_COMPARE(strip->extent(), SimplePageStrip::kMinExtent);
+            QVERIFY(strip->isCompact());
+            QTest::qWait(350);
+            checkRight(QStringLiteral("kleinste"));
+            if (QTest::currentTestFailed())
+                return;
+            QVERIFY(strip->gridButton()->isVisible() && strip->zoomBox()->isVisible() && strip->addPageButton()->isVisible());
+            if (!dir.isEmpty()) {
+                QTest::qWait(80);
+                strip->updateThumbnails();
+                const QImage w = window.grab().toImage();
+                w.copy(QRect(w.width() - 480, 0, 480, w.height())).save(dir + QStringLiteral("/seitenstreifen-rechts-schmal.png"));
+            }
+            window.resizeDocks({dock}, {1200}, Qt::Horizontal);
+            QTRY_COMPARE(strip->extent(), SimplePageStrip::kMaxExtent);
+            QTest::qWait(350);
+            checkRight(QStringLiteral("grösste"));
+            if (QTest::currentTestFailed())
+                return;
+            // gemerkt (entprellt), für die Lage rechts
+            QTRY_COMPARE(QSettings().value(QLatin1String(SimplePageStrip::kExtentKeyRight)).toInt(), int(SimplePageStrip::kMaxExtent));
+            window.resizeDocks({dock}, {width0 + 140}, Qt::Horizontal);
+            QTRY_COMPARE(QSettings().value(QLatin1String(SimplePageStrip::kExtentKeyRight)).toInt(), rightExtent);
+
+            // unten: Höhe verstellbar
+            strip->setPlacement(Placement::Bottom);
+            QTRY_COMPARE(window.dockWidgetArea(dock), Qt::BottomDockWidgetArea);
+            QTRY_VERIFY(strip->isSizeTracking());
+            QTest::qWait(400);
+            QCOMPARE(strip->extent(), SimplePageStrip::kDefaultExtent); // eigene Grösse je Lage
+            const int height0 = dock->height();
+            auto checkBottom = [&](const QString& what) {
+                const QRect item = list->visualItemRect(list->item(0)).translated(list->viewport()->mapTo(strip, QPoint()));
+                const QString info = what + QStringLiteral(" strip %1x%2 item %3 add %4 extent %5")
+                                         .arg(strip->width())
+                                         .arg(strip->height())
+                                         .arg(QDebug::toString(item), QDebug::toString(strip->addPageButton()->geometry()))
+                                         .arg(strip->extent());
+                QVERIFY2(list->iconSize().height() == strip->extent() && item.height() >= strip->extent(), qPrintable(info));
+                // «+» hinter den Miniaturen, auf gleicher Mittellinie, alles im Streifen
+                QVERIFY2(strip->addPageButton()->geometry().left() >= list->geometry().left() + item.right(), qPrintable(info));
+                QVERIFY2(std::abs(strip->addPageButton()->geometry().center().y() - list->geometry().center().y()) <= 3, qPrintable(info));
+                QVERIFY2(item.bottom() <= strip->height() && strip->gridButton()->geometry().bottom() <= strip->height(), qPrintable(info));
+            };
+            QTRY_VERIFY2((checkBottom(QStringLiteral("unten")), !QTest::currentTestFailed()), "unten");
+            previous = strip->extent();
+            for (const int more : {40, 100}) {
+                window.resizeDocks({dock}, {height0 + more}, Qt::Vertical);
+                QTRY_VERIFY2(strip->extent() > previous, qPrintable(QStringLiteral("%1 %2").arg(strip->extent()).arg(previous)));
+                QTest::qWait(350);
+                previous = strip->extent();
+                checkBottom(QStringLiteral("höher"));
+                if (QTest::currentTestFailed())
+                    return;
+                sharp(QStringLiteral("scharf höher"));
+                if (QTest::currentTestFailed())
+                    return;
+            }
+            bottomExtent = strip->extent();
+            if (!dir.isEmpty()) {
+                QTest::qWait(80);
+                strip->updateThumbnails();
+                const QImage w = window.grab().toImage();
+                w.copy(QRect(0, w.height() - 360, w.width(), 360)).save(dir + QStringLiteral("/seitenstreifen-unten-hoch.png"));
+            }
+            window.resizeDocks({dock}, {height0 - 20}, Qt::Vertical);
+            QTRY_VERIFY2(strip->extent() < SimplePageStrip::kDefaultExtent, qPrintable(QString::number(strip->extent())));
+            QTest::qWait(350);
+            checkBottom(QStringLiteral("niedriger"));
+            if (QTest::currentTestFailed())
+                return;
+            window.resizeDocks({dock}, {20}, Qt::Vertical);
+            QTRY_COMPARE(strip->extent(), SimplePageStrip::kMinExtent);
+            QTest::qWait(350);
+            checkBottom(QStringLiteral("niedrigste"));
+            if (QTest::currentTestFailed())
+                return;
+            QVERIFY(strip->gridButton()->isVisible() && strip->zoomBox()->isVisible() && strip->addPageButton()->isVisible());
+            if (!dir.isEmpty()) {
+                QTest::qWait(80);
+                strip->updateThumbnails();
+                const QImage w = window.grab().toImage();
+                w.copy(QRect(0, w.height() - 360, w.width(), 360)).save(dir + QStringLiteral("/seitenstreifen-unten-niedrig.png"));
+            }
+            window.resizeDocks({dock}, {900}, Qt::Vertical);
+            QTRY_VERIFY2(strip->extent() >= SimplePageStrip::kMaxExtent - 2, qPrintable(QString::number(strip->extent())));
+            window.resizeDocks({dock}, {height0 + 100}, Qt::Vertical);
+            QTRY_COMPARE(QSettings().value(QLatin1String(SimplePageStrip::kExtentKeyBottom)).toInt(), bottomExtent);
+            QCOMPARE(QSettings().value(QLatin1String(SimplePageStrip::kExtentKeyRight)).toInt(), rightExtent);
+            window.perspectives()->saveSettings();
+            simpleCleanUp(window);
+        }
+        // Neustart: Grösse und Lage bleiben (Lage unten gemerkt, rechts als Wahl dahinter)
+        {
+            MainWindow window;
+            QVERIFY(simpleOpen(window));
+            window.resize(1600, 900);
+            SimplePageStrip* strip = window.simplePageStrip();
+            QCOMPARE(strip->placement(), Placement::Bottom);
+            QCOMPARE(strip->extent(), bottomExtent);
+            QTRY_VERIFY(strip->isVisible() && strip->isSizeTracking());
+            QTRY_COMPARE(window.dockWidgetArea(dockOf(window)), Qt::BottomDockWidgetArea);
+            QTest::qWait(400);
+            QCOMPARE(strip->extent(), bottomExtent);
+            QCOMPARE(strip->list()->iconSize().height(), bottomExtent);
+            strip->setPlacement(Placement::Right);
+            QTRY_COMPARE(window.dockWidgetArea(dockOf(window)), Qt::RightDockWidgetArea);
+            QCOMPARE(strip->extent(), rightExtent);
+            QTRY_VERIFY(strip->isSizeTracking());
+            QTest::qWait(400);
+            QCOMPARE(strip->extent(), rightExtent);
+            QTRY_VERIFY2(std::abs(dockOf(window)->width() - strip->width()) <= 1, "Streifen füllt das Andockfenster");
+            simpleCleanUp(window);
+        }
     }
     // --- Hilfe › Feedback senden (ROKA 18.12.2026) ---------------------------------------------------------------
 private:

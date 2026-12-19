@@ -290,7 +290,7 @@ Quiere crear un gráfico, una publicación o un banner como imagen para un sitio
 
 > **Consejo:** **Archivo > Publicar en la web: HTML …** escribe varias páginas como un pequeño sitio web.
 
-> **Consejo:** En «Sencillo» es más rápido: **Cambiar tamaño …** convierte, por ejemplo, un cartel en una publicación de Instagram (1080 × 1350 px), y **Descargar > Imagen PNG** genera cada página exactamente con esos píxeles. Consulte [Cambiar tamaño](21-einfach.md#simple-resize) y [Descargar](21-einfach.md#simple-download).
+> **Consejo:** En «Sencillo» es más rápido: **Cambiar tamaño …** convierte, por ejemplo, un cartel en una publicación de Instagram (1080 × 1350 px), y **Archivo > Descargar … > Imagen PNG** genera cada página exactamente con esos píxeles. Consulte [Cambiar tamaño](21-einfach.md#simple-resize) y [Descargar](21-einfach.md#simple-download).
 
 Más información: [Exportar](12-dateien.md#dlg-export).
 
@@ -305,7 +305,7 @@ Quiere diseñar rápidamente un folleto, por ejemplo para la fiesta de una asoci
 5. **Colocar fotos:** abra la pestaña **Fotos**, busque un motivo y arrastre la foto sobre un marco de foto de la plantilla o a un lugar libre. Sus propias fotos se arrastran desde el Explorador de archivos a la página o se insertan con **Insertar imagen …**. Un doble clic en el marco selecciona la foto que contiene; muévala o amplíela hasta que el encuadre sea el correcto.
 6. **Decorar (si lo desea):** en la pestaña **Elementos** encontrará pegatinas como «Nuevo» o «Inauguración», iconos y fondos. Un clic los inserta; el color se cambia en la barra contextual.
 7. **Comprobar el sangrado:** haga clic en un lugar vacío junto a la página para que no haya nada seleccionado. La barra contextual muestra **Sangrado:**; introduzca el valor de la imprenta (normalmente 3 mm). Los fondos y las fotos que llegan hasta el borde deben sobrepasar el borde de la página.
-8. **Descargar:** haga clic en **Descargar**, arriba a la derecha, y luego en **PDF para la imprenta**. Deje elegidas **Todas** las páginas y haga clic en **Descargar**. Guarde el archivo; TANGENTA propone «Nombre – listo-para-imprimir.pdf».
+8. **Descargar:** elija **Archivo > Descargar …** y luego en **PDF para la imprenta**. Deje elegidas **Todas** las páginas y haga clic en **Descargar**. Guarde el archivo; TANGENTA propone «Nombre – listo-para-imprimir.pdf».
 9. **Guardar:** guarde además el folleto con **Archivo > Guardar** (`Ctrl+S`) como archivo `.vek`. Solo así podrá modificarlo más adelante.
 
 > **Atención:** Los textos y los logotipos importantes deben quedar a unos milímetros del borde de la página; si no, la imprenta podría cortarlos.

@@ -379,4 +379,4 @@ Print shops usually want the data as a PDF in the **final format plus bleed**: f
 
 The PDF contains the final format (TrimBox) and the bleed (BleedBox) for each page so that the print shop trims correctly. The paper format does not matter here: each page becomes its own PDF sheet.
 
-> **Tip:** In the "Simple" perspective, **Download > PDF for the print shop** does the same in one step: bleed from the context bar (otherwise 3 mm), missing bleed mirrored, Prepress preset. See [Download](21-einfach.md#simple-download).
+> **Tip:** In the "Simple" perspective, **File > Download … > PDF for the print shop** does the same in one step: bleed from the context bar (otherwise 3 mm), missing bleed mirrored, Prepress preset. See [Download](21-einfach.md#simple-download).

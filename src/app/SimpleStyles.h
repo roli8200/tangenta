@@ -3,7 +3,10 @@
 #include "Color.h"
 
 #include <QList>
+#include <QPixmap>
+#include <QPointer>
 #include <QString>
+#include <QTimer>
 #include <QWidget>
 
 #include <array>
@@ -67,7 +70,7 @@ struct Palette {
     QString name;
     std::array<Color, RoleCount> colors{}; // Haupt, Zweit, Akzent, Hintergrund, Text
 };
-// Eigene Paletten von TANGENTA (96), Namen in der Sprache der Oberfläche
+// Eigene Paletten von TANGENTA (96, in den Brandings aufgegangen), Namen in der Sprache der Oberfläche
 const QList<Palette>& palettes();
 const Palette* findPalette(const QString& id);
 // Palette aus den Hausfarben des CI (nur mit CI-Paket)
@@ -85,7 +88,7 @@ struct FontPair {
     QString body;    // Fliesstext
     std::optional<bool> headingBold; // Titelschrift fett bzw. nicht fett (kräftige Plakatschriften); leer = wie bisher
 };
-// Schriftpaare aus den freigegebenen Schriften (packaging/fonts/fonts-approved.json), rund 20
+// Schriftpaare aus den freigegebenen Schriften (packaging/fonts/fonts-approved.json), 51
 const QList<FontPair>& fontPairs();
 const FontPair* findFontPair(const QString& id);
 // Schriften des CI als Paar (Titelstil und Grundstil), nur mit CI-Paket
@@ -97,6 +100,36 @@ bool pairAvailable(const FontPair& pair);
 bool foreignColorsAllowed(const Editor& editor);
 bool foreignFontsAllowed(const Editor& editor);
 
+// --- Brandings (ROKA 19.12.2026): Farbpalette und Schriftpaar zusammen, nach Kategorien geordnet -----------------------
+// Rund 100 Brandings aus den Paletten und Schriftpaaren (resources/elements/palettes/index.json: brandings); ein Klick
+// wendet beides an, ein Rückgängig-Schritt
+struct Branding {
+    QString id;
+    QString name;
+    QString category; // Id der Kategorie
+    Palette palette;
+    FontPair fonts;
+    bool ci = false;         // Hausfarben und Schriften des CI (kein fremder Satz, immer erlaubt)
+    bool hasPalette = true;  // das CI kann eines von beiden schuldig bleiben
+    bool hasFonts = true;
+};
+struct BrandingCategory {
+    QString id;
+    QString name;
+};
+const QList<BrandingCategory>& brandingCategories();
+const QList<Branding>& brandings();
+const Branding* findBranding(const QString& id);
+// Brandings einer Kategorie in der Reihenfolge der Daten
+QList<const Branding*> brandingsIn(const QString& category);
+// Hausfarben und Schriften des CI als Branding (nur mit CI-Paket)
+std::optional<Branding> ciBranding(const Editor& editor);
+// Sind die Schriften des Brandings auf diesem Computer da (installiert oder mitgeliefert)?
+bool brandingAvailable(const Branding& branding);
+// Titel- und Textschrift des Dokuments: Titel = grösste Schrift, Text = Schrift mit den meisten Zeichen; ohne Texte der
+// gespeicherte Stil
+std::optional<FontPair> documentFonts(const Editor& editor);
+
 // --- Anwenden: je ein Rückgängig-Schritt, Rückgabe = Zahl der geänderten Objekte -------------------------------------
 // Farben des Dokuments nach Rollen auf die Palette (Schattierungen folgen ihrer Rolle), dazu Stile, Dokumentpalette und
 // Hintergrundfarbe der Seiten; gesperrte Objekte bleiben (ausser dem Seitenhintergrund), CI-Verweise ebenso. Die Palette
@@ -106,6 +139,9 @@ int applyPalette(Editor& editor, const Palette& palette);
 int applyRole(Editor& editor, Role role, const Color& color);
 // Titel (grosse Schrift, Titelstile) in heading, übriger Text in body; Absatzstile ebenso
 int applyFontPair(Editor& editor, const FontPair& pair);
+// Palette und Schriftpaar des Brandings, ein Rückgängig-Schritt. Ein CI, das fremde Farben oder Schriften verbietet,
+// bekommt nur den erlaubten Teil
+int applyBranding(Editor& editor, const Branding& branding);
 // Farbe überall ersetzen (gleicher Farbton, Deckkraft bleibt): Füllungen, Verläufe, Muster, Konturen, Text, Effekte, Stile
 struct Usage {
     int objects = 0;  // Objekte mit dieser Farbe
@@ -129,36 +165,59 @@ Stored stored(const Document& doc);
 Color mapTint(const Color& c, const Color& from, const Color& to);
 
 // --- Oberfläche: Abschnitt «Stil des Dokuments» im Register «Marke» ----------------------------------------------------
-// Farbrollen (Klick ändert die Rolle), «Farbe überall ändern …», Farbpaletten, Farben aus Fotos, Schriftpaare. Baut sich
-// nach Änderungen am Dokument neu auf (verborgen erst beim Zeigen)
+// Farbrollen (Klick wählt die Farbe der Rolle, auch leere), Schriften des Dokuments (Titel, Text), «Farbe überall ändern …»,
+// Brandings nach Kategorien (Übersicht je Kategorie eine Reihe mit «Alle anzeigen ›», Vorschau beim Darüberfahren), Farben
+// aus Fotos. Baut sich nach Änderungen am Dokument neu auf (verborgen erst beim Zeigen)
+
+// Beispielseite im Branding (Hochformat): Grund = Hintergrundfarbe, Kopf in der Hauptfarbe mit Titel und Untertitel in der
+// Titelschrift, Fotofeld in der Zweitfarbe, Fliesstext in der Textschrift, Schaltfläche in der Akzentfarbe. detailed:
+// Fliesstext als Schrift (grosse Vorschau), sonst als Zeilen (Kachel); available: false = ausgegraut
+QPixmap brandingPage(const Branding& branding, const QSize& size, qreal dpr, bool detailed, bool available = true);
+
+class BrandingPreview;
+
 class StylesPane : public QWidget {
     Q_OBJECT
 public:
     explicit StylesPane(SimpleSidebar& bar, QWidget* parent = nullptr);
     void rebuild();
-    // Für Tests: die Farbfelder der Rollen (objectName simpleStyleRole-<n>), Paletten (simpleStylePalette-<id>),
-    // Schriftpaare (simpleStyleFonts-<id>)
+    // Für Tests: die Farbfelder der Rollen (objectName simpleStyleRole-<n>), Brandings (simpleStyleBranding-<id>), das
+    // Farbpalettenfeld der Fotos (simpleStylePalette-photos), die Schriftfelder Titel/Text (simpleStyleFont-heading|body)
     QList<QToolButton*> roleButtons() const { return m_roleButtons; }
+    QToolButton* brandingButton(const QString& id) const;
     QToolButton* paletteButton(const QString& id) const;
-    QToolButton* fontPairButton(const QString& id) const;
-    // «Alle anzeigen»: Paletten bzw. Schriftpaare ganz zeigen
-    void setShowAll(bool palettes, bool fonts);
+    QToolButton* fontButton(bool heading) const;
+    // Eine Kategorie ganz zeigen («Alle anzeigen ›»), leer = Übersicht
+    void showCategory(const QString& category);
+    QString category() const { return m_category; }
+    // Vorschau beim Darüberfahren: Verzögerung in ms (Tests), das Fenster (nullptr, solange nicht gezeigt) und sein Branding
+    void setPreviewDelay(int ms);
+    QWidget* previewWindow() const;
+    QString previewBranding() const;
+    void hidePreview();
 
 protected:
     void showEvent(QShowEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
     void refresh();
     void chooseRole(int role, QToolButton* anchor);
+    void chooseFont(bool heading, QToolButton* anchor);
     void startReplace(QWidget* anchor);
     void report(const QString& text) const;
+    void applyBrandingTile(const Branding& branding);
+    void schedulePreview(QToolButton* tile);
     SimpleSidebar& m_bar;
     QVBoxLayout* m_box = nullptr;
     QList<QToolButton*> m_roleButtons;
     QByteArray m_key;
     bool m_dirty = false;
-    bool m_allPalettes = false;
-    bool m_allFonts = false;
+    QString m_category; // leer = Übersicht
+    BrandingPreview* m_preview = nullptr;
+    QTimer* m_previewTimer = nullptr;
+    QPointer<QToolButton> m_previewTile;
 };
 
 } // namespace simple::docstyle

@@ -379,4 +379,4 @@ Druckereien verlangen die Daten meist als PDF im **Endformat plus Anschnitt**: F
 
 Im PDF stehen Endformat (TrimBox) und Anschnitt (BleedBox) je Seite, so dass die Druckerei richtig beschneidet. Das Papierformat spielt hier keine Rolle: Jede Seite wird ein eigenes PDF-Blatt.
 
-> **Tipp:** In der Perspektive «Einfach» erledigt **Herunterladen > PDF für die Druckerei** dasselbe in einem Schritt: Anschnitt aus der Kontextleiste (sonst 3 mm), fehlender Anschnitt gespiegelt, Voreinstellung Druckvorstufe. Siehe [Herunterladen](21-einfach.md#simple-download).
+> **Tipp:** In der Perspektive «Einfach» erledigt **Datei > Herunterladen … > PDF für die Druckerei** dasselbe in einem Schritt: Anschnitt aus der Kontextleiste (sonst 3 mm), fehlender Anschnitt gespiegelt, Voreinstellung Druckvorstufe. Siehe [Herunterladen](21-einfach.md#simple-download).

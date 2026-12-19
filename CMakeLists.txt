@@ -538,6 +538,7 @@ if(VEK_BUILD_APP)
         src/app/SimpleMockups.cpp
         src/app/CanvasMockup.cpp
         src/app/PropertyBarMockup.cpp
+        src/app/PropertyBarBackground.cpp
         src/app/SimpleElementsRegister.cpp
         src/app/SimpleLayouts.cpp
         src/app/TemplatesEmptyState.cpp

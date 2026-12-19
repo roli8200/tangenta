@@ -219,8 +219,8 @@ if [ -n "${TANGENTA_SLOTS:-}" ]; then
     [ -n "${TANGENTA_TEST_SLOTS:-}" ] && TEST_SLOT+=(env TANGENTA_SLOTS_DIR=/cache/slots-test
         TANGENTA_SLOTS="$TANGENTA_TEST_SLOTS" python3 -S /src/packaging/linux/compile-slot.py)
 fi
-(cd /build && QT_QPA_PLATFORM=offscreen VEK_REQUIRE_TIFF=1 VEK_NO_TIMING=1 LD_LIBRARY_PATH="$QT_DIR/lib" \
-    "${TEST_SLOT[@]}" ctest --output-on-failure -j"${TANGENTA_TEST_JOBS:-4}")
+source /src/packaging/linux/run-tests.sh
+run_tests "$QT_DIR" "${TEST_SLOT[@]}"
 
 log "Paketinhalt"
 STAGE=/tmp/stage

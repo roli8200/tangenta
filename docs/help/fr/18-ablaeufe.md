@@ -290,7 +290,7 @@ Vous voulez créer un graphique, une publication ou une bannière sous forme d'i
 
 > **Astuce :** **Fichier > Publier sur le Web : HTML …** écrit plusieurs pages sous forme de petit site web.
 
-> **Astuce :** En « Simple », c'est plus court : **Redimensionner …** transforme par exemple une affiche en publication Instagram (1080 × 1350 px), **Télécharger > Image PNG** écrit chaque page exactement avec ces pixels. Voir [Redimensionner](21-einfach.md#simple-resize) et [Télécharger](21-einfach.md#simple-download).
+> **Astuce :** En « Simple », c'est plus court : **Redimensionner …** transforme par exemple une affiche en publication Instagram (1080 × 1350 px), **Fichier > Télécharger … > Image PNG** écrit chaque page exactement avec ces pixels. Voir [Redimensionner](21-einfach.md#simple-resize) et [Télécharger](21-einfach.md#simple-download).
 
 Pour en savoir plus : [Exporter](12-dateien.md#dlg-export).
 
@@ -305,7 +305,7 @@ Vous voulez créer rapidement un flyer, par exemple pour la fête d'une associat
 5. **Insérer des photos :** ouvrez l'onglet **Photos**, recherchez un sujet et faites glisser la photo sur un cadre photo du modèle ou à un endroit libre. Faites glisser vos propres photos depuis l'Explorateur de fichiers sur la page ou insérez-les avec **Insérer une image …**. Un double-clic sur le cadre sélectionne la photo qu'il contient ; déplacez-la ou agrandissez-la jusqu'à ce que le cadrage convienne.
 6. **Décorer (si vous le souhaitez) :** dans l'onglet **Éléments**, vous trouvez des autocollants comme « Nouveau » ou « Ouverture », des icônes et des arrière-plans. Un clic les insère ; modifiez la couleur dans la barre contextuelle.
 7. **Vérifier le fond perdu :** cliquez sur une zone vide à côté de la page afin que rien ne soit sélectionné. La barre contextuelle affiche **Fond perdu :** ; saisissez la valeur de l'imprimerie (généralement 3 mm). Les arrière-plans et les photos qui vont jusqu'au bord doivent dépasser le bord de la page.
-8. **Télécharger :** cliquez en haut à droite sur **Télécharger**, puis sur **PDF pour l’imprimerie**. Laissez **Toutes** les pages choisies et cliquez sur **Télécharger**. Enregistrez le fichier ; TANGENTA propose « Nom – pret-a-imprimer.pdf ».
+8. **Télécharger :** choisissez **Fichier > Télécharger …**, puis sur **PDF pour l’imprimerie**. Laissez **Toutes** les pages choisies et cliquez sur **Télécharger**. Enregistrez le fichier ; TANGENTA propose « Nom – pret-a-imprimer.pdf ».
 9. **Enregistrer :** enregistrez aussi le flyer avec **Fichier > Enregistrer** (`Ctrl+S`) sous forme de fichier `.vek`. C'est la seule façon de pouvoir le modifier plus tard.
 
 > **Attention :** Les textes et logos importants ont besoin de quelques millimètres de distance par rapport au bord de la page ; sinon, l'imprimerie risque de les couper.

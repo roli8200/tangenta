@@ -379,4 +379,4 @@ Les imprimeries veulent généralement les données sous forme de PDF au **forma
 
 Le PDF contient le format fini (TrimBox) et le fond perdu (BleedBox) pour chaque page, afin que l'imprimerie coupe correctement. Le format du papier n'a pas d'importance ici : chaque page devient sa propre feuille PDF.
 
-> **Astuce :** Dans la perspective « Simple », **Télécharger > PDF pour l’imprimerie** fait la même chose en une seule étape : fond perdu repris de la barre contextuelle (sinon 3 mm), fond perdu manquant complété par réflexion, préréglage Prépresse. Voir [Télécharger](21-einfach.md#simple-download).
+> **Astuce :** Dans la perspective « Simple », **Fichier > Télécharger … > PDF pour l’imprimerie** fait la même chose en une seule étape : fond perdu repris de la barre contextuelle (sinon 3 mm), fond perdu manquant complété par réflexion, préréglage Prépresse. Voir [Télécharger](21-einfach.md#simple-download).

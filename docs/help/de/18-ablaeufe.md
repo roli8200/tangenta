@@ -290,7 +290,7 @@ Sie wollen eine Grafik, einen Beitrag oder ein Banner als Bild für eine Webseit
 
 > **Tipp:** Mehrere Seiten als kleine Webseite schreibt **Datei > Im Web veröffentlichen: HTML …**.
 
-> **Tipp:** In «Einfach» geht es kürzer: **Grösse ändern …** macht aus einem Plakat zum Beispiel einen Instagram-Beitrag (1080 × 1350 px), **Herunterladen > Bild PNG** schreibt jede Seite genau in diesen Pixeln. Siehe [Grösse ändern](21-einfach.md#simple-resize) und [Herunterladen](21-einfach.md#simple-download).
+> **Tipp:** In «Einfach» geht es kürzer: **Grösse ändern …** macht aus einem Plakat zum Beispiel einen Instagram-Beitrag (1080 × 1350 px), **Datei > Herunterladen … > Bild PNG** schreibt jede Seite genau in diesen Pixeln. Siehe [Grösse ändern](21-einfach.md#simple-resize) und [Herunterladen](21-einfach.md#simple-download).
 
 Mehr dazu: [Exportieren](12-dateien.md#dlg-export).
 
@@ -305,7 +305,7 @@ Sie wollen schnell einen Flyer gestalten, zum Beispiel für ein Vereinsfest, und
 5. **Fotos einsetzen:** Öffnen Sie das Register **Fotos**, suchen Sie ein Motiv und ziehen Sie das Foto auf einen Fotorahmen der Vorlage oder an eine freie Stelle. Eigene Fotos ziehen Sie aus dem Datei-Explorer auf die Seite oder holen sie mit **Bild einfügen …**. Ein Doppelklick auf den Rahmen wählt das Foto darin aus; verschieben oder vergrössern Sie es, bis der Ausschnitt stimmt.
 6. **Schmücken (wenn Sie möchten):** Im Register **Elemente** finden Sie Sticker wie «Neu» oder «Eröffnung», Symbole und Hintergründe. Ein Klick fügt ein, die Farbe ändern Sie in der Kontextleiste.
 7. **Anschnitt prüfen:** Klicken Sie auf eine leere Stelle neben der Seite, damit nichts ausgewählt ist. Die Kontextleiste zeigt **Anschnitt:**; tragen Sie den Wert der Druckerei ein (meist 3 mm). Hintergründe und Fotos, die bis an den Rand gehen, müssen über den Seitenrand hinaus reichen.
-8. **Herunterladen:** Klicken Sie oben rechts **Herunterladen**, dann **PDF für die Druckerei**. Lassen Sie **Alle** Seiten gewählt und klicken Sie **Herunterladen**. Speichern Sie die Datei; TANGENTA schlägt «Name – druckfertig.pdf» vor.
+8. **Herunterladen:** Wählen Sie **Datei > Herunterladen …**, dann **PDF für die Druckerei**. Lassen Sie **Alle** Seiten gewählt und klicken Sie **Herunterladen**. Speichern Sie die Datei; TANGENTA schlägt «Name – druckfertig.pdf» vor.
 9. **Speichern:** Speichern Sie den Flyer zusätzlich mit **Datei > Speichern** (`Strg+S`) als `.vek`-Datei. Nur so können Sie ihn später ändern.
 
 > **Achtung:** Wichtige Texte und Logos brauchen einige Millimeter Abstand zum Seitenrand, sonst schneidet die Druckerei sie womöglich an.

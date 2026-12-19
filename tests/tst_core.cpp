@@ -7472,6 +7472,7 @@ private slots:
         QVERIFY(!placedPage()->snapshot().isEmpty());
         const QString firstHash = placedPage()->sourceHash();
         // Die Datei ändert sich: neu laden, der Schnappschuss folgt
+        QTest::qSleep(50); // Änderungszeit der Datei: grobe Zeitgeber (Linux, Docker) unterscheiden zwei Schreibvorgänge sonst nicht
         QVERIFY(writeB(80) == bPage);
         const QStringList reloaded = placed::refresh(ctx);
         QVERIFY(reloaded.size() == 1 && placed::sameFile(reloaded.first(), bPath));

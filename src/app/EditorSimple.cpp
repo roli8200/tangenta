@@ -353,6 +353,7 @@ NodeId Editor::setPageBackground(std::unique_ptr<DrawObject> object, const QStri
     if (m_clipEdit != InvalidNodeId)
         endSuperClipEdit();
     object->setName(object->name().isEmpty() ? tr("Hintergrund") : object->name());
+    const bool wasSelected = pageBackgroundSelected(); // «Ändern …»: der neue bleibt gewählt
     Transaction tx(*m_doc, label);
     NodeId id = InvalidNodeId;
     if (const Layer* layer = pageBackgroundLayer()) {
@@ -376,6 +377,8 @@ NodeId Editor::setPageBackground(std::unique_ptr<DrawObject> object, const QStri
         id = tx.insert(layerId, -1, std::move(object));
     }
     tx.commit();
+    if (wasSelected)
+        setSelection({id});
     return id;
 }
 
@@ -388,6 +391,97 @@ bool Editor::removePageBackground(const QString& label)
     tx.remove(layer->id());
     tx.commit();
     return true;
+}
+
+bool Editor::isPageBackground(NodeId id) const
+{
+    const Node* n = m_doc->find(id);
+    if (!node_cast<DrawObject>(n))
+        return false;
+    while (n && !node_cast<Layer>(n))
+        n = n->parent();
+    const auto* layer = node_cast<Layer>(n);
+    return layer && layer->locked() && layer->name() == backgroundLayerName() && layer->indexInParent() == 0
+           && node_cast<Page>(layer->parent());
+}
+
+bool Editor::pageBackgroundSelected() const
+{
+    const DrawObject* bg = pageBackground();
+    return bg && m_selection.size() == 1 && m_selection.first() == bg->id();
+}
+
+bool Editor::selectPageBackground()
+{
+    const Layer* layer = pageBackgroundLayer();
+    const DrawObject* bg = pageBackground();
+    if (!layer || !bg || !layer->visible() || bg->hidden() || m_clipEdit != InvalidNodeId)
+        return false;
+    setSelection({bg->id()});
+    return true;
+}
+
+bool Editor::modifyPageBackground(const std::function<void(DrawObject&)>& fn, const QString& label)
+{
+    const DrawObject* bg = pageBackground();
+    if (!bg)
+        return false;
+    Transaction tx(*m_doc, label);
+    tx.modify<DrawObject>(bg->id(), fn);
+    if (tx.isEmpty())
+        return false; // unverändert: kein Rückgängig-Schritt
+    tx.commit();
+    return true;
+}
+
+bool Editor::setPageBackgroundFill(const Fill& fill, const QString& label, const QString& colorStyle)
+{
+    if (!pageBackground() || refuseCiFill(fill))
+        return false;
+    const StyleSheet sheet = styles();
+    const QString reference = fill.type == Fill::Type::Solid && sheet.color(colorStyle) ? colorStyle : QString();
+    return modifyPageBackground([&fill, &reference](DrawObject& o) {
+        Style s = o.style();
+        s.fill = fill;
+        o.setStyle(s);
+        o.setFillColorStyle(reference);
+    }, label);
+}
+
+NodeId Editor::detachPageBackground(const QString& label)
+{
+    const Layer* bgLayer = pageBackgroundLayer();
+    const DrawObject* bg = pageBackground();
+    if (!bgLayer || !bg)
+        return InvalidNodeId;
+    if (m_clipEdit != InvalidNodeId)
+        endSuperClipEdit();
+    // Ziel: die unterste sichtbare, nicht gesperrte Ebene der Seite (ohne Arbeitsfläche und Symbole)
+    const Page& page = currentPage();
+    NodeId target = InvalidNodeId;
+    for (int i = 0; i < page.childCount() && target == InvalidNodeId; ++i) {
+        const auto* layer = node_cast<Layer>(page.child(i));
+        if (layer && layer != bgLayer && layer->visible() && !layer->locked() && layer->name() != desktopLayerName()
+            && layer->name() != QLatin1String("Symbole"))
+            target = layer->id();
+    }
+    const NodeId id = bg->id();
+    const NodeId bgLayerId = bgLayer->id();
+    Transaction tx(*m_doc, label);
+    if (target == InvalidNodeId) {
+        auto layer = std::make_unique<Layer>();
+        layer->setName(tr("Ebene 1"));
+        target = tx.insert(page.id(), 1, std::move(layer));
+    }
+    tx.move(id, target, 0); // zuunterst: alles andere bleibt davor
+    tx.remove(bgLayerId);
+    tx.modify<DrawObject>(id, [](DrawObject& o) {
+        o.setLocked(false);
+        o.setHidden(false);
+    });
+    tx.commit();
+    setSelection({id});
+    return id;
 }
 
 bool Editor::pageHasEditableObjects() const

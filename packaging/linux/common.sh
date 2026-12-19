@@ -9,7 +9,8 @@
 SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 OUT="$SRC/build/packages"
 CACHE=${TANGENTA_CACHE:-$HOME/.cache/tangenta-pkg}
-ENGINE=$(command -v podman || command -v docker || true)
+# TANGENTA_ENGINE erzwingt Podman oder Docker (GitHub Actions: docker)
+ENGINE=${TANGENTA_ENGINE:-$(command -v podman || command -v docker || true)}
 [ -n "$ENGINE" ] || { echo "Podman oder Docker fehlt (sudo apt install podman)"; exit 1; }
 # Schriften und Modelle liegen nicht im Repo: TANGENTA_EXTRAS (Vorgabe build/extras) mit
 #   fonts/   Inhalt von build/fonts-cache (tools/fonts/fetch_fonts.py, mit fonts-index.json)
@@ -73,7 +74,7 @@ run_builder() {
     fi
     "$ENGINE" run --rm "${tmpfs[@]}" \
         -e TANGENTA_JOBS -e TANGENTA_TEST_JOBS -e TANGENTA_ZSTD_THREADS -e TANGENTA_CCACHE -e CCACHE_MAXSIZE \
-        -e TANGENTA_SLOTS -e TANGENTA_TEST_SLOTS \
+        -e TANGENTA_SLOTS -e TANGENTA_TEST_SLOTS -e TANGENTA_TESTS \
         -v "$SRC:/src:ro" -v "$EXTRAS:/extras:ro" -v "$CACHE:/cache" -v "$OUT:/out" \
         "$image" bash "/src/packaging/linux/$script" "$@"
 }
@@ -117,7 +118,8 @@ ensure_builder() {
         # unter /var/tmp an; vier gleichzeitig liessen den freien Platz um 5 GB einbrechen
         (
             flock 8
-            "$ENGINE" commit -q --change "LABEL tangenta.created=$(date +%s)" "$name" "$tag" >> "$log" 2>&1
+            "$ENGINE" commit --change "LABEL tangenta.created=$(date +%s)" "$name" "$tag" >> "$log" 2>&1 \
+                || { echo "Bau-Abbild $t: commit fehlgeschlagen, siehe $log" >&2; exit 1; }
             "$ENGINE" rm "$name" >/dev/null
         ) 8> "$CACHE/locks/commit.lock"
         # Ältere Bau-Abbilder dieses Ziels entfernen

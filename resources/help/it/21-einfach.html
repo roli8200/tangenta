@@ -33,7 +33,7 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Semplice</strong></td>
 <td>principianti, scuole, associazioni, creazioni veloci</td>
-<td>barra laterale con modelli, elementi, testo e foto, una barra contestuale essenziale, la striscia delle pagine e il pulsante <strong>Scarica</strong>; menu brevi</td>
+<td>barra laterale con modelli, elementi, testo e foto, una barra contestuale essenziale, la striscia delle pagine e <strong>File &gt; Scarica …</strong>; menu brevi</td>
 </tr>
 <tr>
 <td><strong>Avanzato</strong></td>
@@ -387,7 +387,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-topbar">Barra superiore</a></td>
 <td>sotto</td>
-<td>Home, Annulla, nome e formato del documento, <strong>Ridimensiona …</strong>, <strong>Scarica</strong></td>
+<td>Home, Annulla, nome e formato del documento, <strong>Ridimensiona …</strong>, <strong>Cerca</strong></td>
 </tr>
 <tr>
 <td><a href="#simple-context">Barra contestuale</a></td>
@@ -540,10 +540,6 @@ AskPerspective=0
 <td><strong>Cerca</strong></td>
 <td>apre la <a href="#simple-command-search">Ricerca comandi</a>: trovare qualsiasi comando e la guida, anche con <code>/</code></td>
 </tr>
-<tr>
-<td><strong>Scarica</strong></td>
-<td>PDF per la tipografia, PDF da inviare, immagine o SVG, vedere <a href="#simple-download">Scarica</a></td>
-</tr>
 </tbody>
 </table>
 <h2 id="simple-sidebar"><a name="simple-sidebar"></a>La barra laterale</h2>
@@ -562,7 +558,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-marke">Marchio</a></td>
-<td>colori del marchio, caratteri, loghi e stili di paragrafo del pacchetto CI; <a href="#simple-marke-styles">palette di colori e coppie di caratteri</a> per tutto il documento</td>
+<td>colori del marchio, caratteri, loghi e stili di paragrafo del pacchetto CI; <a href="#simple-marke-styles">branding, colori e caratteri</a> per tutto il documento</td>
 </tr>
 <tr>
 <td><a href="#simple-layouts">Layout</a></td>
@@ -1003,13 +999,53 @@ AskPerspective=0
 </ul>
 <p>Tutto il resto è spiegato in <a href="04-objekte.html#charts">Grafici</a> e <a href="04-objekte.html#dlg-chart">Dati del grafico</a>.</p>
 <h3 id="simple-elemente-backgrounds"><a name="simple-elemente-backgrounds"></a>Sfondi</h3>
-<p>Un clic mette uno sfondo sulla pagina corrente: <strong>Colori</strong> (prima i colori del documento o del CI, poi 36 toni di base chiari, medi e scuri), <strong>Sfumature</strong> (tra cui «Sfumatura nel colore principale» e «Sfumatura colore principale e secondario», più oltre 40 sfumature e aloni luminosi coordinati) e 36 <strong>Motivi</strong> come punti, strisce, quadretti, rombi e onde: alcuni delicati nel colore principale del documento, altri in mondi di colore fissi come Sabbia, Salvia, Cielo, Rosé, Notte o Gesso.</p>
+<p>Un clic mette uno sfondo sulla pagina corrente: <strong>Colori</strong> (prima i colori del documento o del CI, poi 66 toni di base chiari, medi e scuri), <strong>Sfumature</strong> (tra cui «Sfumatura nel colore principale» e «Sfumatura colore principale e secondario», più oltre 70 sfumature e aloni luminosi coordinati) e 36 <strong>Motivi</strong> come punti, strisce, quadretti, rombi e onde: alcuni delicati nel colore principale del documento, altri in mondi di colore fissi come Sabbia, Salvia, Cielo, Rosé, Notte o Gesso.</p>
 <ul>
 <li>Lo sfondo copre l'intera pagina, abbondanza compresa.</li>
 <li>Si trova in fondo sul livello «Sfondo» ed è bloccato. Così non lo si sposta per sbaglio quando si fa clic sulla pagina.</li>
-<li>Un altro sfondo sostituisce quello precedente.</li>
+<li>Un altro sfondo sostituisce quello precedente. La miniatura dello sfondo attuale è evidenziata finché non lo modificate.</li>
 <li><strong>Rimuovi sfondo</strong> (prima voce) lo toglie di nuovo.</li>
 </ul>
+<p><strong>Adattare lo sfondo:</strong> fate clic su un punto della pagina in cui c'è solo lo sfondo. Esso è allora selezionato: lo mostra una cornice colorata intorno alla pagina. Resta bloccato: i tasti freccia non lo spostano e il trascinamento traccia come di consueto un riquadro di selezione. La <a href="#simple-context">barra contestuale</a> mostra ora il gruppo <strong>Sfondo</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Pulsante</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Colore</strong></td>
+<td>per un colore: il colore dello sfondo; sotto <strong>Sfumature</strong> anche una sfumatura</td>
+</tr>
+<tr>
+<td><strong>Colore 1</strong>, <strong>Colore 2</strong>, <strong>Direzione</strong></td>
+<td>per una sfumatura: i suoi due colori e la direzione (<strong>Dall'alto</strong>, <strong>Diagonale</strong>, <strong>Da sinistra</strong>, <strong>Radiale</strong>); sotto <strong>Sfumature</strong> un'altra sfumatura</td>
+</tr>
+<tr>
+<td><strong>Motivo</strong>, <strong>Base</strong>, <strong>Dimensione</strong></td>
+<td>per un motivo: il colore del motivo, il colore di base dietro di esso e la dimensione della tessera</td>
+</tr>
+<tr>
+<td><strong>Trasparenza</strong></td>
+<td>come per gli altri oggetti, 0 % = opaco</td>
+</tr>
+<tr>
+<td><strong>Cambia …</strong></td>
+<td>apre <strong>Elementi › Sfondi</strong>; un clic su una miniatura lo sostituisce, e resta selezionato</td>
+</tr>
+<tr>
+<td><strong>Stacca</strong></td>
+<td>ne fa un oggetto normale nello stesso punto, in fondo alla pagina. Dopo si può spostare, ridimensionare e ruotare</td>
+</tr>
+<tr>
+<td><strong>Rimuovi</strong></td>
+<td>lo toglie (anche con <code>Canc</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Ogni modifica è un passo di annullamento. <code>Esc</code> o un clic su un altro oggetto annulla la selezione. Anche il <a href="#simple-contextmenu">menu contestuale</a> di un punto vuoto offre <strong>Modifica sfondo</strong> e <strong>Rimuovi sfondo</strong>. Ricolorare tramite il <a href="#simple-marke-styles">Marchio</a> funziona ancora.</p>
 <h3 id="simple-elemente-mockups"><a name="simple-elemente-mockups"></a>Mockup</h3>
 <p>Un <strong>mockup</strong> mostra il proprio design su una foto: il volantino tra due mani, il biglietto da visita tra le dita, il manifesto incorniciato alla parete, il sito web sul portatile, l'etichetta sulla tazza. Così si vede, e lo vedono anche i clienti, come appare il risultato stampato prima che vada in tipografia.</p>
 <p>Le foto sono ordinate per gruppi:</p>
@@ -1211,7 +1247,7 @@ AskPerspective=0
 <li><strong>Fare clic</strong> inserisce la composizione al centro della pagina, larga al massimo tre quinti della pagina. <strong>Trascinare</strong> la colloca nel punto in cui si rilascia il pulsante del mouse. Entrambi sono un passaggio di annullamento.</li>
 <li><strong>Modificare il testo:</strong> fare doppio clic su un testo del gruppo e digitare il proprio.</li>
 <li><strong>Colori:</strong> le composizioni arrivano nei colori del documento (pacchetto CI o <a href="#simple-marke-styles">palette di colori</a>); si cambiano poi con <strong>Cambia colori</strong> nella barra contestuale.</li>
-<li><strong>Caratteri:</strong> di serie ogni composizione usa caratteri liberi forniti con TANGENTA. Se il documento ha un pacchetto CI o una <a href="#simple-marke-fonts">coppia di caratteri</a>, sopra compare l'interruttore <strong>Nei caratteri del CI</strong> o <strong>Nei caratteri del documento</strong>: se è attivato, i titoli arrivano nel carattere dei titoli, gli altri testi nel carattere del testo. Se il CI non consente caratteri estranei, l'interruttore è sempre attivato.</li>
+<li><strong>Caratteri:</strong> di serie ogni composizione usa caratteri liberi forniti con TANGENTA. Se il documento ha un pacchetto CI o un <a href="#simple-marke-brandings">branding</a>, sopra compare l'interruttore <strong>Nei caratteri del CI</strong> o <strong>Nei caratteri del documento</strong>: se è attivato, i titoli arrivano nel carattere dei titoli, gli altri testi nel carattere del testo. Se il CI non consente caratteri estranei, l'interruttore è sempre attivato.</li>
 </ul>
 <p>Se sul computer manca uno dei caratteri previsti, TANGENTA ne usa uno simile installato. Con <strong>Strumenti &gt; Installa caratteri …</strong> si installano i caratteri forniti.</p>
 <h2 id="simple-fotos"><a name="simple-fotos"></a>Foto</h2>
@@ -1262,7 +1298,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Se il documento non è collegato ad alcun pacchetto CI, la scheda lo segnala e offre <strong>Collega pacchetto CI …</strong> (vedere <a href="17-ci-projekte.html#dlg-ci-link">Collegare un documento a un CI</a>). Sotto si trovano i <strong>Colori del documento</strong> su cui fare clic.</p>
+<p>Se il documento non è collegato ad alcun pacchetto CI, la scheda lo segnala e offre <strong>Collega pacchetto CI …</strong> (vedere <a href="17-ci-projekte.html#dlg-ci-link">Collegare un documento a un CI</a>). Sotto si trovano i <strong>Colori del documento</strong>: un clic su un colore apre la scelta del colore, e il colore scelto lo sostituisce in tutto il documento, su tutte le pagine, in un solo passo di annullamento (come <a href="#simple-color-replace">Cambiare il colore ovunque</a>).</p>
 <h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>Stile del documento</h3>
 <p>In <strong>Stile del documento</strong> si cambiano colori e caratteri per tutto il documento in una volta: tutte le pagine, un clic, un passaggio di annullamento. Così si porta in pochi secondi un modello nei colori della propria associazione o azienda, anche senza pacchetto CI.</p>
 <h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>Ruoli dei colori</h4>
@@ -1303,15 +1339,17 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Un clic su un campo apre la scelta del colore; il nuovo colore sostituisce il ruolo in tutto il documento. Le tonalità più chiare e più scure dello stesso colore cambiano insieme: una tinta delicata del colore principale diventa una tinta delicata del nuovo. Un campo tratteggiato indica che il ruolo manca ancora nel documento; per lo sfondo, un clic imposta allora il colore di sfondo delle pagine.</p>
-<h4 id="simple-marke-palettes"><a name="simple-marke-palettes"></a>Palette di colori</h4>
-<p>Quasi 100 palette di cinque colori ciascuna, uno per ogni ruolo; in ogni palette il testo risalta chiaramente sullo sfondo. Un clic ricolora il documento: campiture, sfumature, motivi, contorni, testo, ombre a blocchi, tabelle e grafici, inoltre gli stili di paragrafo, la <a href="05-fuellung-kontur.html">tavolozza del documento</a> e il colore di sfondo delle pagine. Se il documento non ha ancora uno sfondo e lo sfondo della palette non è bianco, le pagine lo ricevono come colore di sfondo, così che ad esempio il testo chiaro di una palette scura resti leggibile. Se invece lo sfondo è scuro o di un colore intenso (ad esempio un manifesto rosso con scritta bianca) e la palette è chiara, chiaro e scuro restano come sono: lo sfondo prende il colore principale della palette (o il suo colore scuro del testo), la scritta il suo sfondo chiaro. <strong>Mostra tutte le … palette ›</strong> le mostra tutte. La palette scelta è contornata.</p>
-<p>La palette vale poi come stile del documento e viene salvata con esso: nuove forme, adesivi, layout, testi e combinazioni di caratteri arrivano nei suoi colori.</p>
-<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Coppie di caratteri</h4>
-<p>Circa 20 coppie formate da un carattere per i titoli e uno per il testo, ad esempio <strong>Classico</strong>, <strong>Moderno</strong>, <strong>Manifesto</strong>, <strong>Elegante</strong> o <strong>Scritto a mano</strong>. Un clic imposta tutti i titoli nel carattere dei titoli e il resto del testo nel carattere del testo. Vale come titolo ciò che è nettamente più grande del testo di base (almeno di un quarto), i paragrafi con uno stile di titolo e i testi «Titolo» e «Sottotitolo» della scheda Testo. Gli stili di paragrafo cambiano insieme. I nuovi testi arrivano poi nella coppia di caratteri. Una coppia rappresentata in grigio richiede un carattere che manca sul computer; il suo tooltip lo indica.</p>
+<p>Un clic su un campo apre la scelta del colore (con <strong>Altri colori …</strong>); il nuovo colore sostituisce il ruolo in tutto il documento. Le tonalità più chiare e più scure dello stesso colore cambiano insieme: una tinta delicata del colore principale diventa una tinta delicata del nuovo. Un campo tratteggiato indica che il ruolo manca ancora nel documento; anche allora un clic apre la scelta del colore: per lo sfondo imposta il colore di sfondo delle pagine, per gli altri ruoli i nuovi elementi, layout e testi arrivano in questo colore.</p>
+<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Caratteri del documento</h4>
+<p>Sotto i ruoli dei colori si trovano il <strong>carattere dei titoli</strong> (il carattere più grande del documento) e il <strong>carattere del testo</strong> (quello con più caratteri), ciascuno scritto nel proprio carattere. Un clic apre un elenco con un campo di ricerca; il carattere scelto vale per tutti i titoli o per tutto il resto del testo, gli stili di paragrafo cambiano insieme, in un solo passo di annullamento. Valgono come titoli i testi nettamente più grandi del testo corrente (almeno un quarto), i paragrafi con uno stile di titolo e i testi «Titolo» e «Sottotitolo» della scheda Testo.</p>
+<h4 id="simple-marke-brandings"><a name="simple-marke-brandings"></a>Branding</h4>
+<p>Un <strong>branding</strong> è un insieme di colori e caratteri: una palette di cinque colori, uno per ogni ruolo, e una coppia di caratteri composta da carattere dei titoli e carattere del testo. Ci sono circa 100 branding, ordinati per categorie: <strong>Professionale</strong>, <strong>Moderno</strong>, <strong>Elegante</strong>, <strong>Brochure</strong>, <strong>Caldo</strong>, <strong>Freddo</strong>, <strong>Natura</strong>, <strong>Giocoso</strong>, <strong>Primavera</strong>, <strong>Estate</strong>, <strong>Autunno</strong>, <strong>Inverno</strong>, <strong>Rétro</strong> e <strong>Festoso</strong>. Ogni categoria mostra una fila di tre esempi; <strong>Mostra tutto ›</strong> mostra l'intera categoria, <strong>‹ Tutti i branding</strong> riporta indietro. Le miniature mostrano una piccola pagina nei colori del branding con un titolo nel carattere dei titoli.</p>
+<p>Se tenete il mouse per un attimo su un branding, accanto alla striscia delle pagine compare una grande pagina di esempio: titolo e sottotitolo nel carattere dei titoli, un paragrafo nel carattere del testo, le superfici colorate nel colore principale, secondario e di accento, il colore di sfondo come pagina e un campo foto come segnaposto. Così vedete colori e caratteri con precisione, senza modificare nulla. L'anteprima scompare appena il mouse lascia la miniatura.</p>
+<p>Un clic applica il branding a tutto il documento, in un solo passo di annullamento. I colori ricolorano il documento: superfici, sfumature, motivi, contorni, testo, ombre a blocco, tabelle e grafici, inoltre gli stili di paragrafo, la <a href="05-fuellung-kontur.html">palette del documento</a> e il colore di sfondo delle pagine. Se il documento non ha ancora uno sfondo e il fondo della palette non è bianco, le pagine lo ricevono come colore di sfondo, in modo che, per esempio, il testo chiaro di una palette scura resti leggibile. Se invece il fondo è scuro o di un colore intenso (per esempio un manifesto rosso con testo bianco) e la palette è chiara, chiaro e scuro restano come sono: il fondo assume il colore principale della palette (o il suo colore di testo scuro), il testo il suo fondo chiaro. I caratteri: tutti i titoli arrivano nel carattere dei titoli, il resto del testo nel carattere del testo.</p>
+<p>Il branding scelto vale poi come stile del documento e viene salvato con esso: nuove forme, adesivi, layout, testi e combinazioni di caratteri arrivano nei suoi colori e nei suoi caratteri. Il branding scelto è contornato. Una miniatura in grigio richiede un carattere che manca sul vostro computer; la sua descrizione e l'avviso sopra portano a <strong>Installa caratteri …</strong>.</p>
 <h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>Che cosa resta</h4>
 <p>Gli oggetti e i livelli bloccati mantengono colori e caratteri (lo sfondo bloccato sul livello «Sfondo» viene ricolorato insieme), così come foto e mockup. I colori collegati a un colore del marchio del CI restano collegati al CI.</p>
-<p>Con un pacchetto CI compaiono per primi i <strong>Colori del marchio</strong> come palette e i <strong>Caratteri</strong> del CI come coppia. Se il CI non consente colori o caratteri estranei, ci sono solo questi.</p>
+<p>Con un pacchetto CI compare per primo il <strong>CI</strong> come branding (colori del marchio e caratteri del CI). Se il CI non consente colori e caratteri estranei, c'è solo questo; se ne consente solo uno dei due, i branding modificano soltanto la parte consentita.</p>
 <h3 id="simple-photo-colors"><a name="simple-photo-colors"></a>Colori dalle foto</h3>
 <p>Se il documento contiene foto, la sezione <strong>Colori dalle foto</strong> ne mostra i colori principali (prima le foto della pagina corrente). Un clic su un colore colora l'oggetto selezionato. <strong>Applica come palette di colori</strong> ne fa una palette: i colori più intensi diventano colore principale e secondario, il più chiaro (schiarito) lo sfondo, il più scuro il colore del testo. Gli stessi colori delle foto si trovano nella scelta del colore della barra contestuale, in <strong>Colori foto</strong>. I colori di una singola foto si adottano con il tasto destro del mouse sulla foto: <strong>Usa i colori della foto</strong>.</p>
 <h3 id="simple-color-replace"><a name="simple-color-replace"></a>Cambia colore ovunque</h3>
@@ -1501,12 +1539,16 @@ AskPerspective=0
 <td>tabella</td>
 <td><strong>Stile</strong>, <strong>Colore</strong>, <strong>Linee</strong>, <strong>Trasparenza</strong>, vedere <a href="#simple-elemente-tables">Tabelle</a></td>
 </tr>
+<tr>
+<td>sfondo della pagina</td>
+<td><strong>Colore</strong> oppure <strong>Colore 1</strong>, <strong>Colore 2</strong> e <strong>Direzione</strong> oppure <strong>Motivo</strong>, <strong>Base</strong> e <strong>Dimensione</strong>, inoltre <strong>Trasparenza</strong>, <strong>Cambia …</strong>, <strong>Stacca</strong> e <strong>Rimuovi</strong>, vedere <a href="#simple-elemente-backgrounds">Sfondi</a></td>
+</tr>
 </tbody>
 </table>
-<p>Per ogni selezione si aggiungono: <strong>Posizione</strong> (avanti e indietro, allineare alla pagina, vedere <a href="#simple-position">Posizione</a>), <strong>Copia formato</strong> (vedere <a href="#simple-format-painter">Copia formato</a>), <strong>Duplica</strong> (<code>Ctrl+D</code>), <strong>Elimina</strong> (<code>Del</code>), <strong>Blocca</strong> o <strong>Sblocca</strong> e <strong>Altro …</strong>.</p>
+<p>Per ogni selezione (tranne lo sfondo) si aggiungono: <strong>Posizione</strong> (avanti e indietro, allineare alla pagina, vedere <a href="#simple-position">Posizione</a>), <strong>Copia formato</strong> (vedere <a href="#simple-format-painter">Copia formato</a>), <strong>Duplica</strong> (<code>Ctrl+D</code>), <strong>Elimina</strong> (<code>Del</code>), <strong>Blocca</strong> o <strong>Sblocca</strong> e <strong>Altro …</strong>.</p>
 <p>Se la finestra è stretta, i pulsanti mostrano solo la loro icona (il nome compare allora nel tooltip) e il campo del carattere diventa più stretto.</p>
 <p><strong>Altro …</strong> apre le finestre di dialogo complete come in «Avanzato», a seconda della selezione ad esempio <strong>Carattere e paragrafo …</strong>, <strong>Stili …</strong>, <strong>Riempimento …</strong>, <strong>Riempimento sfumato …</strong>, <strong>Penna contorno …</strong>, <strong>Angoli …</strong>, <strong>Trasforma …</strong> e <strong>Proprietà oggetto …</strong>. Se non è selezionato nulla, offre <strong>Imposta pagina …</strong>, <strong>Sfondo …</strong> e <strong>Gestisci pagine …</strong>; per un'immagine tutti i comandi del menu <strong>Bitmap</strong>.</p>
-<p><strong>Scegliere i colori:</strong> un pulsante colore apre una selezione con i <strong>Colori del marchio</strong> del CI, i <strong>Colori del documento</strong>, i <strong>Colori foto</strong> (colori principali delle foto nel documento, vedere <a href="#simple-photo-colors">Colori dalle foto</a>) e i <strong>Colori di base</strong> (40 colori: toni di grigio, poi una tinta per colonna nelle gradazioni chiara, intensa, profonda e scura); <strong>Nessuno</strong> rimuove il colore, <strong>Altri colori …</strong> apre la finestra di dialogo completa dei colori. Un colore del marchio resta collegato al CI. Se il colore precedente compare anche altrove nel documento, in basso c'è l'interruttore <strong>Cambia ovunque</strong>: se è attivato, il colore scelto lo sostituisce su tutte le pagine, vedere <a href="#simple-color-replace">Cambia colore ovunque</a>.</p>
+<p><strong>Scegliere i colori:</strong> un pulsante colore apre una selezione con i <strong>Colori del marchio</strong> del CI, i <strong>Colori del documento</strong>, i <strong>Colori foto</strong> (colori principali delle foto nel documento, vedere <a href="#simple-photo-colors">Colori dalle foto</a>) e i <strong>Colori di base</strong> (40 colori: toni di grigio, poi una tinta per colonna nelle gradazioni chiara, intensa, profonda e scura); <strong>Nessuno</strong> rimuove il colore, <strong>Altri colori …</strong> apre la finestra di dialogo completa dei colori. Un colore del marchio resta collegato al CI. Per un <strong>riempimento</strong> (non per contorno e testo) seguono le <strong>Sfumature</strong> come sotto <a href="#simple-elemente-backgrounds">Sfondi</a>, le prime due ricavate dai colori del documento; <strong>Mostra tutto</strong> le mostra tutte. Un clic riempie gli oggetti selezionati con la sfumatura; la sua direzione dipende dall'oggetto. La sfumatura attuale è evidenziata. Se il colore precedente compare anche altrove nel documento, in basso c'è l'interruttore <strong>Cambia ovunque</strong>: se è attivato, il colore scelto lo sostituisce su tutte le pagine, vedere <a href="#simple-color-replace">Cambia colore ovunque</a>.</p>
 <p><strong>Abbondanza:</strong> fin dove sfondi e immagini possono sporgere oltre il bordo della pagina. Le tipografie richiedono di solito 3 mm. Il valore vale anche per <strong>PDF per la tipografia</strong>.</p>
 <h3 id="simple-context-text"><a name="simple-context-text"></a>Formattare il testo</h3>
 <p>Se si sta modificando un testo, i pulsanti agiscono sulla parte evidenziata o sul paragrafo che contiene il cursore; se il testo è soltanto selezionato, sull'intero testo.</p>
@@ -1794,7 +1836,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Un clic destro su un punto vuoto offre <strong>Incolla</strong>, <strong>Seleziona tutto</strong> e <strong>Tutti i comandi …</strong>.</p>
+<p>Un clic destro su un punto vuoto offre <strong>Incolla</strong>, <strong>Seleziona tutto</strong> e <strong>Tutti i comandi …</strong>; se la pagina ha uno <a href="#simple-elemente-backgrounds">sfondo</a>, anche <strong>Modifica sfondo</strong> (lo seleziona, la barra contestuale mostra i suoi pulsanti) e <strong>Rimuovi sfondo</strong>.</p>
 <h2 id="simple-image"><a name="simple-image"></a>Modificare le immagini</h2>
 <p>Se si seleziona un'immagine, la barra contestuale mostra gli strumenti immagine. Offrono le funzioni per le immagini di «Avanzato» in forma semplice: un clic o pochi suggerimenti con anteprima, al massimo un cursore <strong>Intensità</strong>, poi <strong>Applica</strong>. <strong>Altro …</strong> apre di volta in volta la finestra di dialogo completa con tutte le impostazioni. Ogni <strong>Applica</strong> è un passaggio di annullamento.</p>
 <table>
@@ -2001,6 +2043,8 @@ AskPerspective=0
 <li><strong>Visualizza › Pagine a destra</strong>: di nuovo verticale a destra.</li>
 </ul>
 <p>Gli stessi due comandi si trovano nel menu contestuale della striscia. TANGENTA ricorda la scelta per il prossimo avvio. Se con <strong>Altro …</strong> si apre un pannello ancorabile come <strong>Proprietà oggetto</strong>, questo si trova a sinistra della striscia; la striscia mantiene la sua larghezza.</p>
+<h3 id="simple-pages-size"><a name="simple-pages-size"></a>Dimensione della striscia</h3>
+<p>Trascinate la striscia dal suo bordo verso la pagina per renderla più larga o più stretta (in basso: più alta o più bassa): le miniature crescono e si riducono con essa e restano nitide. Con una striscia molto stretta il numero di pagina compare nella miniatura. TANGENTA ricorda la dimensione separatamente per destra e basso.</p>
 <p>In una finestra piccola la striscia diventa più compatta: le miniature si riducono e portano il proprio numero. A destra succede in una finestra stretta (meno di 1400 pixel di larghezza), in basso in una finestra bassa (meno di 900 pixel di altezza). Così resta più spazio per la pagina.</p>
 <h2 id="simple-resize"><a name="simple-resize"></a>Ridimensiona</h2>
 <p><strong>Ridimensiona …</strong> nella barra superiore o nel menu <strong>File</strong> trasforma il documento nello stesso documento in un altro formato, ad esempio un manifesto A4 in un post Instagram.</p>
@@ -2038,7 +2082,7 @@ AskPerspective=0
 <p><strong>Suggerimento:</strong> TANGENTA converte i formati in pixel in mm a 96 dpi. Scaricando come immagine, l'immagine viene creata esattamente con questi pixel.</p>
 </blockquote>
 <h2 id="simple-download"><a name="simple-download"></a>Scarica</h2>
-<p><strong>Scarica</strong> nella barra superiore (oppure <strong>File &gt; Scarica …</strong>) non chiede il formato del file, ma lo scopo:</p>
+<p><strong>File &gt; Scarica …</strong> non chiede il formato del file, ma lo scopo:</p>
 <table>
 <thead>
 <tr>
@@ -2070,7 +2114,7 @@ AskPerspective=0
 </tbody>
 </table>
 <ol>
-<li>Fare clic su <strong>Scarica</strong> e scegliere lo scopo.</li>
+<li>Scegliere <strong>File &gt; Scarica …</strong> e poi lo scopo.</li>
 <li>Sotto <strong>Pagine:</strong> scegliere <strong>Tutte</strong> o <strong>Solo</strong> e inserire le pagine, ad esempio <code>1-3, 5</code>.</li>
 <li>Fare clic su <strong>Scarica</strong> e scegliere cartella e nome del file. Per la tipografia TANGENTA propone «Nome – pronto-per-la-stampa.pdf».</li>
 </ol>
@@ -2088,7 +2132,7 @@ AskPerspective=0
 <li><strong>Correggi</strong> risolve il problema con un clic, dove è possibile; poi TANGENTA controlla di nuovo. Ogni <strong>Correggi</strong> è un passaggio di annullamento.</li>
 <li><strong>Scarica comunque</strong> scrive il PDF così com'è; <strong>Annulla</strong> non scrive nulla.</li>
 </ul>
-<p>L'elenco si apre anche senza scaricare: <strong>Controlla prima della stampa …</strong> nel pannello a comparsa <strong>Scarica</strong> sotto <strong>PDF per la tipografia</strong> oppure <strong>File &gt; Controlla prima della stampa …</strong>. Lì <strong>Scarica PDF per la tipografia …</strong> scarica poi senza ulteriori controlli.</p>
+<p>L'elenco si apre anche senza scaricare: <strong>Controlla prima della stampa …</strong> nel pannello a comparsa di <strong>File &gt; Scarica …</strong> sotto <strong>PDF per la tipografia</strong> oppure <strong>File &gt; Controlla prima della stampa …</strong>. Lì <strong>Scarica PDF per la tipografia …</strong> scarica poi senza ulteriori controlli.</p>
 <table>
 <thead>
 <tr>
@@ -2197,7 +2241,7 @@ AskPerspective=0
 <ol>
 <li><strong>Tutto da inserire</strong> indica la barra laterale.</li>
 <li><strong>Modifica</strong> indica la barra contestuale.</li>
-<li><strong>Finito?</strong> indica <strong>Scarica</strong>.</li>
+<li><strong>Finito?</strong> indica la barra dei menu e nomina <strong>File &gt; Scarica …</strong>.</li>
 </ol>
 <p><strong>Avanti</strong> passa al suggerimento successivo, <strong>Fine</strong> chiude l'ultimo, <strong>Salta</strong> li chiude tutti. I suggerimenti compaiono solo quando è aperto un documento, mai sopra la pagina iniziale e mai insieme alla domanda sulla prospettiva. Non bloccano nulla: si può continuare a lavorare accanto.</p>
 <p>TANGENTA mostra i suggerimenti una sola volta. <strong>Aiuto &gt; Mostra di nuovo i suggerimenti</strong> (solo in «Semplice») li mostra di nuovo.</p>

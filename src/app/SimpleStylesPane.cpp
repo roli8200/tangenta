@@ -1,9 +1,11 @@
-// «Einfach» › Marke › Stil des Dokuments (ROKA 16.12.2026, Teil B, Punkt 3): Farbrollen, «Farbe überall ändern …»,
-// Farbpaletten, Farben aus Fotos und Schriftpaare. Die Rechnungen stehen in SimpleStyles.cpp.
+// «Einfach» › Marke › Stil des Dokuments (ROKA 16.12.2026, Teil B, Punkt 3; 19.12.2026: Brandings): Farbrollen, Schriften
+// des Dokuments, «Farbe überall ändern …», Brandings (Farben und Schriften zusammen, nach Kategorien, mit Vorschau beim
+// Darüberfahren) und Farben aus Fotos. Die Rechnungen stehen in SimpleStyles.cpp.
 #include "SimpleStyles.h"
 
 #include "DocumentPalette.h"
 #include "Editor.h"
+#include "FontBox.h"
 #include "Icons.h"
 #include "SimpleColorPopup.h"
 #include "SimpleRegisters.h"
@@ -13,33 +15,92 @@
 #include "Theme.h"
 
 #include <QApplication>
+#include <QEvent>
 #include <QFrame>
+#include <QGuiApplication>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPointer>
 #include <QPushButton>
 #include <QScreen>
 #include <QShowEvent>
+#include <QTextOption>
 #include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <functional>
+#include <cmath>
 #include <utility>
 
 namespace vek::simple::docstyle {
 
 namespace {
 
-constexpr int kPalettesShown = 12;
-constexpr int kFontsShown = 6;
+constexpr int kPreviewDelayMs = 450;
+constexpr int kTileOverview = 3;            // Kacheln je Kategorie in der Übersicht
+const QSize kTileIcon(70, 99);              // Seite im Hochformat 100 : 141; drei Kacheln passen in den Seitenstreifen
+constexpr double kPageWidth = 100.0;
+constexpr double kPageHeight = 141.0;
 
 qreal screenRatio(const QWidget* w)
 {
     return w && w->screen() ? w->screen()->devicePixelRatio() : qApp->devicePixelRatio();
+}
+
+double relativeLuminance(const QColor& c)
+{
+    auto lin = [](double v) { return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(c.redF()) + 0.7152 * lin(c.greenF()) + 0.0722 * lin(c.blueF());
+}
+
+double contrastRatio(const QColor& a, const QColor& b)
+{
+    const double la = relativeLuminance(a), lb = relativeLuminance(b);
+    return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
+}
+
+// Die Farbe mit dem besten Kontrast zu bg
+QColor readableOn(const QColor& bg, const QList<QColor>& candidates)
+{
+    QColor best = candidates.value(0);
+    double ratio = 0;
+    for (const QColor& c : candidates)
+        if (const double r = contrastRatio(bg, c); r > ratio) {
+            ratio = r;
+            best = c;
+        }
+    return best;
+}
+
+QColor mixed(const QColor& a, const QColor& b, double t)
+{
+    return QColor::fromRgbF(a.redF() * (1 - t) + b.redF() * t, a.greenF() * (1 - t) + b.greenF() * t, a.blueF() * (1 - t) + b.blueF() * t);
+}
+
+QFont pageFont(const QString& family, double pixelSize, bool bold)
+{
+    QFont f(TextObject::resolvedFamily(family));
+    f.setPixelSize(std::max(1, int(std::lround(pixelSize))));
+    f.setBold(bold);
+    return f;
+}
+
+// Text in eine Zeile der Breite width einpassen: die Schrift schrumpft bis minimum, dann wird gekürzt
+void drawFitted(QPainter& p, const QRectF& rect, const QString& text, QFont font, Qt::Alignment align, double minimumPixel)
+{
+    int size = font.pixelSize();
+    while (size > minimumPixel && QFontMetricsF(font).horizontalAdvance(text) > rect.width()) {
+        font.setPixelSize(--size);
+    }
+    p.setFont(font);
+    p.drawText(rect, align | Qt::AlignVCenter | Qt::TextSingleLine, QFontMetricsF(font).elidedText(text, Qt::ElideRight, rect.width()));
 }
 
 // Farbstreifen einer Palette: Hauptfarbe breit, dann Zweitfarbe, Akzent, Text; Hintergrund als Grund
@@ -72,38 +133,6 @@ QPixmap paletteStrip(const Palette& p, const QSize& size, qreal dpr)
     painter.setPen(QPen(QColor(0, 0, 0, 60), 1));
     painter.setBrush(Qt::NoBrush);
     painter.drawRoundedRect(r, 6, 6);
-    return pm;
-}
-
-// Muster eines Schriftpaars: «Titel» in der Titelschrift, darunter eine Zeile Fliesstext
-QPixmap fontPairSample(const FontPair& pair, const QSize& size, qreal dpr, bool available)
-{
-    QPixmap pm(size * dpr);
-    pm.setDevicePixelRatio(dpr);
-    pm.fill(Qt::transparent);
-    QPainter p(&pm);
-    p.setRenderHint(QPainter::Antialiasing);
-    p.setRenderHint(QPainter::TextAntialiasing);
-    QColor ink = theme::color(theme::Ui::Text);
-    QColor muted = theme::color(theme::Ui::MutedText);
-    if (!available) {
-        ink = theme::color(theme::Ui::FaintText);
-        muted = ink;
-    }
-    QFont heading(TextObject::resolvedFamily(pair.heading));
-    heading.setPixelSize(int(size.height() * 0.42));
-    heading.setBold(pair.headingBold.value_or(false));
-    p.setFont(heading);
-    p.setPen(ink);
-    const QRectF top(6, 2, size.width() - 12, size.height() * 0.58);
-    p.drawText(top, Qt::AlignLeft | Qt::AlignBottom, QFontMetrics(heading).elidedText(SimpleSidebar::tr("Titel"), Qt::ElideRight, int(top.width())));
-    QFont body(TextObject::resolvedFamily(pair.body));
-    body.setPixelSize(std::max(9, int(size.height() * 0.2)));
-    p.setFont(body);
-    p.setPen(muted);
-    const QRectF bottom(6, size.height() * 0.62, size.width() - 12, size.height() * 0.36);
-    p.drawText(bottom, Qt::AlignLeft | Qt::AlignTop,
-               QFontMetrics(body).elidedText(SimpleSidebar::tr("Fliesstext und Angaben"), Qt::ElideRight, int(bottom.width())));
     return pm;
 }
 
@@ -228,6 +257,267 @@ public:
 
 } // namespace
 
+QPixmap brandingPage(const Branding& branding, const QSize& size, qreal dpr, bool detailed, bool available)
+{
+    QPixmap pm(size * dpr);
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setRenderHint(QPainter::TextAntialiasing);
+    const double s = size.width() / kPageWidth;
+    auto R = [s](double x, double y, double w, double h) { return QRectF(x * s, y * s, w * s, h * s); };
+    const QColor main = branding.palette.colors[std::size_t(Role::Main)].toQColor();
+    const QColor second = branding.palette.colors[std::size_t(Role::Second)].toQColor();
+    const QColor accent = branding.palette.colors[std::size_t(Role::Accent)].toQColor();
+    const QColor ground = branding.palette.colors[std::size_t(Role::Background)].toQColor();
+    const QColor ink = branding.palette.colors[std::size_t(Role::Text)].toQColor();
+    const FontPair& fonts = branding.fonts;
+    const double radius = detailed ? 7.0 : 5.0;
+    QPainterPath clip;
+    const QRectF page(0.5, 0.5, size.width() - 1.0, size.height() - 1.0);
+    clip.addRoundedRect(page, radius, radius);
+    p.setClipPath(clip);
+    p.setOpacity(available ? 1.0 : 0.5);
+    p.fillRect(page, ground);
+
+    // Kopf in der Hauptfarbe: Titel und Untertitel in der Titelschrift
+    p.fillRect(R(0, 0, 100, 50), main);
+    const QColor onMain = readableOn(main, {ground, ink, QColor(255, 255, 255), QColor(0, 0, 0)});
+    p.setPen(onMain);
+    drawFitted(p, R(8, 12, 84, 20), SimpleSidebar::tr("Willkommen"), pageFont(fonts.heading, 13.5 * s, fonts.headingBold.value_or(false)),
+               Qt::AlignLeft, 6);
+    if (detailed) {
+        p.setPen(mixed(main, onMain, 0.85));
+        drawFitted(p, R(8, 33, 84, 9), SimpleSidebar::tr("Untertitel in der Titelschrift"), pageFont(fonts.heading, 5.4 * s, false), Qt::AlignLeft, 6);
+    } else {
+        p.fillRect(R(8, 36, 52, 2.6), mixed(main, onMain, 0.7));
+    }
+
+    // Fotofeld in der Zweitfarbe (Berge und Sonne als Platzhalter)
+    const QRectF photo = R(8, 58, 38, 36);
+    p.save();
+    p.setClipRect(photo, Qt::IntersectClip);
+    p.fillRect(photo, second);
+    p.setPen(Qt::NoPen);
+    p.setBrush(mixed(second, ground, 0.7));
+    p.drawEllipse(QPointF(35 * s, 68 * s), 4.2 * s, 4.2 * s);
+    QPainterPath hill1;
+    hill1.moveTo(R(8, 94, 0, 0).topLeft());
+    hill1.lineTo(R(22, 74, 0, 0).topLeft());
+    hill1.lineTo(R(38, 94, 0, 0).topLeft());
+    p.setBrush(mixed(second, ink, 0.22));
+    p.drawPath(hill1);
+    QPainterPath hill2;
+    hill2.moveTo(R(24, 94, 0, 0).topLeft());
+    hill2.lineTo(R(36, 80, 0, 0).topLeft());
+    hill2.lineTo(R(48, 94, 0, 0).topLeft());
+    p.setBrush(mixed(second, ink, 0.38));
+    p.drawPath(hill2);
+    p.restore();
+
+    // Fliesstext in der Textschrift (in der Kachel als Zeilen)
+    p.setPen(ink);
+    const QRectF body = R(52, 58, 40, 36);
+    if (detailed) {
+        QTextOption option;
+        option.setWrapMode(QTextOption::WordWrap);
+        p.setFont(pageFont(fonts.body, 4.3 * s, false));
+        p.drawText(body, SimpleSidebar::tr("Farben und Schriften gelten für das ganze Dokument. Ein Klick genügt."), option);
+    } else {
+        for (int i = 0; i < 6; ++i)
+            p.fillRect(R(52, 59 + i * 6, i == 5 ? 22 : 40, 2.4), mixed(ground, ink, 0.55));
+    }
+
+    // Schaltfläche in der Akzentfarbe
+    const QRectF button = R(8, 101, detailed ? 38 : 34, 11);
+    p.setPen(Qt::NoPen);
+    p.setBrush(accent);
+    p.drawRoundedRect(button, 5.5 * s, 5.5 * s);
+    if (detailed) {
+        p.setPen(readableOn(accent, {ground, ink, QColor(255, 255, 255), QColor(0, 0, 0)}));
+        drawFitted(p, button.adjusted(2 * s, 0, -2 * s, 0), SimpleSidebar::tr("Mehr erfahren"), pageFont(fonts.body, 4.4 * s, true), Qt::AlignHCenter, 5);
+    }
+
+    // Fusszeile: Linie und die Namen der beiden Schriften
+    p.fillRect(R(8, 119, 84, 0.7), mixed(ground, ink, 0.3));
+    if (detailed) {
+        p.setPen(mixed(ground, ink, 0.75));
+        drawFitted(p, R(8, 122, 84, 9), fonts.heading == fonts.body ? fonts.heading : fonts.heading + QStringLiteral(" · ") + fonts.body,
+                   pageFont(fonts.body, 3.6 * s, false), Qt::AlignLeft, 5);
+    } else {
+        p.fillRect(R(8, 124, 50, 2.2), mixed(ground, ink, 0.45));
+    }
+
+    p.setClipping(false);
+    p.setOpacity(1.0);
+    p.setPen(QPen(QColor(0, 0, 0, detailed ? 70 : 60), 1));
+    p.setBrush(Qt::NoBrush);
+    p.drawRoundedRect(page, radius, radius);
+    return pm;
+}
+
+// Grosse Vorschau beim Darüberfahren: eine Beispielseite im Branding. Eigenes Fenster ohne Fokus und ohne Mausfang, damit
+// die Bedienung der Kacheln darunter nicht gestört wird (ROKA 19.12.2026)
+class BrandingPreview final : public QWidget {
+public:
+    explicit BrandingPreview(QWidget* parent)
+        : QWidget(parent, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus | Qt::WindowStaysOnTopHint)
+    {
+        setObjectName(QStringLiteral("simpleBrandingPreview"));
+        setAttribute(Qt::WA_ShowWithoutActivating);
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_TranslucentBackground);
+        setFocusPolicy(Qt::NoFocus);
+    }
+
+    QString brandingId() const { return m_id; }
+    QPixmap page() const { return m_page; }
+
+    // Neben dem Seitenstreifen (rechts davon, sonst links der Kachel), im Bildschirm
+    void showFor(const Branding& branding, bool available, const QWidget* tile, const QWidget* sidebar)
+    {
+        m_id = branding.id;
+        m_available = available;
+        const QScreen* screen = tile->screen() ? tile->screen() : QGuiApplication::primaryScreen();
+        const QRect avail = screen->availableGeometry();
+        // Seitenbreite 300 px, bei kleinem Bildschirm kleiner
+        const int note = available ? 0 : 24;
+        int pageW = 300;
+        const int fullH = int(pageW * kPageHeight / kPageWidth) + 2 * kMargin + note;
+        if (fullH > avail.height() - 20)
+            pageW = std::max(180, int((avail.height() - 20 - 2 * kMargin - note) * kPageWidth / kPageHeight));
+        const int pageH = int(std::lround(pageW * kPageHeight / kPageWidth));
+        m_page = brandingPage(branding, QSize(pageW, pageH), screenRatio(tile), true, true);
+        resize(pageW + 2 * kMargin, pageH + 2 * kMargin + note);
+        const QRect side = QRect(sidebar->mapToGlobal(QPoint(0, 0)), sidebar->size());
+        const QRect hit = QRect(tile->mapToGlobal(QPoint(0, 0)), tile->size());
+        int x = side.right() + 6;
+        if (x + width() > avail.right())
+            x = hit.left() - width() - 6;
+        x = std::clamp(x, avail.left(), std::max(avail.left(), avail.right() - width()));
+        int y = hit.center().y() - height() / 2;
+        y = std::clamp(y, avail.top() + 4, std::max(avail.top() + 4, avail.bottom() - height() - 4));
+        move(x, y);
+        show();
+        update();
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QSizeF logical = m_page.deviceIndependentSize();
+        const QRectF pageRect(kMargin, kMargin, logical.width(), logical.height());
+        // weicher Schatten
+        for (int i = 6; i >= 1; --i) {
+            p.setPen(Qt::NoPen);
+            p.setBrush(QColor(0, 0, 0, 9));
+            p.drawRoundedRect(pageRect.adjusted(-i, -i + 3, i, i + 3), 7 + i, 7 + i);
+        }
+        p.drawPixmap(pageRect.topLeft(), m_page);
+        if (!m_available) {
+            const QRectF noteRect(kMargin, pageRect.bottom() + 4, logical.width(), 20);
+            p.setPen(Qt::NoPen);
+            p.setBrush(QColor(0x3b, 0x3b, 0x3b, 235));
+            p.drawRoundedRect(noteRect, 5, 5);
+            p.setPen(QColor(255, 255, 255));
+            QFont f = font();
+            f.setPixelSize(11);
+            p.setFont(f);
+            p.drawText(noteRect, Qt::AlignCenter, SimpleSidebar::tr("Eine Schrift ist nicht installiert"));
+        }
+    }
+
+private:
+    static constexpr int kMargin = 10;
+    QString m_id;
+    bool m_available = true;
+    QPixmap m_page;
+};
+
+namespace {
+
+// Schriftwahl für Titel oder Text des Dokuments: Suchfeld und Liste, jede Schrift in ihrem eigenen Schnitt
+class FontChoice final : public QFrame {
+public:
+    FontChoice(const Document& doc, const QString& current, std::function<void(const QString&)> chosen, QWidget* parent)
+        : QFrame(parent, Qt::Popup)
+    {
+        setObjectName(QStringLiteral("simpleFontChoice"));
+        setAttribute(Qt::WA_DeleteOnClose);
+        setFrameShape(QFrame::StyledPanel);
+        theme::bind(this, [this] {
+            setStyleSheet(theme::css(QStringLiteral("QFrame#simpleFontChoice { background: @menu; border: 1px solid @menuBorder; border-radius: 6px; }")));
+        });
+        auto* box = new QVBoxLayout(this);
+        box->setContentsMargins(8, 8, 8, 8);
+        box->setSpacing(6);
+        m_search = new QLineEdit(this);
+        m_search->setObjectName(QStringLiteral("simpleFontChoiceSearch"));
+        m_search->setPlaceholderText(SimpleSidebar::tr("Schrift suchen"));
+        m_search->setClearButtonEnabled(true);
+        box->addWidget(m_search);
+        m_list = new QListWidget(this);
+        m_list->setObjectName(QStringLiteral("simpleFontChoiceList"));
+        m_list->setUniformItemSizes(true);
+        m_list->setMinimumSize(250, 260);
+        QStringList families = FontBox::recentFamilies();
+        for (const QString& f : FontBox::families(doc))
+            if (!families.contains(f))
+                families << f;
+        if (!current.isEmpty() && !families.contains(current))
+            families.prepend(current);
+        for (const QString& family : std::as_const(families)) {
+            auto* item = new QListWidgetItem(family, m_list);
+            QFont f(TextObject::resolvedFamily(family));
+            f.setPixelSize(15);
+            item->setFont(f);
+            item->setData(Qt::UserRole, family);
+            if (family == current)
+                m_list->setCurrentItem(item);
+        }
+        box->addWidget(m_list);
+        connect(m_search, &QLineEdit::textChanged, this, [this](const QString& text) {
+            for (int i = 0; i < m_list->count(); ++i)
+                m_list->item(i)->setHidden(!text.isEmpty() && !m_list->item(i)->text().contains(text, Qt::CaseInsensitive));
+        });
+        connect(m_list, &QListWidget::itemClicked, this, [this, chosen](QListWidgetItem* item) {
+            const QString family = item->data(Qt::UserRole).toString();
+            close();
+            chosen(family);
+        });
+        connect(m_list, &QListWidget::itemActivated, this, [this, chosen](QListWidgetItem* item) {
+            const QString family = item->data(Qt::UserRole).toString();
+            close();
+            chosen(family);
+        });
+    }
+    void popupAt(QWidget* anchor)
+    {
+        adjustSize();
+        QPoint pos = anchor->mapToGlobal(QPoint(0, anchor->height() + 2));
+        if (const QScreen* screen = anchor->screen()) {
+            const QRect avail = screen->availableGeometry();
+            if (pos.y() + height() > avail.bottom())
+                pos.setY(std::max(avail.top(), anchor->mapToGlobal(QPoint(0, 0)).y() - height() - 2));
+            pos.setX(std::clamp(pos.x(), avail.left(), std::max(avail.left(), avail.right() - width())));
+        }
+        move(pos);
+        show();
+        m_search->setFocus();
+        if (m_list->currentItem())
+            m_list->scrollToItem(m_list->currentItem(), QAbstractItemView::PositionAtCenter);
+    }
+
+private:
+    QLineEdit* m_search = nullptr;
+    QListWidget* m_list = nullptr;
+};
+
+} // namespace
+
 StylesPane::StylesPane(SimpleSidebar& bar, QWidget* parent)
     : QWidget(parent)
     , m_bar(bar)
@@ -243,6 +533,25 @@ StylesPane::StylesPane(SimpleSidebar& bar, QWidget* parent)
     connect(timer, &QTimer::timeout, this, [this] { refresh(); });
     connect(&m_bar.editor(), &Editor::documentChanged, timer, qOverload<>(&QTimer::start));
     connect(&m_bar.editor(), &Editor::documentReplaced, this, [this] { refresh(); });
+    m_previewTimer = new QTimer(this);
+    m_previewTimer->setSingleShot(true);
+    m_previewTimer->setInterval(kPreviewDelayMs);
+    connect(m_previewTimer, &QTimer::timeout, this, [this] {
+        if (!m_previewTile || !m_previewTile->isVisible() || !isVisible())
+            return;
+        const QString id = m_previewTile->property("branding").toString();
+        std::optional<Branding> ci;
+        const Branding* b = findBranding(id);
+        if (!b && id == QLatin1String("ci")) {
+            ci = ciBranding(m_bar.editor());
+            b = ci ? &*ci : nullptr;
+        }
+        if (!b)
+            return;
+        if (!m_preview)
+            m_preview = new BrandingPreview(this);
+        m_preview->showFor(*b, m_previewTile->property("available").toBool(), m_previewTile, &m_bar);
+    });
     theme::bind(this, [this] {
         m_key.clear(); // Muster in den Farben des Schemas neu zeichnen
         refresh();
@@ -257,6 +566,12 @@ void StylesPane::showEvent(QShowEvent* event)
         rebuild();
 }
 
+void StylesPane::hideEvent(QHideEvent* event)
+{
+    QWidget::hideEvent(event);
+    hidePreview();
+}
+
 void StylesPane::refresh()
 {
     if (isVisible())
@@ -265,12 +580,69 @@ void StylesPane::refresh()
         m_dirty = true;
 }
 
-void StylesPane::setShowAll(bool palettes, bool fonts)
+void StylesPane::showCategory(const QString& category)
 {
-    m_allPalettes = palettes;
-    m_allFonts = fonts;
+    m_category = category;
     m_key.clear();
     rebuild();
+}
+
+void StylesPane::setPreviewDelay(int ms)
+{
+    m_previewTimer->setInterval(ms);
+}
+
+QWidget* StylesPane::previewWindow() const
+{
+    return m_preview && m_preview->isVisible() ? m_preview : nullptr;
+}
+
+QString StylesPane::previewBranding() const
+{
+    return m_preview && m_preview->isVisible() ? m_preview->brandingId() : QString();
+}
+
+void StylesPane::hidePreview()
+{
+    m_previewTimer->stop();
+    m_previewTile.clear();
+    if (m_preview)
+        m_preview->hide();
+}
+
+void StylesPane::schedulePreview(QToolButton* tile)
+{
+    m_previewTile = tile;
+    if (m_preview && m_preview->isVisible() && m_preview->brandingId() == tile->property("branding").toString())
+        return;
+    m_previewTimer->start();
+}
+
+// Hover über einer Kachel: nach kurzer Verzögerung die grosse Vorschau; Verlassen, Klick oder Verschwinden schliesst sie
+bool StylesPane::eventFilter(QObject* watched, QEvent* event)
+{
+    if (auto* tile = qobject_cast<QToolButton*>(watched); tile && tile->property("branding").isValid()) {
+        switch (event->type()) {
+        case QEvent::Enter:
+            schedulePreview(tile);
+            break;
+        case QEvent::Leave:
+        case QEvent::MouseButtonPress:
+        case QEvent::Hide:
+        case QEvent::Wheel:
+            if (m_previewTile == tile || event->type() == QEvent::MouseButtonPress)
+                hidePreview();
+            break;
+        default:
+            break;
+        }
+    }
+    return QWidget::eventFilter(watched, event);
+}
+
+QToolButton* StylesPane::brandingButton(const QString& id) const
+{
+    return findChild<QToolButton*>(QStringLiteral("simpleStyleBranding-") + id);
 }
 
 QToolButton* StylesPane::paletteButton(const QString& id) const
@@ -278,9 +650,9 @@ QToolButton* StylesPane::paletteButton(const QString& id) const
     return findChild<QToolButton*>(QStringLiteral("simpleStylePalette-") + id);
 }
 
-QToolButton* StylesPane::fontPairButton(const QString& id) const
+QToolButton* StylesPane::fontButton(bool heading) const
 {
-    return findChild<QToolButton*>(QStringLiteral("simpleStyleFonts-") + id);
+    return findChild<QToolButton*>(heading ? QStringLiteral("simpleStyleFont-heading") : QStringLiteral("simpleStyleFont-body"));
 }
 
 void StylesPane::report(const QString& text) const
@@ -289,14 +661,23 @@ void StylesPane::report(const QString& text) const
         m_bar.hooks().message(text);
 }
 
+void StylesPane::applyBrandingTile(const Branding& branding)
+{
+    const int n = applyBranding(m_bar.editor(), branding);
+    report(n > 0 ? SimpleSidebar::tr("Branding «%1»: %n Objekt(e) geändert.", nullptr, n).arg(branding.name)
+                 : SimpleSidebar::tr("Branding «%1» gewählt: neue Elemente kommen in diesen Farben und Schriften.").arg(branding.name));
+    m_key.clear();
+    rebuild();
+}
+
 void StylesPane::rebuild()
 {
     Editor& ed = m_bar.editor();
     const Analysis analysis = analyze(ed);
     const Stored current = stored(ed.document());
+    const std::optional<FontPair> docFonts = documentFonts(ed);
     const QList<Color> photos = photoColors(ed, 6);
-    const std::optional<Palette> ci = ciPalette(ed);
-    const std::optional<FontPair> ciFonts = ciFontPair(ed);
+    const std::optional<Branding> ci = ciBranding(ed);
     const bool foreignColors = foreignColorsAllowed(ed);
     const bool foreignFonts = foreignFontsAllowed(ed);
     // Nur neu aufbauen, wenn sich etwas Sichtbares geändert hat
@@ -306,12 +687,13 @@ void StylesPane::rebuild()
     for (const Color& c : photos)
         key += c.toHex().toLatin1();
     key += (current.palette ? current.palette->id.toUtf8() : QByteArray()) + '|' + (current.fonts ? current.fonts->id.toUtf8() : QByteArray());
-    key += '|' + (ci ? ci->name.toUtf8() : QByteArray()) + (ciFonts ? ciFonts->heading.toUtf8() + ciFonts->body.toUtf8() : QByteArray());
-    key += QByteArray::number(int(foreignColors)) + QByteArray::number(int(foreignFonts)) + QByteArray::number(int(m_allPalettes))
-           + QByteArray::number(int(m_allFonts));
+    key += '|' + (docFonts ? docFonts->heading.toUtf8() + '/' + docFonts->body.toUtf8() : QByteArray());
+    key += '|' + (ci ? ci->name.toUtf8() + ci->fonts.heading.toUtf8() + ci->fonts.body.toUtf8() : QByteArray());
+    key += QByteArray::number(int(foreignColors)) + QByteArray::number(int(foreignFonts)) + '|' + m_category.toUtf8();
     if (key == m_key && m_box->count() > 0)
         return;
     m_key = key;
+    hidePreview(); // die Kacheln werden neu gebaut
     while (QLayoutItem* item = m_box->takeAt(0)) {
         if (QWidget* w = item->widget()) {
             // nicht mehr auffindbar (Tests, Barrierefreiheit), gelöscht wird später
@@ -349,18 +731,53 @@ void StylesPane::rebuild()
         b->setMinimumWidth(40);
         b->setProperty("color", c ? c->toHex() : QString());
         b->setAccessibleName(roleName(role));
-        // Ohne Farbe dieser Rolle gibt es nichts umzufärben; der Hintergrund lässt sich trotzdem setzen
-        const bool usable = (c.has_value() || role == Role::Background) && foreignColors;
-        b->setEnabled(usable);
+        // Auch eine leere Rolle lässt sich setzen: neue Elemente kommen dann in dieser Farbe
+        b->setEnabled(foreignColors);
         b->setToolTip(!foreignColors ? SimpleSidebar::tr("%1 %2 (das CI erlaubt nur seine Hausfarben)").arg(roleName(role), c ? c->toHex().toUpper() : QString())
-                      : c ? SimpleSidebar::tr("%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit").arg(roleName(role), c->toHex().toUpper())
-                      : role == Role::Background ? SimpleSidebar::tr("Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten")
-                                                 : SimpleSidebar::tr("%1: kommt im Dokument noch nicht vor").arg(roleName(role)));
+                      : c ? SimpleSidebar::tr("%1 %2: klicken wählt eine andere Farbe, im ganzen Dokument; hellere und dunklere Töne gehen mit").arg(roleName(role), c->toHex().toUpper())
+                          : SimpleSidebar::tr("%1: noch nicht im Dokument; klicken wählt die Farbe, neue Elemente kommen in ihr").arg(roleName(role)));
         connect(b, &QToolButton::clicked, this, [this, i, b] { chooseRole(i, b); });
         roleRow->addWidget(b, 1);
         m_roleButtons << b;
     }
     m_box->addWidget(roles);
+
+    // Schriften des Dokuments: Titel und Text, ein Klick wählt eine andere Schrift
+    m_box->addWidget(subHeading(SimpleSidebar::tr("Schriften"), this));
+    auto* fontRow = new QWidget(this);
+    auto* fontGrid = new QGridLayout(fontRow);
+    fontGrid->setContentsMargins(0, 0, 0, 0);
+    fontGrid->setHorizontalSpacing(6);
+    fontGrid->setVerticalSpacing(2);
+    for (int col = 0; col < 2; ++col) {
+        const bool heading = col == 0;
+        const QString family = docFonts ? (heading ? docFonts->heading : docFonts->body) : QString();
+        auto* caption = new QLabel(heading ? SimpleSidebar::tr("Titel") : SimpleSidebar::tr("Text"), fontRow);
+        theme::bind(caption, [caption] { caption->setStyleSheet(theme::hintStyle() + QStringLiteral(" font-size: 11px;")); });
+        fontGrid->addWidget(caption, 0, col);
+        auto* b = new QToolButton(fontRow);
+        b->setObjectName(heading ? QStringLiteral("simpleStyleFont-heading") : QStringLiteral("simpleStyleFont-body"));
+        b->setCursor(Qt::PointingHandCursor);
+        b->setToolButtonStyle(Qt::ToolButtonTextOnly);
+        b->setProperty("family", family);
+        QFont f = family.isEmpty() ? b->font() : pageFont(family, 14, false);
+        b->setFont(f);
+        b->setText(family.isEmpty() ? SimpleSidebar::tr("Noch kein Text") : QFontMetrics(f).elidedText(family, Qt::ElideRight, 108));
+        b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        b->setMinimumHeight(32);
+        b->setAccessibleName(heading ? SimpleSidebar::tr("Titelschrift") : SimpleSidebar::tr("Textschrift"));
+        b->setEnabled(foreignFonts && !family.isEmpty());
+        b->setToolTip(!foreignFonts ? SimpleSidebar::tr("Das CI erlaubt nur seine Schriften")
+                      : family.isEmpty() ? SimpleSidebar::tr("Noch kein Text im Dokument: ein Branding oder eine Schrift beim Text wählen")
+                                         : (heading ? SimpleSidebar::tr("Titelschrift %1: klicken wählt eine andere, für alle Titel").arg(family)
+                                                    : SimpleSidebar::tr("Textschrift %1: klicken wählt eine andere, für allen Fliesstext").arg(family)));
+        b->setStyleSheet(theme::css(QStringLiteral("QToolButton { border: 1px solid @fieldBorder; border-radius: 6px; padding: 4px 8px; background: @field; text-align: left; }"
+                                                   "QToolButton:hover { border-color: @accent; }"
+                                                   "QToolButton:disabled { color: @faintText; }")));
+        connect(b, &QToolButton::clicked, this, [this, heading, b] { chooseFont(heading, b); });
+        fontGrid->addWidget(b, 1, col);
+    }
+    m_box->addWidget(fontRow);
 
     // Farbe überall ändern
     auto* replace = new QPushButton(icon(QStringLiteral("fx-adjust-replacecolors")), SimpleSidebar::tr("Farbe überall ändern …"), this);
@@ -372,50 +789,180 @@ void StylesPane::rebuild()
     connect(replace, &QPushButton::clicked, this, [this, replace] { startReplace(replace); });
     m_box->addWidget(replace, 0, Qt::AlignLeft);
 
-    // Farbpaletten: im CI-Dokument die Hausfarben zuerst; verbietet das CI fremde Farben, nur diese
-    m_box->addWidget(subHeading(SimpleSidebar::tr("Farbpaletten"), this));
-    QList<Palette> shown;
-    if (ci)
-        shown << *ci;
-    if (foreignColors) {
-        const QList<Palette>& all = palettes();
-        for (int i = 0; i < all.size() && (m_allPalettes || i < kPalettesShown); ++i)
-            shown << all[i];
-    } else {
-        m_box->addWidget(hintLabel(SimpleSidebar::tr("Das CI «%1» erlaubt nur seine Hausfarben.").arg(ed.ciLink().name), this));
+    // Brandings
+    m_box->addWidget(subHeading(SimpleSidebar::tr("Brandings"), this));
+    m_box->addWidget(hintLabel(SimpleSidebar::tr("Ein Branding ist ein Satz aus Farben und Schriften. Darüberfahren zeigt eine Beispielseite."), this));
+    // Hausfarben und Schriften des CI zuerst; verbietet das CI fremde Farben oder Schriften, bekommen die Brandings nur den erlaubten Teil
+    QList<Branding> storage;
+    QList<const Branding*> ciTiles;
+    if (ci) {
+        storage << *ci;
+        ciTiles << &storage.first();
     }
-    auto* paletteHolder = new QWidget(this);
-    auto* paletteFlow = new FlowLayout(paletteHolder, 4);
-    const QSize stripSize(74, 36);
-    for (const Palette& p : std::as_const(shown)) {
-        QToolButton* b = tileButton(paletteHolder);
-        b->setObjectName(QStringLiteral("simpleStylePalette-") + p.id);
-        b->setIcon(QIcon(paletteStrip(p, stripSize, dpr)));
-        b->setIconSize(stripSize);
-        b->setToolTip(SimpleSidebar::tr("Farbpalette «%1»: aufs ganze Dokument").arg(p.name));
-        b->setAccessibleName(p.name);
-        b->setChecked(current.palette && current.palette->id == p.id);
-        connect(b, &QToolButton::clicked, this, [this, p] {
-            const int n = applyPalette(m_bar.editor(), p);
-            report(n > 0 ? SimpleSidebar::tr("Farbpalette «%1»: %n Objekt(e) umgefärbt.", nullptr, n).arg(p.name)
-                         : SimpleSidebar::tr("Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.").arg(p.name));
-            m_key.clear();
-            rebuild();
+    const bool brandingsShown = foreignColors || foreignFonts;
+    if (!foreignColors && !foreignFonts)
+        m_box->addWidget(hintLabel(SimpleSidebar::tr("Das CI «%1» erlaubt nur seine Hausfarben und Schriften.").arg(ed.ciLink().name), this));
+    else if (!foreignColors)
+        m_box->addWidget(hintLabel(SimpleSidebar::tr("Das CI «%1» erlaubt nur seine Hausfarben: Brandings ändern nur die Schriften.").arg(ed.ciLink().name), this));
+    else if (!foreignFonts)
+        m_box->addWidget(hintLabel(SimpleSidebar::tr("Das CI «%1» erlaubt nur seine Schriften: Brandings ändern nur die Farben.").arg(ed.ciLink().name), this));
+
+    // Welche Kacheln stehen da? (für den Hinweis auf fehlende Schriften)
+    QList<const Branding*> visible;
+    visible << ciTiles;
+    if (brandingsShown) {
+        if (m_category.isEmpty()) {
+            for (const BrandingCategory& cat : brandingCategories())
+                visible << brandingsIn(cat.id).mid(0, kTileOverview);
+        } else {
+            visible << brandingsIn(m_category);
+        }
+    }
+    // Graue Kacheln: eine Schrift des Brandings fehlt auf diesem Computer (ROKA 18.12.2026: ohne Hinweis unverständlich); das
+    // Setup installiert die mitgelieferten Schriften, Extras › Schriften installieren führt dorthin
+    QHash<QString, bool> usable;
+    for (const Branding* b : std::as_const(visible))
+        usable.insert(b->id, foreignFonts || b->ci ? brandingAvailable(*b) : true);
+    int missing = 0;
+    for (auto it = usable.cbegin(); it != usable.cend(); ++it)
+        missing += it.value() ? 0 : 1;
+    if (missing > 0) {
+        auto* note = hintLabel(missing == usable.size()
+                                   ? SimpleSidebar::tr("Die Schriften der Brandings sind auf diesem Computer nicht installiert. "
+                                                       "TANGENTA bringt sie mit, das Setup installiert sie.")
+                                   : SimpleSidebar::tr("Grau: Eine Schrift des Brandings ist auf diesem Computer nicht installiert. "
+                                                       "TANGENTA bringt sie mit, das Setup installiert sie."),
+                               this);
+        note->setObjectName(QStringLiteral("simpleStyleFontsMissing"));
+        m_box->addWidget(note);
+        auto* install = new QToolButton(this);
+        install->setObjectName(QStringLiteral("simpleStyleFontsInstall"));
+        install->setAutoRaise(true);
+        install->setCursor(Qt::PointingHandCursor);
+        install->setText(SimpleSidebar::tr("Schriften installieren …"));
+        connect(install, &QToolButton::clicked, this, [this] {
+            QWidget* top = window();
+            if (top->parentWidget()) // Leiste ausserhalb des Hauptfensters
+                top = top->parentWidget()->window();
+            if (QAction* a = top->findChild<QAction*>(QStringLiteral("installFonts")))
+                a->trigger();
         });
-        paletteFlow->addWidget(b);
+        m_box->addWidget(install, 0, Qt::AlignLeft);
     }
-    m_box->addWidget(paletteHolder);
-    if (foreignColors && palettes().size() > kPalettesShown) {
-        auto* more = new QToolButton(this);
-        more->setObjectName(QStringLiteral("simpleStylePalettesAll"));
-        more->setAutoRaise(true);
-        more->setCursor(Qt::PointingHandCursor);
-        more->setText(m_allPalettes ? SimpleSidebar::tr("Weniger anzeigen") : SimpleSidebar::tr("Alle %1 Paletten anzeigen ›").arg(palettes().size()));
-        connect(more, &QToolButton::clicked, this, [this] { setShowAll(!m_allPalettes, m_allFonts); });
-        m_box->addWidget(more, 0, Qt::AlignLeft);
+
+    // Eine Kachel: Seite im Branding, darunter der Name
+    auto makeTile = [&](const Branding& branding, QWidget* parent) {
+        const bool available = usable.value(branding.id, true);
+        QToolButton* b = tileButton(parent);
+        b->setObjectName(QStringLiteral("simpleStyleBranding-") + branding.id);
+        b->setProperty("branding", branding.id);
+        b->setProperty("available", available);
+        b->setIcon(QIcon(brandingPage(branding, kTileIcon, dpr, false, available)));
+        b->setIconSize(kTileIcon);
+        b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+        b->setFixedWidth(kTileIcon.width() + 10);
+        QFont tf = b->font();
+        tf.setPixelSize(11);
+        b->setFont(tf);
+        b->setText(QFontMetrics(tf).elidedText(branding.name, Qt::ElideRight, kTileIcon.width() + 4));
+        b->setAccessibleName(branding.name);
+        const bool matching = (current.palette && current.palette->id == branding.palette.id) && (current.fonts && current.fonts->id == branding.fonts.id);
+        b->setChecked(matching);
+        QStringList lacking;
+        for (const QString& family : {branding.fonts.heading, branding.fonts.body})
+            if (!fontAvailable(family) && !lacking.contains(family))
+                lacking << family;
+        b->setToolTip(lacking.isEmpty() || !available
+                          ? SimpleSidebar::tr("Branding «%1»: Titel in %2, Text in %3; aufs ganze Dokument").arg(branding.name, branding.fonts.heading, branding.fonts.body)
+                          : SimpleSidebar::tr("Branding «%1»: es fehlt %2 (Extras › Schriften installieren)").arg(branding.name, lacking.join(QStringLiteral(", "))));
+        if (!available)
+            b->setToolTip(SimpleSidebar::tr("Branding «%1»: es fehlt eine Schrift (Extras › Schriften installieren)").arg(branding.name));
+        b->installEventFilter(this);
+        connect(b, &QToolButton::clicked, this, [this, id = branding.id, available, name = branding.name] {
+            if (!available) {
+                report(SimpleSidebar::tr("Branding «%1»: eine Schrift ist nicht installiert (Extras › Schriften installieren).").arg(name));
+                return;
+            }
+            if (id == QLatin1String("ci")) {
+                if (const std::optional<Branding> c = ciBranding(m_bar.editor()))
+                    applyBrandingTile(*c);
+            } else if (const Branding* br = findBranding(id)) {
+                applyBrandingTile(*br);
+            }
+        });
+        return b;
+    };
+    auto tileRow = [&](const QList<const Branding*>& list) {
+        auto* holder = new QWidget(this);
+        auto* flow = new FlowLayout(holder, 4);
+        for (const Branding* br : list)
+            flow->addWidget(makeTile(*br, holder));
+        return holder;
+    };
+
+    if (!ciTiles.isEmpty()) {
+        m_box->addWidget(subHeading(SimpleSidebar::tr("Aus dem CI-Paket"), this));
+        m_box->addWidget(tileRow(ciTiles));
+    }
+    if (brandingsShown && m_category.isEmpty()) {
+        // Übersicht: je Kategorie eine Zeile mit «Alle anzeigen ›» wie im Register «Elemente»
+        for (const BrandingCategory& cat : brandingCategories()) {
+            const QList<const Branding*> all = brandingsIn(cat.id);
+            if (all.isEmpty())
+                continue;
+            auto* head = new QWidget(this);
+            auto* headRow = new QHBoxLayout(head);
+            headRow->setContentsMargins(0, 6, 0, 0);
+            auto* label = new QLabel(cat.name, head);
+            label->setObjectName(QStringLiteral("simpleBrandingCategory-") + cat.id);
+            QFont lf = label->font();
+            lf.setBold(true);
+            label->setFont(lf);
+            headRow->addWidget(label, 1);
+            auto* more = new QToolButton(head);
+            more->setObjectName(QStringLiteral("simpleBrandingShowAll"));
+            more->setProperty("category", cat.id);
+            more->setText(SimpleSidebar::tr("Alle anzeigen ›"));
+            more->setToolTip(SimpleSidebar::tr("Alle %1 Brandings «%2» zeigen").arg(all.size()).arg(cat.name));
+            more->setCursor(Qt::PointingHandCursor);
+            more->setAutoRaise(true);
+            more->setStyleSheet(theme::css(QStringLiteral("QToolButton { border: none; background: transparent; color: @accent; padding: 2px 2px; font-size: 11px; }"
+                                                          "QToolButton:hover { text-decoration: underline; }")));
+            connect(more, &QToolButton::clicked, this, [this, id = cat.id] { showCategory(id); });
+            headRow->addWidget(more, 0, Qt::AlignBottom);
+            m_box->addWidget(head);
+            m_box->addWidget(tileRow(all.mid(0, kTileOverview)));
+        }
+    } else if (brandingsShown) {
+        // «Alle anzeigen»: eine Kategorie ganz
+        QString title;
+        for (const BrandingCategory& cat : brandingCategories())
+            if (cat.id == m_category)
+                title = cat.name;
+        auto* head = new QWidget(this);
+        auto* headRow = new QHBoxLayout(head);
+        headRow->setContentsMargins(0, 4, 0, 0);
+        auto* back = new QToolButton(head);
+        back->setObjectName(QStringLiteral("simpleBrandingBack"));
+        back->setText(SimpleSidebar::tr("‹ Alle Brandings"));
+        back->setToolTip(SimpleSidebar::tr("Zurück zur Übersicht der Brandings"));
+        back->setCursor(Qt::PointingHandCursor);
+        back->setAutoRaise(true);
+        back->setStyleSheet(theme::css(QStringLiteral("QToolButton { border: none; background: transparent; color: @accent; padding: 3px 2px; font-weight: bold; }")));
+        connect(back, &QToolButton::clicked, this, [this] { showCategory(QString()); });
+        headRow->addWidget(back);
+        headRow->addStretch(1);
+        auto* label = new QLabel(title, head);
+        QFont lf = label->font();
+        lf.setBold(true);
+        label->setFont(lf);
+        headRow->addWidget(label);
+        m_box->addWidget(head);
+        m_box->addWidget(tileRow(brandingsIn(m_category)));
     }
 
     // Farben aus Fotos
+    const QSize stripSize(74, 36);
     if (!photos.isEmpty()) {
         m_box->addWidget(subHeading(SimpleSidebar::tr("Farben aus Fotos"), this));
         auto* swatches = new QWidget(this);
@@ -465,87 +1012,6 @@ void StylesPane::rebuild()
             m_box->addWidget(b, 0, Qt::AlignLeft);
         }
     }
-
-    // Schriftpaare
-    m_box->addWidget(subHeading(SimpleSidebar::tr("Schriftpaare"), this));
-    QList<FontPair> pairs;
-    if (ciFonts)
-        pairs << *ciFonts;
-    if (foreignFonts) {
-        const QList<FontPair>& all = fontPairs();
-        for (int i = 0; i < all.size() && (m_allFonts || i < kFontsShown); ++i)
-            pairs << all[i];
-    } else {
-        m_box->addWidget(hintLabel(SimpleSidebar::tr("Das CI «%1» erlaubt nur seine Schriften.").arg(ed.ciLink().name), this));
-    }
-    // Graue Paare: eine ihrer Schriften fehlt auf diesem Computer (ROKA 18.12.2026: ohne Hinweis unverständlich); das
-    // Setup installiert die mitgelieferten Schriften, Extras › Schriften installieren führt dorthin
-    QList<bool> pairUsable;
-    for (const FontPair& pair : pairs)
-        pairUsable << pairAvailable(pair);
-    if (const qsizetype missing = pairUsable.count(false); missing > 0) {
-        auto* note = hintLabel(missing == pairUsable.size()
-                                   ? SimpleSidebar::tr("Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. "
-                                                       "TANGENTA bringt sie mit, das Setup installiert sie.")
-                                   : SimpleSidebar::tr("Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. "
-                                                       "TANGENTA bringt sie mit, das Setup installiert sie."),
-                               this);
-        note->setObjectName(QStringLiteral("simpleStyleFontsMissing"));
-        m_box->addWidget(note);
-        auto* install = new QToolButton(this);
-        install->setObjectName(QStringLiteral("simpleStyleFontsInstall"));
-        install->setAutoRaise(true);
-        install->setCursor(Qt::PointingHandCursor);
-        install->setText(SimpleSidebar::tr("Schriften installieren …"));
-        connect(install, &QToolButton::clicked, this, [this] {
-            QWidget* top = window();
-            if (top->parentWidget()) // Leiste ausserhalb des Hauptfensters
-                top = top->parentWidget()->window();
-            if (QAction* a = top->findChild<QAction*>(QStringLiteral("installFonts")))
-                a->trigger();
-        });
-        m_box->addWidget(install, 0, Qt::AlignLeft);
-    }
-    auto* fontHolder = new QWidget(this);
-    auto* fontGrid = new QGridLayout(fontHolder);
-    fontGrid->setContentsMargins(0, 0, 0, 0);
-    fontGrid->setSpacing(4);
-    const QSize sampleSize(118, 48);
-    for (int i = 0; i < pairs.size(); ++i) {
-        const FontPair& pair = pairs[i];
-        const bool available = pairUsable[i];
-        QToolButton* b = tileButton(fontHolder);
-        b->setObjectName(QStringLiteral("simpleStyleFonts-") + pair.id);
-        b->setIcon(QIcon(fontPairSample(pair, sampleSize, dpr, available)));
-        b->setIconSize(sampleSize);
-        b->setAccessibleName(pair.name);
-        b->setChecked(current.fonts && current.fonts->id == pair.id);
-        QStringList missing;
-        for (const QString& family : {pair.heading, pair.body})
-            if (!fontAvailable(family) && !missing.contains(family))
-                missing << family;
-        b->setToolTip(missing.isEmpty() ? SimpleSidebar::tr("Schriftpaar «%1»: Titel in %2, Text in %3").arg(pair.name, pair.heading, pair.body)
-                                        : SimpleSidebar::tr("Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)").arg(pair.name, missing.join(QStringLiteral(", "))));
-        b->setEnabled(available);
-        connect(b, &QToolButton::clicked, this, [this, pair] {
-            const int n = applyFontPair(m_bar.editor(), pair);
-            report(n > 0 ? SimpleSidebar::tr("Schriftpaar «%1»: %n Text(e) geändert.", nullptr, n).arg(pair.name)
-                         : SimpleSidebar::tr("Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.").arg(pair.name));
-            m_key.clear();
-            rebuild();
-        });
-        fontGrid->addWidget(b, i / 2, i % 2);
-    }
-    m_box->addWidget(fontHolder);
-    if (foreignFonts && fontPairs().size() > kFontsShown) {
-        auto* more = new QToolButton(this);
-        more->setObjectName(QStringLiteral("simpleStyleFontsAll"));
-        more->setAutoRaise(true);
-        more->setCursor(Qt::PointingHandCursor);
-        more->setText(m_allFonts ? SimpleSidebar::tr("Weniger anzeigen") : SimpleSidebar::tr("Alle %1 Schriftpaare anzeigen ›").arg(fontPairs().size()));
-        connect(more, &QToolButton::clicked, this, [this] { setShowAll(m_allPalettes, !m_allFonts); });
-        m_box->addWidget(more, 0, Qt::AlignLeft);
-    }
 }
 
 void StylesPane::chooseRole(int index, QToolButton* anchor)
@@ -556,11 +1022,36 @@ void StylesPane::chooseRole(int index, QToolButton* anchor)
         if (!c)
             return;
         const int n = applyRole(m_bar.editor(), role, *c);
-        report(SimpleSidebar::tr("%1: %n Objekt(e) umgefärbt.", nullptr, n).arg(roleName(role)));
+        report(n > 0 ? SimpleSidebar::tr("%1: %n Objekt(e) umgefärbt.", nullptr, n).arg(roleName(role))
+                     : SimpleSidebar::tr("%1 gewählt: neue Elemente kommen in dieser Farbe.").arg(roleName(role)));
         m_key.clear();
         rebuild();
     });
     popup->popup(anchor);
+}
+
+// Titel- oder Textschrift des Dokuments ändern: wie ein Schriftpaar, dessen andere Hälfte bleibt
+void StylesPane::chooseFont(bool heading, QToolButton* anchor)
+{
+    const std::optional<FontPair> now = documentFonts(m_bar.editor());
+    if (!now)
+        return;
+    const QString current = heading ? now->heading : now->body;
+    auto* choice = new FontChoice(m_bar.editor().document(), current, [this, heading](const QString& family) {
+        std::optional<FontPair> pair = documentFonts(m_bar.editor());
+        if (!pair)
+            return;
+        pair->id = QStringLiteral("custom");
+        pair->name = family;
+        (heading ? pair->heading : pair->body) = family;
+        const int n = applyFontPair(m_bar.editor(), *pair);
+        FontBox::noteUsed(family);
+        report(n > 0 ? (heading ? SimpleSidebar::tr("Titelschrift %1: %n Text(e) geändert.", nullptr, n) : SimpleSidebar::tr("Textschrift %1: %n Text(e) geändert.", nullptr, n)).arg(family)
+                     : SimpleSidebar::tr("Schrift %1 gewählt.").arg(family));
+        m_key.clear();
+        rebuild();
+    }, anchor);
+    choice->popupAt(anchor);
 }
 
 void StylesPane::startReplace(QWidget* anchor)

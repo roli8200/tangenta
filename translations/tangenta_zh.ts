@@ -13524,16 +13524,8 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>完成了？</translation>
     </message>
     <message>
-        <source>Hier speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
-        <translation>在这里保存为印刷用 PDF，或保存为用于网页和社交媒体的图片。</translation>
-    </message>
-    <message>
         <source>Hinweise wieder anzeigen</source>
         <translation>再次显示提示</translation>
-    </message>
-    <message>
-        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Herunterladen» noch einmal zeigen</source>
-        <translation>再次显示关于侧边栏、上下文栏和「下载」的三条提示</translation>
     </message>
     <message>
         <source>Seite einrichten …</source>
@@ -13554,6 +13546,14 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Seiten verwalten …</source>
         <translation>管理页面…</translation>
+    </message>
+    <message>
+        <source>Hintergrund bearbeiten</source>
+        <translation>编辑背景</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>移除背景</translation>
     </message>
     <message>
         <source>Diagrammdaten bearbeiten …</source>
@@ -13592,6 +13592,14 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Das volle Kontextmenü wie in «Fortgeschritten»</source>
         <translation>与「高级」中相同的完整上下文菜单</translation>
+    </message>
+    <message>
+        <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
+        <translation>在 文件 › 下载… 中，可保存为供印刷厂使用的 PDF，或供网页和社交媒体使用的图片。</translation>
+    </message>
+    <message>
+        <source>Die drei Hinweise zu Seitenleiste, Kontextleiste und «Datei › Herunterladen …» noch einmal zeigen</source>
+        <translation>再次显示关于侧边栏、上下文栏和«文件 › 下载…»的三条提示</translation>
     </message>
     <message>
         <source>In Formen und Texte umwandeln</source>
@@ -23522,8 +23530,140 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>边缘渐隐</translation>
     </message>
     <message>
+        <source>Von oben</source>
+        <translation>从上到下</translation>
+    </message>
+    <message>
+        <source>Diagonal</source>
+        <translation>对角</translation>
+    </message>
+    <message>
+        <source>Von links</source>
+        <translation>从左到右</translation>
+    </message>
+    <message>
+        <source>Kreisförmig</source>
+        <translation>圆形</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Verlauf</source>
+        <translation>渐变</translation>
+    </message>
+    <message>
+        <source>Farbe des Hintergrunds</source>
+        <translation>背景颜色</translation>
+    </message>
+    <message>
+        <source>Farbe 1</source>
+        <translation>颜色 1</translation>
+    </message>
+    <message>
+        <source>Erste Farbe des Verlaufs</source>
+        <translation>渐变的第一种颜色</translation>
+    </message>
+    <message>
+        <source>Erste Verlaufsfarbe</source>
+        <translation>渐变第一色</translation>
+    </message>
+    <message>
+        <source>Farbe 2</source>
+        <translation>颜色 2</translation>
+    </message>
+    <message>
+        <source>Zweite Farbe des Verlaufs</source>
+        <translation>渐变的第二种颜色</translation>
+    </message>
+    <message>
+        <source>Zweite Verlaufsfarbe</source>
+        <translation>渐变第二色</translation>
+    </message>
+    <message>
+        <source>Richtung</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs</source>
+        <translation>渐变方向</translation>
+    </message>
+    <message>
+        <source>Verlaufsrichtung</source>
+        <translation>渐变方向</translation>
+    </message>
+    <message>
         <source>Muster</source>
         <translation>图样</translation>
+    </message>
+    <message>
+        <source>Farbe des Musters</source>
+        <translation>图案颜色</translation>
+    </message>
+    <message>
+        <source>Musterfarbe</source>
+        <translation>图案颜色</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <translation>底色</translation>
+    </message>
+    <message>
+        <source>Grundfarbe hinter dem Muster</source>
+        <translation>图案后面的底色</translation>
+    </message>
+    <message>
+        <source>Grundfarbe</source>
+        <translation>底色</translation>
+    </message>
+    <message>
+        <source>Grösse</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Grösse des Musters</source>
+        <translation>图案大小</translation>
+    </message>
+    <message>
+        <source>Mustergrösse</source>
+        <translation>图案大小</translation>
+    </message>
+    <message>
+        <source>Richtung des Verlaufs: %1</source>
+        <translation>渐变方向：%1</translation>
+    </message>
+    <message>
+        <source>Ändern …</source>
+        <translation>更改…</translation>
+    </message>
+    <message>
+        <source>Einen anderen Hintergrund wählen (Elemente › Hintergründe)</source>
+        <translation>选择其他背景（元素 › 背景）</translation>
+    </message>
+    <message>
+        <source>Lösen</source>
+        <translation>分离</translation>
+    </message>
+    <message>
+        <source>Zum gewöhnlichen Objekt machen: lässt sich dann verschieben, skalieren und drehen</source>
+        <translation>变为普通对象：之后可移动、缩放和旋转</translation>
+    </message>
+    <message>
+        <source>Hintergrund lösen</source>
+        <translation>分离背景</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen (Entf)</source>
+        <translation>移除背景 (Del)</translation>
+    </message>
+    <message>
+        <source>Hintergrund entfernen</source>
+        <translation>移除背景</translation>
     </message>
     <message>
         <source>Anfang:</source>
@@ -25167,6 +25307,18 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>%1 nicht nur hier, sondern überall im Dokument durch die gewählte Farbe ersetzen</source>
         <translation>不仅在此处，而且在整个文档中用所选颜色替换 %1</translation>
+    </message>
+    <message>
+        <source>Farbverläufe</source>
+        <translation>渐变</translation>
+    </message>
+    <message>
+        <source>Weniger</source>
+        <translation>收起</translation>
+    </message>
+    <message>
+        <source>Alle anzeigen</source>
+        <translation>显示全部</translation>
     </message>
     <message>
         <source>%1 (Hausfarbe, %2)</source>
@@ -27288,6 +27440,10 @@ name@example.com</translation>
         <translation>文档颜色</translation>
     </message>
     <message>
+        <source>%1: klicken wählt eine neue Farbe, die diese im ganzen Dokument ersetzt</source>
+        <translation>%1：点击选择新颜色，将在整个文档中替换此颜色</translation>
+    </message>
+    <message>
         <source>Noch keine Farben im Dokument.</source>
         <translation>文档中还没有颜色。</translation>
     </message>
@@ -28323,6 +28479,12 @@ Weihnachten</source>
     <message>
         <source>Zurück zu allen Gruppen</source>
         <translation>返回全部分组</translation>
+    </message>
+    <message>
+        <source>%1
+Der aktuelle Hintergrund dieser Seite</source>
+        <translation>%1
+此页面当前的背景</translation>
     </message>
     <message>
         <source>%1
@@ -30261,6 +30423,270 @@ Klick setzt den Hintergrund der Seite</source>
     <message>
         <source>Zierleiste</source>
         <translation>装饰条</translation>
+    </message>
+    <message>
+        <source>Verlauf Sonnenuntergang</source>
+        <translation>日落渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Goldene Stunde</source>
+        <translation>黄金时刻渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Kupfer</source>
+        <translation>铜色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Rotwein</source>
+        <translation>红酒渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Brandung</source>
+        <translation>浪涛渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Karibik</source>
+        <translation>加勒比渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Fjord</source>
+        <translation>峡湾渐变</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Nordsee</source>
+        <translation>北海光晕</translation>
+    </message>
+    <message>
+        <source>Verlauf Moos</source>
+        <translation>苔绿渐变</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wald</source>
+        <translation>森林光晕</translation>
+    </message>
+    <message>
+        <source>Verlauf Farn</source>
+        <translation>蕨绿渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Olive</source>
+        <translation>橄榄渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Zuckerwatte</source>
+        <translation>棉花糖渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Vanille</source>
+        <translation>香草渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Bonbon</source>
+        <translation>糖果渐变</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Wolke</source>
+        <translation>云朵光晕</translation>
+    </message>
+    <message>
+        <source>Verlauf Malve</source>
+        <translation>锦葵渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Silber</source>
+        <translation>银色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Titan</source>
+        <translation>钛色渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Bronze</source>
+        <translation>青铜渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Roségold</source>
+        <translation>玫瑰金渐变</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Platin</source>
+        <translation>铂金光晕</translation>
+    </message>
+    <message>
+        <source>Verlauf Mitternacht</source>
+        <translation>午夜渐变</translation>
+    </message>
+    <message>
+        <source>Lichtkreis Obsidian</source>
+        <translation>黑曜石光晕</translation>
+    </message>
+    <message>
+        <source>Verlauf Burgunder</source>
+        <translation>勃艮第红渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Waldnacht</source>
+        <translation>森林之夜渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Königsblau</source>
+        <translation>宝蓝渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Türkis</source>
+        <translation>青绿渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Mandarine</source>
+        <translation>橘红渐变</translation>
+    </message>
+    <message>
+        <source>Verlauf Rubin</source>
+        <translation>红宝石渐变</translation>
+    </message>
+    <message>
+        <source>Galerie</source>
+        <translation>画廊</translation>
+    </message>
+    <message>
+        <source>Salon</source>
+        <translation>沙龙</translation>
+    </message>
+    <message>
+        <source>Manuskript</source>
+        <translation>手稿</translation>
+    </message>
+    <message>
+        <source>Hanse</source>
+        <translation>汉萨</translation>
+    </message>
+    <message>
+        <source>Werkstatt</source>
+        <translation>工坊</translation>
+    </message>
+    <message>
+        <source>Magazin</source>
+        <translation>杂志</translation>
+    </message>
+    <message>
+        <source>Start-up</source>
+        <translation>初创公司</translation>
+    </message>
+    <message>
+        <source>Geometrie</source>
+        <translation>几何</translation>
+    </message>
+    <message>
+        <source>Lexikon</source>
+        <translation>百科</translation>
+    </message>
+    <message>
+        <source>Bauhaus</source>
+        <translation>包豪斯</translation>
+    </message>
+    <message>
+        <source>Kontor</source>
+        <translation>商行</translation>
+    </message>
+    <message>
+        <source>Kunst</source>
+        <translation>艺术</translation>
+    </message>
+    <message>
+        <source>Festtag</source>
+        <translation>节日</translation>
+    </message>
+    <message>
+        <source>Weihnacht</source>
+        <translation>圣诞</translation>
+    </message>
+    <message>
+        <source>Kindergarten</source>
+        <translation>幼儿园</translation>
+    </message>
+    <message>
+        <source>Schreibmaschine</source>
+        <translation>打字机</translation>
+    </message>
+    <message>
+        <source>Kino</source>
+        <translation>电影院</translation>
+    </message>
+    <message>
+        <source>Disco</source>
+        <translation>迪斯科</translation>
+    </message>
+    <message>
+        <source>Skizzenbuch</source>
+        <translation>素描本</translation>
+    </message>
+    <message>
+        <source>Bergwelt</source>
+        <translation>山野</translation>
+    </message>
+    <message>
+        <source>Kanzlei</source>
+        <translation>律所</translation>
+    </message>
+    <message>
+        <source>Industrie</source>
+        <translation>工业</translation>
+    </message>
+    <message>
+        <source>Wissenschaft</source>
+        <translation>科学</translation>
+    </message>
+    <message>
+        <source>Domizil</source>
+        <translation>寓所</translation>
+    </message>
+    <message>
+        <source>Spielplatz</source>
+        <translation>游乐场</translation>
+    </message>
+    <message>
+        <source>Redaktion</source>
+        <translation>编辑部</translation>
+    </message>
+    <message>
+        <source>Professionell</source>
+        <translation>专业</translation>
+    </message>
+    <message>
+        <source>Broschüre</source>
+        <translation>宣传册</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>暖色</translation>
+    </message>
+    <message>
+        <source>Kühl</source>
+        <translation>冷色</translation>
+    </message>
+    <message>
+        <source>Frühling</source>
+        <translation>春季</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>冬季</translation>
+    </message>
+    <message>
+        <source>Winterwald</source>
+        <translation>冬日森林</translation>
+    </message>
+    <message>
+        <source>Weihnachtsrot</source>
+        <translation>圣诞红</translation>
+    </message>
+    <message>
+        <source>Hochzeit in Rosa</source>
+        <translation>粉色婚礼</translation>
+    </message>
+    <message>
+        <source>Gala</source>
+        <translation>晚宴</translation>
     </message>
     <message>
         <source>Drei runde Fotos</source>
@@ -37837,6 +38263,10 @@ name@example.com
         <translation>字体「%1」</translation>
     </message>
     <message>
+        <source>CI «%1»</source>
+        <translation>CI «%1»</translation>
+    </message>
+    <message>
         <source>Farbpalette «%1»</source>
         <translation>配色方案「%1」</translation>
     </message>
@@ -37845,8 +38275,16 @@ name@example.com
         <translation>更改%1</translation>
     </message>
     <message>
+        <source>Eigene Farben</source>
+        <translation>自定义颜色</translation>
+    </message>
+    <message>
         <source>Schriftpaar «%1»</source>
         <translation>字体搭配「%1」</translation>
+    </message>
+    <message>
+        <source>Branding «%1»</source>
+        <translation>Branding «%1»</translation>
     </message>
     <message>
         <source>Farbe überall ändern</source>
@@ -37875,16 +38313,42 @@ name@example.com
         <translation>更改其余位置</translation>
     </message>
     <message>
-        <source>Fliesstext und Angaben</source>
-        <translation>正文与说明</translation>
-    </message>
-    <message>
         <source>Welche Farbe ersetzen?</source>
         <translation>要替换哪种颜色？</translation>
     </message>
     <message>
         <source>Danach die neue Farbe wählen: sie ersetzt diese überall, auf allen Seiten.</source>
         <translation>然后选择新颜色：它将在所有页面上替换此颜色。</translation>
+    </message>
+    <message>
+        <source>Untertitel in der Titelschrift</source>
+        <translation>副标题使用标题字体</translation>
+    </message>
+    <message>
+        <source>Farben und Schriften gelten für das ganze Dokument. Ein Klick genügt.</source>
+        <translation>颜色和字体适用于整个文档，点击一次即可。</translation>
+    </message>
+    <message>
+        <source>Mehr erfahren</source>
+        <translation>了解更多</translation>
+    </message>
+    <message>
+        <source>Eine Schrift ist nicht installiert</source>
+        <translation>有一种字体未安装</translation>
+    </message>
+    <message>
+        <source>Schrift suchen</source>
+        <translation>查找字体</translation>
+    </message>
+    <message numerus="yes">
+        <source>Branding «%1»: %n Objekt(e) geändert.</source>
+        <translation>
+            <numerusform>Branding «%1»：已更改 %n 个对象。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Branding «%1» gewählt: neue Elemente kommen in diesen Farben und Schriften.</source>
+        <translation>已选择 Branding «%1»：新元素将使用这些颜色和字体。</translation>
     </message>
     <message>
         <source>Stil des Dokuments</source>
@@ -37903,16 +38367,120 @@ name@example.com
         <translation>%1 %2（CI 只允许使用其品牌色）</translation>
     </message>
     <message>
-        <source>%1 %2: klicken ändert sie im ganzen Dokument, hellere und dunklere Töne gehen mit</source>
-        <translation>%1 %2：单击可在整个文档中更改，较浅和较深的色调会随之更改</translation>
+        <source>%1 %2: klicken wählt eine andere Farbe, im ganzen Dokument; hellere und dunklere Töne gehen mit</source>
+        <translation>%1 %2：点击选择另一种颜色，应用于整个文档；较浅和较深的色调随之变化</translation>
     </message>
     <message>
-        <source>Hintergrund: noch keiner; klicken setzt die Hintergrundfarbe der Seiten</source>
-        <translation>背景：尚未设置；单击可设置页面的背景色</translation>
+        <source>%1: noch nicht im Dokument; klicken wählt die Farbe, neue Elemente kommen in ihr</source>
+        <translation>%1：尚未在文档中；点击选择此颜色，新元素将使用它</translation>
     </message>
     <message>
-        <source>%1: kommt im Dokument noch nicht vor</source>
-        <translation>%1：文档中尚未使用</translation>
+        <source>Noch kein Text</source>
+        <translation>暂无文本</translation>
+    </message>
+    <message>
+        <source>Titelschrift</source>
+        <translation>标题字体</translation>
+    </message>
+    <message>
+        <source>Textschrift</source>
+        <translation>正文字体</translation>
+    </message>
+    <message>
+        <source>Das CI erlaubt nur seine Schriften</source>
+        <translation>CI 仅允许使用其自带字体</translation>
+    </message>
+    <message>
+        <source>Noch kein Text im Dokument: ein Branding oder eine Schrift beim Text wählen</source>
+        <translation>文档中暂无文本：请为文本选择 Branding 或字体</translation>
+    </message>
+    <message>
+        <source>Titelschrift %1: klicken wählt eine andere, für alle Titel</source>
+        <translation>标题字体 %1：点击选择其他字体，应用于所有标题</translation>
+    </message>
+    <message>
+        <source>Textschrift %1: klicken wählt eine andere, für allen Fliesstext</source>
+        <translation>正文字体 %1：点击选择其他字体，应用于所有正文</translation>
+    </message>
+    <message>
+        <source>Brandings</source>
+        <translation>Branding</translation>
+    </message>
+    <message>
+        <source>Ein Branding ist ein Satz aus Farben und Schriften. Darüberfahren zeigt eine Beispielseite.</source>
+        <translation>Branding 是一组颜色和字体的组合。将鼠标悬停其上可预览示例页面。</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben und Schriften.</source>
+        <translation>CI «%1» 仅允许使用其自带的企业颜色和字体。</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Hausfarben: Brandings ändern nur die Schriften.</source>
+        <translation>CI «%1» 仅允许使用其企业颜色：Branding 只会更改字体。</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine Schriften: Brandings ändern nur die Farben.</source>
+        <translation>CI «%1» 仅允许使用其字体：Branding 只会更改颜色。</translation>
+    </message>
+    <message>
+        <source>Die Schriften der Brandings sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>此电脑上未安装 Branding 所用的字体。TANGENTA 已随附这些字体，安装程序会将其安装。</translation>
+    </message>
+    <message>
+        <source>Grau: Eine Schrift des Brandings ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
+        <translation>灰色：此 Branding 的某种字体未安装在此电脑上。TANGENTA 已随附该字体，安装程序会将其安装。</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: Titel in %2, Text in %3; aufs ganze Dokument</source>
+        <translation>Branding «%1»：标题用 %2，正文用 %3；应用于整个文档</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
+        <translation>Branding «%1»：缺少 %2（工具 › 安装字体）</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: es fehlt eine Schrift (Extras › Schriften installieren)</source>
+        <translation>Branding «%1»：缺少一种字体（工具 › 安装字体）</translation>
+    </message>
+    <message>
+        <source>Branding «%1»: eine Schrift ist nicht installiert (Extras › Schriften installieren).</source>
+        <translation>Branding «%1»：有一种字体未安装（工具 › 安装字体）。</translation>
+    </message>
+    <message>
+        <source>Aus dem CI-Paket</source>
+        <translation>来自 CI 包</translation>
+    </message>
+    <message>
+        <source>Alle %1 Brandings «%2» zeigen</source>
+        <translation>显示全部 %1 个 Branding «%2»</translation>
+    </message>
+    <message>
+        <source>‹ Alle Brandings</source>
+        <translation>‹ 全部 Branding</translation>
+    </message>
+    <message>
+        <source>Zurück zur Übersicht der Brandings</source>
+        <translation>返回 Branding 总览</translation>
+    </message>
+    <message>
+        <source>%1 gewählt: neue Elemente kommen in dieser Farbe.</source>
+        <translation>已选择 %1：新元素将使用此颜色。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Titelschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>标题字体 %1：已更改 %n 处文本。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Textschrift %1: %n Text(e) geändert.</source>
+        <translation>
+            <numerusform>正文字体 %1：已更改 %n 处文本。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Schrift %1 gewählt.</source>
+        <translation>已选择字体 %1。</translation>
     </message>
     <message>
         <source>Farbe überall ändern …</source>
@@ -37921,36 +38489,6 @@ name@example.com
     <message>
         <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
         <translation>选择文档中的一种颜色，并在所有页面上替换为新颜色：填充区域、轮廓、渐变和文本</translation>
-    </message>
-    <message>
-        <source>Farbpaletten</source>
-        <translation>配色方案</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Hausfarben.</source>
-        <translation>CI「%1」只允许使用其品牌色。</translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1»: aufs ganze Dokument</source>
-        <translation>配色方案「%1」：应用到整个文档</translation>
-    </message>
-    <message numerus="yes">
-        <source>Farbpalette «%1»: %n Objekt(e) umgefärbt.</source>
-        <translation>
-            <numerusform>配色方案「%1」：已为 %n 个对象重新着色。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Farbpalette «%1» gewählt: neue Elemente kommen in diesen Farben.</source>
-        <translation>已选择配色方案「%1」：新元素将使用这些颜色。</translation>
-    </message>
-    <message>
-        <source>Weniger anzeigen</source>
-        <translation>收起</translation>
-    </message>
-    <message>
-        <source>Alle %1 Paletten anzeigen ›</source>
-        <translation>显示全部 %1 个配色方案 ›</translation>
     </message>
     <message>
         <source>%1 aus den Fotos: klicken färbt das markierte Objekt</source>
@@ -37975,46 +38513,8 @@ name@example.com
         </translation>
     </message>
     <message>
-        <source>Schriftpaare</source>
-        <translation>字体搭配</translation>
-    </message>
-    <message>
-        <source>Das CI «%1» erlaubt nur seine Schriften.</source>
-        <translation>CI「%1」只允许使用其字体。</translation>
-    </message>
-    <message>
-        <source>Die Schriften der Schriftpaare sind auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>此计算机上未安装字体搭配所需的字体。TANGENTA 自带这些字体，安装程序会安装它们。</translation>
-    </message>
-    <message>
-        <source>Grau: Eine Schrift des Paars ist auf diesem Computer nicht installiert. TANGENTA bringt sie mit, das Setup installiert sie.</source>
-        <translation>灰色：此计算机上未安装该搭配中的某个字体。TANGENTA 自带该字体，安装程序会安装它。</translation>
-    </message>
-    <message>
         <source>Schriften installieren …</source>
         <translation>安装字体 …</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: Titel in %2, Text in %3</source>
-        <translation>字体搭配「%1」：标题使用 %2，正文使用 %3</translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1»: es fehlt %2 (Extras › Schriften installieren)</source>
-        <translation>字体搭配「%1」：缺少 %2（工具 › 安装字体）</translation>
-    </message>
-    <message numerus="yes">
-        <source>Schriftpaar «%1»: %n Text(e) geändert.</source>
-        <translation>
-            <numerusform>字体搭配「%1」：已更改 %n 个文本。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Schriftpaar «%1» gewählt: neue Texte kommen in diesen Schriften.</source>
-        <translation>已选择字体搭配「%1」：新文本将使用这些字体。</translation>
-    </message>
-    <message>
-        <source>Alle %1 Schriftpaare anzeigen ›</source>
-        <translation>显示全部 %1 个字体搭配 ›</translation>
     </message>
     <message numerus="yes">
         <source>%1: %n Objekt(e) umgefärbt.</source>
@@ -39601,14 +40101,6 @@ probieren!</source>
     <message>
         <source>Befehle und Hilfe suchen (/ oder %1)</source>
         <translation>搜索命令和帮助（/ 或 %1）</translation>
-    </message>
-    <message>
-        <source>Herunterladen</source>
-        <translation>下载</translation>
-    </message>
-    <message>
-        <source>PDF für die Druckerei, PDF zum Verschicken, Bild oder SVG</source>
-        <translation>印刷用 PDF、发送用 PDF、图片或 SVG</translation>
     </message>
     <message>
         <source>Format der aktuellen Seite: %1</source>

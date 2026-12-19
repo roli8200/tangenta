@@ -880,6 +880,130 @@ bool foreignFontsAllowed(const Editor& editor)
     return link.isEmpty() || link.foreignFonts;
 }
 
+// --- Brandings -----------------------------------------------------------------------------------------------------------
+
+const QList<BrandingCategory>& brandingCategories()
+{
+    static QList<BrandingCategory> list;
+    static QString language;
+    const QString now = SimpleSidebar::tr("Hauptfarbe") + QString::number(elementdata::generation());
+    if (!list.isEmpty() && language == now)
+        return list;
+    language = now;
+    list.clear();
+    for (const QJsonValue v : paletteData().value(QLatin1String("brandingCategories")).toArray()) {
+        const QJsonObject o = v.toObject();
+        list << BrandingCategory{o.value(QLatin1String("id")).toString(), elementdata::text(o.value(QLatin1String("name")))};
+    }
+    return list;
+}
+
+const QList<Branding>& brandings()
+{
+    static QList<Branding> list;
+    static QString language;
+    const QString now = SimpleSidebar::tr("Hauptfarbe") + QString::number(elementdata::generation());
+    if (!list.isEmpty() && language == now)
+        return list;
+    language = now;
+    list.clear();
+    for (const QJsonValue v : paletteData().value(QLatin1String("brandings")).toArray()) {
+        const QJsonObject o = v.toObject();
+        const Palette* palette = findPalette(o.value(QLatin1String("palette")).toString());
+        const FontPair* fonts = findFontPair(o.value(QLatin1String("fontPair")).toString());
+        if (!palette || !fonts)
+            continue;
+        Branding b;
+        b.id = o.value(QLatin1String("id")).toString();
+        b.name = o.contains(QLatin1String("name")) ? elementdata::text(o.value(QLatin1String("name"))) : palette->name;
+        b.category = o.value(QLatin1String("category")).toString();
+        b.palette = *palette;
+        b.fonts = *fonts;
+        list << b;
+    }
+    return list;
+}
+
+const Branding* findBranding(const QString& id)
+{
+    for (const Branding& b : brandings())
+        if (b.id == id)
+            return &b;
+    return nullptr;
+}
+
+QList<const Branding*> brandingsIn(const QString& category)
+{
+    QList<const Branding*> out;
+    for (const Branding& b : brandings())
+        if (b.category == category)
+            out << &b;
+    return out;
+}
+
+std::optional<Branding> ciBranding(const Editor& editor)
+{
+    const std::optional<Palette> palette = ciPalette(editor);
+    const std::optional<FontPair> fonts = ciFontPair(editor);
+    if (!palette && !fonts)
+        return std::nullopt;
+    Branding b;
+    b.id = QStringLiteral("ci");
+    b.name = SimpleSidebar::tr("CI «%1»").arg(editor.ciLink().name);
+    b.ci = true;
+    b.hasPalette = palette.has_value();
+    b.hasFonts = fonts.has_value();
+    if (palette)
+        b.palette = *palette;
+    else
+        b.palette.colors = {Color(0x4a, 0x6f, 0xa5), Color(0x9a, 0xb0, 0xc8), Color(0xf6, 0xb9, 0x3b), Color(255, 255, 255), Color(0x1f, 0x29, 0x37)};
+    if (fonts)
+        b.fonts = *fonts;
+    else
+        b.fonts = FontPair{QStringLiteral("ci"), b.name, QStringLiteral("Inter"), QStringLiteral("Inter"), std::nullopt};
+    return b;
+}
+
+bool brandingAvailable(const Branding& branding)
+{
+    return !branding.hasFonts || pairAvailable(branding.fonts);
+}
+
+std::optional<FontPair> documentFonts(const Editor& editor)
+{
+    QHash<QString, double> chars;
+    QString heading;
+    double biggest = 0;
+    for (const DrawObject* o : editor.document().allObjects()) {
+        const auto* t = node_cast<TextObject>(o);
+        if (!t || t->isFollower() || skipped(*o) || hiddenInTree(*o))
+            continue;
+        for (const TextParagraph& p : t->paragraphs())
+            for (const TextRun& r : p.runs) {
+                if (r.text.trimmed().isEmpty() || r.format.family.isEmpty())
+                    continue;
+                chars[r.format.family] += r.text.size();
+                if (r.format.sizePt > biggest) {
+                    biggest = r.format.sizePt;
+                    heading = r.format.family;
+                }
+            }
+    }
+    if (chars.isEmpty()) {
+        if (const Stored s = stored(editor.document()); s.fonts)
+            return s.fonts;
+        return std::nullopt;
+    }
+    QString body;
+    double most = -1;
+    for (auto it = chars.cbegin(); it != chars.cend(); ++it)
+        if (it.value() > most || (it.value() == most && it.key() < body)) {
+            most = it.value();
+            body = it.key();
+        }
+    return FontPair{QStringLiteral("document"), QString(), heading, body, std::nullopt};
+}
+
 // --- Anwenden ----------------------------------------------------------------------------------------------------------
 
 namespace {
@@ -991,8 +1115,19 @@ int applyRole(Editor& editor, Role role, const Color& color)
             options[QStringLiteral("doc/background/type")] = 1;
             options[QStringLiteral("doc/background/color")] = color.toQColor().name();
         }
-        // Gespeicherte Palette nachführen (neue Elemente)
+        // Gespeicherte Palette nachführen (neue Elemente); eine Rolle, die im Dokument noch fehlt, ändert nur sie: die
+        // übrigen Rollen übernimmt die Palette aus dem Dokument
         QJsonObject stored = options.value(kStoredKey).toObject();
+        if (!stored.contains(QStringLiteral("palette")) && !analysis.roles.at(role)) {
+            Palette fresh;
+            fresh.id = QStringLiteral("own");
+            fresh.name = SimpleSidebar::tr("Eigene Farben");
+            fresh.colors = {Color(0x4a, 0x6f, 0xa5), Color(0xf6, 0xb9, 0x3b), Color(0xd1, 0x49, 0x5b), Color(255, 255, 255), Color(0x1f, 0x29, 0x37)};
+            for (int i = 0; i < RoleCount; ++i)
+                if (const std::optional<Color> c = analysis.roles.at(Role(i)))
+                    fresh.colors[std::size_t(i)] = *c;
+            stored[QStringLiteral("palette")] = paletteJson(fresh);
+        }
         if (stored.contains(QStringLiteral("palette"))) {
             QJsonObject p = stored.value(QStringLiteral("palette")).toObject();
             QJsonArray colors = p.value(QStringLiteral("colors")).toArray();
@@ -1114,6 +1249,19 @@ int applyFontPair(Editor& editor, const FontPair& pair)
     if (tx.isEmpty())
         return 0;
     tx.commit();
+    return changed;
+}
+
+int applyBranding(Editor& editor, const Branding& branding)
+{
+    Document& doc = editor.document();
+    const std::size_t mark = doc.undoMark();
+    int changed = 0;
+    if (branding.hasPalette && (branding.ci || foreignColorsAllowed(editor)))
+        changed += applyPalette(editor, branding.palette);
+    if (branding.hasFonts && (branding.ci || foreignFontsAllowed(editor)))
+        changed += applyFontPair(editor, branding.fonts);
+    doc.mergeUndo(mark, SimpleSidebar::tr("Branding «%1»").arg(branding.name));
     return changed;
 }
 

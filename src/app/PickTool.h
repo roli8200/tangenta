@@ -99,6 +99,8 @@ private:
     void paintHandles(QPainter& p, const QRectF& bounds) const;
     void paintGuideHandles(QPainter& p) const;
     void paintLockHandles(QPainter& p, const QRectF& bounds) const;
+    // Gewählter Seitenhintergrund («Einfach»): Seitenumriss in der Akzentfarbe statt Griffen
+    void paintBackgroundMark(QPainter& p) const;
     // Auswahl besteht nur aus gesperrten Objekten: nicht verschieben, keine Griffe
     bool selectionFullyLocked() const;
     QPointF guidePivot(const Guide& g) const;

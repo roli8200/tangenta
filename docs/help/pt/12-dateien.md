@@ -379,4 +379,4 @@ As gráficas geralmente querem os dados como PDF no **formato final mais sangria
 
 O PDF contém o formato final (TrimBox) e a sangria (BleedBox) de cada página, para que a gráfica refile corretamente. O formato do papel não importa aqui: cada página se torna sua própria folha PDF.
 
-> **Dica:** Na perspectiva "Simples", **Baixar > PDF para a gráfica** faz o mesmo em um só passo: sangria da barra contextual (caso contrário, 3 mm), sangria em falta espelhada, predefinição Pré-impressão. Veja [Baixar](21-einfach.md#simple-download).
+> **Dica:** Na perspectiva "Simples", **Arquivo > Baixar … > PDF para a gráfica** faz o mesmo em um só passo: sangria da barra contextual (caso contrário, 3 mm), sangria em falta espelhada, predefinição Pré-impressão. Veja [Baixar](21-einfach.md#simple-download).

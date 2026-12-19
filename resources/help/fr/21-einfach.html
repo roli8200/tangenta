@@ -33,7 +33,7 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Simple</strong></td>
 <td>débutants, écoles, associations, créations rapides</td>
-<td>barre latérale avec modèles, éléments, texte et photos, une barre contextuelle épurée, la bande des pages et le bouton <strong>Télécharger</strong> ; menus courts</td>
+<td>barre latérale avec modèles, éléments, texte et photos, une barre contextuelle épurée, la bande des pages et <strong>Fichier &gt; Télécharger …</strong> ; menus courts</td>
 </tr>
 <tr>
 <td><strong>Avancé</strong></td>
@@ -387,7 +387,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-topbar">Barre supérieure</a></td>
 <td>en dessous</td>
-<td>accueil, annuler, nom et format du document, <strong>Redimensionner …</strong>, <strong>Télécharger</strong></td>
+<td>accueil, annuler, nom et format du document, <strong>Redimensionner …</strong>, <strong>Rechercher</strong></td>
 </tr>
 <tr>
 <td><a href="#simple-context">Barre contextuelle</a></td>
@@ -540,10 +540,6 @@ AskPerspective=0
 <td><strong>Rechercher</strong></td>
 <td>ouvre la <a href="#simple-command-search">Recherche de commandes</a> : trouver n'importe quelle commande et l'aide, aussi avec <code>/</code></td>
 </tr>
-<tr>
-<td><strong>Télécharger</strong></td>
-<td>PDF pour l'imprimerie, PDF à envoyer, image ou SVG, voir <a href="#simple-download">Télécharger</a></td>
-</tr>
 </tbody>
 </table>
 <h2 id="simple-sidebar"><a name="simple-sidebar"></a>La barre latérale</h2>
@@ -562,7 +558,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><a href="#simple-marke">Marque</a></td>
-<td>couleurs de marque, polices, logos et styles de paragraphe du paquet CI ; <a href="#simple-marke-styles">palettes de couleurs et paires de polices</a> pour tout le document</td>
+<td>couleurs de marque, polices, logos et styles de paragraphe du paquet CI ; <a href="#simple-marke-styles">brandings, couleurs et polices</a> pour tout le document</td>
 </tr>
 <tr>
 <td><a href="#simple-layouts">Mises en page</a></td>
@@ -1003,13 +999,53 @@ AskPerspective=0
 </ul>
 <p>Tout le reste est décrit sous <a href="04-objekte.html#charts">Graphiques</a> et <a href="04-objekte.html#dlg-chart">Données du graphique</a>.</p>
 <h3 id="simple-elemente-backgrounds"><a name="simple-elemente-backgrounds"></a>Arrière-plans</h3>
-<p>Un clic place un arrière-plan sur la page actuelle : <strong>Couleurs</strong> (d'abord les couleurs du document ou du CI, puis 36 tons de base clairs, moyens et foncés), <strong>Dégradés</strong> (dont « Dégradé dans la couleur principale » et « Dégradé couleur principale et secondaire », ainsi que plus de 40 dégradés et halos lumineux harmonisés) et 36 <strong>Motifs</strong> comme des points, des rayures, des carreaux, des losanges et des vagues : les uns discrets dans la couleur principale du document, les autres dans des univers de couleurs fixes comme Sable, Sauge, Ciel, Rosé, Nuit ou Craie.</p>
+<p>Un clic place un arrière-plan sur la page actuelle : <strong>Couleurs</strong> (d'abord les couleurs du document ou du CI, puis 66 tons de base clairs, moyens et foncés), <strong>Dégradés</strong> (dont « Dégradé dans la couleur principale » et « Dégradé couleur principale et secondaire », ainsi que plus de 70 dégradés et halos lumineux harmonisés) et 36 <strong>Motifs</strong> comme des points, des rayures, des carreaux, des losanges et des vagues : les uns discrets dans la couleur principale du document, les autres dans des univers de couleurs fixes comme Sable, Sauge, Ciel, Rosé, Nuit ou Craie.</p>
 <ul>
 <li>L'arrière-plan couvre toute la page, fond perdu compris.</li>
 <li>Il se trouve tout en dessous, sur le calque « Arrière-plan », et il est verrouillé. Vous ne le déplacez donc pas par mégarde en cliquant sur la page.</li>
-<li>Un autre arrière-plan remplace le précédent.</li>
+<li>Un autre arrière-plan remplace le précédent. La vignette de l'arrière-plan actuel est marquée tant que vous ne l'avez pas modifié.</li>
 <li><strong>Supprimer l’arrière-plan</strong> (première entrée) le retire.</li>
 </ul>
+<p><strong>Ajuster l'arrière-plan :</strong> cliquez sur un endroit de la page où il n'y a que l'arrière-plan. Il est alors sélectionné : un cadre coloré autour de la page l'indique. Il reste verrouillé : les touches fléchées ne le déplacent pas, et le glisser trace comme d'habitude un cadre de sélection. La <a href="#simple-context">barre contextuelle</a> affiche alors le groupe <strong>Arrière-plan</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Couleur</strong></td>
+<td>pour une couleur : la couleur de l'arrière-plan ; sous <strong>Dégradés</strong> aussi un dégradé</td>
+</tr>
+<tr>
+<td><strong>Couleur 1</strong>, <strong>Couleur 2</strong>, <strong>Direction</strong></td>
+<td>pour un dégradé : ses deux couleurs et la direction (<strong>Du haut</strong>, <strong>En diagonale</strong>, <strong>De la gauche</strong>, <strong>Radial</strong>) ; sous <strong>Dégradés</strong> un autre dégradé</td>
+</tr>
+<tr>
+<td><strong>Motif</strong>, <strong>Fond</strong>, <strong>Taille</strong></td>
+<td>pour un motif : la couleur du motif, la couleur de fond derrière lui et la taille de la vignette</td>
+</tr>
+<tr>
+<td><strong>Transparence</strong></td>
+<td>comme pour les autres objets, 0 % = opaque</td>
+</tr>
+<tr>
+<td><strong>Modifier …</strong></td>
+<td>ouvre <strong>Éléments › Arrière-plans</strong> ; un clic sur une vignette le remplace, il reste sélectionné</td>
+</tr>
+<tr>
+<td><strong>Détacher</strong></td>
+<td>en fait un objet ordinaire au même endroit, tout en dessous de la page. Il peut ensuite être déplacé, mis à l'échelle et pivoté</td>
+</tr>
+<tr>
+<td><strong>Retirer</strong></td>
+<td>le retire (aussi avec <code>Suppr</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque modification est une étape d'annulation. <code>Échap</code> ou un clic sur un autre objet annule la sélection. Le <a href="#simple-contextmenu">menu contextuel</a> d'un endroit vide propose aussi <strong>Modifier l’arrière-plan</strong> et <strong>Supprimer l’arrière-plan</strong>. Recolorer via la <a href="#simple-marke-styles">Marque</a> reste possible.</p>
 <h3 id="simple-elemente-mockups"><a name="simple-elemente-mockups"></a>Maquettes</h3>
 <p>Une <strong>maquette</strong> montre votre design sur une photo : le flyer tenu à deux mains, la carte de visite entre les doigts, l'affiche encadrée au mur, le site web sur l'ordinateur portable, l'étiquette sur le mug. Vous et vos clients voyez ainsi l'effet du résultat imprimé avant qu'il parte à l'imprimerie.</p>
 <p>Les photos sont classées par groupes :</p>
@@ -1211,7 +1247,7 @@ AskPerspective=0
 <li><strong>Cliquer</strong> insère la mise en forme au milieu de la page, au plus aux trois cinquièmes de la largeur de la page. <strong>Faire glisser</strong> la place à l'endroit où vous relâchez le bouton de la souris. Dans les deux cas, c'est une seule étape d'annulation.</li>
 <li><strong>Modifier le texte :</strong> double-cliquez sur un texte du groupe et tapez le vôtre.</li>
 <li><strong>Couleurs :</strong> les mises en forme arrivent dans les couleurs du document (paquet CI ou <a href="#simple-marke-styles">palette de couleurs</a>) ; modifiez-les ensuite avec <strong>Modifier les couleurs</strong> dans la barre contextuelle.</li>
-<li><strong>Polices :</strong> par défaut, chaque mise en forme utilise des polices libres fournies avec TANGENTA. Si le document a un paquet CI ou une <a href="#simple-marke-fonts">paire de polices</a>, l'option <strong>Dans les polices du CI</strong> ou <strong>Dans les polices du document</strong> apparaît au-dessus : activée, les titres prennent la police de titre, les autres textes la police de texte. Si le CI n'autorise aucune police étrangère, l'option est toujours activée.</li>
+<li><strong>Polices :</strong> par défaut, chaque mise en forme utilise des polices libres fournies avec TANGENTA. Si le document a un paquet CI ou un <a href="#simple-marke-brandings">branding</a>, l'option <strong>Dans les polices du CI</strong> ou <strong>Dans les polices du document</strong> apparaît au-dessus : activée, les titres prennent la police de titre, les autres textes la police de texte. Si le CI n'autorise aucune police étrangère, l'option est toujours activée.</li>
 </ul>
 <p>Si l'une des polices prévues manque sur votre ordinateur, TANGENTA en prend une semblable qui est installée. Avec <strong>Outils &gt; Installer des polices</strong>, vous installez après coup les polices fournies.</p>
 <h2 id="simple-fotos"><a name="simple-fotos"></a>Photos</h2>
@@ -1262,7 +1298,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Si le document n'est lié à aucun paquet CI, l'onglet l'indique et propose <strong>Lier un paquet CI …</strong> (voir <a href="17-ci-projekte.html#dlg-ci-link">Lier un document à un CI</a>). En dessous figurent les <strong>Couleurs du document</strong>, à cliquer.</p>
+<p>Si le document n'est lié à aucun paquet CI, l'onglet l'indique et propose <strong>Lier un paquet CI …</strong> (voir <a href="17-ci-projekte.html#dlg-ci-link">Lier un document à un CI</a>). En dessous figurent les <strong>Couleurs du document</strong> : un clic sur une couleur ouvre la sélection de couleurs, et la couleur choisie la remplace dans tout le document, sur toutes les pages, en une seule étape d'annulation (comme <a href="#simple-color-replace">Modifier la couleur partout</a>).</p>
 <h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>Style du document</h3>
 <p>Sous <strong>Style du document</strong>, vous modifiez les couleurs et les polices de tout le document en une fois : toutes les pages, un clic, une seule étape d'annulation. Vous adaptez ainsi un modèle en quelques secondes aux couleurs de votre association ou de votre entreprise, même sans paquet CI.</p>
 <h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>Rôles des couleurs</h4>
@@ -1303,15 +1339,17 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Un clic sur un champ ouvre la sélection de couleurs ; la nouvelle couleur remplace le rôle dans tout le document. Les tons plus clairs et plus foncés de la même couleur suivent : une nuance légère de la couleur principale devient une nuance légère de la nouvelle. Un champ en pointillés signifie que le rôle manque encore dans le document ; pour l'arrière-plan, un clic définit alors la couleur d'arrière-plan des pages.</p>
-<h4 id="simple-marke-palettes"><a name="simple-marke-palettes"></a>Palettes de couleurs</h4>
-<p>Près de 100 palettes de cinq couleurs chacune, une pour chaque rôle ; dans chaque palette, le texte se détache nettement du fond. Un clic recolore le document : surfaces, dégradés, motifs, contours, texte, ombres bloc, tableaux et graphiques, ainsi que les styles de paragraphe, la <a href="05-fuellung-kontur.html">palette du document</a> et la couleur d'arrière-plan des pages. Si le document n'a pas encore d'arrière-plan et que le fond de la palette n'est pas blanc, les pages le reçoivent comme couleur d'arrière-plan, afin que, par exemple, le texte clair d'une palette sombre reste lisible. Si en revanche le fond du document est sombre ou d'une couleur intense (par exemple une affiche rouge avec du texte blanc) et que la palette est claire, le clair et le foncé restent tels quels : le fond prend la couleur principale de la palette (ou sa couleur de texte foncée), le texte son fond clair. <strong>Afficher les … palettes ›</strong> les affiche toutes. La palette choisie est entourée.</p>
-<p>La palette devient ensuite le style du document et est enregistrée avec lui : les nouvelles formes, les autocollants, les mises en page, les textes et les combinaisons de polices arrivent dans ses couleurs.</p>
-<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Paires de polices</h4>
-<p>Environ 20 paires composées d'une police de titre et d'une police de texte, par exemple <strong>Classique</strong>, <strong>Moderne</strong>, <strong>Affiche</strong>, <strong>Élégant</strong> ou <strong>Manuscrit</strong>. Un clic met tous les titres dans la police de titre et le reste du texte dans la police de texte. Est considéré comme titre ce qui est nettement plus grand que le texte courant (d'au moins un quart), les paragraphes avec un style de titre et les textes « Titre » et « Sous-titre » de l'onglet Texte. Les styles de paragraphe changent aussi. Les nouveaux textes arrivent ensuite dans la paire de polices. Une paire affichée en gris nécessite une police qui manque sur votre ordinateur ; son info-bulle la nomme.</p>
+<p>Un clic sur un champ ouvre la sélection de couleurs (avec <strong>Autres couleurs …</strong>) ; la nouvelle couleur remplace le rôle dans tout le document. Les tons plus clairs et plus foncés de la même couleur suivent : une nuance légère de la couleur principale devient une nuance légère de la nouvelle. Un champ en pointillés signifie que le rôle manque encore dans le document ; un clic ouvre alors aussi la sélection de couleurs : pour l'arrière-plan, elle définit la couleur d'arrière-plan des pages ; pour les autres rôles, les nouveaux éléments, mises en page et textes prennent cette couleur.</p>
+<h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Polices du document</h4>
+<p>Sous les rôles de couleur figurent la <strong>police de titre</strong> (la plus grande police du document) et la <strong>police de texte</strong> (celle qui compte le plus de caractères), chacune écrite dans sa propre police. Un clic ouvre une liste avec un champ de recherche ; la police choisie s'applique à tous les titres ou à tout le reste du texte, les styles de paragraphe changent avec elle, en une seule étape d'annulation. Sont des titres les textes nettement plus grands que le corps de texte (au moins un quart), les paragraphes avec un style de titre et les textes « Titre » et « Sous-titre » de l'onglet Texte.</p>
+<h4 id="simple-marke-brandings"><a name="simple-marke-brandings"></a>Brandings</h4>
+<p>Un <strong>branding</strong> est un ensemble de couleurs et de polices : une palette de cinq couleurs, une pour chaque rôle, et une paire de polices composée d'une police de titre et d'une police de texte. Il existe environ 100 brandings, classés par catégories : <strong>Professionnel</strong>, <strong>Moderne</strong>, <strong>Élégant</strong>, <strong>Brochure</strong>, <strong>Chaud</strong>, <strong>Froid</strong>, <strong>Nature</strong>, <strong>Ludique</strong>, <strong>Printemps</strong>, <strong>Été</strong>, <strong>Automne</strong>, <strong>Hiver</strong>, <strong>Rétro</strong> et <strong>Festif</strong>. Chaque catégorie montre une rangée de trois exemples ; <strong>Tout afficher ›</strong> montre toute la catégorie, <strong>‹ Tous les brandings</strong> ramène en arrière. Les vignettes montrent une petite page aux couleurs du branding, avec un titre dans la police de titre.</p>
+<p>Si vous laissez un instant la souris sur un branding, une grande page d'exemple apparaît à côté de la bande des pages : titre et sous-titre dans la police de titre, un paragraphe dans la police de texte, les aplats en couleur principale, secondaire et d'accent, la couleur d'arrière-plan comme page et un cadre photo comme espace réservé. Vous voyez ainsi précisément les couleurs et les polices sans rien modifier. L'aperçu disparaît dès que la souris quitte la vignette.</p>
+<p>Un clic applique le branding à tout le document, en une seule étape d'annulation. Les couleurs recolorent le document : aplats, dégradés, motifs, contours, texte, ombres portées, tableaux et diagrammes, ainsi que les styles de paragraphe, la <a href="05-fuellung-kontur.html">palette du document</a> et la couleur d'arrière-plan des pages. Si le document n'a pas encore d'arrière-plan et que le fond de la palette n'est pas blanc, les pages le reçoivent comme couleur d'arrière-plan, afin que, par exemple, le texte clair d'une palette sombre reste lisible. Si en revanche le fond est sombre ou d'une couleur vive (par exemple une affiche rouge avec du texte blanc) et que la palette est claire, le clair et le foncé restent tels quels : le fond prend la couleur principale de la palette (ou sa couleur de texte foncée), le texte son fond clair. Pour les polices : tous les titres prennent la police de titre, le reste du texte la police de texte.</p>
+<p>Le branding choisi vaut ensuite comme style du document et est enregistré avec lui : les nouvelles formes, autocollants, mises en page, textes et combinaisons de polices prennent ses couleurs et ses polices. Le branding choisi est encadré. Une vignette grisée nécessite une police absente de votre ordinateur ; son infobulle et l'indication au-dessus mènent à <strong>Installer les polices …</strong>.</p>
 <h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>Ce qui reste inchangé</h4>
 <p>Les objets et les calques verrouillés conservent leurs couleurs et leurs polices (l'arrière-plan verrouillé sur le calque « Arrière-plan » change toutefois de couleur), de même que les photos et les maquettes. Les couleurs liées à une couleur de marque du CI restent liées au CI.</p>
-<p>Avec un paquet CI, les <strong>Couleurs de marque</strong> figurent en premier comme palette et les <strong>Polices</strong> du CI comme paire. Si le CI n'autorise aucune couleur ou police étrangère, seules celles-ci sont proposées.</p>
+<p>Avec un paquet CI, le <strong>CI</strong> figure en premier comme branding (couleurs de marque et polices du CI). Si le CI n'autorise ni couleurs ni polices étrangères, seul celui-ci est proposé ; s'il n'en autorise qu'un des deux, les brandings ne modifient que la partie autorisée.</p>
 <h3 id="simple-photo-colors"><a name="simple-photo-colors"></a>Couleurs des photos</h3>
 <p>Si le document contient des photos, la section <strong>Couleurs des photos</strong> affiche leurs couleurs principales (celles des photos de la page actuelle d'abord). Un clic sur une couleur colore l'objet sélectionné. <strong>Appliquer comme palette de couleurs</strong> en fait une palette : les couleurs les plus intenses deviennent la couleur principale et la couleur secondaire, la plus claire (éclaircie) l'arrière-plan, la plus foncée la couleur du texte. Les mêmes couleurs de photos figurent dans la sélection de couleurs de la barre contextuelle sous <strong>Couleurs photo</strong>. Pour reprendre les couleurs d'une seule photo, cliquez sur la photo avec le bouton droit de la souris : <strong>Reprendre les couleurs de la photo</strong>.</p>
 <h3 id="simple-color-replace"><a name="simple-color-replace"></a>Changer la couleur partout</h3>
@@ -1501,12 +1539,16 @@ AskPerspective=0
 <td>tableau</td>
 <td><strong>Style</strong>, <strong>Couleur</strong>, <strong>Lignes</strong>, <strong>Transparence</strong>, voir <a href="#simple-elemente-tables">Tableaux</a></td>
 </tr>
+<tr>
+<td>arrière-plan de la page</td>
+<td><strong>Couleur</strong> ou <strong>Couleur 1</strong>, <strong>Couleur 2</strong> et <strong>Direction</strong> ou <strong>Motif</strong>, <strong>Fond</strong> et <strong>Taille</strong>, ainsi que <strong>Transparence</strong>, <strong>Modifier …</strong>, <strong>Détacher</strong> et <strong>Retirer</strong>, voir <a href="#simple-elemente-backgrounds">Arrière-plans</a></td>
+</tr>
 </tbody>
 </table>
-<p>À chaque sélection s'ajoutent : <strong>Position</strong> (vers l'avant et vers l'arrière, aligner sur la page, voir <a href="#simple-position">Position</a>), <strong>Reproduire la mise en forme</strong> (voir <a href="#simple-format-painter">Reproduire la mise en forme</a>), <strong>Dupliquer</strong> (<code>Ctrl+D</code>), <strong>Supprimer</strong> (<code>Del</code>), <strong>Verrouiller</strong> ou <strong>Déverrouiller</strong> et <strong>Plus …</strong>.</p>
+<p>À chaque sélection (sauf l'arrière-plan) s'ajoutent : <strong>Position</strong> (vers l'avant et vers l'arrière, aligner sur la page, voir <a href="#simple-position">Position</a>), <strong>Reproduire la mise en forme</strong> (voir <a href="#simple-format-painter">Reproduire la mise en forme</a>), <strong>Dupliquer</strong> (<code>Ctrl+D</code>), <strong>Supprimer</strong> (<code>Del</code>), <strong>Verrouiller</strong> ou <strong>Déverrouiller</strong> et <strong>Plus …</strong>.</p>
 <p>Si la fenêtre est étroite, les boutons n'affichent que leur icône (le nom figure alors dans l'info-bulle), et le champ de la police se rétrécit.</p>
 <p><strong>Plus …</strong> ouvre les boîtes de dialogue complètes comme dans « Avancé », selon la sélection par exemple <strong>Caractère et paragraphe …</strong>, <strong>Styles …</strong>, <strong>Remplissage …</strong>, <strong>Remplissage dégradé …</strong>, <strong>Plume de contour …</strong>, <strong>Angles …</strong>, <strong>Transformer …</strong> et <strong>Propriétés de l’objet …</strong>. Si rien n'est sélectionné, il propose <strong>Mise en page …</strong>, <strong>Arrière-plan …</strong> et <strong>Gérer les pages …</strong> ; pour une image, toutes les commandes du menu <strong>Bitmaps</strong>.</p>
-<p><strong>Choisir des couleurs :</strong> un bouton de couleur ouvre une sélection avec les <strong>Couleurs de marque</strong> du CI, les <strong>Couleurs du document</strong>, les <strong>Couleurs photo</strong> (couleurs principales des photos du document, voir <a href="#simple-photo-colors">Couleurs des photos</a>) et les <strong>Couleurs de base</strong> (40 couleurs : des gris, puis une teinte par colonne dans les nuances claire, vive, profonde et foncée) ; <strong>Aucune</strong> supprime la couleur, <strong>Autres couleurs …</strong> ouvre la boîte de dialogue complète des couleurs. Une couleur de marque reste liée au CI. Si la couleur actuelle apparaît aussi ailleurs dans le document, l'option <strong>Changer partout</strong> figure en bas : activée, la couleur choisie la remplace sur toutes les pages, voir <a href="#simple-color-replace">Changer la couleur partout</a>.</p>
+<p><strong>Choisir des couleurs :</strong> un bouton de couleur ouvre une sélection avec les <strong>Couleurs de marque</strong> du CI, les <strong>Couleurs du document</strong>, les <strong>Couleurs photo</strong> (couleurs principales des photos du document, voir <a href="#simple-photo-colors">Couleurs des photos</a>) et les <strong>Couleurs de base</strong> (40 couleurs : des gris, puis une teinte par colonne dans les nuances claire, vive, profonde et foncée) ; <strong>Aucune</strong> supprime la couleur, <strong>Autres couleurs …</strong> ouvre la boîte de dialogue complète des couleurs. Une couleur de marque reste liée au CI. Pour un <strong>remplissage</strong> (pas pour le contour ni le texte), les <strong>Dégradés</strong> suivent comme sous <a href="#simple-elemente-backgrounds">Arrière-plans</a>, les deux premiers tirés des couleurs du document ; <strong>Tout afficher</strong> les montre tous. Un clic remplit les objets sélectionnés avec le dégradé ; sa direction dépend de l'objet. Le dégradé actuel est marqué. Si la couleur actuelle apparaît aussi ailleurs dans le document, l'option <strong>Changer partout</strong> figure en bas : activée, la couleur choisie la remplace sur toutes les pages, voir <a href="#simple-color-replace">Changer la couleur partout</a>.</p>
 <p><strong>Fond perdu :</strong> distance jusqu'à laquelle les arrière-plans et les images peuvent dépasser le bord de la page. Les imprimeries demandent généralement 3 mm. La valeur s'applique aussi à <strong>PDF pour l’imprimerie</strong>.</p>
 <h3 id="simple-context-text"><a name="simple-context-text"></a>Mettre en forme le texte</h3>
 <p>Si vous êtes en train de modifier un texte, les boutons agissent sur la sélection ou sur le paragraphe contenant le curseur ; si le texte est seulement sélectionné, sur tout le texte.</p>
@@ -1794,7 +1836,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Un clic droit sur un emplacement vide propose <strong>Coller</strong>, <strong>Tout sélectionner</strong> et <strong>Toutes les commandes …</strong>.</p>
+<p>Un clic droit sur un emplacement vide propose <strong>Coller</strong>, <strong>Tout sélectionner</strong> et <strong>Toutes les commandes …</strong> ; si la page a un <a href="#simple-elemente-backgrounds">arrière-plan</a>, aussi <strong>Modifier l’arrière-plan</strong> (le sélectionne, la barre contextuelle affiche ses boutons) et <strong>Supprimer l’arrière-plan</strong>.</p>
 <h2 id="simple-image"><a name="simple-image"></a>Modifier des images</h2>
 <p>Si vous sélectionnez une image, la barre contextuelle affiche les outils d'image. Ils proposent les fonctions d'image d'« Avancé » sous une forme simple : un clic ou quelques suggestions avec aperçu, au plus un curseur <strong>Intensité</strong>, puis <strong>Appliquer</strong>. <strong>Plus …</strong> ouvre chaque fois la boîte de dialogue complète avec tous les réglages. Chaque <strong>Appliquer</strong> est une étape d'annulation.</p>
 <table>
@@ -2001,6 +2043,8 @@ AskPerspective=0
 <li><strong>Affichage › Pages à droite</strong> : de nouveau verticale à droite.</li>
 </ul>
 <p>Les deux mêmes commandes figurent dans le menu contextuel de la bande. TANGENTA mémorise votre choix pour le prochain démarrage. Si vous ouvrez via <strong>Plus …</strong> un panneau ancré comme <strong>Propriétés de l’objet</strong>, il se place à gauche de la bande ; la bande garde sa largeur.</p>
+<h3 id="simple-pages-size"><a name="simple-pages-size"></a>Taille de la bande</h3>
+<p>Tirez la bande par son bord, vers la page, pour l'élargir ou la rétrécir (en bas : l'agrandir ou la réduire en hauteur) : les vignettes grandissent et rétrécissent avec elle et restent nettes. Quand la bande est très étroite, le numéro de page s'affiche dans la vignette. TANGENTA mémorise séparément la taille pour la droite et pour le bas.</p>
 <p>Dans une petite fenêtre, la bande devient plus compacte : les vignettes rétrécissent et portent elles-mêmes leur numéro. À droite, cela se produit dans une fenêtre étroite (moins de 1400 pixels de large), en bas dans une fenêtre basse (moins de 900 pixels de haut). Il reste ainsi plus de place pour la page.</p>
 <h2 id="simple-resize"><a name="simple-resize"></a>Redimensionner</h2>
 <p><strong>Redimensionner …</strong>, dans la barre supérieure ou dans le menu <strong>Fichier</strong>, reproduit votre document dans un autre format, par exemple une affiche A4 en publication Instagram.</p>
@@ -2038,7 +2082,7 @@ AskPerspective=0
 <p><strong>Astuce :</strong> TANGENTA convertit les formats en pixels en mm à 96 dpi. Lors du téléchargement en image, l'image est créée exactement avec ces pixels.</p>
 </blockquote>
 <h2 id="simple-download"><a name="simple-download"></a>Télécharger</h2>
-<p><strong>Télécharger</strong>, dans la barre supérieure (ou <strong>Fichier &gt; Télécharger …</strong>), ne demande pas de format de fichier, mais l'usage :</p>
+<p><strong>Fichier &gt; Télécharger …</strong> ne demande pas de format de fichier, mais l'usage :</p>
 <table>
 <thead>
 <tr>
@@ -2070,7 +2114,7 @@ AskPerspective=0
 </tbody>
 </table>
 <ol>
-<li>Cliquez sur <strong>Télécharger</strong> et choisissez l'usage.</li>
+<li>Choisissez <strong>Fichier &gt; Télécharger …</strong>, puis l'usage.</li>
 <li>Sous <strong>Pages :</strong>, choisissez <strong>Toutes</strong> ou <strong>Seulement</strong> et indiquez les pages, par exemple <code>1-3, 5</code>.</li>
 <li>Cliquez sur <strong>Télécharger</strong> et choisissez le dossier et le nom du fichier. Pour l'imprimerie, TANGENTA propose « Nom – pret-a-imprimer.pdf ».</li>
 </ol>
@@ -2088,7 +2132,7 @@ AskPerspective=0
 <li><strong>Corriger</strong> corrige le problème en un clic lorsque c'est possible ; TANGENTA vérifie ensuite de nouveau. Chaque <strong>Corriger</strong> est une étape d'annulation.</li>
 <li><strong>Télécharger quand même</strong> écrit le PDF tel quel ; <strong>Annuler</strong> n'écrit rien.</li>
 </ul>
-<p>Vous ouvrez aussi la liste sans télécharger : <strong>Vérifier avant l’impression …</strong> dans le volet <strong>Télécharger</strong>, sous <strong>PDF pour l’imprimerie</strong>, ou <strong>Fichier &gt; Vérifier avant l’impression …</strong>. Là, <strong>Télécharger le PDF pour l’imprimerie …</strong> télécharge ensuite sans autre vérification.</p>
+<p>Vous ouvrez aussi la liste sans télécharger : <strong>Vérifier avant l’impression …</strong> dans le volet de <strong>Fichier &gt; Télécharger …</strong>, sous <strong>PDF pour l’imprimerie</strong>, ou <strong>Fichier &gt; Vérifier avant l’impression …</strong>. Là, <strong>Télécharger le PDF pour l’imprimerie …</strong> télécharge ensuite sans autre vérification.</p>
 <table>
 <thead>
 <tr>
@@ -2197,7 +2241,7 @@ AskPerspective=0
 <ol>
 <li><strong>Tout pour insérer</strong> pointe vers la barre latérale.</li>
 <li><strong>Modifier</strong> pointe vers la barre contextuelle.</li>
-<li><strong>Terminé ?</strong> pointe vers <strong>Télécharger</strong>.</li>
+<li><strong>Terminé ?</strong> pointe vers la barre de menus et nomme <strong>Fichier &gt; Télécharger …</strong>.</li>
 </ol>
 <p><strong>Suivant</strong> passe au conseil suivant, <strong>Terminé</strong> ferme le dernier, <strong>Ignorer</strong> les ferme tous. Les conseils n'apparaissent que lorsqu'un document est ouvert, jamais par-dessus la page d'accueil et jamais en même temps que la question sur la perspective. Ils ne bloquent rien : vous pouvez continuer à travailler à côté.</p>
 <p>TANGENTA n'affiche les conseils qu'une seule fois. <strong>Aide &gt; Afficher à nouveau les conseils</strong> (uniquement en « Simple ») les affiche une nouvelle fois.</p>

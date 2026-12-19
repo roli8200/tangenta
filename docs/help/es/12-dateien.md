@@ -379,4 +379,4 @@ Las imprentas suelen pedir los datos como PDF en el **formato final más sangrad
 
 El PDF contiene el formato final (TrimBox) y el sangrado (BleedBox) de cada página para que la imprenta corte correctamente. El formato del papel no importa aquí: cada página se convierte en una hoja de PDF propia.
 
-> **Consejo:** En la perspectiva «Sencillo», **Descargar > PDF para la imprenta** hace lo mismo en un solo paso: sangrado de la barra contextual (si no, 3 mm), sangrado que falta reflejado, valor preestablecido Preimpresión. Véase [Descargar](21-einfach.md#simple-download).
+> **Consejo:** En la perspectiva «Sencillo», **Archivo > Descargar … > PDF para la imprenta** hace lo mismo en un solo paso: sangrado de la barra contextual (si no, 3 mm), sangrado que falta reflejado, valor preestablecido Preimpresión. Véase [Descargar](21-einfach.md#simple-download).

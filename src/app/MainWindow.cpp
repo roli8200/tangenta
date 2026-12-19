@@ -3384,6 +3384,8 @@ void MainWindow::deleteSelectionOrGuide()
     if (m_canvas->selectedGuide() >= 0) {
         m_editor.removeGuide(m_canvas->selectedGuide());
         m_canvas->setSelectedGuide(-1);
+    } else if (m_editor.pageBackgroundSelected()) {
+        m_editor.removePageBackground(tr("Hintergrund entfernen")); // gesperrt, aber gewählt («Einfach»)
     } else {
         m_editor.deleteSelection();
     }
