@@ -395,6 +395,8 @@ A chart shows numbers as columns, bars, a line, an area, a pie, a donut or a pro
 | **Donut Chart** | like a pie, with a hole in the middle | first series only |
 | **Progress Indicator** | one value out of a maximum, as a ring or bar, with a large number | first value only |
 
+All types except the progress indicator are also available **in 3D**: columns and bars stand as cuboids, cylinders, cones or pyramids in front of a floor and a back wall with the gridlines, pie and donut are tilted and have a side wall, lines and areas lie one behind the other as ribbons. The solids are shaded in graded tones of the series color (light from the top left); axes, values and legend stay flat. In 3D, too, everything remains vector graphics.
+
 ### Inserting
 
 - **Edit > Chart > Chart …** opens the [Chart data](#dlg-chart) dialog: choose the type, enter or paste the numbers, **Insert**.
@@ -406,8 +408,8 @@ A new chart takes the colors of the document: the brand colors if a CI package i
 ### Changing
 
 - **Double-click** the chart or choose **Edit Chart Data …** in the context menu (right-click) to open the [Chart data](#dlg-chart) dialog with all settings.
-- For a selected chart, the **property bar** shows position and size, **Chart type**, depending on the type **Stacked** (then also **100% (shares)**), **Smoothed**, **Show points** and **Semicircle** (pie, donut; for progress **Semicircle (gauge)**), the **Legend** (none, top, right, bottom), **Show values**, **Edit Chart Data …** and the colors (a click on the color swatch shows the color of each series to change it).
-- In "Simple", the context bar shows **Type**, **Edit Data …**, **Colors**, **Legend**, show values and stacked (see [The context bar](21-einfach.md#simple-context)).
+- For a selected chart, the **property bar** shows position and size, **Chart type**, depending on the type **Stacked** (then also **100% (shares)**), **Smoothed**, **Show points** and **Semicircle** (pie, donut; for progress **Semicircle (gauge)**), the **Legend** (none, top, right, bottom), **Show values**, **3D** (when switched on, also **Body shape**, **Depth in percent** and **Tilt**), for pie and donut **Pull out slices in percent**, **Edit Chart Data …** and the colors (a click on the color swatch shows the color of each series to change it).
+- In "Simple", the context bar shows **Type**, **Edit Data …**, **Colors**, **Legend**, show values stacked and **3D** (a menu: **3D view** on and off, body shape, tilt **Flat from the front**, **Slightly from above** or **Steeply from above**, for pie and donut **Pull out slices**; see [The context bar](21-einfach.md#simple-context)).
 - Move, scale and rotate the chart like any other object. Set the font size of the labels in the dialog.
 
 Every change to the data or settings is one undo step.
@@ -469,6 +471,9 @@ Below the table you see how many categories and series there are. Cells without 
 | **Hole size:** | size of the hole in percent | donut, progress as a ring |
 | **Maximum:** | the value that corresponds to the full ring or bar (100 = percent) | progress |
 | **Style:** | **Ring** or **Bar** | progress |
+| **3D:** | Switch **3D view** on or off; **Depth** in percent (50% = columns as deep as wide, pie and donut one quarter of the radius thick) and **Tilt** in degrees (10 to 80: how steeply you look from above) | all except progress |
+| **Body shape:** | **Cuboid**, **Cylinder**, **Cone** or **Pyramid**; stacked, cones and pyramids form a single solid per category with the tip at the sum | columns, bars in 3D |
+| **Pull out:** | moves the slices outward by that many percent of the radius, **All slices** or just one (also flat) | pie, donut |
 
 ### Colors and Font
 

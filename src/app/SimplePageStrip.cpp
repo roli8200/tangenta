@@ -24,6 +24,8 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <algorithm>
+
 #include <cmath>
 
 namespace vek {
@@ -252,7 +254,9 @@ void SimplePageStrip::applyOrientation()
     m_list->setVerticalScrollBarPolicy(vertical ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff);
     m_list->setSizePolicy(vertical ? QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred) : QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed));
     m_row->setDirection(vertical ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight);
-    m_row->setAlignment(m_add, vertical ? Qt::AlignLeft : Qt::AlignVCenter); // rechts: unter den Miniaturen (fitList)
+    m_row->setAlignment(m_add, vertical ? Qt::AlignHCenter : Qt::AlignVCenter); // rechts: mittig unter den Miniaturen (fitList)
+    if (!vertical)
+        m_list->setLeftInset(0);
     m_rightAction->setChecked(vertical);
     m_bottomAction->setChecked(!vertical);
     applyExtent();
@@ -346,19 +350,25 @@ void SimplePageStrip::fitList()
     const int pages = std::max(1, m_list->count());
     const int scrollBar = style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, m_list);
     if (isVertical()) {
-        // Breite fest: eine Miniatur, Platz für den Rollbalken nur, wenn die Seiten nicht in den Streifen passen
+        // Breite fest: eine Miniatur; rollt der Streifen (die Seiten passen nicht hinein), rechts der Rollbalken und links
+        // gleich viel Rand, so bleiben Miniaturen und «+» in der Mitte
         const bool overflow = m_list->verticalScrollBar()->maximum() > 0;
-        const int width = grid.width() + 2 * spacing + 8 + (overflow ? scrollBar : 0);
+        const int base = grid.width() + 2 * spacing + 8;
+        const int width = base + (overflow ? 2 * scrollBar : 0);
         m_list->setFixedWidth(width);
-        // «+» genau unter den Miniaturen (ROKA 18.12.2026: es stand rechts daneben): QListView setzt sie an den linken Rand
-        // der Liste, das «+» ist so breit wie eine Miniatur und steht links bündig. Gemessen erst nach dem Auslegen der
-        // Liste (fitList läuft auch mitten darin; die Liste dort zu befragen, stört ihre Auslegung)
-        QTimer::singleShot(0, this, [this] {
+        // Miniaturen und «+» mittig im Streifen (ROKA 18./19.12.2026: «+» rechts daneben, dann alles zu weit links):
+        // QListView setzt die Miniaturen an den linken Rand ihrer Rasterzelle, der Rand links vor der Liste rückt sie in die
+        // Mitte; das «+» ist so breit wie eine Miniatur und steht mittig. Gemessen erst nach dem Auslegen der Liste
+        // (fitList läuft auch mitten darin; die Liste dort zu befragen, stört ihre Auslegung)
+        QTimer::singleShot(0, this, [this, base, scrollBar] {
             if (!isVertical() || m_list->count() == 0)
                 return;
-            const int item = m_list->visualItemRect(m_list->item(0)).width();
-            if (item >= m_list->iconSize().width() && item <= m_list->gridSize().width())
-                m_add->setFixedWidth(item);
+            const QRect item = m_list->visualItemRect(m_list->item(0));
+            if (item.width() < m_list->iconSize().width() || item.width() > m_list->gridSize().width())
+                return;
+            m_add->setFixedWidth(item.width());
+            const bool rolls = m_list->verticalScrollBar()->maximum() > 0;
+            m_list->setLeftInset(std::max(0, (base - item.width()) / 2 - item.left()) + (rolls ? scrollBar : 0));
         });
         m_list->setMinimumHeight(grid.height() + spacing + 8);
         m_list->setMaximumHeight(pages * (grid.height() + spacing) + 2 * spacing + 8);

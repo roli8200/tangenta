@@ -201,6 +201,14 @@ PageThumbnailList::PageThumbnailList(QWidget* parent)
     setUniformItemSizes(true);
 }
 
+void PageThumbnailList::setLeftInset(int px)
+{
+    if (px == m_leftInset)
+        return;
+    m_leftInset = px;
+    setViewportMargins(px, 0, 0, 0);
+}
+
 int PageThumbnailList::insertionAt(const QPoint& pos) const
 {
     const QListWidgetItem* it = itemAt(pos);

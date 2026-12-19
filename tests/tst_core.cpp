@@ -25,6 +25,7 @@
 #include "CurveObject.h"
 #include "BarcodeObject.h"
 #include "Chart.h"
+#include "Chart3D.h"
 #include "ChartObject.h"
 #include "Effects.h"
 #include "DocumentIO.h"
@@ -10776,7 +10777,7 @@ private slots:
     void basicLayoutsFitEveryPage()
     {
         using namespace basiclayout;
-        QCOMPARE(int(all().size()), 245); // 40 Grundlayouts, 55 nach Anlass und Raster (17.12.), 150 mehr je Kategorie (18.12.)
+        QCOMPARE(int(all().size()), 325); // 40 Grundlayouts, 55 nach Anlass und Raster (17.12.), 150 mehr je Kategorie (18.12.), 80 mehr (19.12.)
         QHash<int, int> perGroup;
         QSet<QString> ids;
         for (const Layout& l : all()) {
@@ -10795,9 +10796,9 @@ private slots:
                 QVERIFY2(std::any_of(l.fields.begin(), l.fields.end(), [](const Field& f) { return f.kind == Kind::Block; }), qPrintable(l.id));
         }
         QCOMPARE(perGroup.value(int(Group::Photos)), 30);
-        QCOMPARE(perGroup.value(int(Group::PhotoText)), 21);
-        QCOMPARE(perGroup.value(int(Group::Text)), 17);
-        QCOMPARE(perGroup.value(int(Group::ColorBlock)), 17);
+        QCOMPARE(perGroup.value(int(Group::PhotoText)), 31);
+        QCOMPARE(perGroup.value(int(Group::Text)), 27);
+        QCOMPARE(perGroup.value(int(Group::ColorBlock)), 32);
         QVERIFY(find(QStringLiteral("photos-3l")) && photoCount(*find(QStringLiteral("photos-3l"))) == 3); // D:\layouts.jpg
         QCOMPARE(inGroup(Group::Photos).first()->id, QStringLiteral("photos-3l"));
 
@@ -11132,6 +11133,201 @@ private slots:
         QCOMPARE(node_cast<ChartObject>(back.get())->sweep(), 360.0);
         QVERIFY(!node_cast<ChartObject>(back.get())->percent());
         QVERIFY(!serial::toJson(ChartObject()).contains(QStringLiteral("sweep")));
+    }
+
+    // 3D (ROKA 19.12.2026): Projektion und Sichtbarkeit, Körper (Umriss, Licht, Flächen), Bänder, Malreihenfolge von hinten
+    // nach vorne; Speichern und Laden, ältere Dateien ohne die Schlüssel laden flach
+    void chart3D()
+    {
+        namespace d3 = chart::d3;
+        const d3::Oblique view = d3::Oblique::fromTilt(30.0);
+        QVERIFY(view.kx > view.ky && view.ky > 0.0);
+        QVERIFY(view.faces({0, 0, -1}) && view.faces({0, -1, 0}) && view.faces({1, 0, 0}));  // vorne, oben, rechts
+        QVERIFY(!view.faces({0, 0, 1}) && !view.faces({0, 1, 0}) && !view.faces({-1, 0, 0})); // hinten, unten, links
+        QVERIFY(d3::Oblique::fromTilt(60.0).ky > view.ky); // steiler: mehr von oben
+        // Licht von links oben vorne: Deckfläche heller, rechte Seite dunkler, die Vorderseite behält die Farbe
+        const Color base(0x2f, 0x6f, 0xb3);
+        QCOMPARE(d3::shade(base, {0, 0, -1}, {0, 0, -1}), base);
+        QVERIFY(chart::luminance(d3::shade(base, {0, -1, 0}, {0, 0, -1})) > chart::luminance(base));
+        QVERIFY(chart::luminance(d3::shade(base, {1, 0, 0}, {0, 0, -1})) < chart::luminance(base));
+        // Quader: Unterlage, dann Vorderseite, Deckfläche und rechte Seite; Umriss von vorne links unten bis hinten rechts oben
+        d3::BodySpec spec;
+        spec.from = 50.0;
+        spec.to = 10.0;
+        spec.across = 20.0;
+        spec.halfWidth = 5.0;
+        spec.z0 = 0.0;
+        spec.z1 = 10.0;
+        QPainterPath outline;
+        QList<d3::Face> faces = d3::body(d3::Body::Box, spec, base, view, &outline);
+        QCOMPARE(faces.size(), 4);
+        auto near = [](double a, double b) { return std::abs(a - b) < 0.02; };
+        QRectF r = outline.boundingRect();
+        QVERIFY2(near(r.left(), 15.0) && near(r.right(), 25.0 + view.kx * 10.0) && near(r.top(), 10.0 - view.ky * 10.0) && near(r.bottom(), 50.0),
+                 qPrintable(QStringLiteral("%1 %2 %3 %4").arg(r.left()).arg(r.right()).arg(r.top()).arg(r.bottom())));
+        int exact = 0;
+        for (const d3::Face& f : faces)
+            exact += f.color == base ? 1 : 0;
+        QCOMPARE(exact, 1); // nur die Vorderseite in der Reihenfarbe
+        // Säule nach unten (negativer Wert): die Deckfläche liegt oben an der Null
+        std::swap(spec.from, spec.to);
+        QCOMPARE(d3::body(d3::Body::Box, spec, base, view).size(), 4);
+        std::swap(spec.from, spec.to);
+        // Zylinder: Breite der Ellipse aus Breite und Tiefe; Mantel in Streifen, oben der Deckel
+        faces = d3::body(d3::Body::Cylinder, spec, base, view, &outline);
+        QVERIFY(faces.size() > 6);
+        r = outline.boundingRect();
+        const double halfX = std::hypot(5.0, view.kx * 5.0);
+        QVERIFY2(near(r.center().x(), 20.0 + view.kx * 5.0) && near(r.width(), 2.0 * halfX), qPrintable(QString::number(r.width())));
+        // Kegel: Spitze zuoberst, kein Deckel
+        faces = d3::body(d3::Body::Cone, [&] { d3::BodySpec c = spec; c.scaleTo = 0.0; return c; }(), base, view, &outline);
+        QVERIFY(near(outline.boundingRect().top(), 10.0 - view.ky * 5.0));
+        // Pyramide: zwei sichtbare Seiten (vorne, rechts) und die Unterlage
+        faces = d3::body(d3::Body::Pyramid, [&] { d3::BodySpec c = spec; c.scaleTo = 0.0; return c; }(), base, view, &outline);
+        QCOMPARE(faces.size(), 3);
+        // Band aus einem Quadrat: Unterlage, Seiten (oben, rechts), Vorderseite zuletzt
+        const QPolygonF square{QPointF(0, 0), QPointF(10, 0), QPointF(10, 10), QPointF(0, 10)};
+        faces = d3::prism(square, 2.0, 6.0, base, view);
+        QCOMPARE(faces.size(), 4);
+        QCOMPARE(faces.last().color, base);
+        r = faces.last().path.boundingRect();
+        QVERIFY(near(r.left(), 2 * view.kx) && near(r.top(), -2 * view.ky) && near(r.width(), 10) && near(r.height(), 10));
+        // Gerundete Kurve als Vieleck
+        QPainterPath arc;
+        arc.moveTo(0, 0);
+        arc.cubicTo(10, 0, 10, 10, 20, 10);
+        QVERIFY(d3::flatten(arc).size() > 8);
+
+        // Säulen in 3D: Wände zuerst, Körper von links nach rechts (gruppiert: je Kategorie die Reihen nebeneinander)
+        ChartObject c;
+        c.setSize(QSizeF(120, 80));
+        c.setFontFamily(QStringLiteral("DejaVu Sans"));
+        c.setLegend(ChartObject::Legend::None); // sonst kommen die Farbfelder der Legende zuerst
+        const ChartObject::Drawing flat = c.drawing();
+        c.setThreeD(true);
+        const ChartObject::Drawing& d = c.drawing();
+        QCOMPARE(d.marks.size(), 2);
+        QCOMPARE(d.marks[0].size(), c.data().categoryCount());
+        for (int i = 0; i < 3; ++i)
+            QVERIFY(d.shapes[i].fill && chart::luminance(*d.shapes[i].fill) > 0.7); // linke Wand, Rückwand, Boden
+        QList<double> fronts;
+        for (const ChartObject::Shape& sh : d.shapes)
+            if (sh.fill && (*sh.fill == c.color(0) || *sh.fill == c.color(1)))
+                fronts << sh.path.boundingRect().center().x();
+        QCOMPARE(fronts.size(), 2 * c.data().categoryCount());
+        QVERIFY(std::is_sorted(fronts.begin(), fronts.end()));
+        // Höhere Werte, höhere Säulen; alles im Rahmen, Begrenzung und Fangen am Rahmen
+        const QRectF frame(QPointF(-0.3, -0.3), c.size() + QSizeF(0.6, 0.6));
+        QVERIFY(frame.contains(d.all.boundingRect()));
+        for (const QList<QPainterPath>& series : d.marks)
+            for (const QPainterPath& m : series)
+                QVERIFY(!m.isEmpty() && frame.contains(m.boundingRect()));
+        QVERIFY(d.plot.width() > 50.0 && flat.plot.isValid());
+        // Balken: von unten nach oben gemalt
+        c.setKind(chart::Kind::Bar);
+        fronts.clear();
+        for (const ChartObject::Shape& sh : c.drawing().shapes)
+            if (sh.fill && (*sh.fill == c.color(0) || *sh.fill == c.color(1)))
+                fronts << -sh.path.boundingRect().center().y();
+        QVERIFY(std::is_sorted(fronts.begin(), fronts.end()));
+        // Kegel gestapelt: Stümpfe eines Kegels, der oberste Teil endet in der Spitze
+        c.setKind(chart::Kind::Column);
+        c.setStacked(true);
+        c.setBodyShape(ChartObject::BodyShape::Cone);
+        const QRectF lower = c.drawing().marks[0][0].boundingRect(), upper = c.drawing().marks[1][0].boundingRect();
+        QVERIFY(upper.width() < lower.width() && upper.bottom() <= lower.bottom());
+        // Kreis in 3D: zuerst die Wände (dunkler), zuletzt die Deckflächen in den Farben der Stücke
+        ChartObject pie;
+        pie.setKind(chart::Kind::Pie);
+        pie.setData(chart::sampleData(chart::Kind::Pie));
+        pie.setSize(QSizeF(100, 70));
+        pie.setLegend(ChartObject::Legend::None);
+        pie.setThreeD(true);
+        const int slices = pie.data().categoryCount();
+        const QList<ChartObject::Shape>& shapes = pie.drawing().shapes;
+        QVERIFY(shapes.size() > slices * 2);
+        int exactTops = 0;
+        for (int i = 0; i < shapes.size(); ++i)
+            for (int k = 0; k < slices; ++k)
+                exactTops += shapes[i].fill && *shapes[i].fill == pie.color(k) ? 1 : 0;
+        QCOMPARE(exactTops, slices); // die Wände sind alle dunkler
+        for (int i = 0; i < slices; ++i)
+            QCOMPARE(*shapes[shapes.size() - slices + i].fill, pie.color(i));
+        // geneigt: breiter als hoch; herausgezogen: das erste Stück rückt von den anderen weg
+        const QRectF plotTilted = pie.drawing().plot;
+        QVERIFY(plotTilted.width() > plotTilted.height() * 1.2);
+        auto spread = [&pie] {
+            const ChartObject::Drawing& pd = pie.drawing();
+            return QLineF(pd.marks[0].first().boundingRect().center(), pd.marks[2].first().boundingRect().center()).length() / pd.plot.width();
+        };
+        const double together = spread();
+        pie.setExplode(20.0);
+        pie.setExplodeSlice(0);
+        QVERIFY2(spread() > together + 0.03, qPrintable(QStringLiteral("%1 %2").arg(spread()).arg(together)));
+        // Flächen als Bänder: die grösste Reihe ganz hinten (zuerst gemalt)
+        ChartObject area;
+        area.setKind(chart::Kind::Area);
+        area.setData(chart::sampleData(chart::Kind::Area));
+        area.setSize(QSizeF(120, 80));
+        area.setThreeD(true);
+        QCOMPARE(area.drawing().marks.size(), area.data().seriesCount());
+        QVERIFY(!area.drawing().marks[0].isEmpty() && !area.drawing().marks[1].isEmpty());
+        // Fortschritt bleibt flach
+        ChartObject progress;
+        progress.setKind(chart::Kind::Progress);
+        progress.setThreeD(true);
+        QVERIFY(!progress.drawsThreeD());
+        QVERIFY(!progress.propertyValue(QStringLiteral("chart3d")).isNull());
+
+        // Speichern und Laden; Kopieren der Einstellungen; Eigenschaften
+        ChartObject saved;
+        saved.setThreeD(true);
+        saved.setDepth(70.0);
+        saved.setTilt(45.0);
+        saved.setBodyShape(ChartObject::BodyShape::Pyramid);
+        saved.setExplode(12.0);
+        saved.setExplodeSlice(1);
+        std::unique_ptr<Node> back = serial::fromJson(serial::toJson(saved));
+        auto* r3 = node_cast<ChartObject>(back.get());
+        QVERIFY(r3);
+        QVERIFY(r3->threeD());
+        QCOMPARE(r3->depth(), 70.0);
+        QCOMPARE(r3->tilt(), 45.0);
+        QCOMPARE(r3->bodyShape(), ChartObject::BodyShape::Pyramid);
+        QCOMPARE(r3->explode(), 12.0);
+        QCOMPARE(r3->explodeSlice(), 1);
+        ChartObject copy;
+        copy.copyChartFrom(saved);
+        QVERIFY(copy.threeD() && copy.bodyShape() == ChartObject::BodyShape::Pyramid && copy.explodeSlice() == 1);
+        QJsonObject old = serial::toJson(saved);
+        for (const char* key : {"threeD", "depth", "tilt", "bodyShape", "explode", "explodeSlice"})
+            old.remove(QLatin1String(key));
+        back = serial::fromJson(old);
+        r3 = node_cast<ChartObject>(back.get());
+        QVERIFY(!r3->threeD());
+        QCOMPARE(r3->depth(), 50.0);
+        QCOMPARE(r3->tilt(), 30.0);
+        QCOMPARE(r3->bodyShape(), ChartObject::BodyShape::Box);
+        QCOMPARE(r3->explode(), 0.0);
+        QCOMPARE(r3->explodeSlice(), -1);
+        const QJsonObject plain = serial::toJson(ChartObject());
+        for (const char* key : {"threeD", "depth", "tilt", "bodyShape", "explode", "explodeSlice"})
+            QVERIFY2(!plain.contains(QLatin1String(key)), key);
+        // Flach unverändert: ohne 3D dieselbe Zeichnung wie vorher
+        ChartObject again;
+        again.setSize(QSizeF(120, 80));
+        again.setFontFamily(QStringLiteral("DejaVu Sans"));
+        again.setLegend(ChartObject::Legend::None);
+        again.setThreeD(true);
+        again.setThreeD(false);
+        QCOMPARE(again.drawing().shapes.size(), flat.shapes.size());
+        QCOMPARE(again.drawing().all.boundingRect(), flat.all.boundingRect());
+        QVERIFY(saved.setPropertyValue(QStringLiteral("chartShape"), 1));
+        QCOMPARE(saved.bodyShape(), ChartObject::BodyShape::Cylinder);
+        QVERIFY(saved.setPropertyValue(QStringLiteral("chartTilt"), 95.0));
+        QCOMPARE(saved.tilt(), 80.0);
+        QVERIFY(saved.setPropertyValue(QStringLiteral("chartExplodeSlice"), 0));
+        QCOMPARE(saved.explodeSlice(), -1);
     }
 
     // --- Links und Alternativtext (Teil D, ROKA 15.12.2026) ---------------------------------------------------------

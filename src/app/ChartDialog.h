@@ -147,6 +147,14 @@ private:
     QDoubleSpinBox* m_hole = nullptr;
     QDoubleSpinBox* m_maximum = nullptr;
     QComboBox* m_progressStyle = nullptr;
+    QCheckBox* m_threeD = nullptr;
+    QLabel* m_depthLabel = nullptr;
+    QDoubleSpinBox* m_depth = nullptr;
+    QLabel* m_tiltLabel = nullptr;
+    QDoubleSpinBox* m_tilt = nullptr;
+    QComboBox* m_bodyShape = nullptr;
+    QDoubleSpinBox* m_explode = nullptr;
+    QComboBox* m_explodeSlice = nullptr;
     QFormLayout* m_lookForm = nullptr;
     QComboBox* m_scheme = nullptr;
     QGridLayout* m_colorGrid = nullptr;

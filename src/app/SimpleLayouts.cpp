@@ -298,15 +298,17 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
         paragraphs << paragraph(SimpleSidebar::tr("Sehr geehrte Damen und Herren")) << paragraph(bodyParagraph(0))
                    << paragraph(SimpleSidebar::tr("Freundliche Grüsse")) << paragraph(QString()) << paragraph(SimpleSidebar::tr("Vorname Name"));
         break;
-    case Kind::Quote:
+    case Kind::Quote: {
         cf.family = look.titleFamily;
         cf.italic = true;
         cf.sizePt = titlePt(f.kind, r);
-        cf.sizePt = std::min(cf.sizePt, wordFitPt(SimpleSidebar::tr("„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“"), cf, r.width()));
+        const QString quote = f.text ? titleText(layout, f) : SimpleSidebar::tr("„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“");
+        cf.sizePt = std::min(cf.sizePt, wordFitPt(quote, cf, r.width()));
         color = look.title;
         name = SimpleSidebar::tr("Zitat");
-        paragraphs << paragraph(SimpleSidebar::tr("„Ein guter Satz bleibt im Kopf. Hier steht Ihr Zitat.“"));
+        paragraphs << paragraph(quote);
         break;
+    }
     case Kind::Caption:
         cf.sizePt = body * 0.9;
         cf.italic = true;
@@ -354,7 +356,13 @@ std::unique_ptr<TextObject> layoutText(const basiclayout::Layout& layout, const 
     default: // Mengentext: Sätze, bis der Rahmen voll ist
         cf.sizePt = body;
         name = SimpleSidebar::tr("Text");
-        paragraphs << paragraph(bodyParagraph(0));
+        // eigener Mustertext des Felds (eine Zeile je Absatz), sonst Sätze bis der Rahmen voll ist
+        if (f.text) {
+            for (const QString& line : sampleLines(f))
+                paragraphs << paragraph(line);
+        } else {
+            paragraphs << paragraph(bodyParagraph(0));
+        }
         break;
     }
     auto text = std::make_unique<TextObject>(TextObject::Kind::Paragraph, r.size());

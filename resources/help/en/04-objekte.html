@@ -744,6 +744,7 @@ without a margin).</p>
 </tr>
 </tbody>
 </table>
+<p>All types except the progress indicator are also available <strong>in 3D</strong>: columns and bars stand as cuboids, cylinders, cones or pyramids in front of a floor and a back wall with the gridlines, pie and donut are tilted and have a side wall, lines and areas lie one behind the other as ribbons. The solids are shaded in graded tones of the series color (light from the top left); axes, values and legend stay flat. In 3D, too, everything remains vector graphics.</p>
 <h3 id="inserting"><a name="inserting"></a>Inserting</h3>
 <ul>
 <li><strong>Edit &gt; Chart &gt; Chart …</strong> opens the <a href="#dlg-chart">Chart data</a> dialog: choose the type, enter or paste the numbers, <strong>Insert</strong>.</li>
@@ -754,8 +755,8 @@ without a margin).</p>
 <h3 id="changing"><a name="changing"></a>Changing</h3>
 <ul>
 <li><strong>Double-click</strong> the chart or choose <strong>Edit Chart Data …</strong> in the context menu (right-click) to open the <a href="#dlg-chart">Chart data</a> dialog with all settings.</li>
-<li>For a selected chart, the <strong>property bar</strong> shows position and size, <strong>Chart type</strong>, depending on the type <strong>Stacked</strong> (then also <strong>100% (shares)</strong>), <strong>Smoothed</strong>, <strong>Show points</strong> and <strong>Semicircle</strong> (pie, donut; for progress <strong>Semicircle (gauge)</strong>), the <strong>Legend</strong> (none, top, right, bottom), <strong>Show values</strong>, <strong>Edit Chart Data …</strong> and the colors (a click on the color swatch shows the color of each series to change it).</li>
-<li>In "Simple", the context bar shows <strong>Type</strong>, <strong>Edit Data …</strong>, <strong>Colors</strong>, <strong>Legend</strong>, show values and stacked (see <a href="21-einfach.html#simple-context">The context bar</a>).</li>
+<li>For a selected chart, the <strong>property bar</strong> shows position and size, <strong>Chart type</strong>, depending on the type <strong>Stacked</strong> (then also <strong>100% (shares)</strong>), <strong>Smoothed</strong>, <strong>Show points</strong> and <strong>Semicircle</strong> (pie, donut; for progress <strong>Semicircle (gauge)</strong>), the <strong>Legend</strong> (none, top, right, bottom), <strong>Show values</strong>, <strong>3D</strong> (when switched on, also <strong>Body shape</strong>, <strong>Depth in percent</strong> and <strong>Tilt</strong>), for pie and donut <strong>Pull out slices in percent</strong>, <strong>Edit Chart Data …</strong> and the colors (a click on the color swatch shows the color of each series to change it).</li>
+<li>In "Simple", the context bar shows <strong>Type</strong>, <strong>Edit Data …</strong>, <strong>Colors</strong>, <strong>Legend</strong>, show values stacked and <strong>3D</strong> (a menu: <strong>3D view</strong> on and off, body shape, tilt <strong>Flat from the front</strong>, <strong>Slightly from above</strong> or <strong>Steeply from above</strong>, for pie and donut <strong>Pull out slices</strong>; see <a href="21-einfach.html#simple-context">The context bar</a>).</li>
 <li>Move, scale and rotate the chart like any other object. Set the font size of the labels in the dialog.</li>
 </ul>
 <p>Every change to the data or settings is one undo step.</p>
@@ -889,6 +890,21 @@ without a margin).</p>
 <td><strong>Style:</strong></td>
 <td><strong>Ring</strong> or <strong>Bar</strong></td>
 <td>progress</td>
+</tr>
+<tr>
+<td><strong>3D:</strong></td>
+<td>Switch <strong>3D view</strong> on or off; <strong>Depth</strong> in percent (50% = columns as deep as wide, pie and donut one quarter of the radius thick) and <strong>Tilt</strong> in degrees (10 to 80: how steeply you look from above)</td>
+<td>all except progress</td>
+</tr>
+<tr>
+<td><strong>Body shape:</strong></td>
+<td><strong>Cuboid</strong>, <strong>Cylinder</strong>, <strong>Cone</strong> or <strong>Pyramid</strong>; stacked, cones and pyramids form a single solid per category with the tip at the sum</td>
+<td>columns, bars in 3D</td>
+</tr>
+<tr>
+<td><strong>Pull out:</strong></td>
+<td>moves the slices outward by that many percent of the radius, <strong>All slices</strong> or just one (also flat)</td>
+<td>pie, donut</td>
 </tr>
 </tbody>
 </table>

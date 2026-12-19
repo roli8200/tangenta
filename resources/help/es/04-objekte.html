@@ -744,6 +744,7 @@ sin margen).</p>
 </tr>
 </tbody>
 </table>
+<p>Todos los tipos salvo el indicador de progreso existen también <strong>en 3D</strong>: columnas y barras se presentan como prismas, cilindros, conos o pirámides delante de un suelo y una pared trasera con las líneas de la cuadrícula, el gráfico circular y el anillo están inclinados y tienen una pared lateral, líneas y áreas se disponen como cintas una detrás de otra. Los cuerpos se sombrean en tonos graduados del color de la serie (luz desde arriba a la izquierda); ejes, valores y leyenda permanecen planos. También en 3D todo sigue siendo gráfico vectorial.</p>
 <h3 id="insertar"><a name="insertar"></a>Insertar</h3>
 <ul>
 <li><strong>Edición &gt; Gráfico &gt; Gráfico …</strong> abre el cuadro de diálogo <a href="#dlg-chart">Datos del gráfico</a>: elija el tipo, escriba o pegue los números y haga clic en <strong>Insertar</strong>.</li>
@@ -754,8 +755,8 @@ sin margen).</p>
 <h3 id="modificar"><a name="modificar"></a>Modificar</h3>
 <ul>
 <li>Un <strong>doble clic</strong> en el gráfico o <strong>Editar datos del gráfico …</strong> en el menú contextual (clic con el botón derecho) abre el cuadro de diálogo <a href="#dlg-chart">Datos del gráfico</a> con todos los ajustes.</li>
-<li>Para un gráfico seleccionado, la <strong>barra de propiedades</strong> muestra la posición y el tamaño, el <strong>Tipo de gráfico</strong>, según el tipo <strong>Apilado</strong> (y entonces también <strong>100 % (proporciones)</strong>), <strong>Suavizado</strong>, <strong>Mostrar puntos</strong> y <strong>Semicírculo</strong> (circular, anillo; en el progreso, <strong>Semicírculo (indicador)</strong>), la <strong>Leyenda</strong> (ninguna, arriba, a la derecha, abajo), <strong>Mostrar valores</strong>, <strong>Editar datos del gráfico …</strong> y los colores (un clic en la muestra de color muestra el color de cada serie para cambiarlo).</li>
-<li>En «Sencillo», la barra contextual muestra <strong>Tipo</strong>, <strong>Editar datos …</strong>, <strong>Colores</strong>, <strong>Leyenda</strong>, Mostrar valores y Apilado (véase <a href="21-einfach.html#simple-context">La barra contextual</a>).</li>
+<li>Para un gráfico seleccionado, la <strong>barra de propiedades</strong> muestra la posición y el tamaño, el <strong>Tipo de gráfico</strong>, según el tipo <strong>Apilado</strong> (y entonces también <strong>100 % (proporciones)</strong>), <strong>Suavizado</strong>, <strong>Mostrar puntos</strong> y <strong>Semicírculo</strong> (circular, anillo; en el progreso, <strong>Semicírculo (indicador)</strong>), la <strong>Leyenda</strong> (ninguna, arriba, a la derecha, abajo), <strong>Mostrar valores</strong>, <strong>3D</strong> (activado, con además <strong>Forma del cuerpo</strong>, <strong>Profundidad en porcentaje</strong> e <strong>Inclinación</strong>), en circular y anillo <strong>Separar piezas en porcentaje</strong>, <strong>Editar datos del gráfico …</strong> y los colores (un clic en la muestra de color muestra el color de cada serie para cambiarlo).</li>
+<li>En «Sencillo», la barra contextual muestra <strong>Tipo</strong>, <strong>Editar datos …</strong>, <strong>Colores</strong>, <strong>Leyenda</strong>, Mostrar valores y Apilado y <strong>3D</strong> (un menú: <strong>Representación 3D</strong> activada y desactivada, forma del cuerpo, inclinación <strong>Plana de frente</strong>, <strong>Ligeramente desde arriba</strong> o <strong>Muy inclinada desde arriba</strong>, en circular y anillo <strong>Separar piezas</strong>; véase <a href="21-einfach.html#simple-context">La barra contextual</a>).</li>
 <li>Mueva, escale y gire el gráfico como cualquier otro objeto. El tamaño de fuente de las etiquetas se ajusta en el cuadro de diálogo.</li>
 </ul>
 <p>Cada cambio de los datos o de los ajustes es un paso de deshacer.</p>
@@ -889,6 +890,21 @@ sin margen).</p>
 <td><strong>Estilo:</strong></td>
 <td><strong>Anillo</strong> o <strong>Barra</strong></td>
 <td>progreso</td>
+</tr>
+<tr>
+<td><strong>3D:</strong></td>
+<td>activar o desactivar la <strong>Representación 3D</strong>; <strong>Profundidad</strong> en porcentaje (50 % = columnas tan profundas como anchas, circular y anillo con un cuarto del radio de grosor) e <strong>Inclinación</strong> en grados (de 10 a 80: cuánto se mira desde arriba)</td>
+<td>todos excepto el progreso</td>
+</tr>
+<tr>
+<td><strong>Forma del cuerpo:</strong></td>
+<td><strong>Prisma</strong>, <strong>Cilindro</strong>, <strong>Cono</strong> o <strong>Pirámide</strong>; apilados, conos y pirámides forman un único cuerpo por categoría con la punta en la suma</td>
+<td>columnas, barras en 3D</td>
+</tr>
+<tr>
+<td><strong>Separar:</strong></td>
+<td>desplaza los sectores hacia fuera ese porcentaje del radio, <strong>Todos los sectores</strong> o solo uno (también en plano)</td>
+<td>circular, anillo</td>
 </tr>
 </tbody>
 </table>

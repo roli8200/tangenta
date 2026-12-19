@@ -320,19 +320,19 @@ De un à seize champs photo : une grande photo, deux côte à côte ou l’une a
 
 ### Photo et texte {#simple-layouts-phototext}
 
-Une photo avec un titre et du texte : photo en haut et texte en dessous, photo à gauche et texte à droite, photo pleine page avec un cadre de titre, photo avec légende, deux photos avec un titre, trois photos avec chacune un texte, une photo ronde avec du texte, une page de magazine à deux colonnes de texte, une grille suisse avec colonne latérale, un portrait avec photo ronde, un Polaroid avec du texte, une photo de galerie avec beaucoup de blanc, une bande de photos, un cadre de titre décalé sur la photo et du texte entre deux photos.
+Une photo avec un titre et du texte : photo en haut et texte en dessous, photo à gauche et texte à droite, photo pleine page avec un cadre de titre, photo avec légende, deux photos avec un titre, trois photos avec chacune un texte, une photo ronde avec du texte, une page de magazine à deux colonnes de texte, une grille suisse avec colonne latérale, un portrait avec photo ronde, un Polaroid avec du texte, une photo de galerie avec beaucoup de blanc, une bande de photos, un cadre de titre décalé sur la photo et du texte entre deux photos. S'y ajoutent une grande photo avec deux colonnes de texte, deux photos côte à côte avec du texte dessous, une photo à fond perdu à droite, trois photos les unes sous les autres, une photo ronde avec texte centré, deux photos avec légende, une photo à fond perdu en bas, une photo avec citation, une photo avec liste à puces et deux photos en diagonale avec textes.
 
 ### Texte {#simple-layouts-text}
 
-Pages contenant uniquement du texte : titre et sous-titre, titre et texte, titre avec deux ou trois colonnes, une citation, une liste et un programme avec horaires (tabulation entre l'heure et le point du programme). S’y ajoutent des pages asymétriques avec colonne latérale, de grands caractères, des questions et réponses, trois étapes numérotées, deux articles l’un au-dessus de l’autre, deux listes comparées et un titre en bas avec beaucoup de blanc.
+Pages contenant uniquement du texte : titre et sous-titre, titre et texte, titre avec deux ou trois colonnes, une citation, une liste et un programme avec horaires (tabulation entre l'heure et le point du programme). S’y ajoutent des pages asymétriques avec colonne latérale, de grands caractères, des questions et réponses, trois étapes numérotées, deux articles l’un au-dessus de l’autre, deux listes comparées et un titre en bas avec beaucoup de blanc. Nouveautés : un titre à quatre colonnes, une affiche avec date et lieu, un début de chapitre avec grande initiale, une feuille d'information avec encadré, questions à gauche et réponses à droite, un poème en colonne étroite, une table des matières, trois sections avec intertitres, un planning hebdomadaire et une fiche de contact à quatre champs.
 
 ### Avec aplat de couleur {#simple-layouts-color}
 
-Des mises en page avec une surface dans la couleur principale du document (avec un pack CI, sa couleur de marque) : bandeau de couleur en haut, photo avec un bandeau de couleur en bas, moitié photo et moitié couleur, aplat à gauche, une carte d’invitation sur un fond légèrement teinté, une photo sur un aplat, une citation entre deux photos, une photo sur un aplat décalé, une fine bande de couleur, un cadre de titre au milieu de la photo, un cadre coloré, un coin de couleur, un damier de photos et d’aplats, trois cartes de couleur, une étiquette de couleur et un bandeau de couleur en travers de la photo. Les textes sur l’aplat sont clairs. Vous changez la couleur comme pour tout objet dans la [barre contextuelle](#simple-context).
+Des mises en page avec une surface dans la couleur principale du document (avec un pack CI, sa couleur de marque) : bandeau de couleur en haut, photo avec un bandeau de couleur en bas, moitié photo et moitié couleur, aplat à gauche, une carte d’invitation sur un fond légèrement teinté, une photo sur un aplat, une citation entre deux photos, une photo sur un aplat décalé, une fine bande de couleur, un cadre de titre au milieu de la photo, un cadre coloré, un coin de couleur, un damier de photos et d’aplats, trois cartes de couleur, une étiquette de couleur et un bandeau de couleur en travers de la photo. S'y ajoutent un escalier de surfaces de couleur sur la photo, une grille de photos et de couleur, une colonne de couleur entre deux photos, un cadre en barres de couleur, trois bandes de couleur en haut, une surface sombre avec photo, deux photos au-dessus d'une surface de couleur, deux surfaces de couleur à côté de la photo, une petite photo sur une grande surface de couleur, un cadre de titre en haut à gauche sur la photo, une photo entre deux surfaces de couleur, trois photos au-dessus d'une bande de couleur, une citation sur fond de couleur, quatre bandes de couleur sur le bord et une surface sombre avec deux colonnes de texte. Les textes sur l’aplat sont clairs. Vous changez la couleur comme pour tout objet dans la [barre contextuelle](#simple-context).
 
 ### Mises en page par occasion {#simple-layouts-occasions}
 
-D'autres catégories préparent une page pour un usage précis : **Flyer**, **Affiche**, **Invitation**, **Carte de vœux**, **Carte de visite**, **Lettre**, **Facture et devis**, **Menu**, **Réseaux sociaux** et **Présentation**. Ce sont des dispositions d'espaces réservés, pas des modèles finis : emplacements de photo, textes d'exemple, lignes et aplats de couleur dans la zone de composition, avec une marge par rapport au bord. Chaque catégorie propose 13 à 21 dispositions différentes, par exemple grille suisse, titre de magazine, pages divisées, cadres de couleur, Polaroids et photos rondes, listes de prix, programmes avec horaires, bon, facture au temps passé, rappel de paiement, bon de livraison, menu de fête, diapositives d’équipe et de calendrier.
+D'autres catégories préparent une page pour un usage précis : **Flyer**, **Affiche**, **Invitation**, **Carte de vœux**, **Carte de visite**, **Lettre**, **Facture et devis**, **Menu**, **Réseaux sociaux** et **Présentation**. Ce sont des dispositions d'espaces réservés, pas des modèles finis : emplacements de photo, textes d'exemple, lignes et aplats de couleur dans la zone de composition, avec une marge par rapport au bord. Chaque catégorie propose 18 à 31 dispositions différentes, par exemple grille suisse, titre de magazine, pages divisées, cadres de couleur, Polaroids et photos rondes, listes de prix, programmes avec horaires, bon, facture au temps passé, rappel de paiement, bon de livraison, menu de fête, diapositives d’équipe et de calendrier, cartes pliées, cartes avec pochette photo, cartes de visite avec photo ou coin de couleur, lettres avec champ de logo ou colonne latérale, diapositives de chiffres clés, d'étapes et de forfaits.
 
 - Chaque mise en page est prévue pour certains formats, par exemple « Carte de visite 85 × 55 mm » ou « Diapositive 16:9 ou 4:3 » ; l'info-bulle de la vignette les indique. Les mises en page adaptées à l'orientation de votre page (portrait, paysage, carré) figurent en tête de chaque catégorie. Sur d'autres formats, elles s'adaptent quand même.
 - **Lettre** et **Facture et devis** placent l'adresse selon la norme suisse (SN 010130) à droite dans la fenêtre de l'enveloppe C5/C6 : à 118 mm du bord gauche et à 50 mm du bord supérieur. **Facture avec QR-facture** ajoute en bas la section paiement avec le récépissé (210 × 105 mm), avec le bénéficiaire, la monnaie et la langue indiqués sous **Outils › Options › Global › QR-facture** ; les autres champs s'arrêtent au-dessus. Sur une page plus petite qu'un A4 portrait, la section paiement est absente.
@@ -439,27 +439,29 @@ Une icône est placée sur la page sous forme de courbes vectorielles, dans la c
 
 ### Badges et autocollants {#simple-elemente-stickers}
 
-Une quarantaine d'accroche-regards prêts à l'emploi pour les affiches et les flyers : sceaux (« Nouveau », « Top », « Qualité », « Bio »), explosions (« Soldes », « Promo », « Wow ! »), étiquettes et étiquettes de prix, rubans (« Best-seller », « Ouverture »), rubans d'angle, tampons (« Limité ») et bulles avec texte.
+Environ 90 accroche-regards prêts à l'emploi pour les affiches et les flyers, classés en groupes : **Sceaux et qualité** (« Nouveau », « Garantie », « Contrôlé », « Premium », « Bio »), **Rubans et coins** (ruban à pointes, ruban arqué, fanion, marque-page), **Étiquettes et pendentifs** (étiquette de prix, étiquette cadeau, badge nominatif, ticket), **Avis et panneaux**, **Tampons** (« Payé », « Terminé », « Original », « Spécimen », « Brouillon »), **Prix et promotions** (« Soldes », « −30 % », « 2 pour 1 », « Black Week », « Livraison gratuite »), **Bulles et réseaux sociaux** (« Salut ! », « J'aime », « En direct », « S'abonner »), **Occasions et saisons** (anniversaire 10, 25 et 50 ans, Nouvel An, Pâques, automne, hiver, Noël, « Nouvelle ouverture ») et **Évaluations et distinctions** (5 étoiles, médailles pour les places 1 à 3, coupe, « Gagnant », « Vainqueur du test »).
 
 Un autocollant est un groupe de formes et de texte. Modifiez le texte par un double-clic et la couleur dans la barre contextuelle. Les textes apparaissent dans la langue de l'interface.
 
 ### Cadres et grilles {#simple-elemente-frames}
 
-Les **cadres photo** sont des cadres vides destinés à recevoir une photo, plus de 120 en neuf groupes :
+Les **cadres photo** sont des cadres vides destinés à recevoir une photo, environ 340 en onze groupes :
 
 | Groupe | Cadres |
 |---|---|
-| **Formes de base** | rond, carré, arrondi, ovale, arche, hexagone, étoile, cœur, triangle, losange, capsule, goutte, nuage, bulle, sceau, écusson, ticket … |
-| **Film et photo** | Polaroid, photo instantanée horizontale et empilée, pellicule, négatif, diapositive, bande de photomaton, tirage à bord blanc, coins photo, timbre-poste |
-| **Appareils** | téléphone (aussi à l'horizontale et avec bouton), tablette, ordinateur portable, écran, écran tout-en-un, montre, fenêtre de navigateur, téléviseur : l'écran est le cadre |
-| **Papier** | papier déchiré, bande de papier, photo scotchée, coin recourbé, coin corné, note épinglée, pile de papier, bord frangé |
+| **Formes de base** | rond, carré, arrondi, ovale, arche, hexagone, étoile, cœur, triangle, losange, capsule, goutte, nuage, bulle, sceau, écusson, ticket; en plus squircle, formes douces, arche et double arche avec bordure, fanion, oblique, vague en haut, galet et haricot … |
+| **Film et photo** | Polaroid, photo instantanée horizontale et empilée, pellicule, négatif, diapositive, bande de photomaton, tirage à bord blanc, coins photo, timbre-poste, planche-contact, passe-partout, cadre en bois, carte d'identité, photo sur pince |
+| **Appareils** | téléphone (aussi à l'horizontale et avec bouton), tablette, ordinateur portable, écran, écran tout-en-un, montre, fenêtre de navigateur, téléviseur : l'écran est le cadre, console portable, appareil photo numérique, tablette avec clavier, écran sur trépied |
+| **Papier** | papier déchiré, bande de papier, photo scotchée, coin recourbé, coin corné, note épinglée, pile de papier, bord frangé, papier à bord ondulé ou en dents de scie, photo avec punaise, photo dans une enveloppe |
 | **Fleurs**, **Taches de peinture** | fleurs, trèfle, quadrilobe ; formes organiques avec une tache de la couleur principale ou secondaire derrière |
-| **Rétro** | cadres ornés ovale et festonné, Art déco, double cadre, cartouche, fenêtre cintrée, couronne de points, étiquette vintage, rayons, bord ondulé |
+| **Rétro** | cadres ornés ovale et festonné, Art déco, double cadre, cartouche, fenêtre cintrée, couronne de points, étiquette vintage, rayons, bord ondulé, arc-en-ciel, rayures, damier, télévision, appareil photo et cassette |
+| **Fêtes et occasions** | boule de Noël, étoile pointue, cœur avec bordure, double cœur, œuf de Pâques, étiquette cadeau, couronne, ballon, guirlande de fanions, sapin de Noël, nœud |
+| **Collages** | plusieurs cadres photo dans une forme : coupe en diagonale, cercles, nid d'abeilles, rangée d'arches, mélange de formes, triangles, magazine et escalier |
 | **Lettres**, **Chiffres** | A à Z et 0 à 9 dans une police grasse : la photo remplit le caractère |
 
 Les ornements, les taches de peinture et les couleurs des appareils font partie du cadre : sélectionnez-le et modifiez la couleur dans la barre contextuelle. Un cadre vide affiche « Faites glisser une photo ici ».
 
-Les **grilles et collages** divisent la page en 2 à 25 cases, environ 160 dispositions classées par nombre de cases : grilles régulières, une grande case avec de petites à côté, mosaïques et moulinets, par exemple « Grille : 2 × 2 » ou « Grille : 5 cases, variante 3 ». La grille remplit la page à l'intérieur des marges, avec un petit espacement entre les cases. Chaque case est un cadre photo. Vous trouvez des pages entières avec texte et image sous [Modèles](#simple-vorlagen).
+Les **grilles et collages** divisent la page en 2 à 25 cases, environ 165 dispositions classées par nombre de cases : grilles régulières, une grande case avec de petites à côté, mosaïques et moulinets, par exemple « Grille : 2 × 2 » ou « Grille : 5 cases, variante 3 ». La grille remplit la page à l'intérieur des marges, avec un petit espacement entre les cases. Chaque case est un cadre photo. Vous trouvez des pages entières avec texte et image sous [Modèles](#simple-vorlagen).
 
 Pour placer une photo dans un cadre :
 
@@ -470,20 +472,22 @@ La photo remplit le cadre et est centrée. Un double-clic sur le cadre sélectio
 
 ### Tableaux {#simple-elemente-tables}
 
-Une trentaine de tableaux prêts à l'emploi, classés par usage. Chacun a un en-tête coloré, beaucoup ont en plus des bandes, des étiquettes colorées ou une ligne de total. Remplacez simplement les textes d'exemple par les vôtres.
+Près de 60 tableaux prêts à l'emploi, classés par usage. Chacun a un en-tête coloré, beaucoup ont en plus des bandes, des étiquettes colorées, des cellules fusionnées sur plusieurs lignes ou colonnes, un en-tête sur deux niveaux ou une ligne de total mise en valeur. Remplacez simplement les textes d'exemple par les vôtres.
 
 | Groupe | Tableaux |
 |---|---|
 | **Pour commencer** | tableaux vides en six styles : En-tête et lignes, Bandes, Sobre, Titre et en-tête, Arrondi, Avec bordure |
 | **Suivi** | Inventaire (avec images), Liste de contacts, Prospects, Commandes, Liste des membres |
-| **Calcul** | Budget, Tableau des coûts, Lignes de facture (avec TVA), Plan d'épargne, Note de frais |
+| **Calcul** | Budget, Tableau des coûts, Lignes de facture (avec TVA), Plan d'épargne, Note de frais, Devis avec remise, Rapport trimestriel, Budget annuel, Caisse de l'association, Inventaire avec valeur, Chiffres clés avec année précédente, Carnet de route, Cotisations, Saisie du temps, Feuille d'heures, Fiche de paie, Comparaison objectif-réel |
 | **Tâches** | Suivi des tâches, Liste de contrôle, Plan de projet, Planifier un événement |
-| **Planification** | Planning hebdomadaire, Programme du jour, Emploi du temps, Plan des repas, Planning des équipes |
-| **Éducation** | Liste de présence, Relevé de notes, Devoirs |
-| **Tarifs** | Liste de prix, Comparer les offres, Carte des boissons, Forfaits |
+| **Planification** | Planning hebdomadaire, Programme du jour, Emploi du temps, Plan des repas, Planning des équipes, Calendrier mensuel, Plan d'intervention avec blocs, Calendrier avec barres, Programme de congrès, Emploi du temps avec cours doubles |
+| **Éducation** | Liste de présence, Relevé de notes, Devoirs, Bulletin avec moyenne |
+| **Tarifs** | Liste de prix, Comparer les offres, Carte des boissons, Forfaits, Liste de prix avec groupes, Comparaison avec coches |
+| **Stylisés** | Classement, Valeurs nutritionnelles, Coûts du projet par phase, Cartes de chiffres clés, Taux d'occupation (échelle de couleurs), Soirée jeux |
 
 - **Modifier le texte :** double-cliquez dans une cellule et tapez, comme dans tout [tableau](03-werkzeuge.md#tool-table).
-- **Les totaux se calculent seuls :** les tableaux Budget, Tableau des coûts, Lignes de facture, Plan d'épargne, Note de frais et Relevé de notes contiennent des formules comme `=SUMME(B3:B7)` ou `=MITTELWERT(B3:D3)`. Si vous modifiez un nombre, le total est aussitôt juste. Les montants s'affichent comme monnaie, par exemple « CHF 2’000.00 ». Les nombres et la monnaie suivent les paramètres régionaux de Windows, et non la langue de l'interface : avec la région Allemagne, le même montant s'écrit « 2.000,00 € ». La monnaie est l'euro ou le dollar américain là où la région les utilise, sinon le franc suisse.
+- **Cellules fusionnées :** le Rapport trimestriel, la Feuille d'heures et la Comparaison objectif-réel ont un en-tête sur deux niveaux ; le Budget annuel, le Bulletin et les Coûts du projet regroupent des lignes ; l'Emploi du temps, le Plan d'intervention et le Calendrier montrent cours doubles, équipes et barres comme une seule cellule. Vous fusionnez d'autres cellules comme dans tout [tableau](03-werkzeuge.md#tool-table) avec **Fusionner les cellules** dans le menu **Tableau**.
+- **Les totaux se calculent seuls :** les tableaux Budget, Tableau des coûts, Lignes de facture, Devis (remise, TVA 8,1 % et total), Rapport trimestriel, Inventaire, Chiffres clés, Saisie du temps, Fiche de paie, Classement, Plan d'épargne, Note de frais et Relevé de notes contiennent des formules comme `=SUMME(B3:B7)` ou `=MITTELWERT(B3:D3)` (les noms allemands de SOMME et MOYENNE). Si vous modifiez un nombre, le total est aussitôt correct. Les montants apparaissent comme devise, par exemple « CHF 2’000.00 ». Nombres et devise suivent les paramètres régionaux de Windows, pas la langue de l'interface : avec la région Allemagne, le même montant s'affiche « 2.000,00 € ». La devise est l'euro ou le dollar américain là où la région les utilise, sinon le franc suisse.
 - **Étiquettes :** les statuts comme « Terminé », « En cours » ou « En attente » et les catégories figurent sur une marque colorée. Vous tapez le texte comme d'habitude ; la couleur de la marque est la couleur de remplissage de la cellule.
 - **Cellules d'image :** dans l'Inventaire, la colonne **Image** affiche des emplacements d'image vides. Faites-y glisser une photo, ou sélectionnez le tableau et cliquez sur une photo dans l'onglet **Photos** : elle remplit le prochain emplacement vide.
 
@@ -499,7 +503,7 @@ Un autre style ne modifie que l'apparence ; le titre, l'en-tête et la ligne de 
 
 ### Graphiques {#simple-elemente-charts}
 
-Une galerie de modèles en cinq groupes. Chaque modèle est un véritable graphique avec des données d'exemple adaptées :
+Une galerie de modèles en six groupes. Chaque modèle est un vrai graphique avec des données d'exemple adaptées :
 
 | Groupe | Modèles |
 |---|---|
@@ -508,11 +512,13 @@ Une galerie de modèles en cinq groupes. Chaque modèle est un véritable graphi
 | **Secteurs et anneau** | Secteurs, Anneau, Demi-anneau, Demi-cercle |
 | **Aires** | Aires, Aires empilées, Aire lissée |
 | **Progression** | Progression, Barre de progression, Jauge |
+| **3D** | 31 modèles : Colonnes 3D (simples, groupées, empilées, 100 %), Cylindres (simples, groupés, empilés), Cônes et pyramides (simples, empilés), Barres 3D (simples, groupées, empilées, 100 %), Barres en cylindres, cônes ou pyramides, Secteurs 3D (aussi détachés et mis en valeur), Anneau 3D (aussi détaché), Demi-anneau 3D, Demi-cercle 3D, Aires 3D (l'une derrière l'autre, empilées, 100 %, lissées), Lignes 3D (aussi lissées) |
 
 - Un clic insère le graphique au milieu de la page visible ; un glisser le place à l'endroit où vous le relâchez.
 - **Ajouter des données** (en haut dans **Tout afficher ›**) ouvre [Données du graphique](04-objekte.md#dlg-chart) : choisir le type et saisir vos propres chiffres ou les coller depuis Excel et Calc.
 - Vous modifiez les chiffres d'un graphique inséré avec **Modifier les données …** dans la barre contextuelle ou par un double-clic sur le graphique.
 - **100 %** montre les parts de chaque catégorie : chaque colonne va jusqu'à 100 %. **Demi-anneau**, **Demi-cercle** et **Jauge** ne dessinent que la moitié du cercle, de la gauche vers la droite en passant par le haut.
+- **3D** montre colonnes et barres comme des solides devant un sol et un mur du fond, secteurs et anneau inclinés avec une paroi latérale, aires et lignes comme des rubans l'un derrière l'autre. Les étiquettes restent à plat et bien lisibles. Tout graphique (sauf la progression) peut aussi être affiché en 3D après coup avec **3D** dans la barre contextuelle : vous y choisissez aussi la forme du solide (pavé, cylindre, cône, pyramide), l'inclinaison et, pour secteurs et anneau, **Extraire les parts**.
 
 Tout le reste est décrit sous [Graphiques](04-objekte.md#charts) et [Données du graphique](04-objekte.md#dlg-chart).
 
@@ -800,7 +806,7 @@ La barre contextuelle en haut n'affiche que l'essentiel pour ce que vous avez s�
 | illustration (multicolore) | **Modifier les couleurs** au lieu de **Remplissage**, voir [Modifier les couleurs](#simple-graphics-colors), en plus **Contour**, **Transparence** et **Miroir** |
 | ligne | **Couleur**, **Épaisseur**, **Type de tiret**, **Extrémités de ligne** (aussi **Début** et **Fin** séparément, voir [Lignes](#simple-elemente-lines)), **Transparence**, **Miroir** |
 | image | les outils d'image, voir [Modifier des images](#simple-image) ; en plus **Bordure**, **Transparence** et **Miroir** |
-| graphique | **Type**, **Modifier les données …**, **Couleurs**, **Légende**, afficher les valeurs, empilé, **Transparence** |
+| graphique | **Type**, **Modifier les données …**, **Couleurs**, **Légende**, afficher les valeurs, empilé, **3D**, **Transparence** |
 | tableau | **Style**, **Couleur**, **Lignes**, **Transparence**, voir [Tableaux](#simple-elemente-tables) |
 
 À chaque sélection s'ajoutent : **Position** (vers l'avant et vers l'arrière, aligner sur la page, voir [Position](#simple-position)), **Reproduire la mise en forme** (voir [Reproduire la mise en forme](#simple-format-painter)), **Dupliquer** (`Ctrl+D`), **Supprimer** (`Del`), **Verrouiller** ou **Déverrouiller** et **Plus …**.

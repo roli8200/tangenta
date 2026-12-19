@@ -744,6 +744,7 @@ sem margem).</p>
 </tr>
 </tbody>
 </table>
+<p>Todos os tipos, exceto o indicador de progresso, existem também <strong>em 3D</strong>: colunas e barras ficam como paralelepípedos, cilindros, cones ou pirâmides diante de um piso e de uma parede de fundo com as linhas de grade, pizza e rosca são inclinadas e têm uma parede lateral, linhas e áreas ficam como fitas uma atrás da outra. Os sólidos são sombreados em tons graduados da cor da série (luz de cima, à esquerda); eixos, valores e legenda permanecem planos. Também em 3D tudo continua sendo gráfico vetorial.</p>
 <h3 id="inserir"><a name="inserir"></a>Inserir</h3>
 <ul>
 <li><strong>Editar &gt; Gráfico &gt; Gráfico …</strong> abre a caixa de diálogo <a href="#dlg-chart">Dados do gráfico</a>: escolha o tipo, digite ou cole os números, <strong>Inserir</strong>.</li>
@@ -754,8 +755,8 @@ sem margem).</p>
 <h3 id="alterar"><a name="alterar"></a>Alterar</h3>
 <ul>
 <li>Um <strong>clique duplo</strong> no gráfico ou <strong>Editar dados do gráfico …</strong> no menu de contexto (clique com o botão direito) abre a caixa de diálogo <a href="#dlg-chart">Dados do gráfico</a> com todas as configurações.</li>
-<li>Para um gráfico selecionado, a <strong>barra de propriedades</strong> mostra a posição e o tamanho, o <strong>Tipo de gráfico</strong>, conforme o tipo <strong>Empilhado</strong> (e então também <strong>100% (participações)</strong>), <strong>Suavizado</strong>, <strong>Mostrar pontos</strong> e <strong>Semicírculo</strong> (pizza, rosca; no progresso, <strong>Semicírculo (medidor)</strong>), a <strong>Legenda</strong> (nenhuma, em cima, à direita, embaixo), <strong>Mostrar valores</strong>, <strong>Editar dados do gráfico …</strong> e as cores (um clique no campo de cor mostra a cor de cada série para alterá-la).</li>
-<li>Na perspectiva "Simples", a barra contextual mostra <strong>Tipo</strong>, <strong>Editar dados …</strong>, <strong>Cores</strong>, <strong>Legenda</strong>, Mostrar valores e Empilhado (veja <a href="21-einfach.html#simple-context">A barra contextual</a>).</li>
+<li>Para um gráfico selecionado, a <strong>barra de propriedades</strong> mostra a posição e o tamanho, o <strong>Tipo de gráfico</strong>, conforme o tipo <strong>Empilhado</strong> (e então também <strong>100% (participações)</strong>), <strong>Suavizado</strong>, <strong>Mostrar pontos</strong> e <strong>Semicírculo</strong> (pizza, rosca; no progresso, <strong>Semicírculo (medidor)</strong>), a <strong>Legenda</strong> (nenhuma, em cima, à direita, embaixo), <strong>Mostrar valores</strong>, <strong>3D</strong> (ativado, com mais <strong>Forma do corpo</strong>, <strong>Profundidade em porcentagem</strong> e <strong>Inclinação</strong>), em pizza e rosca <strong>Destacar fatias em porcentagem</strong>, <strong>Editar dados do gráfico …</strong> e as cores (um clique no campo de cor mostra a cor de cada série para alterá-la).</li>
+<li>Na perspectiva "Simples", a barra contextual mostra <strong>Tipo</strong>, <strong>Editar dados …</strong>, <strong>Cores</strong>, <strong>Legenda</strong>, Mostrar valores e Empilhado e <strong>3D</strong> (um menu: <strong>Representação 3D</strong> ativada e desativada, forma do sólido, inclinação <strong>Plana de frente</strong>, <strong>Levemente de cima</strong> ou <strong>Bem de cima</strong>, em pizza e rosca <strong>Destacar fatias</strong>; veja <a href="21-einfach.html#simple-context">A barra contextual</a>).</li>
 <li>Mova, dimensione e gire o gráfico como qualquer outro objeto. O tamanho da fonte dos rótulos é definido na caixa de diálogo.</li>
 </ul>
 <p>Cada alteração dos dados ou das configurações é uma etapa de desfazer.</p>
@@ -889,6 +890,21 @@ sem margem).</p>
 <td><strong>Estilo:</strong></td>
 <td><strong>Anel</strong> ou <strong>Barra</strong></td>
 <td>progresso</td>
+</tr>
+<tr>
+<td><strong>3D:</strong></td>
+<td>ativar ou desativar a <strong>Representação 3D</strong>; <strong>Profundidade</strong> em porcentagem (50% = colunas tão profundas quanto largas, pizza e rosca com um quarto do raio de espessura) e <strong>Inclinação</strong> em graus (de 10 a 80: quanto se olha de cima)</td>
+<td>todos, exceto progresso</td>
+</tr>
+<tr>
+<td><strong>Forma do corpo:</strong></td>
+<td><strong>Paralelepípedo</strong>, <strong>Cilindro</strong>, <strong>Cone</strong> ou <strong>Pirâmide</strong>; empilhados, cones e pirâmides formam um único sólido por categoria com a ponta na soma</td>
+<td>colunas, barras em 3D</td>
+</tr>
+<tr>
+<td><strong>Destacar:</strong></td>
+<td>desloca as fatias para fora nessa porcentagem do raio, <strong>Todas as fatias</strong> ou só uma (também em 2D)</td>
+<td>pizza, rosca</td>
 </tr>
 </tbody>
 </table>

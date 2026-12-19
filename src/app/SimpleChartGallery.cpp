@@ -48,7 +48,7 @@ const QList<Info>& all()
     static const QList<Info> list = [] {
         const QString bars = SimpleSidebar::tr("Säulen und Balken"), lines = SimpleSidebar::tr("Linien"),
                       round = SimpleSidebar::tr("Kreis und Ring"), areas = SimpleSidebar::tr("Flächen"),
-                      progress = SimpleSidebar::tr("Fortschritt");
+                      progress = SimpleSidebar::tr("Fortschritt"), solid = SimpleSidebar::tr("3D");
         const QString chartWords = QStringLiteral(" chart graph diagram diagramm grafik statistik");
         QList<Info> out{
             {QStringLiteral("chart-column"), bars, SimpleSidebar::tr("Säulen", "Diagramm"), QStringLiteral("column chart"), QStringLiteral("saeulendiagramm vertical bar")},
@@ -73,12 +73,55 @@ const QList<Info>& all()
             {QStringLiteral("chart-progress"), progress, SimpleSidebar::tr("Fortschritt", "Diagramm"), QStringLiteral("progress ring"), QStringLiteral("fortschrittsring ziel prozent kpi")},
             {QStringLiteral("chart-progress-bar"), progress, SimpleSidebar::tr("Fortschrittsbalken"), QStringLiteral("progress bar"), QStringLiteral("balken ziel prozent kpi spenden")},
             {QStringLiteral("chart-progress-gauge"), progress, SimpleSidebar::tr("Tacho"), QStringLiteral("gauge speedometer"), QStringLiteral("halbring messgeraet zufriedenheit kpi")},
+            // 3D (ROKA 19.12.2026): «chart-3d-<Körper>[-<Spielart>]»
+            {QStringLiteral("chart-3d-column"), solid, SimpleSidebar::tr("Säulen 3D"), QStringLiteral("3d column chart"), QStringLiteral("saeulen quader box")},
+            {QStringLiteral("chart-3d-column-grouped"), solid, SimpleSidebar::tr("Säulen 3D gruppiert"), QStringLiteral("3d clustered column chart"), QStringLiteral("saeulen gruppiert grouped")},
+            {QStringLiteral("chart-3d-column-stacked"), solid, SimpleSidebar::tr("Säulen 3D gestapelt"), QStringLiteral("3d stacked column chart"), QStringLiteral("saeulen gestapelt stacked")},
+            {QStringLiteral("chart-3d-column-percent"), solid, SimpleSidebar::tr("Säulen 3D 100 %"), QStringLiteral("3d 100 percent stacked column chart"), QStringLiteral("saeulen prozent anteile percent")},
+            {QStringLiteral("chart-3d-cylinder"), solid, SimpleSidebar::tr("Zylinder"), QStringLiteral("3d cylinder chart"), QStringLiteral("zylinder saeulen rund round")},
+            {QStringLiteral("chart-3d-cylinder-grouped"), solid, SimpleSidebar::tr("Zylinder gruppiert"), QStringLiteral("3d clustered cylinder chart"), QStringLiteral("zylinder gruppiert grouped")},
+            {QStringLiteral("chart-3d-cylinder-stacked"), solid, SimpleSidebar::tr("Zylinder gestapelt"), QStringLiteral("3d stacked cylinder chart"), QStringLiteral("zylinder gestapelt stacked")},
+            {QStringLiteral("chart-3d-cone"), solid, SimpleSidebar::tr("Kegel"), QStringLiteral("3d cone chart"), QStringLiteral("kegel spitz saeulen")},
+            {QStringLiteral("chart-3d-cone-stacked"), solid, SimpleSidebar::tr("Kegel gestapelt"), QStringLiteral("3d stacked cone chart"), QStringLiteral("kegel gestapelt stacked")},
+            {QStringLiteral("chart-3d-pyramid"), solid, SimpleSidebar::tr("Pyramiden"), QStringLiteral("3d pyramid chart"), QStringLiteral("pyramide spitz saeulen")},
+            {QStringLiteral("chart-3d-pyramid-stacked"), solid, SimpleSidebar::tr("Pyramiden gestapelt"), QStringLiteral("3d stacked pyramid chart"), QStringLiteral("pyramide gestapelt stacked")},
+            {QStringLiteral("chart-3d-bar"), solid, SimpleSidebar::tr("Balken 3D"), QStringLiteral("3d bar chart"), QStringLiteral("balken quader horizontal")},
+            {QStringLiteral("chart-3d-bar-grouped"), solid, SimpleSidebar::tr("Balken 3D gruppiert"), QStringLiteral("3d clustered bar chart"), QStringLiteral("balken gruppiert grouped horizontal")},
+            {QStringLiteral("chart-3d-bar-stacked"), solid, SimpleSidebar::tr("Balken 3D gestapelt"), QStringLiteral("3d stacked bar chart"), QStringLiteral("balken gestapelt stacked horizontal")},
+            {QStringLiteral("chart-3d-bar-percent"), solid, SimpleSidebar::tr("Balken 3D 100 %"), QStringLiteral("3d 100 percent stacked bar chart"), QStringLiteral("balken prozent umfrage survey percent")},
+            {QStringLiteral("chart-3d-bar-cylinder"), solid, SimpleSidebar::tr("Balken als Zylinder"), QStringLiteral("3d horizontal cylinder chart"), QStringLiteral("balken zylinder rund horizontal")},
+            {QStringLiteral("chart-3d-bar-cone"), solid, SimpleSidebar::tr("Balken als Kegel"), QStringLiteral("3d horizontal cone chart"), QStringLiteral("balken kegel spitz horizontal")},
+            {QStringLiteral("chart-3d-bar-pyramid"), solid, SimpleSidebar::tr("Balken als Pyramiden"), QStringLiteral("3d horizontal pyramid chart"), QStringLiteral("balken pyramide spitz horizontal")},
+            {QStringLiteral("chart-3d-pie"), solid, SimpleSidebar::tr("Kreis 3D"), QStringLiteral("3d pie chart"), QStringLiteral("kreis torte tortendiagramm anteile")},
+            {QStringLiteral("chart-3d-pie-exploded"), solid, SimpleSidebar::tr("Kreis 3D herausgezogen"), QStringLiteral("3d exploded pie chart"), QStringLiteral("kreis herausgezogen explodiert exploded anteile")},
+            {QStringLiteral("chart-3d-pie-highlight"), solid, SimpleSidebar::tr("Kreis 3D hervorgehoben"), QStringLiteral("3d pie chart with pulled slice"), QStringLiteral("kreis herausgezogen hervorheben highlight")},
+            {QStringLiteral("chart-3d-donut"), solid, SimpleSidebar::tr("Ring 3D"), QStringLiteral("3d donut chart"), QStringLiteral("ring doughnut anteile")},
+            {QStringLiteral("chart-3d-donut-exploded"), solid, SimpleSidebar::tr("Ring 3D herausgezogen"), QStringLiteral("3d exploded donut chart"), QStringLiteral("ring herausgezogen exploded doughnut")},
+            {QStringLiteral("chart-3d-halfdonut"), solid, SimpleSidebar::tr("Halbring 3D"), QStringLiteral("3d half donut chart"), QStringLiteral("halbring halbkreis abstimmung semicircle vote")},
+            {QStringLiteral("chart-3d-halfpie"), solid, SimpleSidebar::tr("Halbkreis 3D"), QStringLiteral("3d half pie chart"), QStringLiteral("halbkreis semicircle anteile")},
+            {QStringLiteral("chart-3d-area"), solid, SimpleSidebar::tr("Flächen 3D"), QStringLiteral("3d area chart"), QStringLiteral("flaechen baender hintereinander ribbons")},
+            {QStringLiteral("chart-3d-area-stacked"), solid, SimpleSidebar::tr("Flächen 3D gestapelt"), QStringLiteral("3d stacked area chart"), QStringLiteral("flaechen gestapelt stacked")},
+            {QStringLiteral("chart-3d-area-percent"), solid, SimpleSidebar::tr("Flächen 3D 100 %"), QStringLiteral("3d 100 percent stacked area chart"), QStringLiteral("flaechen prozent anteile percent")},
+            {QStringLiteral("chart-3d-area-smooth"), solid, SimpleSidebar::tr("Flächen 3D geglättet"), QStringLiteral("3d smooth area chart"), QStringLiteral("flaechen geglaettet weich curved")},
+            {QStringLiteral("chart-3d-line"), solid, SimpleSidebar::tr("Linien 3D"), QStringLiteral("3d line chart"), QStringLiteral("linien baender ribbons verlauf")},
+            {QStringLiteral("chart-3d-line-smooth"), solid, SimpleSidebar::tr("Linien 3D geglättet"), QStringLiteral("3d smooth line chart"), QStringLiteral("linien geglaettet weich curved ribbons")},
         };
         for (Info& i : out) {
             const QString base = i.id.section(QLatin1Char('-'), 0, 1);
             i.kind = i.id == QLatin1String("chart-halfdonut") ? Kind::Donut
                      : i.id == QLatin1String("chart-halfpie") ? Kind::Pie
                                                               : chart::kindFromId(base.mid(6));
+            if (i.id.startsWith(QLatin1String("chart-3d-"))) {
+                // Körper: Säulen (Quader, Zylinder, Kegel, Pyramiden), Balken, Kreis, Ring, Fläche, Linie
+                const QString body = i.id.section(QLatin1Char('-'), 2, 2);
+                i.kind = body == QLatin1String("bar")                                                  ? Kind::Bar
+                         : body == QLatin1String("pie") || body == QLatin1String("halfpie")          ? Kind::Pie
+                         : body == QLatin1String("donut") || body == QLatin1String("halfdonut")      ? Kind::Donut
+                         : body == QLatin1String("area")                                              ? Kind::Area
+                         : body == QLatin1String("line")                                              ? Kind::Line
+                                                                                                      : Kind::Column;
+                i.keywords += QStringLiteral(" 3d dreidimensional three-dimensional raeumlich");
+            }
             i.keywords += chartWords;
         }
         return out;
@@ -113,12 +156,169 @@ QString dataActionName()
     return QStringLiteral("insertChart");
 }
 
+namespace {
+
+// 3D-Vorlagen: Körper, Spielart und Beispieldaten
+chart::Data apply3D(const QString& id, const Info& info, ChartObject& c)
+{
+    using Shape = ChartObject::BodyShape;
+    const QString body = id.section(QLatin1Char('-'), 2, 2), variant = id.section(QLatin1Char('-'), 3);
+    c.setThreeD(true);
+    auto shapeOf = [](const QString& name) {
+        return name == QLatin1String("cylinder") ? Shape::Cylinder
+               : name == QLatin1String("cone")   ? Shape::Cone
+               : name == QLatin1String("pyramid") ? Shape::Pyramid
+                                                  : Shape::Box;
+    };
+    c.setBodyShape(shapeOf(info.kind == Kind::Bar ? variant : body));
+    const bool stacked = variant == QLatin1String("stacked") || variant == QLatin1String("percent");
+    if (chart::canStack(info.kind)) {
+        c.setStacked(stacked);
+        c.setPercent(variant == QLatin1String("percent"));
+    }
+    chart::Data d;
+    switch (info.kind) {
+    case Kind::Column:
+        if (body == QLatin1String("column")) {
+            d.categories = quarters();
+            if (variant.isEmpty()) {
+                d.series << series(SimpleSidebar::tr("Umsatz"), {12, 16, 14, 19});
+                c.setTitle(SimpleSidebar::tr("Umsatz"));
+                c.setValueLabels(true);
+            } else if (variant == QLatin1String("grouped")) {
+                d.series << series(SimpleSidebar::tr("2024"), {10, 13, 12, 16}) << series(SimpleSidebar::tr("2025"), {12, 16, 14, 19})
+                         << series(SimpleSidebar::tr("2026"), {14, 19, 18, 24});
+            } else {
+                d.series << series(SimpleSidebar::tr("Online"), {6, 8, 9, 11}) << series(SimpleSidebar::tr("Laden"), {5, 6, 5, 7})
+                         << series(SimpleSidebar::tr("Telefon"), {2, 3, 3, 4});
+                if (variant == QLatin1String("percent"))
+                    c.setTitle(SimpleSidebar::tr("Anteile nach Kanal"));
+            }
+        } else if (body == QLatin1String("cylinder")) {
+            if (variant.isEmpty()) {
+                d.categories = places();
+                d.series << series(SimpleSidebar::tr("Kunden"), {48, 36, 29, 22, 17});
+                c.setTitle(SimpleSidebar::tr("Kunden nach Ort"));
+            } else if (variant == QLatin1String("grouped")) {
+                d.categories = {SimpleSidebar::tr("Produkt A"), SimpleSidebar::tr("Produkt B"), SimpleSidebar::tr("Produkt C")};
+                d.series << series(SimpleSidebar::tr("2025"), {32, 24, 15}) << series(SimpleSidebar::tr("2026"), {38, 27, 21});
+                c.setTitle(SimpleSidebar::tr("Verkauf nach Produkt"));
+            } else {
+                d.categories = quarters();
+                d.series << series(SimpleSidebar::tr("Online"), {6, 8, 9, 11}) << series(SimpleSidebar::tr("Laden"), {5, 6, 5, 7});
+            }
+        } else if (body == QLatin1String("cone")) {
+            if (variant.isEmpty()) {
+                d.categories = months();
+                d.series << series(SimpleSidebar::tr("Besucher"), {8, 11, 10, 14, 13, 17});
+                c.setTitle(SimpleSidebar::tr("Besucher"));
+            } else {
+                d.categories = quarters();
+                d.series << series(SimpleSidebar::tr("2025"), {12, 16, 14, 19}) << series(SimpleSidebar::tr("2026"), {14, 19, 18, 24});
+            }
+        } else {
+            if (variant.isEmpty()) {
+                d.categories = {SimpleSidebar::tr("Produkt A"), SimpleSidebar::tr("Produkt B"), SimpleSidebar::tr("Produkt C"),
+                                SimpleSidebar::tr("Produkt D")};
+                d.series << series(SimpleSidebar::tr("Verkauf"), {38, 27, 21, 12});
+                c.setTitle(SimpleSidebar::tr("Verkauf nach Produkt"));
+                c.setValueLabels(true);
+            } else {
+                d.categories = places().mid(0, 4);
+                d.series << series(SimpleSidebar::tr("Online"), {28, 21, 17, 12}) << series(SimpleSidebar::tr("Laden"), {20, 15, 12, 10})
+                         << series(SimpleSidebar::tr("Telefon"), {8, 7, 6, 5});
+            }
+        }
+        break;
+    case Kind::Bar:
+        if (variant == QLatin1String("grouped")) {
+            d.categories = {SimpleSidebar::tr("Produkt A"), SimpleSidebar::tr("Produkt B"), SimpleSidebar::tr("Produkt C")};
+            d.series << series(SimpleSidebar::tr("2025"), {32, 24, 15}) << series(SimpleSidebar::tr("2026"), {38, 27, 21});
+            c.setTitle(SimpleSidebar::tr("Verkauf nach Produkt"));
+        } else if (variant == QLatin1String("stacked")) {
+            d.categories = places().mid(0, 4);
+            d.series << series(SimpleSidebar::tr("Online"), {28, 21, 17, 12}) << series(SimpleSidebar::tr("Laden"), {20, 15, 12, 10});
+            c.setTitle(SimpleSidebar::tr("Kunden nach Ort"));
+        } else if (variant == QLatin1String("percent")) {
+            d.categories = {SimpleSidebar::tr("Frage 1"), SimpleSidebar::tr("Frage 2"), SimpleSidebar::tr("Frage 3")};
+            d.series << series(SimpleSidebar::tr("Ja"), {62, 45, 30}) << series(SimpleSidebar::tr("Eher ja"), {23, 30, 28})
+                     << series(SimpleSidebar::tr("Nein"), {15, 25, 42});
+            c.setTitle(SimpleSidebar::tr("Umfrage"));
+        } else if (variant == QLatin1String("cone")) {
+            d.categories = quarters();
+            d.series << series(SimpleSidebar::tr("Umsatz"), {12, 16, 14, 19});
+            c.setTitle(SimpleSidebar::tr("Umsatz"));
+        } else if (variant == QLatin1String("pyramid")) {
+            d.categories = {SimpleSidebar::tr("Produkt A"), SimpleSidebar::tr("Produkt B"), SimpleSidebar::tr("Produkt C"),
+                            SimpleSidebar::tr("Produkt D")};
+            d.series << series(SimpleSidebar::tr("Verkauf"), {38, 27, 21, 12});
+            c.setTitle(SimpleSidebar::tr("Verkauf nach Produkt"));
+        } else {
+            d.categories = places();
+            d.series << series(SimpleSidebar::tr("Kunden"), {48, 36, 29, 22, 17});
+            c.setTitle(SimpleSidebar::tr("Kunden nach Ort"));
+            c.setValueLabels(variant.isEmpty());
+        }
+        break;
+    case Kind::Pie:
+    case Kind::Donut:
+        if (body == QLatin1String("halfdonut")) {
+            d.categories = {SimpleSidebar::tr("Ja"), SimpleSidebar::tr("Nein"), SimpleSidebar::tr("Leer")};
+            d.series << series(SimpleSidebar::tr("Stimmen"), {58, 34, 8});
+            c.setTitle(SimpleSidebar::tr("Abstimmung"));
+        } else {
+            d = chart::sampleData(info.kind);
+        }
+        c.setTilt(40.0);
+        c.setValueLabels(true);
+        if (body.startsWith(QLatin1String("half"))) {
+            c.setSweep(180.0);
+            c.setStartAngle(270.0);
+            c.setLegend(ChartObject::Legend::Bottom);
+        }
+        if (variant == QLatin1String("exploded")) {
+            c.setExplode(10.0);
+            c.setExplodeSlice(-1);
+        } else if (variant == QLatin1String("highlight")) {
+            c.setExplode(16.0);
+            c.setExplodeSlice(0);
+        }
+        break;
+    case Kind::Area:
+    case Kind::Line:
+        d.categories = months();
+        if (variant == QLatin1String("smooth")) {
+            d.series << series(SimpleSidebar::tr("2025"), {8, 11, 10, 14, 13, 17}) << series(SimpleSidebar::tr("2026"), {10, 13, 15, 16, 19, 23});
+            c.setSmooth(true);
+        } else {
+            d.series << series(SimpleSidebar::tr("Web"), {8, 11, 10, 14, 13, 17}) << series(SimpleSidebar::tr("App"), {4, 6, 8, 9, 12, 15})
+                     << series(SimpleSidebar::tr("Laden"), {6, 5, 7, 6, 8, 7});
+        }
+        c.setMarkers(false);
+        break;
+    case Kind::Progress:
+        break;
+    }
+    return d;
+}
+
+} // namespace
+
 void apply(const QString& id, ChartObject& c)
 {
     const Info* info = find(id);
     if (!info)
         return;
     const QPointF center = c.transform().map(QRectF(QPointF(0, 0), c.size()).center());
+    if (id.startsWith(QLatin1String("chart-3d-"))) {
+        const chart::Data d = apply3D(id, *info, c);
+        if (!d.series.isEmpty())
+            c.setData(d);
+        const QPointF now = c.transform().map(QRectF(QPointF(0, 0), c.size()).center());
+        if (QLineF(now, center).length() > 1e-6)
+            c.applyTransform(QTransform::fromTranslate(center.x() - now.x(), center.y() - now.y()));
+        return;
+    }
     chart::Data d;
     const QString variant = id.section(QLatin1Char('-'), 2);
     switch (info->kind) {
@@ -243,6 +443,9 @@ QImage thumbnail(const QString& id, const Editor& editor, const QSize& px)
     c->setLegend(ChartObject::Legend::None);
     c->setValueLabels(false);
     c->setGrid(false);
+    // 3D-Linien sind Bänder (Flächen): im Bildchen dicker, sonst sind sie kaum zu sehen
+    if (c->drawsThreeD() && info->kind == Kind::Line)
+        c->setLineWidth(c->size().width() * 0.016);
     QImage done = img;
     if (info->kind == Kind::Progress && c->progressStyle() == ChartObject::ProgressStyle::Bar) {
         // Fortschrittsbalken: Spur und Füllung als dicker Balken (gerechnet wäre er im Bildchen nur ein Strich)

@@ -1147,8 +1147,9 @@ void ElementsRegister::fillSection()
             groups[g] << i;
         }
         // Viele Gruppen: je Gruppe eine Reihe mit «Alle anzeigen ›» (wie im Vorbild); eine Gruppe: alle ihre Einträge
-        // (Formen, Striche, Rahmen und Raster; die anderen Abschnitte zeigen weiter alles)
-        const bool grouped = m_section == Section::Shapes || m_section == Section::Strokes || m_section == Section::Frames;
+        // (Formen, Striche, Sticker, Rahmen und Raster; die anderen Abschnitte zeigen weiter alles)
+        const bool grouped = m_section == Section::Shapes || m_section == Section::Strokes || m_section == Section::Stickers
+                             || m_section == Section::Frames;
         const bool compact = grouped && m_group.isEmpty() && order.size() >= 4 && m_catalog->section(m_section).size() > 48;
         if (!m_group.isEmpty() && groups.contains(m_group))
             order = QStringList{m_group};

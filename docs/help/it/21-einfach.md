@@ -320,19 +320,19 @@ Da uno a sedici campi foto: una foto grande, due affiancate o una sopra l’altr
 
 ### Foto e testo {#simple-layouts-phototext}
 
-Una foto con titolo e testo: foto in alto e testo sotto, foto a sinistra e testo a destra, foto a pagina intera con un riquadro del titolo, foto con didascalia, due foto con titolo, tre foto con un testo ciascuna, una foto rotonda con testo, una pagina di rivista con due colonne di testo, una griglia svizzera con colonna laterale, un ritratto con foto rotonda, un Polaroid con testo, una foto da galleria con molto spazio bianco, una striscia di foto, un riquadro del titolo sfalsato sulla foto e testo tra due foto.
+Una foto con titolo e testo: foto in alto e testo sotto, foto a sinistra e testo a destra, foto a pagina intera con un riquadro del titolo, foto con didascalia, due foto con titolo, tre foto con un testo ciascuna, una foto rotonda con testo, una pagina di rivista con due colonne di testo, una griglia svizzera con colonna laterale, un ritratto con foto rotonda, un Polaroid con testo, una foto da galleria con molto spazio bianco, una striscia di foto, un riquadro del titolo sfalsato sulla foto e testo tra due foto. In più una foto larga con due colonne di testo, due foto affiancate con testo sotto, una foto a vivo sul lato destro, tre foto una sotto l'altra, una foto rotonda con testo centrato, due foto con didascalia, una foto a vivo in basso, una foto con citazione, una foto con elenco puntato e due foto in diagonale con testi.
 
 ### Testo {#simple-layouts-text}
 
-Pagine solo con testo: titolo e sottotitolo, titolo e testo, titolo con due o tre colonne, una citazione, un elenco e un programma con orari (tabulazione tra l'orario e il punto del programma). Inoltre pagine asimmetriche con colonna laterale, carattere grande, domande e risposte, tre passaggi numerati, due articoli uno sopra l’altro, due elenchi a confronto e un titolo in basso con molto spazio bianco.
+Pagine solo con testo: titolo e sottotitolo, titolo e testo, titolo con due o tre colonne, una citazione, un elenco e un programma con orari (tabulazione tra l'orario e il punto del programma). Inoltre pagine asimmetriche con colonna laterale, carattere grande, domande e risposte, tre passaggi numerati, due articoli uno sopra l’altro, due elenchi a confronto e un titolo in basso con molto spazio bianco. Novità sono un titolo con quattro colonne, un avviso con data e luogo, l'inizio di un capitolo con grande iniziale, un foglio informativo con riquadro, domande a sinistra e risposte a destra, una poesia in colonna stretta, un indice, tre sezioni con sottotitoli, un piano settimanale e una scheda contatti con quattro campi.
 
 ### Con campitura {#simple-layouts-color}
 
-Layout con una superficie nel colore principale del documento (con un pacchetto CI, il colore del marchio): fascia di colore in alto, foto con fascia di colore in basso, metà foto e metà colore, campo di colore a sinistra, un biglietto d’invito su fondo appena tinto, una foto su un campo di colore, una citazione tra due foto, una foto su un campo di colore sfalsato, una stretta striscia di colore, un riquadro del titolo al centro della foto, una cornice colorata, un angolo colorato, una scacchiera di foto e campi di colore, tre schede colorate, un’etichetta colorata e una fascia di colore sopra la foto. I testi sul campo di colore sono chiari. Il colore si cambia come per ogni oggetto nella [barra contestuale](#simple-context).
+Layout con una superficie nel colore principale del documento (con un pacchetto CI, il colore del marchio): fascia di colore in alto, foto con fascia di colore in basso, metà foto e metà colore, campo di colore a sinistra, un biglietto d’invito su fondo appena tinto, una foto su un campo di colore, una citazione tra due foto, una foto su un campo di colore sfalsato, una stretta striscia di colore, un riquadro del titolo al centro della foto, una cornice colorata, un angolo colorato, una scacchiera di foto e campi di colore, tre schede colorate, un’etichetta colorata e una fascia di colore sopra la foto. In più una scala di superfici colorate sopra la foto, una griglia di foto e colore, una colonna di colore tra due foto, una cornice di barre colorate, tre fasce colorate in alto, una superficie scura con foto, due foto sopra una superficie colorata, due superfici colorate accanto alla foto, una piccola foto su una grande superficie colorata, un riquadro del titolo in alto a sinistra sulla foto, una foto tra due superfici colorate, tre foto sopra una striscia colorata, una citazione su colore, quattro strisce colorate sul bordo e una superficie scura con due colonne di testo. I testi sul campo di colore sono chiari. Il colore si cambia come per ogni oggetto nella [barra contestuale](#simple-context).
 
 ### Layout per occasione {#simple-layouts-occasions}
 
-Altre categorie impostano una pagina per uno scopo preciso: **Volantino**, **Manifesto**, **Invito**, **Biglietto d’auguri**, **Biglietto da visita**, **Lettera**, **Fattura e preventivo**, **Menù**, **Social media** e **Presentazione**. Sono disposizioni di segnaposto, non modelli finiti: riquadri per foto, testi di esempio, linee e campiture nella gabbia tipografica, con una distanza dal bordo. Ogni categoria offre da 13 a 21 disposizioni diverse, ad esempio griglia svizzera, titolo da rivista, pagine divise, cornici colorate, Polaroid e foto rotonde, listini prezzi, programmi con orari, buono, fattura a consuntivo, sollecito di pagamento, bolla di consegna, menù di festa, diapositive del team e del cronoprogramma.
+Altre categorie impostano una pagina per uno scopo preciso: **Volantino**, **Manifesto**, **Invito**, **Biglietto d’auguri**, **Biglietto da visita**, **Lettera**, **Fattura e preventivo**, **Menù**, **Social media** e **Presentazione**. Sono disposizioni di segnaposto, non modelli finiti: riquadri per foto, testi di esempio, linee e campiture nella gabbia tipografica, con una distanza dal bordo. Ogni categoria offre da 18 a 31 disposizioni diverse, ad esempio griglia svizzera, titolo da rivista, pagine divise, cornici colorate, Polaroid e foto rotonde, listini prezzi, programmi con orari, buono, fattura a consuntivo, sollecito di pagamento, bolla di consegna, menù di festa, diapositive del team e del cronoprogramma, biglietti piegati, biglietti con tasca per foto, biglietti da visita con foto o angolo colorato, lettere con campo logo o colonna laterale, diapositive con indicatori, tappe e pacchetti.
 
 - Ogni layout è pensato per determinati formati, ad esempio «Biglietto da visita 85 × 55 mm» o «Diapositiva 16:9 o 4:3»; il tooltip della miniatura li indica. I layout per l'orientamento della pagina (verticale, orizzontale, quadrato) sono in testa a ogni categoria. Su altri formati si adattano comunque.
 - **Lettera** e **Fattura e preventivo** collocano l'indirizzo secondo la norma svizzera (SN 010130) a destra nella finestra della busta C5/C6: a 118 mm dal bordo sinistro e a 50 mm dal bordo superiore. **Fattura con QR-fattura** aggiunge in basso la sezione pagamento con la ricevuta (210 × 105 mm), con beneficiario, valuta e lingua da **Strumenti › Opzioni › Globale › QR-fattura**; gli altri campi finiscono sopra. Su una pagina più piccola di un A4 verticale la sezione pagamento manca.
@@ -439,27 +439,29 @@ Un'icona arriva sulla pagina come curve vettoriali, nel colore del testo del doc
 
 ### Badge e adesivi {#simple-elemente-stickers}
 
-Circa 40 elementi pronti per attirare l'attenzione su manifesti e volantini: sigilli («Nuovo», «Top», «Qualità», «Bio»), esplosioni («Saldi», «Promo», «Wow!»), etichette e cartellini del prezzo, nastri («Bestseller», «Inaugurazione»), nastri d'angolo, timbri («Limitato») e fumetti con testo.
+Circa 90 elementi d'effetto già pronti per manifesti e volantini, ordinati in gruppi: **Sigilli e qualità** («Novità», «Garanzia», «Testato», «Premium», «Bio»), **Nastri e angoli** (nastro a coda di rondine, nastro ad arco, bandierina, segnalibro), **Etichette e cartellini** (cartellino del prezzo, cartellino regalo, cartellino col nome, biglietto), **Avvisi e cartelli**, **Timbri** («Pagato», «Fatto», «Originale», «Campione», «Bozza»), **Prezzi e promozioni** («Saldi», «−30%», «2 per 1», «Black Week», «Spedizione gratuita»), **Fumetti e social** («Ciao!», «Mi piace», «Live», «Iscriviti»), **Occasioni e stagioni** (anniversario 10, 25 e 50 anni, Capodanno, Pasqua, autunno, inverno, Natale, «Nuova apertura») e **Valutazioni e riconoscimenti** (5 stelle, medaglie per il 1°–3° posto, coppa, «Vincitore», «Vincitore del test»).
 
 Un adesivo è un gruppo di forme e testo. Il testo si cambia con un doppio clic, il colore nella barra contestuale. I testi compaiono nella lingua dell'interfaccia.
 
 ### Cornici e griglie {#simple-elemente-frames}
 
-Le **cornici foto** sono cornici vuote per una foto, oltre 120 in nove gruppi:
+Le **cornici foto** sono cornici vuote per una foto, circa 340 in undici gruppi:
 
 | Gruppo | Cornici |
 |---|---|
-| **Forme di base** | cerchio, quadrato, arrotondata, ovale, arco, esagono, stella, cuore, triangolo, rombo, capsula, goccia, nuvola, fumetto, sigillo, stemma, biglietto … |
-| **Pellicola e foto** | Polaroid, foto istantanea orizzontale e in pila, pellicola, negativo, diapositiva, striscia di fototessere, stampa con bordo bianco, angolini portafoto, francobollo |
-| **Dispositivi** | cellulare (anche orizzontale e con tasto), tablet, portatile, schermo, schermo con cornice inferiore, orologio, finestra del browser, televisore: lo schermo è la cornice |
-| **Carta** | carta strappata, striscia di carta, foto con nastro adesivo, angolo arricciato, orecchia, foglietto appuntato con uno spillo, pila di fogli, bordo sfrangiato |
+| **Forme di base** | cerchio, quadrato, arrotondata, ovale, arco, esagono, stella, cuore, triangolo, rombo, capsula, goccia, nuvola, fumetto, sigillo, stemma, biglietto; inoltre squircle, forme morbide, arco e doppio arco con bordo, bandierina, obliquo, onda in alto, ciottolo e fagiolo … |
+| **Pellicola e foto** | Polaroid, foto istantanea orizzontale e in pila, pellicola, negativo, diapositiva, striscia di fototessere, stampa con bordo bianco, angolini portafoto, francobollo, provino a contatto, passepartout, cornice in legno, tessera, foto su una molletta |
+| **Dispositivi** | cellulare (anche orizzontale e con tasto), tablet, portatile, schermo, schermo con cornice inferiore, orologio, finestra del browser, televisore: lo schermo è la cornice, console portatile, fotocamera digitale, tablet con tastiera, schermo su cavalletto |
+| **Carta** | carta strappata, striscia di carta, foto con nastro adesivo, angolo arricciato, orecchia, foglietto appuntato con uno spillo, pila di fogli, bordo sfrangiato, carta con bordo ondulato e a zigzag, foto con puntina, foto in una busta |
 | **Fiori**, **Macchie di colore** | fiori, quadrifoglio, quadrilobo; forme organiche con dietro una macchia di colore nel colore principale o secondario |
-| **Rétro** | cornici decorative ovali e ad archi, Art déco, doppia cornice, cartiglio, arco di finestra, corona di punti, etichetta vintage, raggi, bordo ondulato |
+| **Rétro** | cornici decorative ovali e ad archi, Art déco, doppia cornice, cartiglio, arco di finestra, corona di punti, etichetta vintage, raggi, bordo ondulato, arcobaleno, strisce, scacchiera, televisore, fotocamera e cassetta |
+| **Feste e occasioni** | pallina di Natale, stella a punte, cuore con bordo, doppio cuore, uovo di Pasqua, cartellino regalo, ghirlanda, palloncino, festone di bandierine, albero di Natale, fiocco |
+| **Collage** | più cornici foto in una forma: divisione diagonale, cerchi, nido d'ape, fila di archi, forme miste, triangoli, rivista e scala |
 | **Lettere**, **Numeri** | dalla A alla Z e da 0 a 9 in un carattere in grassetto: la foto riempie il carattere |
 
 Ornamenti, macchie di colore e colori dei dispositivi fanno parte della cornice: selezionarla e cambiare il colore nella barra contestuale. Una cornice vuota mostra «Trascina qui una foto».
 
-**Griglie e collage** dividono la pagina da 2 a 25 aree, con circa 160 disposizioni ordinate per numero di aree: griglie regolari, un'area grande con altre piccole accanto, mosaici e girandole, ad esempio «Griglia: 2 × 2» o «Griglia: 5 riquadri, variante 3». La griglia riempie la pagina entro i margini, con un piccolo spazio tra le aree. Ogni area è una cornice foto. Pagine intere con testo e immagini si trovano in [Modelli](#simple-vorlagen).
+**Griglie e collage** dividono la pagina da 2 a 25 aree, con circa 165 disposizioni ordinate per numero di aree: griglie regolari, un'area grande con altre piccole accanto, mosaici e girandole, ad esempio «Griglia: 2 × 2» o «Griglia: 5 riquadri, variante 3». La griglia riempie la pagina entro i margini, con un piccolo spazio tra le aree. Ogni area è una cornice foto. Pagine intere con testo e immagini si trovano in [Modelli](#simple-vorlagen).
 
 Come mettere una foto nella cornice:
 
@@ -470,20 +472,22 @@ La foto riempie la cornice ed è centrata. Un doppio clic sulla cornice selezion
 
 ### Tabelle {#simple-elemente-tables}
 
-Circa 30 tabelle già impaginate, ordinate per scopo. Ognuna ha un'intestazione colorata, molte inoltre bande, etichette colorate o una riga dei totali. Basta sostituire i testi di esempio con i propri.
+Quasi 60 tabelle già pronte, ordinate per scopo. Ognuna ha un'intestazione colorata, molte hanno inoltre righe alternate, etichette colorate, celle unite su più righe o colonne, un'intestazione su due livelli o una riga dei totali evidenziata. Sostituite semplicemente i testi di esempio con i vostri.
 
 | Gruppo | Tabelle |
 |---|---|
 | **Per iniziare** | tabelle vuote in sei stili: Intestazione e linee, Bande, Semplice, Titolo e intestazione, Arrotondato, Con bordo |
 | **Monitoraggio** | Inventario (con immagini), Elenco contatti, Contatti potenziali, Ordini, Elenco soci |
-| **Calcolo** | Budget, Tabella dei costi, Voci della fattura (con IVA), Piano di risparmio, Nota spese |
+| **Calcolo** | Budget, Tabella dei costi, Voci della fattura (con IVA), Piano di risparmio, Nota spese, Offerta con sconto, Rapporto trimestrale, Budget annuale, Cassa dell'associazione, Inventario con valore, Indicatori con anno precedente, Libro di viaggio, Quote associative, Rilevazione del tempo, Foglio ore, Busta paga, Confronto obiettivo-effettivo |
 | **Attività** | Monitoraggio attività, Lista di controllo, Piano di progetto, Organizzare un evento |
-| **Pianificazione** | Piano settimanale, Programma giornaliero, Orario, Menù settimanale, Turni di lavoro |
-| **Istruzione** | Registro presenze, Elenco voti, Compiti |
-| **Prezzi** | Listino prezzi, Confronta le offerte, Lista delle bevande, Pacchetti |
+| **Pianificazione** | Piano settimanale, Programma giornaliero, Orario, Menù settimanale, Turni di lavoro, Calendario mensile, Piano d'impiego con blocchi, Piano delle scadenze con barre, Programma del convegno, Orario con lezioni doppie |
+| **Istruzione** | Registro presenze, Elenco voti, Compiti, Pagella con media |
+| **Prezzi** | Listino prezzi, Confronta le offerte, Lista delle bevande, Pacchetti, Listino con gruppi, Confronto con spunte |
+| **Con stile** | Classifica, Valori nutrizionali, Costi del progetto per fase, Schede indicatori, Utilizzo (scala di colori), Serata giochi |
 
 - **Modificare il testo:** doppio clic in una cella e digitare, come in qualsiasi [tabella](03-werkzeuge.md#tool-table).
-- **I totali si calcolano da soli:** in Budget, Tabella dei costi, Fattura, Piano di risparmio, Nota spese ed Elenco voti ci sono formule come `=SUMME(B3:B7)` o `=MITTELWERT(B3:D3)`. Se si cambia un numero, il totale è subito corretto. Gli importi compaiono come valuta, ad esempio «CHF 2’000.00». Numeri e valuta seguono le impostazioni internazionali di Windows, non la lingua dell'interfaccia: con la regione Germania lo stesso importo appare come «2.000,00 €». La valuta è l'euro o il dollaro USA dove la regione li usa, altrimenti il franco svizzero.
+- **Celle unite:** Rapporto trimestrale, Foglio ore e Confronto obiettivo-effettivo hanno un'intestazione su due livelli; Budget annuale, Pagella e Costi del progetto raggruppano le righe; Orario, Piano d'impiego e Piano delle scadenze mostrano lezioni doppie, turni e barre come un'unica cella. Unite altre celle come in ogni [tabella](03-werkzeuge.md#tool-table) con **Unisci celle** nel menu **Tabella**.
+- **I totali si calcolano da soli:** Budget, Tabella dei costi, Voci di fattura, Offerta (sconto, IVA 8,1% e totale), Rapporto trimestrale, Inventario, Indicatori, Rilevazione del tempo, Busta paga, Classifica, Piano di risparmio, Nota spese e Pagella contengono formule come `=SUMME(B3:B7)` o `=MITTELWERT(B3:D3)` (i nomi tedeschi di SOMMA e MEDIA). Se modificate un numero, il totale è subito corretto. Gli importi compaiono come valuta, per esempio «CHF 2’000.00». Numeri e valuta seguono le impostazioni regionali di Windows, non la lingua dell'interfaccia: con la regione Germania lo stesso importo appare come «2.000,00 €». La valuta è l'euro o il dollaro statunitense dove la regione li usa, altrimenti il franco svizzero.
 - **Etichette:** stati come «Fatto», «In corso» o «In sospeso» e le categorie si trovano su un'etichetta colorata. Il testo si digita come di consueto; il colore dell'etichetta è il colore di riempimento della cella.
 - **Celle immagine:** nell'Inventario la colonna **Immagine** mostra aree immagine vuote. Trascinarvi sopra una foto, oppure selezionare la tabella e fare clic su una foto nella scheda **Foto**: la foto riempie la successiva area vuota.
 
@@ -499,7 +503,7 @@ Un altro stile cambia solo l'aspetto; titolo, intestazione e riga dei totali res
 
 ### Grafici {#simple-elemente-charts}
 
-Una galleria con modelli in cinque gruppi. Ogni modello è un vero grafico con dati di esempio adatti:
+Una galleria di modelli in sei gruppi. Ogni modello è un vero grafico con dati di esempio adatti:
 
 | Gruppo | Modelli |
 |---|---|
@@ -508,11 +512,13 @@ Una galleria con modelli in cinque gruppi. Ogni modello è un vero grafico con d
 | **Torta e anello** | Torta, Anello, Semianello, Semicerchio |
 | **Aree** | Aree, Aree in pila, Area smussata |
 | **Avanzamento** | Avanzamento, Barra di avanzamento, Tachimetro |
+| **3D** | 31 modelli: Colonne 3D (singole, raggruppate, in pila, 100%), Cilindri (singoli, raggruppati, in pila), Coni e piramidi (singoli, in pila), Barre 3D (singole, raggruppate, in pila, 100%), Barre come cilindri, coni o piramidi, Torta 3D (anche estratta ed evidenziata), Anello 3D (anche estratto), Semianello 3D, Semicerchio 3D, Aree 3D (una dietro l'altra, in pila, 100%, smussate), Linee 3D (anche smussate) |
 
 - Un clic inserisce il grafico al centro della pagina visibile; trascinandolo lo si colloca nel punto in cui lo si rilascia.
 - **Aggiungi dati** (in alto in **Mostra tutto ›**) apre [Dati del grafico](04-objekte.md#dlg-chart): scegliere il tipo e digitare i propri numeri o incollarli da Excel e Calc.
 - I numeri di un grafico inserito si cambiano con **Modifica dati …** nella barra contestuale o con un doppio clic sul grafico.
 - I modelli **100%** mostrano le quote di ogni categoria: ogni colonna arriva fino al 100 %. **Semianello**, **Semicerchio** e **Tachimetro** disegnano il cerchio solo a metà, da sinistra passando dall'alto verso destra.
+- **3D** mostra colonne e barre come solidi davanti a un pavimento e a una parete di fondo, torta e anello inclinati con una parete laterale, aree e linee come nastri uno dietro l'altro. Le etichette restano piatte e ben leggibili. Ogni grafico (tranne l'avanzamento) si può mostrare in 3D anche in seguito con **3D** nella barra contestuale: lì scegliete anche la forma del solido (parallelepipedo, cilindro, cono, piramide), l'inclinazione e, per torta e anello, **Estrai le fette**.
 
 Tutto il resto è spiegato in [Grafici](04-objekte.md#charts) e [Dati del grafico](04-objekte.md#dlg-chart).
 
@@ -800,7 +806,7 @@ La barra contestuale in alto mostra solo l'essenziale per ciò che si è selezio
 | illustrazione (multicolore) | **Cambia colori** al posto di **Riempimento**, vedere [Cambiare i colori](#simple-graphics-colors), inoltre **Contorno**, **Trasparenza** e **Specchia** |
 | linea | **Colore**, **Spessore**, **Tipo di tratteggio**, **Estremità della linea** (anche **Inizio** e **Fine** separatamente, vedere [Linee](#simple-elemente-lines)), **Trasparenza**, **Specchia** |
 | immagine | gli strumenti immagine, vedere [Modificare le immagini](#simple-image); inoltre **Bordo**, **Trasparenza** e **Specchia** |
-| grafico | **Tipo**, **Modifica dati …**, **Colori**, **Legenda**, Mostra valori, In pila, **Trasparenza** |
+| grafico | **Tipo**, **Modifica dati …**, **Colori**, **Legenda**, Mostra valori, In pila, **3D**, **Trasparenza** |
 | tabella | **Stile**, **Colore**, **Linee**, **Trasparenza**, vedere [Tabelle](#simple-elemente-tables) |
 
 Per ogni selezione si aggiungono: **Posizione** (avanti e indietro, allineare alla pagina, vedere [Posizione](#simple-position)), **Copia formato** (vedere [Copia formato](#simple-format-painter)), **Duplica** (`Ctrl+D`), **Elimina** (`Del`), **Blocca** o **Sblocca** e **Altro …**.

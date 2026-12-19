@@ -3760,6 +3760,50 @@
         <translation>内孔大小（百分比）</translation>
     </message>
     <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Körperform</source>
+        <translation>立体形状</translation>
+    </message>
+    <message>
+        <source>Quader</source>
+        <translation>长方体</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>圆锥</translation>
+    </message>
+    <message>
+        <source>Pyramide</source>
+        <translation>棱锥</translation>
+    </message>
+    <message>
+        <source>Tiefe in Prozent</source>
+        <translation>深度百分比</translation>
+    </message>
+    <message>
+        <source>Neigung</source>
+        <translation>倾斜</translation>
+    </message>
+    <message>
+        <source>Stücke herausziehen in Prozent</source>
+        <translation>分离扇区百分比</translation>
+    </message>
+    <message>
+        <source>Herausgezogen</source>
+        <translation>已分离</translation>
+    </message>
+    <message>
+        <source>Alle Stücke</source>
+        <translation>所有扇区</translation>
+    </message>
+    <message>
+        <source>Stück %1</source>
+        <translation>扇区 %1</translation>
+    </message>
+    <message>
         <source>Schriftgrösse in Punkt</source>
         <translation>字号（磅）</translation>
     </message>
@@ -6743,6 +6787,58 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
         <translation>最大值：</translation>
     </message>
     <message>
+        <source>3D-Darstellung</source>
+        <translation>3D 显示</translation>
+    </message>
+    <message>
+        <source>Tiefe:</source>
+        <translation>深度:</translation>
+    </message>
+    <message>
+        <source>50 % = Säulen so tief wie breit</source>
+        <translation>50 % = 柱体的深度与宽度相等</translation>
+    </message>
+    <message>
+        <source>Neigung:</source>
+        <translation>倾斜:</translation>
+    </message>
+    <message>
+        <source>Wie stark man von oben auf das Diagramm sieht</source>
+        <translation>从上方俯视图表的程度</translation>
+    </message>
+    <message>
+        <source>3D:</source>
+        <translation>3D:</translation>
+    </message>
+    <message>
+        <source>Quader</source>
+        <translation>长方体</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>圆柱</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>圆锥</translation>
+    </message>
+    <message>
+        <source>Pyramide</source>
+        <translation>棱锥</translation>
+    </message>
+    <message>
+        <source>Körperform:</source>
+        <translation>立体形状:</translation>
+    </message>
+    <message>
+        <source>Abstand der herausgezogenen Stücke in Prozent des Radius</source>
+        <translation>分离扇区的距离（占半径的百分比）</translation>
+    </message>
+    <message>
+        <source>Herausziehen:</source>
+        <translation>分离:</translation>
+    </message>
+    <message>
         <source>Ring</source>
         <translation>圆环</translation>
     </message>
@@ -6839,6 +6935,14 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
     <message>
         <source>In «%1» stehen keine Zahlen.</source>
         <translation>「%1」中没有数字。</translation>
+    </message>
+    <message>
+        <source>Alle Stücke</source>
+        <translation>所有扇区</translation>
+    </message>
+    <message>
+        <source>Stück %1</source>
+        <translation>扇区 %1</translation>
     </message>
     <message>
         <source>Farbe von «%1»</source>
@@ -23888,6 +23992,54 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>堆积</translation>
     </message>
     <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>3D-Darstellung</source>
+        <translation>3D 显示</translation>
+    </message>
+    <message>
+        <source>Quader</source>
+        <translation>长方体</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>圆柱</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>圆锥</translation>
+    </message>
+    <message>
+        <source>Pyramide</source>
+        <translation>棱锥</translation>
+    </message>
+    <message>
+        <source>Körperform</source>
+        <translation>立体形状</translation>
+    </message>
+    <message>
+        <source>Flach von vorne</source>
+        <translation>正面平视</translation>
+    </message>
+    <message>
+        <source>Leicht von oben</source>
+        <translation>略微俯视</translation>
+    </message>
+    <message>
+        <source>Steil von oben</source>
+        <translation>大角度俯视</translation>
+    </message>
+    <message>
+        <source>Neigung</source>
+        <translation>倾斜</translation>
+    </message>
+    <message>
+        <source>Stücke herausziehen</source>
+        <translation>分离扇区</translation>
+    </message>
+    <message>
         <source>Art des Diagramms: %1</source>
         <translation>图表类型：%1</translation>
     </message>
@@ -29175,6 +29327,942 @@ Klick setzt den Hintergrund der Seite</source>
         <translation>四分之一圆组</translation>
     </message>
     <message>
+        <source>GARANTIE</source>
+        <translation>保证</translation>
+    </message>
+    <message>
+        <source>Rosette «Garantie»</source>
+        <translation>玫瑰徽章「保证」</translation>
+    </message>
+    <message>
+        <source>Siegel und Qualität</source>
+        <translation>印章与品质</translation>
+    </message>
+    <message>
+        <source>GEPRÜFT</source>
+        <translation>已检验</translation>
+    </message>
+    <message>
+        <source>Siegel «Geprüft»</source>
+        <translation>「已检验」印章</translation>
+    </message>
+    <message>
+        <source>PREMIUM</source>
+        <translation>优质</translation>
+    </message>
+    <message>
+        <source>Siegel «Premium»</source>
+        <translation>「优质」印章</translation>
+    </message>
+    <message>
+        <source>REGIONAL</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>AUS DER REGION</source>
+        <translation>本地出品</translation>
+    </message>
+    <message>
+        <source>Siegel «Regional»</source>
+        <translation>「本地」印章</translation>
+    </message>
+    <message>
+        <source>SICHER</source>
+        <translation>安全</translation>
+    </message>
+    <message>
+        <source>Schild «Sicher»</source>
+        <translation>「安全」标牌</translation>
+    </message>
+    <message>
+        <source>NEU EINGETROFFEN</source>
+        <translation>新品到货</translation>
+    </message>
+    <message>
+        <source>Schwalbenband «Neu eingetroffen»</source>
+        <translation>燕尾飘带「新品到货」</translation>
+    </message>
+    <message>
+        <source>Bänder und Ecken</source>
+        <translation>飘带与角标</translation>
+    </message>
+    <message>
+        <source>SONDERANGEBOT</source>
+        <translation>特价</translation>
+    </message>
+    <message>
+        <source>Bogenband «Sonderangebot»</source>
+        <translation>弧形飘带「特价」</translation>
+    </message>
+    <message>
+        <source>FAVORIT</source>
+        <translation>最爱</translation>
+    </message>
+    <message>
+        <source>Medaillon-Band «Favorit»</source>
+        <translation>奖章飘带「最爱」</translation>
+    </message>
+    <message>
+        <source>BEST</source>
+        <translation>最优</translation>
+    </message>
+    <message>
+        <source>PREIS</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Fahne «Bestpreis»</source>
+        <translation>旗帜「最优价格」</translation>
+    </message>
+    <message>
+        <source>−10 %</source>
+        <translation>−10 %</translation>
+    </message>
+    <message>
+        <source>Ecke «Rabatt»</source>
+        <translation>角标「折扣」</translation>
+    </message>
+    <message>
+        <source>Lesezeichen «Tipp»</source>
+        <translation>书签「提示」</translation>
+    </message>
+    <message>
+        <source>JETZT</source>
+        <translation>立即</translation>
+    </message>
+    <message>
+        <source>ENTDECKEN</source>
+        <translation>探索</translation>
+    </message>
+    <message>
+        <source>Pfeilband «Jetzt entdecken»</source>
+        <translation>箭头飘带「立即探索」</translation>
+    </message>
+    <message>
+        <source>FÜR</source>
+        <translation>献给</translation>
+    </message>
+    <message>
+        <source>DICH</source>
+        <translation>你</translation>
+    </message>
+    <message>
+        <source>Anhänger «Für dich»</source>
+        <translation>吊牌「献给你」</translation>
+    </message>
+    <message>
+        <source>Etiketten und Anhänger</source>
+        <translation>标签与吊牌</translation>
+    </message>
+    <message>
+        <source>CHF</source>
+        <translation>CHF</translation>
+    </message>
+    <message>
+        <source>Anhänger «Preis»</source>
+        <translation>吊牌「价格」</translation>
+    </message>
+    <message>
+        <source>NEU IM</source>
+        <translation>新增</translation>
+    </message>
+    <message>
+        <source>SORTIMENT</source>
+        <translation>品类</translation>
+    </message>
+    <message>
+        <source>Etikett «Neu im Sortiment»</source>
+        <translation>标签「新增品类」</translation>
+    </message>
+    <message>
+        <source>HALLO</source>
+        <translation>你好</translation>
+    </message>
+    <message>
+        <source>ICH BIN</source>
+        <translation>我是</translation>
+    </message>
+    <message>
+        <source>Namensschild «Hallo, ich bin»</source>
+        <translation>姓名牌「你好，我是」</translation>
+    </message>
+    <message>
+        <source>EINTRITT</source>
+        <translation>免费</translation>
+    </message>
+    <message>
+        <source>FREI</source>
+        <translation>入场</translation>
+    </message>
+    <message>
+        <source>Ticket «Eintritt frei»</source>
+        <translation>门票「免费入场」</translation>
+    </message>
+    <message>
+        <source>!</source>
+        <translation>!</translation>
+    </message>
+    <message>
+        <source>Plakette «Wichtig»</source>
+        <translation>徽章「重要」</translation>
+    </message>
+    <message>
+        <source>Hinweise und Schilder</source>
+        <translation>提示与标牌</translation>
+    </message>
+    <message>
+        <source>RECHNUNG</source>
+        <translation>发票</translation>
+    </message>
+    <message>
+        <source>BEZAHLT</source>
+        <translation>已付款</translation>
+    </message>
+    <message>
+        <source>Stempel «Bezahlt»</source>
+        <translation>印章「已付款」</translation>
+    </message>
+    <message>
+        <source>Stempel</source>
+        <translation>印章</translation>
+    </message>
+    <message>
+        <source>ERLEDIGT</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>Stempel «Erledigt»</source>
+        <translation>印章「已完成」</translation>
+    </message>
+    <message>
+        <source>ORIGINAL</source>
+        <translation>原件</translation>
+    </message>
+    <message>
+        <source>Stempel «Original»</source>
+        <translation>印章「原件」</translation>
+    </message>
+    <message>
+        <source>MUSTER</source>
+        <translation>样品</translation>
+    </message>
+    <message>
+        <source>Stempel «Muster»</source>
+        <translation>印章「样品」</translation>
+    </message>
+    <message>
+        <source>GENEHMIGT</source>
+        <translation>已批准</translation>
+    </message>
+    <message>
+        <source>Stempel «Genehmigt»</source>
+        <translation>印章「已批准」</translation>
+    </message>
+    <message>
+        <source>ENTWURF</source>
+        <translation>草稿</translation>
+    </message>
+    <message>
+        <source>Stempel «Entwurf»</source>
+        <translation>印章「草稿」</translation>
+    </message>
+    <message>
+        <source>KONTROLLIERT</source>
+        <translation>已审核</translation>
+    </message>
+    <message>
+        <source>DATUM</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>VISUM</source>
+        <translation>签名</translation>
+    </message>
+    <message>
+        <source>Stempel «Kontrolliert»</source>
+        <translation>印章「已审核」</translation>
+    </message>
+    <message>
+        <source>Rabatt −30 %</source>
+        <translation>折扣 −30 %</translation>
+    </message>
+    <message>
+        <source>Preise und Aktionen</source>
+        <translation>价格与促销</translation>
+    </message>
+    <message>
+        <source>2 FÜR 1</source>
+        <translation>买一送一</translation>
+    </message>
+    <message>
+        <source>Kreis «2 für 1»</source>
+        <translation>圆形「买一送一」</translation>
+    </message>
+    <message>
+        <source>BLACK WEEK</source>
+        <translation>黑色星期</translation>
+    </message>
+    <message>
+        <source>BIS −50 %</source>
+        <translation>低至 −50 %</translation>
+    </message>
+    <message>
+        <source>Schild «Black Week»</source>
+        <translation>标牌「黑色星期」</translation>
+    </message>
+    <message>
+        <source>NUR</source>
+        <translation>仅需</translation>
+    </message>
+    <message>
+        <source>Preisburst «Nur 9.90»</source>
+        <translation>价格爆炸贴「仅需 9.90」</translation>
+    </message>
+    <message>
+        <source>29.–</source>
+        <translation>29.–</translation>
+    </message>
+    <message>
+        <source>19.–</source>
+        <translation>19.–</translation>
+    </message>
+    <message>
+        <source>Etikett «Neuer Preis»</source>
+        <translation>标签「新价格」</translation>
+    </message>
+    <message>
+        <source>GRATIS DAZU</source>
+        <translation>赠品</translation>
+    </message>
+    <message>
+        <source>Geschenkbox «Gratis dazu»</source>
+        <translation>礼盒「赠品」</translation>
+    </message>
+    <message>
+        <source>JUBILÄUM</source>
+        <translation>周年</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Jubiläum «10 Jahre»</source>
+        <translation>周年「10 年」</translation>
+    </message>
+    <message>
+        <source>Anlässe und Saison</source>
+        <translation>节日与季节</translation>
+    </message>
+    <message>
+        <source>25</source>
+        <translation>25</translation>
+    </message>
+    <message>
+        <source>Jubiläum «25 Jahre»</source>
+        <translation>周年「25 年」</translation>
+    </message>
+    <message>
+        <source>SEIT</source>
+        <translation>已走过</translation>
+    </message>
+    <message>
+        <source>JAHREN</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Jubiläum «50 Jahre»</source>
+        <translation>周年「50 年」</translation>
+    </message>
+    <message>
+        <source>FROHES</source>
+        <translation>新年</translation>
+    </message>
+    <message>
+        <source>NEUES</source>
+        <translation>快乐</translation>
+    </message>
+    <message>
+        <source>JAHR</source>
+        <translation>!</translation>
+    </message>
+    <message>
+        <source>Siegel «Frohes neues Jahr»</source>
+        <translation>印章「新年快乐」</translation>
+    </message>
+    <message>
+        <source>OSTERN</source>
+        <translation>复活节</translation>
+    </message>
+    <message>
+        <source>Osterei «Ostern»</source>
+        <translation>复活节彩蛋「复活节」</translation>
+    </message>
+    <message>
+        <source>HERBST</source>
+        <translation>秋季</translation>
+    </message>
+    <message>
+        <source>Herbstblatt «Herbst»</source>
+        <translation>秋叶「秋季」</translation>
+    </message>
+    <message>
+        <source>WINTER</source>
+        <translation>冬季</translation>
+    </message>
+    <message>
+        <source>Schneeflocke «Winter»</source>
+        <translation>雪花「冬季」</translation>
+    </message>
+    <message>
+        <source>ERÖFFNET</source>
+        <translation>开业</translation>
+    </message>
+    <message>
+        <source>Schild «Neu eröffnet»</source>
+        <translation>标牌「新店开业」</translation>
+    </message>
+    <message>
+        <source>HERZLICHEN</source>
+        <translation>衷心</translation>
+    </message>
+    <message>
+        <source>GLÜCKWUNSCH</source>
+        <translation>祝贺</translation>
+    </message>
+    <message>
+        <source>Konfetti «Gratulation»</source>
+        <translation>彩纸「祝贺」</translation>
+    </message>
+    <message>
+        <source>ALLES</source>
+        <translation>万千</translation>
+    </message>
+    <message>
+        <source>LIEBE</source>
+        <translation>爱意</translation>
+    </message>
+    <message>
+        <source>Herz «Alles Liebe»</source>
+        <translation>爱心「万千爱意」</translation>
+    </message>
+    <message>
+        <source>Etikett «Live»</source>
+        <translation>标签「直播」</translation>
+    </message>
+    <message>
+        <source>Sprechblasen und Social</source>
+        <translation>对话气泡与社交媒体</translation>
+    </message>
+    <message>
+        <source>NEU IM SHOP</source>
+        <translation>商店新品</translation>
+    </message>
+    <message>
+        <source>Etikett «Neu im Shop»</source>
+        <translation>标签「商店新品」</translation>
+    </message>
+    <message>
+        <source>ABONNIEREN</source>
+        <translation>订阅</translation>
+    </message>
+    <message>
+        <source>Knopf «Abonnieren»</source>
+        <translation>按钮「订阅」</translation>
+    </message>
+    <message>
+        <source>VIDEO</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <source>Knopf «Video»</source>
+        <translation>按钮「视频」</translation>
+    </message>
+    <message>
+        <source>Bewertung «5 Sterne»</source>
+        <translation>评分「5 星」</translation>
+    </message>
+    <message>
+        <source>TOP BEWERTET</source>
+        <translation>高分好评</translation>
+    </message>
+    <message>
+        <source>Bewertung und Auszeichnung</source>
+        <translation>评分与奖项</translation>
+    </message>
+    <message>
+        <source>PLATZ</source>
+        <translation>第</translation>
+    </message>
+    <message>
+        <source>Medaille «Platz 1»</source>
+        <translation>奖牌「第 1 名」</translation>
+    </message>
+    <message>
+        <source>Medaille «Platz 2»</source>
+        <translation>奖牌「第 2 名」</translation>
+    </message>
+    <message>
+        <source>Medaille «Platz 3»</source>
+        <translation>奖牌「第 3 名」</translation>
+    </message>
+    <message>
+        <source>GEWINNER</source>
+        <translation>获奖者</translation>
+    </message>
+    <message>
+        <source>Siegel «Gewinner»</source>
+        <translation>印章「获奖者」</translation>
+    </message>
+    <message>
+        <source>SIEGER</source>
+        <translation>冠军</translation>
+    </message>
+    <message>
+        <source>Pokal «Sieger»</source>
+        <translation>奖杯「冠军」</translation>
+    </message>
+    <message>
+        <source>TEST</source>
+        <translation>测评</translation>
+    </message>
+    <message>
+        <source>SEHR GUT</source>
+        <translation>非常好</translation>
+    </message>
+    <message>
+        <source>Siegel «Testsieger»</source>
+        <translation>印章「测评冠军」</translation>
+    </message>
+    <message>
+        <source>Plakette «Top 10»</source>
+        <translation>徽章「Top 10」</translation>
+    </message>
+    <message>
+        <source>Antenne</source>
+        <translation>天线</translation>
+    </message>
+    <message>
+        <source>Aufhängung</source>
+        <translation>悬挂件</translation>
+    </message>
+    <message>
+        <source>Aufsatz</source>
+        <translation>顶部配件</translation>
+    </message>
+    <message>
+        <source>Auslöser</source>
+        <translation>快门</translation>
+    </message>
+    <message>
+        <source>Ausweiskarte</source>
+        <translation>证件卡</translation>
+    </message>
+    <message>
+        <source>Ballon</source>
+        <translation>气球</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>带子</translation>
+    </message>
+    <message>
+        <source>Beeren</source>
+        <translation>浆果</translation>
+    </message>
+    <message>
+        <source>Bilderrahmen Holz</source>
+        <translation>木相框</translation>
+    </message>
+    <message>
+        <source>Bildschirmrand</source>
+        <translation>屏幕边框</translation>
+    </message>
+    <message>
+        <source>Blätter</source>
+        <translation>叶子</translation>
+    </message>
+    <message>
+        <source>Christbaumkugel</source>
+        <translation>圣诞球</translation>
+    </message>
+    <message>
+        <source>Collage Bogenreihe</source>
+        <translation>拼贴 弧形排列</translation>
+    </message>
+    <message>
+        <source>Collage Dreiecke 4</source>
+        <translation>拼贴 三角形 4</translation>
+    </message>
+    <message>
+        <source>Collage Formenmix 4</source>
+        <translation>拼贴 混合形状 4</translation>
+    </message>
+    <message>
+        <source>Collage Kreise 3</source>
+        <translation>拼贴 圆形 3</translation>
+    </message>
+    <message>
+        <source>Collage Kreise 5</source>
+        <translation>拼贴 圆形 5</translation>
+    </message>
+    <message>
+        <source>Collage Magazin</source>
+        <translation>拼贴 杂志风</translation>
+    </message>
+    <message>
+        <source>Collage Treppe</source>
+        <translation>拼贴 阶梯</translation>
+    </message>
+    <message>
+        <source>Collage Waben 7</source>
+        <translation>拼贴 蜂巢 7</translation>
+    </message>
+    <message>
+        <source>Collage schräg 2</source>
+        <translation>拼贴 斜排 2</translation>
+    </message>
+    <message>
+        <source>Collage schräg 3</source>
+        <translation>拼贴 斜排 3</translation>
+    </message>
+    <message>
+        <source>Collagen</source>
+        <translation>拼贴</translation>
+    </message>
+    <message>
+        <source>Digitalkamera Rückseite</source>
+        <translation>数码相机背面</translation>
+    </message>
+    <message>
+        <source>Display-Rand</source>
+        <translation>显示屏边框</translation>
+    </message>
+    <message>
+        <source>Feder</source>
+        <translation>羽毛</translation>
+    </message>
+    <message>
+        <source>Feste und Anlässe</source>
+        <translation>节日与活动</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <translation>色块</translation>
+    </message>
+    <message>
+        <source>Foto</source>
+        <translation>照片</translation>
+    </message>
+    <message>
+        <source>Foto an Klammer</source>
+        <translation>夹子上的照片</translation>
+    </message>
+    <message>
+        <source>Foto im Umschlag</source>
+        <translation>信封里的照片</translation>
+    </message>
+    <message>
+        <source>Foto mit Pinnadel</source>
+        <translation>图钉固定的照片</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Bohne</source>
+        <translation>相框 豆形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Doppelbogen</source>
+        <translation>相框 双拱形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Doppelherz</source>
+        <translation>相框 双心形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Dreieck weich</source>
+        <translation>相框 柔和三角形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Ecken eingebuchtet</source>
+        <translation>相框 凹角</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Fahne</source>
+        <translation>相框 旗帜</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Herz mit Rand</source>
+        <translation>相框 带边心形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kiesel</source>
+        <translation>相框 鹅卵石</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kranz</source>
+        <translation>相框 花环</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kreis mit Aussenring</source>
+        <translation>相框 带外环的圆形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Luftballon</source>
+        <translation>相框 气球</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Osterei</source>
+        <translation>相框 复活节彩蛋</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Schräg</source>
+        <translation>相框 斜切</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sechseck mit Rand</source>
+        <translation>相框 带边六边形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sprechblase eckig</source>
+        <translation>相框 方形对话气泡</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Squircle</source>
+        <translation>相框 超椭圆</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Stern weich</source>
+        <translation>相框 柔和星形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Torbogen mit Rand</source>
+        <translation>相框 带边拱门</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Weihnachtsbaum</source>
+        <translation>相框 圣诞树</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Welle oben</source>
+        <translation>相框 顶部波浪</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Zackenstern</source>
+        <translation>相框 锯齿星形</translation>
+    </message>
+    <message>
+        <source>Fotorahmen mit Schleife</source>
+        <translation>相框 带蝴蝶结</translation>
+    </message>
+    <message>
+        <source>Glanz</source>
+        <translation>光泽</translation>
+    </message>
+    <message>
+        <source>Griff</source>
+        <translation>把手</translation>
+    </message>
+    <message>
+        <source>Griffband</source>
+        <translation>握带</translation>
+    </message>
+    <message>
+        <source>Handheld-Konsole</source>
+        <translation>掌上游戏机</translation>
+    </message>
+    <message>
+        <source>Herz hinten</source>
+        <translation>后部心形</translation>
+    </message>
+    <message>
+        <source>Holz</source>
+        <translation>木纹</translation>
+    </message>
+    <message>
+        <source>Holz innen</source>
+        <translation>木质内衬</translation>
+    </message>
+    <message>
+        <source>Kappe</source>
+        <translation>盖帽</translation>
+    </message>
+    <message>
+        <source>Karos</source>
+        <translation>格子</translation>
+    </message>
+    <message>
+        <source>Kassette</source>
+        <translation>卡带</translation>
+    </message>
+    <message>
+        <source>Klammer</source>
+        <translation>夹子</translation>
+    </message>
+    <message>
+        <source>Klappe</source>
+        <translation>翻盖</translation>
+    </message>
+    <message>
+        <source>Knoten</source>
+        <translation>结</translation>
+    </message>
+    <message>
+        <source>Kontaktabzug</source>
+        <translation>接触印样</translation>
+    </message>
+    <message>
+        <source>Kopfband</source>
+        <translation>头带</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>球</translation>
+    </message>
+    <message>
+        <source>Leinwand auf Stativ</source>
+        <translation>三脚架上的画布</translation>
+    </message>
+    <message>
+        <source>Leiste</source>
+        <translation>板条</translation>
+    </message>
+    <message>
+        <source>Objektiv</source>
+        <translation>镜头</translation>
+    </message>
+    <message>
+        <source>Papier Wellenrand</source>
+        <translation>波浪边纸张</translation>
+    </message>
+    <message>
+        <source>Papier Zackenrand</source>
+        <translation>锯齿边纸张</translation>
+    </message>
+    <message>
+        <source>Passepartout</source>
+        <translation>衬纸</translation>
+    </message>
+    <message>
+        <source>Pinnadel</source>
+        <translation>图钉</translation>
+    </message>
+    <message>
+        <source>Rahmen aussen</source>
+        <translation>外框</translation>
+    </message>
+    <message>
+        <source>Retro-Fernseher</source>
+        <translation>复古电视机</translation>
+    </message>
+    <message>
+        <source>Retro-Kamera</source>
+        <translation>复古相机</translation>
+    </message>
+    <message>
+        <source>Retro-Kassette</source>
+        <translation>复古卡带</translation>
+    </message>
+    <message>
+        <source>Retro-Regenbogen</source>
+        <translation>复古彩虹</translation>
+    </message>
+    <message>
+        <source>Retro-Schachbrett</source>
+        <translation>复古棋盘格</translation>
+    </message>
+    <message>
+        <source>Retro-Streifen</source>
+        <translation>复古条纹</translation>
+    </message>
+    <message>
+        <source>Riemen</source>
+        <translation>背带</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>圆环</translation>
+    </message>
+    <message>
+        <source>Scharnier</source>
+        <translation>铰链</translation>
+    </message>
+    <message>
+        <source>Schleife</source>
+        <translation>蝴蝶结</translation>
+    </message>
+    <message>
+        <source>Schnur</source>
+        <translation>绳子</translation>
+    </message>
+    <message>
+        <source>Schraube</source>
+        <translation>螺丝</translation>
+    </message>
+    <message>
+        <source>Schrägschnitt</source>
+        <translation>斜切</translation>
+    </message>
+    <message>
+        <source>Spalt</source>
+        <translation>缝隙</translation>
+    </message>
+    <message>
+        <source>Spule</source>
+        <translation>卷轴</translation>
+    </message>
+    <message>
+        <source>Stativ</source>
+        <translation>三脚架</translation>
+    </message>
+    <message>
+        <source>Steuerkreuz</source>
+        <translation>方向键</translation>
+    </message>
+    <message>
+        <source>Stick</source>
+        <translation>摇杆</translation>
+    </message>
+    <message>
+        <source>Sucher</source>
+        <translation>取景器</translation>
+    </message>
+    <message>
+        <source>Tablet mit Tastatur</source>
+        <translation>带键盘的平板</translation>
+    </message>
+    <message>
+        <source>Tasche</source>
+        <translation>口袋</translation>
+    </message>
+    <message>
+        <source>Tastatur</source>
+        <translation>键盘</translation>
+    </message>
+    <message>
+        <source>Tasten</source>
+        <translation>按键</translation>
+    </message>
+    <message>
+        <source>Umschlag</source>
+        <translation>信封</translation>
+    </message>
+    <message>
+        <source>Wimpelkette</source>
+        <translation>三角旗串</translation>
+    </message>
+    <message>
+        <source>Wählrad</source>
+        <translation>拨轮</translation>
+    </message>
+    <message>
+        <source>Zeile</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>Zierleiste</source>
+        <translation>装饰条</translation>
+    </message>
+    <message>
         <source>Drei runde Fotos</source>
         <translation>三张圆形照片</translation>
     </message>
@@ -29501,6 +30589,928 @@ Telefon 000 000 00 00</source>
     <message>
         <source>Persönlich, schnell und aus der Region</source>
         <translation>亲切、快捷、扎根本地</translation>
+    </message>
+    <message>
+        <source>Ganzseitiges Foto mit Wunschband unten</source>
+        <translation>整页照片，底部带祝福丝带</translation>
+    </message>
+    <message>
+        <source>Quer: Faltkarte, Vorderseite und Innenseite</source>
+        <translation>横向：折卡，封面与内页</translation>
+    </message>
+    <message>
+        <source>Frohe Ostern</source>
+        <translation>复活节快乐</translation>
+    </message>
+    <message>
+        <source>Zum Fest</source>
+        <translation>节日快乐</translation>
+    </message>
+    <message>
+        <source>Wir wünschen dir
+frohe Ostertage
+und erholsame Stunden.
+
+Vorname</source>
+        <translation>祝你
+复活节快乐
+假期愉快、好好休息。
+
+名字</translation>
+    </message>
+    <message>
+        <source>Drei Polaroids im Fächer</source>
+        <translation>扇形排列的三张拍立得</translation>
+    </message>
+    <message>
+        <source>Schöne Ferien</source>
+        <translation>假期愉快</translation>
+    </message>
+    <message>
+        <source>Grüsse von unterwegs</source>
+        <translation>旅途问候</translation>
+    </message>
+    <message>
+        <source>Bis bald, Vorname</source>
+        <translation>回头见，名字</translation>
+    </message>
+    <message>
+        <source>Foto mit Sprechzeile auf zartem Grund</source>
+        <translation>柔和底色上的照片与文字行</translation>
+    </message>
+    <message>
+        <source>Schön, dass es dich gibt!</source>
+        <translation>有你真好！</translation>
+    </message>
+    <message>
+        <source>Grosse Wunschzeile mit Farbstreifen</source>
+        <translation>带色条的大号祝福语</translation>
+    </message>
+    <message>
+        <source>Viel Glück</source>
+        <translation>祝你好运</translation>
+    </message>
+    <message>
+        <source>für den neuen Lebensabschnitt</source>
+        <translation>开启人生新阶段</translation>
+    </message>
+    <message>
+        <source>Wir drücken dir die Daumen
+und freuen uns mit dir.
+
+Vorname</source>
+        <translation>为你加油
+与你同喜。
+
+名字</translation>
+    </message>
+    <message>
+        <source>Weihnachten dunkel mit rundem Foto unten</source>
+        <translation>深色圣诞，底部圆形照片</translation>
+    </message>
+    <message>
+        <source>Weihnachten</source>
+        <translation>圣诞节</translation>
+    </message>
+    <message>
+        <source>und ein glückliches neues Jahr</source>
+        <translation>祝新年快乐</translation>
+    </message>
+    <message>
+        <source>Danke mit drei Fotos in einer Reihe</source>
+        <translation>感谢，三张照片排成一行</translation>
+    </message>
+    <message>
+        <source>für die schöne Zeit</source>
+        <translation>感谢美好时光</translation>
+    </message>
+    <message>
+        <source>Herzlich, Vorname</source>
+        <translation>诚挚问候，名字</translation>
+    </message>
+    <message>
+        <source>Zahl über Foto</source>
+        <translation>照片上的数字</translation>
+    </message>
+    <message>
+        <source>40</source>
+        <translation>40</translation>
+    </message>
+    <message>
+        <source>Herzlichen Glückwunsch zum Geburtstag</source>
+        <translation>生日快乐</translation>
+    </message>
+    <message>
+        <source>Wir heiraten mit zwei runden Fotos</source>
+        <translation>我们结婚了，两张圆形照片</translation>
+    </message>
+    <message>
+        <source>Anna und Marco</source>
+        <translation>Anna 和 Marco</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+Kirche und Festsaal</source>
+        <translation>6 月 12 日，星期六
+教堂与宴会厅</translation>
+    </message>
+    <message>
+        <source>Quer: Neujahr dunkel mit zwei Fotos</source>
+        <translation>横向：深色新年，两张照片</translation>
+    </message>
+    <message>
+        <source>Prosit Neujahr</source>
+        <translation>新年快乐</translation>
+    </message>
+    <message>
+        <source>auf ein gutes 2027</source>
+        <translation>祝 2027 一切顺利</translation>
+    </message>
+    <message>
+        <source>Wir wünschen dir Glück,
+Gesundheit und viel Freude.
+
+Vorname</source>
+        <translation>祝你好运、
+健康、快乐。
+
+名字</translation>
+    </message>
+    <message>
+        <source>Zur Geburt mit Polaroid und Daten</source>
+        <translation>出生喜讯，拍立得与信息</translation>
+    </message>
+    <message>
+        <source>Lena Sophie</source>
+        <translation>Lena Sophie</translation>
+    </message>
+    <message>
+        <source>geboren am 12. Mai 2027
+3250 g · 50 cm</source>
+        <translation>2027 年 5 月 12 日出生
+3250 g · 50 cm</translation>
+    </message>
+    <message>
+        <source>Quer: Feriengruss mit Textkasten</source>
+        <translation>横向：假期问候，带文字框</translation>
+    </message>
+    <message>
+        <source>Liebe Grüsse</source>
+        <translation>诚挚问候</translation>
+    </message>
+    <message>
+        <source>aus den Ferien
+Hier ist es traumhaft!
+Vorname</source>
+        <translation>来自假期
+这里美极了！
+名字</translation>
+    </message>
+    <message>
+        <source>Foto rechts randlos, Wunsch links</source>
+        <translation>右侧满版照片，左侧祝福</translation>
+    </message>
+    <message>
+        <source>liebe Mama</source>
+        <translation>亲爱的妈妈</translation>
+    </message>
+    <message>
+        <source>Für alles, was du
+für uns tust.
+
+Vorname</source>
+        <translation>感谢你为我们
+所做的一切。
+
+名字</translation>
+    </message>
+    <message>
+        <source>Gedenken mit rundem Foto und Spruch</source>
+        <translation>圆形照片与寄语的缅怀卡</translation>
+    </message>
+    <message>
+        <source>Was bleibt, ist die Erinnerung.</source>
+        <translation>留下的是回忆。</translation>
+    </message>
+    <message>
+        <source>In stillem Gedenken
+Vorname</source>
+        <translation>静静缅怀
+名字</translation>
+    </message>
+    <message>
+        <source>Bravo mit grossem rundem Foto</source>
+        <translation>大圆形照片的祝贺</translation>
+    </message>
+    <message>
+        <source>Bravo!</source>
+        <translation>太棒了！</translation>
+    </message>
+    <message>
+        <source>Bestanden</source>
+        <translation>通过</translation>
+    </message>
+    <message>
+        <source>Wir sind stolz auf dich</source>
+        <translation>我们为你骄傲</translation>
+    </message>
+    <message>
+        <source>Drei Kennzahlen nebeneinander</source>
+        <translation>并排三项关键数据</translation>
+    </message>
+    <message>
+        <source>Das Jahr in Zahlen</source>
+        <translation>数字里的一年</translation>
+    </message>
+    <message>
+        <source>+18 %</source>
+        <translation>+18 %</translation>
+    </message>
+    <message>
+        <source>gegenüber Vorjahr</source>
+        <translation>较上年</translation>
+    </message>
+    <message>
+        <source>126</source>
+        <translation>126</translation>
+    </message>
+    <message>
+        <source>Neue Kunden</source>
+        <translation>新客户</translation>
+    </message>
+    <message>
+        <source>in zwölf Monaten</source>
+        <translation>十二个月内</translation>
+    </message>
+    <message>
+        <source>4,8</source>
+        <translation>4,8</translation>
+    </message>
+    <message>
+        <source>von 5 Sternen</source>
+        <translation>满分 5 星</translation>
+    </message>
+    <message>
+        <source>Kennzahl neben grossem Foto</source>
+        <translation>大照片旁的关键数据</translation>
+    </message>
+    <message>
+        <source>3 von 4</source>
+        <translation>4 位中有 3 位</translation>
+    </message>
+    <message>
+        <source>Kunden empfehlen uns weiter</source>
+        <translation>客户会向他人推荐我们</translation>
+    </message>
+    <message>
+        <source>Quelle: Kundenumfrage 2026</source>
+        <translation>来源：2026 年客户调查</translation>
+    </message>
+    <message>
+        <source>Kapitelfolie mit grosser Ziffer</source>
+        <translation>带大号数字的章节页</translation>
+    </message>
+    <message>
+        <source>02</source>
+        <translation>02</translation>
+    </message>
+    <message>
+        <source>Unsere Lösung</source>
+        <translation>我们的方案</translation>
+    </message>
+    <message>
+        <source>Vom Konzept zur Umsetzung</source>
+        <translation>从构想到落地</translation>
+    </message>
+    <message>
+        <source>Vergleich mit zwei Fotos</source>
+        <translation>两张照片对比</translation>
+    </message>
+    <message>
+        <source>Bild links, Aufzählung rechts</source>
+        <translation>左侧图片，右侧列表</translation>
+    </message>
+    <message>
+        <source>Das spricht dafür</source>
+        <translation>优势所在</translation>
+    </message>
+    <message>
+        <source>Klare Abläufe
+Weniger Aufwand
+Zufriedene Kundschaft
+Planbare Kosten</source>
+        <translation>流程清晰
+更省力
+客户满意
+成本可控</translation>
+    </message>
+    <message>
+        <source>Dafür und dagegen</source>
+        <translation>利与弊</translation>
+    </message>
+    <message>
+        <source>Für und wider</source>
+        <translation>赞成与反对</translation>
+    </message>
+    <message>
+        <source>Dafür</source>
+        <translation>赞成</translation>
+    </message>
+    <message>
+        <source>Dagegen</source>
+        <translation>反对</translation>
+    </message>
+    <message>
+        <source>Schnellere Abläufe
+Tiefere Kosten
+Bessere Übersicht</source>
+        <translation>流程更快
+成本更低
+一目了然</translation>
+    </message>
+    <message>
+        <source>Einführung braucht Zeit
+Schulung nötig
+Einmalige Investition</source>
+        <translation>引入需要时间
+需要培训
+一次性投入</translation>
+    </message>
+    <message>
+        <source>Meilensteine auf einer Linie</source>
+        <translation>一条线上的里程碑</translation>
+    </message>
+    <message>
+        <source>Meilensteine</source>
+        <translation>里程碑</translation>
+    </message>
+    <message>
+        <source>Pilot</source>
+        <translation>试点</translation>
+    </message>
+    <message>
+        <source>Betrieb</source>
+        <translation>运营</translation>
+    </message>
+    <message>
+        <source>Zitat mit rundem Foto</source>
+        <translation>圆形照片引语</translation>
+    </message>
+    <message>
+        <source>Wir haben in drei Monaten erreicht, was wir uns für ein Jahr vorgenommen hatten.</source>
+        <translation>我们用三个月完成了原定一年的目标。</translation>
+    </message>
+    <message>
+        <source>Vorname Name, Funktion</source>
+        <translation>姓名，职务</translation>
+    </message>
+    <message>
+        <source>Programm mit Farbspalte</source>
+        <translation>带色栏的日程</translation>
+    </message>
+    <message>
+        <source>Tagung am 12. Juni</source>
+        <translation>6 月 12 日会议</translation>
+    </message>
+    <message>
+        <source>09:00	Begrüssung
+09:30	Vortrag
+10:30	Pause
+11:00	Workshop
+12:30	Mittagessen
+14:00	Abschluss</source>
+        <translation>09:00	欢迎致辞
+09:30	专题报告
+10:30	休息
+11:00	工作坊
+12:30	午餐
+14:00	闭幕</translation>
+    </message>
+    <message>
+        <source>Kernaussage gross</source>
+        <translation>大号核心主张</translation>
+    </message>
+    <message>
+        <source>Einfach besser arbeiten</source>
+        <translation>让工作更轻松</translation>
+    </message>
+    <message>
+        <source>Das ist unser Versprechen</source>
+        <translation>这是我们的承诺</translation>
+    </message>
+    <message>
+        <source>Vier Felder</source>
+        <translation>四个板块</translation>
+    </message>
+    <message>
+        <source>Vier Stärken</source>
+        <translation>四大优势</translation>
+    </message>
+    <message>
+        <source>Erfahrung</source>
+        <translation>经验</translation>
+    </message>
+    <message>
+        <source>Über zwanzig Jahre im Markt</source>
+        <translation>深耕市场二十余年</translation>
+    </message>
+    <message>
+        <source>Nähe</source>
+        <translation>贴近</translation>
+    </message>
+    <message>
+        <source>Persönliche Ansprechpartner</source>
+        <translation>专属联系人</translation>
+    </message>
+    <message>
+        <source>Qualität</source>
+        <translation>品质</translation>
+    </message>
+    <message>
+        <source>Geprüfte Abläufe</source>
+        <translation>经过验证的流程</translation>
+    </message>
+    <message>
+        <source>Tempo</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <source>Antwort innert 24 Stunden</source>
+        <translation>24 小时内答复</translation>
+    </message>
+    <message>
+        <source>Breites Foto mit Titelzeile</source>
+        <translation>带标题行的宽幅照片</translation>
+    </message>
+    <message>
+        <source>Unser Standort</source>
+        <translation>我们的地址</translation>
+    </message>
+    <message>
+        <source>Das neue Gebäude, Frühling 2027</source>
+        <translation>新大楼，2027 年春</translation>
+    </message>
+    <message>
+        <source>Drei Schritte mit Ziffern</source>
+        <translation>带数字的三个步骤</translation>
+    </message>
+    <message>
+        <source>So geht es</source>
+        <translation>流程如下</translation>
+    </message>
+    <message>
+        <source>Anfrage senden und Beratung vereinbaren</source>
+        <translation>提交咨询并预约沟通</translation>
+    </message>
+    <message>
+        <source>Angebot prüfen und Termin festlegen</source>
+        <translation>审核报价并确定时间</translation>
+    </message>
+    <message>
+        <source>Umsetzung starten und begleiten</source>
+        <translation>启动并全程跟进实施</translation>
+    </message>
+    <message>
+        <source>Drei Pakete im Vergleich</source>
+        <translation>三种套餐对比</translation>
+    </message>
+    <message>
+        <source>Unsere Pakete</source>
+        <translation>我们的套餐</translation>
+    </message>
+    <message>
+        <source>Grundfunktionen
+E-Mail-Support</source>
+        <translation>基础功能
+电子邮件支持</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>标准版</translation>
+    </message>
+    <message>
+        <source>Alle Funktionen
+Telefon-Support
+Schulung</source>
+        <translation>全部功能
+电话支持
+培训</translation>
+    </message>
+    <message>
+        <source>Premium</source>
+        <translation>高级版</translation>
+    </message>
+    <message>
+        <source>Persönliche Betreuung
+Individuelle Anpassung</source>
+        <translation>专人服务
+个性化定制</translation>
+    </message>
+    <message>
+        <source>Abschluss mit Kontaktfeld</source>
+        <translation>带联系方式的结尾页</translation>
+    </message>
+    <message>
+        <source>für Ihre Aufmerksamkeit</source>
+        <translation>感谢您的关注</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+name@beispiel.ch
++41 00 000 00 00
+www.beispiel.ch</source>
+        <translation>姓名
+name@beispiel.ch
++41 00 000 00 00
+www.beispiel.ch</translation>
+    </message>
+    <message>
+        <source>Brief mit Logo-Feld rechts</source>
+        <translation>右侧带标志区的信函</translation>
+    </message>
+    <message>
+        <source>Telefon 000 000 00 00 · name@beispiel.ch · www.beispiel.ch</source>
+        <translation>电话 000 000 00 00 · name@beispiel.ch · www.beispiel.ch</translation>
+    </message>
+    <message>
+        <source>Einladungsbrief mit Programm</source>
+        <translation>带日程的邀请函</translation>
+    </message>
+    <message>
+        <source>18:00	Apéro
+19:00	Nachtessen
+21:00	Musik</source>
+        <translation>18:00	开胃酒会
+19:00	晚餐
+21:00	音乐</translation>
+    </message>
+    <message>
+        <source>Bestätigung schlicht</source>
+        <translation>简洁确认函</translation>
+    </message>
+    <message>
+        <source>Beilage: Kopie des Vertrags</source>
+        <translation>附件：合同副本</translation>
+    </message>
+    <message>
+        <source>Brief mit Farbleiste links</source>
+        <translation>左侧带色条的信函</translation>
+    </message>
+    <message>
+        <source>Bank: Name der Bank · IBAN CH00 0000 0000 0000 0000 0</source>
+        <translation>银行：银行名称 · IBAN CH00 0000 0000 0000 0000 0</translation>
+    </message>
+    <message>
+        <source>Brief mit Randspalte</source>
+        <translation>带边栏的信函</translation>
+    </message>
+    <message>
+        <source>Ihre Ansprechperson
+Vorname Name
+Telefon 000 000 00 00
+name@beispiel.ch</source>
+        <translation>您的联系人
+姓名
+电话 000 000 00 00
+name@beispiel.ch</translation>
+    </message>
+    <message>
+        <source>Foto rechts randlos</source>
+        <translation>右侧满版照片</translation>
+    </message>
+    <message>
+        <source>Name zwischen zwei Linien</source>
+        <translation>两条线之间的姓名</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00 · name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>+41 00 000 00 00 · name@beispiel.ch
+www.beispiel.ch</translation>
+    </message>
+    <message>
+        <source>Ganz farbig, Name unten links</source>
+        <translation>整体彩色，姓名在左下</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00
+name@beispiel.ch</source>
+        <translation>+41 00 000 00 00
+name@beispiel.ch</translation>
+    </message>
+    <message>
+        <source>Farbecke unten rechts</source>
+        <translation>右下角色块</translation>
+    </message>
+    <message>
+        <source>Firmenname
+Ort</source>
+        <translation>公司名称
+地点</translation>
+    </message>
+    <message>
+        <source>Logo-Feld oben links</source>
+        <translation>左上角标志区</translation>
+    </message>
+    <message>
+        <source>Firmenname
+Strasse und Nr. · PLZ Ort</source>
+        <translation>公司名称
+街道及门牌号 · 邮编 地点</translation>
+    </message>
+    <message>
+        <source>Schmaler Farbstreifen oben</source>
+        <translation>顶部窄色条</translation>
+    </message>
+    <message>
+        <source>Hoch: rundes Foto auf der Farbkante</source>
+        <translation>竖版：色边上的圆形照片</translation>
+    </message>
+    <message>
+        <source>Hoch minimal, Name unten</source>
+        <translation>竖版极简，姓名在下</translation>
+    </message>
+    <message>
+        <source>Hoch farbig mit Foto</source>
+        <translation>竖版彩色带照片</translation>
+    </message>
+    <message>
+        <source>Zwei Spalten: Name links, Kontakt rechts</source>
+        <translation>两栏：左侧姓名，右侧联系方式</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr.
+PLZ Ort
+
++41 00 000 00 00
+name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>街道及门牌号
+邮编 地点
+
++41 00 000 00 00
+name@beispiel.ch
+www.beispiel.ch</translation>
+    </message>
+    <message>
+        <source>Breites Foto, Text in zwei Spalten</source>
+        <translation>宽幅照片，文字分两栏</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos nebeneinander, Text darunter</source>
+        <translation>两张照片并排，文字在下</translation>
+    </message>
+    <message>
+        <source>Foto randlos rechts, Text links</source>
+        <translation>右侧满版照片，左侧文字</translation>
+    </message>
+    <message>
+        <source>Drei Fotos untereinander, Text links</source>
+        <translation>三张照片上下排列，左侧文字</translation>
+    </message>
+    <message>
+        <source>Rundes Foto mittig, Text zentriert</source>
+        <translation>居中圆形照片，文字居中</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos mit Bildunterschrift</source>
+        <translation>两张照片带图注</translation>
+    </message>
+    <message>
+        <source>Grosser Titel oben, Foto randlos unten</source>
+        <translation>上方大标题，下方满版照片</translation>
+    </message>
+    <message>
+        <source>Foto links mit Zitat rechts</source>
+        <translation>左侧照片，右侧引语</translation>
+    </message>
+    <message>
+        <source>Foto mit Aufzählung</source>
+        <translation>照片与列表</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos diagonal mit Texten</source>
+        <translation>两张斜向照片配文字</translation>
+    </message>
+    <message>
+        <source>Titel und vier Spalten</source>
+        <translation>标题与四栏</translation>
+    </message>
+    <message>
+        <source>Aushang mit Datum und Ort</source>
+        <translation>带日期和地点的告示</translation>
+    </message>
+    <message>
+        <source>Nachbarschaftsfest</source>
+        <translation>邻里聚会</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni, ab 16 Uhr</source>
+        <translation>6 月 12 日，星期六，16 点起</translation>
+    </message>
+    <message>
+        <source>Hof an der Dorfstrasse 4
+Salate und Dessert bitte mitbringen
+Grill und Getränke sind da</source>
+        <translation>Dorfstrasse 4 的庭院
+请自带沙拉和甜点
+烧烤与饮品由我们提供</translation>
+    </message>
+    <message>
+        <source>Anmeldung bis 5. Juni bei Vorname Name</source>
+        <translation>6 月 5 日前向 姓名 报名</translation>
+    </message>
+    <message>
+        <source>Kapitelanfang mit grosser Initiale</source>
+        <translation>带大号首字下沉的章节开头</translation>
+    </message>
+    <message>
+        <source>Erstes Kapitel</source>
+        <translation>第一章</translation>
+    </message>
+    <message>
+        <source>D</source>
+        <translation>D</translation>
+    </message>
+    <message>
+        <source>Hinweisblatt mit Kasten</source>
+        <translation>带文本框的提示页</translation>
+    </message>
+    <message>
+        <source>Bitte beachten</source>
+        <translation>请注意</translation>
+    </message>
+    <message>
+        <source>Frist: 30. Juni
+Unterlagen vollständig einreichen
+Rückfragen an das Sekretariat</source>
+        <translation>截止日期：6 月 30 日
+请提交完整材料
+如有疑问请联系秘书处</translation>
+    </message>
+    <message>
+        <source>Fragen links, Antworten rechts</source>
+        <translation>左侧问题，右侧答案</translation>
+    </message>
+    <message>
+        <source>Was kostet es?</source>
+        <translation>费用多少？</translation>
+    </message>
+    <message>
+        <source>Wann beginnt es?</source>
+        <translation>何时开始？</translation>
+    </message>
+    <message>
+        <source>Gedicht in schmaler Spalte</source>
+        <translation>窄栏中的诗</translation>
+    </message>
+    <message>
+        <source>Der Abend kommt ganz leise
+und legt sich auf das Land.
+Ein Licht auf stiller Reise
+sinkt in den Wiesenrand.</source>
+        <translation>夜晚悄然而至，
+轻轻落在田野。
+一束光静静远行，
+沉入草地边缘。</translation>
+    </message>
+    <message>
+        <source>Aus dem Heft «Stille Stunden»</source>
+        <translation>摘自杂志《静谧时光》</translation>
+    </message>
+    <message>
+        <source>Inhaltsverzeichnis</source>
+        <translation>目录</translation>
+    </message>
+    <message>
+        <source>Inhalt</source>
+        <translation>目录</translation>
+    </message>
+    <message>
+        <source>Einleitung	3
+Grundlagen	7
+Anwendung	15
+Beispiele	24
+Anhang	38</source>
+        <translation>引言	3
+基础	7
+应用	15
+示例	24
+附录	38</translation>
+    </message>
+    <message>
+        <source>Drei Abschnitte mit Zwischentiteln</source>
+        <translation>带小标题的三个部分</translation>
+    </message>
+    <message>
+        <source>Vorgehen</source>
+        <translation>做法</translation>
+    </message>
+    <message>
+        <source>Ergebnis</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Kalenderwoche 24</source>
+        <translation>第 24 周</translation>
+    </message>
+    <message>
+        <source>Montag	Teamsitzung
+Dienstag	Kundentermine
+Mittwoch	Homeoffice
+Donnerstag	Workshop
+Freitag	Abschluss und Ausblick</source>
+        <translation>周一	团队会议
+周二	客户拜访
+周三	居家办公
+周四	工作坊
+周五	总结与展望</translation>
+    </message>
+    <message>
+        <source>Kontaktblatt mit vier Feldern</source>
+        <translation>带四个板块的联系页</translation>
+    </message>
+    <message>
+        <source>So erreichen Sie uns</source>
+        <translation>联系我们</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00
++41 00 000 00 01</source>
+        <translation>+41 00 000 00 00
++41 00 000 00 01</translation>
+    </message>
+    <message>
+        <source>Montag bis Freitag
+08:00 bis 17:00 Uhr</source>
+        <translation>周一至周五
+08:00 至 17:00</translation>
+    </message>
+    <message>
+        <source>name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>name@beispiel.ch
+www.beispiel.ch</translation>
+    </message>
+    <message>
+        <source>Treppe aus Farbflächen über dem Foto</source>
+        <translation>照片上方的色块阶梯</translation>
+    </message>
+    <message>
+        <source>Raster aus Fotos und Farbe, drei mal zwei</source>
+        <translation>照片与色块网格，三乘二</translation>
+    </message>
+    <message>
+        <source>Farbsäule zwischen zwei Fotos</source>
+        <translation>两张照片之间的色柱</translation>
+    </message>
+    <message>
+        <source>Rahmen aus Farbleisten mit Titel</source>
+        <translation>带标题的色条边框</translation>
+    </message>
+    <message>
+        <source>Drei Farbbänder oben</source>
+        <translation>顶部三条色带</translation>
+    </message>
+    <message>
+        <source>Dunkle Fläche mit Foto und Titel</source>
+        <translation>带照片和标题的深色块</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos oben, Farbfläche mit Text unten</source>
+        <translation>上方两张照片，下方带文字的色块</translation>
+    </message>
+    <message>
+        <source>Foto links, zwei Farbflächen rechts</source>
+        <translation>左侧照片，右侧两个色块</translation>
+    </message>
+    <message>
+        <source>Grosse Farbfläche mit kleinem Foto</source>
+        <translation>大色块配小照片</translation>
+    </message>
+    <message>
+        <source>Titelkasten oben links auf dem Foto</source>
+        <translation>照片左上角的标题框</translation>
+    </message>
+    <message>
+        <source>Foto zwischen zwei Farbflächen</source>
+        <translation>两个色块之间的照片</translation>
+    </message>
+    <message>
+        <source>Drei Fotos über einem Farbstreifen</source>
+        <translation>色条上方的三张照片</translation>
+    </message>
+    <message>
+        <source>Zitat auf Farbe mit kleinem Foto</source>
+        <translation>色底引语配小照片</translation>
+    </message>
+    <message>
+        <source>Vier Farbstreifen am Rand</source>
+        <translation>边缘四条色带</translation>
+    </message>
+    <message>
+        <source>Foto oben, dunkle Fläche mit zwei Spalten</source>
+        <translation>上方照片，下方两栏深色块</translation>
     </message>
     <message>
         <source>Beratung</source>
@@ -33203,6 +35213,770 @@ name@example.com
         <translation>电子邮件</translation>
     </message>
     <message>
+        <source>Gestaltet</source>
+        <translation>精美样式</translation>
+    </message>
+    <message>
+        <source>Offerte mit Rabatt</source>
+        <translation>带折扣的报价</translation>
+    </message>
+    <message>
+        <source>Konzept und Beratung (Std.)</source>
+        <translation>方案与咨询（小时）</translation>
+    </message>
+    <message>
+        <source>Gestaltung Broschüre</source>
+        <translation>宣传册设计</translation>
+    </message>
+    <message>
+        <source>Druck (Stück)</source>
+        <translation>印刷（份）</translation>
+    </message>
+    <message>
+        <source>Zwischensumme</source>
+        <translation>小计</translation>
+    </message>
+    <message>
+        <source>Rabatt 5 %</source>
+        <translation>折扣 5 %</translation>
+    </message>
+    <message>
+        <source>Quartalsbericht</source>
+        <translation>季度报告</translation>
+    </message>
+    <message>
+        <source>Umsatz nach Region</source>
+        <translation>各地区销售额</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>Umsatz 2026 (in 1000 CHF)</source>
+        <translation>2026 年销售额（千 CHF）</translation>
+    </message>
+    <message>
+        <source>Ostschweiz</source>
+        <translation>瑞士东部</translation>
+    </message>
+    <message>
+        <source>Tessin</source>
+        <translation>提契诺</translation>
+    </message>
+    <message>
+        <source>Jahresbudget</source>
+        <translation>年度预算</translation>
+    </message>
+    <message>
+        <source>Jahresbudget 2027</source>
+        <translation>2027 年度预算</translation>
+    </message>
+    <message>
+        <source>Quartal</source>
+        <translation>季度</translation>
+    </message>
+    <message>
+        <source>Einnahmen</source>
+        <translation>收入</translation>
+    </message>
+    <message>
+        <source>Ausgaben</source>
+        <translation>支出</translation>
+    </message>
+    <message>
+        <source>Saldo</source>
+        <translation>结余</translation>
+    </message>
+    <message>
+        <source>Juli</source>
+        <translation>7 月</translation>
+    </message>
+    <message>
+        <source>August</source>
+        <translation>8 月</translation>
+    </message>
+    <message>
+        <source>Oktober</source>
+        <translation>10 月</translation>
+    </message>
+    <message>
+        <source>November</source>
+        <translation>11 月</translation>
+    </message>
+    <message>
+        <source>Dezember</source>
+        <translation>12 月</translation>
+    </message>
+    <message>
+        <source>Jahr</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>Vereinskasse</source>
+        <translation>协会账目</translation>
+    </message>
+    <message>
+        <source>Vereinskasse 2026</source>
+        <translation>2026 年协会账目</translation>
+    </message>
+    <message>
+        <source>Mitgliederbeiträge</source>
+        <translation>会员费</translation>
+    </message>
+    <message>
+        <source>Spende Gemeinde</source>
+        <translation>社区捐款</translation>
+    </message>
+    <message>
+        <source>Festwirtschaft</source>
+        <translation>活动餐饮</translation>
+    </message>
+    <message>
+        <source>Total Einnahmen</source>
+        <translation>收入合计</translation>
+    </message>
+    <message>
+        <source>Saalmiete</source>
+        <translation>场地租金</translation>
+    </message>
+    <message>
+        <source>Material und Druck</source>
+        <translation>物料与印刷</translation>
+    </message>
+    <message>
+        <source>Vereinsreise</source>
+        <translation>协会旅行</translation>
+    </message>
+    <message>
+        <source>Total Ausgaben</source>
+        <translation>支出合计</translation>
+    </message>
+    <message>
+        <source>Inventar mit Wert</source>
+        <translation>带价值的库存</translation>
+    </message>
+    <message>
+        <source>Inventar Werkstatt</source>
+        <translation>车间库存</translation>
+    </message>
+    <message>
+        <source>Einzelpreis</source>
+        <translation>单价</translation>
+    </message>
+    <message>
+        <source>Wert</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>Schrauben M6 (100er)</source>
+        <translation>螺丝 M6（每包 100 个）</translation>
+    </message>
+    <message>
+        <source>Dübel 8 mm</source>
+        <translation>膨胀塞 8 mm</translation>
+    </message>
+    <message>
+        <source>Akkuschrauber</source>
+        <translation>电动螺丝刀</translation>
+    </message>
+    <message>
+        <source>Schutzbrille</source>
+        <translation>护目镜</translation>
+    </message>
+    <message>
+        <source>Arbeitshandschuhe</source>
+        <translation>工作手套</translation>
+    </message>
+    <message>
+        <source>Kennzahlen mit Vorjahr</source>
+        <translation>与上年对比的关键数据</translation>
+    </message>
+    <message>
+        <source>Kennzahlen</source>
+        <translation>关键数据</translation>
+    </message>
+    <message>
+        <source>Kennzahl</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Veränderung</source>
+        <translation>变化</translation>
+    </message>
+    <message>
+        <source>Umsatz (CHF)</source>
+        <translation>销售额（CHF）</translation>
+    </message>
+    <message>
+        <source>Betriebsgewinn (CHF)</source>
+        <translation>营业利润（CHF）</translation>
+    </message>
+    <message>
+        <source>Neukunden</source>
+        <translation>新客户</translation>
+    </message>
+    <message>
+        <source>Mitarbeitende</source>
+        <translation>员工</translation>
+    </message>
+    <message>
+        <source>Offene Posten (CHF)</source>
+        <translation>未结款项（CHF）</translation>
+    </message>
+    <message>
+        <source>Fahrtenbuch</source>
+        <translation>行车日志</translation>
+    </message>
+    <message>
+        <source>Strecke</source>
+        <translation>路线</translation>
+    </message>
+    <message>
+        <source>Frauenfeld – Zürich</source>
+        <translation>Frauenfeld – 苏黎世</translation>
+    </message>
+    <message>
+        <source>Kundenbesuch</source>
+        <translation>拜访客户</translation>
+    </message>
+    <message>
+        <source>Frauenfeld – St. Gallen</source>
+        <translation>Frauenfeld – St. Gallen</translation>
+    </message>
+    <message>
+        <source>Messe</source>
+        <translation>展会</translation>
+    </message>
+    <message>
+        <source>Frauenfeld – Bern</source>
+        <translation>Frauenfeld – 伯尔尼</translation>
+    </message>
+    <message>
+        <source>Frauenfeld – Basel</source>
+        <translation>Frauenfeld – 巴塞尔</translation>
+    </message>
+    <message>
+        <source>Lieferant</source>
+        <translation>供应商</translation>
+    </message>
+    <message>
+        <source>Total Kilometer</source>
+        <translation>总公里数</translation>
+    </message>
+    <message>
+        <source>Entschädigung à 0.70 pro km</source>
+        <translation>补贴 每公里 0.70</translation>
+    </message>
+    <message>
+        <source>Mitgliederbeiträge 2027</source>
+        <translation>2027 年会员费</translation>
+    </message>
+    <message>
+        <source>Familie Keller</source>
+        <translation>Keller 一家</translation>
+    </message>
+    <message>
+        <source>Zeiterfassung</source>
+        <translation>工时记录</translation>
+    </message>
+    <message>
+        <source>Projekt</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Stunden</source>
+        <translation>小时</translation>
+    </message>
+    <message>
+        <source>Anteil</source>
+        <translation>占比</translation>
+    </message>
+    <message>
+        <source>Website-Relaunch</source>
+        <translation>网站改版</translation>
+    </message>
+    <message>
+        <source>Administration</source>
+        <translation>行政</translation>
+    </message>
+    <message>
+        <source>Weiterbildung</source>
+        <translation>进修</translation>
+    </message>
+    <message>
+        <source>Stundenzettel</source>
+        <translation>工时表</translation>
+    </message>
+    <message>
+        <source>Vormittag</source>
+        <translation>上午</translation>
+    </message>
+    <message>
+        <source>Nachmittag</source>
+        <translation>下午</translation>
+    </message>
+    <message>
+        <source>Von</source>
+        <translation>从</translation>
+    </message>
+    <message>
+        <source>Wochentotal</source>
+        <translation>周合计</translation>
+    </message>
+    <message>
+        <source>Lohnabrechnung</source>
+        <translation>工资单</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Grundlohn</source>
+        <translation>基本工资</translation>
+    </message>
+    <message>
+        <source>Kinderzulage</source>
+        <translation>子女补贴</translation>
+    </message>
+    <message>
+        <source>Abzüge</source>
+        <translation>扣除项</translation>
+    </message>
+    <message>
+        <source>AHV/IV/EO 5,3 %</source>
+        <translation>AHV/IV/EO 5,3 %</translation>
+    </message>
+    <message>
+        <source>ALV 1,1 %</source>
+        <translation>ALV 1,1 %</translation>
+    </message>
+    <message>
+        <source>Pensionskasse</source>
+        <translation>养老基金</translation>
+    </message>
+    <message>
+        <source>Nichtberufsunfall 0,7 %</source>
+        <translation>非职业事故 0,7 %</translation>
+    </message>
+    <message>
+        <source>Nettolohn</source>
+        <translation>净工资</translation>
+    </message>
+    <message>
+        <source>Soll-Ist-Vergleich</source>
+        <translation>计划与实际对比</translation>
+    </message>
+    <message>
+        <source>Umsatz Soll und Ist</source>
+        <translation>计划与实际销售额</translation>
+    </message>
+    <message>
+        <source>Abteilung</source>
+        <translation>部门</translation>
+    </message>
+    <message>
+        <source>Abweichung</source>
+        <translation>偏差</translation>
+    </message>
+    <message>
+        <source>Soll</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>Ist</source>
+        <translation>实际</translation>
+    </message>
+    <message>
+        <source>Verkauf</source>
+        <translation>销售</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>服务</translation>
+    </message>
+    <message>
+        <source>Monatskalender</source>
+        <translation>月历</translation>
+    </message>
+    <message>
+        <source>KW</source>
+        <translation>周</translation>
+    </message>
+    <message>
+        <source>Sa</source>
+        <translation>六</translation>
+    </message>
+    <message>
+        <source>So</source>
+        <translation>日</translation>
+    </message>
+    <message>
+        <source>Einsatzplan mit Blöcken</source>
+        <translation>带色块的排班表</translation>
+    </message>
+    <message>
+        <source>Einsatzplan</source>
+        <translation>排班表</translation>
+    </message>
+    <message>
+        <source>Lara Moser</source>
+        <translation>Lara Moser</translation>
+    </message>
+    <message>
+        <source>Legende</source>
+        <translation>图例</translation>
+    </message>
+    <message>
+        <source>Früh 06–14</source>
+        <translation>早班 06–14</translation>
+    </message>
+    <message>
+        <source>Spät 14–22</source>
+        <translation>中班 14–22</translation>
+    </message>
+    <message>
+        <source>Nacht 22–06</source>
+        <translation>夜班 22–06</translation>
+    </message>
+    <message>
+        <source>Terminplan mit Balken</source>
+        <translation>带横条的日程表</translation>
+    </message>
+    <message>
+        <source>Terminplan</source>
+        <translation>日程表</translation>
+    </message>
+    <message>
+        <source>Woche</source>
+        <translation>周</translation>
+    </message>
+    <message>
+        <source>Analyse</source>
+        <translation>分析</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>测试</translation>
+    </message>
+    <message>
+        <source>Tagungsprogramm</source>
+        <translation>会议日程</translation>
+    </message>
+    <message>
+        <source>Empfang und Kaffee</source>
+        <translation>签到与咖啡</translation>
+    </message>
+    <message>
+        <source>Begrüssung</source>
+        <translation>欢迎致辞</translation>
+    </message>
+    <message>
+        <source>Keynote: Digitale Region</source>
+        <translation>主旨演讲：数字化地区</translation>
+    </message>
+    <message>
+        <source>Dr. Marco Brunner</source>
+        <translation>Dr. Marco Brunner</translation>
+    </message>
+    <message>
+        <source>Kaffeepause</source>
+        <translation>茶歇</translation>
+    </message>
+    <message>
+        <source>Workshops A bis C</source>
+        <translation>工作坊 A 至 C</translation>
+    </message>
+    <message>
+        <source>Fachteams</source>
+        <translation>专业小组</translation>
+    </message>
+    <message>
+        <source>Podiumsgespräch</source>
+        <translation>圆桌讨论</translation>
+    </message>
+    <message>
+        <source>Stundenplan mit Doppellektionen</source>
+        <translation>带连堂课的课程表</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>课间休息</translation>
+    </message>
+    <message>
+        <source>Zeugnis mit Durchschnitt</source>
+        <translation>带平均分的成绩单</translation>
+    </message>
+    <message>
+        <source>Zeugnis</source>
+        <translation>成绩单</translation>
+    </message>
+    <message>
+        <source>Bereich</source>
+        <translation>领域</translation>
+    </message>
+    <message>
+        <source>Sprachen</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <source>Französisch</source>
+        <translation>法语</translation>
+    </message>
+    <message>
+        <source>MINT</source>
+        <translation>理工科</translation>
+    </message>
+    <message>
+        <source>Mathematik</source>
+        <translation>数学</translation>
+    </message>
+    <message>
+        <source>Physik</source>
+        <translation>物理</translation>
+    </message>
+    <message>
+        <source>Biologie</source>
+        <translation>生物</translation>
+    </message>
+    <message>
+        <source>Gesamtdurchschnitt</source>
+        <translation>总平均分</translation>
+    </message>
+    <message>
+        <source>Preisliste mit Gruppen</source>
+        <translation>分组价目表</translation>
+    </message>
+    <message>
+        <source>Velowerkstatt</source>
+        <translation>自行车维修店</translation>
+    </message>
+    <message>
+        <source>Kleiner Service</source>
+        <translation>小保养</translation>
+    </message>
+    <message>
+        <source>Grosser Service</source>
+        <translation>大保养</translation>
+    </message>
+    <message>
+        <source>E-Bike-Service</source>
+        <translation>电动自行车保养</translation>
+    </message>
+    <message>
+        <source>Reparaturen</source>
+        <translation>维修</translation>
+    </message>
+    <message>
+        <source>Platten flicken</source>
+        <translation>补胎</translation>
+    </message>
+    <message>
+        <source>Bremsbeläge wechseln</source>
+        <translation>更换刹车片</translation>
+    </message>
+    <message>
+        <source>Schaltung einstellen</source>
+        <translation>调整变速</translation>
+    </message>
+    <message>
+        <source>Montage</source>
+        <translation>安装</translation>
+    </message>
+    <message>
+        <source>Beleuchtung</source>
+        <translation>照明</translation>
+    </message>
+    <message>
+        <source>15 Min.</source>
+        <translation>15 分钟</translation>
+    </message>
+    <message>
+        <source>Kindersitz</source>
+        <translation>儿童座椅</translation>
+    </message>
+    <message>
+        <source>Vergleich mit Häkchen</source>
+        <translation>带勾选的对比表</translation>
+    </message>
+    <message>
+        <source>Speicherplatz</source>
+        <translation>存储空间</translation>
+    </message>
+    <message>
+        <source>Funktionen</source>
+        <translation>功能</translation>
+    </message>
+    <message>
+        <source>Gemeinsame Ordner</source>
+        <translation>共享文件夹</translation>
+    </message>
+    <message>
+        <source>Passwortschutz</source>
+        <translation>密码保护</translation>
+    </message>
+    <message>
+        <source>Versionsverlauf</source>
+        <translation>版本历史</translation>
+    </message>
+    <message>
+        <source>Rangliste</source>
+        <translation>排行榜</translation>
+    </message>
+    <message>
+        <source>Rangliste Gruppe A</source>
+        <translation>A 组排行榜</translation>
+    </message>
+    <message>
+        <source>Rang</source>
+        <translation>名次</translation>
+    </message>
+    <message>
+        <source>Mannschaft</source>
+        <translation>球队</translation>
+    </message>
+    <message>
+        <source>Sp.</source>
+        <translation>赛</translation>
+    </message>
+    <message>
+        <source>Tore</source>
+        <translation>进球</translation>
+    </message>
+    <message>
+        <source>Pkt.</source>
+        <translation>积分</translation>
+    </message>
+    <message>
+        <source>Nährwerte</source>
+        <translation>营养成分</translation>
+    </message>
+    <message>
+        <source>pro 100 g</source>
+        <translation>每 100 g</translation>
+    </message>
+    <message>
+        <source>pro Portion (30 g)</source>
+        <translation>每份（30 g）</translation>
+    </message>
+    <message>
+        <source>Brennwert (kJ)</source>
+        <translation>能量（kJ）</translation>
+    </message>
+    <message>
+        <source>Brennwert (kcal)</source>
+        <translation>能量（kcal）</translation>
+    </message>
+    <message>
+        <source>Fett (g)</source>
+        <translation>脂肪（g）</translation>
+    </message>
+    <message>
+        <source>davon gesättigte Fettsäuren (g)</source>
+        <translation>其中饱和脂肪酸（g）</translation>
+    </message>
+    <message>
+        <source>Kohlenhydrate (g)</source>
+        <translation>碳水化合物（g）</translation>
+    </message>
+    <message>
+        <source>davon Zucker (g)</source>
+        <translation>其中糖（g）</translation>
+    </message>
+    <message>
+        <source>Eiweiss (g)</source>
+        <translation>蛋白质（g）</translation>
+    </message>
+    <message>
+        <source>Salz (g)</source>
+        <translation>盐（g）</translation>
+    </message>
+    <message>
+        <source>Projektkosten nach Phasen</source>
+        <translation>各阶段项目成本</translation>
+    </message>
+    <message>
+        <source>Projektkosten</source>
+        <translation>项目成本</translation>
+    </message>
+    <message>
+        <source>Satz</source>
+        <translation>费率</translation>
+    </message>
+    <message>
+        <source>Kosten</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>Entwicklung</source>
+        <translation>开发</translation>
+    </message>
+    <message>
+        <source>Einführung</source>
+        <translation>部署</translation>
+    </message>
+    <message>
+        <source>Schulung</source>
+        <translation>培训</translation>
+    </message>
+    <message>
+        <source>Betreuung</source>
+        <translation>服务</translation>
+    </message>
+    <message>
+        <source>Kennzahl-Karten</source>
+        <translation>指标卡片</translation>
+    </message>
+    <message>
+        <source>Bewertung</source>
+        <translation>评分</translation>
+    </message>
+    <message>
+        <source>+8,3 % zum Vorjahr</source>
+        <translation>较上年 +8,3 %</translation>
+    </message>
+    <message>
+        <source>+13,3 % zum Vorjahr</source>
+        <translation>较上年 +13,3 %</translation>
+    </message>
+    <message>
+        <source>+0,2 Punkte</source>
+        <translation>+0,2 分</translation>
+    </message>
+    <message>
+        <source>Auslastung</source>
+        <translation>使用率</translation>
+    </message>
+    <message>
+        <source>Auslastung Kursraum</source>
+        <translation>培训室使用率</translation>
+    </message>
+    <message>
+        <source>Spielabend</source>
+        <translation>游戏之夜</translation>
+    </message>
+    <message>
+        <source>Runde</source>
+        <translation>轮次</translation>
+    </message>
+    <message>
+        <source>Beat</source>
+        <translation>Beat</translation>
+    </message>
+    <message>
+        <source>Corinne</source>
+        <translation>Corinne</translation>
+    </message>
+    <message>
+        <source>Dario</source>
+        <translation>Dario</translation>
+    </message>
+    <message>
+        <source>Summe</source>
+        <translation>合计</translation>
+    </message>
+    <message>
         <source>Anna Meier</source>
         <translation>Anna Meier</translation>
     </message>
@@ -34261,6 +37035,10 @@ name@example.com
         <translation>进度</translation>
     </message>
     <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
         <source>Säulen gruppiert</source>
         <translation>簇状柱形</translation>
     </message>
@@ -34399,6 +37177,134 @@ name@example.com
     <message>
         <source>Leer</source>
         <translation>空白票</translation>
+    </message>
+    <message>
+        <source>Säulen 3D</source>
+        <translation>3D 柱形</translation>
+    </message>
+    <message>
+        <source>Säulen 3D gruppiert</source>
+        <translation>3D 簇状柱形</translation>
+    </message>
+    <message>
+        <source>Säulen 3D gestapelt</source>
+        <translation>3D 堆积柱形</translation>
+    </message>
+    <message>
+        <source>Säulen 3D 100 %</source>
+        <translation>3D 百分比堆积柱形</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>圆柱</translation>
+    </message>
+    <message>
+        <source>Zylinder gruppiert</source>
+        <translation>簇状圆柱</translation>
+    </message>
+    <message>
+        <source>Zylinder gestapelt</source>
+        <translation>堆积圆柱</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>圆锥</translation>
+    </message>
+    <message>
+        <source>Kegel gestapelt</source>
+        <translation>堆积圆锥</translation>
+    </message>
+    <message>
+        <source>Pyramiden</source>
+        <translation>棱锥</translation>
+    </message>
+    <message>
+        <source>Pyramiden gestapelt</source>
+        <translation>堆积棱锥</translation>
+    </message>
+    <message>
+        <source>Balken 3D</source>
+        <translation>3D 条形</translation>
+    </message>
+    <message>
+        <source>Balken 3D gruppiert</source>
+        <translation>3D 簇状条形</translation>
+    </message>
+    <message>
+        <source>Balken 3D gestapelt</source>
+        <translation>3D 堆积条形</translation>
+    </message>
+    <message>
+        <source>Balken 3D 100 %</source>
+        <translation>3D 百分比堆积条形</translation>
+    </message>
+    <message>
+        <source>Balken als Zylinder</source>
+        <translation>圆柱条形</translation>
+    </message>
+    <message>
+        <source>Balken als Kegel</source>
+        <translation>圆锥条形</translation>
+    </message>
+    <message>
+        <source>Balken als Pyramiden</source>
+        <translation>棱锥条形</translation>
+    </message>
+    <message>
+        <source>Kreis 3D</source>
+        <translation>3D 饼图</translation>
+    </message>
+    <message>
+        <source>Kreis 3D herausgezogen</source>
+        <translation>3D 分离饼图</translation>
+    </message>
+    <message>
+        <source>Kreis 3D hervorgehoben</source>
+        <translation>3D 突出饼图</translation>
+    </message>
+    <message>
+        <source>Ring 3D</source>
+        <translation>3D 圆环</translation>
+    </message>
+    <message>
+        <source>Ring 3D herausgezogen</source>
+        <translation>3D 分离圆环</translation>
+    </message>
+    <message>
+        <source>Halbring 3D</source>
+        <translation>3D 半圆环</translation>
+    </message>
+    <message>
+        <source>Halbkreis 3D</source>
+        <translation>3D 半圆</translation>
+    </message>
+    <message>
+        <source>Flächen 3D</source>
+        <translation>3D 面积</translation>
+    </message>
+    <message>
+        <source>Flächen 3D gestapelt</source>
+        <translation>3D 堆积面积</translation>
+    </message>
+    <message>
+        <source>Flächen 3D 100 %</source>
+        <translation>3D 百分比堆积面积</translation>
+    </message>
+    <message>
+        <source>Flächen 3D geglättet</source>
+        <translation>3D 平滑面积</translation>
+    </message>
+    <message>
+        <source>Linien 3D</source>
+        <translation>3D 折线</translation>
+    </message>
+    <message>
+        <source>Linien 3D geglättet</source>
+        <translation>3D 平滑折线</translation>
+    </message>
+    <message>
+        <source>Produkt D</source>
+        <translation>产品 D</translation>
     </message>
     <message>
         <source>Stimmen</source>

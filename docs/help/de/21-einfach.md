@@ -320,19 +320,19 @@ Ein bis sechzehn Fotofelder: ein grosses Foto, zwei nebeneinander oder übereina
 
 ### Foto und Text {#simple-layouts-phototext}
 
-Ein Foto mit Titel und Text: Foto oben und Text darunter, Foto links und Text rechts, ganzseitiges Foto mit einem Titelfeld, Foto mit Bildunterschrift, zwei Fotos mit Titel, drei Fotos mit je einem Text, ein rundes Foto mit Text, eine Magazinseite mit zwei Textspalten, ein Schweizer Raster mit Randspalte, ein Porträt mit rundem Foto, ein Polaroid mit Text, ein Galeriefoto mit viel Weissraum, ein Fotostreifen, ein versetzter Titelkasten auf dem Foto und Text zwischen zwei Fotos.
+Ein Foto mit Titel und Text: Foto oben und Text darunter, Foto links und Text rechts, ganzseitiges Foto mit einem Titelfeld, Foto mit Bildunterschrift, zwei Fotos mit Titel, drei Fotos mit je einem Text, ein rundes Foto mit Text, eine Magazinseite mit zwei Textspalten, ein Schweizer Raster mit Randspalte, ein Porträt mit rundem Foto, ein Polaroid mit Text, ein Galeriefoto mit viel Weissraum, ein Fotostreifen, ein versetzter Titelkasten auf dem Foto und Text zwischen zwei Fotos. Dazu ein breites Foto mit zwei Textspalten, zwei Fotos nebeneinander mit Text darunter, ein Foto randlos rechts, drei Fotos untereinander, ein rundes Foto mit zentriertem Text, zwei Fotos mit Bildunterschrift, ein Foto randlos unten, ein Foto mit Zitat, ein Foto mit Aufzählung und zwei Fotos diagonal mit Texten.
 
 ### Text {#simple-layouts-text}
 
-Seiten nur mit Text: Titel und Untertitel, Titel und Text, Titel mit zwei oder drei Spalten, ein Zitat, eine Liste und ein Programm mit Zeiten (Tabulator zwischen Zeit und Programmpunkt). Dazu asymmetrische Seiten mit Randspalte, grosse Schrift, Fragen und Antworten, drei nummerierte Schritte, zwei Artikel übereinander, zwei Listen im Vergleich und ein Titel unten mit viel Weissraum.
+Seiten nur mit Text: Titel und Untertitel, Titel und Text, Titel mit zwei oder drei Spalten, ein Zitat, eine Liste und ein Programm mit Zeiten (Tabulator zwischen Zeit und Programmpunkt). Dazu asymmetrische Seiten mit Randspalte, grosse Schrift, Fragen und Antworten, drei nummerierte Schritte, zwei Artikel übereinander, zwei Listen im Vergleich und ein Titel unten mit viel Weissraum. Neu sind Titel mit vier Spalten, ein Aushang mit Datum und Ort, ein Kapitelanfang mit grosser Initiale, ein Hinweisblatt mit Kasten, Fragen links und Antworten rechts, ein Gedicht in schmaler Spalte, ein Inhaltsverzeichnis, drei Abschnitte mit Zwischentiteln, ein Wochenplan und ein Kontaktblatt mit vier Feldern.
 
 ### Mit Farbfläche {#simple-layouts-color}
 
-Layouts mit einer Fläche in der Hauptfarbe des Dokuments (mit CI-Paket dessen Hausfarbe): Farbband oben, Foto mit Farbband unten, halb Foto und halb Farbe, Farbfläche links, eine Einladungskarte auf zart getöntem Grund, ein Foto auf einer Farbfläche, ein Zitat zwischen zwei Fotos, ein Foto auf einer versetzten Farbfläche, ein schmaler Farbstreifen, ein Titelkasten mitten auf dem Foto, ein farbiger Rahmen, eine Farbecke, ein Schachbrett aus Fotos und Farbflächen, drei Farbkarten, ein Farbetikett und ein Farbband quer über dem Foto. Die Texte auf der Farbfläche sind hell. Die Farbe ändern Sie wie bei jedem Objekt in der [Kontextleiste](#simple-context).
+Layouts mit einer Fläche in der Hauptfarbe des Dokuments (mit CI-Paket dessen Hausfarbe): Farbband oben, Foto mit Farbband unten, halb Foto und halb Farbe, Farbfläche links, eine Einladungskarte auf zart getöntem Grund, ein Foto auf einer Farbfläche, ein Zitat zwischen zwei Fotos, ein Foto auf einer versetzten Farbfläche, ein schmaler Farbstreifen, ein Titelkasten mitten auf dem Foto, ein farbiger Rahmen, eine Farbecke, ein Schachbrett aus Fotos und Farbflächen, drei Farbkarten, ein Farbetikett und ein Farbband quer über dem Foto. Dazu eine Treppe aus Farbflächen über dem Foto, ein Raster aus Fotos und Farbe, eine Farbsäule zwischen zwei Fotos, ein Rahmen aus Farbleisten, drei Farbbänder oben, eine dunkle Fläche mit Foto, zwei Fotos über einer Farbfläche, zwei Farbflächen neben dem Foto, ein kleines Foto auf grosser Farbfläche, ein Titelkasten oben links auf dem Foto, ein Foto zwischen zwei Farbflächen, drei Fotos über einem Farbstreifen, ein Zitat auf Farbe, vier Farbstreifen am Rand und eine dunkle Fläche mit zwei Textspalten. Die Texte auf der Farbfläche sind hell. Die Farbe ändern Sie wie bei jedem Objekt in der [Kontextleiste](#simple-context).
 
 ### Layouts nach Anlass {#simple-layouts-occasions}
 
-Weitere Kategorien richten eine Seite für einen bestimmten Zweck ein: **Flyer**, **Plakat**, **Einladung**, **Glückwunschkarte**, **Visitenkarte**, **Brief**, **Rechnung und Offerte**, **Menükarte**, **Social Media** und **Präsentation**. Es sind Anordnungen aus Platzhaltern, keine fertigen Vorlagen: Fotofelder, Mustertexte, Linien und Farbflächen im Satzspiegel, mit Abstand zum Rand. Jede Kategorie bietet 13 bis 21 verschiedene Anordnungen, zum Beispiel Schweizer Raster, Magazintitel, geteilte Seiten, Farbrahmen, Polaroids und runde Fotos, Preislisten, Programme mit Zeiten, Gutschein, Rechnung nach Aufwand, Zahlungserinnerung, Lieferschein, Festmenü, Team- und Zeitplanfolien.
+Weitere Kategorien richten eine Seite für einen bestimmten Zweck ein: **Flyer**, **Plakat**, **Einladung**, **Glückwunschkarte**, **Visitenkarte**, **Brief**, **Rechnung und Offerte**, **Menükarte**, **Social Media** und **Präsentation**. Es sind Anordnungen aus Platzhaltern, keine fertigen Vorlagen: Fotofelder, Mustertexte, Linien und Farbflächen im Satzspiegel, mit Abstand zum Rand. Jede Kategorie bietet 18 bis 31 verschiedene Anordnungen, zum Beispiel Schweizer Raster, Magazintitel, geteilte Seiten, Farbrahmen, Polaroids und runde Fotos, Preislisten, Programme mit Zeiten, Gutschein, Rechnung nach Aufwand, Zahlungserinnerung, Lieferschein, Festmenü, Team- und Zeitplanfolien, Faltkarten, Karten mit Fotofächer, Visitenkarten mit Foto oder Farbecke, Briefe mit Logo-Feld oder Randspalte, Kennzahl-, Meilenstein- und Paketfolien.
 
 - Jedes Layout ist für bestimmte Formate gedacht, etwa «Visitenkarte 85 × 55 mm» oder «Folie 16:9 oder 4:3»; der Tooltip der Kachel nennt sie. Die Layouts für die Ausrichtung Ihrer Seite (hoch, quer, quadratisch) stehen in jeder Kategorie vorne. Auf anderen Formaten passen sie sich trotzdem an.
 - **Brief** und **Rechnung und Offerte** setzen die Adresse nach Schweizer Norm (SN 010130) rechts ins Fenster des Couverts C5/C6: 118 mm vom linken und 50 mm vom oberen Rand. **Rechnung mit QR-Rechnung** bringt unten den Zahlteil mit Empfangsschein (210 × 105 mm), mit Zahlungsempfänger, Währung und Sprache aus **Extras › Optionen › Global › QR-Rechnung**; die übrigen Felder enden darüber. Auf einer Seite, die kleiner als A4 hoch ist, fehlt der Zahlteil.
@@ -439,27 +439,29 @@ Ein Symbol kommt als Vektorkurven auf die Seite, in der Textfarbe des Dokuments 
 
 ### Abzeichen und Sticker {#simple-elemente-stickers}
 
-Rund 40 fertige Hingucker für Plakate und Flyer: Siegel («Neu», «Top», «Qualität», «Bio»), Explosionen («Sale», «Aktion», «Wow!»), Etiketten und Preisschilder, Bänder («Bestseller», «Eröffnung»), Eckbänder, Stempel («Limitiert») und Sprechblasen mit Text.
+Rund 90 fertige Hingucker für Plakate und Flyer, nach Gruppen geordnet: **Siegel und Qualität** («Neu», «Garantie», «Geprüft», «Premium», «Bio»), **Bänder und Ecken** (Schwalbenband, Bogenband, Fahne, Lesezeichen), **Etiketten und Anhänger** (Preisschild, Geschenkanhänger, Namensschild, Ticket), **Hinweise und Schilder**, **Stempel** («Bezahlt», «Erledigt», «Original», «Muster», «Entwurf»), **Preise und Aktionen** («Sale», «−30 %», «2 für 1», «Black Week», «Gratis Versand»), **Sprechblasen und Social** («Hallo!», «Gefällt mir», «Live», «Abonnieren»), **Anlässe und Saison** (Jubiläum 10, 25 und 50 Jahre, Neujahr, Ostern, Herbst, Winter, Weihnachten, «Neu eröffnet») und **Bewertung und Auszeichnung** (5 Sterne, Medaillen für Platz 1 bis 3, Pokal, «Gewinner», «Testsieger»).
 
 Ein Sticker ist eine Gruppe aus Formen und Text. Den Text ändern Sie mit einem Doppelklick, die Farbe in der Kontextleiste. Die Texte erscheinen in der Sprache der Oberfläche.
 
 ### Rahmen und Raster {#simple-elemente-frames}
 
-**Fotorahmen** sind leere Rahmen für ein Foto, über 120 in neun Gruppen:
+**Fotorahmen** sind leere Rahmen für ein Foto, rund 340 in elf Gruppen:
 
 | Gruppe | Rahmen |
 |---|---|
-| **Einfache Formen** | Kreis, Quadrat, abgerundet, Oval, Bogen, Sechseck, Stern, Herz, Dreieck, Raute, Kapsel, Tropfen, Wolke, Sprechblase, Siegel, Wappen, Ticket … |
-| **Film und Foto** | Polaroid, Sofortbild quer und gestapelt, Filmstreifen, Negativ, Dia, Fotostreifen, Abzug mit weissem Rand, Fotoecken, Briefmarke |
-| **Geräte** | Handy (auch quer und mit Taste), Tablet, Laptop, Bildschirm, Bildschirm mit Kinn, Uhr, Browserfenster, Fernseher: der Bildschirm ist der Rahmen |
-| **Papier** | gerissenes Papier, Papierstreifen, Foto mit Klebeband, gewellte Ecke, Eselsohr, Notizzettel mit Nadel, Papierstapel, Büttenrand |
+| **Einfache Formen** | Kreis, Quadrat, abgerundet, Oval, Bogen, Sechseck, Stern, Herz, Dreieck, Raute, Kapsel, Tropfen, Wolke, Sprechblase, Siegel, Wappen, Ticket; dazu Squircle, weiche Formen, Torbogen und Doppelbogen mit Rand, Fahne, Schräg, Welle oben, Kiesel und Bohne … |
+| **Film und Foto** | Polaroid, Sofortbild quer und gestapelt, Filmstreifen, Negativ, Dia, Fotostreifen, Abzug mit weissem Rand, Fotoecken, Briefmarke, Kontaktabzug, Passepartout, Bilderrahmen aus Holz, Ausweiskarte, Foto an Klammer |
+| **Geräte** | Handy (auch quer und mit Taste), Tablet, Laptop, Bildschirm, Bildschirm mit Kinn, Uhr, Browserfenster, Fernseher, Handheld-Konsole, Digitalkamera, Tablet mit Tastatur, Leinwand auf Stativ: der Bildschirm ist der Rahmen |
+| **Papier** | gerissenes Papier, Papierstreifen, Foto mit Klebeband, gewellte Ecke, Eselsohr, Notizzettel mit Nadel, Papierstapel, Büttenrand, Papier mit Wellen- und Zackenrand, Foto mit Pinnadel, Foto im Umschlag |
 | **Blumen**, **Farbkleckse** | Blüten, Kleeblatt, Vierpass; organische Formen mit einem Farbklecks in der Haupt- oder Zweitfarbe dahinter |
-| **Retro** | Zierrahmen oval und mit Bögen, Art déco, Doppelrahmen, Kartusche, Fensterbogen, Punktekranz, Vintage-Etikett, Strahlen, Wellenrand |
+| **Retro** | Zierrahmen oval und mit Bögen, Art déco, Doppelrahmen, Kartusche, Fensterbogen, Punktekranz, Vintage-Etikett, Strahlen, Wellenrand, Regenbogen, Streifen, Schachbrett, Fernseher, Kamera und Kassette |
+| **Feste und Anlässe** | Christbaumkugel, Zackenstern, Herz mit Rand, Doppelherz, Osterei, Geschenkanhänger, Kranz, Luftballon, Wimpelkette, Weihnachtsbaum, Schleife |
+| **Collagen** | mehrere Fotorahmen in einer Form: schräg geteilt, Kreise, Waben, Bogenreihe, Formenmix, Dreiecke, Magazin und Treppe |
 | **Buchstaben**, **Zahlen** | A bis Z und 0 bis 9 in einer fetten Schrift: das Foto füllt das Zeichen |
 
 Ornamente, Farbkleckse und Gerätefarben gehören zum Rahmen: Wählen Sie ihn aus und ändern Sie die Farbe in der Kontextleiste. Ein leerer Rahmen zeigt «Foto hierher ziehen».
 
-**Raster und Collagen** teilen die Seite in 2 bis 25 Felder, rund 160 Anordnungen nach Feldzahl geordnet: gleichmässige Raster, ein grosses Feld mit kleinen daneben, Mosaike und Windräder, zum Beispiel «Raster: 2 × 2» oder «Raster: 5 Felder, Variante 3». Das Raster füllt die Seite innerhalb der Ränder, mit einem kleinen Abstand zwischen den Feldern. Jedes Feld ist ein Fotorahmen. Ganze Seiten mit Text und Bild finden Sie unter [Vorlagen](#simple-vorlagen).
+**Raster und Collagen** teilen die Seite in 2 bis 25 Felder, rund 165 Anordnungen nach Feldzahl geordnet: gleichmässige Raster, ein grosses Feld mit kleinen daneben, Mosaike und Windräder, zum Beispiel «Raster: 2 × 2» oder «Raster: 5 Felder, Variante 3». Das Raster füllt die Seite innerhalb der Ränder, mit einem kleinen Abstand zwischen den Feldern. Jedes Feld ist ein Fotorahmen. Ganze Seiten mit Text und Bild finden Sie unter [Vorlagen](#simple-vorlagen).
 
 So kommt ein Foto in den Rahmen:
 
@@ -470,20 +472,22 @@ Das Foto füllt den Rahmen und ist mittig gesetzt. Ein Doppelklick auf den Rahme
 
 ### Tabellen {#simple-elemente-tables}
 
-Rund 30 fertig gestaltete Tabellen, nach Zweck geordnet. Jede hat einen farbigen Kopf, viele dazu Streifen, farbige Etiketten oder eine Summenzeile. Ersetzen Sie die Beispieltexte einfach durch Ihre eigenen.
+Knapp 60 fertig gestaltete Tabellen, nach Zweck geordnet. Jede hat einen farbigen Kopf, viele dazu Streifen, farbige Etiketten, verbundene Felder über mehrere Zeilen oder Spalten, einen Kopf in zwei Ebenen oder eine hervorgehobene Summenzeile. Ersetzen Sie die Beispieltexte einfach durch Ihre eigenen.
 
 | Gruppe | Tabellen |
 |---|---|
 | **Start** | leere Tabellen in sechs Stilen: Kopfzeile und Linien, Streifen, Schlicht, Titel und Kopfzeile, Abgerundet, Mit Rahmen |
 | **Nachverfolgen** | Bestandsliste (mit Bildern), Kontaktliste, Interessenten, Bestellungen, Mitgliederliste |
-| **Berechnung** | Budget, Kostentabelle, Rechnungspositionen (mit MWST), Sparplan, Spesenabrechnung |
+| **Berechnung** | Budget, Kostentabelle, Rechnungspositionen (mit MWST), Sparplan, Spesenabrechnung, Offerte mit Rabatt, Quartalsbericht, Jahresbudget, Vereinskasse, Inventar mit Wert, Kennzahlen mit Vorjahr, Fahrtenbuch, Mitgliederbeiträge, Zeiterfassung, Stundenzettel, Lohnabrechnung, Soll-Ist-Vergleich |
 | **Aufgaben** | Aufgaben-Tracker, Checkliste, Projektplan, Anlass planen |
-| **Planen** | Wochenplan, Tagesplan, Stundenplan, Menüplan, Dienstplan |
-| **Bildung** | Anwesenheitsliste, Notenliste, Hausaufgaben |
-| **Preise** | Preisliste, Angebote vergleichen, Getränkekarte, Pakete |
+| **Planen** | Wochenplan, Tagesplan, Stundenplan, Menüplan, Dienstplan, Monatskalender, Einsatzplan mit Blöcken, Terminplan mit Balken, Tagungsprogramm, Stundenplan mit Doppellektionen |
+| **Bildung** | Anwesenheitsliste, Notenliste, Hausaufgaben, Zeugnis mit Durchschnitt |
+| **Preise** | Preisliste, Angebote vergleichen, Getränkekarte, Pakete, Preisliste mit Gruppen, Vergleich mit Häkchen |
+| **Gestaltet** | Rangliste, Nährwerte, Projektkosten nach Phasen, Kennzahl-Karten, Auslastung (Farbskala), Spielabend |
 
 - **Text ändern:** Doppelklick in eine Zelle und tippen, wie bei jeder [Tabelle](03-werkzeuge.md#tool-table).
-- **Summen rechnen selbst:** In Budget, Kostentabelle, Rechnung, Sparplan, Spesen und Noten stehen Formeln wie `=SUMME(B3:B7)` oder `=MITTELWERT(B3:D3)`. Ändern Sie eine Zahl, stimmt die Summe sofort. Beträge erscheinen als Währung, zum Beispiel «CHF 2’000.00». Zahlen und Währung richten sich nach den Regionseinstellungen von Windows, nicht nach der Sprache der Oberfläche: Ist die Region Deutschland eingestellt, steht derselbe Betrag als «2.000,00 €». Die Währung ist Euro oder US-Dollar, wo die Region sie verwendet, sonst Franken.
+- **Verbundene Felder:** Quartalsbericht, Stundenzettel und Soll-Ist-Vergleich haben einen Kopf in zwei Ebenen, Jahresbudget, Zeugnis und Projektkosten fassen Zeilen zu einer Gruppe zusammen, Stundenplan, Einsatzplan und Terminplan zeigen Doppellektionen, Schichten und Balken als ein Feld. Weitere Zellen verbinden Sie wie in jeder [Tabelle](03-werkzeuge.md#tool-table) mit **Zellen verbinden** im Menü **Tabelle**.
+- **Summen rechnen selbst:** In Budget, Kostentabelle, Rechnung, Offerte (Rabatt, MWST 8,1 % und Total), Quartalsbericht, Inventar, Kennzahlen, Zeiterfassung, Lohnabrechnung, Rangliste, Sparplan, Spesen und Noten stehen Formeln wie `=SUMME(B3:B7)` oder `=MITTELWERT(B3:D3)`. Ändern Sie eine Zahl, stimmt die Summe sofort. Beträge erscheinen als Währung, zum Beispiel «CHF 2’000.00». Zahlen und Währung richten sich nach den Regionseinstellungen von Windows, nicht nach der Sprache der Oberfläche: Ist die Region Deutschland eingestellt, steht derselbe Betrag als «2.000,00 €». Die Währung ist Euro oder US-Dollar, wo die Region sie verwendet, sonst Franken.
 - **Etiketten:** Status wie «Erledigt», «In Arbeit» oder «Offen» und Kategorien stehen auf einer farbigen Marke. Den Text tippen Sie wie sonst; die Farbe der Marke ist die Füllfarbe der Zelle.
 - **Bildzellen:** In der Bestandsliste zeigt die Spalte **Bild** leere Bildfelder. Ziehen Sie ein Foto darauf, oder wählen Sie die Tabelle aus und klicken Sie im Register **Fotos** auf ein Foto: Es füllt das nächste leere Feld.
 
@@ -499,7 +503,7 @@ Ein anderer Stil ändert nur das Aussehen; Titel, Kopf und Summenzeile bleiben. 
 
 ### Diagramme {#simple-elemente-charts}
 
-Eine Galerie mit Vorlagen in fünf Gruppen. Jede Vorlage ist ein echtes Diagramm mit passenden Beispieldaten:
+Eine Galerie mit Vorlagen in sechs Gruppen. Jede Vorlage ist ein echtes Diagramm mit passenden Beispieldaten:
 
 | Gruppe | Vorlagen |
 |---|---|
@@ -508,11 +512,13 @@ Eine Galerie mit Vorlagen in fünf Gruppen. Jede Vorlage ist ein echtes Diagramm
 | **Kreis und Ring** | Kreis, Ring, Halbring, Halbkreis |
 | **Flächen** | Fläche, Flächen gestapelt, Fläche geglättet |
 | **Fortschritt** | Fortschritt, Fortschrittsbalken, Tacho |
+| **3D** | 31 Vorlagen: Säulen 3D (einfach, gruppiert, gestapelt, 100 %), Zylinder (einfach, gruppiert, gestapelt), Kegel und Pyramiden (einfach, gestapelt), Balken 3D (einfach, gruppiert, gestapelt, 100 %), Balken als Zylinder, Kegel oder Pyramiden, Kreis 3D (auch herausgezogen und hervorgehoben), Ring 3D (auch herausgezogen), Halbring 3D, Halbkreis 3D, Flächen 3D (hintereinander, gestapelt, 100 %, geglättet), Linien 3D (auch geglättet) |
 
 - Ein Klick fügt das Diagramm in die Mitte der sichtbaren Seite ein, Ziehen legt es an die Stelle, an der Sie loslassen.
 - **Daten hinzufügen** (oben in **Alle anzeigen ›**) öffnet [Diagrammdaten](04-objekte.md#dlg-chart): Art wählen und eigene Zahlen eintippen oder aus Excel und Calc einfügen.
 - Die Zahlen eines eingefügten Diagramms ändern Sie mit **Daten bearbeiten …** in der Kontextleiste oder mit einem Doppelklick auf das Diagramm.
 - **100 %** zeigt je Kategorie die Anteile: jede Säule reicht bis 100 %. **Halbring**, **Halbkreis** und **Tacho** zeichnen den Kreis nur zur Hälfte, von links über oben nach rechts.
+- **3D** zeigt Säulen und Balken als Körper vor Boden und Rückwand, Kreis und Ring geneigt mit Seitenwand, Flächen und Linien als Bänder hintereinander. Die Beschriftungen bleiben flach und gut lesbar. Jedes Diagramm (ausser Fortschritt) lässt sich auch nachträglich über **3D** in der Kontextleiste räumlich zeigen: dort wählen Sie auch die Körperform (Quader, Zylinder, Kegel, Pyramide), die Neigung und bei Kreis und Ring **Stücke herausziehen**.
 
 Alles Weitere steht unter [Diagramme](04-objekte.md#charts) und [Diagrammdaten](04-objekte.md#dlg-chart).
 
@@ -800,7 +806,7 @@ Die Kontextleiste oben zeigt nur das Nötigste für das, was Sie ausgewählt hab
 | Grafik (mehrfarbig) | **Farben ändern** statt **Füllung**, siehe [Farben ändern](#simple-graphics-colors), dazu **Kontur**, **Transparenz** und **Spiegeln** |
 | Linie | **Farbe**, **Stärke**, **Strichart**, **Linienenden** (auch **Anfang** und **Ende** einzeln, siehe [Linien](#simple-elemente-lines)), **Transparenz**, **Spiegeln** |
 | Bild | die Bildwerkzeuge, siehe [Bilder bearbeiten](#simple-image); dazu **Rand**, **Transparenz** und **Spiegeln** |
-| Diagramm | **Typ**, **Daten bearbeiten …**, **Farben**, **Legende**, Werte anzeigen, Gestapelt, **Transparenz** |
+| Diagramm | **Typ**, **Daten bearbeiten …**, **Farben**, **Legende**, Werte anzeigen, Gestapelt, **3D**, **Transparenz** |
 | Tabelle | **Stil**, **Farbe**, **Linien**, **Transparenz**, siehe [Tabellen](#simple-elemente-tables) |
 
 Bei jeder Auswahl kommen dazu: **Position** (nach vorne und nach hinten, an der Seite ausrichten, siehe [Position](#simple-position)), **Format übertragen** (siehe [Format übertragen](#simple-format-painter)), **Duplizieren** (`Strg+D`), **Löschen** (`Entf`), **Sperren** bzw. **Entsperren** und **Mehr …**.

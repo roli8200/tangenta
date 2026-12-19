@@ -28,6 +28,8 @@ class ChartObject final : public DrawObject {
 public:
     enum class Legend { None, Top, Right, Bottom };
     enum class ProgressStyle { Bar, Ring };
+    // Körper der Säulen und Balken in 3D
+    enum class BodyShape { Box, Cylinder, Cone, Pyramid };
 
     // Ein Teil der Zeichnung (lokal, mm): Fläche und/oder Linie
     struct Shape {
@@ -110,6 +112,25 @@ public:
     ProgressStyle progressStyle() const { return m_progressStyle; }
     void setProgressStyle(ProgressStyle style);
 
+    // 3D (ROKA 19.12.2026): Säulen und Balken als Körper vor Boden- und Rückwand, Linien und Flächen als Bänder
+    // hintereinander, Kreis und Ring geneigt mit Seitenwand; Beschriftungen bleiben flach. Fortschritt bleibt flach.
+    bool threeD() const { return m_threeD; }
+    void setThreeD(bool on);
+    // Zeichnet die Art in 3D (alles ausser Fortschritt)
+    bool drawsThreeD() const { return m_threeD && m_kind != chart::Kind::Progress; }
+    double depth() const { return m_depth; } // Prozent: 50 = Säulen so tief wie breit, Kreis ein Viertel des Radius dick
+    void setDepth(double percent);
+    double tilt() const { return m_tilt; } // Grad: wie stark man von oben sieht (10 … 80)
+    void setTilt(double degrees);
+    BodyShape bodyShape() const { return m_bodyShape; }
+    void setBodyShape(BodyShape shape);
+    // Kreis und Ring: Stücke um explode Prozent des Radius herausziehen (auch flach); explodeSlice -1 = alle, sonst nur
+    // dieses Stück (Kategorie)
+    double explode() const { return m_explode; }
+    void setExplode(double percent);
+    int explodeSlice() const { return m_explodeSlice; }
+    void setExplodeSlice(int index);
+
     // Farben: Reihe i (Kreis, Ring: Kategorie i) bekommt colors[i % n]; eine Reihe umfärben ändert nur ihren Platz
     QList<Color> colors() const { return m_colors; }
     void setColors(const QList<Color>& colors);
@@ -174,6 +195,12 @@ private:
     double m_holeSize = 58.0;
     double m_maximum = 100.0;
     ProgressStyle m_progressStyle = ProgressStyle::Ring;
+    bool m_threeD = false;
+    double m_depth = 50.0;
+    double m_tilt = 30.0;
+    BodyShape m_bodyShape = BodyShape::Box;
+    double m_explode = 0.0;
+    int m_explodeSlice = -1;
     QList<Color> m_colors;
     QString m_colorScheme = QStringLiteral("standard");
     Color m_textColor{0x26, 0x26, 0x26};

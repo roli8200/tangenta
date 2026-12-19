@@ -320,19 +320,19 @@ One to sixteen photo fields: one large photo, two side by side or one above the 
 
 ### Photo and Text {#simple-layouts-phototext}
 
-A photo with a title and text: photo at the top and text below, photo on the left and text on the right, a full-page photo with a title box, a photo with a caption, two photos with a title, three photos each with a text, a round photo with text, a magazine page with two text columns, a Swiss grid with a side column, a portrait with a round photo, a Polaroid with text, a gallery photo with lots of white space, a photo strip, an offset title box on the photo and text between two photos.
+A photo with a title and text: photo at the top and text below, photo on the left and text on the right, a full-page photo with a title box, a photo with a caption, two photos with a title, three photos each with a text, a round photo with text, a magazine page with two text columns, a Swiss grid with a side column, a portrait with a round photo, a Polaroid with text, a gallery photo with lots of white space, a photo strip, an offset title box on the photo and text between two photos. Also a wide photo with two text columns, two photos side by side with text below, a photo bleeding off the right edge, three photos one above the other, a round photo with centered text, two photos with a caption, a photo bleeding off the bottom edge, a photo with a quote, a photo with a bulleted list and two photos diagonally with texts.
 
 ### Text {#simple-layouts-text}
 
-Pages with text only: title and subtitle, title and text, title with two or three columns, a quote, a list and a program with times (a tab between the time and the program item). Also asymmetric pages with a side column, large type, questions and answers, three numbered steps, two articles one above the other, two lists compared and a title at the bottom with lots of white space.
+Pages with text only: title and subtitle, title and text, title with two or three columns, a quote, a list and a program with times (a tab between the time and the program item). Also asymmetric pages with a side column, large type, questions and answers, three numbered steps, two articles one above the other, two lists compared and a title at the bottom with lots of white space. New are a title with four columns, a notice with date and place, a chapter opening with a large initial, an information sheet with a box, questions on the left and answers on the right, a poem in a narrow column, a table of contents, three sections with subheadings, a weekly plan and a contact sheet with four fields.
 
 ### With Color Block {#simple-layouts-color}
 
-Layouts with an area in the main color of the document (with a CI package, its brand color): color band at the top, photo with a color band at the bottom, half photo and half color, color area on the left, an invitation card on a softly tinted background, a photo on a color area, a quote between two photos, a photo on an offset color area, a narrow color stripe, a title box in the middle of the photo, a colored frame, a color corner, a checkerboard of photos and color areas, three color cards, a color label and a color band across the photo. The texts on the color area are light. You change the color as for any object in the [context bar](#simple-context).
+Layouts with an area in the main color of the document (with a CI package, its brand color): color band at the top, photo with a color band at the bottom, half photo and half color, color area on the left, an invitation card on a softly tinted background, a photo on a color area, a quote between two photos, a photo on an offset color area, a narrow color stripe, a title box in the middle of the photo, a colored frame, a color corner, a checkerboard of photos and color areas, three color cards, a color label and a color band across the photo. Also a staircase of color areas over the photo, a grid of photos and color, a color column between two photos, a frame of color bars, three color bands at the top, a dark area with a photo, two photos above a color area, two color areas next to the photo, a small photo on a large color area, a title box at the top left on the photo, a photo between two color areas, three photos above a color stripe, a quote on color, four color stripes at the edge and a dark area with two text columns. The texts on the color area are light. You change the color as for any object in the [context bar](#simple-context).
 
 ### Layouts by Occasion {#simple-layouts-occasions}
 
-Further categories set up a page for a specific purpose: **Flyer**, **Poster**, **Invitation**, **Greeting Card**, **Business Card**, **Letter**, **Invoice and Quote**, **Menu**, **Social Media** and **Presentation**. They are arrangements of placeholders, not finished templates: photo fields, sample texts, lines and color areas within the type area, with a margin to the edge. Each category offers 13 to 21 different arrangements, for example Swiss grid, magazine title, split pages, color frames, Polaroids and round photos, price lists, programs with times, voucher, invoice by time spent, payment reminder, delivery note, festive menu, team and timeline slides.
+Further categories set up a page for a specific purpose: **Flyer**, **Poster**, **Invitation**, **Greeting Card**, **Business Card**, **Letter**, **Invoice and Quote**, **Menu**, **Social Media** and **Presentation**. They are arrangements of placeholders, not finished templates: photo fields, sample texts, lines and color areas within the type area, with a margin to the edge. Each category offers 18 to 31 different arrangements, for example Swiss grid, magazine title, split pages, color frames, Polaroids and round photos, price lists, programs with times, voucher, invoice by time spent, payment reminder, delivery note, festive menu, team and timeline slides, folded cards, cards with a photo pocket, business cards with a photo or a color corner, letters with a logo field or a side column, key figure, milestone and package slides.
 
 - Each layout is meant for certain formats, such as "Business card 85 × 55 mm" or "Slide 16:9 or 4:3"; the tooltip of the tile names them. The layouts for the orientation of your page (portrait, landscape, square) come first in each category. They still adapt to other formats.
 - **Letter** and **Invoice and Quote** place the address according to the Swiss standard (SN 010130) on the right in the window of a C5/C6 envelope: 118 mm from the left and 50 mm from the top edge. **Invoice with QR-bill** adds the payment part with receipt at the bottom (210 × 105 mm), with payee, currency and language from **Tools › Options › Global › QR-bill**; the other fields end above it. On a page smaller than A4 portrait, the payment part is left out.
@@ -439,27 +439,29 @@ An icon is placed on the page as vector curves, in the text color of the documen
 
 ### Badges and stickers {#simple-elemente-stickers}
 
-Around 40 ready-made eye-catchers for posters and flyers: seals ("New", "Top", "Quality", "Organic"), bursts ("Sale", "Offer", "Wow!"), labels and price tags, ribbons ("Bestseller", "Grand Opening"), corner ribbons, stamps ("Limited") and speech bubbles with text.
+Around 90 ready-made eye-catchers for posters and flyers, sorted into groups: **Seals and quality** ("New", "Guarantee", "Tested", "Premium", "Organic"), **Ribbons and corners** (swallowtail ribbon, arched ribbon, pennant, bookmark), **Labels and tags** (price tag, gift tag, name tag, ticket), **Notices and signs**, **Stamps** ("Paid", "Done", "Original", "Sample", "Draft"), **Prices and promotions** ("Sale", "−30%", "2 for 1", "Black Week", "Free Shipping"), **Speech bubbles and social** ("Hello!", "Like", "Live", "Subscribe"), **Occasions and seasons** (anniversary 10, 25 and 50 years, New Year, Easter, autumn, winter, Christmas, "Newly Opened") and **Ratings and awards** (5 stars, medals for 1st to 3rd place, trophy, "Winner", "Test Winner").
 
 A sticker is a group of shapes and text. Change the text with a double-click and the color in the context bar. The texts appear in the language of the user interface.
 
 ### Frames and grids {#simple-elemente-frames}
 
-**Photo frames** are empty frames for a photo, more than 120 in nine groups:
+**Photo frames** are empty frames for a photo, about 340 in eleven groups:
 
 | Group | Frames |
 |---|---|
-| **Basic Shapes** | circle, square, rounded, oval, arch, hexagon, star, heart, triangle, diamond, capsule, drop, cloud, speech bubble, seal, shield, ticket … |
-| **Film and Photo** | Polaroid, instant photo landscape and stacked, film strip, negative, slide, photo strip, print with a white border, photo corners, postage stamp |
-| **Devices** | phone (also landscape and with a button), tablet, laptop, monitor, monitor with a chin, watch, browser window, TV: the screen is the frame |
-| **Paper** | torn paper, paper strip, photo with tape, curled corner, dog-ear, note with a pin, paper stack, deckle edge |
+| **Basic Shapes** | circle, square, rounded, oval, arch, hexagon, star, heart, triangle, diamond, capsule, drop, cloud, speech bubble, seal, shield, ticket; also squircle, soft shapes, arch and double arch with a border, pennant, slanted, wave at the top, pebble and bean … |
+| **Film and Photo** | Polaroid, instant photo landscape and stacked, film strip, negative, slide, photo strip, print with a white border, photo corners, postage stamp, contact sheet, mat, wooden picture frame, ID card, photo on a clip |
+| **Devices** | phone (also landscape and with a button), tablet, laptop, monitor, monitor with a chin, watch, browser window, TV: the screen is the frame, handheld console, digital camera, tablet with a keyboard, screen on a tripod |
+| **Paper** | torn paper, paper strip, photo with tape, curled corner, dog-ear, note with a pin, paper stack, deckle edge, paper with a wavy and a zigzag edge, photo with a pushpin, photo in an envelope |
 | **Flowers**, **Paint Splashes** | blossoms, cloverleaf, quatrefoil; organic shapes with a splash of paint in the main or secondary color behind them |
-| **Retro** | ornamental frames, oval and with arches, Art Deco, double frame, cartouche, window arch, dot wreath, vintage label, rays, wavy edge |
+| **Retro** | ornamental frames, oval and with arches, Art Deco, double frame, cartouche, window arch, dot wreath, vintage label, rays, wavy edge, rainbow, stripes, checkerboard, TV, camera and cassette |
+| **Celebrations and occasions** | Christmas bauble, spiked star, heart with a border, double heart, Easter egg, gift tag, wreath, balloon, bunting, Christmas tree, bow |
+| **Collages** | several photo frames in one shape: diagonally split, circles, honeycomb, row of arches, mixed shapes, triangles, magazine and staircase |
 | **Letters**, **Numbers** | A to Z and 0 to 9 in a bold font: the photo fills the character |
 
 Ornaments, paint splashes and device colors are part of the frame: select it and change the color in the context bar. An empty frame shows "Drag a photo here".
 
-**Grids and Collages** divide the page into 2 to 25 fields, about 160 arrangements sorted by the number of fields: even grids, one large field with small ones next to it, mosaics and pinwheels, for example "Grid: 2 × 2" or "Grid: 5 Cells, Variant 3". The grid fills the page within the margins, with a small gap between the fields. Each field is a photo frame. You find whole pages with text and images under [Templates](#simple-vorlagen).
+**Grids and Collages** divide the page into 2 to 25 fields, about 165 arrangements sorted by the number of fields: even grids, one large field with small ones next to it, mosaics and pinwheels, for example "Grid: 2 × 2" or "Grid: 5 Cells, Variant 3". The grid fills the page within the margins, with a small gap between the fields. Each field is a photo frame. You find whole pages with text and images under [Templates](#simple-vorlagen).
 
 How a photo gets into the frame:
 
@@ -470,20 +472,22 @@ The photo fills the frame and is centered. A double-click on the frame selects t
 
 ### Tables {#simple-elemente-tables}
 
-About 30 ready-designed tables, sorted by purpose. Each has a colored header, many also have stripes, colored labels or a total row. Simply replace the sample texts with your own.
+Almost 60 ready-designed tables, sorted by purpose. Each has a colored header, many also have stripes, colored labels, merged cells across several rows or columns, a header on two levels or a highlighted total row. Simply replace the sample texts with your own.
 
 | Group | Tables |
 |---|---|
 | **Basics** | empty tables in six styles: Header and Lines, Banded, Plain, Title and Header, Rounded, With Border |
 | **Tracking** | Inventory (with images), Contact List, Leads, Orders, Member List |
-| **Calculation** | Budget, Cost Table, Invoice Items (with VAT), Savings Plan, Expense Report |
+| **Calculation** | Budget, Cost Table, Invoice Items (with VAT), Savings Plan, Expense Report, Quote with Discount, Quarterly Report, Annual Budget, Club Treasury, Inventory with Value, Key Figures with Previous Year, Logbook, Membership Fees, Time Tracking, Timesheet, Payslip, Target vs. Actual |
 | **Tasks** | Task Tracker, Checklist, Project Plan, Plan an Event |
-| **Planning** | Weekly Plan, Daily Schedule, Timetable, Meal Plan, Shift Schedule |
-| **Education** | Attendance List, Grade List, Homework |
-| **Pricing** | Price List, Compare Plans, Drinks Menu, Packages |
+| **Planning** | Weekly Plan, Daily Schedule, Timetable, Meal Plan, Shift Schedule, Monthly Calendar, Assignment Plan with Blocks, Schedule with Bars, Conference Program, Timetable with Double Lessons |
+| **Education** | Attendance List, Grade List, Homework, Report Card with Average |
+| **Pricing** | Price List, Compare Plans, Drinks Menu, Packages, Price List with Groups, Comparison with Checkmarks |
+| **Styled** | Ranking, Nutrition Facts, Project Costs by Phase, Key Figure Cards, Utilization (color scale), Game Night |
 
 - **Changing text:** Double-click in a cell and type, as with any [table](03-werkzeuge.md#tool-table).
-- **Totals calculate themselves:** Budget, Cost Table, Invoice Items, Savings Plan, Expense Report and Grade List contain formulas such as `=SUMME(B3:B7)` or `=MITTELWERT(B3:D3)` (the German names of SUM and AVERAGE). If you change a number, the total is correct right away. Amounts appear as currency, for example "CHF 2’000.00". Numbers and currency follow the Windows region settings, not the user interface language: with the region set to Germany, the same amount reads "2.000,00 €". The currency is the euro or the US dollar where the region uses it, otherwise Swiss francs.
+- **Merged cells:** Quarterly Report, Timesheet and Target vs. Actual have a header on two levels; Annual Budget, Report Card and Project Costs group rows together; Timetable, Assignment Plan and Schedule show double lessons, shifts and bars as one cell. You merge further cells as in any [table](03-werkzeuge.md#tool-table) with **Merge Cells** in the **Table** menu.
+- **Totals calculate themselves:** Budget, Cost Table, Invoice Items, Quote (discount, VAT 8.1% and total), Quarterly Report, Inventory, Key Figures, Time Tracking, Payslip, Ranking, Savings Plan, Expense Report and Grade List contain formulas such as `=SUMME(B3:B7)` or `=MITTELWERT(B3:D3)` (the German names of SUM and AVERAGE). If you change a number, the total is correct right away. Amounts appear as currency, for example "CHF 2’000.00". Numbers and currency follow the Windows region settings, not the user interface language: with the region set to Germany, the same amount reads "2.000,00 €". The currency is the euro or the US dollar where the region uses it, otherwise Swiss francs.
 - **Labels:** Statuses such as "Done", "In Progress" or "Open" and categories are on a colored tag. Type the text as usual; the color of the tag is the fill color of the cell.
 - **Image cells:** In the Inventory, the **Image** column shows empty image fields. Drag a photo onto one, or select the table and click a photo in the **Photos** tab: it fills the next empty field.
 
@@ -499,7 +503,7 @@ A different style only changes the look; title, header and total row stay. New r
 
 ### Charts {#simple-elemente-charts}
 
-A gallery of templates in five groups. Each template is a real chart with suitable sample data:
+A gallery with templates in six groups. Each template is a real chart with matching sample data:
 
 | Group | Templates |
 |---|---|
@@ -508,11 +512,13 @@ A gallery of templates in five groups. Each template is a real chart with suitab
 | **Pie and Donut** | Pie, Donut, Half Donut, Semicircle |
 | **Areas** | Area, Stacked Areas, Smooth Area |
 | **Progress** | Progress, Progress Bar, Gauge |
+| **3D** | 31 templates: Columns 3D (single, clustered, stacked, 100%), Cylinders (single, clustered, stacked), Cones and Pyramids (single, stacked), Bars 3D (single, clustered, stacked, 100%), Bars as Cylinders, Cones or Pyramids, Pie 3D (also pulled out and highlighted), Donut 3D (also pulled out), Half Donut 3D, Semicircle 3D, Areas 3D (one behind the other, stacked, 100%, smooth), Lines 3D (also smooth) |
 
 - A click inserts the chart in the middle of the visible page; dragging places it where you release it.
 - **Add Data** (at the top in **Show all ›**) opens [Chart data](04-objekte.md#dlg-chart): choose the type and type in your own numbers or paste them from Excel and Calc.
 - Change the numbers of an inserted chart with **Edit Data …** in the context bar or by double-clicking the chart.
 - **100%** shows the shares per category: every column reaches 100%. **Half Donut**, **Semicircle** and **Gauge** draw only half of the circle, from the left over the top to the right.
+- **3D** shows columns and bars as solids in front of a floor and a back wall, pie and donut tilted with a side wall, areas and lines as ribbons one behind the other. The labels stay flat and easy to read. Any chart (except progress) can also be shown in 3D afterwards with **3D** in the context bar: there you also choose the body shape (cuboid, cylinder, cone, pyramid), the tilt and, for pie and donut, **Pull out slices**.
 
 Everything else is described under [Charts](04-objekte.md#charts) and [Chart data](04-objekte.md#dlg-chart).
 
@@ -616,7 +622,7 @@ Under **Font Combinations** are about 100 ready-made text designs. Each one is a
 |---|---|
 | **Titles and Subheadings** | Headline with Subheading, Title with Bar, Tag or Highlighter, Chapter, big number |
 | **Sales and Discounts** | Triple Sale, Big Percent, Sale Button, Sale Ribbon, Black Week, Clearance, Discount Tag |
-| **Prices and Offers** | Price, Price Tag, Price in a Circle, 2 for 1, New Collection, Free Delivery, Voucher |
+| **Prices and promotions** | Price, Price Tag, Price in a Circle, 2 for 1, New Collection, Free Delivery, Voucher |
 | **Occasions and Events** | Summer Party, Festival, Opening, Concert, Farmers’ Market, Pool Party, Game Night, Book Reading |
 | **Invitations and Save the Date** | Invitation, You’re Invited, Save the Date with frame or date, dinner, birthday, Wedding |
 | **Quotes and Notices** | Quote, Framed Quote, Saying, Did you know?, Fact in Numbers, Important Notice, Handwritten Note |
@@ -800,7 +806,7 @@ The context bar at the top shows only the essentials for what you have selected.
 | Graphic (multicolored) | **Change Colors** instead of **Fill**, see [Changing colors](#simple-graphics-colors), plus **Outline**, **Transparency** and **Mirror** |
 | Line | **Color**, **Width**, **Dash Type**, **Line Ends** (also **Start** and **End** separately, see [Lines](#simple-elemente-lines)), **Transparency**, **Mirror** |
 | Image | the image tools, see [Editing images](#simple-image); plus **Border**, **Transparency** and **Mirror** |
-| Chart | **Type**, **Edit Data …**, **Colors**, **Legend**, show values, stacked, **Transparency** |
+| Chart | **Type**, **Edit Data …**, **Colors**, **Legend**, show values, stacked, **3D**, **Transparency** |
 | Table | **Style**, **Color**, **Lines**, **Transparency**, see [Tables](#simple-elemente-tables) |
 
 For every selection there are also: **Position** (forward and backward, align to the page, see [Position](#simple-position)), **Format Painter** (see [Format Painter](#simple-format-painter)), **Duplicate** (`Ctrl+D`), **Delete** (`Del`), **Lock** or **Unlock** and **More …**.
