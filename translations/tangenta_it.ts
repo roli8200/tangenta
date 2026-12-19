@@ -3774,6 +3774,50 @@
         <translation>Dimensione del foro in percentuale</translation>
     </message>
     <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>Körperform</source>
+        <translation>Forma</translation>
+    </message>
+    <message>
+        <source>Quader</source>
+        <translation>Parallelepipedo</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>Cono</translation>
+    </message>
+    <message>
+        <source>Pyramide</source>
+        <translation>Piramide</translation>
+    </message>
+    <message>
+        <source>Tiefe in Prozent</source>
+        <translation>Profondità in percentuale</translation>
+    </message>
+    <message>
+        <source>Neigung</source>
+        <translation>Inclinazione</translation>
+    </message>
+    <message>
+        <source>Stücke herausziehen in Prozent</source>
+        <translation>Estrai le fette in percentuale</translation>
+    </message>
+    <message>
+        <source>Herausgezogen</source>
+        <translation>Estratte</translation>
+    </message>
+    <message>
+        <source>Alle Stücke</source>
+        <translation>Tutte le fette</translation>
+    </message>
+    <message>
+        <source>Stück %1</source>
+        <translation>Fetta %1</translation>
+    </message>
+    <message>
         <source>Schriftgrösse in Punkt</source>
         <translation>Dimensione font in punti</translation>
     </message>
@@ -6765,6 +6809,58 @@ Viene restituito il valore dell’ultima espressione (per i dati usare JSON.stri
         <translation>Massimo:</translation>
     </message>
     <message>
+        <source>3D-Darstellung</source>
+        <translation>Vista 3D</translation>
+    </message>
+    <message>
+        <source>Tiefe:</source>
+        <translation>Profondità:</translation>
+    </message>
+    <message>
+        <source>50 % = Säulen so tief wie breit</source>
+        <translation>50 % = colonne profonde quanto larghe</translation>
+    </message>
+    <message>
+        <source>Neigung:</source>
+        <translation>Inclinazione:</translation>
+    </message>
+    <message>
+        <source>Wie stark man von oben auf das Diagramm sieht</source>
+        <translation>Quanto si guarda il grafico dall'alto</translation>
+    </message>
+    <message>
+        <source>3D:</source>
+        <translation>3D:</translation>
+    </message>
+    <message>
+        <source>Quader</source>
+        <translation>Parallelepipedo</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>Cilindro</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>Cono</translation>
+    </message>
+    <message>
+        <source>Pyramide</source>
+        <translation>Piramide</translation>
+    </message>
+    <message>
+        <source>Körperform:</source>
+        <translation>Forma:</translation>
+    </message>
+    <message>
+        <source>Abstand der herausgezogenen Stücke in Prozent des Radius</source>
+        <translation>Distanza delle fette estratte in percentuale del raggio</translation>
+    </message>
+    <message>
+        <source>Herausziehen:</source>
+        <translation>Estrazione:</translation>
+    </message>
+    <message>
         <source>Ring</source>
         <translation>Anello</translation>
     </message>
@@ -6862,6 +6958,14 @@ Viene restituito il valore dell’ultima espressione (per i dati usare JSON.stri
     <message>
         <source>In «%1» stehen keine Zahlen.</source>
         <translation>«%1» non contiene numeri.</translation>
+    </message>
+    <message>
+        <source>Alle Stücke</source>
+        <translation>Tutte le fette</translation>
+    </message>
+    <message>
+        <source>Stück %1</source>
+        <translation>Fetta %1</translation>
     </message>
     <message>
         <source>Farbe von «%1»</source>
@@ -23934,6 +24038,54 @@ Modificare la scelta rapida: a destra in &apos;Scelte rapide da tastiera&apos;</
         <translation>In pila</translation>
     </message>
     <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
+        <source>3D-Darstellung</source>
+        <translation>Vista 3D</translation>
+    </message>
+    <message>
+        <source>Quader</source>
+        <translation>Parallelepipedo</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>Cilindro</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>Cono</translation>
+    </message>
+    <message>
+        <source>Pyramide</source>
+        <translation>Piramide</translation>
+    </message>
+    <message>
+        <source>Körperform</source>
+        <translation>Forma</translation>
+    </message>
+    <message>
+        <source>Flach von vorne</source>
+        <translation>Piatto, di fronte</translation>
+    </message>
+    <message>
+        <source>Leicht von oben</source>
+        <translation>Leggermente dall'alto</translation>
+    </message>
+    <message>
+        <source>Steil von oben</source>
+        <translation>Molto dall'alto</translation>
+    </message>
+    <message>
+        <source>Neigung</source>
+        <translation>Inclinazione</translation>
+    </message>
+    <message>
+        <source>Stücke herausziehen</source>
+        <translation>Estrai le fette</translation>
+    </message>
+    <message>
         <source>Art des Diagramms: %1</source>
         <translation>Tipo di grafico: %1</translation>
     </message>
@@ -29225,6 +29377,942 @@ Un clic imposta lo sfondo della pagina</translation>
         <translation>Quarti di cerchio</translation>
     </message>
     <message>
+        <source>GARANTIE</source>
+        <translation>GARANZIA</translation>
+    </message>
+    <message>
+        <source>Rosette «Garantie»</source>
+        <translation>Rosetta «Garanzia»</translation>
+    </message>
+    <message>
+        <source>Siegel und Qualität</source>
+        <translation>Sigilli e qualità</translation>
+    </message>
+    <message>
+        <source>GEPRÜFT</source>
+        <translation>TESTATO</translation>
+    </message>
+    <message>
+        <source>Siegel «Geprüft»</source>
+        <translation>Sigillo «Testato»</translation>
+    </message>
+    <message>
+        <source>PREMIUM</source>
+        <translation>PREMIUM</translation>
+    </message>
+    <message>
+        <source>Siegel «Premium»</source>
+        <translation>Sigillo «Premium»</translation>
+    </message>
+    <message>
+        <source>REGIONAL</source>
+        <translation>REGIONALE</translation>
+    </message>
+    <message>
+        <source>AUS DER REGION</source>
+        <translation>DELLA REGIONE</translation>
+    </message>
+    <message>
+        <source>Siegel «Regional»</source>
+        <translation>Sigillo «Regionale»</translation>
+    </message>
+    <message>
+        <source>SICHER</source>
+        <translation>SICURO</translation>
+    </message>
+    <message>
+        <source>Schild «Sicher»</source>
+        <translation>Cartello «Sicuro»</translation>
+    </message>
+    <message>
+        <source>NEU EINGETROFFEN</source>
+        <translation>NOVITÀ</translation>
+    </message>
+    <message>
+        <source>Schwalbenband «Neu eingetroffen»</source>
+        <translation>Nastro a coda di rondine «Novità»</translation>
+    </message>
+    <message>
+        <source>Bänder und Ecken</source>
+        <translation>Nastri e angoli</translation>
+    </message>
+    <message>
+        <source>SONDERANGEBOT</source>
+        <translation>OFFERTA SPECIALE</translation>
+    </message>
+    <message>
+        <source>Bogenband «Sonderangebot»</source>
+        <translation>Nastro ad arco «Offerta speciale»</translation>
+    </message>
+    <message>
+        <source>FAVORIT</source>
+        <translation>PREFERITO</translation>
+    </message>
+    <message>
+        <source>Medaillon-Band «Favorit»</source>
+        <translation>Nastro medaglione «Preferito»</translation>
+    </message>
+    <message>
+        <source>BEST</source>
+        <translation>MIGLIOR</translation>
+    </message>
+    <message>
+        <source>PREIS</source>
+        <translation>PREZZO</translation>
+    </message>
+    <message>
+        <source>Fahne «Bestpreis»</source>
+        <translation>Bandiera «Miglior prezzo»</translation>
+    </message>
+    <message>
+        <source>−10 %</source>
+        <translation>−10 %</translation>
+    </message>
+    <message>
+        <source>Ecke «Rabatt»</source>
+        <translation>Angolo «Sconto»</translation>
+    </message>
+    <message>
+        <source>Lesezeichen «Tipp»</source>
+        <translation>Segnalibro «Consiglio»</translation>
+    </message>
+    <message>
+        <source>JETZT</source>
+        <translation>ORA</translation>
+    </message>
+    <message>
+        <source>ENTDECKEN</source>
+        <translation>SCOPRI</translation>
+    </message>
+    <message>
+        <source>Pfeilband «Jetzt entdecken»</source>
+        <translation>Nastro a freccia «Scopri ora»</translation>
+    </message>
+    <message>
+        <source>FÜR</source>
+        <translation>PER</translation>
+    </message>
+    <message>
+        <source>DICH</source>
+        <translation>TE</translation>
+    </message>
+    <message>
+        <source>Anhänger «Für dich»</source>
+        <translation>Cartellino «Per te»</translation>
+    </message>
+    <message>
+        <source>Etiketten und Anhänger</source>
+        <translation>Etichette e cartellini</translation>
+    </message>
+    <message>
+        <source>CHF</source>
+        <translation>CHF</translation>
+    </message>
+    <message>
+        <source>Anhänger «Preis»</source>
+        <translation>Cartellino «Prezzo»</translation>
+    </message>
+    <message>
+        <source>NEU IM</source>
+        <translation>NOVITÀ</translation>
+    </message>
+    <message>
+        <source>SORTIMENT</source>
+        <translation>IN ASSORTIMENTO</translation>
+    </message>
+    <message>
+        <source>Etikett «Neu im Sortiment»</source>
+        <translation>Etichetta «Novità in assortimento»</translation>
+    </message>
+    <message>
+        <source>HALLO</source>
+        <translation>CIAO</translation>
+    </message>
+    <message>
+        <source>ICH BIN</source>
+        <translation>SONO</translation>
+    </message>
+    <message>
+        <source>Namensschild «Hallo, ich bin»</source>
+        <translation>Cartellino nome «Ciao, sono»</translation>
+    </message>
+    <message>
+        <source>EINTRITT</source>
+        <translation>INGRESSO</translation>
+    </message>
+    <message>
+        <source>FREI</source>
+        <translation>LIBERO</translation>
+    </message>
+    <message>
+        <source>Ticket «Eintritt frei»</source>
+        <translation>Biglietto «Ingresso libero»</translation>
+    </message>
+    <message>
+        <source>!</source>
+        <translation>!</translation>
+    </message>
+    <message>
+        <source>Plakette «Wichtig»</source>
+        <translation>Targhetta «Importante»</translation>
+    </message>
+    <message>
+        <source>Hinweise und Schilder</source>
+        <translation>Avvisi e cartelli</translation>
+    </message>
+    <message>
+        <source>RECHNUNG</source>
+        <translation>FATTURA</translation>
+    </message>
+    <message>
+        <source>BEZAHLT</source>
+        <translation>PAGATA</translation>
+    </message>
+    <message>
+        <source>Stempel «Bezahlt»</source>
+        <translation>Timbro «Pagata»</translation>
+    </message>
+    <message>
+        <source>Stempel</source>
+        <translation>Timbri</translation>
+    </message>
+    <message>
+        <source>ERLEDIGT</source>
+        <translation>EVASO</translation>
+    </message>
+    <message>
+        <source>Stempel «Erledigt»</source>
+        <translation>Timbro «Evaso»</translation>
+    </message>
+    <message>
+        <source>ORIGINAL</source>
+        <translation>ORIGINALE</translation>
+    </message>
+    <message>
+        <source>Stempel «Original»</source>
+        <translation>Timbro «Originale»</translation>
+    </message>
+    <message>
+        <source>MUSTER</source>
+        <translation>CAMPIONE</translation>
+    </message>
+    <message>
+        <source>Stempel «Muster»</source>
+        <translation>Timbro «Campione»</translation>
+    </message>
+    <message>
+        <source>GENEHMIGT</source>
+        <translation>APPROVATO</translation>
+    </message>
+    <message>
+        <source>Stempel «Genehmigt»</source>
+        <translation>Timbro «Approvato»</translation>
+    </message>
+    <message>
+        <source>ENTWURF</source>
+        <translation>BOZZA</translation>
+    </message>
+    <message>
+        <source>Stempel «Entwurf»</source>
+        <translation>Timbro «Bozza»</translation>
+    </message>
+    <message>
+        <source>KONTROLLIERT</source>
+        <translation>CONTROLLATO</translation>
+    </message>
+    <message>
+        <source>DATUM</source>
+        <translation>DATA</translation>
+    </message>
+    <message>
+        <source>VISUM</source>
+        <translation>VISTO</translation>
+    </message>
+    <message>
+        <source>Stempel «Kontrolliert»</source>
+        <translation>Timbro «Controllato»</translation>
+    </message>
+    <message>
+        <source>Rabatt −30 %</source>
+        <translation>Sconto −30 %</translation>
+    </message>
+    <message>
+        <source>Preise und Aktionen</source>
+        <translation>Prezzi e promozioni</translation>
+    </message>
+    <message>
+        <source>2 FÜR 1</source>
+        <translation>2 PER 1</translation>
+    </message>
+    <message>
+        <source>Kreis «2 für 1»</source>
+        <translation>Cerchio «2 per 1»</translation>
+    </message>
+    <message>
+        <source>BLACK WEEK</source>
+        <translation>BLACK WEEK</translation>
+    </message>
+    <message>
+        <source>BIS −50 %</source>
+        <translation>FINO A −50 %</translation>
+    </message>
+    <message>
+        <source>Schild «Black Week»</source>
+        <translation>Cartello «Black Week»</translation>
+    </message>
+    <message>
+        <source>NUR</source>
+        <translation>SOLO</translation>
+    </message>
+    <message>
+        <source>Preisburst «Nur 9.90»</source>
+        <translation>Stella prezzo «Solo 9.90»</translation>
+    </message>
+    <message>
+        <source>29.–</source>
+        <translation>29.–</translation>
+    </message>
+    <message>
+        <source>19.–</source>
+        <translation>19.–</translation>
+    </message>
+    <message>
+        <source>Etikett «Neuer Preis»</source>
+        <translation>Etichetta «Nuovo prezzo»</translation>
+    </message>
+    <message>
+        <source>GRATIS DAZU</source>
+        <translation>IN OMAGGIO</translation>
+    </message>
+    <message>
+        <source>Geschenkbox «Gratis dazu»</source>
+        <translation>Scatola regalo «In omaggio»</translation>
+    </message>
+    <message>
+        <source>JUBILÄUM</source>
+        <translation>ANNIVERSARIO</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Jubiläum «10 Jahre»</source>
+        <translation>Anniversario «10 anni»</translation>
+    </message>
+    <message>
+        <source>Anlässe und Saison</source>
+        <translation>Occasioni e stagioni</translation>
+    </message>
+    <message>
+        <source>25</source>
+        <translation>25</translation>
+    </message>
+    <message>
+        <source>Jubiläum «25 Jahre»</source>
+        <translation>Anniversario «25 anni»</translation>
+    </message>
+    <message>
+        <source>SEIT</source>
+        <translation>DA</translation>
+    </message>
+    <message>
+        <source>JAHREN</source>
+        <translation>ANNI</translation>
+    </message>
+    <message>
+        <source>Jubiläum «50 Jahre»</source>
+        <translation>Anniversario «50 anni»</translation>
+    </message>
+    <message>
+        <source>FROHES</source>
+        <translation>BUON</translation>
+    </message>
+    <message>
+        <source>NEUES</source>
+        <translation>ANNO</translation>
+    </message>
+    <message>
+        <source>JAHR</source>
+        <translation>NUOVO</translation>
+    </message>
+    <message>
+        <source>Siegel «Frohes neues Jahr»</source>
+        <translation>Sigillo «Buon anno nuovo»</translation>
+    </message>
+    <message>
+        <source>OSTERN</source>
+        <translation>PASQUA</translation>
+    </message>
+    <message>
+        <source>Osterei «Ostern»</source>
+        <translation>Uovo di Pasqua «Pasqua»</translation>
+    </message>
+    <message>
+        <source>HERBST</source>
+        <translation>AUTUNNO</translation>
+    </message>
+    <message>
+        <source>Herbstblatt «Herbst»</source>
+        <translation>Foglia d'autunno «Autunno»</translation>
+    </message>
+    <message>
+        <source>WINTER</source>
+        <translation>INVERNO</translation>
+    </message>
+    <message>
+        <source>Schneeflocke «Winter»</source>
+        <translation>Fiocco di neve «Inverno»</translation>
+    </message>
+    <message>
+        <source>ERÖFFNET</source>
+        <translation>APERTO</translation>
+    </message>
+    <message>
+        <source>Schild «Neu eröffnet»</source>
+        <translation>Cartello «Nuova apertura»</translation>
+    </message>
+    <message>
+        <source>HERZLICHEN</source>
+        <translation>TANTI</translation>
+    </message>
+    <message>
+        <source>GLÜCKWUNSCH</source>
+        <translation>AUGURI</translation>
+    </message>
+    <message>
+        <source>Konfetti «Gratulation»</source>
+        <translation>Coriandoli «Congratulazioni»</translation>
+    </message>
+    <message>
+        <source>ALLES</source>
+        <translation>TANTO</translation>
+    </message>
+    <message>
+        <source>LIEBE</source>
+        <translation>AMORE</translation>
+    </message>
+    <message>
+        <source>Herz «Alles Liebe»</source>
+        <translation>Cuore «Con affetto»</translation>
+    </message>
+    <message>
+        <source>Etikett «Live»</source>
+        <translation>Etichetta «Live»</translation>
+    </message>
+    <message>
+        <source>Sprechblasen und Social</source>
+        <translation>Fumetti e social</translation>
+    </message>
+    <message>
+        <source>NEU IM SHOP</source>
+        <translation>NOVITÀ NELLO SHOP</translation>
+    </message>
+    <message>
+        <source>Etikett «Neu im Shop»</source>
+        <translation>Etichetta «Novità nello shop»</translation>
+    </message>
+    <message>
+        <source>ABONNIEREN</source>
+        <translation>ISCRIVITI</translation>
+    </message>
+    <message>
+        <source>Knopf «Abonnieren»</source>
+        <translation>Pulsante «Iscriviti»</translation>
+    </message>
+    <message>
+        <source>VIDEO</source>
+        <translation>VIDEO</translation>
+    </message>
+    <message>
+        <source>Knopf «Video»</source>
+        <translation>Pulsante «Video»</translation>
+    </message>
+    <message>
+        <source>Bewertung «5 Sterne»</source>
+        <translation>Valutazione «5 stelle»</translation>
+    </message>
+    <message>
+        <source>TOP BEWERTET</source>
+        <translation>TOP VALUTATO</translation>
+    </message>
+    <message>
+        <source>Bewertung und Auszeichnung</source>
+        <translation>Valutazioni e riconoscimenti</translation>
+    </message>
+    <message>
+        <source>PLATZ</source>
+        <translation>POSTO</translation>
+    </message>
+    <message>
+        <source>Medaille «Platz 1»</source>
+        <translation>Medaglia «1º posto»</translation>
+    </message>
+    <message>
+        <source>Medaille «Platz 2»</source>
+        <translation>Medaglia «2º posto»</translation>
+    </message>
+    <message>
+        <source>Medaille «Platz 3»</source>
+        <translation>Medaglia «3º posto»</translation>
+    </message>
+    <message>
+        <source>GEWINNER</source>
+        <translation>VINCITORE</translation>
+    </message>
+    <message>
+        <source>Siegel «Gewinner»</source>
+        <translation>Sigillo «Vincitore»</translation>
+    </message>
+    <message>
+        <source>SIEGER</source>
+        <translation>CAMPIONE</translation>
+    </message>
+    <message>
+        <source>Pokal «Sieger»</source>
+        <translation>Coppa «Campione»</translation>
+    </message>
+    <message>
+        <source>TEST</source>
+        <translation>TEST</translation>
+    </message>
+    <message>
+        <source>SEHR GUT</source>
+        <translation>MOLTO BUONO</translation>
+    </message>
+    <message>
+        <source>Siegel «Testsieger»</source>
+        <translation>Sigillo «Vincitore del test»</translation>
+    </message>
+    <message>
+        <source>Plakette «Top 10»</source>
+        <translation>Targhetta «Top 10»</translation>
+    </message>
+    <message>
+        <source>Antenne</source>
+        <translation>Antenna</translation>
+    </message>
+    <message>
+        <source>Aufhängung</source>
+        <translation>Sospensione</translation>
+    </message>
+    <message>
+        <source>Aufsatz</source>
+        <translation>Parte superiore</translation>
+    </message>
+    <message>
+        <source>Auslöser</source>
+        <translation>Pulsante di scatto</translation>
+    </message>
+    <message>
+        <source>Ausweiskarte</source>
+        <translation>Tessera d'identità</translation>
+    </message>
+    <message>
+        <source>Ballon</source>
+        <translation>Palloncino</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Nastro</translation>
+    </message>
+    <message>
+        <source>Beeren</source>
+        <translation>Bacche</translation>
+    </message>
+    <message>
+        <source>Bilderrahmen Holz</source>
+        <translation>Cornice in legno</translation>
+    </message>
+    <message>
+        <source>Bildschirmrand</source>
+        <translation>Bordo dello schermo</translation>
+    </message>
+    <message>
+        <source>Blätter</source>
+        <translation>Foglie</translation>
+    </message>
+    <message>
+        <source>Christbaumkugel</source>
+        <translation>Pallina di Natale</translation>
+    </message>
+    <message>
+        <source>Collage Bogenreihe</source>
+        <translation>Collage fila di archi</translation>
+    </message>
+    <message>
+        <source>Collage Dreiecke 4</source>
+        <translation>Collage triangoli 4</translation>
+    </message>
+    <message>
+        <source>Collage Formenmix 4</source>
+        <translation>Collage forme miste 4</translation>
+    </message>
+    <message>
+        <source>Collage Kreise 3</source>
+        <translation>Collage cerchi 3</translation>
+    </message>
+    <message>
+        <source>Collage Kreise 5</source>
+        <translation>Collage cerchi 5</translation>
+    </message>
+    <message>
+        <source>Collage Magazin</source>
+        <translation>Collage rivista</translation>
+    </message>
+    <message>
+        <source>Collage Treppe</source>
+        <translation>Collage scala</translation>
+    </message>
+    <message>
+        <source>Collage Waben 7</source>
+        <translation>Collage favo 7</translation>
+    </message>
+    <message>
+        <source>Collage schräg 2</source>
+        <translation>Collage obliquo 2</translation>
+    </message>
+    <message>
+        <source>Collage schräg 3</source>
+        <translation>Collage obliquo 3</translation>
+    </message>
+    <message>
+        <source>Collagen</source>
+        <translation>Collage</translation>
+    </message>
+    <message>
+        <source>Digitalkamera Rückseite</source>
+        <translation>Retro di fotocamera digitale</translation>
+    </message>
+    <message>
+        <source>Display-Rand</source>
+        <translation>Bordo del display</translation>
+    </message>
+    <message>
+        <source>Feder</source>
+        <translation>Piuma</translation>
+    </message>
+    <message>
+        <source>Feste und Anlässe</source>
+        <translation>Feste e ricorrenze</translation>
+    </message>
+    <message>
+        <source>Fläche</source>
+        <translation>Superficie</translation>
+    </message>
+    <message>
+        <source>Foto</source>
+        <translation>Foto</translation>
+    </message>
+    <message>
+        <source>Foto an Klammer</source>
+        <translation>Foto con molletta</translation>
+    </message>
+    <message>
+        <source>Foto im Umschlag</source>
+        <translation>Foto in busta</translation>
+    </message>
+    <message>
+        <source>Foto mit Pinnadel</source>
+        <translation>Foto con puntina</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Bohne</source>
+        <translation>Cornice foto fagiolo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Doppelbogen</source>
+        <translation>Cornice foto doppio arco</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Doppelherz</source>
+        <translation>Cornice foto doppio cuore</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Dreieck weich</source>
+        <translation>Cornice foto triangolo morbido</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Ecken eingebuchtet</source>
+        <translation>Cornice foto angoli incavati</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Fahne</source>
+        <translation>Cornice foto bandiera</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Herz mit Rand</source>
+        <translation>Cornice foto cuore con bordo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kiesel</source>
+        <translation>Cornice foto ciottolo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kranz</source>
+        <translation>Cornice foto ghirlanda</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Kreis mit Aussenring</source>
+        <translation>Cornice foto cerchio con anello esterno</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Luftballon</source>
+        <translation>Cornice foto palloncino</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Osterei</source>
+        <translation>Cornice foto uovo di Pasqua</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Schräg</source>
+        <translation>Cornice foto inclinata</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sechseck mit Rand</source>
+        <translation>Cornice foto esagono con bordo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Sprechblase eckig</source>
+        <translation>Cornice foto fumetto squadrato</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Squircle</source>
+        <translation>Cornice foto squircle</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Stern weich</source>
+        <translation>Cornice foto stella morbida</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Torbogen mit Rand</source>
+        <translation>Cornice foto arco con bordo</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Weihnachtsbaum</source>
+        <translation>Cornice foto albero di Natale</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Welle oben</source>
+        <translation>Cornice foto onda in alto</translation>
+    </message>
+    <message>
+        <source>Fotorahmen Zackenstern</source>
+        <translation>Cornice foto stella a punte</translation>
+    </message>
+    <message>
+        <source>Fotorahmen mit Schleife</source>
+        <translation>Cornice foto con fiocco</translation>
+    </message>
+    <message>
+        <source>Glanz</source>
+        <translation>Riflesso</translation>
+    </message>
+    <message>
+        <source>Griff</source>
+        <translation>Impugnatura</translation>
+    </message>
+    <message>
+        <source>Griffband</source>
+        <translation>Nastro di presa</translation>
+    </message>
+    <message>
+        <source>Handheld-Konsole</source>
+        <translation>Console portatile</translation>
+    </message>
+    <message>
+        <source>Herz hinten</source>
+        <translation>Cuore dietro</translation>
+    </message>
+    <message>
+        <source>Holz</source>
+        <translation>Legno</translation>
+    </message>
+    <message>
+        <source>Holz innen</source>
+        <translation>Legno interno</translation>
+    </message>
+    <message>
+        <source>Kappe</source>
+        <translation>Cappuccio</translation>
+    </message>
+    <message>
+        <source>Karos</source>
+        <translation>Quadri</translation>
+    </message>
+    <message>
+        <source>Kassette</source>
+        <translation>Cassetta</translation>
+    </message>
+    <message>
+        <source>Klammer</source>
+        <translation>Molletta</translation>
+    </message>
+    <message>
+        <source>Klappe</source>
+        <translation>Patta</translation>
+    </message>
+    <message>
+        <source>Knoten</source>
+        <translation>Nodo</translation>
+    </message>
+    <message>
+        <source>Kontaktabzug</source>
+        <translation>Provino a contatto</translation>
+    </message>
+    <message>
+        <source>Kopfband</source>
+        <translation>Fascia</translation>
+    </message>
+    <message>
+        <source>Kugel</source>
+        <translation>Sfera</translation>
+    </message>
+    <message>
+        <source>Leinwand auf Stativ</source>
+        <translation>Tela su treppiede</translation>
+    </message>
+    <message>
+        <source>Leiste</source>
+        <translation>Listello</translation>
+    </message>
+    <message>
+        <source>Objektiv</source>
+        <translation>Obiettivo</translation>
+    </message>
+    <message>
+        <source>Papier Wellenrand</source>
+        <translation>Carta bordo ondulato</translation>
+    </message>
+    <message>
+        <source>Papier Zackenrand</source>
+        <translation>Carta bordo seghettato</translation>
+    </message>
+    <message>
+        <source>Passepartout</source>
+        <translation>Passepartout</translation>
+    </message>
+    <message>
+        <source>Pinnadel</source>
+        <translation>Puntina</translation>
+    </message>
+    <message>
+        <source>Rahmen aussen</source>
+        <translation>Cornice esterna</translation>
+    </message>
+    <message>
+        <source>Retro-Fernseher</source>
+        <translation>TV retrò</translation>
+    </message>
+    <message>
+        <source>Retro-Kamera</source>
+        <translation>Fotocamera retrò</translation>
+    </message>
+    <message>
+        <source>Retro-Kassette</source>
+        <translation>Cassetta retrò</translation>
+    </message>
+    <message>
+        <source>Retro-Regenbogen</source>
+        <translation>Arcobaleno retrò</translation>
+    </message>
+    <message>
+        <source>Retro-Schachbrett</source>
+        <translation>Scacchiera retrò</translation>
+    </message>
+    <message>
+        <source>Retro-Streifen</source>
+        <translation>Righe retrò</translation>
+    </message>
+    <message>
+        <source>Riemen</source>
+        <translation>Cinghia</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>Anello</translation>
+    </message>
+    <message>
+        <source>Scharnier</source>
+        <translation>Cerniera</translation>
+    </message>
+    <message>
+        <source>Schleife</source>
+        <translation>Fiocco</translation>
+    </message>
+    <message>
+        <source>Schnur</source>
+        <translation>Cordino</translation>
+    </message>
+    <message>
+        <source>Schraube</source>
+        <translation>Vite</translation>
+    </message>
+    <message>
+        <source>Schrägschnitt</source>
+        <translation>Taglio obliquo</translation>
+    </message>
+    <message>
+        <source>Spalt</source>
+        <translation>Fessura</translation>
+    </message>
+    <message>
+        <source>Spule</source>
+        <translation>Bobina</translation>
+    </message>
+    <message>
+        <source>Stativ</source>
+        <translation>Treppiede</translation>
+    </message>
+    <message>
+        <source>Steuerkreuz</source>
+        <translation>Croce direzionale</translation>
+    </message>
+    <message>
+        <source>Stick</source>
+        <translation>Stick</translation>
+    </message>
+    <message>
+        <source>Sucher</source>
+        <translation>Mirino</translation>
+    </message>
+    <message>
+        <source>Tablet mit Tastatur</source>
+        <translation>Tablet con tastiera</translation>
+    </message>
+    <message>
+        <source>Tasche</source>
+        <translation>Tasca</translation>
+    </message>
+    <message>
+        <source>Tastatur</source>
+        <translation>Tastiera</translation>
+    </message>
+    <message>
+        <source>Tasten</source>
+        <translation>Tasti</translation>
+    </message>
+    <message>
+        <source>Umschlag</source>
+        <translation>Busta</translation>
+    </message>
+    <message>
+        <source>Wimpelkette</source>
+        <translation>Festone di bandierine</translation>
+    </message>
+    <message>
+        <source>Wählrad</source>
+        <translation>Ghiera</translation>
+    </message>
+    <message>
+        <source>Zeile</source>
+        <translation>Riga</translation>
+    </message>
+    <message>
+        <source>Zierleiste</source>
+        <translation>Listello decorativo</translation>
+    </message>
+    <message>
         <source>Drei runde Fotos</source>
         <translation>Tre foto rotonde</translation>
     </message>
@@ -29551,6 +30639,928 @@ Telefono 000 000 0000</translation>
     <message>
         <source>Persönlich, schnell und aus der Region</source>
         <translation>Personale, veloce e del territorio</translation>
+    </message>
+    <message>
+        <source>Ganzseitiges Foto mit Wunschband unten</source>
+        <translation>Foto a tutta pagina con fascia di auguri in basso</translation>
+    </message>
+    <message>
+        <source>Quer: Faltkarte, Vorderseite und Innenseite</source>
+        <translation>Orizzontale: biglietto piegato, fronte e interno</translation>
+    </message>
+    <message>
+        <source>Frohe Ostern</source>
+        <translation>Buona Pasqua</translation>
+    </message>
+    <message>
+        <source>Zum Fest</source>
+        <translation>Per la festa</translation>
+    </message>
+    <message>
+        <source>Wir wünschen dir
+frohe Ostertage
+und erholsame Stunden.
+
+Vorname</source>
+        <translation>Ti auguriamo
+una serena Pasqua
+e ore di riposo.
+
+Nome</translation>
+    </message>
+    <message>
+        <source>Drei Polaroids im Fächer</source>
+        <translation>Tre Polaroid a ventaglio</translation>
+    </message>
+    <message>
+        <source>Schöne Ferien</source>
+        <translation>Buone vacanze</translation>
+    </message>
+    <message>
+        <source>Grüsse von unterwegs</source>
+        <translation>Saluti dal viaggio</translation>
+    </message>
+    <message>
+        <source>Bis bald, Vorname</source>
+        <translation>A presto, Nome</translation>
+    </message>
+    <message>
+        <source>Foto mit Sprechzeile auf zartem Grund</source>
+        <translation>Foto con riga di testo su sfondo delicato</translation>
+    </message>
+    <message>
+        <source>Schön, dass es dich gibt!</source>
+        <translation>Che bello che ci sei!</translation>
+    </message>
+    <message>
+        <source>Grosse Wunschzeile mit Farbstreifen</source>
+        <translation>Grande riga di auguri con strisce colorate</translation>
+    </message>
+    <message>
+        <source>Viel Glück</source>
+        <translation>Buona fortuna</translation>
+    </message>
+    <message>
+        <source>für den neuen Lebensabschnitt</source>
+        <translation>per la nuova fase della vita</translation>
+    </message>
+    <message>
+        <source>Wir drücken dir die Daumen
+und freuen uns mit dir.
+
+Vorname</source>
+        <translation>Teniamo le dita incrociate
+e siamo felici con te.
+
+Nome</translation>
+    </message>
+    <message>
+        <source>Weihnachten dunkel mit rundem Foto unten</source>
+        <translation>Natale scuro con foto rotonda in basso</translation>
+    </message>
+    <message>
+        <source>Weihnachten</source>
+        <translation>Natale</translation>
+    </message>
+    <message>
+        <source>und ein glückliches neues Jahr</source>
+        <translation>e un felice anno nuovo</translation>
+    </message>
+    <message>
+        <source>Danke mit drei Fotos in einer Reihe</source>
+        <translation>Grazie con tre foto in fila</translation>
+    </message>
+    <message>
+        <source>für die schöne Zeit</source>
+        <translation>per il bel tempo trascorso</translation>
+    </message>
+    <message>
+        <source>Herzlich, Vorname</source>
+        <translation>Cordialmente, Nome</translation>
+    </message>
+    <message>
+        <source>Zahl über Foto</source>
+        <translation>Numero sopra la foto</translation>
+    </message>
+    <message>
+        <source>40</source>
+        <translation>40</translation>
+    </message>
+    <message>
+        <source>Herzlichen Glückwunsch zum Geburtstag</source>
+        <translation>Tanti auguri di buon compleanno</translation>
+    </message>
+    <message>
+        <source>Wir heiraten mit zwei runden Fotos</source>
+        <translation>Ci sposiamo con due foto rotonde</translation>
+    </message>
+    <message>
+        <source>Anna und Marco</source>
+        <translation>Anna e Marco</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni
+Kirche und Festsaal</source>
+        <translation>Sabato 12 giugno
+Chiesa e sala ricevimenti</translation>
+    </message>
+    <message>
+        <source>Quer: Neujahr dunkel mit zwei Fotos</source>
+        <translation>Orizzontale: Capodanno scuro con due foto</translation>
+    </message>
+    <message>
+        <source>Prosit Neujahr</source>
+        <translation>Buon anno</translation>
+    </message>
+    <message>
+        <source>auf ein gutes 2027</source>
+        <translation>a un buon 2027</translation>
+    </message>
+    <message>
+        <source>Wir wünschen dir Glück,
+Gesundheit und viel Freude.
+
+Vorname</source>
+        <translation>Ti auguriamo fortuna,
+salute e tanta gioia.
+
+Nome</translation>
+    </message>
+    <message>
+        <source>Zur Geburt mit Polaroid und Daten</source>
+        <translation>Nascita con Polaroid e dati</translation>
+    </message>
+    <message>
+        <source>Lena Sophie</source>
+        <translation>Lena Sophie</translation>
+    </message>
+    <message>
+        <source>geboren am 12. Mai 2027
+3250 g · 50 cm</source>
+        <translation>nata il 12 maggio 2027
+3250 g · 50 cm</translation>
+    </message>
+    <message>
+        <source>Quer: Feriengruss mit Textkasten</source>
+        <translation>Orizzontale: saluti dalle vacanze con riquadro di testo</translation>
+    </message>
+    <message>
+        <source>Liebe Grüsse</source>
+        <translation>Cari saluti</translation>
+    </message>
+    <message>
+        <source>aus den Ferien
+Hier ist es traumhaft!
+Vorname</source>
+        <translation>dalle vacanze
+Qui è bellissimo!
+Nome</translation>
+    </message>
+    <message>
+        <source>Foto rechts randlos, Wunsch links</source>
+        <translation>Foto a destra a filo, auguri a sinistra</translation>
+    </message>
+    <message>
+        <source>liebe Mama</source>
+        <translation>cara mamma</translation>
+    </message>
+    <message>
+        <source>Für alles, was du
+für uns tust.
+
+Vorname</source>
+        <translation>Per tutto quello che
+fai per noi.
+
+Nome</translation>
+    </message>
+    <message>
+        <source>Gedenken mit rundem Foto und Spruch</source>
+        <translation>Ricordo con foto rotonda e frase</translation>
+    </message>
+    <message>
+        <source>Was bleibt, ist die Erinnerung.</source>
+        <translation>Ciò che resta è il ricordo.</translation>
+    </message>
+    <message>
+        <source>In stillem Gedenken
+Vorname</source>
+        <translation>In silenzioso ricordo
+Nome</translation>
+    </message>
+    <message>
+        <source>Bravo mit grossem rundem Foto</source>
+        <translation>Bravo con grande foto rotonda</translation>
+    </message>
+    <message>
+        <source>Bravo!</source>
+        <translation>Bravo!</translation>
+    </message>
+    <message>
+        <source>Bestanden</source>
+        <translation>Superato</translation>
+    </message>
+    <message>
+        <source>Wir sind stolz auf dich</source>
+        <translation>Siamo orgogliosi di te</translation>
+    </message>
+    <message>
+        <source>Drei Kennzahlen nebeneinander</source>
+        <translation>Tre indicatori affiancati</translation>
+    </message>
+    <message>
+        <source>Das Jahr in Zahlen</source>
+        <translation>L'anno in cifre</translation>
+    </message>
+    <message>
+        <source>+18 %</source>
+        <translation>+18 %</translation>
+    </message>
+    <message>
+        <source>gegenüber Vorjahr</source>
+        <translation>rispetto all'anno scorso</translation>
+    </message>
+    <message>
+        <source>126</source>
+        <translation>126</translation>
+    </message>
+    <message>
+        <source>Neue Kunden</source>
+        <translation>Nuovi clienti</translation>
+    </message>
+    <message>
+        <source>in zwölf Monaten</source>
+        <translation>in dodici mesi</translation>
+    </message>
+    <message>
+        <source>4,8</source>
+        <translation>4,8</translation>
+    </message>
+    <message>
+        <source>von 5 Sternen</source>
+        <translation>su 5 stelle</translation>
+    </message>
+    <message>
+        <source>Kennzahl neben grossem Foto</source>
+        <translation>Indicatore accanto a una grande foto</translation>
+    </message>
+    <message>
+        <source>3 von 4</source>
+        <translation>3 su 4</translation>
+    </message>
+    <message>
+        <source>Kunden empfehlen uns weiter</source>
+        <translation>clienti ci raccomandano</translation>
+    </message>
+    <message>
+        <source>Quelle: Kundenumfrage 2026</source>
+        <translation>Fonte: sondaggio clienti 2026</translation>
+    </message>
+    <message>
+        <source>Kapitelfolie mit grosser Ziffer</source>
+        <translation>Diapositiva di capitolo con grande numero</translation>
+    </message>
+    <message>
+        <source>02</source>
+        <translation>02</translation>
+    </message>
+    <message>
+        <source>Unsere Lösung</source>
+        <translation>La nostra soluzione</translation>
+    </message>
+    <message>
+        <source>Vom Konzept zur Umsetzung</source>
+        <translation>Dal concetto alla realizzazione</translation>
+    </message>
+    <message>
+        <source>Vergleich mit zwei Fotos</source>
+        <translation>Confronto con due foto</translation>
+    </message>
+    <message>
+        <source>Bild links, Aufzählung rechts</source>
+        <translation>Immagine a sinistra, elenco a destra</translation>
+    </message>
+    <message>
+        <source>Das spricht dafür</source>
+        <translation>I punti a favore</translation>
+    </message>
+    <message>
+        <source>Klare Abläufe
+Weniger Aufwand
+Zufriedene Kundschaft
+Planbare Kosten</source>
+        <translation>Processi chiari
+Meno impegno
+Clienti soddisfatti
+Costi pianificabili</translation>
+    </message>
+    <message>
+        <source>Dafür und dagegen</source>
+        <translation>Pro e contro</translation>
+    </message>
+    <message>
+        <source>Für und wider</source>
+        <translation>Pro e contro</translation>
+    </message>
+    <message>
+        <source>Dafür</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <source>Dagegen</source>
+        <translation>Contro</translation>
+    </message>
+    <message>
+        <source>Schnellere Abläufe
+Tiefere Kosten
+Bessere Übersicht</source>
+        <translation>Processi più rapidi
+Costi inferiori
+Migliore panoramica</translation>
+    </message>
+    <message>
+        <source>Einführung braucht Zeit
+Schulung nötig
+Einmalige Investition</source>
+        <translation>L'introduzione richiede tempo
+Formazione necessaria
+Investimento una tantum</translation>
+    </message>
+    <message>
+        <source>Meilensteine auf einer Linie</source>
+        <translation>Tappe fondamentali su una linea</translation>
+    </message>
+    <message>
+        <source>Meilensteine</source>
+        <translation>Tappe fondamentali</translation>
+    </message>
+    <message>
+        <source>Pilot</source>
+        <translation>Pilota</translation>
+    </message>
+    <message>
+        <source>Betrieb</source>
+        <translation>Esercizio</translation>
+    </message>
+    <message>
+        <source>Zitat mit rundem Foto</source>
+        <translation>Citazione con foto rotonda</translation>
+    </message>
+    <message>
+        <source>Wir haben in drei Monaten erreicht, was wir uns für ein Jahr vorgenommen hatten.</source>
+        <translation>In tre mesi abbiamo raggiunto ciò che ci eravamo prefissi per un anno.</translation>
+    </message>
+    <message>
+        <source>Vorname Name, Funktion</source>
+        <translation>Nome Cognome, Funzione</translation>
+    </message>
+    <message>
+        <source>Programm mit Farbspalte</source>
+        <translation>Programma con colonna colorata</translation>
+    </message>
+    <message>
+        <source>Tagung am 12. Juni</source>
+        <translation>Convegno del 12 giugno</translation>
+    </message>
+    <message>
+        <source>09:00	Begrüssung
+09:30	Vortrag
+10:30	Pause
+11:00	Workshop
+12:30	Mittagessen
+14:00	Abschluss</source>
+        <translation>09:00	Benvenuto
+09:30	Relazione
+10:30	Pausa
+11:00	Workshop
+12:30	Pranzo
+14:00	Chiusura</translation>
+    </message>
+    <message>
+        <source>Kernaussage gross</source>
+        <translation>Messaggio chiave in grande</translation>
+    </message>
+    <message>
+        <source>Einfach besser arbeiten</source>
+        <translation>Lavorare meglio, semplicemente</translation>
+    </message>
+    <message>
+        <source>Das ist unser Versprechen</source>
+        <translation>Questa è la nostra promessa</translation>
+    </message>
+    <message>
+        <source>Vier Felder</source>
+        <translation>Quattro campi</translation>
+    </message>
+    <message>
+        <source>Vier Stärken</source>
+        <translation>Quattro punti di forza</translation>
+    </message>
+    <message>
+        <source>Erfahrung</source>
+        <translation>Esperienza</translation>
+    </message>
+    <message>
+        <source>Über zwanzig Jahre im Markt</source>
+        <translation>Oltre vent'anni sul mercato</translation>
+    </message>
+    <message>
+        <source>Nähe</source>
+        <translation>Vicinanza</translation>
+    </message>
+    <message>
+        <source>Persönliche Ansprechpartner</source>
+        <translation>Referenti personali</translation>
+    </message>
+    <message>
+        <source>Qualität</source>
+        <translation>Qualità</translation>
+    </message>
+    <message>
+        <source>Geprüfte Abläufe</source>
+        <translation>Processi collaudati</translation>
+    </message>
+    <message>
+        <source>Tempo</source>
+        <translation>Rapidità</translation>
+    </message>
+    <message>
+        <source>Antwort innert 24 Stunden</source>
+        <translation>Risposta entro 24 ore</translation>
+    </message>
+    <message>
+        <source>Breites Foto mit Titelzeile</source>
+        <translation>Foto larga con riga del titolo</translation>
+    </message>
+    <message>
+        <source>Unser Standort</source>
+        <translation>La nostra sede</translation>
+    </message>
+    <message>
+        <source>Das neue Gebäude, Frühling 2027</source>
+        <translation>Il nuovo edificio, primavera 2027</translation>
+    </message>
+    <message>
+        <source>Drei Schritte mit Ziffern</source>
+        <translation>Tre passi numerati</translation>
+    </message>
+    <message>
+        <source>So geht es</source>
+        <translation>Come funziona</translation>
+    </message>
+    <message>
+        <source>Anfrage senden und Beratung vereinbaren</source>
+        <translation>Inviare una richiesta e fissare una consulenza</translation>
+    </message>
+    <message>
+        <source>Angebot prüfen und Termin festlegen</source>
+        <translation>Esaminare l'offerta e fissare un appuntamento</translation>
+    </message>
+    <message>
+        <source>Umsetzung starten und begleiten</source>
+        <translation>Avviare e accompagnare la realizzazione</translation>
+    </message>
+    <message>
+        <source>Drei Pakete im Vergleich</source>
+        <translation>Tre pacchetti a confronto</translation>
+    </message>
+    <message>
+        <source>Unsere Pakete</source>
+        <translation>I nostri pacchetti</translation>
+    </message>
+    <message>
+        <source>Grundfunktionen
+E-Mail-Support</source>
+        <translation>Funzioni di base
+Assistenza via e-mail</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Alle Funktionen
+Telefon-Support
+Schulung</source>
+        <translation>Tutte le funzioni
+Assistenza telefonica
+Formazione</translation>
+    </message>
+    <message>
+        <source>Premium</source>
+        <translation>Premium</translation>
+    </message>
+    <message>
+        <source>Persönliche Betreuung
+Individuelle Anpassung</source>
+        <translation>Assistenza personale
+Adattamento individuale</translation>
+    </message>
+    <message>
+        <source>Abschluss mit Kontaktfeld</source>
+        <translation>Chiusura con riquadro contatti</translation>
+    </message>
+    <message>
+        <source>für Ihre Aufmerksamkeit</source>
+        <translation>per l'attenzione</translation>
+    </message>
+    <message>
+        <source>Vorname Name
+name@beispiel.ch
++41 00 000 00 00
+www.beispiel.ch</source>
+        <translation>Nome Cognome
+nome@esempio.ch
++41 00 000 00 00
+www.esempio.ch</translation>
+    </message>
+    <message>
+        <source>Brief mit Logo-Feld rechts</source>
+        <translation>Lettera con riquadro logo a destra</translation>
+    </message>
+    <message>
+        <source>Telefon 000 000 00 00 · name@beispiel.ch · www.beispiel.ch</source>
+        <translation>Telefono 000 000 00 00 · nome@esempio.ch · www.esempio.ch</translation>
+    </message>
+    <message>
+        <source>Einladungsbrief mit Programm</source>
+        <translation>Lettera d'invito con programma</translation>
+    </message>
+    <message>
+        <source>18:00	Apéro
+19:00	Nachtessen
+21:00	Musik</source>
+        <translation>18:00	Aperitivo
+19:00	Cena
+21:00	Musica</translation>
+    </message>
+    <message>
+        <source>Bestätigung schlicht</source>
+        <translation>Conferma semplice</translation>
+    </message>
+    <message>
+        <source>Beilage: Kopie des Vertrags</source>
+        <translation>Allegato: copia del contratto</translation>
+    </message>
+    <message>
+        <source>Brief mit Farbleiste links</source>
+        <translation>Lettera con barra colorata a sinistra</translation>
+    </message>
+    <message>
+        <source>Bank: Name der Bank · IBAN CH00 0000 0000 0000 0000 0</source>
+        <translation>Banca: nome della banca · IBAN CH00 0000 0000 0000 0000 0</translation>
+    </message>
+    <message>
+        <source>Brief mit Randspalte</source>
+        <translation>Lettera con colonna laterale</translation>
+    </message>
+    <message>
+        <source>Ihre Ansprechperson
+Vorname Name
+Telefon 000 000 00 00
+name@beispiel.ch</source>
+        <translation>Il vostro referente
+Nome Cognome
+Telefono 000 000 00 00
+nome@esempio.ch</translation>
+    </message>
+    <message>
+        <source>Foto rechts randlos</source>
+        <translation>Foto a destra a filo</translation>
+    </message>
+    <message>
+        <source>Name zwischen zwei Linien</source>
+        <translation>Nome tra due linee</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00 · name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>+41 00 000 00 00 · nome@esempio.ch
+www.esempio.ch</translation>
+    </message>
+    <message>
+        <source>Ganz farbig, Name unten links</source>
+        <translation>Tutto colorato, nome in basso a sinistra</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00
+name@beispiel.ch</source>
+        <translation>+41 00 000 00 00
+nome@esempio.ch</translation>
+    </message>
+    <message>
+        <source>Farbecke unten rechts</source>
+        <translation>Angolo colorato in basso a destra</translation>
+    </message>
+    <message>
+        <source>Firmenname
+Ort</source>
+        <translation>Nome dell'azienda
+Luogo</translation>
+    </message>
+    <message>
+        <source>Logo-Feld oben links</source>
+        <translation>Riquadro logo in alto a sinistra</translation>
+    </message>
+    <message>
+        <source>Firmenname
+Strasse und Nr. · PLZ Ort</source>
+        <translation>Nome dell'azienda
+Via e n. · CAP Luogo</translation>
+    </message>
+    <message>
+        <source>Schmaler Farbstreifen oben</source>
+        <translation>Sottile striscia colorata in alto</translation>
+    </message>
+    <message>
+        <source>Hoch: rundes Foto auf der Farbkante</source>
+        <translation>Verticale: foto rotonda sul bordo colorato</translation>
+    </message>
+    <message>
+        <source>Hoch minimal, Name unten</source>
+        <translation>Verticale minimale, nome in basso</translation>
+    </message>
+    <message>
+        <source>Hoch farbig mit Foto</source>
+        <translation>Verticale colorato con foto</translation>
+    </message>
+    <message>
+        <source>Zwei Spalten: Name links, Kontakt rechts</source>
+        <translation>Due colonne: nome a sinistra, contatto a destra</translation>
+    </message>
+    <message>
+        <source>Strasse und Nr.
+PLZ Ort
+
++41 00 000 00 00
+name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>Via e n.
+CAP Luogo
+
++41 00 000 00 00
+nome@esempio.ch
+www.esempio.ch</translation>
+    </message>
+    <message>
+        <source>Breites Foto, Text in zwei Spalten</source>
+        <translation>Foto larga, testo su due colonne</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos nebeneinander, Text darunter</source>
+        <translation>Due foto affiancate, testo sotto</translation>
+    </message>
+    <message>
+        <source>Foto randlos rechts, Text links</source>
+        <translation>Foto a filo a destra, testo a sinistra</translation>
+    </message>
+    <message>
+        <source>Drei Fotos untereinander, Text links</source>
+        <translation>Tre foto in colonna, testo a sinistra</translation>
+    </message>
+    <message>
+        <source>Rundes Foto mittig, Text zentriert</source>
+        <translation>Foto rotonda al centro, testo centrato</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos mit Bildunterschrift</source>
+        <translation>Due foto con didascalia</translation>
+    </message>
+    <message>
+        <source>Grosser Titel oben, Foto randlos unten</source>
+        <translation>Grande titolo in alto, foto a filo in basso</translation>
+    </message>
+    <message>
+        <source>Foto links mit Zitat rechts</source>
+        <translation>Foto a sinistra con citazione a destra</translation>
+    </message>
+    <message>
+        <source>Foto mit Aufzählung</source>
+        <translation>Foto con elenco</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos diagonal mit Texten</source>
+        <translation>Due foto in diagonale con testi</translation>
+    </message>
+    <message>
+        <source>Titel und vier Spalten</source>
+        <translation>Titolo e quattro colonne</translation>
+    </message>
+    <message>
+        <source>Aushang mit Datum und Ort</source>
+        <translation>Avviso con data e luogo</translation>
+    </message>
+    <message>
+        <source>Nachbarschaftsfest</source>
+        <translation>Festa di vicinato</translation>
+    </message>
+    <message>
+        <source>Samstag, 12. Juni, ab 16 Uhr</source>
+        <translation>Sabato 12 giugno, dalle 16</translation>
+    </message>
+    <message>
+        <source>Hof an der Dorfstrasse 4
+Salate und Dessert bitte mitbringen
+Grill und Getränke sind da</source>
+        <translation>Cortile in Dorfstrasse 4
+Portare insalate e dolce
+Griglia e bevande a disposizione</translation>
+    </message>
+    <message>
+        <source>Anmeldung bis 5. Juni bei Vorname Name</source>
+        <translation>Iscrizione entro il 5 giugno presso Nome Cognome</translation>
+    </message>
+    <message>
+        <source>Kapitelanfang mit grosser Initiale</source>
+        <translation>Inizio capitolo con grande iniziale</translation>
+    </message>
+    <message>
+        <source>Erstes Kapitel</source>
+        <translation>Primo capitolo</translation>
+    </message>
+    <message>
+        <source>D</source>
+        <translation>D</translation>
+    </message>
+    <message>
+        <source>Hinweisblatt mit Kasten</source>
+        <translation>Foglio informativo con riquadro</translation>
+    </message>
+    <message>
+        <source>Bitte beachten</source>
+        <translation>Si prega di notare</translation>
+    </message>
+    <message>
+        <source>Frist: 30. Juni
+Unterlagen vollständig einreichen
+Rückfragen an das Sekretariat</source>
+        <translation>Scadenza: 30 giugno
+Presentare la documentazione completa
+Domande alla segreteria</translation>
+    </message>
+    <message>
+        <source>Fragen links, Antworten rechts</source>
+        <translation>Domande a sinistra, risposte a destra</translation>
+    </message>
+    <message>
+        <source>Was kostet es?</source>
+        <translation>Quanto costa?</translation>
+    </message>
+    <message>
+        <source>Wann beginnt es?</source>
+        <translation>Quando inizia?</translation>
+    </message>
+    <message>
+        <source>Gedicht in schmaler Spalte</source>
+        <translation>Poesia in colonna stretta</translation>
+    </message>
+    <message>
+        <source>Der Abend kommt ganz leise
+und legt sich auf das Land.
+Ein Licht auf stiller Reise
+sinkt in den Wiesenrand.</source>
+        <translation>La sera arriva piano piano
+e si posa sulla terra.
+Una luce in silenzio
+scende sul bordo del prato.</translation>
+    </message>
+    <message>
+        <source>Aus dem Heft «Stille Stunden»</source>
+        <translation>Dal quaderno «Ore silenziose»</translation>
+    </message>
+    <message>
+        <source>Inhaltsverzeichnis</source>
+        <translation>Indice</translation>
+    </message>
+    <message>
+        <source>Inhalt</source>
+        <translation>Sommario</translation>
+    </message>
+    <message>
+        <source>Einleitung	3
+Grundlagen	7
+Anwendung	15
+Beispiele	24
+Anhang	38</source>
+        <translation>Introduzione	3
+Nozioni di base	7
+Applicazione	15
+Esempi	24
+Appendice	38</translation>
+    </message>
+    <message>
+        <source>Drei Abschnitte mit Zwischentiteln</source>
+        <translation>Tre sezioni con sottotitoli</translation>
+    </message>
+    <message>
+        <source>Vorgehen</source>
+        <translation>Procedura</translation>
+    </message>
+    <message>
+        <source>Ergebnis</source>
+        <translation>Risultato</translation>
+    </message>
+    <message>
+        <source>Kalenderwoche 24</source>
+        <translation>Settimana 24</translation>
+    </message>
+    <message>
+        <source>Montag	Teamsitzung
+Dienstag	Kundentermine
+Mittwoch	Homeoffice
+Donnerstag	Workshop
+Freitag	Abschluss und Ausblick</source>
+        <translation>Lunedì	Riunione di team
+Martedì	Appuntamenti con i clienti
+Mercoledì	Lavoro da casa
+Giovedì	Workshop
+Venerdì	Conclusione e prospettive</translation>
+    </message>
+    <message>
+        <source>Kontaktblatt mit vier Feldern</source>
+        <translation>Scheda contatti con quattro riquadri</translation>
+    </message>
+    <message>
+        <source>So erreichen Sie uns</source>
+        <translation>Come raggiungerci</translation>
+    </message>
+    <message>
+        <source>+41 00 000 00 00
++41 00 000 00 01</source>
+        <translation>+41 00 000 00 00
++41 00 000 00 01</translation>
+    </message>
+    <message>
+        <source>Montag bis Freitag
+08:00 bis 17:00 Uhr</source>
+        <translation>Dal lunedì al venerdì
+dalle 08:00 alle 17:00</translation>
+    </message>
+    <message>
+        <source>name@beispiel.ch
+www.beispiel.ch</source>
+        <translation>nome@esempio.ch
+www.esempio.ch</translation>
+    </message>
+    <message>
+        <source>Treppe aus Farbflächen über dem Foto</source>
+        <translation>Scalinata di aree colorate sopra la foto</translation>
+    </message>
+    <message>
+        <source>Raster aus Fotos und Farbe, drei mal zwei</source>
+        <translation>Griglia di foto e colore, tre per due</translation>
+    </message>
+    <message>
+        <source>Farbsäule zwischen zwei Fotos</source>
+        <translation>Colonna colorata tra due foto</translation>
+    </message>
+    <message>
+        <source>Rahmen aus Farbleisten mit Titel</source>
+        <translation>Cornice di barre colorate con titolo</translation>
+    </message>
+    <message>
+        <source>Drei Farbbänder oben</source>
+        <translation>Tre fasce colorate in alto</translation>
+    </message>
+    <message>
+        <source>Dunkle Fläche mit Foto und Titel</source>
+        <translation>Area scura con foto e titolo</translation>
+    </message>
+    <message>
+        <source>Zwei Fotos oben, Farbfläche mit Text unten</source>
+        <translation>Due foto in alto, area colorata con testo in basso</translation>
+    </message>
+    <message>
+        <source>Foto links, zwei Farbflächen rechts</source>
+        <translation>Foto a sinistra, due aree colorate a destra</translation>
+    </message>
+    <message>
+        <source>Grosse Farbfläche mit kleinem Foto</source>
+        <translation>Grande area colorata con piccola foto</translation>
+    </message>
+    <message>
+        <source>Titelkasten oben links auf dem Foto</source>
+        <translation>Riquadro del titolo in alto a sinistra sulla foto</translation>
+    </message>
+    <message>
+        <source>Foto zwischen zwei Farbflächen</source>
+        <translation>Foto tra due aree colorate</translation>
+    </message>
+    <message>
+        <source>Drei Fotos über einem Farbstreifen</source>
+        <translation>Tre foto sopra una striscia colorata</translation>
+    </message>
+    <message>
+        <source>Zitat auf Farbe mit kleinem Foto</source>
+        <translation>Citazione su colore con piccola foto</translation>
+    </message>
+    <message>
+        <source>Vier Farbstreifen am Rand</source>
+        <translation>Quattro strisce colorate al bordo</translation>
+    </message>
+    <message>
+        <source>Foto oben, dunkle Fläche mit zwei Spalten</source>
+        <translation>Foto in alto, area scura con due colonne</translation>
     </message>
     <message>
         <source>Beratung</source>
@@ -33254,6 +35264,770 @@ nome@esempio.it
         <translation>E-mail</translation>
     </message>
     <message>
+        <source>Gestaltet</source>
+        <translation>Con stile</translation>
+    </message>
+    <message>
+        <source>Offerte mit Rabatt</source>
+        <translation>Offerta con sconto</translation>
+    </message>
+    <message>
+        <source>Konzept und Beratung (Std.)</source>
+        <translation>Concetto e consulenza (ore)</translation>
+    </message>
+    <message>
+        <source>Gestaltung Broschüre</source>
+        <translation>Progettazione opuscolo</translation>
+    </message>
+    <message>
+        <source>Druck (Stück)</source>
+        <translation>Stampa (pezzi)</translation>
+    </message>
+    <message>
+        <source>Zwischensumme</source>
+        <translation>Subtotale</translation>
+    </message>
+    <message>
+        <source>Rabatt 5 %</source>
+        <translation>Sconto 5 %</translation>
+    </message>
+    <message>
+        <source>Quartalsbericht</source>
+        <translation>Rapporto trimestrale</translation>
+    </message>
+    <message>
+        <source>Umsatz nach Region</source>
+        <translation>Fatturato per regione</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>Regione</translation>
+    </message>
+    <message>
+        <source>Umsatz 2026 (in 1000 CHF)</source>
+        <translation>Fatturato 2026 (in 1000 CHF)</translation>
+    </message>
+    <message>
+        <source>Ostschweiz</source>
+        <translation>Svizzera orientale</translation>
+    </message>
+    <message>
+        <source>Tessin</source>
+        <translation>Ticino</translation>
+    </message>
+    <message>
+        <source>Jahresbudget</source>
+        <translation>Budget annuale</translation>
+    </message>
+    <message>
+        <source>Jahresbudget 2027</source>
+        <translation>Budget annuale 2027</translation>
+    </message>
+    <message>
+        <source>Quartal</source>
+        <translation>Trimestre</translation>
+    </message>
+    <message>
+        <source>Einnahmen</source>
+        <translation>Entrate</translation>
+    </message>
+    <message>
+        <source>Ausgaben</source>
+        <translation>Uscite</translation>
+    </message>
+    <message>
+        <source>Saldo</source>
+        <translation>Saldo</translation>
+    </message>
+    <message>
+        <source>Juli</source>
+        <translation>Luglio</translation>
+    </message>
+    <message>
+        <source>August</source>
+        <translation>Agosto</translation>
+    </message>
+    <message>
+        <source>Oktober</source>
+        <translation>Ottobre</translation>
+    </message>
+    <message>
+        <source>November</source>
+        <translation>Novembre</translation>
+    </message>
+    <message>
+        <source>Dezember</source>
+        <translation>Dicembre</translation>
+    </message>
+    <message>
+        <source>Jahr</source>
+        <translation>Anno</translation>
+    </message>
+    <message>
+        <source>Vereinskasse</source>
+        <translation>Cassa dell'associazione</translation>
+    </message>
+    <message>
+        <source>Vereinskasse 2026</source>
+        <translation>Cassa dell'associazione 2026</translation>
+    </message>
+    <message>
+        <source>Mitgliederbeiträge</source>
+        <translation>Quote associative</translation>
+    </message>
+    <message>
+        <source>Spende Gemeinde</source>
+        <translation>Donazione del comune</translation>
+    </message>
+    <message>
+        <source>Festwirtschaft</source>
+        <translation>Ristorazione della festa</translation>
+    </message>
+    <message>
+        <source>Total Einnahmen</source>
+        <translation>Totale entrate</translation>
+    </message>
+    <message>
+        <source>Saalmiete</source>
+        <translation>Affitto della sala</translation>
+    </message>
+    <message>
+        <source>Material und Druck</source>
+        <translation>Materiale e stampa</translation>
+    </message>
+    <message>
+        <source>Vereinsreise</source>
+        <translation>Gita dell'associazione</translation>
+    </message>
+    <message>
+        <source>Total Ausgaben</source>
+        <translation>Totale uscite</translation>
+    </message>
+    <message>
+        <source>Inventar mit Wert</source>
+        <translation>Inventario con valore</translation>
+    </message>
+    <message>
+        <source>Inventar Werkstatt</source>
+        <translation>Inventario officina</translation>
+    </message>
+    <message>
+        <source>Einzelpreis</source>
+        <translation>Prezzo unitario</translation>
+    </message>
+    <message>
+        <source>Wert</source>
+        <translation>Valore</translation>
+    </message>
+    <message>
+        <source>Schrauben M6 (100er)</source>
+        <translation>Viti M6 (da 100)</translation>
+    </message>
+    <message>
+        <source>Dübel 8 mm</source>
+        <translation>Tasselli 8 mm</translation>
+    </message>
+    <message>
+        <source>Akkuschrauber</source>
+        <translation>Avvitatore a batteria</translation>
+    </message>
+    <message>
+        <source>Schutzbrille</source>
+        <translation>Occhiali protettivi</translation>
+    </message>
+    <message>
+        <source>Arbeitshandschuhe</source>
+        <translation>Guanti da lavoro</translation>
+    </message>
+    <message>
+        <source>Kennzahlen mit Vorjahr</source>
+        <translation>Indicatori con anno precedente</translation>
+    </message>
+    <message>
+        <source>Kennzahlen</source>
+        <translation>Indicatori</translation>
+    </message>
+    <message>
+        <source>Kennzahl</source>
+        <translation>Indicatore</translation>
+    </message>
+    <message>
+        <source>Veränderung</source>
+        <translation>Variazione</translation>
+    </message>
+    <message>
+        <source>Umsatz (CHF)</source>
+        <translation>Fatturato (CHF)</translation>
+    </message>
+    <message>
+        <source>Betriebsgewinn (CHF)</source>
+        <translation>Utile operativo (CHF)</translation>
+    </message>
+    <message>
+        <source>Neukunden</source>
+        <translation>Nuovi clienti</translation>
+    </message>
+    <message>
+        <source>Mitarbeitende</source>
+        <translation>Collaboratori</translation>
+    </message>
+    <message>
+        <source>Offene Posten (CHF)</source>
+        <translation>Partite aperte (CHF)</translation>
+    </message>
+    <message>
+        <source>Fahrtenbuch</source>
+        <translation>Registro viaggi</translation>
+    </message>
+    <message>
+        <source>Strecke</source>
+        <translation>Tragitto</translation>
+    </message>
+    <message>
+        <source>Frauenfeld – Zürich</source>
+        <translation>Frauenfeld – Zürich</translation>
+    </message>
+    <message>
+        <source>Kundenbesuch</source>
+        <translation>Visita cliente</translation>
+    </message>
+    <message>
+        <source>Frauenfeld – St. Gallen</source>
+        <translation>Frauenfeld – St. Gallen</translation>
+    </message>
+    <message>
+        <source>Messe</source>
+        <translation>Fiera</translation>
+    </message>
+    <message>
+        <source>Frauenfeld – Bern</source>
+        <translation>Frauenfeld – Bern</translation>
+    </message>
+    <message>
+        <source>Frauenfeld – Basel</source>
+        <translation>Frauenfeld – Basel</translation>
+    </message>
+    <message>
+        <source>Lieferant</source>
+        <translation>Fornitore</translation>
+    </message>
+    <message>
+        <source>Total Kilometer</source>
+        <translation>Totale chilometri</translation>
+    </message>
+    <message>
+        <source>Entschädigung à 0.70 pro km</source>
+        <translation>Indennità a 0.70 per km</translation>
+    </message>
+    <message>
+        <source>Mitgliederbeiträge 2027</source>
+        <translation>Quote associative 2027</translation>
+    </message>
+    <message>
+        <source>Familie Keller</source>
+        <translation>Famiglia Keller</translation>
+    </message>
+    <message>
+        <source>Zeiterfassung</source>
+        <translation>Rilevazione dei tempi</translation>
+    </message>
+    <message>
+        <source>Projekt</source>
+        <translation>Progetto</translation>
+    </message>
+    <message>
+        <source>Stunden</source>
+        <translation>Ore</translation>
+    </message>
+    <message>
+        <source>Anteil</source>
+        <translation>Quota</translation>
+    </message>
+    <message>
+        <source>Website-Relaunch</source>
+        <translation>Relaunch del sito web</translation>
+    </message>
+    <message>
+        <source>Administration</source>
+        <translation>Amministrazione</translation>
+    </message>
+    <message>
+        <source>Weiterbildung</source>
+        <translation>Formazione continua</translation>
+    </message>
+    <message>
+        <source>Stundenzettel</source>
+        <translation>Foglio ore</translation>
+    </message>
+    <message>
+        <source>Vormittag</source>
+        <translation>Mattina</translation>
+    </message>
+    <message>
+        <source>Nachmittag</source>
+        <translation>Pomeriggio</translation>
+    </message>
+    <message>
+        <source>Von</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>Wochentotal</source>
+        <translation>Totale settimanale</translation>
+    </message>
+    <message>
+        <source>Lohnabrechnung</source>
+        <translation>Conteggio dello stipendio</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Voce</translation>
+    </message>
+    <message>
+        <source>Grundlohn</source>
+        <translation>Salario di base</translation>
+    </message>
+    <message>
+        <source>Kinderzulage</source>
+        <translation>Assegno per figli</translation>
+    </message>
+    <message>
+        <source>Abzüge</source>
+        <translation>Trattenute</translation>
+    </message>
+    <message>
+        <source>AHV/IV/EO 5,3 %</source>
+        <translation>AVS/AI/IPG 5,3 %</translation>
+    </message>
+    <message>
+        <source>ALV 1,1 %</source>
+        <translation>AD 1,1 %</translation>
+    </message>
+    <message>
+        <source>Pensionskasse</source>
+        <translation>Cassa pensioni</translation>
+    </message>
+    <message>
+        <source>Nichtberufsunfall 0,7 %</source>
+        <translation>Infortunio non professionale 0,7 %</translation>
+    </message>
+    <message>
+        <source>Nettolohn</source>
+        <translation>Salario netto</translation>
+    </message>
+    <message>
+        <source>Soll-Ist-Vergleich</source>
+        <translation>Confronto obiettivo-effettivo</translation>
+    </message>
+    <message>
+        <source>Umsatz Soll und Ist</source>
+        <translation>Fatturato obiettivo ed effettivo</translation>
+    </message>
+    <message>
+        <source>Abteilung</source>
+        <translation>Reparto</translation>
+    </message>
+    <message>
+        <source>Abweichung</source>
+        <translation>Scostamento</translation>
+    </message>
+    <message>
+        <source>Soll</source>
+        <translation>Obiettivo</translation>
+    </message>
+    <message>
+        <source>Ist</source>
+        <translation>Effettivo</translation>
+    </message>
+    <message>
+        <source>Verkauf</source>
+        <translation>Vendita</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Servizio</translation>
+    </message>
+    <message>
+        <source>Monatskalender</source>
+        <translation>Calendario mensile</translation>
+    </message>
+    <message>
+        <source>KW</source>
+        <translation>Sett.</translation>
+    </message>
+    <message>
+        <source>Sa</source>
+        <translation>Sa</translation>
+    </message>
+    <message>
+        <source>So</source>
+        <translation>Do</translation>
+    </message>
+    <message>
+        <source>Einsatzplan mit Blöcken</source>
+        <translation>Piano di servizio con blocchi</translation>
+    </message>
+    <message>
+        <source>Einsatzplan</source>
+        <translation>Piano di servizio</translation>
+    </message>
+    <message>
+        <source>Lara Moser</source>
+        <translation>Lara Moser</translation>
+    </message>
+    <message>
+        <source>Legende</source>
+        <translation>Legenda</translation>
+    </message>
+    <message>
+        <source>Früh 06–14</source>
+        <translation>Mattino 06–14</translation>
+    </message>
+    <message>
+        <source>Spät 14–22</source>
+        <translation>Pomeriggio 14–22</translation>
+    </message>
+    <message>
+        <source>Nacht 22–06</source>
+        <translation>Notte 22–06</translation>
+    </message>
+    <message>
+        <source>Terminplan mit Balken</source>
+        <translation>Piano delle scadenze con barre</translation>
+    </message>
+    <message>
+        <source>Terminplan</source>
+        <translation>Piano delle scadenze</translation>
+    </message>
+    <message>
+        <source>Woche</source>
+        <translation>Settimana</translation>
+    </message>
+    <message>
+        <source>Analyse</source>
+        <translation>Analisi</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>Test</translation>
+    </message>
+    <message>
+        <source>Tagungsprogramm</source>
+        <translation>Programma del convegno</translation>
+    </message>
+    <message>
+        <source>Empfang und Kaffee</source>
+        <translation>Accoglienza e caffè</translation>
+    </message>
+    <message>
+        <source>Begrüssung</source>
+        <translation>Benvenuto</translation>
+    </message>
+    <message>
+        <source>Keynote: Digitale Region</source>
+        <translation>Keynote: Regione digitale</translation>
+    </message>
+    <message>
+        <source>Dr. Marco Brunner</source>
+        <translation>Dr. Marco Brunner</translation>
+    </message>
+    <message>
+        <source>Kaffeepause</source>
+        <translation>Pausa caffè</translation>
+    </message>
+    <message>
+        <source>Workshops A bis C</source>
+        <translation>Workshop da A a C</translation>
+    </message>
+    <message>
+        <source>Fachteams</source>
+        <translation>Team specializzati</translation>
+    </message>
+    <message>
+        <source>Podiumsgespräch</source>
+        <translation>Tavola rotonda</translation>
+    </message>
+    <message>
+        <source>Stundenplan mit Doppellektionen</source>
+        <translation>Orario con lezioni doppie</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausa</translation>
+    </message>
+    <message>
+        <source>Zeugnis mit Durchschnitt</source>
+        <translation>Pagella con media</translation>
+    </message>
+    <message>
+        <source>Zeugnis</source>
+        <translation>Pagella</translation>
+    </message>
+    <message>
+        <source>Bereich</source>
+        <translation>Area</translation>
+    </message>
+    <message>
+        <source>Sprachen</source>
+        <translation>Lingue</translation>
+    </message>
+    <message>
+        <source>Französisch</source>
+        <translation>Francese</translation>
+    </message>
+    <message>
+        <source>MINT</source>
+        <translation>STEM</translation>
+    </message>
+    <message>
+        <source>Mathematik</source>
+        <translation>Matematica</translation>
+    </message>
+    <message>
+        <source>Physik</source>
+        <translation>Fisica</translation>
+    </message>
+    <message>
+        <source>Biologie</source>
+        <translation>Biologia</translation>
+    </message>
+    <message>
+        <source>Gesamtdurchschnitt</source>
+        <translation>Media complessiva</translation>
+    </message>
+    <message>
+        <source>Preisliste mit Gruppen</source>
+        <translation>Listino prezzi con gruppi</translation>
+    </message>
+    <message>
+        <source>Velowerkstatt</source>
+        <translation>Officina biciclette</translation>
+    </message>
+    <message>
+        <source>Kleiner Service</source>
+        <translation>Servizio base</translation>
+    </message>
+    <message>
+        <source>Grosser Service</source>
+        <translation>Servizio completo</translation>
+    </message>
+    <message>
+        <source>E-Bike-Service</source>
+        <translation>Servizio e-bike</translation>
+    </message>
+    <message>
+        <source>Reparaturen</source>
+        <translation>Riparazioni</translation>
+    </message>
+    <message>
+        <source>Platten flicken</source>
+        <translation>Riparare una foratura</translation>
+    </message>
+    <message>
+        <source>Bremsbeläge wechseln</source>
+        <translation>Sostituire le pastiglie dei freni</translation>
+    </message>
+    <message>
+        <source>Schaltung einstellen</source>
+        <translation>Regolare il cambio</translation>
+    </message>
+    <message>
+        <source>Montage</source>
+        <translation>Montaggio</translation>
+    </message>
+    <message>
+        <source>Beleuchtung</source>
+        <translation>Illuminazione</translation>
+    </message>
+    <message>
+        <source>15 Min.</source>
+        <translation>15 min</translation>
+    </message>
+    <message>
+        <source>Kindersitz</source>
+        <translation>Seggiolino per bambini</translation>
+    </message>
+    <message>
+        <source>Vergleich mit Häkchen</source>
+        <translation>Confronto con segni di spunta</translation>
+    </message>
+    <message>
+        <source>Speicherplatz</source>
+        <translation>Spazio di archiviazione</translation>
+    </message>
+    <message>
+        <source>Funktionen</source>
+        <translation>Funzioni</translation>
+    </message>
+    <message>
+        <source>Gemeinsame Ordner</source>
+        <translation>Cartelle condivise</translation>
+    </message>
+    <message>
+        <source>Passwortschutz</source>
+        <translation>Protezione con password</translation>
+    </message>
+    <message>
+        <source>Versionsverlauf</source>
+        <translation>Cronologia delle versioni</translation>
+    </message>
+    <message>
+        <source>Rangliste</source>
+        <translation>Classifica</translation>
+    </message>
+    <message>
+        <source>Rangliste Gruppe A</source>
+        <translation>Classifica gruppo A</translation>
+    </message>
+    <message>
+        <source>Rang</source>
+        <translation>Pos.</translation>
+    </message>
+    <message>
+        <source>Mannschaft</source>
+        <translation>Squadra</translation>
+    </message>
+    <message>
+        <source>Sp.</source>
+        <translation>G</translation>
+    </message>
+    <message>
+        <source>Tore</source>
+        <translation>Reti</translation>
+    </message>
+    <message>
+        <source>Pkt.</source>
+        <translation>Pt.</translation>
+    </message>
+    <message>
+        <source>Nährwerte</source>
+        <translation>Valori nutrizionali</translation>
+    </message>
+    <message>
+        <source>pro 100 g</source>
+        <translation>per 100 g</translation>
+    </message>
+    <message>
+        <source>pro Portion (30 g)</source>
+        <translation>per porzione (30 g)</translation>
+    </message>
+    <message>
+        <source>Brennwert (kJ)</source>
+        <translation>Energia (kJ)</translation>
+    </message>
+    <message>
+        <source>Brennwert (kcal)</source>
+        <translation>Energia (kcal)</translation>
+    </message>
+    <message>
+        <source>Fett (g)</source>
+        <translation>Grassi (g)</translation>
+    </message>
+    <message>
+        <source>davon gesättigte Fettsäuren (g)</source>
+        <translation>di cui acidi grassi saturi (g)</translation>
+    </message>
+    <message>
+        <source>Kohlenhydrate (g)</source>
+        <translation>Carboidrati (g)</translation>
+    </message>
+    <message>
+        <source>davon Zucker (g)</source>
+        <translation>di cui zuccheri (g)</translation>
+    </message>
+    <message>
+        <source>Eiweiss (g)</source>
+        <translation>Proteine (g)</translation>
+    </message>
+    <message>
+        <source>Salz (g)</source>
+        <translation>Sale (g)</translation>
+    </message>
+    <message>
+        <source>Projektkosten nach Phasen</source>
+        <translation>Costi del progetto per fase</translation>
+    </message>
+    <message>
+        <source>Projektkosten</source>
+        <translation>Costi del progetto</translation>
+    </message>
+    <message>
+        <source>Satz</source>
+        <translation>Tariffa</translation>
+    </message>
+    <message>
+        <source>Kosten</source>
+        <translation>Costi</translation>
+    </message>
+    <message>
+        <source>Entwicklung</source>
+        <translation>Sviluppo</translation>
+    </message>
+    <message>
+        <source>Einführung</source>
+        <translation>Introduzione</translation>
+    </message>
+    <message>
+        <source>Schulung</source>
+        <translation>Formazione</translation>
+    </message>
+    <message>
+        <source>Betreuung</source>
+        <translation>Assistenza</translation>
+    </message>
+    <message>
+        <source>Kennzahl-Karten</source>
+        <translation>Schede indicatori</translation>
+    </message>
+    <message>
+        <source>Bewertung</source>
+        <translation>Valutazione</translation>
+    </message>
+    <message>
+        <source>+8,3 % zum Vorjahr</source>
+        <translation>+8,3 % rispetto all'anno scorso</translation>
+    </message>
+    <message>
+        <source>+13,3 % zum Vorjahr</source>
+        <translation>+13,3 % rispetto all'anno scorso</translation>
+    </message>
+    <message>
+        <source>+0,2 Punkte</source>
+        <translation>+0,2 punti</translation>
+    </message>
+    <message>
+        <source>Auslastung</source>
+        <translation>Utilizzo</translation>
+    </message>
+    <message>
+        <source>Auslastung Kursraum</source>
+        <translation>Utilizzo dell'aula corsi</translation>
+    </message>
+    <message>
+        <source>Spielabend</source>
+        <translation>Serata di giochi</translation>
+    </message>
+    <message>
+        <source>Runde</source>
+        <translation>Turno</translation>
+    </message>
+    <message>
+        <source>Beat</source>
+        <translation>Beat</translation>
+    </message>
+    <message>
+        <source>Corinne</source>
+        <translation>Corinne</translation>
+    </message>
+    <message>
+        <source>Dario</source>
+        <translation>Dario</translation>
+    </message>
+    <message>
+        <source>Summe</source>
+        <translation>Somma</translation>
+    </message>
+    <message>
         <source>Anna Meier</source>
         <translation>Anna Meier</translation>
     </message>
@@ -34312,6 +37086,10 @@ nome@esempio.it
         <translation>Avanzamento</translation>
     </message>
     <message>
+        <source>3D</source>
+        <translation>3D</translation>
+    </message>
+    <message>
         <source>Säulen gruppiert</source>
         <translation>Colonne raggruppate</translation>
     </message>
@@ -34450,6 +37228,134 @@ nome@esempio.it
     <message>
         <source>Leer</source>
         <translation>Bianca</translation>
+    </message>
+    <message>
+        <source>Säulen 3D</source>
+        <translation>Colonne 3D</translation>
+    </message>
+    <message>
+        <source>Säulen 3D gruppiert</source>
+        <translation>Colonne 3D raggruppate</translation>
+    </message>
+    <message>
+        <source>Säulen 3D gestapelt</source>
+        <translation>Colonne 3D in pila</translation>
+    </message>
+    <message>
+        <source>Säulen 3D 100 %</source>
+        <translation>Colonne 3D 100 %</translation>
+    </message>
+    <message>
+        <source>Zylinder</source>
+        <translation>Cilindro</translation>
+    </message>
+    <message>
+        <source>Zylinder gruppiert</source>
+        <translation>Cilindri raggruppati</translation>
+    </message>
+    <message>
+        <source>Zylinder gestapelt</source>
+        <translation>Cilindri in pila</translation>
+    </message>
+    <message>
+        <source>Kegel</source>
+        <translation>Cono</translation>
+    </message>
+    <message>
+        <source>Kegel gestapelt</source>
+        <translation>Coni in pila</translation>
+    </message>
+    <message>
+        <source>Pyramiden</source>
+        <translation>Piramidi</translation>
+    </message>
+    <message>
+        <source>Pyramiden gestapelt</source>
+        <translation>Piramidi in pila</translation>
+    </message>
+    <message>
+        <source>Balken 3D</source>
+        <translation>Barre 3D</translation>
+    </message>
+    <message>
+        <source>Balken 3D gruppiert</source>
+        <translation>Barre 3D raggruppate</translation>
+    </message>
+    <message>
+        <source>Balken 3D gestapelt</source>
+        <translation>Barre 3D in pila</translation>
+    </message>
+    <message>
+        <source>Balken 3D 100 %</source>
+        <translation>Barre 3D 100 %</translation>
+    </message>
+    <message>
+        <source>Balken als Zylinder</source>
+        <translation>Barre come cilindri</translation>
+    </message>
+    <message>
+        <source>Balken als Kegel</source>
+        <translation>Barre come coni</translation>
+    </message>
+    <message>
+        <source>Balken als Pyramiden</source>
+        <translation>Barre come piramidi</translation>
+    </message>
+    <message>
+        <source>Kreis 3D</source>
+        <translation>Torta 3D</translation>
+    </message>
+    <message>
+        <source>Kreis 3D herausgezogen</source>
+        <translation>Torta 3D con fette estratte</translation>
+    </message>
+    <message>
+        <source>Kreis 3D hervorgehoben</source>
+        <translation>Torta 3D evidenziata</translation>
+    </message>
+    <message>
+        <source>Ring 3D</source>
+        <translation>Anello 3D</translation>
+    </message>
+    <message>
+        <source>Ring 3D herausgezogen</source>
+        <translation>Anello 3D con fette estratte</translation>
+    </message>
+    <message>
+        <source>Halbring 3D</source>
+        <translation>Semi-anello 3D</translation>
+    </message>
+    <message>
+        <source>Halbkreis 3D</source>
+        <translation>Semitorta 3D</translation>
+    </message>
+    <message>
+        <source>Flächen 3D</source>
+        <translation>Aree 3D</translation>
+    </message>
+    <message>
+        <source>Flächen 3D gestapelt</source>
+        <translation>Aree 3D in pila</translation>
+    </message>
+    <message>
+        <source>Flächen 3D 100 %</source>
+        <translation>Aree 3D 100 %</translation>
+    </message>
+    <message>
+        <source>Flächen 3D geglättet</source>
+        <translation>Aree 3D smussate</translation>
+    </message>
+    <message>
+        <source>Linien 3D</source>
+        <translation>Linee 3D</translation>
+    </message>
+    <message>
+        <source>Linien 3D geglättet</source>
+        <translation>Linee 3D smussate</translation>
+    </message>
+    <message>
+        <source>Produkt D</source>
+        <translation>Prodotto D</translation>
     </message>
     <message>
         <source>Stimmen</source>

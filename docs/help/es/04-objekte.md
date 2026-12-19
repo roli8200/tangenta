@@ -395,6 +395,8 @@ Un gráfico muestra números como columnas, barras, líneas, áreas, sectores ci
 | **Gráfico de anillos** | como el circular, con un agujero en el centro | solo la primera serie |
 | **Indicador de progreso** | un valor respecto a un máximo, como anillo o barra, con un número grande | solo el primer valor |
 
+Todos los tipos salvo el indicador de progreso existen también **en 3D**: columnas y barras se presentan como prismas, cilindros, conos o pirámides delante de un suelo y una pared trasera con las líneas de la cuadrícula, el gráfico circular y el anillo están inclinados y tienen una pared lateral, líneas y áreas se disponen como cintas una detrás de otra. Los cuerpos se sombrean en tonos graduados del color de la serie (luz desde arriba a la izquierda); ejes, valores y leyenda permanecen planos. También en 3D todo sigue siendo gráfico vectorial.
+
 ### Insertar
 
 - **Edición > Gráfico > Gráfico …** abre el cuadro de diálogo [Datos del gráfico](#dlg-chart): elija el tipo, escriba o pegue los números y haga clic en **Insertar**.
@@ -406,8 +408,8 @@ Un gráfico nuevo toma los colores del documento: los colores corporativos si ha
 ### Modificar
 
 - Un **doble clic** en el gráfico o **Editar datos del gráfico …** en el menú contextual (clic con el botón derecho) abre el cuadro de diálogo [Datos del gráfico](#dlg-chart) con todos los ajustes.
-- Para un gráfico seleccionado, la **barra de propiedades** muestra la posición y el tamaño, el **Tipo de gráfico**, según el tipo **Apilado** (y entonces también **100 % (proporciones)**), **Suavizado**, **Mostrar puntos** y **Semicírculo** (circular, anillo; en el progreso, **Semicírculo (indicador)**), la **Leyenda** (ninguna, arriba, a la derecha, abajo), **Mostrar valores**, **Editar datos del gráfico …** y los colores (un clic en la muestra de color muestra el color de cada serie para cambiarlo).
-- En «Sencillo», la barra contextual muestra **Tipo**, **Editar datos …**, **Colores**, **Leyenda**, Mostrar valores y Apilado (véase [La barra contextual](21-einfach.md#simple-context)).
+- Para un gráfico seleccionado, la **barra de propiedades** muestra la posición y el tamaño, el **Tipo de gráfico**, según el tipo **Apilado** (y entonces también **100 % (proporciones)**), **Suavizado**, **Mostrar puntos** y **Semicírculo** (circular, anillo; en el progreso, **Semicírculo (indicador)**), la **Leyenda** (ninguna, arriba, a la derecha, abajo), **Mostrar valores**, **3D** (activado, con además **Forma del cuerpo**, **Profundidad en porcentaje** e **Inclinación**), en circular y anillo **Separar piezas en porcentaje**, **Editar datos del gráfico …** y los colores (un clic en la muestra de color muestra el color de cada serie para cambiarlo).
+- En «Sencillo», la barra contextual muestra **Tipo**, **Editar datos …**, **Colores**, **Leyenda**, Mostrar valores y Apilado y **3D** (un menú: **Representación 3D** activada y desactivada, forma del cuerpo, inclinación **Plana de frente**, **Ligeramente desde arriba** o **Muy inclinada desde arriba**, en circular y anillo **Separar piezas**; véase [La barra contextual](21-einfach.md#simple-context)).
 - Mueva, escale y gire el gráfico como cualquier otro objeto. El tamaño de fuente de las etiquetas se ajusta en el cuadro de diálogo.
 
 Cada cambio de los datos o de los ajustes es un paso de deshacer.
@@ -469,6 +471,9 @@ Debajo de la tabla se indica cuántas categorías y series hay. Las celdas sin u
 | **Tamaño del agujero:** | tamaño del agujero en porcentaje | anillo, progreso como anillo |
 | **Máximo:** | el valor que corresponde al anillo o a la barra completos (100 = porcentaje) | progreso |
 | **Estilo:** | **Anillo** o **Barra** | progreso |
+| **3D:** | activar o desactivar la **Representación 3D**; **Profundidad** en porcentaje (50 % = columnas tan profundas como anchas, circular y anillo con un cuarto del radio de grosor) e **Inclinación** en grados (de 10 a 80: cuánto se mira desde arriba) | todos excepto el progreso |
+| **Forma del cuerpo:** | **Prisma**, **Cilindro**, **Cono** o **Pirámide**; apilados, conos y pirámides forman un único cuerpo por categoría con la punta en la suma | columnas, barras en 3D |
+| **Separar:** | desplaza los sectores hacia fuera ese porcentaje del radio, **Todos los sectores** o solo uno (también en plano) | circular, anillo |
 
 ### Colores y fuente
 

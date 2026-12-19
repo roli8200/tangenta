@@ -1,11 +1,13 @@
 #include "ChartObject.h"
 
+#include "Chart3D.h"
 #include "TextObject.h"
 
 #include <QFontMetricsF>
 #include <QGlyphRun>
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QMap>
 #include <QObject>
 #include <QPainter>
 #include <QPainterPathStroker>
@@ -14,6 +16,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <tuple>
 
 namespace vek {
@@ -43,8 +46,15 @@ const QString kProgressStyle = QStringLiteral("chartProgressStyle");
 const QString kFontSize = QStringLiteral("chartFontSize");
 const QString kPercent = QStringLiteral("chartPercent");
 const QString kHalf = QStringLiteral("chartHalf");
+const QString k3D = QStringLiteral("chart3d");
+const QString kDepth = QStringLiteral("chartDepth");
+const QString kTilt = QStringLiteral("chartTilt");
+const QString kShape = QStringLiteral("chartShape");
+const QString kExplode = QStringLiteral("chartExplode");
+const QString kExplodeSlice = QStringLiteral("chartExplodeSlice");
 
 const char* const kLegendNames[] = {"none", "top", "right", "bottom"};
+const char* const kShapeNames[] = {"box", "cylinder", "cone", "pyramid"};
 
 double radians(double degrees)
 {
@@ -268,6 +278,49 @@ QPainterPath slicePath(const QPointF& c, double outer, double inner, double a0, 
     return p;
 }
 
+// Kanten eines Stücks wie bei slicePath: Winkel am Aussen- und am Innenrand, beim Kreisstück die innere Ecke
+struct SliceEdges {
+    double outer0, outer1;
+    double inner0, inner1;
+    QPointF apex;
+};
+SliceEdges sliceEdges(const QPointF& c, double outer, double inner, double a0, double sweep, double gap)
+{
+    SliceEdges e{a0, a0 + sweep, a0, a0 + sweep, c};
+    if (sweep >= 359.999)
+        return e;
+    const double h = gap / 2.0;
+    double dOuter = outer > h ? std::asin(h / outer) * 180.0 / M_PI : 0.0;
+    if (sweep - 2.0 * dOuter < 0.3)
+        dOuter = 0.0;
+    e.outer0 = a0 + dOuter;
+    e.outer1 = a0 + sweep - dOuter;
+    if (inner <= 0.0) {
+        const double half = radians(std::min(sweep, 359.0) / 2.0);
+        const double apex = dOuter > 0.0 && std::sin(half) > 1e-6 ? std::min(h / std::sin(half), outer * 0.5) : 0.0;
+        e.apex = polar(c, apex, a0 + sweep / 2.0);
+        return e;
+    }
+    double dInner = inner > h ? std::asin(h / inner) * 180.0 / M_PI : 0.0;
+    if (dOuter == 0.0 || sweep - 2.0 * dInner < 0.3)
+        dInner = dOuter == 0.0 ? 0.0 : std::min(dInner, sweep / 2.0 - 0.15);
+    e.inner0 = a0 + dInner;
+    e.inner1 = a0 + sweep - dInner;
+    return e;
+}
+
+// Teile von [a, b] (Grad), die in [lo, hi] + k · 360 liegen
+QList<std::pair<double, double>> clipAngles(double a, double b, double lo, double hi)
+{
+    QList<std::pair<double, double>> out;
+    for (int k = -2; k <= 3; ++k) {
+        const double s = std::max(a, lo + 360.0 * k), e = std::min(b, hi + 360.0 * k);
+        if (e - s > 1e-6)
+            out << std::pair{s, e};
+    }
+    return out;
+}
+
 // --- Aufbau ----------------------------------------------------------------------------------------------------------
 
 struct Context {
@@ -395,6 +448,276 @@ QStringList tickTexts(const Context& x, const chart::Ticks& t)
     return out;
 }
 
+// --- 3D: Säulen, Balken, Linien, Flächen (ROKA 19.12.2026) ------------------------------------------------------------
+
+// Kasten hinter den Säulen und Bändern: Tiefe und die Abbildung der Vorderseite
+struct Box3D {
+    chart::d3::Oblique view;
+    double total = 0.0; // ganze Tiefe des Kastens (mm, vor der Verkürzung)
+    double z0 = 0.0;    // Körper vorne
+    double z1 = 0.0;    // Körper hinten
+    double slot = 0.0;  // Bänder: Tiefe je Reihe
+    bool horizontal = false, stacked = false, percent = false;
+    std::function<double(int)> center; // Mitte der Kategorie auf der Vorderseite
+    std::function<double(double)> pos; // Wert → Lage auf der Werteachse
+};
+
+using Ranges = QList<QList<std::pair<double, double>>>;
+
+// Säulen und Balken als Körper; gemalt von links nach rechts (Balken: von unten nach oben), im Stapel von innen nach aussen
+void layoutBodies3D(Context& x, const chart::Data& data, const Ranges& ranges, const Box3D& box, double barW, double groupW, double surfaceGap,
+                    double band)
+{
+    namespace d3 = chart::d3;
+    const ChartObject& o = x.o;
+    const bool horizontal = box.horizontal, stacked = box.stacked;
+    const int ns = data.seriesCount();
+    const d3::Body shape = d3::Body(int(o.bodyShape()));
+    const bool pointed = shape == d3::Body::Cone || shape == d3::Body::Pyramid;
+    const QList<double> totalsUp = chart::stackTotals(data, true), totalsDown = chart::stackTotals(data, false);
+    // Kegel und Pyramide gestapelt: einer je Kategorie mit der Spitze bei der Summe, die Teile sind Stümpfe davon
+    auto taper = [&](int c, double v, double p) {
+        if (!pointed)
+            return 1.0;
+        const double base = box.pos(0.0), apex = box.pos(v >= 0.0 ? totalsUp[c] : totalsDown[c]);
+        return std::abs(apex - base) < 1e-9 ? 0.0 : std::clamp((apex - p) / (apex - base), 0.0, 1.0);
+    };
+    struct Item {
+        double primary, secondary;
+        int s, c;
+        d3::BodySpec spec;
+    };
+    QList<Item> items;
+    for (int s = 0; s < ns; ++s)
+        for (int c = 0; c < data.categoryCount(); ++c) {
+            const double v = data.value(s, c);
+            if (chart::isEmpty(v))
+                continue;
+            double from = 0.0, to = v;
+            if (stacked)
+                std::tie(from, to) = ranges[s][c];
+            if (from == to)
+                continue;
+            const double lead = box.center(c) - groupW / 2.0 + (stacked ? 0.0 : s * (barW + surfaceGap));
+            double a = box.pos(from), e = box.pos(to);
+            if (stacked) {
+                bool outermost = true;
+                for (int t = s + 1; t < ns && outermost; ++t) {
+                    const double w = data.value(t, c);
+                    outermost = chart::isEmpty(w) || w == 0.0 || (w > 0.0) != (v > 0.0);
+                }
+                const double dir = e > a ? 1.0 : -1.0;
+                if (std::abs(from) > 1e-12)
+                    a += dir * surfaceGap / 2.0;
+                if (!outermost)
+                    e -= dir * surfaceGap / 2.0;
+                if ((e - a) * dir <= 0.0)
+                    continue;
+            }
+            d3::BodySpec spec;
+            spec.horizontal = horizontal;
+            spec.from = a;
+            spec.to = e;
+            spec.across = lead + barW / 2.0;
+            spec.halfWidth = barW / 2.0;
+            spec.z0 = box.z0;
+            spec.z1 = box.z1;
+            spec.scaleFrom = stacked ? taper(c, v, a) : 1.0;
+            spec.scaleTo = stacked ? taper(c, v, e) : (pointed ? 0.0 : 1.0);
+            // Weiter rechts bzw. weiter oben liegt näher beim Betrachter: später malen
+            const double mid = (a + e) / 2.0;
+            items << Item{horizontal ? -spec.across : lead, horizontal ? mid : -mid, s, c, spec};
+        }
+    std::stable_sort(items.begin(), items.end(), [](const Item& a, const Item& b) {
+        return a.primary != b.primary ? a.primary < b.primary : a.secondary < b.secondary;
+    });
+    QList<QMap<int, QPainterPath>> outlines(ns);
+    for (const Item& it : std::as_const(items)) {
+        QPainterPath outline;
+        for (const d3::Face& f : d3::body(shape, it.spec, o.color(it.s), box.view, &outline))
+            x.b.fill(f.path, f.color);
+        outlines[it.s].insert(it.c, outline);
+    }
+    for (int s = 0; s < ns; ++s)
+        for (const QPainterPath& p : std::as_const(outlines[s]))
+            x.d.marks[s] << p;
+    if (!o.valueLabels())
+        return;
+    // Werte flach: über bzw. neben dem Ende des Körpers, gestapelt auf der Vorderseite der Teile
+    const Metrics ms(x.small);
+    const double pad = x.gap * 0.35, zMid = (box.z0 + box.z1) / 2.0;
+    auto at3 = [&](double along, double across, double z) {
+        return box.view.map(horizontal ? d3::Vec3{along, across, z} : d3::Vec3{across, along, z});
+    };
+    auto endLabel = [&](const QString& label, const Font& f, double end, double across, bool positive) {
+        const QPointF p = at3(end, across, positive ? box.z1 : box.z0), m = at3(end, across, zMid);
+        if (horizontal)
+            x.b.text(label, f, QPointF(positive ? p.x() + pad : p.x() - pad, m.y()), (positive ? Qt::AlignLeft : Qt::AlignRight) | Qt::AlignVCenter, x.text);
+        else
+            x.b.text(label, f, QPointF(m.x(), positive ? p.y() - pad : p.y() + pad), Qt::AlignHCenter | (positive ? Qt::AlignBottom : Qt::AlignTop), x.text);
+    };
+    for (int c = 0; c < data.categoryCount(); ++c) {
+        for (int s = 0; s < ns; ++s) {
+            const double v = data.value(s, c);
+            if (chart::isEmpty(v))
+                continue;
+            const QString label = valueText(x, v);
+            const double w = ms.width(label);
+            if (stacked) {
+                const auto [from, to] = ranges[s][c];
+                const double length = std::abs(box.pos(to) - box.pos(from));
+                const double mid = (box.pos(from) + box.pos(to)) / 2.0;
+                const double scale = taper(c, v, mid);
+                const double across = barW * scale;
+                const bool fits = horizontal ? (w + x.fmm * 0.6 < length && ms.height() * 1.05 < across)
+                                             : (w + x.fmm * 0.4 < across && ms.height() * 1.15 < length);
+                if (!fits)
+                    continue;
+                const double z = zMid - (box.z1 - box.z0) / 2.0 * scale; // Vorderseite
+                x.b.text(label, x.small, at3(mid, box.center(c), z), Qt::AlignHCenter | Qt::AlignVCenter, inkOn(o.color(s)));
+                continue;
+            }
+            const double lead = box.center(c) - groupW / 2.0 + s * (barW + surfaceGap) + barW / 2.0;
+            if (!horizontal && ns > 1 && w > barW + surfaceGap + band * 0.26 / ns)
+                continue;
+            endLabel(label, x.small, box.pos(v), lead, v >= 0);
+        }
+        if (stacked && ns > 1 && !box.percent) {
+            Font f = x.small;
+            f.bold = true;
+            for (const bool up : {true, false}) {
+                const double total = up ? totalsUp[c] : totalsDown[c];
+                if (total != 0.0)
+                    endLabel(valueText(x, total), f, box.pos(total), box.center(c), up);
+            }
+        }
+    }
+}
+
+// Linien und Flächen als Bänder mit Tiefe: jede Reihe in ihrer Reihe hintereinander (die grösste hinten, damit sie die
+// kleineren nicht verdeckt), gestapelte Flächen alle in einem Band; Linien als schmales Band mit kleiner Dicke
+void layoutRibbons3D(Context& x, const chart::Data& data, const Ranges& ranges, const Box3D& box)
+{
+    namespace d3 = chart::d3;
+    const ChartObject& o = x.o;
+    const bool area = o.kind() == Kind::Area;
+    const bool stacked = box.stacked && area;
+    const int ns = data.seriesCount(), nc = data.categoryCount();
+    auto point = [&](int c, double v) { return QPointF(box.center(c), box.pos(v)); };
+    auto curve = [&](const QList<QPointF>& pts) {
+        if (o.smooth())
+            return chart::smoothPath(pts);
+        QPainterPath p;
+        if (!pts.isEmpty())
+            p.moveTo(pts.first());
+        for (qsizetype i = 1; i < pts.size(); ++i)
+            p.lineTo(pts[i]);
+        return p;
+    };
+    auto segments = [&](int s) {
+        QList<QList<QPointF>> out{{}};
+        for (int c = 0; c < nc; ++c) {
+            const double v = data.value(s, c);
+            if (chart::isEmpty(v)) {
+                if (!out.last().isEmpty())
+                    out << QList<QPointF>{};
+                continue;
+            }
+            out.last() << point(c, v);
+        }
+        if (out.last().isEmpty())
+            out.removeLast();
+        return out;
+    };
+    QList<int> slotOf(ns, 0);
+    if (!stacked) {
+        QList<std::pair<double, int>> order;
+        for (int s = 0; s < ns; ++s) {
+            double sum = 0.0;
+            for (int c = 0; c < nc; ++c)
+                if (const double v = data.value(s, c); !chart::isEmpty(v))
+                    sum += std::abs(v);
+            order << std::pair{sum, s};
+        }
+        std::stable_sort(order.begin(), order.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+        for (int k = 0; k < order.size(); ++k)
+            slotOf[order[k].second] = ns - 1 - k;
+    }
+    const double zero = box.pos(0.0);
+    const double thick = std::max(o.lineWidth() * 2.2, x.fmm * 0.3); // Dicke der Linie
+    struct Piece {
+        int s;
+        QPolygonF polygon;
+    };
+    QList<Piece> pieces;
+    for (int s = 0; s < ns; ++s) {
+        if (stacked) {
+            QList<QPointF> upper, lower;
+            for (int c = 0; c < nc; ++c) {
+                upper << QPointF(box.center(c), box.pos(ranges[s][c].second));
+                lower << QPointF(box.center(c), box.pos(ranges[s][c].first));
+            }
+            if (upper.isEmpty())
+                continue;
+            QPainterPath band = curve(upper);
+            band.lineTo(lower.last());
+            band.connectPath(curve(lower).toReversed());
+            band.closeSubpath();
+            pieces << Piece{s, d3::flatten(band)};
+            continue;
+        }
+        for (const QList<QPointF>& seg : segments(s)) {
+            if (area) {
+                QPainterPath shape = curve(seg);
+                shape.lineTo(seg.last().x(), zero);
+                shape.lineTo(seg.first().x(), zero);
+                shape.closeSubpath();
+                pieces << Piece{s, d3::flatten(shape)};
+                continue;
+            }
+            QPolygonF band;
+            if (seg.size() == 1) {
+                // einzelner Wert: ein kleiner Würfel
+                band << seg.first() + QPointF(-thick, -thick) << seg.first() + QPointF(thick, -thick) << seg.first() + QPointF(thick, thick)
+                     << seg.first() + QPointF(-thick, thick);
+            } else {
+                const QPolygonF line = d3::flatten(curve(seg));
+                for (const QPointF& p : line)
+                    band << p - QPointF(0.0, thick / 2.0);
+                for (qsizetype i = line.size() - 1; i >= 0; --i)
+                    band << line[i] + QPointF(0.0, thick / 2.0);
+            }
+            pieces << Piece{s, band};
+        }
+    }
+    // Hintere Reihen zuerst; gestapelt von unten nach oben
+    std::stable_sort(pieces.begin(), pieces.end(), [&](const Piece& a, const Piece& b) { return slotOf[a.s] > slotOf[b.s]; });
+    auto zRange = [&](int s) {
+        const double z = slotOf[s] * box.slot;
+        return std::pair{z + box.slot * 0.14, z + box.slot * 0.86};
+    };
+    for (const Piece& piece : std::as_const(pieces)) {
+        const auto [z0, z1] = zRange(piece.s);
+        QPainterPath outline;
+        for (const d3::Face& f : d3::prism(piece.polygon, z0, z1, o.color(piece.s), box.view, &outline))
+            x.b.fill(f.path, f.color);
+        x.d.marks[piece.s] << outline;
+    }
+    if (!o.valueLabels())
+        return;
+    const Metrics ms(x.small);
+    for (int s = 0; s < ns; ++s)
+        for (int c = 0; c < nc; ++c) {
+            const double v = data.value(s, c);
+            if (chart::isEmpty(v))
+                continue;
+            const double shown = stacked ? ranges[s][c].second : v;
+            const double top = box.pos(shown) - (area ? 0.0 : thick / 2.0);
+            const QPointF p = box.view.map(d3::Vec3{box.center(c), top, zRange(s).first});
+            x.b.text(valueText(x, v), x.small, QPointF(p.x(), p.y() - x.gap * 0.4), Qt::AlignHCenter | Qt::AlignBottom, x.text);
+        }
+}
+
 // Säulen, Linie, Fläche (Werte senkrecht) und Balken (Werte waagrecht)
 void layoutCartesian(Context& x, QRectF area)
 {
@@ -416,6 +739,58 @@ void layoutCartesian(Context& x, QRectF area)
     const auto [lo, hi] = chart::valueRange(data, stacked);
     const auto ranges = chart::stackRanges(data);
     x.d.marks = QList<QList<QPainterPath>>(ns);
+    const bool threeD = o.drawsThreeD();
+    // Kegel und Pyramiden in 3D etwas breiter: oben sind sie schmal
+    const bool pointed = threeD && (o.bodyShape() == ChartObject::BodyShape::Cone || o.bodyShape() == ChartObject::BodyShape::Pyramid);
+    // Säulen und Balken: Breite je Kategorie (band), einzeln bzw. gruppiert
+    struct Bars {
+        double barW, groupW, surfaceGap;
+    };
+    auto barsFor = [&](double band) {
+        const double surfaceGap = std::clamp(band * 0.025, 0.2, 0.6);
+        const double maxBar = x.fmm * (stacked ? 4.2 : 3.2);
+        double barW, groupW;
+        if (stacked || ns <= 1) {
+            barW = pointed ? std::min(band * 0.72, maxBar * 1.4) : std::min(band * 0.56, maxBar);
+            groupW = barW;
+        } else {
+            const double g = band * (horizontal ? 0.68 : 0.74);
+            barW = std::min((g - surfaceGap * (ns - 1)) / ns, maxBar);
+            groupW = barW * ns + surfaceGap * (ns - 1);
+        }
+        barW = std::max(barW, 0.05);
+        return Bars{barW, groupW, surfaceGap};
+    };
+
+    // 3D (ROKA 19.12.2026): die Zeichenfläche wird zur Vorderseite eines Kastens mit Boden, linker Wand und Rückwand; die
+    // Tiefe geht nach rechts oben. Säulen und Balken stehen als Körper in der Mitte der Tiefe, Linien und Flächen liegen als
+    // Bänder hintereinander (gestapelt: alle in einem Band).
+    const chart::d3::Oblique view = chart::d3::Oblique::fromTilt(o.tilt());
+    const double depthFactor = o.depth() / 50.0;
+    auto depthFor = [&](const QSizeF& front) {
+        const double band = std::max(1e-6, (horizontal ? front.height() : front.width()) / n);
+        Box3D d;
+        if (kind == Kind::Column || kind == Kind::Bar) {
+            const double body = barsFor(band).barW * depthFactor; // 50 %: so tief wie breit
+            d.total = body * 1.5;
+            d.z0 = body * 0.25;
+            d.z1 = d.z0 + body;
+        } else {
+            d.slot = band * 0.5 * depthFactor;
+            d.total = d.slot * (stacked ? 1 : std::max(1, ns));
+        }
+        return d;
+    };
+    // Vorderseite zu einer Zeichenfläche: Platz für die Tiefe rechts und oben (höchstens 40 %)
+    auto frontOf = [&](const QRectF& p) {
+        QRectF f = p;
+        for (int i = 0; i < 5; ++i) {
+            const QPointF off = view.offset(depthFor(f.size()).total);
+            const double ox = std::min(off.x(), p.width() * 0.4), oy = std::min(-off.y(), p.height() * 0.4);
+            f = QRectF(p.left(), p.top() + oy, p.width() - ox, p.height() - oy);
+        }
+        return f;
+    };
 
     // Kategorien: längste Beschriftung
     double catW = 0.0;
@@ -437,14 +812,19 @@ void layoutCartesian(Context& x, QRectF area)
         const double labelRow = m.height();
         plot.setBottom(area.bottom() - labelRow - x.gap * 0.5);
         plot.setTop(area.top() + m.capHeight() / 2.0 + (o.valueLabels() ? ms.height() * 1.1 : 0.0));
-        const int target = std::clamp(int(plot.height() / (x.fmm * 2.6)), 2, 8);
-        ticks = chart::niceTicks(lo, hi, target, true);
-        tickLabels = tickTexts(x, ticks);
-        double tickW = 0.0;
-        for (const QString& t : std::as_const(tickLabels))
-            tickW = std::max(tickW, m.width(t));
-        plot.setLeft(area.left() + tickW + x.gap * 0.8);
-        plot.setRight(area.right());
+        double valueHeight = plot.height();
+        for (int pass = 0; pass < (threeD ? 2 : 1); ++pass) {
+            const int target = std::clamp(int(valueHeight / (x.fmm * 2.6)), 2, 8);
+            ticks = chart::niceTicks(lo, hi, target, true);
+            tickLabels = tickTexts(x, ticks);
+            double tickW = 0.0;
+            for (const QString& t : std::as_const(tickLabels))
+                tickW = std::max(tickW, m.width(t));
+            plot.setLeft(area.left() + tickW + x.gap * 0.8);
+            plot.setRight(area.right());
+            if (threeD)
+                valueHeight = frontOf(plot).height(); // die Werteachse steht an der Vorderseite
+        }
     } else {
         const double catLabelW = std::min(catW, area.width() * 0.32);
         plot.setLeft(area.left() + catLabelW + x.gap * 0.8);
@@ -460,7 +840,7 @@ void layoutCartesian(Context& x, QRectF area)
                 tickW = std::max(tickW, m.width(t));
             const double right = area.right() - std::max(m.width(tickLabels.last()) / 2.0, o.valueLabels() ? valueLabelW + x.gap * 0.5 : 0.0);
             plot.setRight(right);
-            const double spacing = plot.width() / std::max<qsizetype>(1, ticks.values.size() - 1);
+            const double spacing = (threeD ? frontOf(plot).width() : plot.width()) / std::max<qsizetype>(1, ticks.values.size() - 1);
             if (spacing >= tickW + x.fmm * 1.2 || target <= 2)
                 break;
             target = std::max(2, target - 2);
@@ -469,6 +849,19 @@ void layoutCartesian(Context& x, QRectF area)
     if (plot.width() <= 1.0 || plot.height() <= 1.0)
         return;
     x.d.plot = plot;
+    // 3D: ab hier ist plot die Vorderseite des Kastens
+    Box3D depth;
+    if (threeD) {
+        plot = frontOf(x.d.plot);
+        depth = depthFor(plot.size());
+        const QPointF off = view.offset(depth.total);
+        const double fit = std::min({1.0, (x.d.plot.width() - plot.width()) / std::max(1e-9, off.x()),
+                                     (x.d.plot.height() - plot.height()) / std::max(1e-9, -off.y())});
+        depth.total *= fit;
+        depth.z0 *= fit;
+        depth.z1 *= fit;
+        depth.slot *= fit;
+    }
     const double span = std::max(1e-12, ticks.max - ticks.min);
     // Wert → Lage auf der Werteachse
     auto pos = [&](double v) {
@@ -479,9 +872,43 @@ void layoutCartesian(Context& x, QRectF area)
 
     // Gitter und Beschriftung der Werte
     const double hair = std::max(0.12, x.fmm * 0.05);
+    if (threeD) {
+        // Linke Wand, Rückwand und Boden; Gitter auf den Wänden entlang der Werteachse, die Null kräftiger
+        const QPointF back = view.offset(depth.total);
+        auto quad = [](const QPointF& a, const QPointF& b, const QPointF& c, const QPointF& d) {
+            QPainterPath q;
+            q.moveTo(a);
+            q.lineTo(b);
+            q.lineTo(c);
+            q.lineTo(d);
+            q.closeSubpath();
+            return q;
+        };
+        const Color wall = chart::mix(x.text, x.surface, 0.955), ground = chart::mix(x.text, x.surface, 0.9);
+        x.b.fill(quad(plot.topLeft(), plot.topLeft() + back, plot.bottomLeft() + back, plot.bottomLeft()), wall);
+        x.b.fill(quad(plot.topLeft() + back, plot.topRight() + back, plot.bottomRight() + back, plot.bottomLeft() + back), wall);
+        x.b.fill(quad(plot.bottomLeft(), plot.bottomRight(), plot.bottomRight() + back, plot.bottomLeft() + back), ground);
+        for (const double v : std::as_const(ticks.values)) {
+            const bool zero = std::abs(v) < 1e-12;
+            if (std::abs(v - ticks.min) < 1e-12 || (!o.grid() && !zero))
+                continue; // am Boden bzw. an der linken Wand
+            const double p = pos(v);
+            QPainterPath g;
+            if (horizontal) {
+                g.moveTo(p, plot.bottom());
+                g.lineTo(QPointF(p, plot.bottom()) + back);
+                g.lineTo(QPointF(p, plot.top()) + back);
+            } else {
+                g.moveTo(plot.left(), p);
+                g.lineTo(QPointF(plot.left(), p) + back);
+                g.lineTo(QPointF(plot.right(), p) + back);
+            }
+            x.b.stroke(g, zero ? x.axisColor : x.gridColor, zero ? hair * 1.6 : hair, false);
+        }
+    }
     for (int i = 0; i < ticks.values.size(); ++i) {
         const double p = pos(ticks.values[i]);
-        if (o.grid() && std::abs(ticks.values[i]) > 1e-12) {
+        if (o.grid() && std::abs(ticks.values[i]) > 1e-12 && !threeD) {
             QPainterPath g;
             g.moveTo(horizontal ? QPointF(p, plot.top()) : QPointF(plot.left(), p));
             g.lineTo(horizontal ? QPointF(p, plot.bottom()) : QPointF(plot.right(), p));
@@ -533,18 +960,17 @@ void layoutCartesian(Context& x, QRectF area)
     baseline.lineTo(horizontal ? QPointF(zero, plot.bottom()) : QPointF(plot.right(), zero));
 
     if (kind == Kind::Column || kind == Kind::Bar) {
-        const double surfaceGap = std::clamp(band * 0.025, 0.2, 0.6);
-        const double maxBar = x.fmm * (stacked ? 4.2 : 3.2);
-        double barW, groupW;
-        if (stacked || ns <= 1) {
-            barW = std::min(band * 0.56, maxBar);
-            groupW = barW;
-        } else {
-            const double g = band * (horizontal ? 0.68 : 0.74);
-            barW = std::min((g - surfaceGap * (ns - 1)) / ns, maxBar);
-            groupW = barW * ns + surfaceGap * (ns - 1);
+        const auto [barW, groupW, surfaceGap] = barsFor(band);
+        if (threeD) {
+            depth.view = view;
+            depth.horizontal = horizontal;
+            depth.stacked = stacked;
+            depth.percent = percent;
+            depth.center = center;
+            depth.pos = pos;
+            layoutBodies3D(x, data, ranges, depth, barW, groupW, surfaceGap, band);
+            return;
         }
-        barW = std::max(barW, 0.05);
         const End posEnd = horizontal ? End::Right : End::Top, negEnd = horizontal ? End::Left : End::Bottom;
         const QList<double> totalsUp = chart::stackTotals(data, true), totalsDown = chart::stackTotals(data, false);
         for (int s = 0; s < ns; ++s) {
@@ -642,6 +1068,15 @@ void layoutCartesian(Context& x, QRectF area)
 
     // Linie und Fläche: Punkte in der Mitte jeder Kategorie
     auto point = [&](int c, double v) { return QPointF(center(c), pos(v)); };
+    if (threeD) {
+        depth.view = view;
+        depth.stacked = stacked;
+        depth.percent = percent;
+        depth.center = center;
+        depth.pos = pos;
+        layoutRibbons3D(x, data, ranges, depth);
+        return;
+    }
     auto curve = [&](const QList<QPointF>& pts) {
         if (o.smooth())
             return chart::smoothPath(pts);
@@ -768,22 +1203,213 @@ void layoutCartesian(Context& x, QRectF area)
         }
 }
 
+// Herausgezogene Stücke: Versatz des Stücks i in Einheiten des Radius (Kreisebene, y nach unten), sonst (0, 0)
+QPointF pulledOut(const ChartObject& o, const QList<std::pair<double, double>>& angles, int i)
+{
+    const double e = o.explode() / 100.0;
+    if (e <= 0.0 || (o.explodeSlice() >= 0 && o.explodeSlice() != i) || angles.value(i).second <= 0.0)
+        return {};
+    return polar(QPointF(), e, angles[i].first + angles[i].second / 2.0);
+}
+
+// Kreis und Ring in 3D (ROKA 19.12.2026): geneigte Ellipse mit Seitenwand. Gemalt werden zuerst die hinteren Innenwände
+// des Rings, dann die Schnittflächen der Stücke von hinten nach vorne, die vorderen Aussenwände und zuletzt die Deckflächen
+// (sie liegen alle in derselben Ebene und verdecken alles, was darunter liegt).
+void layoutPie3D(Context& x, QRectF area)
+{
+    namespace d3 = chart::d3;
+    const ChartObject& o = x.o;
+    const chart::Data& data = o.data();
+    if (data.series.isEmpty())
+        return;
+    const bool donut = o.kind() == Kind::Donut;
+    const double holeRatio = donut ? std::clamp(o.holeSize(), 0.0, 95.0) / 100.0 : 0.0;
+    const double tilt = radians(o.tilt());
+    const double sq = std::sin(tilt);                                 // Ellipse: Höhe zu Breite
+    const double thick = 0.25 * o.depth() / 50.0 * std::cos(tilt); // Dicke am Bildschirm in Radien
+    const QList<double> values = data.series.first().values;
+    const QList<std::pair<double, double>> angles = chart::pieAngles(values, o.startAngle(), o.sweep());
+    const QList<double> shares = chart::pieShares(values);
+    // So gross, wie Deckfläche und Boden samt herausgezogener Stücke in die Fläche passen
+    QRectF unit;
+    for (int i = 0; i < angles.size(); ++i) {
+        if (angles[i].second <= 0.0)
+            continue;
+        const QRectF r = chart::arcBounds(angles[i].first, angles[i].second, holeRatio).translated(pulledOut(o, angles, i));
+        const QRectF top(r.left(), r.top() * sq, r.width(), r.height() * sq);
+        unit |= top | top.translated(0.0, thick);
+    }
+    if (!unit.isValid())
+        return;
+    const double outer = std::min(area.width() / std::max(1e-6, unit.width()), area.height() / std::max(1e-6, unit.height()));
+    if (outer <= 0.5)
+        return;
+    const QPointF c = area.center() - QPointF(unit.center().x() * outer, unit.center().y() * outer);
+    const double inner = outer * holeRatio;
+    const double drop = thick * outer; // Dicke am Bildschirm (mm)
+    x.d.plot = QRectF(c + unit.topLeft() * outer, unit.size() * outer);
+    // Kreisebene → Bildschirm: um die Mitte senkrecht gestaucht; Boden darunter
+    const QTransform tilted = QTransform::fromTranslate(-c.x(), -c.y()) * QTransform::fromScale(1.0, sq) * QTransform::fromTranslate(c.x(), c.y());
+    const QTransform lowered = tilted * QTransform::fromTranslate(0.0, drop);
+    int nonZero = 0;
+    for (const auto& [a, sw] : angles)
+        nonZero += sw > 0.0 ? 1 : 0;
+    const double gap = nonZero > 1 ? std::clamp(outer * 0.025, 0.25, 1.2) : 0.0;
+    // Normale einer senkrechten Wand, die in der Kreisebene in Richtung dir (y nach unten = zum Betrachter) zeigt
+    auto wallNormal = [](const QPointF& dir) { return d3::Vec3{dir.x(), 0.0, -dir.y()}; };
+    const d3::Vec3 up{0.0, -1.0, 0.0};
+    constexpr double wallDark = 0.06;
+    // Wand auf dem Kreis um m mit Radius r von Winkel a nach b (Grad ab 12 Uhr), in Streifen schattiert; inside: Innenwand
+    auto wall = [&](const QPointF& m, double r, double a, double b, const Color& color, bool inside, QPainterPath& outline) {
+        auto arcPath = [&](double from, double to) {
+            const QTransform circle(r, 0, 0, r, m.x(), m.y());
+            QPainterPath p;
+            d3::arcTo(p, circle * tilted, radians(from - 90.0), radians(to - 90.0));
+            d3::arcTo(p, circle * lowered, radians(to - 90.0), radians(from - 90.0));
+            p.closeSubpath();
+            return p;
+        };
+        auto normal = [&](double deg) {
+            const QPointF dir(std::sin(radians(deg)), -std::cos(radians(deg)));
+            return wallNormal(inside ? -dir : dir);
+        };
+        const QPainterPath whole = arcPath(a, b);
+        x.b.fill(whole, d3::shade(color, normal((a + b) / 2.0), up, wallDark));
+        outline.addPath(whole);
+        const int strips = std::max(1, int(std::ceil((b - a) / 10.0)));
+        if (strips > 1)
+            for (int k = 0; k < strips; ++k) {
+                const double s0 = a + (b - a) * k / strips, s1 = a + (b - a) * (k + 1) / strips;
+                x.b.fill(arcPath(s0, s1), d3::shade(color, normal((s0 + s1) / 2.0), up, wallDark));
+            }
+    };
+    struct Slice {
+        int index = 0;
+        QPointF center; // Mitte (Kreisebene, samt Versatz)
+        SliceEdges edges;
+        double a0 = 0.0, sweep = 0.0;
+        QPainterPath outline;
+    };
+    QList<Slice> slices;
+    for (int i = 0; i < angles.size(); ++i) {
+        const auto [a0, sweep] = angles[i];
+        if (sweep <= 0.0)
+            continue;
+        Slice sl;
+        sl.index = i;
+        sl.center = c + pulledOut(o, angles, i) * outer;
+        sl.edges = sliceEdges(sl.center, outer, inner, a0, sweep, gap);
+        sl.a0 = a0;
+        sl.sweep = sweep;
+        sl.outline.setFillRule(Qt::WindingFill);
+        slices << sl;
+    }
+    // 1. Innenwand des Rings: hinten sichtbar (von 9 über 12 bis 3 Uhr)
+    if (inner > 0.0)
+        for (Slice& sl : slices)
+            for (const auto& [a, b] : clipAngles(sl.edges.inner0, sl.edges.inner1, 270.0, 450.0))
+                wall(sl.center, inner, a, b, o.color(sl.index), true, sl.outline);
+    // 2. Schnittflächen (nur bei Lücken, herausgezogenen Stücken oder Teilkreisen zu sehen), von hinten nach vorne
+    struct Cut {
+        QPainterPath path;
+        Color color;
+        double key;
+        int slice;
+    };
+    QList<Cut> cuts;
+    for (int k = 0; k < slices.size(); ++k) {
+        const Slice& sl = slices[k];
+        if (sl.sweep >= 359.999)
+            continue;
+        const QPointF mid = polar(sl.center, (outer + inner) / 2.0, sl.a0 + sl.sweep / 2.0);
+        for (const bool start : {true, false}) {
+            const QPointF pOut = polar(sl.center, outer, start ? sl.edges.outer0 : sl.edges.outer1);
+            const QPointF pIn = inner > 0.0 ? polar(sl.center, inner, start ? sl.edges.inner0 : sl.edges.inner1) : sl.edges.apex;
+            const QPointF e = pOut - pIn;
+            QPointF n(e.y(), -e.x());
+            if (QPointF::dotProduct(n, mid - pIn) > 0.0)
+                n = -n;
+            const double len = std::hypot(n.x(), n.y());
+            if (len < 1e-9 || n.y() <= 0.0)
+                continue; // zeigt nach hinten
+            n /= len;
+            QPainterPath face;
+            face.moveTo(tilted.map(pIn));
+            face.lineTo(tilted.map(pOut));
+            face.lineTo(lowered.map(pOut));
+            face.lineTo(lowered.map(pIn));
+            face.closeSubpath();
+            cuts << Cut{face, d3::shade(o.color(sl.index), wallNormal(n), up, wallDark), (pIn.y() + pOut.y()) / 2.0, k};
+        }
+    }
+    std::stable_sort(cuts.begin(), cuts.end(), [](const Cut& a, const Cut& b) { return a.key < b.key; });
+    for (const Cut& cut : std::as_const(cuts)) {
+        x.b.fill(cut.path, cut.color);
+        slices[cut.slice].outline.addPath(cut.path);
+    }
+    // 3. Aussenwand: vorne sichtbar (von 3 über 6 bis 9 Uhr)
+    for (Slice& sl : slices)
+        for (const auto& [a, b] : clipAngles(sl.edges.outer0, sl.edges.outer1, 90.0, 270.0))
+            wall(sl.center, outer, a, b, o.color(sl.index), false, sl.outline);
+    // 4. Deckflächen in der Farbe des Stücks
+    x.d.marks = QList<QList<QPainterPath>>(values.size());
+    for (Slice& sl : slices) {
+        const QPainterPath top = tilted.map(slicePath(sl.center, outer, inner, sl.a0, sl.sweep, gap));
+        x.b.fill(top, o.color(sl.index));
+        sl.outline.addPath(top);
+        x.d.marks[sl.index] << sl.outline;
+    }
+    if (!o.valueLabels())
+        return;
+    const Metrics ms(x.small);
+    const bool percent = o.unit().isEmpty() || o.unit().trimmed() == QLatin1String("%");
+    for (const Slice& sl : std::as_const(slices)) {
+        const int i = sl.index;
+        const double v = values[i];
+        const QString label = percent ? chart::formatNumber(shares[i], x.locale, o.decimals() >= 0 ? o.decimals() : (shares[i] < 1.0 ? 1 : 0),
+                                                            QStringLiteral("%"))
+                                      : valueText(x, v);
+        const double radius = donut ? (outer + inner) / 2.0 : outer * 0.62;
+        const double w = ms.width(label), h = ms.height() / sq; // Höhe in der Kreisebene
+        const double chord = sl.sweep >= 180.0 ? 2.0 * radius : 2.0 * radius * std::sin(radians(sl.sweep / 2.0));
+        const bool fits = chord > std::hypot(w, h) * 1.05 && (!donut || outer - inner > h * 1.15) && (sl.sweep < 359.0 || w < outer);
+        if (!fits)
+            continue;
+        if (o.sweep() < 359.999 && !donut && sl.sweep >= 359.0 * o.sweep() / 360.0)
+            continue;
+        const QPointF at = sl.sweep >= 359.999 && !donut ? sl.center : polar(sl.center, radius, sl.a0 + sl.sweep / 2.0);
+        x.b.text(label, x.small, tilted.map(at), Qt::AlignHCenter | Qt::AlignVCenter, inkOn(o.color(i)));
+    }
+}
+
 void layoutPie(Context& x, QRectF area)
 {
     const ChartObject& o = x.o;
     const chart::Data& data = o.data();
+    if (o.drawsThreeD()) {
+        layoutPie3D(x, area);
+        return;
+    }
     const bool donut = o.kind() == Kind::Donut;
     const double holeRatio = donut ? std::clamp(o.holeSize(), 0.0, 95.0) / 100.0 : 0.0;
-    // Teilkreis (Halbring): so gross, wie der Bogen in die Fläche passt
-    const QRectF unit = chart::arcBounds(o.startAngle(), o.sweep(), holeRatio);
+    const QList<double> values = data.series.isEmpty() ? QList<double>() : data.series.first().values;
+    const QList<std::pair<double, double>> angles = chart::pieAngles(values, o.startAngle(), o.sweep());
+    // Teilkreis (Halbring): so gross, wie der Bogen in die Fläche passt; herausgezogene Stücke brauchen mehr Platz
+    QRectF unit = chart::arcBounds(o.startAngle(), o.sweep(), holeRatio);
+    if (o.explode() > 0.0) {
+        QRectF pulled;
+        for (int i = 0; i < angles.size(); ++i)
+            if (angles[i].second > 0.0)
+                pulled |= chart::arcBounds(angles[i].first, angles[i].second, holeRatio).translated(pulledOut(o, angles, i));
+        if (pulled.isValid())
+            unit = pulled;
+    }
     const double outer = std::min(area.width() / std::max(1e-6, unit.width()), area.height() / std::max(1e-6, unit.height()));
     if (outer <= 0.5 || data.series.isEmpty())
         return;
     const QPointF c = area.center() - unit.center() * outer;
     const double inner = outer * holeRatio;
     x.d.plot = QRectF(c + unit.topLeft() * outer, unit.size() * outer);
-    const QList<double> values = data.series.first().values;
-    const QList<std::pair<double, double>> angles = chart::pieAngles(values, o.startAngle(), o.sweep());
     const QList<double> shares = chart::pieShares(values);
     int nonZero = 0;
     for (const auto& [a, sw] : angles)
@@ -794,7 +1420,7 @@ void layoutPie(Context& x, QRectF area)
         const auto [a0, sweep] = angles[i];
         if (sweep <= 0.0)
             continue;
-        const QPainterPath slice = slicePath(c, outer, inner, a0, sweep, gap);
+        const QPainterPath slice = slicePath(c + pulledOut(o, angles, i) * outer, outer, inner, a0, sweep, gap);
         x.b.fill(slice, o.color(i));
         x.d.marks[i] << slice;
     }
@@ -817,7 +1443,8 @@ void layoutPie(Context& x, QRectF area)
         const bool fits = chord > std::hypot(w, h) * 1.05 && (!donut || outer - inner > h * 1.25) && (sweep < 359.0 || w < outer);
         if (!fits)
             continue;
-        const QPointF at = sweep >= 359.999 && !donut ? c : polar(c, radius, a0 + sweep / 2.0);
+        const QPointF pc = c + pulledOut(o, angles, i) * outer;
+        const QPointF at = sweep >= 359.999 && !donut ? pc : polar(pc, radius, a0 + sweep / 2.0);
         if (o.sweep() < 359.999 && !donut && sweep >= 359.0 * o.sweep() / 360.0)
             continue; // ein einziges Stück im Halbkreis: die Zahl stünde auf dem Mittelpunkt
         x.b.text(label, x.small, at, Qt::AlignHCenter | Qt::AlignVCenter, inkOn(o.color(i)));
@@ -1125,7 +1752,33 @@ VEK_CHART_SETTER(setProgressStyle, m_progressStyle, ProgressStyle)
 VEK_CHART_SETTER(setTextColor, m_textColor, const Color&)
 VEK_CHART_SETTER(setBackground, m_background, const std::optional<Color>&)
 VEK_CHART_SETTER(setFontFamily, m_font, const QString&)
+VEK_CHART_SETTER(setThreeD, m_threeD, bool)
+VEK_CHART_SETTER(setBodyShape, m_bodyShape, BodyShape)
 #undef VEK_CHART_SETTER
+
+void ChartObject::setDepth(double percent)
+{
+    m_depth = std::clamp(percent, 5.0, 100.0);
+    invalidate();
+}
+
+void ChartObject::setTilt(double degrees)
+{
+    m_tilt = std::clamp(degrees, 10.0, 80.0);
+    invalidate();
+}
+
+void ChartObject::setExplode(double percent)
+{
+    m_explode = std::clamp(percent, 0.0, 40.0);
+    invalidate();
+}
+
+void ChartObject::setExplodeSlice(int index)
+{
+    m_explodeSlice = std::max(-1, index);
+    invalidate();
+}
 
 void ChartObject::setDecimals(int decimals)
 {
@@ -1253,6 +1906,12 @@ void ChartObject::copyChartFrom(const ChartObject& o)
     m_holeSize = o.m_holeSize;
     m_maximum = o.m_maximum;
     m_progressStyle = o.m_progressStyle;
+    m_threeD = o.m_threeD;
+    m_depth = o.m_depth;
+    m_tilt = o.m_tilt;
+    m_bodyShape = o.m_bodyShape;
+    m_explode = o.m_explode;
+    m_explodeSlice = o.m_explodeSlice;
     m_colors = o.m_colors;
     m_colorScheme = o.m_colorScheme;
     m_textColor = o.m_textColor;
@@ -1420,6 +2079,64 @@ QList<PropertyDescriptor> ChartObject::propertyDescriptors() const
         hole.maximum = 95.0;
         list << hole;
     }
+    // 3D (alles ausser Fortschritt): Schalter, dann Körperform, Tiefe und Neigung
+    if (m_kind != Kind::Progress) {
+        PropertyDescriptor d3;
+        d3.id = k3D;
+        d3.label = QObject::tr("3D");
+        d3.icon = QStringLiteral("chart-3d");
+        d3.kind = K::Toggle;
+        d3.separatorBefore = true;
+        list << d3;
+        if (m_threeD) {
+            if (m_kind == Kind::Column || m_kind == Kind::Bar) {
+                PropertyDescriptor shape;
+                shape.id = kShape;
+                shape.label = QObject::tr("Körperform");
+                shape.kind = K::List;
+                shape.choiceLabels = {QObject::tr("Quader"), QObject::tr("Zylinder"), QObject::tr("Kegel"), QObject::tr("Pyramide")};
+                list << shape;
+            }
+            PropertyDescriptor depth;
+            depth.id = kDepth;
+            depth.label = QObject::tr("Tiefe in Prozent");
+            depth.icon = QStringLiteral("extrude-depth");
+            depth.kind = K::Number;
+            depth.minimum = 5.0;
+            depth.maximum = 100.0;
+            list << depth;
+            PropertyDescriptor tilt;
+            tilt.id = kTilt;
+            tilt.label = QObject::tr("Neigung");
+            tilt.icon = QStringLiteral("fx-3d-rotate");
+            tilt.kind = K::Angle;
+            tilt.minimum = 10.0;
+            tilt.maximum = 80.0;
+            list << tilt;
+        }
+    }
+    // Kreis und Ring: Stücke herausziehen (alle oder eines)
+    if (m_kind == Kind::Pie || m_kind == Kind::Donut) {
+        PropertyDescriptor explode;
+        explode.id = kExplode;
+        explode.label = QObject::tr("Stücke herausziehen in Prozent");
+        explode.icon = QStringLiteral("chart-pie");
+        explode.kind = K::Number;
+        explode.minimum = 0.0;
+        explode.maximum = 40.0;
+        explode.separatorBefore = !m_threeD;
+        list << explode;
+        if (m_explode > 0.0) {
+            PropertyDescriptor which;
+            which.id = kExplodeSlice;
+            which.label = QObject::tr("Herausgezogen");
+            which.kind = K::List;
+            which.choiceLabels << QObject::tr("Alle Stücke");
+            for (const QString& c : m_data.categories)
+                which.choiceLabels << (c.isEmpty() ? QObject::tr("Stück %1").arg(which.choiceLabels.size()) : c);
+            list << which;
+        }
+    }
     PropertyDescriptor font;
     font.id = kFontSize;
     font.label = QObject::tr("Schriftgrösse in Punkt");
@@ -1461,6 +2178,18 @@ QVariant ChartObject::propertyValue(const QString& id) const
         return m_progressStyle == ProgressStyle::Bar ? 1 : 0;
     if (id == kFontSize)
         return m_fontSize;
+    if (id == k3D)
+        return m_threeD;
+    if (id == kDepth)
+        return m_depth;
+    if (id == kTilt)
+        return m_tilt;
+    if (id == kShape)
+        return int(m_bodyShape);
+    if (id == kExplode)
+        return m_explode;
+    if (id == kExplodeSlice)
+        return m_explodeSlice + 1;
     return {};
 }
 
@@ -1507,6 +2236,18 @@ bool ChartObject::setPropertyValue(const QString& id, const QVariant& value)
         setProgressStyle(value.toInt() == 1 ? ProgressStyle::Bar : ProgressStyle::Ring);
     else if (id == kFontSize)
         setFontSize(value.toDouble());
+    else if (id == k3D)
+        setThreeD(value.toBool());
+    else if (id == kDepth)
+        setDepth(value.toDouble());
+    else if (id == kTilt)
+        setTilt(value.toDouble());
+    else if (id == kShape)
+        setBodyShape(BodyShape(std::clamp(value.toInt(), 0, 3)));
+    else if (id == kExplode)
+        setExplode(value.toDouble());
+    else if (id == kExplodeSlice)
+        setExplodeSlice(value.toInt() - 1);
     else
         return false;
     return true;
@@ -1554,6 +2295,19 @@ void ChartObject::writeProperties(QJsonObject& out) const
     out[QStringLiteral("holeSize")] = m_holeSize;
     out[QStringLiteral("maximum")] = m_maximum;
     out[QStringLiteral("progressStyle")] = m_progressStyle == ProgressStyle::Bar ? QStringLiteral("bar") : QStringLiteral("ring");
+    // 3D und herausgezogene Stücke (ab 0.96): nur, was von der Vorgabe abweicht
+    if (m_threeD)
+        out[QStringLiteral("threeD")] = true;
+    if (m_depth != 50.0)
+        out[QStringLiteral("depth")] = m_depth;
+    if (m_tilt != 30.0)
+        out[QStringLiteral("tilt")] = m_tilt;
+    if (m_bodyShape != BodyShape::Box)
+        out[QStringLiteral("bodyShape")] = QLatin1String(kShapeNames[int(m_bodyShape)]);
+    if (m_explode > 0.0)
+        out[QStringLiteral("explode")] = m_explode;
+    if (m_explodeSlice >= 0)
+        out[QStringLiteral("explodeSlice")] = m_explodeSlice;
     QJsonArray colors;
     for (const Color& c : m_colors)
         colors.append(c.toHex());
@@ -1608,6 +2362,17 @@ void ChartObject::readProperties(const QJsonObject& in)
     if (!(m_maximum > 0.0))
         m_maximum = 100.0;
     m_progressStyle = in.value(QStringLiteral("progressStyle")).toString() == QLatin1String("bar") ? ProgressStyle::Bar : ProgressStyle::Ring;
+    // Ältere Dateien ohne diese Schlüssel: flach, nichts herausgezogen
+    m_threeD = in.value(QStringLiteral("threeD")).toBool(false);
+    m_depth = std::clamp(in.value(QStringLiteral("depth")).toDouble(50.0), 5.0, 100.0);
+    m_tilt = std::clamp(in.value(QStringLiteral("tilt")).toDouble(30.0), 10.0, 80.0);
+    m_bodyShape = BodyShape::Box;
+    const QString shape = in.value(QStringLiteral("bodyShape")).toString();
+    for (int i = 0; i < 4; ++i)
+        if (shape == QLatin1String(kShapeNames[i]))
+            m_bodyShape = BodyShape(i);
+    m_explode = std::clamp(in.value(QStringLiteral("explode")).toDouble(0.0), 0.0, 40.0);
+    m_explodeSlice = std::max(-1, in.value(QStringLiteral("explodeSlice")).toInt(-1));
     m_colors.clear();
     for (const QJsonValue& c : in.value(QStringLiteral("colors")).toArray())
         if (const std::optional<Color> color = Color::fromHex(c.toString()))

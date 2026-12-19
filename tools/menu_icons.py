@@ -682,6 +682,14 @@ ICONS['chart-smooth'] = (_chart_axes() + '<path d="M5 17c3 0 3.5-8 7-8s3.5 5 8.5
 ICONS['chart-markers'] = (_chart_axes() + '<path d="M5.5 16l4.5-6 4 3.5 5-7" fill="none" stroke="#9aa4b1" stroke-width="1.1"/>'
                           + ''.join(f'<circle cx="{x}" cy="{y}" r="2" fill="url(#blue)" stroke="#ffffff" stroke-width="0.9"/>'
                                     for x, y in [(5.5, 16), (10, 10), (14, 13.5), (19, 6.5)]))
+# 3D-Säulen (ROKA 19.12.2026): Vorderseite, helle Deckfläche, dunkle Seite
+def _chart_box(x, y, w, b=20.5, d=2.2, front='url(#blue)'):
+    return (f'<path d="M{x} {y}h{w}l{d} {-d}h{-w}z" fill="#ffffff" {S}/>'
+            f'<path d="M{x + w} {y}l{d} {-d}V{b - d}l{-d} {d}z" fill="#6f6f6f" {S}/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{b - y}" fill="{front}" {S}/>')
+
+
+ICONS['chart-3d'] = (_chart_axes() + _chart_box(5.5, 11, 4) + _chart_box(12.5, 6.5, 4, front='url(#orange)'))
 ICONS['chart-colors'] = ('<rect x="3" y="4" width="5" height="16" rx="1" fill="url(#blue)" ' + S + '/>'
                          '<rect x="9.5" y="4" width="5" height="16" rx="1" fill="url(#orange)" ' + S + '/>'
                          '<rect x="16" y="4" width="5" height="16" rx="1" fill="' + GREEN + '" ' + S + '/>')

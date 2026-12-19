@@ -41,6 +41,9 @@ public:
     explicit PageThumbnailList(QWidget* parent = nullptr);
     // Einfügestelle (Seitenindex vor dem Verschieben, 0..Seitenzahl) unter einem Punkt im Viewport
     int insertionAt(const QPoint& pos) const;
+    // Rand links vor den Miniaturen (Seitenstreifen rechts: Miniaturen mittig, SimplePageStrip::fitList)
+    void setLeftInset(int px);
+    int leftInset() const { return m_leftInset; }
 
 signals:
     void pageMoveRequested(int from, int to);
@@ -56,6 +59,7 @@ private:
     QPoint m_pressPos;
     bool m_dragging = false;
     int m_insertion = -1;
+    int m_leftInset = 0;
 };
 
 // Andockfenster "Seiten": Miniaturen aller Seiten (Liste oder Raster), Suchfeld,

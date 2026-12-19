@@ -29014,7 +29014,7 @@ private slots:
         QVERIFY(reg);
         const simple::Catalog& cat = reg->catalog();
         // Inhalt: alle perfekten Formen samt Vieleck, Stern und Spirale; Linien und Pinselstriche; Tabler-Symbole (Umriss und
-        // gefüllt); rund 40 Sticker; Rahmen und Raster; Diagramme; Hintergründe; Mehr
+        // gefüllt); rund 90 Sticker; Rahmen und Raster; Diagramme; Hintergründe; Mehr
         QVERIFY(cat.section(simple::Section::Shapes).size() >= 45);
         QVERIFY(cat.find(QStringLiteral("polygon")) && cat.find(QStringLiteral("star")) && cat.find(QStringLiteral("spiral")));
         QVERIFY(cat.section(simple::Section::Lines).size() >= 15); // Runde 3: Stricharten, Pfeile, Linienenden
@@ -29022,7 +29022,7 @@ private slots:
         QVERIFY2(simple::icons::all().size() > 5000, qPrintable(QString::number(simple::icons::all().size())));
         QCOMPARE(simple::icons::version(), QStringLiteral("3.59.0"));
         QVERIFY(cat.find(QStringLiteral("icon-o-phone")) && cat.find(QStringLiteral("icon-f-heart")));
-        QVERIFY(cat.section(simple::Section::Stickers).size() >= 40);
+        QVERIFY(cat.section(simple::Section::Stickers).size() >= 90);
         QVERIFY(cat.section(simple::Section::Frames).size() >= 120 + 140); // Runde 3: Fotorahmen und Raster
         QVERIFY(cat.section(simple::Section::Charts).size() >= 20); // Galerie (Runde 3)
         QVERIFY(cat.section(simple::Section::Backgrounds).size() >= 1 + 12 + 16 + 12);
@@ -29514,11 +29514,11 @@ private slots:
         cleanDocuments(window);
     }
 
-    // Sticker: rund 40 eigene Entwürfe, alle Texte aus tr() (Etappe C2 übersetzt sie); jeder lässt sich bauen
+    // Sticker: rund 90 eigene Entwürfe in Gruppen, alle Texte aus tr() (Etappe C2 übersetzt sie); jeder lässt sich bauen
     void simpleStickerTexts()
     {
         const QStringList ids = simple::stickerIds();
-        QVERIFY(ids.size() >= 40);
+        QVERIFY(ids.size() >= 90);
         QCOMPARE(QSet<QString>(ids.begin(), ids.end()).size(), ids.size());
         // Übersetzer, der jedem Text des Kontexts vek::SimpleSidebar ein Zeichen voranstellt
         class Marker : public QTranslator {
@@ -29535,22 +29535,29 @@ private slots:
         colors.primary = Color(200, 40, 40);
         colors.light = Color(255, 255, 255);
         colors.font = simpleTestFamily();
+        QStringList badSize;
         for (const QString& id : ids) {
             const QStringList texts = simple::stickerTexts(id);
-            QVERIFY2(!texts.isEmpty(), qPrintable(id));
+            if (texts.isEmpty())
+                badSize << id + QStringLiteral(" ohne Text");
             for (const QString& text : texts)
                 QVERIFY2(text.startsWith(QStringLiteral("¤")), qPrintable(id + QStringLiteral(": ") + text));
             QVERIFY2(simple::stickerName(id).startsWith(QStringLiteral("¤")), qPrintable(id));
             std::unique_ptr<GroupObject> sticker = simple::makeSticker(id, 60.0, colors);
             QVERIFY2(sticker && sticker->accent() == colors.primary && sticker->childCount() >= 2, qPrintable(id));
-            // Breite etwa wie verlangt (gedrehte Sticker etwas mehr), Text bearbeitbar
+            // Grösse etwa wie verlangt: die längere Seite (Lesezeichen und Fahnen sind schmal und hoch; gedrehte Sticker
+            // etwas mehr), Text bearbeitbar
             const QRectF b = sticker->boundingRect();
-            QVERIFY2(b.width() > 40 && b.width() < 80, qPrintable(QStringLiteral("%1 %2").arg(id).arg(b.width())));
+            const double longer = std::max(b.width(), b.height());
+            if (longer <= 40 || longer >= 80)
+                badSize << QStringLiteral("%1 %2 × %3").arg(id).arg(b.width(), 0, 'f', 1).arg(b.height(), 0, 'f', 1);
             bool editable = false;
             for (int i = 0; i < sticker->childCount(); ++i)
                 editable = editable || node_cast<TextObject>(sticker->child(i));
-            QVERIFY2(editable, qPrintable(id));
+            if (!editable)
+                badSize << id + QStringLiteral(" ohne bearbeitbaren Text");
         }
+        QVERIFY2(badSize.isEmpty(), qPrintable(badSize.join(QStringLiteral(", "))));
     }
 
     // Vorschaubilder: entstehen erst beim Zeigen, bleiben im Zwischenspeicher und zeigen etwas; Bildschirmfotos des
@@ -30416,6 +30423,24 @@ private slots:
         dialog.findChild<QComboBox*>(QStringLiteral("chartUnit"))->setCurrentText(QStringLiteral("CHF"));
         QCOMPARE(dialog.chart().unit(), QStringLiteral("CHF"));
         QVERIFY(dialog.findChild<ColorButton*>(QStringLiteral("chartColor2")));
+        // 3D: Schalter mit Tiefe und Neigung; Kreis: herausziehen (alle oder ein Stück), keine Körperform
+        auto* threeD = dialog.findChild<QCheckBox*>(QStringLiteral("chart3D"));
+        auto* tilt = dialog.findChild<QDoubleSpinBox*>(QStringLiteral("chartTilt"));
+        QVERIFY(threeD && threeD->isVisible() && tilt && !tilt->isEnabled());
+        threeD->click();
+        QVERIFY(dialog.chart().threeD() && tilt->isEnabled());
+        tilt->setValue(45.0);
+        QCOMPARE(dialog.chart().tilt(), 45.0);
+        QVERIFY(!dialog.findChild<QComboBox*>(QStringLiteral("chartBodyShape"))->isVisible());
+        auto* explode = dialog.findChild<QDoubleSpinBox*>(QStringLiteral("chartExplode"));
+        auto* slice = dialog.findChild<QComboBox*>(QStringLiteral("chartExplodeSlice"));
+        QVERIFY(explode && explode->isVisible() && slice && !slice->isEnabled());
+        explode->setValue(15.0);
+        QVERIFY(slice->isEnabled());
+        QCOMPARE(slice->count(), dialog.chart().data().categoryCount() + 1);
+        slice->setCurrentIndex(2);
+        emit slice->activated(2);
+        QCOMPARE(dialog.chart().explodeSlice(), 1);
         // Übernehmen: Daten und Aussehen, Grösse des Ziels bleibt
         ChartObject target;
         target.setSize(QSizeF(50, 40));
@@ -30424,6 +30449,22 @@ private slots:
         QCOMPARE(target.kind(), chart::Kind::Pie);
         QCOMPARE(target.title(), QStringLiteral("Kosten"));
         QCOMPARE(target.size(), QSizeF(50, 40));
+        QVERIFY(target.threeD() && target.tilt() == 45.0 && target.explode() == 15.0 && target.explodeSlice() == 1);
+        // Säulen in 3D: Körperform wählbar
+        dialog.setKind(chart::Kind::Column);
+        auto* shape = dialog.findChild<QComboBox*>(QStringLiteral("chartBodyShape"));
+        QVERIFY(shape->isVisible() && !explode->isVisible());
+        shape->setCurrentIndex(3);
+        emit shape->activated(3);
+        QCOMPARE(dialog.chart().bodyShape(), ChartObject::BodyShape::Pyramid);
+        if (qEnvironmentVariableIsSet("VEK_SCREENSHOT_DIR")) {
+            dialog.resize(1040, 660);
+            QTest::qWait(50);
+            chartShot(&dialog, QStringLiteral("dialog-3d"));
+        }
+        threeD->click();
+        QVERIFY(!dialog.chart().threeD() && !shape->isVisible());
+        dialog.setKind(chart::Kind::Pie);
         if (qEnvironmentVariableIsSet("VEK_SCREENSHOT_DIR")) {
             dialog.importFile(csv);
             dialog.setKind(chart::Kind::Column);
@@ -30582,7 +30623,7 @@ private slots:
         auto button = [bar](const char* name) { return qobject_cast<QToolButton*>(simpleVisible(bar, QLatin1String(name))); };
         QTRY_VERIFY(button("compactChartKind"));
         for (const char* name : {"compactChartKind", "compactChartColors", "compactChartLegend", "compactChartLabels", "compactChartStacked",
-                                 "compactChartData", "compactDuplicate", "compactDelete", "compactMore"})
+                                 "compactChart3D", "compactChartData", "compactDuplicate", "compactDelete", "compactMore"})
             QVERIFY2(button(name), name);
         undo = ed.document().undoCount();
         QVERIFY(chartMenuPick(button("compactChartKind"), QStringLiteral("compactChartKind-column")));
@@ -30596,6 +30637,16 @@ private slots:
         QCOMPARE(ed.document().undoCount(), undo + 3);
         QVERIFY(chartMenuPick(button("compactChartColors"), QStringLiteral("chartScheme-warm")));
         QCOMPARE(chartNow()->colorScheme(), QStringLiteral("warm"));
+        // 3D: Körperform und Neigung im Menü, je ein Schritt; der Schalter zuoberst schaltet wieder flach
+        undo = ed.document().undoCount();
+        QVERIFY(chartMenuPick(button("compactChart3D"), QStringLiteral("compactChart3D-cylinder")));
+        QVERIFY(chartNow()->threeD() && chartNow()->bodyShape() == ChartObject::BodyShape::Cylinder);
+        QVERIFY(chartMenuPick(button("compactChart3D"), QStringLiteral("compactChart3D-tilt50")));
+        QCOMPARE(chartNow()->tilt(), 50.0);
+        QCOMPARE(ed.document().undoCount(), undo + 2);
+        chartShot(&window, QStringLiteral("einfach-3d"));
+        QVERIFY(chartMenuPick(button("compactChart3D"), QStringLiteral("compactChart3D-on")));
+        QVERIFY(!chartNow()->threeD());
         // Fortschritt: ohne Legende und Werte
         QVERIFY(chartMenuPick(button("compactChartKind"), QStringLiteral("compactChartKind-progress")));
         QTRY_VERIFY(!button("compactChartLegend") && !button("compactChartStacked"));
@@ -32040,8 +32091,8 @@ private slots:
         cleanDocuments(window);
     }
 
-    // Fotorahmen: mindestens 120 in neun Gruppen (Einfache Formen, Film und Foto, Geräte, Papier, Blumen, Farbkleckse,
-    // Retro, Buchstaben A–Z, Ziffern 0–9); jeder enthält leere SuperClips, die ein Foto füllt; Ornamente und Kleckse in
+    // Fotorahmen: mindestens 120 in elf Gruppen (Einfache Formen, Film und Foto, Geräte, Papier, Blumen, Farbkleckse,
+    // Retro, Feste und Anlässe, Collagen, Buchstaben A–Z, Ziffern 0–9); jeder enthält leere SuperClips, die ein Foto füllt; Ornamente und Kleckse in
     // der Hauptfarbe, umfärbbar über die Gruppe
     void simpleFrameLibrary()
     {
@@ -32055,7 +32106,7 @@ private slots:
             ids.insert(it.id);
             ++perGroup[it.group];
         }
-        QCOMPARE(perGroup.size(), 9);
+        QCOMPARE(perGroup.size(), 11);
         for (char c = 'A'; c <= 'Z'; ++c)
             QVERIFY(ids.contains(QStringLiteral("frame-letter-") + QLatin1Char(c)));
         for (char c = '0'; c <= '9'; ++c)
@@ -32063,6 +32114,8 @@ private slots:
         QVERIFY(perGroup.value(SimpleSidebar::tr("Geräte")) >= 10);
         QVERIFY(perGroup.value(SimpleSidebar::tr("Papier")) >= 8);
         QVERIFY(perGroup.value(SimpleSidebar::tr("Retro")) >= 8);
+        QVERIFY(perGroup.value(SimpleSidebar::tr("Feste und Anlässe")) >= 8);
+        QVERIFY(perGroup.value(SimpleSidebar::tr("Collagen")) >= 8);
         simple::ElementColors colors;
         colors.primary = Color(20, 120, 140);
         colors.second = Color(250, 190, 60);
@@ -32109,9 +32162,9 @@ private slots:
             reg->openSection(simple::Section::Frames, QString::fromUtf8(word));
             QVERIFY2(reg->sectionViews().value(0) && reg->sectionViews().first()->rowOf(QString::fromLatin1(id)) >= 0, word);
         }
-        // «Alle anzeigen»: neun Rahmengruppen und sechs Rastergruppen, je eine Reihe
+        // «Alle anzeigen»: elf Rahmengruppen und sechs Rastergruppen, je eine Reihe
         reg->openSection(simple::Section::Frames);
-        QCOMPARE(reg->sectionViews().size(), 15);
+        QCOMPARE(reg->sectionViews().size(), 17);
         const QString devices = SimpleSidebar::tr("Geräte");
         QToolButton* devicesAll = nullptr;
         QTRY_VERIFY((devicesAll = visibleGroupButton(reg, devices)));
@@ -35234,7 +35287,7 @@ private:
     }
 
 private slots:
-    // Tabellen: rund 30 Vorlagen in 7 Gruppen; jede fügt eine gestaltete Tabelle ein (ein Rückgängig-Schritt), Akzentfarbe aus
+    // Tabellen: 58 Vorlagen in 8 Gruppen; jede fügt eine gestaltete Tabelle ein (ein Rückgängig-Schritt), Akzentfarbe aus
     // dem CI; Summen als Formeln im Zahlenformat der Oberfläche; Suche deutsch und englisch; Bildzellen nehmen Fotos an;
     // Kontextleiste «Einfach» und Eigenschaftsleiste «Fortgeschritten» schalten den Stil um
     void simpleTablesByPurpose()
@@ -35248,7 +35301,8 @@ private slots:
         SimpleSidebar* bar = window.simpleSidebar();
         const simple::Catalog& cat = reg->catalog();
         QVERIFY2(cat.section(simple::Section::Tables).size() >= 30, qPrintable(QString::number(cat.section(simple::Section::Tables).size())));
-        QCOMPARE(simple::tables::groups().size(), 7);
+        QCOMPARE(simple::tables::groups().size(), 8); // dazu «Gestaltet» (ROKA 19.12.2026)
+        QCOMPARE(simple::tableIds().size(), 58);
         QCOMPARE(simple::sectionName(simple::Section::Tables), SimpleSidebar::tr("Tabellen"));
         QVERIFY(reg->overviewView(simple::Section::Tables) && reg->overviewView(simple::Section::Tables)->items().size() == 2);
 
@@ -35267,6 +35321,45 @@ private slots:
             QVERIFY2(t->boundingRect().width() < page.width(), qPrintable(id));
             QVERIFY2(t->overflowingCells().isEmpty(), qPrintable(id + QStringLiteral(" %1,%2").arg(t->overflowingCells().value(0).first).arg(t->overflowingCells().value(0).second)));
             ed.deleteSelection();
+        }
+        // Ergänzende Tabellen (ROKA 19.12.2026): alle Formeln ergeben Zahlen, verbundene Bereiche sind gültig und überlappen nicht
+        for (const QString& id : simple::tableIds()) {
+            const std::unique_ptr<TableObject> t = simple::tables::make(id, ed, 80, simple::elementColors(ed));
+            QVERIFY2(t, qPrintable(id));
+            QVector<char> taken(t->rows() * t->columns(), 0);
+            for (int r = 0; r < t->rows(); ++r)
+                for (int c = 0; c < t->columns(); ++c) {
+                    const TableObject::Cell cell = t->cell(r, c);
+                    if (cell.rowSpan > 1 || cell.colSpan > 1) {
+                        QVERIFY2(r + cell.rowSpan <= t->rows() && c + cell.colSpan <= t->columns(), qPrintable(id + QStringLiteral(" Bereich ragt hinaus %1,%2").arg(r).arg(c)));
+                        for (int rr = r; rr < r + cell.rowSpan; ++rr)
+                            for (int cc = c; cc < c + cell.colSpan; ++cc) {
+                                QVERIFY2(!taken[rr * t->columns() + cc], qPrintable(id + QStringLiteral(" Bereiche überlappen %1,%2").arg(rr).arg(cc)));
+                                taken[rr * t->columns() + cc] = 1;
+                                QCOMPARE(t->anchorOf(rr, cc), std::make_pair(r, c));
+                            }
+                    }
+                    if (cell.text.startsWith(QLatin1Char('=')))
+                        QVERIFY2(t->value(r, c).kind == tablecalc::Value::Kind::Number, qPrintable(id + QStringLiteral(" %1,%2 ").arg(r).arg(c) + t->displayText(r, c)));
+                }
+        }
+        {
+            // Beispielrechnungen stimmen: Offerte (3490 - 5 % Rabatt + MWST 8,1 %), Stundenzettel (Wochentotal), Rangliste (Punkte)
+            auto build = [&](const char* id) { return simple::tables::make(QString::fromLatin1(id), ed, 80, simple::elementColors(ed)); };
+            const auto quote = build("table-calc-quote");
+            QVERIFY(std::abs(quote->value(5, 4).number - 3490.0) < 0.001);
+            QVERIFY(std::abs(quote->value(8, 4).number - (3490.0 * 0.95 * 1.081)) < 0.001);
+            QVERIFY(quote->cell(8, 0).colSpan == 4);
+            const auto sheet = build("table-calc-timesheet");
+            QVERIFY2(std::abs(sheet->value(8, 5).number - 40.75) < 0.001, qPrintable(sheet->displayText(8, 5)));
+            const auto ranking = build("table-design-ranking");
+            QCOMPARE(ranking->value(2, 7).number, 13.0);
+            QCOMPARE(ranking->value(7, 7).number, 1.0);
+            const auto quarters = build("table-calc-quarters");
+            QCOMPARE(quarters->value(7, 5).number, 182.0 + 205 + 231 + 264 + 310 + 295 + 342 + 388 + 148 + 162 + 155 + 190 + 76 + 88 + 94 + 101);
+            QCOMPARE(quarters->cell(1, 1).colSpan, 4);
+            QCOMPARE(quarters->cell(1, 0).rowSpan, 2);
+            QVERIFY(!build("table-design-scores")->rules().isEmpty());
         }
         // Akzentfarbe: mit CI die Hausfarbe, sonst die eigene der Vorlage
         simple::ElementColors colors = simple::elementColors(ed);
@@ -35454,7 +35547,7 @@ private slots:
         simpleCleanUp(window);
     }
 
-    // Diagramm-Galerie: Gruppen Säulen und Balken, Linien, Kreis und Ring, Flächen, Fortschritt; jede Vorlage fügt über den
+    // Diagramm-Galerie: Gruppen Säulen und Balken, Linien, Kreis und Ring, Flächen, Fortschritt, 3D; jede Vorlage fügt über den
     // Befehl ihrer Art ein und übernimmt ihre Vorgaben (ein Rückgängig-Schritt); «Daten hinzufügen» öffnet «Diagramm …»;
     // Vorschaubilder ohne Schrift
     void simpleChartGallery()
@@ -35466,12 +35559,12 @@ private slots:
         Editor& ed = window.canvas()->editor();
         SimpleSidebar* bar = window.simpleSidebar();
         const simple::Catalog& cat = reg->catalog();
-        QVERIFY(cat.section(simple::Section::Charts).size() >= 20);
+        QVERIFY(cat.section(simple::Section::Charts).size() >= 50);
         QStringList groups;
         for (int i : cat.section(simple::Section::Charts))
             if (!groups.contains(cat.elements()[i].group))
                 groups << cat.elements()[i].group;
-        QCOMPARE(groups.size(), 5);
+        QCOMPARE(groups.size(), 6); // dazu 3D (19.12.2026)
         const QSizeF page = ed.currentPage().size();
         struct Expect {
             const char* id;
@@ -35493,6 +35586,16 @@ private slots:
             {"chart-area-stacked", chart::Kind::Area, [](const ChartObject& c) { return c.stacked(); }},
             {"chart-progress-bar", chart::Kind::Progress, [](const ChartObject& c) { return c.progressStyle() == ChartObject::ProgressStyle::Bar && c.size().width() > c.size().height() * 2; }},
             {"chart-progress-gauge", chart::Kind::Progress, [](const ChartObject& c) { return c.sweep() == 180.0 && c.progressStyle() == ChartObject::ProgressStyle::Ring; }},
+            {"chart-column", chart::Kind::Column, [](const ChartObject& c) { return !c.threeD(); }},
+            {"chart-3d-column", chart::Kind::Column, [](const ChartObject& c) { return c.threeD() && c.bodyShape() == ChartObject::BodyShape::Box; }},
+            {"chart-3d-cylinder-stacked", chart::Kind::Column, [](const ChartObject& c) { return c.threeD() && c.stacked() && c.bodyShape() == ChartObject::BodyShape::Cylinder; }},
+            {"chart-3d-bar-pyramid", chart::Kind::Bar, [](const ChartObject& c) { return c.threeD() && c.bodyShape() == ChartObject::BodyShape::Pyramid; }},
+            {"chart-3d-bar-percent", chart::Kind::Bar, [](const ChartObject& c) { return c.threeD() && c.stacked() && c.percent(); }},
+            {"chart-3d-pie-highlight", chart::Kind::Pie, [](const ChartObject& c) { return c.threeD() && c.explode() > 0.0 && c.explodeSlice() == 0; }},
+            {"chart-3d-donut-exploded", chart::Kind::Donut, [](const ChartObject& c) { return c.explode() > 0.0 && c.explodeSlice() == -1; }},
+            {"chart-3d-halfdonut", chart::Kind::Donut, [](const ChartObject& c) { return c.threeD() && c.sweep() == 180.0; }},
+            {"chart-3d-area-percent", chart::Kind::Area, [](const ChartObject& c) { return c.threeD() && c.stacked() && c.percent(); }},
+            {"chart-3d-line-smooth", chart::Kind::Line, [](const ChartObject& c) { return c.threeD() && c.smooth(); }},
         };
         for (const QString& id : simple::chartIds()) {
             const int undo = ed.document().undoCount();
@@ -35524,6 +35627,13 @@ private slots:
         QVERIFY(resultIds(reg, simple::Section::Charts).contains(QStringLiteral("chart-column-stacked")));
         reg->setSearchText(QStringLiteral("Halbring"));
         QVERIFY(resultIds(reg, simple::Section::Charts).contains(QStringLiteral("chart-halfdonut")));
+        reg->setSearchText(QStringLiteral("Zylinder"));
+        QVERIFY(resultIds(reg, simple::Section::Charts).contains(QStringLiteral("chart-3d-cylinder")));
+        reg->setSearchText(QStringLiteral("3D"));
+        const QStringList found3d = resultIds(reg, simple::Section::Charts); // zwei Reihen, der Rest unter «Alle … ›»
+        QVERIFY(found3d.size() >= 4);
+        for (const QString& f : found3d)
+            QVERIFY2(f.startsWith(QLatin1String("chart-3d-")), qPrintable(f));
         reg->setSearchText(QString());
         // «Daten hinzufügen» oben in «Alle anzeigen»: öffnet «Diagramm …»
         reg->openSection(simple::Section::Charts);
@@ -35532,9 +35642,131 @@ private slots:
         auto seen = onChartDialog([](ChartDialog& d) { d.reject(); });
         QTest::mouseClick(data, Qt::LeftButton);
         QTRY_VERIFY(*seen);
-        // Gruppen in «Alle anzeigen»: fünf Listen
-        QCOMPARE(reg->sectionViews().size(), 5);
+        // Gruppen in «Alle anzeigen»: sechs Listen (dazu 3D, 19.12.2026)
+        QCOMPARE(reg->sectionViews().size(), 6);
         simpleCleanUp(window);
+    }
+
+    // 3D-Vorlagen (ROKA 19.12.2026): rund 30, jede in 3D, deutlich verschieden (Vorschaubilder), Zeichnung im Rahmen,
+    // Begrenzung und Fangen am Rahmen, Treffer auch zwischen den Säulen, Kopieren und Rückgängig; Kontaktbogen der
+    // Vorlagen (hell und auf dunklem Grund) mit VEK_SCREENSHOT_DIR
+    void simpleChart3DTemplates()
+    {
+        QStringList ids;
+        for (const simple::charts::Info& i : simple::charts::all())
+            if (i.id.startsWith(QLatin1String("chart-3d-")))
+                ids << i.id;
+        QCOMPARE(ids.size(), 31);
+        m_editor->setPageSize(QSizeF(297, 210), true);
+        auto make = [this](const QString& id) {
+            std::unique_ptr<ChartObject> c = chartui::newChart(*m_editor, simple::charts::find(id)->kind);
+            c->setFontFamily(simpleTestFamily());
+            c->setSize(QSizeF(120, 80));
+            c->setFontSize(ChartObject::fontSizeFor(120));
+            simple::charts::apply(id, *c);
+            return c;
+        };
+        QList<QImage> thumbs;
+        for (const QString& id : std::as_const(ids)) {
+            std::unique_ptr<ChartObject> c = make(id);
+            QVERIFY2(c->threeD() && c->drawsThreeD(), qPrintable(id));
+            const ChartObject::Drawing& d = c->drawing();
+            QVERIFY2(!d.all.isEmpty() && d.shapes.size() > 6, qPrintable(id));
+            const QRectF frame(QPointF(-0.5, -0.5), c->size() + QSizeF(1, 1));
+            QVERIFY2(frame.contains(d.all.boundingRect()), qPrintable(id + QStringLiteral(": ") + QString::number(d.all.boundingRect().right())));
+            int marks = 0;
+            for (const QList<QPainterPath>& series : d.marks)
+                for (const QPainterPath& m : series) {
+                    QVERIFY2(!m.isEmpty() && frame.contains(m.boundingRect()), qPrintable(id));
+                    ++marks;
+                }
+            QVERIFY2(marks >= 2, qPrintable(id));
+            // Beschriftungen überlappen nicht
+            QList<QRectF> boxes;
+            for (const TextPiece& t : d.texts)
+                boxes << t.path.boundingRect();
+            for (int i = 0; i < boxes.size(); ++i)
+                for (int j = i + 1; j < boxes.size(); ++j)
+                    QVERIFY2(!boxes[i].adjusted(0.05, 0.05, -0.05, -0.05).intersects(boxes[j].adjusted(0.05, 0.05, -0.05, -0.05)),
+                             qPrintable(id + QStringLiteral(": ") + d.labels[i].text + QStringLiteral(" / ") + d.labels[j].text));
+            // Begrenzung, Fangen und Treffer: der Rahmen
+            c->setTransform(QTransform::fromTranslate(30, 40));
+            QCOMPARE(c->boundingRect(), QRectF(30, 40, 120, 80));
+            QCOMPARE(c->snapPath().boundingRect(), QRectF(30, 40, 120, 80));
+            QVERIFY(c->hitTest(QPointF(90, 80), 0.1, false));
+            QVERIFY(!c->hitTest(QPointF(20, 30), 0.1, false));
+            thumbs << simple::charts::thumbnail(id, *m_editor, QSize(80, 80)).convertToFormat(QImage::Format_ARGB32);
+        }
+        // Keine zwei Vorschaubilder gleich (keine Fast-Doppel)
+        for (int i = 0; i < thumbs.size(); ++i)
+            for (int j = i + 1; j < thumbs.size(); ++j) {
+                qint64 diff = 0;
+                for (int y = 0; y < 80; ++y)
+                    for (int x = 0; x < 80; ++x) {
+                        const QRgb a = thumbs[i].pixel(x, y), b = thumbs[j].pixel(x, y);
+                        diff += std::abs(qRed(a) - qRed(b)) + std::abs(qGreen(a) - qGreen(b)) + std::abs(qBlue(a) - qBlue(b))
+                                + std::abs(qAlpha(a) - qAlpha(b));
+                    }
+                QVERIFY2(diff / (80.0 * 80.0) > 6.0, qPrintable(ids[i] + QStringLiteral(" ~ ") + ids[j]));
+            }
+        // Auf der Seite: Kopieren und Einfügen behalten 3D, Ändern der Neigung ist ein Rückgängig-Schritt
+        const NodeId id = m_editor->addObject(make(QStringLiteral("chart-3d-cone-stacked")), QStringLiteral("Diagramm"));
+        m_editor->setSelection({id});
+        int undo = m_editor->document().undoCount();
+        m_editor->setObjectProperty(QStringLiteral("chartTilt"), 50.0, QStringLiteral("Neigung"));
+        QCOMPARE(m_editor->document().findAs<ChartObject>(id)->tilt(), 50.0);
+        QCOMPARE(m_editor->document().undoCount(), undo + 1);
+        m_editor->document().undo();
+        QCOMPARE(m_editor->document().findAs<ChartObject>(id)->tilt(), 30.0);
+        m_editor->copySelection();
+        m_editor->paste();
+        QCOMPARE(m_editor->selection().size(), 1);
+        const auto* pasted = m_editor->document().findAs<ChartObject>(m_editor->selection().first());
+        QVERIFY(pasted && pasted != m_editor->document().findAs<ChartObject>(id));
+        QVERIFY(pasted->threeD() && pasted->stacked() && pasted->bodyShape() == ChartObject::BodyShape::Cone);
+
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty())
+            return;
+        // Kontaktbogen: fünf Spalten, je Vorlage das Diagramm (120 × 80 mm, 4 Bildpunkte je mm) und ihr Name
+        for (const bool dark : {false, true}) {
+            const int cols = 5, cellW = 480, cellH = 320 + 34;
+            const int rows = int((ids.size() + cols - 1) / cols);
+            QImage sheet(cols * cellW, rows * cellH, QImage::Format_ARGB32);
+            sheet.fill(dark ? QColor(0x1d, 0x26, 0x33) : QColor(Qt::white));
+            QPainter p(&sheet);
+            p.setRenderHint(QPainter::Antialiasing);
+            QFont font(simpleTestFamily());
+            font.setPixelSize(18);
+            p.setFont(font);
+            for (int i = 0; i < ids.size(); ++i) {
+                std::unique_ptr<ChartObject> c = make(ids[i]);
+                if (dark) {
+                    c->setBackground(Color(0x1d, 0x26, 0x33));
+                    c->setTextColor(Color(0xee, 0xf1, 0xf5));
+                }
+                const QPoint at((i % cols) * cellW, (i / cols) * cellH);
+                p.save();
+                p.translate(at);
+                chart::paint(p, *c, QTransform::fromScale(4.0, 4.0), false);
+                p.restore();
+                p.setPen(dark ? QColor(0xee, 0xf1, 0xf5) : QColor(0x40, 0x40, 0x40));
+                p.drawText(QRect(at.x(), at.y() + 322, cellW, 30), Qt::AlignCenter, simple::charts::find(ids[i])->name + QStringLiteral("  (") + ids[i] + QStringLiteral(")"));
+                p.setPen(QColor(0xc8, 0xc8, 0xc8));
+                p.drawRect(QRect(at, QSize(cellW - 1, cellH - 1)));
+            }
+            p.end();
+            sheet.save(shots + (dark ? QStringLiteral("/diagramme-3d-kontaktbogen-dunkel.png") : QStringLiteral("/diagramme-3d-kontaktbogen.png")));
+        }
+        // Vorschaubilder wie in der Galerie
+        QImage tiles(8 * 96, int((ids.size() + 7) / 8) * 96, QImage::Format_ARGB32);
+        tiles.fill(Qt::white);
+        {
+            QPainter p(&tiles);
+            for (int i = 0; i < ids.size(); ++i)
+                p.drawImage(QPoint((i % 8) * 96 + 8, (i / 8) * 96 + 8), simple::charts::thumbnail(ids[i], *m_editor, QSize(80, 80)));
+        }
+        tiles.save(shots + QStringLiteral("/diagramme-3d-vorschau.png"));
     }
 
     // Bildschirmfotos: Übersicht mit «Tabellen» und «Diagramme», beide «Alle anzeigen», eingefügte Tabellen und Diagramme
@@ -35592,25 +35824,33 @@ private slots:
             tablesShot(*bar, QStringLiteral("suche-") + key);
             reg->setSearchText(QString());
         });
-        // Alle Vorlagen gross auf Seiten (A4 hoch, je vier) und alle Diagramme (A4 quer, je sechs)
+        // Kontaktbogen: alle Vorlagen auf A4-Seiten in zwei Spalten (je Seite so viele, wie passen)
         const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
         ed.setPageSize(QSizeF(210, 297), true);
-        const QStringList ids = simple::tableIds();
-        for (int sheet = 0; sheet * 4 < ids.size(); ++sheet) {
-            Transaction tx(ed.document(), QStringLiteral("Seite"));
-            for (const DrawObject* o : ed.pickableObjects())
-                tx.remove(o->id());
-            tx.commit();
-            double y = 10;
-            for (int i = sheet * 4; i < std::min(int(ids.size()), sheet * 4 + 4); ++i) {
-                std::unique_ptr<TableObject> t = simple::tables::make(ids[i], ed, 80, simple::elementColors(ed));
-                t->setTransform(QTransform::fromTranslate((210 - t->size().width()) / 2, y));
-                y += t->size().height() + 8;
-                ed.addObject(std::move(t), QStringLiteral("T"));
+        {
+            const QStringList ids = simple::tableIds();
+            int sheetNo = 1, next = 0;
+            while (next < ids.size()) {
+                {
+                    Transaction tx(ed.document(), QStringLiteral("Seite"));
+                    for (const DrawObject* o : ed.pickableObjects())
+                        tx.remove(o->id());
+                    tx.commit();
+                }
+                double y[2] = {8, 8};
+                for (; next < ids.size(); ++next) {
+                    std::unique_ptr<TableObject> t = simple::tables::make(ids[next], ed, 44, simple::elementColors(ed));
+                    const int col = y[0] <= y[1] ? 0 : 1;
+                    if (y[col] + t->size().height() > 289)
+                        break;
+                    t->setTransform(QTransform::fromTranslate(6 + col * 102, y[col]));
+                    y[col] += t->size().height() + 7;
+                    ed.addObject(std::move(t), QStringLiteral("T"));
+                }
+                output::ExportOptions o;
+                o.dpi = 170;
+                output::renderImage(*window.canvas(), o).save(shots + QStringLiteral("/tabellen-seite-%1.png").arg(sheetNo++));
             }
-            output::ExportOptions o;
-            o.dpi = 150;
-            output::renderImage(*window.canvas(), o).save(shots + QStringLiteral("/tabellen-seite-%1.png").arg(sheet + 1));
         }
         ed.setPageSize(QSizeF(297, 210), true);
         const QStringList chartIds = simple::chartIds();
@@ -39211,11 +39451,12 @@ private slots:
     void simpleLayoutsOccasionCategories()
     {
         using basiclayout::Group;
+        // 19.12.: Foto und Text +10, Text +10, Farbfläche +15, Glückwunschkarte +15, Visitenkarte +10, Brief +5, Präsentation +15
         // 18.12.: je Kategorie mehr (Fotocollage +5, Foto und Text, Text, Farbfläche +10, Flyer, Plakat, Einladung +15, übrige +10)
-        const QList<std::pair<Group, int>> counts{{Group::Photos, 30},     {Group::PhotoText, 21}, {Group::Text, 17},       {Group::ColorBlock, 17},
-                                                  {Group::Flyer, 21},      {Group::Poster, 19},    {Group::Invitation, 20}, {Group::Greeting, 14},
-                                                  {Group::BusinessCard, 15}, {Group::Letter, 13},  {Group::Invoice, 13},    {Group::Menu, 14},
-                                                  {Group::Social, 15},     {Group::Presentation, 16}};
+        const QList<std::pair<Group, int>> counts{{Group::Photos, 30},     {Group::PhotoText, 31}, {Group::Text, 27},       {Group::ColorBlock, 32},
+                                                  {Group::Flyer, 21},      {Group::Poster, 19},    {Group::Invitation, 20}, {Group::Greeting, 29},
+                                                  {Group::BusinessCard, 25}, {Group::Letter, 18},  {Group::Invoice, 13},    {Group::Menu, 14},
+                                                  {Group::Social, 15},     {Group::Presentation, 31}};
         QCOMPARE(int(counts.size()), basiclayout::GroupCount);
         int total = 0;
         for (const auto& [g, n] : counts) {
@@ -39224,7 +39465,7 @@ private slots:
         }
         QCOMPARE(int(basiclayout::all().size()), total);
         const int added = int(std::count_if(basiclayout::all().begin(), basiclayout::all().end(), [](const basiclayout::Layout& l) { return newOn1712(l); }));
-        QCOMPARE(added, 170); // 55 am 17.12., 115 nach Anlass am 18.12.
+        QCOMPARE(added, 215); // 55 am 17.12., 115 nach Anlass am 18.12., 45 am 19.12.
         QSet<QString> ids, keys;
         for (const basiclayout::Layout& l : basiclayout::all())
             ids.insert(l.id);
@@ -40142,7 +40383,13 @@ private slots:
                 .arg(list->item(0)->icon().isNull())
                 .arg(list->item(0)->text(), QDebug::toString(list->sizeHintForIndex(list->model()->index(0, 0))));
         };
+        // … und die Achse in der Mitte des Streifens (ROKA 19.12.2026: alles zu weit links, rechts ein breiter Rand)
+        auto offCenter = [strip, list] {
+            const QRect item = list->visualItemRect(list->item(0)).translated(list->viewport()->mapTo(strip, QPoint()));
+            return std::abs(item.left() + item.width() / 2.0 - strip->width() / 2.0);
+        };
         QTRY_VERIFY2(offAxis() <= 1, qPrintable(axisInfo()));
+        QTRY_VERIFY2(offCenter() <= 1.0, qPrintable(QStringLiteral("strip %1 ").arg(strip->width()) + axisInfo()));
         // Rollt der Streifen (viele Seiten), bleibt das «+» unter den Miniaturen; danach wieder eine Seite
         int added = 0;
         for (; added < 16 && list->verticalScrollBar()->maximum() == 0; ++added) {
@@ -40151,6 +40398,7 @@ private slots:
         }
         QTRY_VERIFY(list->verticalScrollBar()->maximum() > 0 && list->verticalScrollBar()->isVisible());
         QTRY_VERIFY2(offAxis() <= 1, qPrintable(axisInfo()));
+        QTRY_VERIFY2(offCenter() <= 1.0, qPrintable(QStringLiteral("strip %1 ").arg(strip->width()) + axisInfo()));
         QVERIFY2(list->visualItemRect(list->item(0)).width() >= list->iconSize().width(), qPrintable(axisInfo()));
         for (int i = 0; i < added; ++i)
             window.canvas()->editor().document().undo();
@@ -40892,11 +41140,11 @@ private slots:
     void simpleLayoutsMoreOn1812()
     {
         using basiclayout::Group;
-        const int least[] = {30, 21, 17, 17, 21, 19, 20, 14, 15, 13, 13, 14, 15, 16};
+        const int least[] = {30, 31, 27, 32, 21, 19, 20, 29, 25, 18, 13, 14, 15, 31};
         static_assert(std::size(least) == basiclayout::GroupCount);
         for (int g = 0; g < basiclayout::GroupCount; ++g)
             QVERIFY2(int(basiclayout::inGroup(Group(g)).size()) >= least[g], qPrintable(basiclayout::groupKey(Group(g))));
-        QVERIFY(int(basiclayout::all().size()) >= 245);
+        QVERIFY(int(basiclayout::all().size()) >= 325);
         // Verschieden: Art, Lage (auf Zehntel), Anschnitt, Ton, Spalten und Drehung der Felder
         QHash<QString, QString> seen;
         for (const basiclayout::Layout& l : basiclayout::all()) {

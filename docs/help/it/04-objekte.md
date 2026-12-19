@@ -395,6 +395,8 @@ Un grafico mostra dei numeri come colonne, barre, linea, area, torta, anello o i
 | **Grafico ad anello** | come la torta, con un foro al centro | solo la prima serie |
 | **Indicatore di avanzamento** | un valore rispetto a un massimo, come anello o barra, con un numero grande | solo il primo valore |
 
+Tutti i tipi tranne l'indicatore di avanzamento esistono anche **in 3D**: colonne e barre stanno come parallelepipedi, cilindri, coni o piramidi davanti a un pavimento e a una parete di fondo con le linee della griglia, torta e anello sono inclinati e hanno una parete laterale, linee e aree sono disposte come nastri una dietro l'altra. I solidi sono ombreggiati in tonalità graduate del colore della serie (luce da in alto a sinistra); assi, valori e legenda restano piatti. Anche in 3D tutto resta grafica vettoriale.
+
 ### Inserire
 
 - **Modifica > Grafico > Grafico …** apre la finestra di dialogo [Dati del grafico](#dlg-chart): scegliere il tipo, digitare o incollare i numeri, **Inserisci**.
@@ -406,8 +408,8 @@ Un nuovo grafico prende i colori del documento: i colori del marchio se è colle
 ### Modificare
 
 - Un **doppio clic** sul grafico oppure **Modifica dati del grafico …** nel menu contestuale (clic destro) apre la finestra di dialogo [Dati del grafico](#dlg-chart) con tutte le impostazioni.
-- Per un grafico selezionato, la **barra delle proprietà** mostra posizione e dimensioni, **Tipo di grafico**, a seconda del tipo **In pila** (e allora anche **100% (quote)**), **Smussato**, **Mostra punti** e **Semicerchio** (torta, anello; per l'avanzamento **Semicerchio (tachimetro)**), la **Legenda** (nessuna, in alto, a destra, in basso), **Mostra valori**, **Modifica dati del grafico …** e i colori (un clic sul campo colore mostra il colore di ogni serie per modificarlo).
-- In «Semplice» la barra contestuale mostra **Tipo**, **Modifica dati …**, **Colori**, **Legenda**, Mostra valori e In pila (vedere [La barra contestuale](21-einfach.md#simple-context)).
+- Per un grafico selezionato, la **barra delle proprietà** mostra posizione e dimensioni, **Tipo di grafico**, a seconda del tipo **In pila** (e allora anche **100% (quote)**), **Smussato**, **Mostra punti** e **Semicerchio** (torta, anello; per l'avanzamento **Semicerchio (tachimetro)**), la **Legenda** (nessuna, in alto, a destra, in basso), **Mostra valori**, **3D** (attivato, con in più **Forma del solido**, **Profondità in percentuale** e **Inclinazione**), per torta e anello **Estrai le fette in percentuale**, **Modifica dati del grafico …** e i colori (un clic sul campo colore mostra il colore di ogni serie per modificarlo).
+- In «Semplice» la barra contestuale mostra **Tipo**, **Modifica dati …**, **Colori**, **Legenda**, Mostra valori e In pila e **3D** (un menu: **Vista 3D** attivata e disattivata, forma del solido, inclinazione **Piatta dal davanti**, **Leggermente dall'alto** o **Ripida dall'alto**, per torta e anello **Estrai le fette**; vedere [La barra contestuale](21-einfach.md#simple-context)).
 - Spostare, ridimensionare e ruotare il grafico come qualsiasi altro oggetto. La dimensione del testo delle etichette si imposta nella finestra di dialogo.
 
 Ogni modifica dei dati o delle impostazioni è un passaggio di annullamento.
@@ -469,6 +471,9 @@ Sotto la tabella è indicato quante categorie e serie ci sono. Le celle senza un
 | **Dimensione del foro:** | dimensione del foro in percentuale | anello, avanzamento ad anello |
 | **Massimo:** | il valore che corrisponde all'anello o alla barra pieni (100 = percentuale) | avanzamento |
 | **Stile:** | **Anello** oppure **Barra** | avanzamento |
+| **3D:** | attivare o disattivare la **Vista 3D**; **Profondità** in percentuale (50% = colonne profonde quanto larghe, torta e anello spessi un quarto del raggio) e **Inclinazione** in gradi (da 10 a 80: quanto ripidamente si guarda dall'alto) | tutti tranne l'avanzamento |
+| **Forma del solido:** | **Parallelepipedo**, **Cilindro**, **Cono** oppure **Piramide**; in pila, coni e piramidi formano un unico solido per categoria con la punta alla somma | colonne, barre in 3D |
+| **Estrazione:** | sposta le fette verso l'esterno di tanta percentuale del raggio, **Tutte le fette** o una sola (anche in 2D) | torta, anello |
 
 ### Colori e carattere
 

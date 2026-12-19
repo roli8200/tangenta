@@ -735,6 +735,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
+<p>除进度指示器外，所有类型都有 <strong>3D</strong> 版本：柱形和条形以长方体、圆柱、圆锥或棱锥的形式立在地面和带网格线的后墙之前，饼图和圆环图倾斜并带侧壁，折线和面积以带状前后排列。立体按系列颜色的渐变色调着色（光源在左上方）；坐标轴、数值和图例保持平面。3D 下一切仍是矢量图形。</p>
 <h3 id="_22"><a name="_22"></a>插入</h3>
 <ul>
 <li><strong>编辑 &gt; 图表 &gt; 图表…</strong> 打开<a href="#dlg-chart">图表数据</a>对话框：选择类型，输入或粘贴数字，然后单击 <strong>插入</strong>。</li>
@@ -745,8 +746,8 @@ a { color: #1f5fae; }
 <h3 id="_23"><a name="_23"></a>更改</h3>
 <ul>
 <li><strong>双击</strong> 图表，或在上下文菜单（右键单击）中选择 <strong>编辑图表数据…</strong>，会打开包含所有设置的<a href="#dlg-chart">图表数据</a>对话框。</li>
-<li>选中图表时，<strong>属性栏</strong> 显示位置和大小、<strong>图表类型</strong>、视类型而定的 <strong>堆积</strong>（此时还有 <strong>100%（占比）</strong>）、<strong>平滑</strong>、<strong>显示数据点</strong> 和 <strong>半圆</strong>（饼图、圆环图；进度指示器为 <strong>半圆（仪表）</strong>）、<strong>图例</strong>（无、顶部、右侧、底部）、<strong>显示数值</strong>、<strong>编辑图表数据…</strong> 以及颜色（单击颜色框会显示每个系列的颜色，以便更改）。</li>
-<li>在“简单”模式中，上下文栏显示 <strong>类型</strong>、<strong>编辑数据…</strong>、<strong>颜色</strong>、<strong>图例</strong>、显示数值和堆积（参见<a href="21-einfach.html#simple-context">上下文栏</a>）。</li>
+<li>选中图表时，<strong>属性栏</strong> 显示位置和大小、<strong>图表类型</strong>、视类型而定的 <strong>堆积</strong>（此时还有 <strong>100%（占比）</strong>）、<strong>平滑</strong>、<strong>显示数据点</strong> 和 <strong>半圆</strong>（饼图、圆环图；进度指示器为 <strong>半圆（仪表）</strong>）、<strong>图例</strong>（无、顶部、右侧、底部）、<strong>显示数值</strong>、<strong>3D</strong>（开启后另有 <strong>立体形状</strong>、<strong>深度百分比</strong> 和 <strong>倾斜</strong>）、饼图和圆环图的 <strong>分离扇区百分比</strong>、<strong>编辑图表数据…</strong> 以及颜色（单击颜色框会显示每个系列的颜色，以便更改）。</li>
+<li>在“简单”模式中，上下文栏显示 <strong>类型</strong>、<strong>编辑数据…</strong>、<strong>颜色</strong>、<strong>图例</strong>、显示数值、堆积和 <strong>3D</strong>（一个菜单：开启和关闭 <strong>3D 显示</strong>、立体形状、倾斜 <strong>正面平视</strong>、<strong>略微俯视</strong> 或 <strong>陡峭俯视</strong>、饼图和圆环图的 <strong>分离扇区</strong>；参见<a href="21-einfach.html#simple-context">上下文栏</a>）。</li>
 <li>像其他任何对象一样移动、缩放和旋转图表。标签的字号在对话框中设置。</li>
 </ul>
 <p>数据或设置的每次更改都是一个撤销步骤。</p>
@@ -880,6 +881,21 @@ a { color: #1f5fae; }
 <td><strong>样式：</strong></td>
 <td><strong>圆环</strong> 或 <strong>条形</strong></td>
 <td>进度指示器</td>
+</tr>
+<tr>
+<td><strong>3D：</strong></td>
+<td>开启或关闭 <strong>3D 显示</strong>；<strong>深度</strong> 百分比（50% = 柱形的深度与宽度相同，饼图和圆环图的厚度为半径的四分之一）和 <strong>倾斜</strong> 角度（10 至 80：俯视的陡峭程度）</td>
+<td>除进度指示器外的全部</td>
+</tr>
+<tr>
+<td><strong>立体形状：</strong></td>
+<td><strong>长方体</strong>、<strong>圆柱</strong>、<strong>圆锥</strong> 或 <strong>棱锥</strong>；堆积时，圆锥和棱锥每个类别组成一个整体，顶点位于合计值处</td>
+<td>3D 柱形、条形</td>
+</tr>
+<tr>
+<td><strong>分离：</strong></td>
+<td>将扇区向外移动半径的相应百分比，<strong>所有扇区</strong> 或仅一个（平面图也可）</td>
+<td>饼图、圆环图</td>
 </tr>
 </tbody>
 </table>

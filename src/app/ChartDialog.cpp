@@ -616,6 +616,81 @@ QWidget* ChartDialog::buildLookTab()
         m_chart->setMaximum(v);
         changed();
     });
+    // 3D (ROKA 19.12.2026): Schalter mit Tiefe und Neigung in einer Zeile, darunter die Form der Säulen
+    auto* d3 = new QWidget(page);
+    auto* dh = new QHBoxLayout(d3);
+    dh->setContentsMargins(0, 0, 0, 0);
+    dh->setSpacing(8);
+    m_threeD = new QCheckBox(tr("3D-Darstellung"), d3);
+    m_threeD->setObjectName(QStringLiteral("chart3D"));
+    dh->addWidget(m_threeD);
+    dh->addSpacing(10);
+    m_depthLabel = new QLabel(tr("Tiefe:"), d3);
+    dh->addWidget(m_depthLabel);
+    m_depth = numberBox(d3, 5.0, 100.0, 0, QStringLiteral(" %"), QStringLiteral("chartDepth"));
+    m_depth->setToolTip(tr("50 % = Säulen so tief wie breit"));
+    dh->addWidget(m_depth);
+    m_tiltLabel = new QLabel(tr("Neigung:"), d3);
+    dh->addWidget(m_tiltLabel);
+    m_tilt = numberBox(d3, 10.0, 80.0, 0, QStringLiteral(" °"), QStringLiteral("chartTilt"));
+    m_tilt->setToolTip(tr("Wie stark man von oben auf das Diagramm sieht"));
+    dh->addWidget(m_tilt);
+    dh->addStretch(1);
+    m_lookForm->addRow(tr("3D:"), d3);
+    connect(m_threeD, &QCheckBox::toggled, this, [this](bool on) {
+        if (m_updating)
+            return;
+        m_chart->setThreeD(on);
+        syncControls();
+        changed();
+    });
+    connect(m_depth, &QDoubleSpinBox::valueChanged, this, [this](double v) {
+        if (m_updating)
+            return;
+        m_chart->setDepth(v);
+        changed();
+    });
+    connect(m_tilt, &QDoubleSpinBox::valueChanged, this, [this](double v) {
+        if (m_updating)
+            return;
+        m_chart->setTilt(v);
+        changed();
+    });
+    m_bodyShape = new QComboBox(page);
+    m_bodyShape->setObjectName(QStringLiteral("chartBodyShape"));
+    m_bodyShape->setMinimumWidth(150);
+    m_bodyShape->addItems({tr("Quader"), tr("Zylinder"), tr("Kegel"), tr("Pyramide")});
+    m_lookForm->addRow(tr("Körperform:"), m_bodyShape);
+    connect(m_bodyShape, &QComboBox::activated, this, [this](int i) {
+        m_chart->setBodyShape(ChartObject::BodyShape(i));
+        changed();
+    });
+    // Kreis und Ring: Stücke herausziehen (alle oder eines)
+    auto* ex = new QWidget(page);
+    auto* eh = new QHBoxLayout(ex);
+    eh->setContentsMargins(0, 0, 0, 0);
+    eh->setSpacing(8);
+    m_explode = numberBox(ex, 0.0, 40.0, 0, QStringLiteral(" %"), QStringLiteral("chartExplode"));
+    m_explode->setToolTip(tr("Abstand der herausgezogenen Stücke in Prozent des Radius"));
+    eh->addWidget(m_explode);
+    m_explodeSlice = new QComboBox(ex);
+    m_explodeSlice->setObjectName(QStringLiteral("chartExplodeSlice"));
+    m_explodeSlice->setMinimumWidth(150);
+    eh->addWidget(m_explodeSlice);
+    eh->addStretch(1);
+    m_lookForm->addRow(tr("Herausziehen:"), ex);
+    connect(m_explode, &QDoubleSpinBox::valueChanged, this, [this](double v) {
+        if (m_updating)
+            return;
+        m_chart->setExplode(v);
+        syncControls();
+        changed();
+    });
+    connect(m_explodeSlice, &QComboBox::activated, this, [this](int i) {
+        m_chart->setExplodeSlice(i - 1);
+        changed();
+    });
+
     m_progressStyle = new QComboBox(page);
     m_progressStyle->setObjectName(QStringLiteral("chartProgressStyle"));
     m_progressStyle->setMinimumWidth(150);
@@ -1019,6 +1094,24 @@ void ChartDialog::syncControls()
     m_hole->setValue(c.holeSize());
     m_maximum->setValue(c.maximum());
     m_progressStyle->setCurrentIndex(c.progressStyle() == ChartObject::ProgressStyle::Bar ? 1 : 0);
+    m_threeD->setChecked(c.threeD());
+    m_depth->setValue(c.depth());
+    m_tilt->setValue(c.tilt());
+    m_bodyShape->setCurrentIndex(int(c.bodyShape()));
+    m_explode->setValue(c.explode());
+    {
+        QStringList slices{tr("Alle Stücke")};
+        for (int i = 0; i < c.data().categoryCount(); ++i)
+            slices << (c.data().categories[i].isEmpty() ? tr("Stück %1").arg(i + 1) : c.data().categories[i]);
+        QStringList now;
+        for (int i = 0; i < m_explodeSlice->count(); ++i)
+            now << m_explodeSlice->itemText(i);
+        if (now != slices) {
+            m_explodeSlice->clear();
+            m_explodeSlice->addItems(slices);
+        }
+        m_explodeSlice->setCurrentIndex(std::clamp(c.explodeSlice() + 1, 0, int(slices.size()) - 1));
+    }
     m_textColor->setColor(c.textColor());
     m_backgroundOn->setChecked(c.background().has_value());
     m_background->setColor(c.background().value_or(Color(0xf4, 0xf6, 0xf8)));
@@ -1041,6 +1134,13 @@ void ChartDialog::syncControls()
     m_lookForm->setRowVisible(m_hole, kind == chart::Kind::Donut || (progress && c.progressStyle() == ChartObject::ProgressStyle::Ring));
     m_lookForm->setRowVisible(m_maximum, progress);
     m_lookForm->setRowVisible(m_progressStyle, progress);
+    m_lookForm->setRowVisible(m_threeD->parentWidget(), !progress);
+    for (QWidget* w : {static_cast<QWidget*>(m_depthLabel), static_cast<QWidget*>(m_depth), static_cast<QWidget*>(m_tiltLabel),
+                       static_cast<QWidget*>(m_tilt)})
+        w->setEnabled(c.threeD());
+    m_lookForm->setRowVisible(m_bodyShape, c.threeD() && (kind == chart::Kind::Column || kind == chart::Kind::Bar));
+    m_lookForm->setRowVisible(m_explode->parentWidget(), round);
+    m_explodeSlice->setEnabled(c.explode() > 0.0);
     m_colorForm->setRowVisible(m_corner, kind == chart::Kind::Column || kind == chart::Kind::Bar);
     m_colorForm->setRowVisible(m_lineWidth, kind == chart::Kind::Line || kind == chart::Kind::Area);
     m_updating = false;

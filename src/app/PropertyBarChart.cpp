@@ -16,6 +16,9 @@
 #include <QMenu>
 #include <QToolButton>
 
+#include <cmath>
+#include <functional>
+
 namespace vek {
 
 namespace {
@@ -169,7 +172,81 @@ void PropertyBar::buildCompactChart()
     stacked->setCheckable(true);
     connect(stacked, &QToolButton::clicked, this, [this](bool on) { m_editor.setObjectProperty(QStringLiteral("chartStacked"), on, tr("Gestapelt")); });
 
-
+    // 3D (ROKA 19.12.2026): an und aus, Körperform der Säulen und Balken, Neigung; Kreis und Ring: Stücke herausziehen
+    QToolButton* three = addCompactButton(QStringLiteral("chart-3d"), tr("3D"), tr("3D-Darstellung"), {});
+    three->setObjectName(QStringLiteral("compactChart3D"));
+    three->setPopupMode(QToolButton::InstantPopup);
+    auto* threeMenu = new QMenu(three);
+    connect(threeMenu, &QMenu::aboutToShow, this, [this, threeMenu] {
+        threeMenu->clear();
+        const ChartObject* c = selectedChart(m_editor);
+        if (!c)
+            return;
+        const NodeId id = c->id();
+        auto change = [this, id](const QString& undo, std::function<void(ChartObject&)> fn) {
+            m_editor.modifyObject(id, [&fn](DrawObject& o) {
+                if (auto* chart = node_cast<ChartObject>(&o))
+                    fn(*chart);
+            }, undo);
+            refresh();
+        };
+        QAction* on = threeMenu->addAction(icon(QStringLiteral("chart-3d")), tr("3D-Darstellung"));
+        on->setCheckable(true);
+        on->setChecked(c->threeD());
+        on->setObjectName(QStringLiteral("compactChart3D-on"));
+        connect(on, &QAction::triggered, this, [change](bool v) { change(tr("3D"), [v](ChartObject& o) { o.setThreeD(v); }); });
+        if (c->kind() == chart::Kind::Column || c->kind() == chart::Kind::Bar) {
+            threeMenu->addSeparator();
+            auto* shapes = new QActionGroup(threeMenu);
+            const QStringList names{tr("Quader"), tr("Zylinder"), tr("Kegel"), tr("Pyramide")};
+            const char* const ids[] = {"box", "cylinder", "cone", "pyramid"};
+            for (int i = 0; i < names.size(); ++i) {
+                QAction* a = threeMenu->addAction(names[i]);
+                a->setCheckable(true);
+                a->setChecked(c->threeD() && int(c->bodyShape()) == i);
+                a->setObjectName(QStringLiteral("compactChart3D-") + QLatin1String(ids[i]));
+                shapes->addAction(a);
+                connect(a, &QAction::triggered, this, [change, i] {
+                    change(tr("Körperform"), [i](ChartObject& o) {
+                        o.setThreeD(true);
+                        o.setBodyShape(ChartObject::BodyShape(i));
+                    });
+                });
+            }
+        }
+        // Neigung: drei Stufen
+        threeMenu->addSeparator();
+        auto* tilts = new QActionGroup(threeMenu);
+        const QList<std::pair<QString, double>> steps{{tr("Flach von vorne"), 15.0}, {tr("Leicht von oben"), 30.0}, {tr("Steil von oben"), 50.0}};
+        for (const auto& [text, degrees] : steps) {
+            QAction* a = threeMenu->addAction(text);
+            a->setCheckable(true);
+            a->setChecked(c->threeD() && std::abs(c->tilt() - degrees) < 0.5);
+            a->setObjectName(QStringLiteral("compactChart3D-tilt%1").arg(int(degrees)));
+            tilts->addAction(a);
+            const double d = degrees;
+            connect(a, &QAction::triggered, this, [change, d] {
+                change(tr("Neigung"), [d](ChartObject& o) {
+                    o.setThreeD(true);
+                    o.setTilt(d);
+                });
+            });
+        }
+        if (c->kind() == chart::Kind::Pie || c->kind() == chart::Kind::Donut) {
+            threeMenu->addSeparator();
+            QAction* pull = threeMenu->addAction(tr("Stücke herausziehen"));
+            pull->setCheckable(true);
+            pull->setChecked(c->explode() > 0.0);
+            pull->setObjectName(QStringLiteral("compactChart3D-explode"));
+            connect(pull, &QAction::triggered, this, [change](bool v) {
+                change(tr("Stücke herausziehen"), [v](ChartObject& o) {
+                    o.setExplode(v ? 12.0 : 0.0);
+                    o.setExplodeSlice(-1);
+                });
+            });
+        }
+    });
+    three->setMenu(threeMenu);
 
     m_refreshers.append([=, this] {
         const ChartObject* c = selectedChart(m_editor);
@@ -187,8 +264,9 @@ void PropertyBar::buildCompactChart()
         labels->setChecked(c->valueLabels());
         stacked->setVisible(chart::canStack(c->kind()));
         stacked->setChecked(c->stacked());
+        three->setVisible(!progress);
         const bool locked = m_editor.isLocked(c->id());
-        for (QToolButton* b : {type, legend, labels, stacked, data})
+        for (QToolButton* b : {type, legend, labels, stacked, three, data})
             b->setEnabled(!locked);
     });
 }

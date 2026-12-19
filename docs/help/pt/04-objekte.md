@@ -395,6 +395,8 @@ Um gráfico mostra números como colunas, barras, linha, área, pizza, rosca ou 
 | **Gráfico de rosca** | como a pizza, com um furo no centro | somente a primeira série |
 | **Indicador de progresso** | um valor em relação a um máximo, como anel ou barra, com um número grande | somente o primeiro valor |
 
+Todos os tipos, exceto o indicador de progresso, existem também **em 3D**: colunas e barras ficam como paralelepípedos, cilindros, cones ou pirâmides diante de um piso e de uma parede de fundo com as linhas de grade, pizza e rosca são inclinadas e têm uma parede lateral, linhas e áreas ficam como fitas uma atrás da outra. Os sólidos são sombreados em tons graduados da cor da série (luz de cima, à esquerda); eixos, valores e legenda permanecem planos. Também em 3D tudo continua sendo gráfico vetorial.
+
 ### Inserir
 
 - **Editar > Gráfico > Gráfico …** abre a caixa de diálogo [Dados do gráfico](#dlg-chart): escolha o tipo, digite ou cole os números, **Inserir**.
@@ -406,8 +408,8 @@ Um novo gráfico usa as cores do documento: as cores da marca, se houver um paco
 ### Alterar
 
 - Um **clique duplo** no gráfico ou **Editar dados do gráfico …** no menu de contexto (clique com o botão direito) abre a caixa de diálogo [Dados do gráfico](#dlg-chart) com todas as configurações.
-- Para um gráfico selecionado, a **barra de propriedades** mostra a posição e o tamanho, o **Tipo de gráfico**, conforme o tipo **Empilhado** (e então também **100% (participações)**), **Suavizado**, **Mostrar pontos** e **Semicírculo** (pizza, rosca; no progresso, **Semicírculo (medidor)**), a **Legenda** (nenhuma, em cima, à direita, embaixo), **Mostrar valores**, **Editar dados do gráfico …** e as cores (um clique no campo de cor mostra a cor de cada série para alterá-la).
-- Na perspectiva "Simples", a barra contextual mostra **Tipo**, **Editar dados …**, **Cores**, **Legenda**, Mostrar valores e Empilhado (veja [A barra contextual](21-einfach.md#simple-context)).
+- Para um gráfico selecionado, a **barra de propriedades** mostra a posição e o tamanho, o **Tipo de gráfico**, conforme o tipo **Empilhado** (e então também **100% (participações)**), **Suavizado**, **Mostrar pontos** e **Semicírculo** (pizza, rosca; no progresso, **Semicírculo (medidor)**), a **Legenda** (nenhuma, em cima, à direita, embaixo), **Mostrar valores**, **3D** (ativado, com mais **Forma do corpo**, **Profundidade em porcentagem** e **Inclinação**), em pizza e rosca **Destacar fatias em porcentagem**, **Editar dados do gráfico …** e as cores (um clique no campo de cor mostra a cor de cada série para alterá-la).
+- Na perspectiva "Simples", a barra contextual mostra **Tipo**, **Editar dados …**, **Cores**, **Legenda**, Mostrar valores e Empilhado e **3D** (um menu: **Representação 3D** ativada e desativada, forma do sólido, inclinação **Plana de frente**, **Levemente de cima** ou **Bem de cima**, em pizza e rosca **Destacar fatias**; veja [A barra contextual](21-einfach.md#simple-context)).
 - Mova, dimensione e gire o gráfico como qualquer outro objeto. O tamanho da fonte dos rótulos é definido na caixa de diálogo.
 
 Cada alteração dos dados ou das configurações é uma etapa de desfazer.
@@ -469,6 +471,9 @@ Abaixo da tabela aparece quantas categorias e séries existem. Células sem núm
 | **Tamanho do furo:** | tamanho do furo em porcentagem | rosca, progresso como anel |
 | **Máximo:** | o valor que corresponde ao anel ou à barra completos (100 = porcentagem) | progresso |
 | **Estilo:** | **Anel** ou **Barra** | progresso |
+| **3D:** | ativar ou desativar a **Representação 3D**; **Profundidade** em porcentagem (50% = colunas tão profundas quanto largas, pizza e rosca com um quarto do raio de espessura) e **Inclinação** em graus (de 10 a 80: quanto se olha de cima) | todos, exceto progresso |
+| **Forma do corpo:** | **Paralelepípedo**, **Cilindro**, **Cone** ou **Pirâmide**; empilhados, cones e pirâmides formam um único sólido por categoria com a ponta na soma | colunas, barras em 3D |
+| **Destacar:** | desloca as fatias para fora nessa porcentagem do raio, **Todas as fatias** ou só uma (também em 2D) | pizza, rosca |
 
 ### Cores e fonte
 

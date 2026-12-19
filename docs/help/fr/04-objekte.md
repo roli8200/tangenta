@@ -395,6 +395,8 @@ Un graphique représente des nombres sous forme de colonnes, de barres, de courb
 | **Graphique en anneau** | comme les secteurs, avec un trou au centre | uniquement la première série |
 | **Indicateur de progression** | une valeur par rapport à un maximum, en anneau ou en barre, avec un grand nombre | uniquement la première valeur |
 
+Tous les types sauf l'indicateur de progression existent aussi **en 3D** : colonnes et barres se dressent comme pavés, cylindres, cônes ou pyramides devant un sol et un mur du fond avec les lignes de la grille, secteurs et anneau sont inclinés et ont une paroi latérale, lignes et aires se placent comme des rubans l'un derrière l'autre. Les solides sont ombrés en tons dégradés de la couleur de la série (lumière en haut à gauche) ; axes, valeurs et légende restent à plat. En 3D aussi, tout reste du graphisme vectoriel.
+
 ### Insérer
 
 - **Édition > Graphique > Graphique …** ouvre la boîte de dialogue [Données du graphique](#dlg-chart) : choisir le type, saisir ou coller les nombres, **Insérer**.
@@ -406,8 +408,8 @@ Un nouveau graphique reprend les couleurs du document : les couleurs de marque s
 ### Modifier
 
 - Un **double-clic** sur le graphique ou **Modifier les données du graphique …** dans le menu contextuel (clic droit) ouvre la boîte de dialogue [Données du graphique](#dlg-chart) avec tous les réglages.
-- Pour un graphique sélectionné, la **barre de propriétés** affiche la position et la taille, le **Type de graphique**, selon le type **Empilé** (alors aussi **100 % (parts)**), **Lissé**, **Afficher les points** et **Demi-cercle** (secteurs, anneau ; pour la progression **Demi-cercle (jauge)**), la **Légende** (aucune, en haut, à droite, en bas), **Afficher les valeurs**, **Modifier les données du graphique …** et les couleurs (un clic sur le champ de couleur affiche la couleur de chaque série pour la modifier).
-- En « Simple », la barre contextuelle affiche **Type**, **Modifier les données …**, **Couleurs**, **Légende**, afficher les valeurs et empilé (voir [La barre contextuelle](21-einfach.md#simple-context)).
+- Pour un graphique sélectionné, la **barre de propriétés** affiche la position et la taille, le **Type de graphique**, selon le type **Empilé** (alors aussi **100 % (parts)**), **Lissé**, **Afficher les points** et **Demi-cercle** (secteurs, anneau ; pour la progression **Demi-cercle (jauge)**), la **Légende** (aucune, en haut, à droite, en bas), **Afficher les valeurs**, **3D** (activée, avec en plus **Forme du solide**, **Profondeur en pourcentage** et **Inclinaison**), pour secteurs et anneau **Extraire les parts en pourcentage**, **Modifier les données du graphique …** et les couleurs (un clic sur le champ de couleur affiche la couleur de chaque série pour la modifier).
+- En « Simple », la barre contextuelle affiche **Type**, **Modifier les données …**, **Couleurs**, **Légende**, afficher les valeurs et empilé et **3D** (un menu : **Affichage 3D** activé ou désactivé, forme du solide, inclinaison **À plat de face**, **Légèrement du dessus** ou **Fortement du dessus**, pour secteurs et anneau **Extraire les parts** ; voir [La barre contextuelle](21-einfach.md#simple-context)).
 - Déplacez, mettez à l'échelle et faites pivoter le graphique comme n'importe quel autre objet. La taille de police des libellés se règle dans la boîte de dialogue.
 
 Chaque modification des données ou des réglages est une étape d'annulation.
@@ -469,6 +471,9 @@ Sous le tableau figure le nombre de catégories et de séries. Les cellules sans
 | **Taille du trou :** | taille du trou en pour cent | anneau, progression en anneau |
 | **Maximum :** | la valeur qui correspond à l'anneau ou à la barre complète (100 = pour cent) | progression |
 | **Style :** | **Anneau** ou **Barre** | progression |
+| **3D :** | activer ou désactiver l'**Affichage 3D** ; **Profondeur** en pourcentage (50 % = colonnes aussi profondes que larges, secteurs et anneau épais d'un quart du rayon) et **Inclinaison** en degrés (10 à 80 : à quel point on regarde d'en haut) | tous sauf progression |
+| **Forme du solide :** | **Pavé**, **Cylindre**, **Cône** ou **Pyramide** ; empilés, cônes et pyramides forment un seul solide par catégorie, la pointe se situant à la somme | colonnes, barres en 3D |
+| **Extraire :** | écarte les parts vers l'extérieur de ce pourcentage du rayon, **Toutes les parts** ou une seule (aussi à plat) | secteurs, anneau |
 
 ### Couleurs et police
 

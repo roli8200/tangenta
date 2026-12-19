@@ -744,6 +744,7 @@ sans espacement).</p>
 </tr>
 </tbody>
 </table>
+<p>Tous les types sauf l'indicateur de progression existent aussi <strong>en 3D</strong> : colonnes et barres se dressent comme pavés, cylindres, cônes ou pyramides devant un sol et un mur du fond avec les lignes de la grille, secteurs et anneau sont inclinés et ont une paroi latérale, lignes et aires se placent comme des rubans l'un derrière l'autre. Les solides sont ombrés en tons dégradés de la couleur de la série (lumière en haut à gauche) ; axes, valeurs et légende restent à plat. En 3D aussi, tout reste du graphisme vectoriel.</p>
 <h3 id="ins-rer"><a name="ins-rer"></a>Insérer</h3>
 <ul>
 <li><strong>Édition &gt; Graphique &gt; Graphique …</strong> ouvre la boîte de dialogue <a href="#dlg-chart">Données du graphique</a> : choisir le type, saisir ou coller les nombres, <strong>Insérer</strong>.</li>
@@ -754,8 +755,8 @@ sans espacement).</p>
 <h3 id="modifier"><a name="modifier"></a>Modifier</h3>
 <ul>
 <li>Un <strong>double-clic</strong> sur le graphique ou <strong>Modifier les données du graphique …</strong> dans le menu contextuel (clic droit) ouvre la boîte de dialogue <a href="#dlg-chart">Données du graphique</a> avec tous les réglages.</li>
-<li>Pour un graphique sélectionné, la <strong>barre de propriétés</strong> affiche la position et la taille, le <strong>Type de graphique</strong>, selon le type <strong>Empilé</strong> (alors aussi <strong>100 % (parts)</strong>), <strong>Lissé</strong>, <strong>Afficher les points</strong> et <strong>Demi-cercle</strong> (secteurs, anneau ; pour la progression <strong>Demi-cercle (jauge)</strong>), la <strong>Légende</strong> (aucune, en haut, à droite, en bas), <strong>Afficher les valeurs</strong>, <strong>Modifier les données du graphique …</strong> et les couleurs (un clic sur le champ de couleur affiche la couleur de chaque série pour la modifier).</li>
-<li>En « Simple », la barre contextuelle affiche <strong>Type</strong>, <strong>Modifier les données …</strong>, <strong>Couleurs</strong>, <strong>Légende</strong>, afficher les valeurs et empilé (voir <a href="21-einfach.html#simple-context">La barre contextuelle</a>).</li>
+<li>Pour un graphique sélectionné, la <strong>barre de propriétés</strong> affiche la position et la taille, le <strong>Type de graphique</strong>, selon le type <strong>Empilé</strong> (alors aussi <strong>100 % (parts)</strong>), <strong>Lissé</strong>, <strong>Afficher les points</strong> et <strong>Demi-cercle</strong> (secteurs, anneau ; pour la progression <strong>Demi-cercle (jauge)</strong>), la <strong>Légende</strong> (aucune, en haut, à droite, en bas), <strong>Afficher les valeurs</strong>, <strong>3D</strong> (activée, avec en plus <strong>Forme du solide</strong>, <strong>Profondeur en pourcentage</strong> et <strong>Inclinaison</strong>), pour secteurs et anneau <strong>Extraire les parts en pourcentage</strong>, <strong>Modifier les données du graphique …</strong> et les couleurs (un clic sur le champ de couleur affiche la couleur de chaque série pour la modifier).</li>
+<li>En « Simple », la barre contextuelle affiche <strong>Type</strong>, <strong>Modifier les données …</strong>, <strong>Couleurs</strong>, <strong>Légende</strong>, afficher les valeurs et empilé et <strong>3D</strong> (un menu : <strong>Affichage 3D</strong> activé ou désactivé, forme du solide, inclinaison <strong>À plat de face</strong>, <strong>Légèrement du dessus</strong> ou <strong>Fortement du dessus</strong>, pour secteurs et anneau <strong>Extraire les parts</strong> ; voir <a href="21-einfach.html#simple-context">La barre contextuelle</a>).</li>
 <li>Déplacez, mettez à l'échelle et faites pivoter le graphique comme n'importe quel autre objet. La taille de police des libellés se règle dans la boîte de dialogue.</li>
 </ul>
 <p>Chaque modification des données ou des réglages est une étape d'annulation.</p>
@@ -889,6 +890,21 @@ sans espacement).</p>
 <td><strong>Style :</strong></td>
 <td><strong>Anneau</strong> ou <strong>Barre</strong></td>
 <td>progression</td>
+</tr>
+<tr>
+<td><strong>3D :</strong></td>
+<td>activer ou désactiver l'<strong>Affichage 3D</strong> ; <strong>Profondeur</strong> en pourcentage (50 % = colonnes aussi profondes que larges, secteurs et anneau épais d'un quart du rayon) et <strong>Inclinaison</strong> en degrés (10 à 80 : à quel point on regarde d'en haut)</td>
+<td>tous sauf progression</td>
+</tr>
+<tr>
+<td><strong>Forme du solide :</strong></td>
+<td><strong>Pavé</strong>, <strong>Cylindre</strong>, <strong>Cône</strong> ou <strong>Pyramide</strong> ; empilés, cônes et pyramides forment un seul solide par catégorie, la pointe se situant à la somme</td>
+<td>colonnes, barres en 3D</td>
+</tr>
+<tr>
+<td><strong>Extraire :</strong></td>
+<td>écarte les parts vers l'extérieur de ce pourcentage du rayon, <strong>Toutes les parts</strong> ou une seule (aussi à plat)</td>
+<td>secteurs, anneau</td>
 </tr>
 </tbody>
 </table>

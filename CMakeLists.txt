@@ -248,6 +248,7 @@ add_library(vekcore STATIC
     src/core/DimensionObject.cpp
     src/core/QrCodeObject.cpp
     src/core/Chart.cpp
+    src/core/Chart3D.cpp
     src/core/ChartObject.cpp
     src/core/QrBill.cpp
     src/core/QrBillObject.cpp

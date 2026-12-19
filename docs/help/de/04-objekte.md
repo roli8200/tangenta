@@ -395,6 +395,8 @@ Ein Diagramm zeigt Zahlen als Säulen, Balken, Linie, Fläche, Kreis, Ring oder 
 | **Ringdiagramm** | wie Kreis, mit Loch in der Mitte | nur die erste Reihe |
 | **Fortschrittsanzeige** | ein Wert von einem Maximum, als Ring oder Balken, mit grosser Zahl | nur der erste Wert |
 
+Alle Arten ausser der Fortschrittsanzeige gibt es auch **in 3D**: Säulen und Balken stehen als Quader, Zylinder, Kegel oder Pyramiden vor einem Boden und einer Rückwand mit den Gitternetzlinien, Kreis und Ring sind geneigt und haben eine Seitenwand, Linien und Flächen liegen als Bänder hintereinander. Die Körper sind in abgestuften Tönen der Reihenfarbe schattiert (Licht von links oben); Achsen, Werte und Legende bleiben flach. Auch in 3D bleibt alles Vektorgrafik.
+
 ### Einfügen
 
 - **Bearbeiten > Diagramm > Diagramm …** öffnet den Dialog [Diagrammdaten](#dlg-chart): Art wählen, Zahlen eingeben oder einfügen, **Einfügen**.
@@ -406,8 +408,8 @@ Ein neues Diagramm nimmt die Farben des Dokuments: die Hausfarben, wenn ein CI-P
 ### Ändern
 
 - **Doppelklick** auf das Diagramm oder **Diagrammdaten bearbeiten …** im Kontextmenü (Rechtsklick) öffnet den Dialog [Diagrammdaten](#dlg-chart) mit allen Einstellungen.
-- Die **Eigenschaftsleiste** zeigt für ein ausgewähltes Diagramm Lage und Grösse, **Diagrammart**, je nach Art **Gestapelt** (dann auch **100 % (Anteile)**), **Geglättet**, **Punkte zeigen** und **Halbkreis** (Kreis, Ring; beim Fortschritt **Halbkreis (Tacho)**), die **Legende** (keine, oben, rechts, unten), **Werte anzeigen**, **Diagrammdaten bearbeiten …** und die Farben (ein Klick auf das Farbfeld zeigt die Farbe jeder Reihe zum Ändern).
-- In «Einfach» zeigt die Kontextleiste **Typ**, **Daten bearbeiten …**, **Farben**, **Legende**, Werte anzeigen und Gestapelt (siehe [Die Kontextleiste](21-einfach.md#simple-context)).
+- Die **Eigenschaftsleiste** zeigt für ein ausgewähltes Diagramm Lage und Grösse, **Diagrammart**, je nach Art **Gestapelt** (dann auch **100 % (Anteile)**), **Geglättet**, **Punkte zeigen** und **Halbkreis** (Kreis, Ring; beim Fortschritt **Halbkreis (Tacho)**), die **Legende** (keine, oben, rechts, unten), **Werte anzeigen**, **3D** (eingeschaltet dazu **Körperform**, **Tiefe in Prozent** und **Neigung**), bei Kreis und Ring **Stücke herausziehen in Prozent**, **Diagrammdaten bearbeiten …** und die Farben (ein Klick auf das Farbfeld zeigt die Farbe jeder Reihe zum Ändern).
+- In «Einfach» zeigt die Kontextleiste **Typ**, **Daten bearbeiten …**, **Farben**, **Legende**, Werte anzeigen, Gestapelt und **3D** (ein Menü: **3D-Darstellung** ein und aus, Körperform, Neigung **Flach von vorne**, **Leicht von oben** oder **Steil von oben**, bei Kreis und Ring **Stücke herausziehen**; siehe [Die Kontextleiste](21-einfach.md#simple-context)).
 - Verschieben, skalieren und drehen Sie das Diagramm wie jedes andere Objekt. Die Schriftgrösse der Beschriftungen stellen Sie im Dialog ein.
 
 Jede Änderung der Daten oder Einstellungen ist ein Rückgängig-Schritt.
@@ -469,6 +471,9 @@ Unter der Tabelle steht, wie viele Kategorien und Reihen es sind. Zellen ohne g�
 | **Lochgrösse:** | Grösse des Lochs in Prozent | Ring, Fortschritt als Ring |
 | **Maximum:** | der Wert, der dem vollen Ring bzw. Balken entspricht (100 = Prozent) | Fortschritt |
 | **Darstellung:** | **Ring** oder **Balken** | Fortschritt |
+| **3D:** | **3D-Darstellung** ein- oder ausschalten; **Tiefe** in Prozent (50 % = Säulen so tief wie breit, Kreis und Ring ein Viertel des Radius dick) und **Neigung** in Grad (10 bis 80: wie stark man von oben sieht) | alle ausser Fortschritt |
+| **Körperform:** | **Quader**, **Zylinder**, **Kegel** oder **Pyramide**; gestapelt bilden Kegel und Pyramiden je Kategorie einen einzigen Körper mit der Spitze bei der Summe | Säulen, Balken in 3D |
+| **Herausziehen:** | rückt die Stücke um so viele Prozent des Radius nach aussen, **Alle Stücke** oder nur eines (auch flach) | Kreis, Ring |
 
 ### Farben und Schrift
 

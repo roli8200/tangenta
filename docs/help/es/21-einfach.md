@@ -320,19 +320,19 @@ De uno a dieciséis campos de foto: una foto grande, dos una junto a otra o una 
 
 ### Foto y texto {#simple-layouts-phototext}
 
-Una foto con título y texto: foto arriba y texto debajo, foto a la izquierda y texto a la derecha, foto a página completa con un cuadro de título, foto con pie de foto, dos fotos con título, tres fotos con un texto cada una, una foto redonda con texto, una página de revista con dos columnas de texto, una retícula suiza con columna lateral, un retrato con foto redonda, un Polaroid con texto, una foto de galería con mucho espacio en blanco, una franja de fotos, un cuadro de título desplazado sobre la foto y texto entre dos fotos.
+Una foto con título y texto: foto arriba y texto debajo, foto a la izquierda y texto a la derecha, foto a página completa con un cuadro de título, foto con pie de foto, dos fotos con título, tres fotos con un texto cada una, una foto redonda con texto, una página de revista con dos columnas de texto, una retícula suiza con columna lateral, un retrato con foto redonda, un Polaroid con texto, una foto de galería con mucho espacio en blanco, una franja de fotos, un cuadro de título desplazado sobre la foto y texto entre dos fotos. Además, una foto ancha con dos columnas de texto, dos fotos una al lado de la otra con texto debajo, una foto sangrada a la derecha, tres fotos una debajo de otra, una foto redonda con texto centrado, dos fotos con pie de foto, una foto sangrada abajo, una foto con cita, una foto con lista con viñetas y dos fotos en diagonal con textos.
 
 ### Texto {#simple-layouts-text}
 
-Páginas solo con texto: título y subtítulo, título y texto, título con dos o tres columnas, una cita, una lista y un programa con horas (tabulación entre la hora y el punto del programa). Además, páginas asimétricas con columna lateral, letra grande, preguntas y respuestas, tres pasos numerados, dos artículos uno encima de otro, dos listas comparadas y un título abajo con mucho espacio en blanco.
+Páginas solo con texto: título y subtítulo, título y texto, título con dos o tres columnas, una cita, una lista y un programa con horas (tabulación entre la hora y el punto del programa). Además, páginas asimétricas con columna lateral, letra grande, preguntas y respuestas, tres pasos numerados, dos artículos uno encima de otro, dos listas comparadas y un título abajo con mucho espacio en blanco. Son novedad un título con cuatro columnas, un cartel con fecha y lugar, un inicio de capítulo con inicial grande, una hoja informativa con recuadro, preguntas a la izquierda y respuestas a la derecha, un poema en columna estrecha, un índice, tres apartados con subtítulos, un plan semanal y una hoja de contacto con cuatro campos.
 
 ### Con bloque de color {#simple-layouts-color}
 
-Diseños con una superficie en el color principal del documento (con un paquete CI, su color corporativo): banda de color arriba, foto con banda de color abajo, mitad foto y mitad color, superficie de color a la izquierda, una tarjeta de invitación sobre fondo ligeramente teñido, una foto sobre una superficie de color, una cita entre dos fotos, una foto sobre una superficie de color desplazada, una franja de color estrecha, un cuadro de título en el centro de la foto, un marco de color, una esquina de color, un tablero de fotos y superficies de color, tres tarjetas de color, una etiqueta de color y una banda de color sobre la foto. Los textos sobre la superficie de color son claros. El color se cambia como en cualquier objeto en la [barra contextual](#simple-context).
+Diseños con una superficie en el color principal del documento (con un paquete CI, su color corporativo): banda de color arriba, foto con banda de color abajo, mitad foto y mitad color, superficie de color a la izquierda, una tarjeta de invitación sobre fondo ligeramente teñido, una foto sobre una superficie de color, una cita entre dos fotos, una foto sobre una superficie de color desplazada, una franja de color estrecha, un cuadro de título en el centro de la foto, un marco de color, una esquina de color, un tablero de fotos y superficies de color, tres tarjetas de color, una etiqueta de color y una banda de color sobre la foto. Además, una escalera de superficies de color sobre la foto, una cuadrícula de fotos y color, una columna de color entre dos fotos, un marco de barras de color, tres bandas de color arriba, una superficie oscura con foto, dos fotos sobre una superficie de color, dos superficies de color junto a la foto, una foto pequeña sobre una superficie de color grande, un recuadro de título arriba a la izquierda sobre la foto, una foto entre dos superficies de color, tres fotos sobre una franja de color, una cita sobre color, cuatro franjas de color en el borde y una superficie oscura con dos columnas de texto. Los textos sobre la superficie de color son claros. El color se cambia como en cualquier objeto en la [barra contextual](#simple-context).
 
 ### Diseños por ocasión {#simple-layouts-occasions}
 
-Otras categorías preparan una página para un fin concreto: **Folleto**, **Cartel**, **Invitación**, **Tarjeta de felicitación**, **Tarjeta de visita**, **Carta**, **Factura y presupuesto**, **Menú**, **Redes sociales** y **Presentación**. Son disposiciones de marcadores de posición, no plantillas terminadas: casillas de foto, textos de muestra, líneas y superficies de color dentro de la caja tipográfica, con distancia al borde. Cada categoría ofrece de 13 a 21 disposiciones distintas, por ejemplo retícula suiza, título de revista, páginas divididas, marcos de color, Polaroids y fotos redondas, listas de precios, programas con horarios, vale, factura por tiempo dedicado, recordatorio de pago, albarán, menú de gala, diapositivas de equipo y de calendario.
+Otras categorías preparan una página para un fin concreto: **Folleto**, **Cartel**, **Invitación**, **Tarjeta de felicitación**, **Tarjeta de visita**, **Carta**, **Factura y presupuesto**, **Menú**, **Redes sociales** y **Presentación**. Son disposiciones de marcadores de posición, no plantillas terminadas: casillas de foto, textos de muestra, líneas y superficies de color dentro de la caja tipográfica, con distancia al borde. Cada categoría ofrece de 18 a 31 disposiciones distintas, por ejemplo retícula suiza, título de revista, páginas divididas, marcos de color, Polaroids y fotos redondas, listas de precios, programas con horarios, vale, factura por tiempo dedicado, recordatorio de pago, albarán, menú de gala, diapositivas de equipo y de calendario, tarjetas plegadas, tarjetas con bolsillo para fotos, tarjetas de visita con foto o esquina de color, cartas con campo de logotipo o columna lateral, diapositivas de cifras clave, hitos y paquetes.
 
 - Cada diseño está pensado para determinados formatos, por ejemplo «Tarjeta de visita 85 × 55 mm» o «Diapositiva 16:9 o 4:3»; la información sobre herramientas de la miniatura los indica. Los diseños para la orientación de su página (vertical, horizontal, cuadrada) aparecen primero en cada categoría. En otros formatos se adaptan igualmente.
 - **Carta** y **Factura y presupuesto** colocan la dirección según la norma suiza (SN 010130) a la derecha, en la ventana del sobre C5/C6: a 118 mm del borde izquierdo y a 50 mm del borde superior. **Factura con factura QR** añade abajo la parte de pago con el recibo (210 × 105 mm), con beneficiario, moneda e idioma de **Herramientas › Opciones › Global › Factura QR**; los demás campos terminan por encima. En una página más pequeña que A4 vertical falta la parte de pago.
@@ -439,27 +439,29 @@ Un icono llega a la página como curvas vectoriales, en el color de texto del do
 
 ### Insignias y pegatinas {#simple-elemente-stickers}
 
-Unos 40 elementos llamativos listos para carteles y folletos: sellos («Nuevo», «Top», «Calidad», «Eco»), explosiones («Rebajas», «Oferta», «¡Guau!»), etiquetas y etiquetas de precio, cintas («Más vendido», «Inauguración»), cintas de esquina, sellos de tampón («Limitado») y bocadillos con texto.
+Unos 90 elementos llamativos ya preparados para carteles y folletos, ordenados en grupos: **Sellos y calidad** («Nuevo», «Garantía», «Comprobado», «Premium», «Bio»), **Cintas y esquinas** (cinta con muesca, cinta curvada, banderín, marcapáginas), **Etiquetas y colgantes** (etiqueta de precio, etiqueta de regalo, identificador con nombre, entrada), **Avisos y señales**, **Sellos de tinta** («Pagado», «Hecho», «Original», «Muestra», «Borrador»), **Precios y promociones** («Rebajas», «−30 %», «2 por 1», «Black Week», «Envío gratis»), **Bocadillos y redes sociales** («¡Hola!», «Me gusta», «En directo», «Suscribirse»), **Ocasiones y temporadas** (aniversario de 10, 25 y 50 años, Año Nuevo, Pascua, otoño, invierno, Navidad, «Recién inaugurado») y **Valoración y distinciones** (5 estrellas, medallas del 1.º al 3.er puesto, copa, «Ganador», «Ganador de la prueba»).
 
 Una pegatina es un grupo de formas y texto. El texto se cambia con un doble clic, y el color, en la barra contextual. Los textos aparecen en el idioma de la interfaz.
 
 ### Marcos y cuadrículas {#simple-elemente-frames}
 
-Los **marcos de foto** son marcos vacíos para una foto, más de 120 en nueve grupos:
+Los **marcos de foto** son marcos vacíos para una foto, unos 340 en once grupos:
 
 | Grupo | Marcos |
 |---|---|
-| **Formas básicas** | círculo, cuadrado, redondeado, óvalo, arco, hexágono, estrella, corazón, triángulo, rombo, cápsula, gota, nube, bocadillo, sello, escudo, entrada … |
-| **Película y foto** | Polaroid, foto instantánea horizontal y apilada, tira de película, negativo, diapositiva, tira de fotomatón, copia con borde blanco, esquinas de foto, sello de correos |
-| **Dispositivos** | móvil (también en horizontal y con botón), tableta, portátil, pantalla, pantalla con marco inferior, reloj, ventana del navegador, televisor: la pantalla es el marco |
-| **Papel** | papel rasgado, tira de papel, foto con cinta adhesiva, esquina ondulada, esquina doblada, nota con chincheta, pila de papeles, borde de papel de barba |
+| **Formas básicas** | círculo, cuadrado, redondeado, óvalo, arco, hexágono, estrella, corazón, triángulo, rombo, cápsula, gota, nube, bocadillo, sello, escudo, entrada; además squircle, formas suaves, arco y doble arco con borde, banderín, oblicuo, onda arriba, guijarro y judía … |
+| **Película y foto** | Polaroid, foto instantánea horizontal y apilada, tira de película, negativo, diapositiva, tira de fotomatón, copia con borde blanco, esquinas de foto, sello de correos, hoja de contactos, paspartú, marco de madera, tarjeta de identificación, foto en una pinza |
+| **Dispositivos** | móvil (también en horizontal y con botón), tableta, portátil, pantalla, pantalla con marco inferior, reloj, ventana del navegador, televisor: la pantalla es el marco, consola portátil, cámara digital, tableta con teclado, pantalla sobre trípode |
+| **Papel** | papel rasgado, tira de papel, foto con cinta adhesiva, esquina ondulada, esquina doblada, nota con chincheta, pila de papeles, borde de papel de barba, papel con borde ondulado y en zigzag, foto con chincheta, foto en un sobre |
 | **Flores**, **Manchas de pintura** | flores, trébol, cuadrifolio; formas orgánicas con una mancha de color detrás en el color principal o secundario |
-| **Retro** | marcos decorativos ovalados y con arcos, art déco, marco doble, cartela, arco de ventana, corona de puntos, etiqueta vintage, rayos, borde ondulado |
+| **Retro** | marcos decorativos ovalados y con arcos, art déco, marco doble, cartela, arco de ventana, corona de puntos, etiqueta vintage, rayos, borde ondulado, arcoíris, rayas, tablero de ajedrez, televisor, cámara y casete |
+| **Fiestas y ocasiones** | bola de Navidad, estrella de puntas, corazón con borde, doble corazón, huevo de Pascua, etiqueta de regalo, corona, globo, guirnalda de banderines, árbol de Navidad, lazo |
+| **Collages** | varios marcos de foto en una forma: divididos en diagonal, círculos, panal, hilera de arcos, mezcla de formas, triángulos, revista y escalera |
 | **Letras**, **Números** | de la A a la Z y del 0 al 9 en una fuente gruesa: la foto rellena el carácter |
 
 Los ornamentos, las manchas de color y los colores de los dispositivos forman parte del marco: selecciónelo y cambie el color en la barra contextual. Un marco vacío muestra «Arrastre una foto aquí».
 
-Las **cuadrículas y collages** dividen la página en 2 a 25 casillas, unas 160 disposiciones ordenadas por número de casillas: cuadrículas regulares, una casilla grande con otras pequeñas al lado, mosaicos y molinetes, por ejemplo «Cuadrícula: 2 × 2» o «Cuadrícula: 5 casillas, variante 3». La cuadrícula llena la página dentro de los márgenes, con una pequeña separación entre las casillas. Cada casilla es un marco de foto. Las páginas completas con texto e imagen están en [Plantillas](#simple-vorlagen).
+Las **cuadrículas y collages** dividen la página en 2 a 25 casillas, unas 165 disposiciones ordenadas por número de casillas: cuadrículas regulares, una casilla grande con otras pequeñas al lado, mosaicos y molinetes, por ejemplo «Cuadrícula: 2 × 2» o «Cuadrícula: 5 casillas, variante 3». La cuadrícula llena la página dentro de los márgenes, con una pequeña separación entre las casillas. Cada casilla es un marco de foto. Las páginas completas con texto e imagen están en [Plantillas](#simple-vorlagen).
 
 Así se coloca una foto en el marco:
 
@@ -470,20 +472,22 @@ La foto llena el marco y queda centrada. Un doble clic en el marco selecciona la
 
 ### Tablas {#simple-elemente-tables}
 
-Unas 30 tablas ya diseñadas, ordenadas por finalidad. Cada una tiene un encabezado de color; muchas, además, bandas, etiquetas de color o una fila de totales. Sustituya simplemente los textos de ejemplo por los suyos.
+Casi 60 tablas ya diseñadas, ordenadas por finalidad. Cada una tiene un encabezado de color, muchas además franjas, etiquetas de color, celdas combinadas en varias filas o columnas, un encabezado en dos niveles o una fila de totales resaltada. Sustituya sin más los textos de ejemplo por los suyos.
 
 | Grupo | Tablas |
 |---|---|
 | **Para empezar** | tablas vacías en seis estilos: Encabezado y líneas, Bandas, Sencilla, Título y encabezado, Redondeada, Con borde |
 | **Seguimiento** | Inventario (con imágenes), Lista de contactos, Clientes potenciales, Pedidos, Lista de socios |
-| **Cálculo** | Presupuesto, Tabla de costes, Partidas de la factura (con IVA), Plan de ahorro, Liquidación de gastos |
+| **Cálculo** | Presupuesto, Tabla de costes, Partidas de la factura (con IVA), Plan de ahorro, Liquidación de gastos, Presupuesto con descuento, Informe trimestral, Presupuesto anual, Caja de la asociación, Inventario con valor, Cifras clave con año anterior, Libro de viaje, Cuotas de socios, Registro de tiempo, Hoja de horas, Nómina, Comparación objetivo-real |
 | **Tareas** | Seguimiento de tareas, Lista de comprobación, Plan de proyecto, Planificar un evento |
-| **Planificación** | Plan semanal, Plan del día, Horario, Menú semanal, Cuadrante de turnos |
-| **Educación** | Lista de asistencia, Lista de notas, Deberes |
-| **Precios** | Lista de precios, Comparar planes, Carta de bebidas, Paquetes |
+| **Planificación** | Plan semanal, Plan del día, Horario, Menú semanal, Cuadrante de turnos, Calendario mensual, Plan de turnos con bloques, Calendario con barras, Programa del congreso, Horario con clases dobles |
+| **Educación** | Lista de asistencia, Lista de notas, Deberes, Boletín con promedio |
+| **Precios** | Lista de precios, Comparar planes, Carta de bebidas, Paquetes, Lista de precios con grupos, Comparación con marcas de verificación |
+| **Con estilo** | Clasificación, Valores nutricionales, Costes del proyecto por fase, Tarjetas de cifras clave, Ocupación (escala de colores), Noche de juegos |
 
 - **Cambiar el texto:** doble clic en una celda y escriba, como en cualquier [tabla](03-werkzeuge.md#tool-table).
-- **Las sumas se calculan solas:** en Presupuesto, Tabla de costes, Factura, Plan de ahorro, Gastos y Notas hay fórmulas como `=SUMME(B3:B7)` o `=MITTELWERT(B3:D3)` (nombres de función en alemán; también valen los ingleses, `SUM` y `AVERAGE`). Si cambia un número, la suma se actualiza al instante. Los importes aparecen como moneda, por ejemplo «CHF 2’000.00». Los números y la moneda siguen la configuración regional de Windows, no el idioma de la interfaz: con la región Alemania, el mismo importe aparece como «2.000,00 €». La moneda es el euro o el dólar estadounidense donde la región los usa, y si no, el franco suizo.
+- **Celdas combinadas:** Informe trimestral, Hoja de horas y Comparación objetivo-real tienen un encabezado en dos niveles; Presupuesto anual, Boletín y Costes del proyecto agrupan filas; Horario, Plan de turnos y Calendario muestran clases dobles, turnos y barras como una sola celda. Otras celdas las combina como en cualquier [tabla](03-werkzeuge.md#tool-table) con **Combinar celdas** en el menú **Tabla**.
+- **Los totales se calculan solos:** Presupuesto, Tabla de costes, Líneas de factura, Presupuesto con descuento (descuento, IVA 8,1 % y total), Informe trimestral, Inventario, Cifras clave, Registro de tiempo, Nómina, Clasificación, Plan de ahorro, Hoja de gastos y Lista de notas contienen fórmulas como `=SUMME(B3:B7)` o `=MITTELWERT(B3:D3)` (los nombres alemanes de SUMA y PROMEDIO). Si cambia un número, el total es correcto al instante. Los importes aparecen como moneda, por ejemplo «CHF 2’000.00». Los números y la moneda siguen la configuración regional de Windows, no el idioma de la interfaz: con la región Alemania, el mismo importe se lee «2.000,00 €». La moneda es el euro o el dólar estadounidense donde la región los usa; en los demás casos, el franco suizo.
 - **Etiquetas:** los estados como «Hecho», «En curso» o «Pendiente» y las categorías aparecen sobre una marca de color. El texto se escribe como siempre; el color de la marca es el color de relleno de la celda.
 - **Celdas de imagen:** en Inventario, la columna **Imagen** muestra campos de imagen vacíos. Arrastre una foto encima, o seleccione la tabla y haga clic en una foto de la pestaña **Fotos**: la foto llena el siguiente campo vacío.
 
@@ -499,7 +503,7 @@ Otro estilo solo cambia el aspecto; el título, el encabezado y la fila de total
 
 ### Gráficos {#simple-elemente-charts}
 
-Una galería con plantillas en cinco grupos. Cada plantilla es un gráfico real con datos de ejemplo adecuados:
+Una galería de plantillas en seis grupos. Cada plantilla es un gráfico real con datos de ejemplo adecuados:
 
 | Grupo | Plantillas |
 |---|---|
@@ -508,11 +512,13 @@ Una galería con plantillas en cinco grupos. Cada plantilla es un gráfico real 
 | **Circular y anillo** | Circular, Anillo, Medio anillo, Semicírculo |
 | **Áreas** | Áreas, Áreas apiladas, Área suavizada |
 | **Progreso** | Progreso, Barra de progreso, Indicador |
+| **3D** | 31 plantillas: Columnas 3D (simples, agrupadas, apiladas, 100 %), Cilindros (simples, agrupados, apilados), Conos y pirámides (simples, apilados), Barras 3D (simples, agrupadas, apiladas, 100 %), Barras como cilindros, conos o pirámides, Circular 3D (también con sectores separados y resaltado), Anillo 3D (también con sectores separados), Semianillo 3D, Semicírculo 3D, Áreas 3D (una detrás de otra, apiladas, 100 %, suavizadas), Líneas 3D (también suavizadas) |
 
 - Un clic inserta el gráfico en el centro de la página visible; si lo arrastra, se coloca donde lo suelte.
 - **Añadir datos** (arriba en **Ver todo ›**) abre [Datos del gráfico](04-objekte.md#dlg-chart): elija el tipo y escriba sus propios números o péguelos desde Excel y Calc.
 - Los números de un gráfico insertado se cambian con **Editar datos …** en la barra contextual o con un doble clic en el gráfico.
 - **100 %** muestra las proporciones de cada categoría: cada columna llega hasta el 100 %. **Medio anillo**, **Semicírculo** e **Indicador** dibujan solo la mitad del círculo, de izquierda a derecha pasando por arriba.
+- **3D** muestra columnas y barras como cuerpos delante de un suelo y una pared trasera, el gráfico circular y el anillo inclinados con una pared lateral, áreas y líneas como cintas una detrás de otra. Las etiquetas permanecen planas y bien legibles. Cualquier gráfico (salvo el progreso) también puede mostrarse en 3D después con **3D** en la barra contextual: allí elige además la forma del cuerpo (prisma, cilindro, cono, pirámide), la inclinación y, en circular y anillo, **Separar piezas**.
 
 Todo lo demás se explica en [Gráficos](04-objekte.md#charts) y [Datos del gráfico](04-objekte.md#dlg-chart).
 
@@ -616,7 +622,7 @@ En **Combinaciones de fuentes** hay unas 100 composiciones de texto ya preparada
 |---|---|
 | **Títulos y subtítulos** | Titular con subtítulo, Título con barra, etiqueta o resaltado, Capítulo, número grande |
 | **Rebajas y descuentos** | Rebajas por triplicado, Porcentaje grande, Botón rebajas, Cinta de rebajas, Black Week, Liquidación, Etiqueta de descuento |
-| **Precios y ofertas** | Precio, Etiqueta de precio, Precio en círculo, 2 por 1, Nueva colección, Envío gratis, Vale |
+| **Precios y promociones** | Precio, Etiqueta de precio, Precio en círculo, 2 por 1, Nueva colección, Envío gratis, Vale |
 | **Ocasiones y eventos** | Fiesta de verano, Festival, Inauguración, Concierto, Mercado semanal, Fiesta en la piscina, Noche de juegos, Lectura |
 | **Invitaciones y Save the Date** | Invitación, Estás invitado, Save the Date con marco o con fecha, cena, cumpleaños, Boda |
 | **Citas y avisos** | Cita, Cita enmarcada, Frase, ¿Sabía que…?, Dato en cifras, Aviso importante, Nota a mano |
@@ -800,7 +806,7 @@ La barra contextual de arriba solo muestra lo imprescindible para lo que ha sele
 | ilustración de varios colores | **Cambiar colores** en lugar de **Relleno**; véase [Cambiar colores](#simple-graphics-colors); además **Contorno**, **Transparencia** y **Reflejar** |
 | línea | **Color**, **Grosor**, **Tipo de trazo**, **Extremos de línea** (también **Inicio** y **Final** por separado; véase [Líneas](#simple-elemente-lines)), **Transparencia**, **Reflejar** |
 | imagen | las herramientas de imagen; véase [Editar imágenes](#simple-image); además **Borde**, **Transparencia** y **Reflejar** |
-| gráfico | **Tipo**, **Editar datos …**, **Colores**, **Leyenda**, Mostrar valores, Apilado, **Transparencia** |
+| gráfico | **Tipo**, **Editar datos …**, **Colores**, **Leyenda**, Mostrar valores, Apilado, **3D**, **Transparencia** |
 | tabla | **Estilo**, **Color**, **Líneas**, **Transparencia**; véase [Tablas](#simple-elemente-tables) |
 
 Con cualquier selección se añaden: **Posición** (hacia delante y hacia atrás, alinear con la página; véase [Posición](#simple-position)), **Copiar formato** (véase [Copiar formato](#simple-format-painter)), **Duplicar** (`Ctrl+D`), **Eliminar** (`Del`), **Bloquear** o **Desbloquear** y **Más …**.

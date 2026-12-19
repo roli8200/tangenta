@@ -320,19 +320,19 @@ De um a dezesseis campos de foto: uma foto grande, duas lado a lado ou uma acima
 
 ### Foto e texto {#simple-layouts-phototext}
 
-Uma foto com título e texto: foto no alto e texto abaixo, foto à esquerda e texto à direita, foto em página inteira com uma caixa de título, foto com legenda, duas fotos com título, três fotos com um texto cada uma, uma foto redonda com texto, uma página de revista com duas colunas de texto, uma grade suíça com coluna lateral, um retrato com foto redonda, um Polaroid com texto, uma foto de galeria com muito espaço em branco, uma faixa de fotos, uma caixa de título deslocada sobre a foto e texto entre duas fotos.
+Uma foto com título e texto: foto no alto e texto abaixo, foto à esquerda e texto à direita, foto em página inteira com uma caixa de título, foto com legenda, duas fotos com título, três fotos com um texto cada uma, uma foto redonda com texto, uma página de revista com duas colunas de texto, uma grade suíça com coluna lateral, um retrato com foto redonda, um Polaroid com texto, uma foto de galeria com muito espaço em branco, uma faixa de fotos, uma caixa de título deslocada sobre a foto e texto entre duas fotos. Além disso, uma foto larga com duas colunas de texto, duas fotos lado a lado com texto embaixo, uma foto sangrada à direita, três fotos uma sob a outra, uma foto redonda com texto centralizado, duas fotos com legenda, uma foto sangrada embaixo, uma foto com citação, uma foto com lista de marcadores e duas fotos na diagonal com textos.
 
 ### Texto {#simple-layouts-text}
 
-Páginas só com texto: título e subtítulo, título e texto, título com duas ou três colunas, uma citação, uma lista e uma programação com horários (tabulação entre o horário e o item da programação). Além disso, páginas assimétricas com coluna lateral, letras grandes, perguntas e respostas, três passos numerados, dois artigos um acima do outro, duas listas comparadas e um título embaixo com muito espaço em branco.
+Páginas só com texto: título e subtítulo, título e texto, título com duas ou três colunas, uma citação, uma lista e uma programação com horários (tabulação entre o horário e o item da programação). Além disso, páginas assimétricas com coluna lateral, letras grandes, perguntas e respostas, três passos numerados, dois artigos um acima do outro, duas listas comparadas e um título embaixo com muito espaço em branco. São novidade um título com quatro colunas, um cartaz com data e local, um início de capítulo com inicial grande, uma folha de avisos com caixa, perguntas à esquerda e respostas à direita, um poema em coluna estreita, um sumário, três seções com subtítulos, um plano semanal e uma ficha de contato com quatro campos.
 
 ### Com bloco de cor {#simple-layouts-color}
 
-Layouts com uma área na cor principal do documento (com um pacote de CI, a cor da marca): faixa de cor no alto, foto com faixa de cor embaixo, metade foto e metade cor, área de cor à esquerda, um cartão de convite sobre fundo levemente tingido, uma foto sobre uma área de cor, uma citação entre duas fotos, uma foto sobre uma área de cor deslocada, uma faixa de cor estreita, uma caixa de título no meio da foto, uma moldura colorida, um canto colorido, um tabuleiro de fotos e áreas de cor, três cartões coloridos, uma etiqueta colorida e uma faixa de cor atravessando a foto. Os textos sobre a área de cor são claros. Você muda a cor como em qualquer objeto na [barra contextual](#simple-context).
+Layouts com uma área na cor principal do documento (com um pacote de CI, a cor da marca): faixa de cor no alto, foto com faixa de cor embaixo, metade foto e metade cor, área de cor à esquerda, um cartão de convite sobre fundo levemente tingido, uma foto sobre uma área de cor, uma citação entre duas fotos, uma foto sobre uma área de cor deslocada, uma faixa de cor estreita, uma caixa de título no meio da foto, uma moldura colorida, um canto colorido, um tabuleiro de fotos e áreas de cor, três cartões coloridos, uma etiqueta colorida e uma faixa de cor atravessando a foto. Além disso, uma escada de áreas de cor sobre a foto, uma grade de fotos e cor, uma coluna de cor entre duas fotos, uma moldura de barras de cor, três faixas de cor no alto, uma área escura com foto, duas fotos sobre uma área de cor, duas áreas de cor ao lado da foto, uma foto pequena sobre uma grande área de cor, uma caixa de título no alto à esquerda sobre a foto, uma foto entre duas áreas de cor, três fotos sobre uma tira de cor, uma citação sobre cor, quatro tiras de cor na borda e uma área escura com duas colunas de texto. Os textos sobre a área de cor são claros. Você muda a cor como em qualquer objeto na [barra contextual](#simple-context).
 
 ### Layouts por ocasião {#simple-layouts-occasions}
 
-Outras categorias preparam uma página para uma finalidade específica: **Folheto**, **Cartaz**, **Convite**, **Cartão de felicitações**, **Cartão de visita**, **Carta**, **Fatura e orçamento**, **Cardápio**, **Redes sociais** e **Apresentação**. São arranjos de espaços reservados, não modelos prontos: campos de foto, textos de exemplo, linhas e áreas de cor dentro da mancha gráfica, com distância da borda. Cada categoria oferece de 13 a 21 disposições diferentes, por exemplo grade suíça, título de revista, páginas divididas, molduras coloridas, Polaroids e fotos redondas, listas de preços, programações com horários, vale, fatura por horas trabalhadas, lembrete de pagamento, nota de entrega, menu festivo, slides de equipe e de cronograma.
+Outras categorias preparam uma página para uma finalidade específica: **Folheto**, **Cartaz**, **Convite**, **Cartão de felicitações**, **Cartão de visita**, **Carta**, **Fatura e orçamento**, **Cardápio**, **Redes sociais** e **Apresentação**. São arranjos de espaços reservados, não modelos prontos: campos de foto, textos de exemplo, linhas e áreas de cor dentro da mancha gráfica, com distância da borda. Cada categoria oferece de 18 a 31 disposições diferentes, por exemplo grade suíça, título de revista, páginas divididas, molduras coloridas, Polaroids e fotos redondas, listas de preços, programações com horários, vale, fatura por horas trabalhadas, lembrete de pagamento, nota de entrega, menu festivo, slides de equipe e de cronograma, cartões dobrados, cartões com bolso para foto, cartões de visita com foto ou canto colorido, cartas com campo de logotipo ou coluna lateral, slides de indicadores, marcos e pacotes.
 
 - Cada layout é pensado para determinados formatos, como "Cartão de visita 85 × 55 mm" ou "Slide 16:9 ou 4:3"; a dica de ferramenta da miniatura os indica. Os layouts para a orientação da sua página (retrato, paisagem, quadrado) aparecem primeiro em cada categoria. Em outros formatos eles se adaptam mesmo assim.
 - **Carta** e **Fatura e orçamento** posicionam o endereço conforme a norma suíça (SN 010130) à direita, na janela do envelope C5/C6: a 118 mm da borda esquerda e a 50 mm da borda superior. **Fatura com fatura QR** traz embaixo a parte de pagamento com o recibo (210 × 105 mm), com beneficiário, moeda e idioma de **Ferramentas › Opções › Global › Fatura QR**; os demais campos terminam acima dela. Em uma página menor que A4 retrato, a parte de pagamento não aparece.
@@ -439,27 +439,29 @@ Um ícone vai para a página como curvas vetoriais, na cor do texto do documento
 
 ### Selos e adesivos {#simple-elemente-stickers}
 
-Cerca de 40 chamarizes prontos para cartazes e folhetos: selos ("Novo", "Top", "Qualidade", "Orgânico"), explosões ("Sale", "Oferta", "Uau!"), etiquetas e etiquetas de preço, faixas ("Mais vendido", "Inauguração"), faixas de canto, carimbos ("Limitado") e balões de fala com texto.
+Cerca de 90 destaques prontos para cartazes e folhetos, ordenados em grupos: **Selos e qualidade** ("Novo", "Garantia", "Testado", "Premium", "Orgânico"), **Faixas e cantos** (fita com corte em V, fita arqueada, flâmula, marcador de página), **Etiquetas e pendentes** (etiqueta de preço, etiqueta de presente, crachá com nome, ingresso), **Avisos e placas**, **Carimbos** ("Pago", "Concluído", "Original", "Amostra", "Rascunho"), **Preços e promoções** ("Liquidação", "−30%", "2 por 1", "Black Week", "Frete grátis"), **Balões de fala e redes sociais** ("Olá!", "Curtir", "Ao vivo", "Inscrever-se"), **Ocasiões e estações** (aniversário de 10, 25 e 50 anos, Ano Novo, Páscoa, outono, inverno, Natal, "Recém-inaugurado") e **Avaliação e distinções** (5 estrelas, medalhas para o 1º ao 3º lugar, troféu, "Vencedor", "Vencedor do teste").
 
 Um adesivo é um grupo de formas e texto. O texto é alterado com um clique duplo; a cor, na barra contextual. Os textos aparecem no idioma da interface.
 
 ### Molduras e grades {#simple-elemente-frames}
 
-As **molduras de foto** são molduras vazias para uma foto, mais de 120 em nove grupos:
+As **molduras de foto** são molduras vazias para uma foto, cerca de 340 em onze grupos:
 
 | Grupo | Molduras |
 |---|---|
-| **Formas básicas** | círculo, quadrado, arredondada, oval, arco, hexágono, estrela, coração, triângulo, losango, cápsula, gota, nuvem, balão de fala, selo, brasão, ingresso … |
-| **Filme e foto** | Polaroid, foto instantânea horizontal e empilhada, tira de filme, negativo, slide, tira de cabine de fotos, foto impressa com borda branca, cantoneiras, selo postal |
-| **Dispositivos** | celular (também na horizontal e com botão), tablet, laptop, tela, monitor tudo em um, relógio, janela do navegador, TV: a tela é a moldura |
-| **Papel** | papel rasgado, tira de papel, foto com fita adesiva, canto ondulado, orelha, bilhete com alfinete, pilha de papel, borda de papel artesanal |
+| **Formas básicas** | círculo, quadrado, arredondada, oval, arco, hexágono, estrela, coração, triângulo, losango, cápsula, gota, nuvem, balão de fala, selo, brasão, ingresso; além disso squircle, formas suaves, arco e arco duplo com borda, flâmula, inclinado, onda no alto, seixo e feijão … |
+| **Filme e foto** | Polaroid, foto instantânea horizontal e empilhada, tira de filme, negativo, slide, tira de cabine de fotos, foto impressa com borda branca, cantoneiras, selo postal, folha de contato, passe-partout, moldura de madeira, cartão de identificação, foto numa presilha |
+| **Dispositivos** | celular (também na horizontal e com botão), tablet, laptop, tela, monitor tudo em um, relógio, janela do navegador, TV: a tela é a moldura, console portátil, câmera digital, tablet com teclado, tela sobre tripé |
+| **Papel** | papel rasgado, tira de papel, foto com fita adesiva, canto ondulado, orelha, bilhete com alfinete, pilha de papel, borda de papel artesanal, papel com borda ondulada e em zigue-zague, foto com percevejo, foto num envelope |
 | **Flores**, **Manchas de tinta** | flores, trevo de quatro folhas, quadrifólio; formas orgânicas com uma mancha de tinta atrás, na cor principal ou na secundária |
-| **Retrô** | molduras ornamentadas ovais e recortadas, art déco, moldura dupla, cártula, janela em arco, coroa de pontos, etiqueta vintage, raios, borda ondulada |
+| **Retrô** | molduras ornamentadas ovais e recortadas, art déco, moldura dupla, cártula, janela em arco, coroa de pontos, etiqueta vintage, raios, borda ondulada, arco-íris, listras, tabuleiro de xadrez, televisor, câmera e fita cassete |
+| **Festas e ocasiões** | bola de Natal, estrela pontiaguda, coração com borda, coração duplo, ovo de Páscoa, etiqueta de presente, coroa, balão, varal de bandeirinhas, árvore de Natal, laço |
+| **Colagens** | várias molduras de foto numa forma: divididas na diagonal, círculos, favo de mel, fileira de arcos, mistura de formas, triângulos, revista e escada |
 | **Letras**, **Números** | A a Z e 0 a 9 em uma fonte grossa: a foto preenche o caractere |
 
 Ornamentos, manchas de tinta e as cores dos dispositivos fazem parte da moldura: selecione-a e altere a cor na barra contextual. Uma moldura vazia mostra "Arraste uma foto para cá".
 
-As **grades e colagens** dividem a página em 2 a 25 campos, em cerca de 160 disposições ordenadas pelo número de campos: grades uniformes, um campo grande com pequenos ao lado, mosaicos e cata-ventos, por exemplo "Grade: 2 × 2" ou "Grade: 5 células, variante 3". A grade preenche a página dentro das margens, com um pequeno espaço entre os campos. Cada campo é uma moldura de foto. Páginas inteiras com texto e imagem estão em [Modelos](#simple-vorlagen).
+As **grades e colagens** dividem a página em 2 a 25 campos, em cerca de 165 disposições ordenadas pelo número de campos: grades uniformes, um campo grande com pequenos ao lado, mosaicos e cata-ventos, por exemplo "Grade: 2 × 2" ou "Grade: 5 células, variante 3". A grade preenche a página dentro das margens, com um pequeno espaço entre os campos. Cada campo é uma moldura de foto. Páginas inteiras com texto e imagem estão em [Modelos](#simple-vorlagen).
 
 Assim uma foto vai para a moldura:
 
@@ -470,20 +472,22 @@ A foto preenche a moldura e fica centralizada. Um clique duplo na moldura seleci
 
 ### Tabelas {#simple-elemente-tables}
 
-Cerca de 30 tabelas já formatadas, organizadas por finalidade. Cada uma tem um cabeçalho colorido; muitas têm, além disso, faixas, etiquetas coloridas ou uma linha de total. Basta substituir os textos de exemplo pelos seus.
+Quase 60 tabelas já formatadas, ordenadas por finalidade. Cada uma tem um cabeçalho colorido, muitas têm ainda faixas, etiquetas coloridas, células mescladas em várias linhas ou colunas, um cabeçalho em dois níveis ou uma linha de total destacada. Basta substituir os textos de exemplo pelos seus.
 
 | Grupo | Tabelas |
 |---|---|
 | **Para começar** | tabelas vazias em seis estilos: Cabeçalho e linhas, Faixas, Simples, Título e cabeçalho, Arredondado, Com borda |
 | **Acompanhamento** | Inventário (com imagens), Lista de contatos, Leads, Pedidos, Lista de membros |
-| **Cálculo** | Orçamento, Tabela de custos, Itens da fatura (com IVA), Plano de poupança, Relatório de despesas |
+| **Cálculo** | Orçamento, Tabela de custos, Itens da fatura (com IVA), Plano de poupança, Relatório de despesas, Orçamento com desconto, Relatório trimestral, Orçamento anual, Caixa da associação, Inventário com valor, Indicadores com ano anterior, Diário de bordo, Mensalidades, Registro de tempo, Folha de horas, Holerite, Comparação meta-realizado |
 | **Tarefas** | Controle de tarefas, Lista de verificação, Plano do projeto, Planejar um evento |
-| **Planejamento** | Plano semanal, Agenda do dia, Horário, Cardápio semanal, Escala de turnos |
-| **Educação** | Lista de presença, Lista de notas, Lição de casa |
-| **Preços** | Lista de preços, Comparar planos, Cardápio de bebidas, Pacotes |
+| **Planejamento** | Plano semanal, Agenda do dia, Horário, Cardápio semanal, Escala de turnos, Calendário mensal, Escala com blocos, Cronograma com barras, Programa do congresso, Horário com aulas duplas |
+| **Educação** | Lista de presença, Lista de notas, Lição de casa, Boletim com média |
+| **Preços** | Lista de preços, Comparar planos, Cardápio de bebidas, Pacotes, Lista de preços com grupos, Comparação com marcas de verificação |
+| **Com estilo** | Classificação, Informação nutricional, Custos do projeto por fase, Cartões de indicadores, Utilização (escala de cores), Noite de jogos |
 
 - **Alterar o texto:** clique duas vezes em uma célula e digite, como em qualquer [tabela](03-werkzeuge.md#tool-table).
-- **Os totais se calculam sozinhos:** em Orçamento, Tabela de custos, Itens da fatura, Plano de poupança, Relatório de despesas e Lista de notas há fórmulas como `=SUMME(B3:B7)` (soma) ou `=MITTELWERT(B3:D3)` (média). Se você alterar um número, o total fica certo na hora. Os valores aparecem como moeda, por exemplo "CHF 2’000.00". Os números e a moeda seguem as configurações regionais do Windows, e não o idioma da interface: com a região Alemanha, o mesmo valor aparece como "2.000,00 €". A moeda é o euro ou o dólar americano onde a região os usa; caso contrário, franco suíço.
+- **Células mescladas:** Relatório trimestral, Folha de horas e Comparação meta-realizado têm um cabeçalho em dois níveis; Orçamento anual, Boletim e Custos do projeto agrupam linhas; Horário, Escala e Cronograma mostram aulas duplas, turnos e barras como uma única célula. Outras células você mescla como em qualquer [tabela](03-werkzeuge.md#tool-table) com **Mesclar células** no menu **Tabela**.
+- **Os totais se calculam sozinhos:** Orçamento, Tabela de custos, Itens da fatura, Orçamento com desconto (desconto, IVA de 8,1% e total), Relatório trimestral, Inventário, Indicadores, Registro de tempo, Holerite, Classificação, Plano de poupança, Relatório de despesas e Lista de notas contêm fórmulas como `=SUMME(B3:B7)` ou `=MITTELWERT(B3:D3)` (os nomes alemães de SOMA e MÉDIA). Se você alterar um número, o total fica correto na hora. Os valores aparecem como moeda, por exemplo "CHF 2’000.00". Números e moeda seguem as configurações regionais do Windows, não o idioma da interface: com a região Alemanha, o mesmo valor aparece como "2.000,00 €". A moeda é o euro ou o dólar americano onde a região os usa; caso contrário, o franco suíço.
 - **Etiquetas:** status como "Concluído", "Em andamento" ou "Em aberto" e categorias ficam sobre uma etiqueta colorida. Você digita o texto normalmente; a cor da etiqueta é a cor de preenchimento da célula.
 - **Células de imagem:** no Inventário, a coluna **Imagem** mostra campos de imagem vazios. Arraste uma foto para eles ou selecione a tabela e clique em uma foto na aba **Fotos**: ela preenche o próximo campo vazio.
 
@@ -499,7 +503,7 @@ Outro estilo altera somente a aparência; título, cabeçalho e linha de total p
 
 ### Gráficos {#simple-elemente-charts}
 
-Uma galeria com modelos em cinco grupos. Cada modelo é um gráfico de verdade, com dados de exemplo adequados:
+Uma galeria de modelos em seis grupos. Cada modelo é um gráfico real com dados de exemplo adequados:
 
 | Grupo | Modelos |
 |---|---|
@@ -508,11 +512,13 @@ Uma galeria com modelos em cinco grupos. Cada modelo é um gráfico de verdade, 
 | **Pizza e rosca** | Pizza, Rosca, Meia rosca, Semicírculo |
 | **Áreas** | Áreas, Áreas empilhadas, Área suavizada |
 | **Progresso** | Progresso, Barra de progresso, Medidor |
+| **3D** | 31 modelos: Colunas 3D (simples, agrupadas, empilhadas, 100%), Cilindros (simples, agrupados, empilhados), Cones e pirâmides (simples, empilhados), Barras 3D (simples, agrupadas, empilhadas, 100%), Barras como cilindros, cones ou pirâmides, Pizza 3D (também com fatias destacadas e realçada), Rosca 3D (também com fatias destacadas), Meia rosca 3D, Semicírculo 3D, Áreas 3D (uma atrás da outra, empilhadas, 100%, suavizadas), Linhas 3D (também suavizadas) |
 
 - Um clique insere o gráfico no centro da página visível; arrastar o coloca no lugar onde você o soltar.
 - **Adicionar dados** (em cima, em **Ver tudo ›**) abre [Dados do gráfico](04-objekte.md#dlg-chart): escolha o tipo e digite os seus próprios números ou cole-os do Excel ou do Calc.
 - Os números de um gráfico inserido são alterados com **Editar dados …** na barra contextual ou com um clique duplo no gráfico.
 - **100%** mostra as participações de cada categoria: cada coluna vai até 100 %. **Meia rosca**, **Semicírculo** e **Medidor** desenham o círculo só pela metade, da esquerda, passando por cima, até a direita.
+- **3D** mostra colunas e barras como sólidos diante de um piso e de uma parede de fundo, pizza e rosca inclinadas com uma parede lateral, áreas e linhas como fitas uma atrás da outra. Os rótulos permanecem planos e bem legíveis. Qualquer gráfico (exceto progresso) também pode ser mostrado em 3D depois, com **3D** na barra contextual: ali você escolhe ainda a forma do sólido (paralelepípedo, cilindro, cone, pirâmide), a inclinação e, em pizza e rosca, **Destacar fatias**.
 
 Todo o resto está em [Gráficos](04-objekte.md#charts) e [Dados do gráfico](04-objekte.md#dlg-chart).
 
@@ -800,7 +806,7 @@ A barra contextual em cima mostra apenas o essencial para o que você selecionou
 | Ilustração multicolorida | **Alterar cores** em vez de **Preenchimento**, veja [Alterar cores](#simple-graphics-colors), além de **Contorno**, **Transparência** e **Espelhar** |
 | Linha | **Cor**, **Espessura**, **Tipo de traço**, **Pontas da linha** (também **Início** e **Fim** separadamente, veja [Linhas](#simple-elemente-lines)), **Transparência**, **Espelhar** |
 | Imagem | as ferramentas de imagem, veja [Editar imagens](#simple-image); além de **Borda**, **Transparência** e **Espelhar** |
-| Gráfico (diagrama) | **Tipo**, **Editar dados …**, **Cores**, **Legenda**, Mostrar valores, Empilhado, **Transparência** |
+| Gráfico (diagrama) | **Tipo**, **Editar dados …**, **Cores**, **Legenda**, Mostrar valores, Empilhado, **3D**, **Transparência** |
 | Tabela | **Estilo**, **Cor**, **Linhas**, **Transparência**, veja [Tabelas](#simple-elemente-tables) |
 
 Em qualquer seleção, há também: **Posição** (para a frente e para trás, alinhar à página, veja [Posição](#simple-position)), **Pincel de Formatação** (veja [Pincel de Formatação](#simple-format-painter)), **Duplicar** (`Ctrl+D`), **Excluir** (`Del`), **Bloquear** ou **Desbloquear** e **Mais …**.
@@ -839,7 +845,7 @@ Se você estiver editando um texto, os botões valem para a seleção ou para o 
 | | **Brilho** | brilho suave na cor do texto (com texto preto ou cinza, na cor principal do documento) |
 | | **Deslocado** | letras vazadas sobre um bloco de cor deslocado |
 | | **Fundo** | bloco de cor atrás do texto para destacá-lo; Intensidade = quanto ele ultrapassa o texto |
-| | **Bloco** | sombra sólida, como recortada de um bloco |
+| | **Paralelepípedo** | sombra sólida, como recortada de um bloco |
 | **Forma** | **Reto** | remove a deformação |
 | | **Arco** | texto em arco; controle para a direita = por cima, para a esquerda = por baixo |
 | | **Onda** | texto em onda |
