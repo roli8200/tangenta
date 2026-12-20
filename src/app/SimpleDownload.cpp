@@ -191,6 +191,14 @@ bool write(const Canvas& canvas, Purpose purpose, const QList<int>& pages, const
             *error = tr("Keine Seiten gewählt.");
         return false;
     }
+    // Etikettendokument: das PDF zum Drucken sind die Bögen (Füllen und Startplatz beachtet)
+    if ((purpose == Purpose::PrintPdf || purpose == Purpose::SendPdf) && output::labelModeActive()) {
+        if (!output::writeSheetsPdf(canvas, output::impose(canvas, pages), path, error))
+            return false;
+        if (written)
+            *written << path;
+        return true;
+    }
     switch (purpose) {
     case Purpose::PrintPdf: {
         // Ausschiessen › Für den Druck vorbereiten, je Seite ein Blatt mit TrimBox und BleedBox

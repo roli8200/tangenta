@@ -157,8 +157,23 @@ bool replaceColorAsking(Editor& editor, const Color& from, const Color& to, QWid
 struct Stored {
     std::optional<Palette> palette;
     std::optional<FontPair> fonts;
+    QString brandingId;   // Branding, das den Stil gesetzt hat (leer = eigener Stil)
+    QString brandingName;
+    bool modified = false; // seither angepasst (Rolle oder Schrift geändert)
 };
 Stored stored(const Document& doc);
+
+// Der aktuelle Stil, wie ihn die Karte «Aktueller Stil» zeigt: immer fünf Farben und zwei Schriften. Gespeichert, sonst
+// aus dem Dokument abgeleitet (ältere Dokumente), sonst die Grundpalette bzw. das CI
+struct CurrentStyle {
+    Palette palette;
+    FontPair fonts;
+    QString brandingId;
+    QString name;           // Name des Brandings, sonst «Eigener Stil»
+    bool own = true;        // kein Branding
+    bool modified = false;  // seit dem Branding angepasst
+};
+CurrentStyle currentStyle(const Editor& editor);
 
 // Farbe c der Gruppe from auf to übertragen: Helligkeitsabstand und Buntheit relativ (eine helle Tönung von from wird
 // eine helle Tönung von to), Deckkraft bleibt
@@ -206,6 +221,7 @@ private:
     void chooseRole(int role, QToolButton* anchor);
     void chooseFont(bool heading, QToolButton* anchor);
     void startReplace(QWidget* anchor);
+    void replaceDocumentColor(const Color& from, QWidget* anchor);
     void report(const QString& text) const;
     void applyBrandingTile(const Branding& branding);
     void schedulePreview(QToolButton* tile);

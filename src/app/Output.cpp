@@ -16,6 +16,7 @@
 #include "VectorRecorder.h"
 
 #include <QGradient>
+#include "LabelFill.h"
 #include "Labels.h"
 #include "Options.h"
 
@@ -110,33 +111,99 @@ QSizeF layoutSplit(int layoutType)
     return kSplit.value(layoutType, QSizeF(1, 1));
 }
 
+bool labelModeActive()
+{
+    const Options& o = Options::instance();
+    return o.integer(QStringLiteral("doc/label/labels")) == 1 && o.integer(QStringLiteral("doc/label/cols")) >= 1;
+}
+
+Imposition imposeLabels(const LabelStock& stock, const LabelPrintSettings& settings, const QList<std::pair<int, int>>& items,
+                        const QList<int>& counts)
+{
+    Imposition result;
+    result.sheetSize = stock.sheet;
+    result.labels = true;
+    result.marks = settings.marks;
+    result.stock = stock;
+    const int n = std::max(1, stock.perSheet());
+    int cursor = std::clamp(settings.start - 1, 0, n - 1); // erster benutzter Platz (0-basiert), zählt über Bögen weiter
+    // Schon benutzte Plätze des ersten Bogens überspringen
+    auto skipUsed = [&] {
+        while (cursor < n && settings.used.contains(cursor))
+            ++cursor;
+    };
+    auto place = [&](int page, int record) {
+        skipUsed();
+        const int sheet = cursor / n;
+        while (result.sheets.size() <= sheet)
+            result.sheets.append(Sheet());
+        result.sheets[sheet].pages.append({page, stock.labelOrigin(cursor % n)});
+        result.sheets[sheet].records.append(record);
+        ++cursor;
+    };
+    for (int k = 0; k < items.size(); ++k) {
+        const auto& [page, record] = items[k];
+        const int own = counts.value(k, -1); // je Eintrag: Anzahl, 0 = den Bogen bis zum Ende füllen
+        skipUsed();
+        if (own == 0 || (own < 0 && settings.fill == 1)) {
+            // Bis zum Ende des Bogens; in einem frischen Bogen ein ganzer
+            const int sheet = cursor / n;
+            do {
+                place(page, record);
+                skipUsed();
+            } while (cursor / n == sheet);
+            continue;
+        }
+        const int count = own > 0 ? own : settings.fill == 2 ? settings.repeat : 1;
+        for (int i = 0; i < count; ++i)
+            place(page, record);
+    }
+    return result;
+}
+
 Imposition impose(const Canvas& canvas, const QList<int>& pages)
 {
     const Options& o = Options::instance();
     Imposition result;
     if (pages.isEmpty())
         return result;
-    if (o.integer(QStringLiteral("doc/label/labels")) == 1 && o.integer(QStringLiteral("doc/label/cols")) >= 1) {
-        // Etiketten: jede Seite auf das nächste Etikett des Bogens
-        LabelStock stock;
-        const QString name = o.value(QStringLiteral("doc/label/name")).toString();
-        for (const LabelStock& s : labelStocks())
-            if (s.maker + QLatin1Char(' ') + s.name == name)
-                stock.sheet = s.sheet;
-        stock.label = QSizeF(o.number(QStringLiteral("doc/label/w")), o.number(QStringLiteral("doc/label/h")));
-        stock.columns = std::max(1, o.integer(QStringLiteral("doc/label/cols")));
-        stock.rows = std::max(1, o.integer(QStringLiteral("doc/label/rows")));
-        stock.left = o.number(QStringLiteral("doc/label/left"));
-        stock.top = o.number(QStringLiteral("doc/label/top"));
-        stock.hGap = o.number(QStringLiteral("doc/label/hgap"));
-        stock.vGap = o.number(QStringLiteral("doc/label/vgap"));
-        result.sheetSize = stock.sheet;
-        for (int i = 0; i < pages.size(); ++i) {
-            if (i % stock.perSheet() == 0)
-                result.sheets.append(Sheet());
-            result.sheets.last().pages.append({pages[i], stock.labelOrigin(i)});
+    if (labelModeActive()) {
+        // Etiketten: jede Seite auf das nächste Etikett des Bogens (Startplatz, Füllen und n-mal siehe imposeLabels)
+        // Mit Tabelle (Etiketten aus Tabelle füllen): jeder Datensatz mal die Seiten, ein Etikett je Datensatz
+        labelfill::Settings fillSettings;
+        auto table = std::make_shared<labelfill::Table>(labelfill::tableFromOptions(&fillSettings));
+        if (!table->isEmpty()) {
+            // Je Zeile der Liste: Anzahl «Anzahl» (0 = ganzer Bogen)
+            QList<std::pair<int, int>> items;
+            QList<int> counts;
+            for (int row : table->activeRows(fillSettings.skipEmpty))
+                for (int page : pages) {
+                    items.append({page, row});
+                    counts.append(table->count(row));
+                }
+            LabelPrintSettings settings = labelPrintSettingsFromOptions(o);
+            settings.fill = 0;
+            Imposition imp = imposeLabels(labelStockFromOptions(o), settings, items, counts);
+            // Datensatz und «Zu lange Texte verkleinern» gelten bis zum Ende der Seite
+            struct Scope {
+                TextObject::MergeRecord record;
+                std::optional<TextObject::MergeScope> merge;
+                std::optional<TextObject::ShrinkScope> shrink;
+            };
+            const TextObject::ShrinkState shrinkState{fillSettings.shrink, imp.stock.label};
+            imp.scopeFor = [table, shrinkState](int row) -> std::shared_ptr<void> {
+                auto scope = std::make_shared<Scope>();
+                scope->record = table->record(row);
+                scope->merge.emplace(scope->record);
+                scope->shrink.emplace(shrinkState);
+                return scope;
+            };
+            return imp;
         }
-        return result;
+        QList<std::pair<int, int>> items;
+        for (int page : pages)
+            items.append({page, -1});
+        return imposeLabels(labelStockFromOptions(o), labelPrintSettingsFromOptions(o), items);
     }
     const QSizeF split = layoutSplit(o.integer(QStringLiteral("doc/layout/type")));
     const int cols = int(split.width()), rows = int(split.height()), perSheet = cols * rows;
@@ -151,44 +218,243 @@ Imposition impose(const Canvas& canvas, const QList<int>& pages)
     if (perSheet == 1) {
         // Ganze Seite: jeder Bogen so gross wie seine Seite
         result.sheetSize = page;
+        for (Sheet& sheet : result.sheets)
+            sheet.size = pageSize(canvas, sheet.pages.first().first);
     }
     return result;
 }
 
-void paintSheet(const Canvas& canvas, QPainter& p, const Imposition& imposition, int sheet, double pxPerMm)
+void paintSheet(const Canvas& canvas, QPainter& p, const Imposition& imposition, int sheet, double pxPerMm,
+                const std::function<std::shared_ptr<void>(int record)>& scopeFor)
 {
-    for (const auto& [index, origin] : imposition.sheets.value(sheet).pages) {
+    const Sheet& sh = imposition.sheets.value(sheet);
+    const bool shaped = imposition.labels && (imposition.stock.shape != LabelShape::Rectangle || imposition.stock.corner > 0.01);
+    for (int i = 0; i < sh.pages.size(); ++i) {
+        const auto& [index, origin] = sh.pages[i];
         p.save();
         const QSizeF size = pageSize(canvas, index);
-        p.setClipRect(QRectF(origin * pxPerMm, size * pxPerMm));
+        if (shaped) {
+            // Form des Etiketts: nichts ausserhalb davon drucken
+            QPainterPath clip = imposition.stock.outline();
+            clip.translate(origin);
+            p.setClipPath(QTransform::fromScale(pxPerMm, pxPerMm).map(clip));
+        } else {
+            p.setClipRect(QRectF(origin * pxPerMm, size * pxPerMm));
+        }
+        std::shared_ptr<void> scope;
+        if (i < sh.records.size() && sh.records[i] >= 0) {
+            if (scopeFor)
+                scope = scopeFor(sh.records[i]);
+            else if (imposition.scopeFor)
+                scope = imposition.scopeFor(sh.records[i]);
+        }
         canvas.renderPage(p, index, pxPerMm, origin * pxPerMm, true);
+        p.restore();
+    }
+    if (imposition.labels && imposition.marks) {
+        // Probedruck auf Papier: die Ränder aller Plätze des Bogens, auch der unbenutzten
+        p.save();
+        QPen pen(QColor(0x80, 0x80, 0x80), std::max(1.0, 0.15 * pxPerMm));
+        p.setPen(pen);
+        p.setBrush(Qt::NoBrush);
+        p.setRenderHint(QPainter::Antialiasing, true);
+        const QPainterPath shape = imposition.stock.outline();
+        for (int i = 0; i < imposition.stock.perSheet(); ++i) {
+            QPainterPath path = shape;
+            path.translate(imposition.stock.labelOrigin(i));
+            p.drawPath(QTransform::fromScale(pxPerMm, pxPerMm).map(path));
+        }
         p.restore();
     }
 }
 
+bool writeSheetsPdf(const Canvas& canvas, const Imposition& imp, const QString& path, QString* error,
+                    const std::function<std::shared_ptr<void>(int record)>& scopeFor)
+{
+    if (imp.sheets.isEmpty()) {
+        setError(error, QObject::tr("Keine Seiten zum Exportieren."));
+        return false;
+    }
+    QList<int> indexes;
+    for (const Sheet& sheet : imp.sheets)
+        for (const auto& [index, origin] : sheet.pages)
+            indexes << index;
+    if (!prepare3D(canvas, indexes, 600.0 / 25.4, output3d::Device::Vector, error))
+        return false;
+    QPdfWriter writer(path);
+    writer.setResolution(600);
+    writer.setCreator(QStringLiteral("TANGENTA"));
+    writer.setTitle(QFileInfo(path).completeBaseName());
+    writer.setPageLayout(layoutFor(imp.sizeOf(0)));
+    QPainter p;
+    if (!p.begin(&writer)) {
+        setError(error, QObject::tr("%1 lässt sich nicht schreiben.").arg(path));
+        return false;
+    }
+    auto& c = const_cast<Canvas&>(canvas);
+    c.setTextAsGlyphs(true);
+    const double pxPerMm = writer.resolution() / 25.4;
+    for (int s = 0; s < imp.sheets.size(); ++s) {
+        busy::step(s, int(imp.sheets.size()));
+        if (s > 0) {
+            writer.setPageLayout(layoutFor(imp.sizeOf(s)));
+            writer.newPage();
+        }
+        paintSheet(canvas, p, imp, s, pxPerMm, scopeFor);
+    }
+    p.end();
+    c.setTextAsGlyphs(false);
+    return true;
+}
+
+bool isLandscape(const QSizeF& size)
+{
+    return size.width() > size.height() + 0.01;
+}
+
+PrintOptions defaultPrintOptions()
+{
+    PrintOptions o;
+    switch (Options::instance().integer(QStringLiteral("global/print/orientation"))) {
+    case 1:
+        o.orientation = PrintOptions::Orientation::Portrait;
+        break;
+    case 2:
+        o.orientation = PrintOptions::Orientation::Landscape;
+        break;
+    default:
+        break;
+    }
+    o.paperLikeDocument = Options::instance().flag(QStringLiteral("global/print/pageSize"));
+    return o;
+}
+
+SheetPlan planSheet(const QSizeF& sheet, const QSizeF& paper, const PrintOptions& options)
+{
+    SheetPlan plan;
+    plan.paper = paper;
+    const bool square = std::abs(sheet.width() - sheet.height()) <= 0.01 || std::abs(paper.width() - paper.height()) <= 0.01;
+    const bool differ = isLandscape(sheet) != isLandscape(paper);
+    plan.rotate = options.orientation == PrintOptions::Orientation::Auto && differ && !square;
+    plan.orientationMismatch = options.orientation != PrintOptions::Orientation::Auto && differ && !square;
+    const QSizeF eff = plan.rotate ? sheet.transposed() : sheet;
+    const double fit = std::min(paper.width() / std::max(0.01, eff.width()), paper.height() / std::max(0.01, eff.height()));
+    switch (options.scale) {
+    case PrintOptions::Scale::ShrinkOnly:
+        plan.scale = std::min(1.0, fit);
+        break;
+    case PrintOptions::Scale::Actual:
+        plan.scale = 1.0;
+        break;
+    case PrintOptions::Scale::Fit:
+        plan.scale = fit;
+        break;
+    case PrintOptions::Scale::Custom:
+        plan.scale = std::max(0.01, options.customPercent / 100.0);
+        break;
+    }
+    const QSizeF placed(eff.width() * plan.scale, eff.height() * plan.scale);
+    plan.offset = QPointF((paper.width() - placed.width()) / 2.0, (paper.height() - placed.height()) / 2.0);
+    plan.clipped = placed.width() > paper.width() + 0.5 || placed.height() > paper.height() + 0.5;
+    plan.shrunk = plan.scale < 0.9995;
+    return plan;
+}
+
+QSizeF paperForSheet(const QSizeF& sheet, const QSizeF& paperPortrait, const PrintOptions& options)
+{
+    // Wie Dokument: Grösse des Bogens, die Ausrichtung bestimmt trotzdem die Einstellung
+    const QSizeF base = options.paperLikeDocument ? sheet : paperPortrait;
+    const QSizeF portrait(std::min(base.width(), base.height()), std::max(base.width(), base.height()));
+    const bool land = options.orientation == PrintOptions::Orientation::Landscape
+                      || (options.orientation == PrintOptions::Orientation::Auto && isLandscape(sheet));
+    return land ? portrait.transposed() : portrait;
+}
+
 bool print(const Canvas& canvas, QPrinter& printer, const QList<int>& pages, QString* error)
 {
-    const Imposition imp = impose(canvas, pages);
+    return printSheets(canvas, printer, impose(canvas, pages), error);
+}
+
+bool print(const Canvas& canvas, QPrinter& printer, const QList<int>& pages, const PrintOptions& options, QString* error)
+{
+    return printSheets(canvas, printer, impose(canvas, pages), options, error);
+}
+
+bool printSheets(const Canvas& canvas, QPrinter& printer, const Imposition& imp, QString* error,
+                 const std::function<std::shared_ptr<void>(int record)>& scopeFor)
+{
+    return printSheets(canvas, printer, imp, defaultPrintOptions(), error, scopeFor);
+}
+
+namespace {
+
+// Papier nach der Ausrichtung des Bogens stellen; false, wenn der Treiber sie nicht annimmt
+void setPaperLandscape(QPrinter& printer, bool landscape)
+{
+    if ((printer.pageLayout().orientation() == QPageLayout::Landscape) != landscape)
+        printer.setPageOrientation(landscape ? QPageLayout::Landscape : QPageLayout::Portrait);
+}
+
+bool wantLandscape(const QSizeF& sheet, const QSizeF& paper, const PrintOptions& options)
+{
+    switch (options.orientation) {
+    case PrintOptions::Orientation::Portrait:
+        return false;
+    case PrintOptions::Orientation::Landscape:
+        return true;
+    case PrintOptions::Orientation::Auto:
+        break;
+    }
+    // Quadrat: Papier lassen
+    return std::abs(sheet.width() - sheet.height()) <= 0.01 ? isLandscape(paper) : isLandscape(sheet);
+}
+
+} // namespace
+
+bool printSheets(const Canvas& canvas, QPrinter& printer, const Imposition& imp, const PrintOptions& options, QString* error,
+                 const std::function<std::shared_ptr<void>(int record)>& scopeFor)
+{
     if (imp.sheets.isEmpty()) {
         setError(error, QObject::tr("Keine Seiten zum Drucken."));
         return false;
     }
     printer.setFullPage(true);
-    // "Drucker kann Dokumentseitengrössen anpassen": Papier = Bogen, sonst auf das Papier einpassen
-    const bool fit = !Options::instance().flag(QStringLiteral("global/print/pageSize"));
-    if (!fit)
-        applyPrinterPaper(printer, imp.sheetSize);
+    // Reihenfolge der Bögen samt Kopien (Drucker, die Kopien nicht selbst machen)
+    QList<int> order;
+    const int copies = printer.supportsMultipleCopies() ? 1 : std::max(1, options.copies);
+    if (options.collate || copies == 1) {
+        for (int k = 0; k < copies; ++k)
+            for (int s = 0; s < imp.sheets.size(); ++s)
+                order << s;
+    } else {
+        for (int s = 0; s < imp.sheets.size(); ++s)
+            for (int k = 0; k < copies; ++k)
+                order << s;
+    }
+    auto paperOf = [&] { return printer.pageLayout().fullRect(QPageLayout::Millimeter).size(); };
+    // "Drucker kann Dokumentseitengrössen anpassen": Papier = Bogen; sonst bleibt das Papier des Druckers und der Bogen
+    // wird je nach Einstellung darauf gesetzt. Papier für den ersten Bogen vor dem Beginn stellen (das nehmen alle
+    // Treiber an); bei späteren Bögen nimmt es nicht jeder Treiber an, dann dreht planSheet den Inhalt.
+    auto setPaperFor = [&](int s) {
+        if (options.paperLikeDocument)
+            applyPrinterPaper(printer, imp.sizeOf(s));
+        setPaperLandscape(printer, wantLandscape(imp.sizeOf(s), paperOf(), options));
+    };
+    setPaperFor(order.first());
     {
-        double fitScale = 1.0;
-        if (fit) {
-            const QRectF paper = printer.pageLayout().fullRect(QPageLayout::Millimeter);
-            fitScale = std::min({1.0, paper.width() / imp.sheetSize.width(), paper.height() / imp.sheetSize.height()});
+        // 3D-Objekte in der grössten vorkommenden Auflösung rechnen
+        double scale = 0.05;
+        for (int s : order) {
+            QSizeF paper = paperOf();
+            if (isLandscape(paper) != wantLandscape(imp.sizeOf(s), paper, options))
+                paper = paper.transposed();
+            scale = std::max(scale, planSheet(imp.sizeOf(s), paper, options).scale);
         }
         QList<int> indexes;
         for (const Sheet& sheet : imp.sheets)
             for (const auto& [index, origin] : sheet.pages)
                 indexes << index;
-        if (!prepare3D(canvas, indexes, printer.resolution() / 25.4 * fitScale, output3d::Device::Printer, error))
+        if (!prepare3D(canvas, indexes, printer.resolution() / 25.4 * scale, output3d::Device::Printer, error, options.only))
             return false;
     }
     QPainter p;
@@ -196,23 +462,60 @@ bool print(const Canvas& canvas, QPrinter& printer, const QList<int>& pages, QSt
         setError(error, QObject::tr("Der Drucker lässt sich nicht öffnen."));
         return false;
     }
-    for (int s = 0; s < imp.sheets.size(); ++s) {
-        busy::step(s, int(imp.sheets.size()));
-        if (s > 0 && !printer.newPage()) {
-            setError(error, QObject::tr("Neue Seite fehlgeschlagen."));
-            return false;
+    // Druckbereich «Auswahl»: nur diese Objekte zeichnen
+    struct FilterGuard {
+        Canvas& c;
+        FilterGuard(Canvas& canvas, const QList<NodeId>& ids) : c(canvas) { c.setRenderFilter(ids); }
+        ~FilterGuard() { c.setRenderFilter({}); }
+    } filterGuard(const_cast<Canvas&>(canvas), options.only);
+    const bool raster = options.asBitmap || options.color != PrintOptions::Color::Color;
+    for (int n = 0; n < order.size(); ++n) {
+        const int s = order[n];
+        busy::step(n, int(order.size()));
+        if (n > 0) {
+            // Papier dreht sich je Bogen nach der Seite (vor newPage)
+            setPaperFor(s);
+            if (!printer.newPage()) {
+                setError(error, QObject::tr("Neue Seite fehlgeschlagen."));
+                return false;
+            }
         }
-        double pxPerMm = printer.resolution() / 25.4;
+        const QSizeF sheetMm = imp.sizeOf(s);
+        const SheetPlan plan = planSheet(sheetMm, paperOf(), options);
+        const double devPxPerMm = printer.resolution() / 25.4;
         p.save();
-        if (fit) {
-            // Bogen mittig und wenn nötig verkleinert aufs Papier
-            const QRectF paper = printer.pageLayout().fullRect(QPageLayout::Millimeter);
-            const double scale = std::min({1.0, paper.width() / imp.sheetSize.width(), paper.height() / imp.sheetSize.height()});
-            p.translate((paper.width() - imp.sheetSize.width() * scale) / 2.0 * pxPerMm,
-                        (paper.height() - imp.sheetSize.height() * scale) / 2.0 * pxPerMm);
-            pxPerMm *= scale;
+        if (raster) {
+            // Als Bild in der gewählten Auflösung; Grau und Schwarzweiss rechnet TANGENTA selbst um
+            const double dpi = std::clamp(double(options.bitmapDpi), 72.0, 1200.0);
+            const double imgPxPerMm = dpi / 25.4;
+            const QSizeF paper = plan.paper;
+            QImage image(std::max(1, int(std::lround(paper.width() * imgPxPerMm))), std::max(1, int(std::lround(paper.height() * imgPxPerMm))),
+                         QImage::Format_RGB32);
+            image.fill(Qt::white);
+            {
+                QPainter ip(&image);
+                ip.setRenderHint(QPainter::Antialiasing);
+                ip.setRenderHint(QPainter::SmoothPixmapTransform);
+                ip.translate(plan.offset * imgPxPerMm);
+                if (plan.rotate) {
+                    ip.translate(sheetMm.height() * plan.scale * imgPxPerMm, 0);
+                    ip.rotate(90);
+                }
+                paintSheet(canvas, ip, imp, s, imgPxPerMm * plan.scale, scopeFor);
+            }
+            if (options.color == PrintOptions::Color::Gray)
+                image = image.convertToFormat(QImage::Format_Grayscale8);
+            else if (options.color == PrintOptions::Color::BlackWhite)
+                image = image.convertToFormat(QImage::Format_Mono, Qt::MonoOnly | Qt::ThresholdDither | Qt::ThresholdAlphaDither);
+            p.drawImage(QRectF(0, 0, paper.width() * devPxPerMm, paper.height() * devPxPerMm), image);
+        } else {
+            p.translate(plan.offset * devPxPerMm);
+            if (plan.rotate) {
+                p.translate(sheetMm.height() * plan.scale * devPxPerMm, 0);
+                p.rotate(90);
+            }
+            paintSheet(canvas, p, imp, s, devPxPerMm * plan.scale, scopeFor);
         }
-        paintSheet(canvas, p, imp, s, pxPerMm);
         p.restore();
     }
     p.end();
@@ -793,6 +1096,10 @@ bool exportImage(const Canvas& canvas, const QString& path, const ExportOptions&
 
 bool exportPdf(const Canvas& canvas, const QString& path, const ExportOptions& options, QString* error)
 {
+    if (options.only.isEmpty() && options.labelSheets && labelModeActive()) {
+        // Etikettenbögen: Startplatz, Füllen und Ränder der Optionen gelten wie beim Drucken
+        return writeSheetsPdf(canvas, impose(canvas, options.pages.isEmpty() ? QList<int>{options.page} : options.pages), path, error);
+    }
     if (options.only.isEmpty())
         return exportPdf(canvas, path, options.pages.isEmpty() ? QList<int>{options.page} : options.pages, error);
     // Nur markierte Objekte: eine Seite in der Grösse ihres Rechtecks

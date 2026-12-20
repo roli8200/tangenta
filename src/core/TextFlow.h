@@ -24,6 +24,8 @@ struct TextPiece {
     // und was keine Schrift ist (Aufzählungszeichen, Initiale, Unterstreichung) als Pfad in mm
     QList<QGlyphRun> runs;
     QPainterPath extras;
+    // Hinterlegte Stellen (Zeichenformat mit Hintergrund, mm): Etiketten markieren so ihre {Felder}, nur am Bildschirm
+    QPainterPath marks;
 };
 
 // Ein einzelnes Zeichen (Text an Pfad): Umriss an seiner Stelle, Mitte und Grundlinie (mm)

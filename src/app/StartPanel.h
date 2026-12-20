@@ -89,6 +89,8 @@ signals:
     void newRequested();
     void openRequested();
     void templateRequested();
+    // Kachel «Etiketten»: Dialog «Etiketten» (Zweck, Bogen), dann ein Etikettendokument
+    void labelsRequested();
     void fileRequested(const QString& path);
     void helpRequested();
     void videosRequested();

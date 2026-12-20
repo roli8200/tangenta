@@ -12,6 +12,7 @@
 #include <QJsonObject>
 #include <QMainWindow>
 #include <QPointer>
+#include <QSet>
 #include <QStringList>
 
 #include <functional>
@@ -20,6 +21,7 @@
 class QAction;
 class QComboBox;
 class QDockWidget;
+class QTimer;
 class QLabel;
 class QMdiArea;
 class QMdiSubWindow;
@@ -40,6 +42,10 @@ struct TableRange {
     int row0 = 0, col0 = 0, row1 = 0, col1 = 0;
 };
 
+namespace labelfill {
+struct Table;
+struct Settings;
+}
 class BusySpinner;
 class CiNoticeBar;
 class ProjectDocker;
@@ -174,6 +180,50 @@ public:
     QStringList downloadFor(int purpose, const QList<int>& pages, const QString& path = QString(), QString* error = nullptr);
     // «Grösse ändern …»: Dialog; resizeDocumentTo ohne Dialog (copy = neues Dokument im Format, sonst dieses ändern)
     void resizeDocument();
+    // Etiketten in «Einfach» (ROKA 20.12.2026, MainWindowLabels.cpp): «Etiketten» auf der Startseite fragt erst nach dem Zweck,
+    // dann nach dem Bogen und legt das gestaltete Etikett mit seiner Liste an; «Etikettenbogen …» wechselt den Bogen.
+    void newLabelDocument();
+    void editLabelSheet();
+    // Liste «Was steht drauf?» (doc/label/table, jede Änderung ein Rückgängig-Schritt)
+    void importLabelFile();
+    bool loadLabelTable(const QString& path, const QString& sheetName = QString());
+    // Liste aus einer fertigen Tabelle: Platzhalter im Etikett anpassen bzw. setzen (leeres Etikett: Adressblock; Beispieladresse:
+    // Wertabgleich); replace = Zeilen ersetzen, sonst anhängen
+    bool importLabelTable(const labelfill::Table& table, bool replace = true);
+    void addLabelRow();
+    void deleteLabelRows(const QList<int>& rows);
+    void setLabelCell(int row, int column, const QString& text);
+    void setLabelCount(int row, int count);
+    void pasteLabelCells(int row, int column, const QList<QStringList>& cells);
+    void setLabelSingleCount(int count);
+    void createLabelList();
+    QString addLabelColumn(const QString& name);
+    QString renameLabelColumn(int column, const QString& name);
+    void removeLabelColumn(int column);
+    // Platzhalter im Etikett, zu denen die Liste keine Spalte hat
+    QStringList labelOrphans();
+    bool createLabelNumbers(const QString& prefix, int from, int to, int digits);
+    void askLabelNumbers();
+    // {Spalte} an der Schreibmarke einfügen, sonst als neue Zeile ins Etikett
+    void insertLabelField(const QString& column);
+    // «Platzhalter | Daten»: das Etikett mit {Feldern} oder mit den Werten der gewählten Zeile
+    bool labelDataView() const { return m_labelDataView; }
+    void setLabelDataView(bool data);
+    void toggleLabelSlot(int slot);
+    void printLabelSheets(bool proof);
+    void showLabelBand();
+    // Liste, Bögen, Band, Platzhalter neu nachführen; updateLabelMode zeigt bzw. verbirgt sie nach Perspektive und Dokument
+    void updateLabelTable();
+    void updateLabelMode();
+    void scheduleLabelRefresh();
+    // Zeilen der Liste (Nummern in der Liste), deren Text auch verkleinert nicht auf das Etikett passt
+    QList<int> longLabelRows();
+    QList<NodeId> labelTextObjects();
+    int labelRecord() const { return m_labelRecord; }
+    class SimpleLabelPanel* labelPanel() const;
+    class SimpleLabelSheets* labelSheets() const;
+    class SimpleLabelBand* labelBand() const;
+    QDockWidget* labelDock() const;
     bool resizeDocumentTo(const QSizeF& size, bool copy, const QString& formatName = QString());
     // Seitenleiste von «Einfach» (Etappe B1, SimpleSidebar.h; Etappe C setzt dort das KI-Register ein)
     class SimpleSidebar* simpleSidebar() const { return m_simpleSidebar; }
@@ -536,6 +586,19 @@ private:
     // Perspektiven: Wechsel, Lage je Perspektive, verkürzte Menüs; gezählte neue/geöffnete Dokumente (Frage)
     PerspectiveManager* m_perspectives = nullptr;
     quint64 m_documentsShown = 0;
+    int m_labelRecord = 0;          // gewählte Zeile der Etikettenliste (Nummer in der Liste)
+    bool m_labelPreviewSet = false; // Vorschau-Datensatz gesetzt (siehe updateLabelTable)
+    bool m_labelDataView = false;   // «Daten» statt «Platzhalter»
+    class SimpleLabelPanel* m_labelPanel = nullptr;
+    class SimpleLabelSheets* m_labelSheets = nullptr;
+    class SimpleLabelBand* m_labelBand = nullptr;
+    QDockWidget* m_labelDock = nullptr;
+    class QToolBar* m_labelBandBar = nullptr;
+    QTimer* m_labelTimer = nullptr;
+    bool m_labelHidPageStrip = false; // der Seitenstreifen ist wegen der Bögen verborgen
+    QSet<const Document*> m_labelBandDone; // Dokumente, deren Hinweisband geschlossen wurde
+    labelfill::Table labelTable(labelfill::Settings* settings = nullptr) const;
+    void storeLabelTable(const labelfill::Table& table, const labelfill::Settings& settings, const QString& label);
     bool m_perspectiveQuestion = false;
     // Leisten nach den Optionen (Arbeitsbereich › Anpassung › Anwendung); in «Einfach» und eigenen Perspektiven gilt
     // deren gespeicherte Lage

@@ -73,6 +73,10 @@ Einstellungen für das ganze Programm.
 | KI | KI-Zugänge, Vorgabe für «darf ändern», Pfad zu Claude Code (siehe [KI-Assistent](09-ki.md#dlg-ai-accounts)) |
 | Websuche | Suchdienst der KI: SearXNG oder Brave Search |
 
+### Meine Adresse {#opt-global-me}
+
+Die Seite **Global > Meine Adresse** enthält Ihre Absenderadresse (Name oder Firma, Strasse und Nummer, PLZ und Ort). Sie steht auf den Absenderetiketten in «Einfach» (siehe [Etiketten](21-einfach.md#simple-labels)). Ohne Angaben gilt der Zahlungsempfänger der QR-Rechnung.
+
 ### QR-Rechnung {#dlg-options-qrbill}
 
 Die Seite **Global > QR-Rechnung** enthält die Angaben, die eine Schweizer QR-Rechnung über Sie als Zahlungsempfänger braucht. Sie gelten für jede QR-Rechnung mit **Zahlungsempfänger aus den Optionen** – neu eingefügte und die aus Vorlagen wie **Rechnung und Offerte (mit QR-Zahlteil)**. Wie die QR-Rechnung selbst funktioniert, steht unter [Schweizer QR-Rechnung](07-effekte.md#dlg-qrbill).

@@ -209,6 +209,20 @@ void TangentaStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* 
         painter->restore();
         return;
     }
+    if (element == PE_IndicatorCheckBox && theme::isDark()) {
+        // Fusion nimmt für den Rand des Kästchens die Fensterfarbe abgedunkelt: im dunklen Schema so dunkel wie die
+        // Listenfläche, die Kästchen in Häkchenlisten verschwanden. Heller Rand über eine hellere «Fensterfarbe».
+        QStyleOption lighter(*option);
+        lighter.palette.setColor(QPalette::Window, QColor(0x9aa0a8));
+        if (const auto* button = qstyleoption_cast<const QStyleOptionButton*>(option)) {
+            QStyleOptionButton b(*button);
+            b.palette = lighter.palette;
+            QProxyStyle::drawPrimitive(element, &b, painter, widget);
+        } else {
+            QProxyStyle::drawPrimitive(element, &lighter, painter, widget);
+        }
+        return;
+    }
     QProxyStyle::drawPrimitive(element, option, painter, widget);
 }
 

@@ -13,6 +13,7 @@ class QCheckBox;
 class QComboBox;
 class QDoubleSpinBox;
 class QLabel;
+class QLineEdit;
 class QListWidget;
 class QMainWindow;
 class QStackedWidget;
@@ -49,6 +50,15 @@ public:
     void setPending(const QString& key, const QVariant& value);
     // Pfad der Seite Global > QR-Rechnung (übersetzt), für selectPage
     static QString qrBillPagePath();
+    // Optionen › Global › Meine Adresse (Absenderetiketten)
+    static QString myAddressPagePath();
+
+    // Suchfeld über dem Baum (Objektname optionsSearch): Text setzen wie eine Eingabe
+    void setSearchText(const QString& text);
+    // Anzahl der Seiten, die zur Suche passen (alle, wenn das Feld leer ist)
+    int searchHitCount() const;
+    // Baumeintrag sichtbar? (Tests)
+    bool pageVisible(const QString& path) const;
 
     void accept() override;
     // Mit Hauptfenster: nicht modal, damit Befehle auf eigene Symbolleisten gezogen werden können
@@ -88,16 +98,36 @@ private:
     void buildGuidePages();
     void buildGlobal();
     void buildQrBill();
+    void buildMyAddress();
     QWidget* buildCommandsPage();
     void buildCustomBars(CustomToolbars* bars);
 
     QVariant current(const QString& key) const;
+
+    // --- Suche (ROKA 20.12.2026)
+    struct SearchEntry {
+        QWidget* widget = nullptr; // Bedienelement, das hervorgehoben wird (nullptr: nur Seitentitel/Pfad)
+        QString text;              // vereinfachter Text
+    };
+    void buildSearchIndex();
+    void applySearch();
+    void nextSearchHit();
+    void clearHighlights();
+    bool eventFilter(QObject* watched, QEvent* event) override;
 
     Editor& m_editor;
     QMainWindow* m_window;
     QTreeWidget* m_tree = nullptr;
     QStackedWidget* m_stack = nullptr;
     QHash<QString, QTreeWidgetItem*> m_items;
+    QHash<int, QTreeWidgetItem*> m_pageItems; // Seite im Stapel -> ihr eigener Baumeintrag
+    QLineEdit* m_search = nullptr;
+    QLabel* m_searchInfo = nullptr;
+    QHash<int, QList<SearchEntry>> m_searchIndex; // je Seite im Stapel
+    QHash<int, QString> m_pageText;               // Pfad, Titel und alle Texte einer Seite zusammen
+    QList<QWidget*> m_marks;                      // Hervorhebungen der Suche
+    QStringList m_searchWords;
+    QList<int> m_hitPages;
     QBoxLayout* m_layout = nullptr;      // aktuelle Seite bzw. Gruppe
     QBoxLayout* m_pageLayout = nullptr;  // aktuelle Seite
     QWidget* m_pageWidget = nullptr;

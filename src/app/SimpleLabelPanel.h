@@ -1,0 +1,181 @@
+#pragma once
+
+#include "LabelFill.h"
+#include "Output.h"
+
+#include <QFrame>
+#include <QHash>
+#include <QImage>
+#include <QPointer>
+#include <QSet>
+#include <QWidget>
+
+class QComboBox;
+class QLabel;
+class QMenu;
+class QPushButton;
+class QScrollArea;
+class QSpinBox;
+class QStackedWidget;
+class QTableWidget;
+class QTimer;
+class QToolButton;
+class QVBoxLayout;
+
+namespace vek {
+
+class Canvas;
+
+// Die Liste «Was steht drauf?» rechts neben dem Etikett (ROKA 20.12.2026): eine echte Tabelle mit den Spalten der Liste und
+// «Anzahl». Sie kennt nur die Anzeige; Änderungen meldet sie als Signale, das Hauptfenster schreibt sie ins Dokument
+// (doc/label/table, ein Rückgängig-Schritt je Änderung). Ohne Liste (Absender) zeigt sie «Dasselbe Etikett auf allen Plätzen»
+// mit der Anzahl und «Liste anlegen».
+class SimpleLabelPanel : public QWidget {
+    Q_OBJECT
+
+public:
+    explicit SimpleLabelPanel(QWidget* parent = nullptr);
+
+    // Zustand zeigen: hasList = Liste vorhanden; tooLong = Zeilen (Nummern der Liste), die auch verkleinert nicht passen;
+    // singleCount = Anzahl ohne Liste (0 = ganzer Bogen); inventory = «Nummern erzeugen …» gleich sichtbar; summary = Zeile unten
+    struct State {
+        bool hasList = false;
+        labelfill::Table table;
+        QList<int> tooLong;
+        QStringList orphans; // Platzhalter im Etikett ohne Spalte in der Liste
+        int singleCount = 0;
+        bool inventory = false;
+        QString summary;
+        int currentRow = -1;
+    };
+    void setState(const State& state);
+
+    QTableWidget* table() const { return m_table; }
+    QToolButton* importButton() const { return m_import; }
+    QPushButton* addRowButton() const { return m_addRow; }
+    QPushButton* deleteButton() const { return m_delete; }
+    QToolButton* fieldButton() const { return m_field; }
+    QToolButton* columnButton() const { return m_columns; }
+    QPushButton* numbersButton() const { return m_numbers; }
+    QPushButton* createListButton() const { return m_createList; }
+    QSpinBox* countBox() const { return m_count; }
+    QLabel* summaryLabel() const { return m_summary; }
+    QFrame* warningLabel() const { return m_warning; }
+    // Zeilen der Auswahl (Nummern der Liste, aufsteigend)
+    QList<int> selectedRows() const;
+    // Spalte «Anzahl»: Text einer Zahl, «ganzer Bogen» = 0; -1 = ungültig
+    static int parseCount(const QString& text);
+    static QString countText(int count);
+
+signals:
+    void importRequested();
+    void createListRequested();
+    void addRowRequested();
+    void deleteRowsRequested(const QList<int>& rows);
+    void cellEdited(int row, int column, const QString& text);
+    void countEdited(int row, int count);
+    void singleCountChanged(int count); // ohne Liste
+    void insertFieldRequested(const QString& column);
+    void addColumnRequested();
+    void renameColumnRequested(int column);
+    void removeColumnRequested(int column);
+    void numbersRequested();
+    void rowSelected(int row);
+    void pasted(int row, int column, const QList<QStringList>& cells);
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
+private:
+    void rebuildFieldMenu();
+    void fillItem(int row, int column, const QString& text, bool warn);
+    void showColumnMenu(const QPoint& globalPos, int column);
+
+    QStackedWidget* m_stack = nullptr;
+    QTableWidget* m_table = nullptr;
+    QToolButton* m_import = nullptr;
+    QPushButton* m_addRow = nullptr;
+    QPushButton* m_delete = nullptr;
+    QToolButton* m_field = nullptr;
+    QToolButton* m_columns = nullptr;
+    QPushButton* m_numbers = nullptr;
+    QPushButton* m_createList = nullptr;
+    QSpinBox* m_count = nullptr;
+    QLabel* m_summary = nullptr;
+    QFrame* m_warning = nullptr;
+    QLabel* m_warningText = nullptr;
+    QMenu* m_fieldMenu = nullptr;
+    QStringList m_names;
+    bool m_busy = false;
+    bool m_inventory = false;
+};
+
+// Der Seitenstreifen der Etiketten: die fertigen Bögen mit den echten Daten (Bogen 1, Bogen 2 …). Ein Klick auf einen Platz im
+// ersten Bogen schaltet «schon benutzt» um (ersetzt «Beginnen bei Etikett Nr.»); Drucken und Probedruck darunter. Die Bögen
+// werden erst gezeichnet, wenn sie sichtbar sind.
+class SimpleLabelSheets : public QWidget {
+    Q_OBJECT
+
+public:
+    explicit SimpleLabelSheets(Canvas& canvas, QWidget* parent = nullptr);
+
+    // Bögen neu berechnen (verzögert, nach einer Änderung); gleich = sofort
+    void refresh(bool now = false);
+    int sheetCount() const { return m_sheets; }
+    // Plätze des ersten Bogens, die als benutzt gelten (0-basiert)
+    QSet<int> usedSlots() const { return m_used; }
+    // Platz des ersten Bogens umschalten (Klick im Bogen); meldet slotToggled
+    void toggleSlot(int slot);
+    // Platz eines Klicks (Bogen, Punkt im Widget) – für Tests: Mitte des Platzes
+    QPoint slotCenter(int sheet, int slot) const;
+    QWidget* sheetWidget(int sheet) const;
+    QPushButton* printButton() const { return m_print; }
+    QPushButton* proofButton() const { return m_proof; }
+    QLabel* hintLabel() const { return m_hint; }
+    // Bogen als Bild (Tests und Bildschirmfotos)
+    QImage renderSheet(int sheet, int width);
+
+signals:
+    void slotToggled(int slot);
+    void printRequested();
+    void proofRequested();
+
+protected:
+    void resizeEvent(QResizeEvent* e) override;
+
+private:
+    friend class SheetView;
+    void rebuild();
+
+    Canvas& m_canvas;
+    QScrollArea* m_scroll = nullptr;
+    QWidget* m_host = nullptr;
+    QVBoxLayout* m_hostLayout = nullptr;
+    QLabel* m_hint = nullptr;
+    QPushButton* m_print = nullptr;
+    QPushButton* m_proof = nullptr;
+    QTimer* m_timer = nullptr;
+    std::shared_ptr<output::Imposition> m_imposition;
+    QSet<int> m_used;
+    QList<QWidget*> m_views; // die Ansichten der Bögen (SheetView)
+    int m_sheets = 0;
+};
+
+// Hinweisband unter der oberen Leiste, über dem Etikett: einmal je Dokument nach dem Import, schliessbar
+class SimpleLabelBand : public QFrame {
+    Q_OBJECT
+
+public:
+    explicit SimpleLabelBand(QWidget* parent);
+    QPushButton* closeButton() const { return m_close; }
+    QLabel* textLabel() const { return m_text; }
+
+signals:
+    void closed();
+
+private:
+    QLabel* m_text = nullptr;
+    QPushButton* m_close = nullptr;
+};
+
+} // namespace vek

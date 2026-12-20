@@ -520,6 +520,13 @@ void TextObject::setHyphenate(bool on)
     invalidate();
 }
 
+namespace {
+bool s_highlightFields = false;
+thread_local bool t_screenPaint = false;
+bool highlightActive() { return s_highlightFields && t_screenPaint; }
+const QRegularExpression& mergePattern();
+} // namespace
+
 std::unique_ptr<QTextDocument> TextObject::toDocument(bool withHyphens) const
 {
     const Hyphenator* hyphenator = Hyphenator::forLanguage(m_hyphenLanguage);
@@ -529,78 +536,120 @@ std::unique_ptr<QTextDocument> TextObject::toDocument(bool withHyphens) const
     doc->setDocumentMargin(0);
     QTextCursor cursor(doc.get());
     int footnoteNumber = -1; // erste Nummer erst bei der ersten Fussnote holen
+    const double shrink = shrinkScale();
+    auto scaled = [shrink](CharFormat f) {
+        f.sizePt *= shrink;
+        return toQtImpl(f);
+    };
+    bool firstBlock = true;
     for (int i = 0; i < m_paragraphs.size(); ++i) {
         const TextParagraph& p = m_paragraphs[i];
-        const QTextCharFormat first = toQtImpl(p.runs.isEmpty() ? CharFormat{} : p.runs.first().format);
-        if (i == 0) {
+        if (withHyphens && mergeRecord().id != 0 && hasFields()) {
+            // Seriendruck: ein Absatz, der nur aus Feldern besteht und lauter leere Werte ergibt, entfällt (keine Leerzeile)
+            QString before, after;
+            for (const TextRun& r : p.runs) {
+                before += r.text;
+                after += applyMerge(r.text, mergeRecord());
+            }
+            if (before != after && after.trimmed().isEmpty() && !mergeFieldNames(before).isEmpty())
+                continue;
+        }
+        const QTextCharFormat first = scaled(p.runs.isEmpty() ? CharFormat{} : p.runs.first().format);
+        if (firstBlock) {
+            firstBlock = false;
             cursor.setBlockFormat(blockFormat(p));
             cursor.setBlockCharFormat(first);
         } else {
             cursor.insertBlock(blockFormat(p), first);
         }
         for (const TextRun& run : p.runs) {
-            const QTextCharFormat cf = toQtImpl(run.format);
+            const QTextCharFormat runFormat = scaled(run.format);
             if (!hasFields()) {
-                cursor.insertText(hyphens ? hyphenator->withSoftHyphens(run.text) : run.text, cf);
+                cursor.insertText(hyphens ? hyphenator->withSoftHyphens(run.text) : run.text, runFormat);
                 continue;
             }
             // Seriendruck: im Satz die Werte des Datensatzes
             TextRun merged = run;
             if (withHyphens)
                 merged.text = applyMerge(run.text, mergeRecord());
-            const TextRun& r = merged;
-            const FieldContext ctx = fieldContext();
-            QString plain;
-            auto flush = [&] {
-                if (!plain.isEmpty())
-                    cursor.insertText(hyphens ? hyphenator->withSoftHyphens(plain) : plain, cf);
-                plain.clear();
+            // Platzhalter-Vorschau: ohne Datensatz die {Felder} hinterlegt (nicht druckend, nur auf der Zeichenfläche)
+            struct Segment {
+                QString text;
+                QTextCharFormat format;
             };
-            for (qsizetype k = 0; k < r.text.size(); ++k) {
-                const QChar ch = r.text.at(k);
-                if (ch == QChar(kVariableStart)) {
-                    const qsizetype end = r.text.indexOf(QChar(kVariableEnd), k + 1);
-                    if (end > k) {
-                        flush();
-                        const QString spec = r.text.mid(k + 1, end - k - 1);
-                        if (withHyphens && spec.startsWith(QLatin1String("fn:"))) {
-                            // Fussnote: hochgestellte Nummer (fortlaufend im Dokument), Text als Eigenschaft für den Satz
-                            if (footnoteNumber < 0)
-                                footnoteNumber = (m_variables ? m_variables(ctx.page, QStringLiteral("fnbase:%1").arg(chainHead())).toInt() : 0) + 1;
-                            QTextCharFormat mark = cf;
-                            mark.setVerticalAlignment(QTextCharFormat::AlignSuperScript);
-                            mark.setProperty(kFootnoteFormatProperty, spec.mid(3));
-                            cursor.insertText(QString::number(footnoteNumber++), mark);
+            QList<Segment> segments;
+            if (withHyphens && mergeRecord().id == 0 && highlightActive() && merged.text.contains(QLatin1Char('{'))) {
+                QTextCharFormat marked = runFormat;
+                marked.setBackground(QColor(0x2f, 0x80, 0xed, 56));
+                qsizetype last = 0;
+                for (auto it = mergePattern().globalMatch(merged.text); it.hasNext();) {
+                    const QRegularExpressionMatch m = it.next();
+                    if (m.capturedStart() > last)
+                        segments.append({merged.text.mid(last, m.capturedStart() - last), runFormat});
+                    segments.append({m.captured(0), marked});
+                    last = m.capturedEnd();
+                }
+                if (last < merged.text.size())
+                    segments.append({merged.text.mid(last), runFormat});
+            } else {
+                segments.append({merged.text, runFormat});
+            }
+            for (const Segment& segment : std::as_const(segments)) {
+                const QString& segText = segment.text;
+                const QTextCharFormat cf = segment.format;
+                const FieldContext ctx = fieldContext();
+                QString plain;
+                auto flush = [&] {
+                    if (!plain.isEmpty())
+                        cursor.insertText(hyphens ? hyphenator->withSoftHyphens(plain) : plain, cf);
+                    plain.clear();
+                };
+                for (qsizetype k = 0; k < segText.size(); ++k) {
+                    const QChar ch = segText.at(k);
+                    if (ch == QChar(kVariableStart)) {
+                        const qsizetype end = segText.indexOf(QChar(kVariableEnd), k + 1);
+                        if (end > k) {
+                            flush();
+                            const QString spec = segText.mid(k + 1, end - k - 1);
+                            if (withHyphens && spec.startsWith(QLatin1String("fn:"))) {
+                                // Fussnote: hochgestellte Nummer (fortlaufend im Dokument), Text als Eigenschaft für den Satz
+                                if (footnoteNumber < 0)
+                                    footnoteNumber = (m_variables ? m_variables(ctx.page, QStringLiteral("fnbase:%1").arg(chainHead())).toInt() : 0) + 1;
+                                QTextCharFormat mark = cf;
+                                mark.setVerticalAlignment(QTextCharFormat::AlignSuperScript);
+                                mark.setProperty(kFootnoteFormatProperty, spec.mid(3));
+                                cursor.insertText(QString::number(footnoteNumber++), mark);
+                                k = end;
+                                continue;
+                            }
+                            if (withHyphens) {
+                                const QString value = m_variables ? m_variables(ctx.page, spec) : QString();
+                                if (!value.isEmpty())
+                                    cursor.insertText(value, cf);
+                            } else {
+                                QTextCharFormat field = cf;
+                                field.setProperty(kVariableProperty, spec);
+                                cursor.insertText(variableLabel(spec), field);
+                            }
                             k = end;
                             continue;
                         }
-                        if (withHyphens) {
-                            const QString value = m_variables ? m_variables(ctx.page, spec) : QString();
-                            if (!value.isEmpty())
-                                cursor.insertText(value, cf);
-                        } else {
-                            QTextCharFormat field = cf;
-                            field.setProperty(kVariableProperty, spec);
-                            cursor.insertText(variableLabel(spec), field);
-                        }
-                        k = end;
+                    }
+                    if (ch != QChar(kPageNumberField) && ch != QChar(kPageCountField)) {
+                        plain += ch;
                         continue;
                     }
-                }
-                if (ch != QChar(kPageNumberField) && ch != QChar(kPageCountField)) {
-                    plain += ch;
-                    continue;
+                    flush();
+                    if (withHyphens) {
+                        cursor.insertText(QString::number(ch == QChar(kPageNumberField) ? ctx.page : ctx.count), cf);
+                    } else {
+                        QTextCharFormat field = cf;
+                        field.setProperty(kFieldProperty, int(ch.unicode()));
+                        cursor.insertText(QStringLiteral("#"), field);
+                    }
                 }
                 flush();
-                if (withHyphens) {
-                    cursor.insertText(QString::number(ch == QChar(kPageNumberField) ? ctx.page : ctx.count), cf);
-                } else {
-                    QTextCharFormat field = cf;
-                    field.setProperty(kFieldProperty, int(ch.unicode()));
-                    cursor.insertText(QStringLiteral("#"), field);
-                }
             }
-            flush();
         }
     }
     prepareLayout(*doc);
@@ -688,6 +737,88 @@ const QRegularExpression& mergePattern()
 void TextObject::setDefaultMergeRecord(const MergeRecord& record)
 {
     s_defaultMerge = record;
+}
+
+void TextObject::setHighlightFields(bool on)
+{
+    s_highlightFields = on;
+}
+
+bool TextObject::highlightFields()
+{
+    return s_highlightFields;
+}
+
+TextObject::ScreenScope::ScreenScope() : m_saved(t_screenPaint)
+{
+    t_screenPaint = true;
+}
+
+TextObject::ScreenScope::~ScreenScope()
+{
+    t_screenPaint = m_saved;
+}
+
+namespace {
+TextObject::ShrinkState s_defaultShrink;
+thread_local const TextObject::ShrinkState* t_shrink = nullptr;
+thread_local double t_forcedScale = 0.0;
+const TextObject::ShrinkState& shrinkState()
+{
+    return t_shrink ? *t_shrink : s_defaultShrink;
+}
+} // namespace
+
+void TextObject::setDefaultShrink(const ShrinkState& state)
+{
+    s_defaultShrink = state;
+}
+
+TextObject::ShrinkScope::ShrinkScope(const ShrinkState& state) : m_saved(t_shrink), m_state(state)
+{
+    t_shrink = &m_state;
+}
+
+TextObject::ShrinkScope::~ShrinkScope()
+{
+    t_shrink = m_saved;
+}
+
+bool TextObject::fitsAt(const QSizeF& page, double scale) const
+{
+    const double saved = t_forcedScale;
+    t_forcedScale = scale;
+    std::unique_ptr<QTextDocument> doc = toDocument(true);
+    prepareLayout(*doc);
+    t_forcedScale = saved;
+    const double u = kUnitsPerMm;
+    // Ohne boundingRect()/frameSize(): beide bauen den Zwischenspeicher, der nicht mit einem fremden Faktor gefüllt werden darf
+    const QTransform t = transform();
+    if (m_kind == Kind::Paragraph) {
+        const double needed = doc->size().height() / u;
+        const double available = m_autoHeight ? page.height() - t.dy() : m_frame.height();
+        return needed <= available + 0.3;
+    }
+    return doc->idealWidth() / u <= page.width() - std::max(0.0, t.dx()) + 0.3;
+}
+
+double TextObject::shrinkScale() const
+{
+    if (t_forcedScale > 0)
+        return t_forcedScale;
+    const ShrinkState& st = shrinkState();
+    if (!st.on || mergeRecord().id == 0 || !hasFields())
+        return 1.0;
+    if (fitsAt(st.page, 1.0))
+        return 1.0;
+    double lo = kMinShrink, hi = 1.0;
+    if (!fitsAt(st.page, lo))
+        return lo; // passt auch so nicht: zählt als «zu lang»
+    for (int i = 0; i < 7; ++i) {
+        const double mid = (lo + hi) / 2;
+        (fitsAt(st.page, mid) ? lo : hi) = mid;
+    }
+    return lo;
 }
 
 const TextObject::MergeRecord& TextObject::mergeRecord()
@@ -836,7 +967,7 @@ const TextObject::Cache& TextObject::cache() const
 {
     if (hasFields()) {
         const FieldContext f = fieldContext();
-        std::shared_ptr<const Cache>& slot = m_fieldCaches[{f.page, f.count, mergeRecord().id, hasVariables() ? m_variableRevision : 0}];
+        std::shared_ptr<const Cache>& slot = m_fieldCaches[{f.page, f.count, mergeRecord().id + (shrinkState().on ? 0x40000000 : 0) + (highlightActive() ? 0x20000000 : 0), hasVariables() ? m_variableRevision : 0}];
         if (!slot)
             slot = buildCache();
         m_cache = slot; // Folgerahmen teilen den zuletzt gesetzten

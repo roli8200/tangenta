@@ -284,6 +284,21 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("doc/layout/multiArrangement"), 0},
         {QStringLiteral("doc/layout/multiColumns"), 4},
         {QStringLiteral("doc/layout/multiSpacing"), 40.0},
+        // Druckdialog (Datei > Drucken): was zuletzt für dieses Dokument eingestellt wurde
+        {QStringLiteral("doc/print/saved"), false},
+        {QStringLiteral("doc/print/range"), 0},
+        {QStringLiteral("doc/print/pages"), QString()},
+        {QStringLiteral("doc/print/parity"), 0},
+        {QStringLiteral("doc/print/copies"), 1},
+        {QStringLiteral("doc/print/collate"), true},
+        {QStringLiteral("doc/print/paper"), QString()},
+        {QStringLiteral("doc/print/orientation"), 0},
+        {QStringLiteral("doc/print/scale"), 0},
+        {QStringLiteral("doc/print/percent"), 100},
+        {QStringLiteral("doc/print/duplex"), 0},
+        {QStringLiteral("doc/print/color"), 0},
+        {QStringLiteral("doc/print/bitmap"), false},
+        {QStringLiteral("doc/print/dpi"), 300},
         {QStringLiteral("doc/label/labels"), 0},
         {QStringLiteral("doc/label/type"), QString()},
         {QStringLiteral("doc/label/name"), QString()},
@@ -295,6 +310,25 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("doc/label/top"), 0.0},
         {QStringLiteral("doc/label/hgap"), 0.0},
         {QStringLiteral("doc/label/vgap"), 0.0},
+        // Bogengrösse (0 = alte Dokumente: über den Namen), Form (0 Rechteck, 1 rund, 2 oval, 3 CD/DVD), Eckenradius,
+        // Aussenradius und Lochradius, weitere Etiketten ausserhalb des Rasters («x,y;x,y»)
+        {QStringLiteral("doc/label/sheetW"), 0.0},
+        {QStringLiteral("doc/label/sheetH"), 0.0},
+        {QStringLiteral("doc/label/shape"), 0},
+        {QStringLiteral("doc/label/corner"), 0.0},
+        {QStringLiteral("doc/label/outer"), 0.0},
+        {QStringLiteral("doc/label/hole"), 0.0},
+        {QStringLiteral("doc/label/extra"), QString()},
+        // Beim Drucken: erster Platz (1-basiert), 0 jede Seite ein Etikett / 1 füllt den Bogen / 2 n-mal, n, Ränder mitdrucken
+        {QStringLiteral("doc/label/start"), 1},
+        {QStringLiteral("doc/label/fill"), 0},
+        {QStringLiteral("doc/label/repeat"), 2},
+        {QStringLiteral("doc/label/marks"), false},
+        // Etiketten aus einer Tabelle füllen: Tabelle und Einstellungen als JSON (LabelFill.h), leer = ohne Tabelle
+        {QStringLiteral("doc/label/table"), QString()},
+        // «Einfach»: Zweck des Etiketts (LabelPurposes.h) und schon benutzte Plätze des ersten Bogens (1-basiert, durch Komma)
+        {QStringLiteral("doc/label/purpose"), QString()},
+        {QStringLiteral("doc/label/used"), QString()},
         // --- Hintergrund
         {QStringLiteral("doc/background/type"), 0},
         {QStringLiteral("doc/background/color"), QStringLiteral("#ffffff")},
@@ -398,6 +432,7 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("global/web/braveKey"), QString()},
         {QStringLiteral("global/print/style"), 0},
         {QStringLiteral("global/print/currentOnly"), false},
+        {QStringLiteral("global/print/printer"), QString()}, // zuletzt benutzter Drucker
         {QStringLiteral("global/print/driver"), QString()},
         {QStringLiteral("global/print/textAsGraphics"), false},
         {QStringLiteral("global/print/softwareClip"), false},
@@ -405,6 +440,8 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("global/print/beziers"), false},
         {QStringLiteral("global/print/bands"), false},
         {QStringLiteral("global/print/pageSize"), false},
+        // Papier beim Drucken: 0 = nach der Seite drehen (je Bogen), 1 = Hochformat, 2 = Querformat
+        {QStringLiteral("global/print/orientation"), 0},
         {QStringLiteral("global/bitmapfx/preview"), 3},
         {QStringLiteral("global/bitmapfx/lastValues"), false},
         {QStringLiteral("global/filters/inactive"), QString()},
@@ -417,6 +454,11 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("global/color/paletteDialog"), true},
         // QR-Rechnung (Optionen > Global > QR-Rechnung): Zahlungsempfänger für alle QR-Rechnungen mit «Zahlungsempfänger
         // aus den Optionen»; Währung (0 CHF, 1 EUR) und Sprache (0 Sprache der Seite, 1–5 de fr it en rm) neuer QR-Rechnungen
+        // «Meine Adresse» (Absenderetiketten in «Einfach»); leer = Zahlungsempfänger der QR-Rechnung
+        {QStringLiteral("global/me/name"), QString()},
+        {QStringLiteral("global/me/street"), QString()},
+        {QStringLiteral("global/me/postalCode"), QString()},
+        {QStringLiteral("global/me/town"), QString()},
         {QStringLiteral("global/qrbill/account"), QString()},
         {QStringLiteral("global/qrbill/name"), QString()},
         {QStringLiteral("global/qrbill/street"), QString()},

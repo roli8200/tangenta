@@ -316,6 +316,7 @@ public:
         setAttribute(Qt::WA_Hover);
         setLandscape(false);
     }
+    bool isLabels() const { return m_format.id == QLatin1String("etiketten"); }
     QSize sizeHint() const override { return m_blank ? QSize(104, 90) : QSize(136, 112); }
     // Leere Seite: gezeigtes und angelegtes Mass
     QSizeF pageSize() const { return m_landscape ? m_format.size.transposed() : m_format.size; }
@@ -363,7 +364,16 @@ protected:
             p.setPen(QPen(theme::pick(QColor(0xb8, 0xbd, 0xc4), QColor(0x5a, 0x5f, 0x67)), 1));
             p.drawRoundedRect(page, 2, 2);
         }
-        if (!m_format.size.isEmpty() && !m_blank) {
+        if (isLabels()) {
+            // Bogen mit 2 × 4 Etiketten
+            p.setPen(Qt::NoPen);
+            p.setBrush(QColor(0x2f, 0x6f, 0xcf, 150));
+            const int cols = 2, rows = 4;
+            const double gap = 2.5, cellW = (page.width() - 3 * gap) / cols, cellH = (page.height() - (rows + 1) * gap) / rows;
+            for (int r = 0; r < rows; ++r)
+                for (int c = 0; c < cols; ++c)
+                    p.drawRoundedRect(QRectF(page.left() + gap + c * (cellW + gap), page.top() + gap + r * (cellH + gap), cellW, cellH), 1.5, 1.5);
+        } else if (!m_format.size.isEmpty() && !m_blank) {
             // Andeutung von Inhalt: Titelbalken in Markenblau
             p.setPen(Qt::NoPen);
             p.setBrush(QColor(0x2f, 0x6f, 0xcf, 150));
@@ -685,6 +695,9 @@ QList<StartPanel::Format> StartPanel::formats()
         // wie «Präsentation 16:9» in «Grösse ändern …» und der oberen Leiste (PageFormats)
         {QStringLiteral("praesentation"), tr("Präsentation 16:9"), tr("%1 × %2 px").arg(1920).arg(1080), {1920 * px, 1080 * px}, true,
          tr("Folien Vortrag Bildschirm Breitbild")},
+        // Etikettenbogen: öffnet den Dialog «Etiketten» (Zweck, dann Bogen) (id «etiketten», Grösse nur für die Kachel)
+        {QStringLiteral("etiketten"), tr("Etiketten"), tr("Adressen, Aufkleber, CD"), {210, 297}, false,
+         tr("Etikett Etiketten Aufkleber Adressetikett Adressetiketten Label Labels Sticker Namensschild Versand Avery Zweckform Herma")},
     };
 }
 
@@ -917,7 +930,9 @@ QWidget* StartPanel::buildHome()
         m_formatTiles.append({f, tile});
         m_formatFields << templates::searchFields(f.name, f.detail, f.keywords);
         connect(tile, &QAbstractButton::clicked, this, [this, f] {
-            if (f.size.isEmpty())
+            if (f.id == QLatin1String("etiketten"))
+                emit labelsRequested(); // Dialog «Etiketten»
+            else if (f.size.isEmpty())
                 emit newRequested(); // Eigene Grösse: Dialog «Neues Dokument erstellen»
             else
                 emit formatRequested(f.name, f.size, f.pixels);

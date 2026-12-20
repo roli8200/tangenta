@@ -28,15 +28,16 @@ Manche Aufgaben brauchen mehrere Befehle in der richtigen Reihenfolge: ein Heft 
 
 Sie wollen ein Dokument auf Ihrem Büro- oder Heimdrucker ausgeben, ganz oder einzelne Seiten, ein- oder beidseitig.
 
-1. Prüfen Sie die Seiten mit **Datei > Druckvorschau …**. Die Vorschau zeigt jede Seite so, wie sie aufs Papier kommt.
-2. Wählen Sie **Datei > Drucken …** (`Strg+P`). Es öffnet sich der Druckdialog Ihres Systems.
-3. Wählen Sie den Drucker und unter dem Seitenbereich **alle Seiten**, die **aktuelle Seite** oder einen Bereich von … bis ….
-4. **Beidseitig:** Schalten Sie den beidseitigen Druck in den Einstellungen des Druckers ein (im Druckdialog meist unter «Eigenschaften» oder «Einstellungen»). Für Seiten im Hochformat wenden Sie an der langen Kante, für Querformat an der kurzen.
-5. Klicken Sie **Drucken**.
+1. Wählen Sie **Datei > Drucken …** (`Strg+P`). Es öffnet sich der Druckdialog; rechts zeigt die Vorschau das Blatt so, wie es aufs Papier kommt.
+2. Wählen Sie unter **Allgemein** den **Drucker**. Das **Papier** richtet sich nach der Seite: Mit **Seite: Ausrichtung anpassen** (Vorgabe) kommen Seiten im Querformat auf Papier im Querformat, auch wenn Hoch- und Querformat im selben Auftrag wechseln.
+3. Wählen Sie den **Druckbereich**: **Alle Seiten**, die **aktuelle Seite**, die **Auswahl** oder **Seiten:** mit Eingabe wie `1-3, 5`. Mit **Nur ungerade** und **Nur gerade** drucken Sie von Hand beidseitig.
+4. Stellen Sie die **Kopien** ein und, wenn der Drucker es kann, **Beidseitig:** im Reiter **Layout** (**Lange Kante** für Seiten im Hochformat, **Kurze Kante** für Querformat).
+5. Auf dem Reiter **Farbe** wählen Sie **Farbe**, **Graustufen** oder **Schwarzweiss**. Der Reiter **Probleme** warnt, wenn zum Beispiel eine Seite grösser als das Papier ist und abgeschnitten würde; ein Klick zeigt die Stelle im Dokument.
+6. Klicken Sie **Drucken**. **Druckvorschau** zeigt vorher die grosse Vorschau, **Übernehmen** merkt die Einstellungen, ohne zu drucken.
 
-**Papier und Seitengrösse:** Ohne weitere Einstellung setzt TANGENTA jede Seite mittig aufs Papier und verkleinert sie, wenn sie nicht passt; vergrössert wird nie. Soll das Papier der Seitengrösse folgen (zum Beispiel A3-Seiten auf einem A3-Drucker), schalten Sie unter **Extras > Optionen … > Global > Drucken > Treiberkompatibilität** die Option **Drucker kann Dokumentseitengrössen anpassen** ein. Wollen Sie meist nur die aktuelle Seite drucken, setzen Sie unter **Global > Drucken** den Haken **Standardmässig nur aktuelle Seite drucken**.
+**Papier und Seitengrösse:** Standardmässig druckt TANGENTA in der tatsächlichen Grösse (100 %), mittig auf dem Papier. Ist die Seite grösser als das Papier, wählen Sie **An Papier anpassen** (verkleinert) oder ein grösseres Papier unter **Papier:** (Reiter **Layout**). Wollen Sie meist nur die aktuelle Seite drucken, setzen Sie unter **Extras > Optionen … > Global > Drucken** den Haken **Standardmässig nur aktuelle Seite drucken**. Wiederkehrende Einstellungen speichern Sie unten als **Druckstil**.
 
-**Farben:** TANGENTA gibt die Farben des Dokuments (RGB) an den Druckertreiber; Farbanpassungen wie Sparmodus oder Graustufen stellen Sie im Treiber ein. Leuchtende Bildschirmfarben wirken auf Papier oft matter.
+**Farben:** TANGENTA gibt die Farben des Dokuments (RGB) an den Druckertreiber; Farbanpassungen wie Sparmodus stellen Sie unter **Druckereinstellungen …** ein. Graustufen und Schwarzweiss rechnet TANGENTA selbst um. Leuchtende Bildschirmfarben wirken auf Papier oft matter.
 
 **Etiketten und Faltkarten:** Ist unter **Extras > Optionen … > Dokument > Etikett** ein Etikettenbogen gewählt, kommt jede Seite auf das nächste Etikett. Ein Layout unter **Dokument > Layout** (**Buch**, **Heft**, **Klappkarte**, **Faltkarte horizontal**, **Faltkarte vertikal**, **Parallelfalz**) verteilt mehrere Seiten auf ein Blatt. Siehe [Etiketten](12-dateien.md#labels).
 
@@ -153,11 +154,13 @@ Sie wollen eine Visitenkarte, ein Namensschild oder ein Etikett mehrfach auf ein
 
 **Auf einen Etikettenbogen**
 
-1. Wählen Sie unter **Extras > Optionen … > Dokument > Etikett** **Etiketten** und in der Liste **Etikettenarten** Ihren Bogen; fehlt er, geben Sie die Masse mit **Etikett anpassen …** ein. Mit **OK** werden die Seiten so gross wie ein Etikett.
-2. Gestalten Sie für jedes Etikett eine Seite. Sollen alle Etiketten gleich sein, duplizieren Sie die fertige Seite (**Layout > Seite duplizieren …**), bis der Bogen voll ist.
-3. **Datei > Drucken …**: Jede Seite kommt auf das nächste Etikett des Bogens.
+1. Wählen Sie unter **Extras > Optionen … > Dokument > Etikett** **Etiketten** und suchen Sie Ihren Bogen im Baum **Etikettenarten**, zum Beispiel mit der Artikelnummer vom Packungsaufdruck («L7160») oder der Grösse («70 x 37»). Fehlt er, geben Sie die Masse mit **Etikett anpassen …** ein und speichern sie als eigenes Etikett. Mit **OK** werden die Seiten so gross wie ein Etikett.
+2. Gestalten Sie für jedes Etikett eine Seite. Sollen alle Etiketten gleich sein, stellen Sie unter **Beim Drucken** **Jede Seite:** auf **füllt den ganzen Bogen**; sonst gibt jede Seite ein Etikett.
+3. Ist der Bogen schon angebrochen, tragen Sie unter **Beginnen bei Etikett Nr.:** das erste freie Etikett ein.
+4. **Datei > Drucken …**: Jede Seite kommt auf ihr Etikett. Als Datei: **Datei > Exportieren …** als PDF, **Etikettenbögen (zum Drucken)**.
+Für Adressen aus einer Tabelle: [Seriendruck](12-dateien.md#dlg-print-merge); jeder Datensatz kommt auf das nächste Etikett. In «Einfach» geht es mit der Liste neben dem Etikett: Zweck **Adressen** wählen, **Importieren …**, die Spalten stehen als Platzhalter im Etikett, siehe [Etiketten](21-einfach.md#simple-labels).
 
-> **Achtung:** Drucken Sie zuerst auf gewöhnliches Papier und legen Sie es gegen das Licht auf einen Etikettenbogen. Druckt der Drucker versetzt, korrigieren Sie **Rand links (mm):** und **Rand oben (mm):** unter **Etikett anpassen …**.
+> **Achtung:** Drucken Sie zuerst auf gewöhnliches Papier und legen Sie es gegen das Licht auf einen Etikettenbogen. Druckt der Drucker versetzt, korrigieren Sie **Rand links** und **Rand oben** unter **Etikett anpassen …**. Für den Probedruck schalten Sie **Etikettenränder mitdrucken** ein.
 
 Mehr dazu: [Etiketten](12-dateien.md#labels), [Ausschiessen](12-dateien.md#dlg-imposition).
 
@@ -189,7 +192,7 @@ Sie wollen dasselbe Dokument mehrmals mit wechselnden Angaben drucken, etwa Einl
 5. **Auswahl:** Unter **Datensätze:** schränken Sie bei Bedarf ein, zum Beispiel «1-3, 7»; leer heisst alle.
 6. **Ausgeben:** **Als PDF speichern …** schreibt alle Datensätze in ein PDF (jeder Datensatz mit allen Seiten), **Drucken …** schickt sie an den Drucker.
 
-> **Achtung:** Der Seriendruck gibt jede Seite auf einem eigenen Blatt aus. Für mehrere Namensschilder auf einem Bogen speichern Sie die Datensätze als PDF und drucken dieses mehrfach je Blatt aus einem PDF-Programm, oder Sie gestalten die Schilder mit [Etiketten](12-dateien.md#labels).
+> **Achtung:** Der Seriendruck gibt jede Seite auf einem eigenen Blatt aus. Für mehrere Namensschilder oder Adressen auf einem Bogen wählen Sie vorher unter **Dokument > Etikett** den [Etikettenbogen](12-dateien.md#labels): Dann kommt jeder Datensatz auf das nächste Etikett.
 
 Mehr dazu: [Seriendruck](12-dateien.md#dlg-print-merge).
 

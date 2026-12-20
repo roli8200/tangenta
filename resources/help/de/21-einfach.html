@@ -387,7 +387,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-topbar">Obere Leiste</a></td>
 <td>darunter</td>
-<td>Startseite, Rückgängig, Name und Format des Dokuments, <strong>Grösse ändern …</strong>, <strong>Suchen</strong></td>
+<td>Startseite, Rückgängig, Name und Format des Dokuments, <strong>Grösse ändern …</strong>, <strong>Suchen</strong>, <strong>Optionen</strong> (Zahnrad)</td>
 </tr>
 <tr>
 <td><a href="#simple-context">Kontextleiste</a></td>
@@ -444,7 +444,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><strong>Fenster</strong></td>
-<td>Perspektive</td>
+<td>Perspektive, <strong>Optionen …</strong> (<code>Strg+J</code>)</td>
 </tr>
 <tr>
 <td><strong>Hilfe</strong></td>
@@ -494,6 +494,10 @@ AskPerspective=0
 <td>Präsentation 16:9</td>
 <td>1920 × 1080 px</td>
 </tr>
+<tr>
+<td>Etiketten</td>
+<td>Bogen mit Etiketten, siehe <a href="#simple-labels">Etiketten</a></td>
+</tr>
 </tbody>
 </table>
 <p><strong>Leere Seite:</strong> Die ruhigere Reihe darunter legt ein leeres Dokument in einem Papierformat an: <strong>A3</strong>, <strong>A4</strong>, <strong>A5</strong> und <strong>A6</strong>; ist Windows auf die USA oder Kanada eingestellt, auch <strong>Letter</strong> und <strong>Legal</strong>. Der Schalter <strong>Hochformat | Querformat</strong> dreht die Vorschau der Kacheln und die neue Seite (A4 quer = 297 × 210 mm); TANGENTA merkt sich die Wahl. <strong>Eigene Grösse …</strong> am Ende der Reihe öffnet den Dialog <a href="01-erste-schritte.html#dlg-new-document">Neues Dokument erstellen</a>. Die Suche findet auch diese Formate («A4», «leer»).</p>
@@ -537,8 +541,16 @@ AskPerspective=0
 <td>dasselbe Dokument in einem anderen Format, siehe <a href="#simple-resize">Grösse ändern</a></td>
 </tr>
 <tr>
+<td><strong>Etikettenbogen …</strong></td>
+<td>nur in einem <a href="#simple-labels">Etikettendokument</a>: anderen Bogen wählen; daneben <strong>Platzhalter | Daten</strong> und <strong>Feld einfügen</strong></td>
+</tr>
+<tr>
 <td><strong>Suchen</strong></td>
 <td>öffnet die <a href="#simple-command-search">Befehlssuche</a>: jeden Befehl und die Hilfe finden, auch mit <code>/</code></td>
+</tr>
+<tr>
+<td><strong>Optionen</strong> (Zahnrad, ganz rechts)</td>
+<td>öffnet die <a href="20-optionen.html">Optionen</a>: Einstellungen für Programm und Dokument. Dasselbe tut <strong>Fenster &gt; Optionen …</strong> (<code>Strg+J</code>); auch die Befehlssuche findet «Optionen»</td>
 </tr>
 </tbody>
 </table>
@@ -1298,11 +1310,12 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Ist das Dokument mit keinem CI-Paket verknüpft, sagt das Register das und bietet <strong>CI-Paket verknüpfen …</strong> an (siehe <a href="17-ci-projekte.html#dlg-ci-link">Dokument mit einem CI verknüpfen</a>). Darunter stehen die <strong>Farben des Dokuments</strong>: Ein Klick auf eine Farbe öffnet die Farbwahl, die gewählte Farbe ersetzt sie im ganzen Dokument, auf allen Seiten, in einem Rückgängig-Schritt (wie <a href="#simple-color-replace">Farbe überall ändern</a>).</p>
+<p>Ohne CI-Paket beginnt das Register mit der Karte <strong>Aktueller Stil</strong> (siehe unten). Darunter stehen die Farben, die <strong>im Dokument verwendet</strong> werden: Ein Klick auf eine Farbe öffnet die Farbwahl, die gewählte Farbe ersetzt sie im ganzen Dokument, auf allen Seiten, in einem Rückgängig-Schritt (wie <a href="#simple-color-replace">Farbe überall ändern</a>). Dann folgen die Brandings, ganz unten die Zeile <strong>CI-Paket verknüpfen …</strong> (siehe <a href="17-ci-projekte.html#dlg-ci-link">Dokument mit einem CI verknüpfen</a>). Mit CI-Paket steht dessen Karte oben, die Karte <strong>Aktueller Stil</strong> darunter.</p>
 <h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>Stil des Dokuments</h3>
-<p>Unter <strong>Stil des Dokuments</strong> ändern Sie Farben und Schriften für das ganze Dokument auf einmal: alle Seiten, ein Klick, ein Rückgängig-Schritt. So bringen Sie eine Vorlage in Sekunden in die Farben Ihres Vereins oder Ihrer Firma, auch ohne CI-Paket.</p>
+<p>Die Karte <strong>Aktueller Stil</strong> zeigt auf einen Blick, was im Dokument gilt: oben der Name des Brandings (oder <strong>Eigener Stil</strong>, mit <strong>(angepasst)</strong>, wenn Sie danach eine Farbe oder Schrift geändert haben), darunter die fünf Farbrollen und die Titel- und Textschrift, zuunterst eine kleine Vorschau. Mit der Karte ändern Sie Farben und Schriften für das ganze Dokument auf einmal: alle Seiten, ein Klick, ein Rückgängig-Schritt. So bringen Sie eine Vorlage in Sekunden in die Farben Ihres Vereins oder Ihrer Firma, auch ohne CI-Paket.</p>
+<p>Der Stil ist ein Zustand des Dokuments und wird mit ihm gespeichert, auch wenn das Dokument noch leer ist: Wählen Sie ein Branding, eine Farbe oder eine Schrift, kommen neue Elemente, Layouts und Texte gleich in diesem Stil. Ältere Dokumente ohne gespeicherten Stil zeigen die Farben und Schriften, die TANGENTA in ihren Objekten findet.</p>
 <h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>Farbrollen</h4>
-<p>TANGENTA ordnet die Farben des Dokuments fünf Rollen zu und zeigt sie als runde Felder:</p>
+<p>Der Stil hat fünf Farbrollen, als runde Felder mit dem Namen darunter (der Farbwert steht in der Kurzinfo):</p>
 <table>
 <thead>
 <tr>
@@ -1339,14 +1352,14 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Ein Klick auf ein Feld öffnet die Farbwahl (mit <strong>Weitere Farben …</strong>); die neue Farbe ersetzt die Rolle im ganzen Dokument. Hellere und dunklere Töne derselben Farbe gehen mit: Eine zarte Tönung der Hauptfarbe wird eine zarte Tönung der neuen. Ein gestricheltes Feld heisst, dass die Rolle im Dokument noch fehlt; auch dann öffnet ein Klick die Farbwahl: Beim Hintergrund setzt sie die Hintergrundfarbe der Seiten, bei den anderen Rollen kommen neue Elemente, Layouts und Texte in dieser Farbe.</p>
+<p>Ein Klick auf ein Feld öffnet die Farbwahl (mit <strong>Weitere Farben …</strong>); die neue Farbe ersetzt die Rolle im ganzen Dokument. Hellere und dunklere Töne derselben Farbe gehen mit: Eine zarte Tönung der Hauptfarbe wird eine zarte Tönung der neuen. Auch wenn keine Objekte in dieser Rolle im Dokument sind, gilt die Farbe sofort: Beim Hintergrund setzt sie die Hintergrundfarbe der Seiten, bei den anderen Rollen kommen neue Elemente, Layouts und Texte in dieser Farbe. Ein Dokument ohne Stil zeigt für fehlende Rollen eine ruhige Grundfarbe.</p>
 <h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Schriften des Dokuments</h4>
-<p>Unter den Farbrollen stehen die <strong>Titelschrift</strong> (die grösste Schrift im Dokument) und die <strong>Textschrift</strong> (die Schrift mit den meisten Zeichen), jede in ihrer eigenen Schrift geschrieben. Ein Klick öffnet eine Liste mit Suchfeld; die gewählte Schrift gilt für alle Titel bzw. den ganzen übrigen Text, die Absatzstile ändern sich mit, ein Rückgängig-Schritt. Als Titel gilt, was deutlich grösser ist als der Fliesstext (mindestens ein Viertel), Absätze mit einem Titelstil und die Texte «Überschrift» und «Untertitel» aus dem Register Text.</p>
+<p>Unter den Farbrollen stehen die <strong>Titelschrift</strong> (die grösste Schrift im Dokument) und die <strong>Textschrift</strong> (die Schrift mit den meisten Zeichen), jede in ihrer eigenen Schrift geschrieben; ohne Text im Dokument gilt die gespeicherte Schrift des Stils. Ein Klick öffnet eine Liste mit Suchfeld; die gewählte Schrift gilt für alle Titel bzw. den ganzen übrigen Text, die Absatzstile ändern sich mit, ein Rückgängig-Schritt. Als Titel gilt, was deutlich grösser ist als der Fliesstext (mindestens ein Viertel), Absätze mit einem Titelstil und die Texte «Überschrift» und «Untertitel» aus dem Register Text.</p>
 <h4 id="simple-marke-brandings"><a name="simple-marke-brandings"></a>Brandings</h4>
 <p>Ein <strong>Branding</strong> ist ein Satz aus Farben und Schriften: eine Farbpalette aus fünf Farben, eine für jede Rolle, und ein Schriftpaar aus Titel- und Textschrift. Es gibt rund 100 Brandings, nach Kategorien geordnet: <strong>Professionell</strong>, <strong>Modern</strong>, <strong>Elegant</strong>, <strong>Broschüre</strong>, <strong>Warm</strong>, <strong>Kühl</strong>, <strong>Natur</strong>, <strong>Verspielt</strong>, <strong>Frühling</strong>, <strong>Sommer</strong>, <strong>Herbst</strong>, <strong>Winter</strong>, <strong>Retro</strong> und <strong>Festlich</strong>. Jede Kategorie zeigt eine Reihe mit drei Beispielen; <strong>Alle anzeigen ›</strong> zeigt die ganze Kategorie, <strong>‹ Alle Brandings</strong> führt zurück. Die Kacheln zeigen eine kleine Seite in den Farben des Brandings mit Titel in der Titelschrift.</p>
 <p>Fahren Sie mit der Maus kurz über ein Branding, erscheint neben dem Seitenstreifen eine grosse Beispielseite: Titel und Untertitel in der Titelschrift, ein Absatz in der Textschrift, die Farbflächen in Haupt-, Zweit- und Akzentfarbe, die Hintergrundfarbe als Seite und ein Fotofeld als Platzhalter. So sehen Sie Farben und Schriften genau, ohne etwas zu ändern. Die Vorschau verschwindet, sobald die Maus die Kachel verlässt.</p>
 <p>Ein Klick wendet das Branding aufs ganze Dokument an, in einem Rückgängig-Schritt. Die Farben färben das Dokument um: Flächen, Verläufe, Muster, Konturen, Text, Blockschatten, Tabellen und Diagramme, dazu die Absatzstile, die <a href="05-fuellung-kontur.html">Dokumentpalette</a> und die Hintergrundfarbe der Seiten. Hat das Dokument noch keinen Hintergrund und ist der Grund der Palette nicht weiss, bekommen die Seiten ihn als Hintergrundfarbe, damit zum Beispiel helle Schrift einer dunklen Palette lesbar bleibt. Ist der Grund dagegen dunkel oder kräftig farbig (etwa ein rotes Plakat mit weisser Schrift) und die Palette hell, bleiben hell und dunkel, wie sie sind: Der Grund nimmt die Hauptfarbe der Palette (bzw. ihre dunkle Textfarbe), die Schrift ihren hellen Grund. Die Schriften: Alle Titel kommen in die Titelschrift, der übrige Text in die Textschrift.</p>
-<p>Das gewählte Branding gilt danach als Stil des Dokuments und wird mit ihm gespeichert: Neue Formen, Sticker, Layouts, Texte und Schriftkombinationen kommen in seinen Farben und Schriften. Das gewählte Branding ist umrandet. Eine grau dargestellte Kachel braucht eine Schrift, die auf Ihrem Rechner fehlt; ihre Kurzinfo und der Hinweis darüber führen zu <strong>Schriften installieren …</strong>.</p>
+<p>Das gewählte Branding gilt danach als Stil des Dokuments und wird mit ihm gespeichert: Neue Formen, Sticker, Layouts, Texte und Schriftkombinationen kommen in seinen Farben und Schriften. Das gewählte Branding ist umrandet, solange Sie es nicht angepasst haben. Eine grau dargestellte Kachel braucht eine Schrift, die auf Ihrem Rechner fehlt; ihre Kurzinfo und der Hinweis darüber führen zu <strong>Schriften installieren …</strong>.</p>
 <h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>Was bleibt</h4>
 <p>Gesperrte Objekte und Ebenen behalten Farben und Schriften (der gesperrte Hintergrund auf der Ebene «Hintergrund» färbt sich mit), ebenso Fotos und Mockups. Farben, die mit einer Hausfarbe des CI verknüpft sind, bleiben mit dem CI verbunden.</p>
 <p>Mit CI-Paket steht zuerst das <strong>CI</strong> als Branding (Hausfarben und Schriften des CI). Erlaubt das CI keine fremden Farben und Schriften, gibt es nur dieses; erlaubt es nur eines von beiden, ändern die Brandings nur den erlaubten Teil.</p>
@@ -2080,6 +2093,39 @@ AskPerspective=0
 <p>Der Inhalt wird gleichmässig skaliert und mittig gesetzt, nichts wird verzerrt. Passt das Seitenverhältnis nicht, bleibt am Rand Platz. Ein Foto ergänzt dort <strong>Erweitern</strong> (Bild mit KI erweitern) bis zum Rand. Ist das Seitenformat durch das CI gesperrt, meldet TANGENTA das und ändert nichts.</p>
 <blockquote>
 <p><strong>Tipp:</strong> Pixelformate rechnet TANGENTA mit 96 dpi in mm um. Beim Herunterladen als Bild entsteht das Bild genau in diesen Pixeln.</p>
+</blockquote>
+<h2 id="simple-labels"><a name="simple-labels"></a>Etiketten</h2>
+<p>Für Absender, Adressen, Beschriftungen, Gläser, Ordnerrücken, Namensschilder und runde Etiketten gibt es auf der <a href="#simple-start">Startseite</a> die Kachel <strong>Etiketten</strong>. Die Suche findet sie auch mit «Aufkleber», «Adressetikett» oder «label».</p>
+<p><strong>Zwei Schritte:</strong> Zuerst fragt der Dialog <strong>Wofür brauchen Sie Etiketten?</strong> Jede Kachel zeigt ein kleines Beispiel: <strong>Absender</strong>, <strong>Adressen</strong>, <strong>Beschriftungen</strong> (Kästchen, Fächer, Ablage), <strong>Gläser und Geschenke</strong>, <strong>Ordnerrücken</strong>, <strong>Namensschilder</strong>, <strong>Inventar</strong> (Nummern), <strong>Rund und CD/DVD</strong> und <strong>Eigene</strong> (leer). Danach fragt er <strong>Welcher Bogen?</strong> Tippen Sie die Nummer von der Packung ins Suchfeld (zum Beispiel «3474» oder «L7160»), oder wählen Sie eine der Kacheln. Oben stehen die zuletzt benutzten Bogen, darunter die passenden für Ihren Zweck. <strong>Alle Hersteller</strong> klappt die ganze Liste mit rund 1500 Bogen auf. <strong>Erstellen</strong> legt das Dokument an: Die Seite ist ein Etikett, schon gestaltet, in den Farben und Schriften des Dokuments.</p>
+<p>In einem Etikettendokument zeigt die obere Leiste die Grösse als «Etikett 70 × 37 mm (Avery Zweckform 3474)» und daneben <strong>Etikettenbogen …</strong>: Das öffnet nur den zweiten Schritt, um einen anderen Bogen zu wählen.</p>
+<p><strong>Links das Etikett, rechts die Liste:</strong> Rechts neben dem Etikett steht die Liste <strong>Was steht drauf?</strong>, daneben die fertigen <strong>Bogen</strong>. Die Liste ist eine Tabelle mit den Spalten des Zwecks (zum Beispiel Vorname, Nachname, Strasse, PLZ, Ort) und der Spalte <strong>Anzahl</strong> (Vorgabe 1; <strong>ganzer Bogen</strong> füllt alle freien Plätze). Zellen bearbeiten Sie direkt; unter der letzten Zeile wächst die Liste von selbst. Dazu:</p>
+<ul>
+<li><strong>Importieren …</strong> holt eine Liste aus Excel, Calc oder einer CSV-Datei (bei mehreren Blättern fragt TANGENTA nach dem Blatt). Enthält die Liste schon Zeilen, fragt es: ersetzen oder anhängen.</li>
+<li><strong>+ Zeile</strong> fügt eine leere Zeile an. Aus Excel kopierte Zellen oder eine Liste von Zeilen fügen Sie mit <code>Strg+V</code> ein; sie legen Zeilen an.</li>
+<li><strong>Zeilen löschen</strong> (oder <code>Entf</code>) löscht die gewählten Zeilen; mit der Maus wählen Sie mehrere. <strong>Rückgängig</strong> bringt sie zurück.</li>
+<li><strong>Spalte</strong> fügt Spalten hinzu, benennt sie um (auch Doppelklick auf den Spaltenkopf) oder löscht sie. Beim Umbenennen ziehen die Platzhalter im Etikett mit; löschen Sie eine Spalte, die das Etikett noch braucht, meldet die Liste es unter der Tabelle.</li>
+<li>Zeilen, deren Text auch verkleinert nicht auf das Etikett passt, stehen orange in der Liste.</li>
+</ul>
+<p><strong>Platzhalter im Etikett:</strong> Die Spalten stehen sichtbar als <strong>{Vorname}</strong>, <strong>{Nachname}</strong> und so weiter im Etikett, dezent hinterlegt (nur am Bildschirm, nicht im Ausdruck). Eigenen Text schreiben Sie einfach dazu, zum Beispiel «Absender: {Vorname} {Nachname}». Ein Hinweisband nach dem Importieren erklärt das einmal. Weitere Felder setzen Sie so:</p>
+<ul>
+<li>Klick auf einen <strong>Spaltenkopf</strong> der Liste, oder</li>
+<li><strong>Feld einfügen</strong> (in der Liste und in der oberen Leiste): setzt das Feld an die Schreibmarke, ohne Schreibmarke als neue Zeile ins Etikett.</li>
+</ul>
+<p>Leere Felder ergeben keine Leerzeile: Eine Zeile, die nur aus leeren Feldern besteht, entfällt. Über dem Etikett schaltet <strong>Platzhalter | Daten</strong> um: <strong>Daten</strong> zeigt das Etikett mit den Werten der gewählten Zeile der Liste.</p>
+<p><strong>Bogen:</strong> Der Streifen rechts zeigt die fertigen Bogen mit den echten Daten (Bogen 1, Bogen 2 …). Ein Klick auf ein Etikett im ersten Bogen markiert den Platz als <strong>schon benutzt</strong> (ein zweiter Klick macht ihn wieder frei). So drucken Sie einen angebrochenen Bogen weiter. <strong>Drucken</strong> druckt die Bogen, <strong>Probedruck</strong> druckt auf gewöhnliches Papier mit den Rändern aller Etiketten.</p>
+<h3 id="simple-labels-list"><a name="simple-labels-list"></a>Die Liste und die Bogen</h3>
+<p>Das Andockfenster rechts neben dem Etikett: die Liste <strong>Was steht drauf?</strong> und die fertigen Bogen, wie oben beschrieben.</p>
+<h3 id="simple-labels-address"><a name="simple-labels-address"></a>Meine Adresse für Absenderetiketten</h3>
+<p>Beim ersten Absenderetikett fragt TANGENTA einmal nach Name, Strasse, PLZ und Ort. Mit <strong>Merken</strong> gelten sie für alle weiteren Etiketten; ändern können Sie sie unter <strong>Optionen &gt; Global &gt; Meine Adresse</strong>.</p>
+<h3 id="simple-labels-numbers"><a name="simple-labels-numbers"></a>Nummern erzeugen</h3>
+<p><strong>Nummern erzeugen …</strong> legt fortlaufende Nummern in der Liste an: Vorsatz (zum Beispiel «INV-»), von, bis und Stellen.</p>
+<h3 id="simple-labels-cases"><a name="simple-labels-cases"></a>Die drei häufigen Fälle</h3>
+<p><strong>Ein Bogen Absenderetiketten:</strong> Zweck <strong>Absender</strong>, Bogen wählen, <strong>Erstellen</strong>. Ihre Adresse steht schon auf dem Etikett: aus <strong>Optionen &gt; Global &gt; Meine Adresse</strong>, sonst aus dem Zahlungsempfänger der QR-Rechnung; ist nichts hinterlegt, fragt TANGENTA einmal danach. Dasselbe Etikett steht auf allen Plätzen des Bogens; die <strong>Anzahl</strong> bestimmt, wie oft es gedruckt wird. <strong>Drucken</strong> gibt den Bogen aus.</p>
+<p><strong>Empfängeretiketten aus einer Adressliste:</strong> Zweck <strong>Adressen</strong>, Bogen wählen, <strong>Erstellen</strong>, dann <strong>Importieren …</strong> und die CSV- oder Excel-Datei wählen. Das Etikett zeigt die Spalten als Platzhalter; stehen auf dem Etikett schon eine Beispieladresse aus Ihrer Liste, macht TANGENTA Platzhalter daraus. In <strong>Daten</strong> blättern Sie durch die Zeilen. Zeilen, die Sie nicht brauchen, löschen Sie. Ist der Bogen angebrochen, klicken Sie die benutzten Plätze im Bogen an. <strong>Drucken</strong> gibt alle Bogen aus.</p>
+<p><strong>Namen für Ablagekästchen aus einer getippten Liste:</strong> Zweck <strong>Beschriftungen</strong>, Bogen wählen, <strong>Erstellen</strong>. Tippen Sie die Namen in die Spalte <strong>Text</strong> der Liste, einen pro Zeile. Der Text auf dem Etikett wird bei langen Namen kleiner, bei kurzen bleibt er gross. Für fortlaufende Nummern (zum Beispiel INV-001 bis INV-120) gibt es bei Zweck <strong>Inventar</strong> den Knopf <strong>Nummern erzeugen …</strong>: Vorsatz, von, bis und Stellen.</p>
+<p><strong>Herunterladen:</strong> Bei einem Etikettendokument ergeben <strong>PDF für die Druckerei</strong> und <strong>PDF zum Verschicken</strong> die Etikettenbogen zum Drucken, mit allen Zeilen mal Anzahl und ohne die benutzten Plätze. Bilder (PNG, JPG) und SVG bleiben je Etikett eine Datei.</p>
+<blockquote>
+<p><strong>Tipp:</strong> Drucken Sie zuerst mit <strong>Probedruck</strong> auf gewöhnliches Papier und halten Sie es gegen das Licht an den Etikettenbogen. Mehr dazu in «Fortgeschritten»: <a href="12-dateien.html#labels">Etiketten</a>.</p>
 </blockquote>
 <h2 id="simple-download"><a name="simple-download"></a>Herunterladen</h2>
 <p><strong>Datei &gt; Herunterladen …</strong> fragt nicht nach Dateiformaten, sondern nach dem Zweck:</p>

@@ -37,6 +37,7 @@
 #include "ShadowTool.h"
 #include "BlockShadowTool.h"
 #include "InteractiveTools.h"
+#include "Labels.h"
 #include "Options.h"
 #include "SuperClipBar.h"
 #include "EffectTool.h"
@@ -604,6 +605,7 @@ void Canvas::resizeEvent(QResizeEvent* event)
 
 void Canvas::paintEvent(QPaintEvent*)
 {
+    const TextObject::ScreenScope screen; // Felder {Spalte} der Etiketten erscheinen hinterlegt (nur hier, nie in der Ausgabe)
     if (m_flip) {
         QPainter p(this);
         paintFlip(p);
@@ -739,6 +741,26 @@ void Canvas::paintEvent(QPaintEvent*)
         }
     }
 
+    // Etikettenmodus: Form des Etiketts als Hilfslinie (nicht gedruckt); was ausserhalb liegt, wird abgeschnitten
+    if (border && opt.integer(QStringLiteral("doc/label/labels")) == 1 && !multi) {
+        const LabelStock stock = labelStockFromOptions(opt);
+        if ((stock.shape != LabelShape::Rectangle || stock.corner > 0.01) && !stock.label.isEmpty() && page.size().width() > 0) {
+            const double scale = pageRect.width() / page.size().width();
+            QPainterPath shape = QTransform().translate(pageRect.left(), pageRect.top()).scale(scale, scale).map(stock.outline());
+            QPainterPath outside;
+            outside.addRect(pageRect);
+            outside = outside.subtracted(shape);
+            p.save();
+            p.setRenderHint(QPainter::Antialiasing, true);
+            p.fillPath(outside, QColor(0, 0, 0, 38));
+            QPen pen(QColor(0x2b, 0x8c, 0xd6), 1.5, Qt::DashLine);
+            pen.setDashPattern({5, 3});
+            p.setPen(pen);
+            p.setBrush(Qt::NoBrush);
+            p.drawPath(shape);
+            p.restore();
+        }
+    }
     if (border && !book) {
         p.setPen(QPen(pageBorderColor(), 1));
         p.setBrush(Qt::NoBrush);
@@ -3184,6 +3206,9 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
         }
         const bool asGlyphs = m_output && m_textAsGlyphs && text->exportableAsText() && !m_complexFillsAsBitmaps;
         for (const TextObject::Piece& piece : text->shownPieces()) {
+            // Etiketten: die {Felder} dezent hinterlegt, nur am Bildschirm
+            if (!m_output && !piece.marks.isEmpty())
+                p.fillPath(toScreen.map(piece.marks), theme::pick(QColor(0x2f, 0x80, 0xed, 52), QColor(0x6a, 0xa8, 0xff, 80)));
             // Echte Schrift: einfarbige Bereiche als Glyphenläufe (die PDF-Ausgabe bettet die Schrift ein)
             const std::optional<QColor> solid = piece.color ? std::optional<QColor>(piece.color->toQColor())
                                                 : s.fill.type == Fill::Type::Solid ? std::optional<QColor>(s.fill.color.toQColor())

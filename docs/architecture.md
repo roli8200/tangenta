@@ -121,6 +121,9 @@ Ghostscript (AGPLv3, combinable under GPLv3 § 13). On Windows ONNX Runtime load
 request, TANGENTA itself download it from nuget.org (`src/app/DirectMlDownload.h`), and TANGENTA does not call it
 itself. Models: BiRefNet and Informative Drawings (MIT), Depth Anything V2 Small
 (Apache 2.0), AdaIN weights (MIT), Real-ESRGAN x4plus and General x4v3 (BSD-3-Clause).
+Data: the label catalog (`resources/labels/labels.json`, about 1500 sheets of more than 30 makers) is converted from the
+gLabels template database (Copyright 2001-2026 Jaye Evins, MIT; `tools/convert-label-templates.py`, licence text in
+`resources/labels/LICENSE-glabels-templates.txt`, embedded as `:/labels/`).
 
 ## Property bar and object-specific editing
 

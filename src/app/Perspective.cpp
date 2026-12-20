@@ -266,7 +266,7 @@ const QList<SimpleMenu>& simpleMenus()
         {QStringLiteral("menu-arrange"),
          {QStringLiteral("arrangeForward"), QStringLiteral("arrangeBackward"), QStringLiteral("arrangeToFront"),
           QStringLiteral("arrangeToBack"), QStringLiteral("-"), QStringLiteral("arrangeGroup"), QStringLiteral("arrangeUngroup")}},
-        {QStringLiteral("menu-window"), {QStringLiteral("menu-perspective")}},
+        {QStringLiteral("menu-window"), {QStringLiteral("menu-perspective"), QStringLiteral("-"), QStringLiteral("toolsOptions")}},
         {QStringLiteral("menu-help"), {QStringLiteral("*")}},
     };
     return menus;

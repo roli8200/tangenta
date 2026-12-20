@@ -16,8 +16,11 @@ class QPainter;
 class QPrinter;
 
 #include "Imposition.h"
+#include "Labels.h"
 #include "Node.h"
 
+#include <functional>
+#include <memory>
 #include <optional>
 
 namespace vek {
@@ -33,18 +36,83 @@ namespace output {
 // Layouts wie "Buch" mehrere Seiten nebeneinander, sonst eine Seite je Bogen
 struct Sheet {
     QList<std::pair<int, QPointF>> pages; // Seitenindex, Lage der Seite auf dem Bogen (mm)
+    QList<int> records;                   // Seriendruck: Datensatz je Seite (parallel zu pages), sonst leer
+    QSizeF size;                          // Grösse dieses Bogens (mm); leer = Imposition::sheetSize (nur bei «Ganze Seite»)
 };
 struct Imposition {
     QSizeF sheetSize; // mm
     QList<Sheet> sheets;
+    // Grösse des Bogens s: bei «Ganze Seite» so gross wie seine Seite (Seiten dürfen verschieden gross sein)
+    QSizeF sizeOf(int s) const { return sheets.value(s).size.isEmpty() ? sheetSize : sheets.value(s).size; }
+    // Etikettenmodus: Bogen mit Form der Etiketten; marks = Ränder aller Plätze mitdrucken (Probedruck)
+    bool labels = false;
+    bool marks = false;
+    LabelStock stock;
+    // Seriendruck auf Etiketten: liefert für einen Datensatz ein Objekt, das ihn bis zum Ende der Seite gültig hält
+    std::function<std::shared_ptr<void>(int record)> scopeFor;
 };
 Imposition impose(const Canvas& canvas, const QList<int>& pages);
+// Etiketten auf Bögen verteilen: items = (Seitenindex, Datensatz oder -1) in Reihenfolge der Etiketten.
+// Beginnt beim Platz settings.start; fill 1 lässt jede Seite den Rest des Bogens füllen, fill 2 wiederholt sie n-mal.
+// counts: je Eintrag die Anzahl (0 = den Bogen bis zum Ende füllen, ohne Eintrag gilt settings.fill)
+Imposition imposeLabels(const LabelStock& stock, const LabelPrintSettings& settings, const QList<std::pair<int, int>>& items,
+                        const QList<int>& counts = {});
+// Dokumentseiten (Datensätze) im Etikettenmodus aus den Optionen verteilen; leer, wenn kein Etikettenmodus
+bool labelModeActive();
 // Spalten x Zeilen je Bogen für die Layouts unter Dokument > Layout
 QSizeF layoutSplit(int layoutType);
 
 // Bogen in den Painter zeichnen, pxPerMm = Auflösung des Geräts
-void paintSheet(const Canvas& canvas, QPainter& p, const Imposition& imposition, int sheet, double pxPerMm);
+// scopeFor liefert beim Seriendruck für einen Datensatz ein Objekt, das ihn bis zum Ende der Seite gültig hält
+void paintSheet(const Canvas& canvas, QPainter& p, const Imposition& imposition, int sheet, double pxPerMm,
+                const std::function<std::shared_ptr<void>(int record)>& scopeFor = {});
+// Alle Bögen als PDF (je Bogen eine Seite)
+bool writeSheetsPdf(const Canvas& canvas, const Imposition& imposition, const QString& path, QString* error = nullptr,
+                    const std::function<std::shared_ptr<void>(int record)>& scopeFor = {});
+// Papier und Massstab beim Drucken (ROKA 20.12.2026: Querformat-Seiten landeten verkleinert auf Hochformat-Papier).
+// Ausrichtung Auto dreht das Papier je Bogen nach der Seite; nimmt der Treiber den Wechsel nicht an, wird der Inhalt um
+// 90 Grad gedreht statt verkleinert.
+struct PrintOptions {
+    enum class Orientation { Auto, Portrait, Landscape };
+    enum class Scale { ShrinkOnly, Actual, Fit, Custom }; // nur verkleinern (bisher), 100 %, einpassen, Prozentwert
+    enum class Color { Color, Gray, BlackWhite };
+    Orientation orientation = Orientation::Auto;
+    Scale scale = Scale::ShrinkOnly;
+    double customPercent = 100.0;
+    bool paperLikeDocument = false; // Papier = Bogengrösse (Option «Drucker kann Dokumentseitengrössen anpassen»)
+    Color color = Color::Color;     // Grau und Schwarzweiss rechnet TANGENTA selbst um (als Bild)
+    bool asBitmap = false;          // jeden Bogen als Bild drucken
+    int bitmapDpi = 300;
+    int copies = 1;                 // nur für Drucker, die Kopien nicht selbst machen (PDF, einige Treiber)
+    bool collate = true;
+    QList<NodeId> only;             // nur diese Objekte (Druckbereich «Auswahl»), leer = alles
+};
+// Vorgaben aus den Optionen (global/print/orientation, global/print/pageSize)
+PrintOptions defaultPrintOptions();
+// Lage eines Bogens auf dem Papier: paper = Papier wie eingestellt (mm), rotate = Inhalt um 90 Grad im Uhrzeigersinn
+// gedreht, scale = Massstab (1 = 100 %), offset = linke obere Ecke des (gedrehten) Bogens auf dem Papier (mm)
+struct SheetPlan {
+    QSizeF paper;
+    bool rotate = false;
+    double scale = 1.0;
+    QPointF offset;
+    bool clipped = false;             // ragt über das Papier (wird abgeschnitten)
+    bool shrunk = false;              // verkleinert
+    bool orientationMismatch = false; // feste Ausrichtung und Seite anders ausgerichtet
+};
+SheetPlan planSheet(const QSizeF& sheet, const QSizeF& paper, const PrintOptions& options);
+// Papier (mm) für einen Bogen: paperPortrait = Papiergrösse hochkant; je nach Ausrichtung gedreht. Bei
+// paperLikeDocument die Bogengrösse selbst.
+QSizeF paperForSheet(const QSizeF& sheet, const QSizeF& paperPortrait, const PrintOptions& options);
+// Querformat? (Quadrat zählt nicht)
+bool isLandscape(const QSizeF& size);
 bool print(const Canvas& canvas, QPrinter& printer, const QList<int>& pages, QString* error = nullptr);
+bool print(const Canvas& canvas, QPrinter& printer, const QList<int>& pages, const PrintOptions& options, QString* error = nullptr);
+// Fertig verteilte Bögen drucken (Seriendruck auf Etiketten)
+bool printSheets(const Canvas& canvas, QPrinter& printer, const Imposition& imposition, QString* error = nullptr,
+                 const std::function<std::shared_ptr<void>(int record)>& scopeFor = {});
+bool printSheets(const Canvas& canvas, QPrinter& printer, const Imposition& imposition, const PrintOptions& options, QString* error,
+                 const std::function<std::shared_ptr<void>(int record)>& scopeFor = {});
 
 bool exportPdf(const Canvas& canvas, const QString& path, const QList<int>& pages, QString* error = nullptr);
 
@@ -106,6 +174,7 @@ struct ExportOptions {
     enum class ColorMode { Rgb, Grayscale, BlackWhite };
     int page = 0;
     QList<int> pages;    // PDF: diese Seiten (leer = nur page)
+    bool labelSheets = false; // PDF im Etikettenmodus: Bögen wie beim Drucken statt einzelner Etiketten
     QList<NodeId> only;  // leer = ganze Seite
     QRectF area;         // ohne only: nur dieser Ausschnitt der Seite (mm), leer = ganze Seite
     double dpi = 300.0;

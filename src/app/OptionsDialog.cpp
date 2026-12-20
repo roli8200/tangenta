@@ -4,6 +4,8 @@
 #include "CiSupport.h"
 #include "Perspective.h"
 #include "TemplateLibrary.h"
+#include "TemplateSearch.h"
+#include "Icons.h"
 #include "Render3DQueue.h"
 #include "AiDevice.h"
 #include "Matting.h"
@@ -17,8 +19,10 @@
 #include "DimensionObject.h"
 #include "Editor.h"
 #include "ExpressionSpinBox.h"
+#include "LabelWidgets.h"
 #include "BaselineGrid.h"
 #include "Options.h"
+#include "PrintDialog.h"
 #include "ImagePool.h"
 #include "Language.h"
 #include "Ai.h"
@@ -65,7 +69,12 @@
 #include <QSlider>
 #include <QSplitter>
 #include <QStackedWidget>
+#include <QTabBar>
 #include <QTabWidget>
+#include <QShortcut>
+#include <QKeyEvent>
+#include <QRegularExpression>
+#include <QTableWidget>
 #include <QTreeWidget>
 #include <QVBoxLayout>
 
@@ -123,6 +132,48 @@ void collectActions(QMenu* menu, const QString& path, QList<std::pair<QString, Q
     }
 }
 
+// Dezente Hervorhebung eines Bedienelements bei der Suche (liegt als Kind über dem Element, ohne Mausfang)
+class SearchMark : public QWidget {
+public:
+    explicit SearchMark(QWidget* host) : QWidget(host)
+    {
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setObjectName(QStringLiteral("optionsSearchMark"));
+        host->installEventFilter(this);
+        place();
+        show();
+        raise();
+    }
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override
+    {
+        if (watched == parentWidget() && event->type() == QEvent::Resize)
+            place();
+        return QWidget::eventFilter(watched, event);
+    }
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        QColor fill = theme::color(theme::Ui::Accent);
+        fill.setAlpha(qobject_cast<QAbstractItemView*>(parentWidget()) ? 22 : 60); // Listen nur ganz zart
+        QColor line = theme::color(theme::Ui::Accent);
+        line.setAlpha(170);
+        p.setBrush(fill);
+        p.setPen(line);
+        p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 3, 3);
+    }
+
+private:
+    void place()
+    {
+        // Gruppenrahmen: nur die Titelzeile
+        const int h = qobject_cast<QGroupBox*>(parentWidget()) ? parentWidget()->fontMetrics().height() + 4 : parentWidget()->height();
+        setGeometry(0, 0, parentWidget()->width(), h);
+    }
+};
+
 // Befehlsliste: Einträge lassen sich auf eine eigene Symbolleiste ziehen
 class CommandList : public QListWidget {
 public:
@@ -149,9 +200,29 @@ OptionsDialog::OptionsDialog(Editor& editor, QMainWindow* window, QWidget* paren
     resize(980, 660);
     auto* outer = new QVBoxLayout(this);
     auto* split = new QSplitter(this);
-    m_tree = new QTreeWidget(split);
+    // Links: Suchfeld, Trefferzahl und Baum (ROKA 20.12.2026)
+    auto* left = new QWidget(split);
+    auto* leftLayout = new QVBoxLayout(left);
+    leftLayout->setContentsMargins(0, 0, 0, 0);
+    leftLayout->setSpacing(4);
+    m_search = new QLineEdit(left);
+    m_search->setObjectName(QStringLiteral("optionsSearch"));
+    m_search->setPlaceholderText(tr("Optionen suchen"));
+    m_search->setClearButtonEnabled(true);
+    m_search->setAccessibleName(tr("Optionen suchen"));
+    m_search->setToolTip(tr("Seiten und Einstellungen suchen (%1)").arg(QKeySequence(Qt::CTRL | Qt::Key_F).toString(QKeySequence::NativeText)));
+    m_search->addAction(icon(QStringLiteral("edit-find")), QLineEdit::LeadingPosition);
+    m_search->installEventFilter(this);
+    m_searchInfo = new QLabel(left);
+    m_searchInfo->setObjectName(QStringLiteral("optionsSearchInfo"));
+    m_searchInfo->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::Hint)));
+    m_searchInfo->hide();
+    m_tree = new QTreeWidget(left);
     m_tree->setHeaderHidden(true);
     m_tree->setMinimumWidth(230);
+    leftLayout->addWidget(m_search);
+    leftLayout->addWidget(m_searchInfo);
+    leftLayout->addWidget(m_tree, 1);
     m_stack = new QStackedWidget(split);
     split->setStretchFactor(1, 1);
     outer->addWidget(split, 1);
@@ -191,6 +262,14 @@ OptionsDialog::OptionsDialog(Editor& editor, QMainWindow* window, QWidget* paren
         if (item)
             m_stack->setCurrentIndex(item->data(0, Qt::UserRole).toInt());
     });
+    buildSearchIndex();
+    connect(m_search, &QLineEdit::textChanged, this, [this] { applySearch(); });
+    auto* find = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_F), this);
+    find->setContext(Qt::WindowShortcut);
+    connect(find, &QShortcut::activated, this, [this] {
+        m_search->setFocus();
+        m_search->selectAll();
+    });
     selectPage(tr("Arbeitsbereich"));
 }
 
@@ -229,6 +308,7 @@ QWidget* OptionsDialog::page(const QString& path, const QString& title)
     m_layout = m_pageLayout;
     const int index = m_stack->addWidget(scroll);
     parent->setData(0, Qt::UserRole, index);
+    m_pageItems.insert(index, parent);
     // Elternknoten ohne eigene Seite zeigen diese Seite
     for (QTreeWidgetItem* up = parent->parent(); up && up->data(0, Qt::UserRole).toInt() < 0; up = up->parent())
         up->setData(0, Qt::UserRole, index);
@@ -1503,136 +1583,21 @@ void OptionsDialog::buildDocument()
     page(doc + tr("/Etikett"), tr("Etikett"));
     {
         radios(QStringLiteral("doc/label/labels"), QString(), {tr("Normales Papier"), tr("Etiketten")}, false);
-        auto* holder = new QWidget(m_pageWidget);
-        auto* l = new QHBoxLayout(holder);
-        auto* tree = new QTreeWidget(holder);
-        tree->setHeaderLabel(tr("Etikettenarten"));
-        tree->setMinimumHeight(200);
-        auto* preview = new QLabel(holder);
-        preview->setFixedSize(170, 230);
-        preview->setFrameShape(QFrame::StyledPanel);
-        preview->setAlignment(Qt::AlignCenter);
-        l->addWidget(tree, 1);
-        l->addWidget(preview);
-        m_layout->addWidget(holder);
-        auto stock = std::make_shared<LabelStock>();
-        const QString currentName = current(QStringLiteral("doc/label/name")).toString();
-        QHash<QString, QTreeWidgetItem*> makers;
-        const QList<LabelStock> stocks = labelStocks();
-        for (int i = 0; i < stocks.size(); ++i) {
-            QTreeWidgetItem*& maker = makers[stocks[i].maker];
-            if (!maker)
-                maker = new QTreeWidgetItem(tree, {stocks[i].maker});
-            auto* item = new QTreeWidgetItem(maker, {stocks[i].name});
-            item->setData(0, Qt::UserRole, i);
-            if (stocks[i].maker + QLatin1Char(' ') + stocks[i].name == currentName) {
-                *stock = stocks[i];
-                tree->setCurrentItem(item);
-            }
-        }
-        tree->expandAll();
-        // Gespeicherten Bogen (auch angepassten) wiederherstellen
-        if (!currentName.isEmpty()) {
-            const Options& o = Options::instance();
-            stock->label = QSizeF(o.number(QStringLiteral("doc/label/w")), o.number(QStringLiteral("doc/label/h")));
-            stock->columns = o.integer(QStringLiteral("doc/label/cols"));
-            stock->rows = o.integer(QStringLiteral("doc/label/rows"));
-            stock->left = o.number(QStringLiteral("doc/label/left"));
-            stock->top = o.number(QStringLiteral("doc/label/top"));
-            stock->hGap = o.number(QStringLiteral("doc/label/hgap"));
-            stock->vGap = o.number(QStringLiteral("doc/label/vgap"));
-            stock->name = currentName;
-        }
-        auto show = [=] {
-            QPixmap pix(160, 220);
-            pix.fill(theme::pick(Qt::white, QGuiApplication::palette().color(QPalette::Window)));
-            QPainter painter(&pix);
-            const double s = std::min(150.0 / stock->sheet.width(), 210.0 / stock->sheet.height());
-            const QPointF o(80 - stock->sheet.width() * s / 2, 110 - stock->sheet.height() * s / 2);
-            if (theme::isDark())
-                painter.fillRect(QRectF(o, stock->sheet * s), Qt::white);
-            painter.setPen(Qt::black);
-            painter.drawRect(QRectF(o, stock->sheet * s));
-            painter.setPen(QColor(0x2b, 0x5c, 0xd6));
-            if (!stock->label.isEmpty())
-                for (int i = 0; i < stock->perSheet(); ++i)
-                    painter.drawRect(QRectF(o + stock->labelOrigin(i) * s, stock->label * s));
-            painter.end();
-            preview->setPixmap(pix);
-        };
-        auto store = [=, this] {
-            setPending(QStringLiteral("doc/label/name"), stock->name);
-            setPending(QStringLiteral("doc/label/w"), stock->label.width());
-            setPending(QStringLiteral("doc/label/h"), stock->label.height());
-            setPending(QStringLiteral("doc/label/cols"), stock->columns);
-            setPending(QStringLiteral("doc/label/rows"), stock->rows);
-            setPending(QStringLiteral("doc/label/left"), stock->left);
-            setPending(QStringLiteral("doc/label/top"), stock->top);
-            setPending(QStringLiteral("doc/label/hgap"), stock->hGap);
-            setPending(QStringLiteral("doc/label/vgap"), stock->vGap);
-        };
-        connect(tree, &QTreeWidget::currentItemChanged, this, [=](QTreeWidgetItem* item) {
-            if (!item || !item->data(0, Qt::UserRole).isValid())
-                return;
-            const LabelStock chosen = labelStocks().value(item->data(0, Qt::UserRole).toInt());
-            *stock = chosen;
-            stock->name = chosen.maker + QLatin1Char(' ') + chosen.name;
-            store();
-            show();
-        });
-        show();
-        button(tr("Etikett anpassen …"), [=, this] {
-            QDialog d(this);
-            d.setObjectName(QStringLiteral("labelDialog"));
-            d.setWindowTitle(tr("Etikett anpassen"));
-            auto* form = new QFormLayout(&d);
-            auto spin = [&](double v, double max, int decimals) {
-                auto* sp = new ExpressionSpinBox(&d);
-                sp->setRange(0, max);
-                sp->setDecimals(decimals);
-                sp->setValue(v);
-                return sp;
-            };
-            auto* w = spin(stock->label.width(), 1000, 2);
-            auto* h = spin(stock->label.height(), 1000, 2);
-            auto* cols = spin(stock->columns, 50, 0);
-            auto* rows = spin(stock->rows, 100, 0);
-            auto* left = spin(stock->left, 500, 2);
-            auto* top = spin(stock->top, 500, 2);
-            auto* hgap = spin(stock->hGap, 500, 2);
-            auto* vgap = spin(stock->vGap, 500, 2);
-            form->addRow(tr("Etikettbreite (mm):"), w);
-            form->addRow(tr("Etiketthöhe (mm):"), h);
-            form->addRow(tr("Spalten:"), cols);
-            form->addRow(tr("Zeilen:"), rows);
-            form->addRow(tr("Rand links (mm):"), left);
-            form->addRow(tr("Rand oben (mm):"), top);
-            form->addRow(tr("Spaltenabstand (mm):"), hgap);
-            form->addRow(tr("Zeilenabstand (mm):"), vgap);
-            auto* box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d);
-            box->button(QDialogButtonBox::Cancel)->setText(tr("Abbrechen"));
-            connect(box, &QDialogButtonBox::accepted, &d, &QDialog::accept);
-            connect(box, &QDialogButtonBox::rejected, &d, &QDialog::reject);
-            form->addRow(box);
-            if (d.exec() != QDialog::Accepted)
-                return;
-            stock->label = QSizeF(w->value(), h->value());
-            stock->columns = std::max(1, int(cols->value()));
-            stock->rows = std::max(1, int(rows->value()));
-            stock->left = left->value();
-            stock->top = top->value();
-            stock->hGap = hgap->value();
-            stock->vGap = vgap->value();
-            if (stock->name.isEmpty())
-                stock->name = tr("Benutzerdefiniert");
-            store();
-            show();
-        });
+        // Baum mit Suche, Vorschau, «Etikett anpassen …» und «Beim Drucken» (LabelWidgets.cpp)
+        auto* panel = new LabelOptionsPanel([this](const QString& key) { return current(key); },
+                                            [this](const QString& key, const QVariant& value) { setPending(key, value); }, m_pageWidget);
+        panel->setObjectName(QStringLiteral("labelPanel"));
+        m_layout->addWidget(panel, 1);
+        panel->setLabelMode(current(QStringLiteral("doc/label/labels")).toInt() == 1);
+        if (auto* mode = m_fields.value(QStringLiteral("doc/label/labels")))
+            for (auto* group : mode->findChildren<QButtonGroup*>())
+                connect(group, &QButtonGroup::idClicked, panel, [panel](int id) { panel->setLabelMode(id == 1); });
         m_appliers << [=, this] {
             // Etikettenmodus: eine Seite ist ein Etikett
-            if (Options::instance().integer(QStringLiteral("doc/label/labels")) == 1 && !stock->label.isEmpty()
-                && stock->label != m_editor.currentPage().size())
-                m_editor.setPageSize(stock->label, true);
+            const LabelStock& stock = panel->stock();
+            if (Options::instance().integer(QStringLiteral("doc/label/labels")) == 1 && !stock.label.isEmpty()
+                && stock.label != m_editor.currentPage().size())
+                m_editor.setPageSize(stock.label, true);
         };
     }
 
@@ -1976,8 +1941,11 @@ void OptionsDialog::buildGlobal()
 {
     const QString base = tr("Global");
     page(base + tr("/Drucken"), tr("Drucken"));
-    choice(QStringLiteral("global/print/style"), tr("Standarddruckstil:"), {tr("TANGENTA-Standard")});
+    choice(QStringLiteral("global/print/style"), tr("Standarddruckstil:"),
+           QStringList{printdlg::standardStyleName()} + printdlg::styleNames());
     check(QStringLiteral("global/print/currentOnly"), tr("Standardmässig nur aktuelle Seite drucken"));
+    choice(QStringLiteral("global/print/orientation"), tr("Papierausrichtung beim Drucken:"),
+           {tr("Nach der Seite anpassen"), tr("Immer Hochformat"), tr("Immer Querformat")});
     note(tr("Etiketten (Dokument > Etikett) und Layouts wie 'Buch' werden beim Drucken auf die Bögen verteilt."));
 
     page(base + tr("/Drucken/Treiberkompatibilität"), tr("Treiberkompatibilität"));
@@ -2086,6 +2054,7 @@ void OptionsDialog::buildGlobal()
 #endif
     endGroup();
 
+    buildMyAddress();
     buildQrBill();
 
     page(base + tr("/Filter"), tr("Filter"));
@@ -2512,6 +2481,47 @@ void OptionsDialog::buildGlobal()
     }
 }
 
+QString OptionsDialog::myAddressPagePath()
+{
+    return tr("Global") + tr("/Meine Adresse");
+}
+
+void OptionsDialog::buildMyAddress()
+{
+    // Absenderadresse für die Absenderetiketten in «Einfach» (Startseite › Etiketten › Absender)
+    page(myAddressPagePath(), tr("Meine Adresse"));
+    note(tr("Ihre Absenderadresse steht auf den Absenderetiketten (Startseite › Etiketten › Absender). Ohne Angaben hier gilt der "
+            "Zahlungsempfänger der QR-Rechnung."));
+    group(tr("Absender"));
+    auto makeEdit = [this](const char* field, const char* key, const QString& placeholder) {
+        auto* edit = new QLineEdit(current(QLatin1String(key)).toString(), m_pageWidget);
+        edit->setObjectName(QStringLiteral("myaddress-option-") + QLatin1String(field));
+        edit->setPlaceholderText(placeholder);
+        edit->setClearButtonEnabled(true);
+        const QString k = QLatin1String(key);
+        connect(edit, &QLineEdit::textChanged, this, [this, k](const QString& t) { setPending(k, t.trimmed()); });
+        m_fields.insert(k, edit);
+        return edit;
+    };
+    auto line = [this](const QString& label, std::initializer_list<std::pair<QLineEdit*, int>> parts) {
+        QBoxLayout* r = row();
+        auto* l = new QLabel(label, m_pageWidget);
+        l->setMinimumWidth(170);
+        r->addWidget(l);
+        for (const auto& [edit, stretch] : parts) {
+            r->addWidget(edit, stretch);
+            l->setBuddy(l->buddy() ? l->buddy() : edit);
+        }
+        r->addStretch(0);
+    };
+    line(tr("Name oder Firma:"), {{makeEdit("name", "global/me/name", tr("Name oder Firma")), 1}});
+    line(tr("Strasse und Nummer:"), {{makeEdit("street", "global/me/street", tr("Strasse und Nummer")), 1}});
+    QLineEdit* zip = makeEdit("postalCode", "global/me/postalCode", tr("PLZ"));
+    zip->setMaximumWidth(80);
+    line(tr("PLZ und Ort:"), {{zip, 1}, {makeEdit("town", "global/me/town", tr("Ort")), 4}});
+    endGroup();
+}
+
 QString OptionsDialog::qrBillPagePath()
 {
     return tr("Global") + tr("/QR-Rechnung");
@@ -2763,6 +2773,207 @@ bool OptionsDialog::selectPage(const QString& path)
     m_tree->setCurrentItem(item);
     m_stack->setCurrentIndex(item->data(0, Qt::UserRole).toInt());
     return true;
+}
+
+// --- Suche ------------------------------------------------------------------------------------
+
+namespace {
+
+QString plainLabelText(QString text)
+{
+    static const QRegularExpression tags(QStringLiteral("<[^>]*>"));
+    text.remove(tags);
+    text.remove(QLatin1Char('&'));
+    return text;
+}
+
+// Alle Texte eines Bedienelements (Beschriftung, Einträge, Kopfzeilen, Hinweis)
+QString textsOf(QWidget* w)
+{
+    QStringList parts;
+    if (auto* label = qobject_cast<QLabel*>(w))
+        parts << plainLabelText(label->text());
+    else if (auto* button = qobject_cast<QAbstractButton*>(w))
+        parts << plainLabelText(button->text());
+    else if (auto* box = qobject_cast<QGroupBox*>(w))
+        parts << plainLabelText(box->title());
+    else if (auto* combo = qobject_cast<QComboBox*>(w)) {
+        for (int i = 0; i < combo->count(); ++i)
+            parts << combo->itemText(i);
+    } else if (auto* tabs = qobject_cast<QTabBar*>(w)) {
+        for (int i = 0; i < tabs->count(); ++i)
+            parts << plainLabelText(tabs->tabText(i));
+    } else if (auto* tree = qobject_cast<QTreeWidget*>(w)) {
+        if (QTreeWidgetItem* header = tree->headerItem())
+            for (int c = 0; c < tree->columnCount(); ++c)
+                parts << header->text(c);
+        QTreeWidgetItemIterator it(tree);
+        while (*it) {
+            for (int c = 0; c < tree->columnCount(); ++c)
+                parts << (*it)->text(c);
+            ++it;
+        }
+    } else if (auto* list = qobject_cast<QListWidget*>(w)) {
+        for (int i = 0; i < list->count(); ++i)
+            parts << list->item(i)->text();
+    } else if (auto* table = qobject_cast<QTableWidget*>(w)) {
+        for (int c = 0; c < table->columnCount(); ++c)
+            if (table->horizontalHeaderItem(c))
+                parts << table->horizontalHeaderItem(c)->text();
+    } else if (auto* edit = qobject_cast<QLineEdit*>(w))
+        parts << edit->placeholderText();
+    parts << plainLabelText(w->toolTip());
+    return parts.join(QLatin1Char(' ')).simplified();
+}
+
+} // namespace
+
+void OptionsDialog::buildSearchIndex()
+{
+    m_searchIndex.clear();
+    m_pageText.clear();
+    QHash<int, QString> pathOf;
+    for (auto it = m_items.cbegin(); it != m_items.cend(); ++it) {
+        const int index = it.value()->data(0, Qt::UserRole).toInt();
+        if (index >= 0 && m_pageItems.value(index) == it.value())
+            pathOf.insert(index, it.key());
+    }
+    for (int i = 0; i < m_stack->count(); ++i) {
+        auto* scroll = qobject_cast<QScrollArea*>(m_stack->widget(i));
+        QWidget* root = scroll ? scroll->widget() : m_stack->widget(i);
+        if (!root)
+            continue;
+        QStringList all{pathOf.value(i)};
+        QList<SearchEntry>& entries = m_searchIndex[i];
+        for (QWidget* w : root->findChildren<QWidget*>()) {
+            const QString text = textsOf(w);
+            if (text.isEmpty())
+                continue;
+            const QString folded = templates::foldForSearch(text);
+            entries.append({w, folded});
+            all << text;
+        }
+        m_pageText.insert(i, templates::foldForSearch(all.join(QLatin1Char(' '))));
+    }
+}
+
+void OptionsDialog::clearHighlights()
+{
+    qDeleteAll(m_marks);
+    m_marks.clear();
+}
+
+void OptionsDialog::setSearchText(const QString& text)
+{
+    m_search->setText(text);
+}
+
+int OptionsDialog::searchHitCount() const
+{
+    return m_searchWords.isEmpty() ? int(m_pageItems.size()) : int(m_hitPages.size());
+}
+
+bool OptionsDialog::pageVisible(const QString& path) const
+{
+    QTreeWidgetItem* item = m_items.value(path);
+    return item && !item->isHidden();
+}
+
+void OptionsDialog::applySearch()
+{
+    clearHighlights();
+    const QStringList words = templates::searchWords(m_search->text());
+    const bool wasSearching = !m_searchWords.isEmpty();
+    m_searchWords = words;
+    m_hitPages.clear();
+    if (words.isEmpty()) {
+        // alles wie vorher: Einträge zeigen, Aufklappzustand zurück
+        QTreeWidgetItemIterator it(m_tree);
+        while (*it) {
+            (*it)->setHidden(false);
+            const QVariant before = (*it)->data(0, Qt::UserRole + 1);
+            if (wasSearching && before.isValid())
+                (*it)->setExpanded(before.toBool());
+            (*it)->setData(0, Qt::UserRole + 1, QVariant());
+            ++it;
+        }
+        m_searchInfo->hide();
+        return;
+    }
+    if (!wasSearching) {
+        QTreeWidgetItemIterator it(m_tree);
+        while (*it) {
+            (*it)->setData(0, Qt::UserRole + 1, (*it)->isExpanded());
+            ++it;
+        }
+    }
+    auto pageMatches = [this, &words](int index) {
+        const QString text = m_pageText.value(index);
+        for (const QString& word : words)
+            if (!text.contains(word))
+                return false;
+        return true;
+    };
+    // Baum: Seiten mit Treffer bleiben, ihre Eltern auch (aufgeklappt)
+    std::function<bool(QTreeWidgetItem*)> visit = [&](QTreeWidgetItem* item) {
+        bool keep = false;
+        const int index = item->data(0, Qt::UserRole).toInt();
+        if (index >= 0 && m_pageItems.value(index) == item && pageMatches(index)) {
+            keep = true;
+            m_hitPages << index;
+        }
+        bool childKept = false;
+        for (int i = 0; i < item->childCount(); ++i)
+            childKept |= visit(item->child(i));
+        item->setHidden(!(keep || childKept));
+        if (childKept)
+            item->setExpanded(true);
+        return keep || childKept;
+    };
+    for (int i = 0; i < m_tree->topLevelItemCount(); ++i)
+        visit(m_tree->topLevelItem(i));
+    // Hervorhebung auf allen Trefferseiten
+    for (int index : std::as_const(m_hitPages))
+        for (const SearchEntry& e : m_searchIndex.value(index)) {
+            for (const QString& word : words)
+                if (e.text.contains(word)) {
+                    m_marks << new SearchMark(e.widget);
+                    break;
+                }
+        }
+    if (m_hitPages.isEmpty()) {
+        m_searchInfo->setText(tr("Keine Treffer"));
+    } else {
+        m_searchInfo->setText(m_hitPages.size() == 1 ? tr("1 Seite") : tr("%1 Seiten").arg(m_hitPages.size()));
+        // Ist die angezeigte Seite kein Treffer, die erste Trefferseite zeigen
+        if (!m_hitPages.contains(m_stack->currentIndex()))
+            m_tree->setCurrentItem(m_pageItems.value(m_hitPages.first()));
+    }
+    m_searchInfo->show();
+}
+
+void OptionsDialog::nextSearchHit()
+{
+    if (m_hitPages.isEmpty())
+        return;
+    const int pos = int(m_hitPages.indexOf(m_stack->currentIndex()));
+    m_tree->setCurrentItem(m_pageItems.value(m_hitPages.value((pos + 1) % m_hitPages.size())));
+}
+
+bool OptionsDialog::eventFilter(QObject* watched, QEvent* event)
+{
+    if (watched == m_search && event->type() == QEvent::KeyPress) {
+        const int key = static_cast<QKeyEvent*>(event)->key();
+        if (key == Qt::Key_Escape && !m_search->text().isEmpty()) {
+            m_search->clear(); // erst das Feld leeren, das Fenster bleibt
+            return true;
+        }
+        if (key == Qt::Key_Return || key == Qt::Key_Enter) {
+            nextSearchHit(); // nicht «OK»
+            return true;
+        }
+    }
+    return QDialog::eventFilter(watched, event);
 }
 
 QStringList OptionsDialog::pagePaths() const

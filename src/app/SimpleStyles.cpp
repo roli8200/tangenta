@@ -1064,6 +1064,57 @@ ColorFn roleMapping(const Analysis& analysis, const std::function<std::optional<
 
 } // namespace
 
+namespace {
+
+// Palette aus dem Dokument abgeleitet (Dokumente ohne gespeicherten Stil): die Farben der Rollen aus der Analyse, übrige
+// aus dem CI bzw. einer ruhigen Grundpalette
+Palette derivedPalette(const Editor& editor, const Analysis& analysis)
+{
+    Palette p;
+    p.id = QStringLiteral("own");
+    p.name = SimpleSidebar::tr("Eigene Farben");
+    p.colors = {Color(0x4a, 0x6f, 0xa5), Color(0xf6, 0xb9, 0x3b), Color(0xd1, 0x49, 0x5b), Color(255, 255, 255), Color(0x1f, 0x29, 0x37)};
+    if (editor.hasCi())
+        if (const std::optional<Palette> c = ciPalette(editor))
+            p.colors = c->colors;
+    for (int i = 0; i < RoleCount; ++i)
+        if (const std::optional<Color> c = analysis.roles.at(Role(i)))
+            p.colors[std::size_t(i)] = *c;
+    return p;
+}
+
+} // namespace
+
+CurrentStyle currentStyle(const Editor& editor)
+{
+    CurrentStyle style;
+    const Stored st = stored(editor.document());
+    style.palette = st.palette ? *st.palette : derivedPalette(editor, analyze(editor));
+    if (const std::optional<FontPair> f = documentFonts(editor))
+        style.fonts = *f;
+    else if (const std::optional<FontPair> c = editor.hasCi() ? ciFontPair(editor) : std::nullopt)
+        style.fonts = *c;
+    else {
+        style.fonts.id = QStringLiteral("default");
+        style.fonts.heading = style.fonts.body = QStringLiteral("Public Sans");
+    }
+    style.brandingId = st.brandingId;
+    style.name = st.brandingName;
+    style.modified = st.modified;
+    // Ältere Dokumente: Palette und Schriftpaar eines Brandings wiedererkennen
+    if (style.name.isEmpty() && st.palette && st.fonts)
+        for (const Branding& b : brandings())
+            if (b.palette.id == st.palette->id && b.fonts.id == st.fonts->id) {
+                style.brandingId = b.id;
+                style.name = b.name;
+                break;
+            }
+    style.own = style.name.isEmpty();
+    if (style.own)
+        style.name = SimpleSidebar::tr("Eigener Stil");
+    return style;
+}
+
 int applyPalette(Editor& editor, const Palette& palette)
 {
     const Analysis analysis = analyze(editor);
@@ -1096,6 +1147,10 @@ int applyPalette(Editor& editor, const Palette& palette)
         }
         QJsonObject stored = options.value(kStoredKey).toObject();
         stored[QStringLiteral("palette")] = paletteJson(palette);
+        // Eine Palette für sich ist kein Branding mehr (applyBranding setzt den Namen danach wieder)
+        stored.remove(QStringLiteral("brandingId"));
+        stored.remove(QStringLiteral("branding"));
+        stored.remove(QStringLiteral("modified"));
         options[kStoredKey] = stored;
     });
     return changed;
@@ -1115,29 +1170,17 @@ int applyRole(Editor& editor, Role role, const Color& color)
             options[QStringLiteral("doc/background/type")] = 1;
             options[QStringLiteral("doc/background/color")] = color.toQColor().name();
         }
-        // Gespeicherte Palette nachführen (neue Elemente); eine Rolle, die im Dokument noch fehlt, ändert nur sie: die
-        // übrigen Rollen übernimmt die Palette aus dem Dokument
+        // Stil des Dokuments nachführen: ohne gespeicherte Palette zuerst aus dem Dokument ableiten (alte Dokumente), dann die
+        // Rolle setzen. Auch ohne Objekte: die Rolle ist gesetzt, neue Elemente nehmen die Farbe
         QJsonObject stored = options.value(kStoredKey).toObject();
-        if (!stored.contains(QStringLiteral("palette")) && !analysis.roles.at(role)) {
-            Palette fresh;
-            fresh.id = QStringLiteral("own");
-            fresh.name = SimpleSidebar::tr("Eigene Farben");
-            fresh.colors = {Color(0x4a, 0x6f, 0xa5), Color(0xf6, 0xb9, 0x3b), Color(0xd1, 0x49, 0x5b), Color(255, 255, 255), Color(0x1f, 0x29, 0x37)};
-            for (int i = 0; i < RoleCount; ++i)
-                if (const std::optional<Color> c = analysis.roles.at(Role(i)))
-                    fresh.colors[std::size_t(i)] = *c;
-            stored[QStringLiteral("palette")] = paletteJson(fresh);
-        }
-        if (stored.contains(QStringLiteral("palette"))) {
-            QJsonObject p = stored.value(QStringLiteral("palette")).toObject();
-            QJsonArray colors = p.value(QStringLiteral("colors")).toArray();
-            if (colors.size() == RoleCount) {
-                colors[int(role)] = color.toHex();
-                p[QStringLiteral("colors")] = colors;
-                stored[QStringLiteral("palette")] = p;
-                options[kStoredKey] = stored;
-            }
-        }
+        Palette p = stored.contains(QStringLiteral("palette")) ? docstyle::stored(editor.document()).palette.value_or(derivedPalette(editor, analysis))
+                                                                : derivedPalette(editor, analysis);
+        p.colors[std::size_t(role)] = color;
+        p.id = QStringLiteral("custom");
+        stored[QStringLiteral("palette")] = paletteJson(p);
+        if (!stored.value(QStringLiteral("branding")).toString().isEmpty())
+            stored[QStringLiteral("modified")] = true;
+        options[kStoredKey] = stored;
     });
 }
 
@@ -1242,6 +1285,8 @@ int applyFontPair(Editor& editor, const FontPair& pair)
     if (stylesChanged)
         options[QStringLiteral("styles")] = sheet.toJson();
     QJsonObject stored = options.value(kStoredKey).toObject();
+    if (!stored.value(QStringLiteral("branding")).toString().isEmpty() && stored.value(QStringLiteral("fonts")).toObject() != fontsJson(pair))
+        stored[QStringLiteral("modified")] = true;
     stored[QStringLiteral("fonts")] = fontsJson(pair);
     options[kStoredKey] = stored;
     if (options != doc.masterPage().options())
@@ -1261,6 +1306,20 @@ int applyBranding(Editor& editor, const Branding& branding)
         changed += applyPalette(editor, branding.palette);
     if (branding.hasFonts && (branding.ci || foreignFontsAllowed(editor)))
         changed += applyFontPair(editor, branding.fonts);
+    // Name des Brandings im Stil des Dokuments (nicht angepasst)
+    {
+        QJsonObject options = doc.masterPage().options();
+        QJsonObject stored = options.value(kStoredKey).toObject();
+        stored[QStringLiteral("brandingId")] = branding.id;
+        stored[QStringLiteral("branding")] = branding.name;
+        stored.remove(QStringLiteral("modified"));
+        options[kStoredKey] = stored;
+        if (options != doc.masterPage().options()) {
+            Transaction tx(doc, SimpleSidebar::tr("Branding «%1»").arg(branding.name));
+            tx.modify<Page>(doc.masterPage().id(), [&options](Page& p) { p.setOptions(options); });
+            tx.commit();
+        }
+    }
     doc.mergeUndo(mark, SimpleSidebar::tr("Branding «%1»").arg(branding.name));
     return changed;
 }
@@ -1345,6 +1404,9 @@ Stored stored(const Document& doc)
 {
     Stored s;
     const QJsonObject o = doc.masterPage().options().value(kStoredKey).toObject();
+    s.brandingId = o.value(QStringLiteral("brandingId")).toString();
+    s.brandingName = o.value(QStringLiteral("branding")).toString();
+    s.modified = o.value(QStringLiteral("modified")).toBool();
     if (const QJsonObject p = o.value(QStringLiteral("palette")).toObject(); !p.isEmpty()) {
         const QJsonArray colors = p.value(QStringLiteral("colors")).toArray();
         if (colors.size() == RoleCount) {
