@@ -149,6 +149,13 @@
 #include "ShapingDocker.h"
 #include "CornersDocker.h"
 #include "OptionsDialog.h"
+#include "LabelWidgets.h"
+#include "SimpleLabels.h"
+#include "LabelFill.h"
+#include "LabelPurposes.h"
+#include "SimpleLabelPanel.h"
+#include "SpreadsheetImport.h"
+#include "Labels.h"
 #include "Options.h"
 #include "StyleDialog.h"
 #include "CrossRefDialog.h"
@@ -239,6 +246,7 @@
 #include "CommandSearch.h"
 #include "PrintCheck.h"
 #include "PrintCheckDialog.h"
+#include "PrintDialog.h"
 #include "SimpleColumnsDialog.h"
 #include <QStatusBar>
 #include <QTimer>
@@ -338,6 +346,12 @@
 #include "Output3D.h"
 #include "VectorRecorder.h"
 #include <QProgressDialog>
+#include "SingleInstance.h"
+#include <QLocalServer>
+#include <atomic>
+#include <functional>
+#include <thread>
+#include <vector>
 
 #include "thumbs_probe.h"
 
@@ -2631,7 +2645,9 @@ private slots:
         QVERIFY(tree && l7163);
         tree->setCurrentItem(l7163);
         labels.accept();
-        QCOMPARE(m_editor->currentPage().size(), QSizeF(99.1, 38.1));
+        // Katalog aus den gLabels-Vorlagen: L7163 ist 99,095 × 38,1 mm (früher von Hand 99,1 × 38,1)
+        QVERIFY2(qAbs(m_editor->currentPage().size().width() - 99.1) < 0.02 && qAbs(m_editor->currentPage().size().height() - 38.1) < 0.02,
+                 qPrintable(QString::number(m_editor->currentPage().size().width())));
         QCOMPARE(opt.integer(QStringLiteral("doc/label/cols")), 2);
 
         // Seite ohne Werkzeuge in ein Bild zeichnen (Druck/Export)
@@ -2960,6 +2976,1473 @@ private slots:
         QCOMPARE(imp.sheetSize, QSizeF(page.width() * 2, page.height()));
         QCOMPARE(imp.sheets[0].pages[1].second, QPointF(page.width(), 0));
         o.set(QStringLiteral("doc/layout/type"), 0);
+    }
+
+    // --- Etiketten (Katalog aus gLabels-Vorlagen, Optionen, Anpassen, Drucken, PDF, Seriendruck)
+
+    static void resetLabelOptions()
+    {
+        Options& o = Options::instance();
+        for (const char* key : {"labels", "name", "w", "h", "cols", "rows", "left", "top", "hgap", "vgap", "sheetW", "sheetH", "shape", "corner",
+                                "outer", "hole", "extra", "start", "fill", "repeat", "marks", "purpose", "used", "table"})
+            o.set(QStringLiteral("doc/label/") + QLatin1String(key), o.defaultValue(QStringLiteral("doc/label/") + QLatin1String(key)));
+    }
+
+    static int pdfPageCount(const QString& path)
+    {
+        QFile f(path);
+        if (!f.open(QIODevice::ReadOnly))
+            return -1;
+        const QByteArray bytes = f.readAll();
+        return int(bytes.count("/Type /Page\n") + bytes.count("/Type /Page\r") + bytes.count("/Type /Page ") + bytes.count("/Type /Page>"));
+    }
+
+    void labelCatalogIsComplete()
+    {
+        const QList<LabelStock>& all = labelStocks();
+        QVERIFY2(all.size() > 1400, qPrintable(QString::number(all.size())));
+        QSet<QString> makers, names;
+        int round = 0, ellipse = 0, disc = 0, rounded = 0, multi = 0;
+        for (const LabelStock& s : all) {
+            makers.insert(s.maker);
+            QVERIFY2(!names.contains(s.fullName()), qPrintable(s.fullName()));
+            names.insert(s.fullName());
+            // jedes Etikett passt auf seinen Bogen, keine negativen Abstände
+            QVERIFY2(s.problem().isEmpty(), qPrintable(s.fullName() + QStringLiteral(": ") + s.problem()));
+            QVERIFY2(s.hGap >= 0 && s.vGap >= 0, qPrintable(s.fullName()));
+            QVERIFY2(!s.outline().isEmpty(), qPrintable(s.fullName()));
+            round += s.shape == LabelShape::Round;
+            ellipse += s.shape == LabelShape::Ellipse;
+            disc += s.shape == LabelShape::Disc;
+            rounded += s.shape == LabelShape::Rectangle && s.corner > 0.01;
+            multi += !s.extra.isEmpty();
+            if (s.shape == LabelShape::Disc)
+                QVERIFY2(s.outer > 0 && s.hole > 0 && s.hole < s.outer, qPrintable(s.fullName()));
+        }
+        QVERIFY2(makers.size() >= 30, qPrintable(QString::number(makers.size())));
+        QVERIFY(round > 50 && ellipse > 10 && disc > 30 && rounded > 200 && multi > 3);
+        // L7160: 21 Etiketten (3 × 7) zu 38,1 mm Höhe; die Breite der Vorlage liegt bei 63,5 mm (gLabels: 63,994)
+        const LabelStock* l7160 = nullptr;
+        for (const LabelStock& s : all)
+            if (s.maker == QLatin1String("Avery") && s.name.startsWith(QLatin1String("L7160 ")))
+                l7160 = &s;
+        QVERIFY(l7160);
+        QCOMPARE(l7160->columns, 3);
+        QCOMPARE(l7160->rows, 7);
+        QCOMPARE(l7160->perSheet(), 21);
+        QVERIFY(qAbs(l7160->label.width() - 63.5) < 0.6 && qAbs(l7160->label.height() - 38.1) < 0.01);
+        QCOMPARE(l7160->sheetText(), QStringLiteral("A4"));
+        QCOMPARE(l7160->summary(), QStringLiteral("63,99 × 38,1 mm · 3 × 7 = 21 je Bogen · A4"));
+        // Alte Dokumentnamen ergeben denselben Bogen
+        const auto old = findLabelStock(QStringLiteral("Avery Zweckform 3474 (70 × 37)"));
+        QVERIFY(old);
+        QCOMPARE(old->label, QSizeF(70, 37));
+        QCOMPARE(old->columns, 3);
+        QCOMPARE(old->rows, 8);
+        QCOMPARE(old->sheet, QSizeF(210, 297));
+        QVERIFY(findLabelStock(QStringLiteral("Avery Zweckform L7160 (63,5 × 38,1)")));
+        QVERIFY(findLabelStock(QStringLiteral("Herma 4453 (105 × 48)")));
+        QVERIFY(!findLabelStock(QStringLiteral("gibt es nicht")));
+        // Letter-Bogen mit eigener Grösse
+        bool letter = false;
+        for (const LabelStock& s : all)
+            letter = letter || s.sheetText() == QLatin1String("Letter");
+        QVERIFY(letter);
+    }
+
+    void labelSearchFindsNumbersSizesAndShapes()
+    {
+        const QList<LabelStock>& all = labelStocks();
+        auto count = [&](const QString& q) {
+            int n = 0;
+            for (const LabelStock& s : all)
+                n += labelMatchesQuery(s, q);
+            return n;
+        };
+        QCOMPARE(count(QString()), int(all.size()));
+        QVERIFY(count(QStringLiteral("L7160")) >= 1 && count(QStringLiteral("l7160")) == count(QStringLiteral("L7160")));
+        QVERIFY(count(QStringLiteral("zweckform")) >= 20);
+        const int a = count(QStringLiteral("70 x 37")), b = count(QStringLiteral("70×37 mm")), c = count(QStringLiteral("37 x 70"));
+        QVERIFY(a >= 3 && a == b && a == c);
+        const int round = count(QStringLiteral("rund")), cd = count(QStringLiteral("CD"));
+        QVERIFY2(round >= 80 && cd >= 50 && round < all.size() / 2, qPrintable(QStringLiteral("rund %1 cd %2 von %3").arg(round).arg(cd).arg(all.size())));
+        QVERIFY(count(QStringLiteral("zweckform 70 x 37")) >= 1 && count(QStringLiteral("zweckform 70 x 37")) < a);
+        QCOMPARE(count(QStringLiteral("qqqqq")), 0);
+        for (const LabelStock& s : all)
+            if (labelMatchesQuery(s, QStringLiteral("oval")))
+                QVERIFY2(s.shape == LabelShape::Ellipse || s.categories.contains(QLatin1String("el")), qPrintable(s.fullName()));
+    }
+
+    void labelCustomStocksSaveAndRemove()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        for (const LabelStock& s : customLabelStocks())
+            removeCustomLabelStock(s.name);
+        LabelStock s;
+        s.name = QStringLiteral("Testetikett");
+        s.sheet = QSizeF(215.9, 279.4);
+        s.label = QSizeF(50, 30);
+        s.columns = 4;
+        s.rows = 8;
+        s.left = 5;
+        s.top = 10;
+        s.hGap = 2;
+        s.vGap = 1;
+        s.shape = LabelShape::Rectangle;
+        s.corner = 3;
+        saveCustomLabelStock(s);
+        s.label = QSizeF(51, 30); // gleicher Name ersetzt
+        saveCustomLabelStock(s);
+        QList<LabelStock> custom = customLabelStocks();
+        QCOMPARE(custom.size(), 1);
+        QCOMPARE(custom[0].label, QSizeF(51, 30));
+        QCOMPARE(custom[0].sheet, QSizeF(215.9, 279.4));
+        QCOMPARE(custom[0].maker, customLabelMaker());
+        QVERIFY(custom[0].custom);
+        QVERIFY(findLabelStock(custom[0].fullName()));
+        LabelCatalogWidget catalog;
+        QCOMPARE(catalog.tree()->topLevelItem(0)->text(0), customLabelMaker()); // zuerst die eigenen
+        removeCustomLabelStock(QStringLiteral("Testetikett"));
+        QVERIFY(customLabelStocks().isEmpty());
+        catalog.reload();
+        QVERIFY(catalog.tree()->topLevelItem(0)->text(0) != customLabelMaker());
+    }
+
+    void labelOptionsPageSearchSelectAndPrintSettings()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        Options::instance().attach(m_editor.get());
+        OptionsDialog dialog(*m_editor, nullptr);
+        dialog.setPending(QStringLiteral("doc/label/labels"), 1);
+        auto* panel = dialog.findChild<LabelOptionsPanel*>();
+        QVERIFY(panel);
+        panel->setLabelMode(true);
+        LabelCatalogWidget* catalog = panel->catalog();
+        const int total = catalog->visibleCount();
+        QVERIFY(total > 1400);
+        // Baum bleibt zugeklappt: nur die Hersteller stehen da
+        int open = 0;
+        for (int i = 0; i < catalog->tree()->topLevelItemCount(); ++i)
+            open += catalog->tree()->topLevelItem(i)->isExpanded();
+        QCOMPARE(open, 0);
+        // Filter: Nummer, Grösse, Form
+        catalog->searchEdit()->setText(QStringLiteral("L7160"));
+        QVERIFY(catalog->visibleCount() >= 1 && catalog->visibleCount() < 10);
+        catalog->searchEdit()->setText(QStringLiteral("70 x 37"));
+        QVERIFY(catalog->visibleCount() >= 3);
+        catalog->searchEdit()->setText(QStringLiteral("rund"));
+        const int round = catalog->visibleCount();
+        QVERIFY2(round >= 80 && round < total / 2, qPrintable(QStringLiteral("rund %1 von %2").arg(round).arg(total)));
+        catalog->searchEdit()->setText(QStringLiteral("L7163"));
+        QTreeWidgetItem* item = nullptr;
+        for (QTreeWidgetItem* it : catalog->tree()->findItems(QStringLiteral("L7163"), Qt::MatchStartsWith | Qt::MatchRecursive))
+            item = it;
+        QVERIFY(item && !item->isHidden() && item->text(0).contains(QStringLiteral("99,1 × 38,1 mm, 14 je Bogen")));
+        catalog->tree()->setCurrentItem(item);
+        QCOMPARE(panel->stock().perSheet(), 14);
+        QCOMPARE(panel->stock().columns, 2);
+        QCOMPARE(panel->stock().sheet.width(), 210.0);
+        QVERIFY(panel->stock().fullName().startsWith(QStringLiteral("Avery L7163")));
+        const QString summary = panel->findChild<QLabel*>(QStringLiteral("labelSummary"))->text();
+        QVERIFY2(summary.contains(QStringLiteral("2 × 7 = 14 je Bogen")) && summary.contains(QStringLiteral("A4")), qPrintable(summary));
+        // Beim Drucken
+        auto* start = panel->findChild<QSpinBox*>(QStringLiteral("labelStart"));
+        auto* fill = panel->findChild<QComboBox*>(QStringLiteral("labelFill"));
+        auto* repeat = panel->findChild<QSpinBox*>(QStringLiteral("labelRepeat"));
+        auto* marks = panel->findChild<QCheckBox*>(QStringLiteral("labelMarks"));
+        QVERIFY(start && fill && repeat && marks);
+        QCOMPARE(start->maximum(), 14);
+        start->setValue(5);
+        fill->setCurrentIndex(2);
+        repeat->setValue(3);
+        marks->setChecked(true);
+        dialog.accept();
+        QVERIFY(Options::instance().value(QStringLiteral("doc/label/name")).toString().startsWith(QStringLiteral("Avery L7163")));
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/cols")), 2);
+        QCOMPARE(Options::instance().number(QStringLiteral("doc/label/sheetW")), 210.0);
+        QVERIFY(qAbs(m_editor->currentPage().size().width() - 99.095) < 0.01);
+        const LabelPrintSettings ps = labelPrintSettingsFromOptions(Options::instance());
+        QCOMPARE(ps.start, 5);
+        QCOMPARE(ps.fill, 2);
+        QCOMPARE(ps.repeat, 3);
+        QVERIFY(ps.marks);
+        // Normales Papier: Seite zurück als Papier, Katalog ausgegraut
+        {
+            OptionsDialog again(*m_editor, nullptr);
+            auto* p2 = again.findChild<LabelOptionsPanel*>();
+            QVERIFY(p2);
+            QCOMPARE(p2->stock().perSheet(), 14); // gespeicherter Bogen wiederhergestellt
+            QCOMPARE(again.findChild<LabelSheetPreview*>(QStringLiteral("labelPreview"))->isEnabled(), true);
+            again.setPending(QStringLiteral("doc/label/labels"), 0);
+            p2->setLabelMode(false);
+            QVERIFY(!p2->catalog()->tree()->isEnabled());
+        }
+        resetLabelOptions();
+    }
+
+    void labelStockDialogComputesMarginsAndChecks()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        for (const LabelStock& s : customLabelStocks())
+            removeCustomLabelStock(s.name);
+        LabelStock base;
+        base.name = QStringLiteral("Test");
+        base.sheet = QSizeF(210, 297);
+        base.label = QSizeF(60, 30);
+        base.columns = 3;
+        base.rows = 8;
+        base.left = 5;
+        base.top = 20;
+        base.hGap = 2.5;
+        base.vGap = 0;
+        LabelStockDialog d(base);
+        auto field = [&](const char* name) { return d.findChild<QDoubleSpinBox*>(QString::fromLatin1(name)); };
+        auto* ok = d.findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok);
+        QVERIFY(field("labelRight") && ok);
+        // von Hand: der rechte Rand wird ausgerechnet: 210 - 5 - 180 - 5 = 20
+        QVERIFY(qAbs(field("labelRight")->value() - 20.0) < 0.01);
+        QVERIFY(!field("labelRight")->isEnabled() && field("labelLeft")->isEnabled() && field("labelHGap")->isEnabled());
+        QVERIFY(ok->isEnabled());
+        // Automatische Ränder: Raster zentriert, (210 - 180 - 5) / 2 = 12,5
+        d.findChild<QCheckBox*>(QStringLiteral("labelAutoMargins"))->setChecked(true);
+        QVERIFY(qAbs(field("labelLeft")->value() - 12.5) < 0.01 && qAbs(field("labelRight")->value() - 12.5) < 0.01);
+        QVERIFY(!field("labelLeft")->isEnabled() && field("labelHGap")->isEnabled());
+        QVERIFY(qAbs(d.stock().left - 12.5) < 0.01);
+        // Automatischer Abstand mit gleichen Rändern: links 10, rechts 10 -> Abstand (210 - 20 - 180) / 2 = 5
+        d.findChild<QCheckBox*>(QStringLiteral("labelAutoGap"))->setChecked(true);
+        QVERIFY(!d.findChild<QCheckBox*>(QStringLiteral("labelAutoMargins"))->isChecked());
+        d.findChild<QCheckBox*>(QStringLiteral("labelEqual"))->setChecked(true);
+        field("labelLeft")->setValue(10);
+        QVERIFY(qAbs(field("labelRight")->value() - 10.0) < 0.01 && qAbs(field("labelHGap")->value() - 5.0) < 0.01);
+        QVERIFY(!field("labelHGap")->isEnabled());
+        QVERIFY(qAbs(d.stock().hGap - 5.0) < 0.01);
+        // Prüfung: Etiketten breiter als der Bogen sperren OK und erklären warum
+        d.findChild<QSpinBox*>(QStringLiteral("labelCols"))->setValue(5);
+        QVERIFY(!ok->isEnabled());
+        QVERIFY(!d.findChild<QLabel*>(QStringLiteral("labelProblem"))->text().isEmpty());
+        d.findChild<QSpinBox*>(QStringLiteral("labelCols"))->setValue(3);
+        QVERIFY(ok->isEnabled());
+        QVERIFY(d.findChild<QLabel*>(QStringLiteral("labelProblem"))->text().isEmpty());
+        // Form rund: ein Durchmesser, Höhe folgt, Umriss ist ein Kreis
+        d.findChild<QComboBox*>(QStringLiteral("labelShape"))->setCurrentIndex(1);
+        field("labelDiameter")->setValue(40);
+        QCOMPARE(d.stock().shape, LabelShape::Round);
+        QCOMPARE(d.stock().label, QSizeF(40, 40));
+        QVERIFY(d.stock().outline().contains(QPointF(20, 20)) && !d.stock().outline().contains(QPointF(1, 1)));
+        // CD/DVD mit Loch (zwei Scheiben untereinander)
+        d.findChild<QSpinBox*>(QStringLiteral("labelCols"))->setValue(1);
+        d.findChild<QSpinBox*>(QStringLiteral("labelRows"))->setValue(2);
+        d.findChild<QComboBox*>(QStringLiteral("labelShape"))->setCurrentIndex(3);
+        field("labelDiameter")->setValue(117);
+        field("labelHole")->setValue(40);
+        QCOMPARE(d.stock().shape, LabelShape::Disc);
+        QVERIFY(!d.stock().outline().contains(QPointF(d.stock().label.width() / 2, d.stock().label.height() / 2)));
+        QVERIFY(d.stock().outline().contains(QPointF(58.5 - 40, 58.5)));
+        // Als eigenes Etikett speichern (Name per Eingabefeld) und löschen
+        QTimer::singleShot(0, [] {
+            for (QWidget* w : QApplication::topLevelWidgets())
+                if (auto* input = qobject_cast<QInputDialog*>(w)) {
+                    input->setTextValue(QStringLiteral("Mein Test"));
+                    input->accept();
+                }
+        });
+        d.findChild<QPushButton*>(QStringLiteral("labelSaveCustom"))->click();
+        QCOMPARE(customLabelStocks().size(), 1);
+        QCOMPARE(customLabelStocks()[0].name, QStringLiteral("Mein Test"));
+        QCOMPARE(customLabelStocks()[0].shape, LabelShape::Disc);
+        QVERIFY(d.customChanged());
+        QVERIFY(d.findChild<QPushButton*>(QStringLiteral("labelRemoveCustom"))->isEnabled());
+        d.findChild<QPushButton*>(QStringLiteral("labelRemoveCustom"))->click();
+        QVERIFY(customLabelStocks().isEmpty());
+        // Bild der Vorschau: Papier weiss, Etikettenfläche gefärbt
+        const QImage image = LabelSheetPreview::render(base, QSize(210, 297));
+        QCOMPARE(image.pixelColor(12, 12).alpha(), 255);
+        QCOMPARE(image.pixelColor(12, 12), QColor(Qt::white));
+        QVERIFY(image.pixelColor(20, 50) != QColor(Qt::white));
+    }
+
+    void labelImpositionStartFillRepeatAndOrigins()
+    {
+        resetLabelOptions();
+        LabelStock s;
+        s.name = QStringLiteral("T");
+        s.sheet = QSizeF(100, 100);
+        s.label = QSizeF(40, 20);
+        s.columns = 2;
+        s.rows = 2;
+        s.left = 5;
+        s.top = 10;
+        s.hGap = 10;
+        s.vGap = 5;
+        // Startplatz 3: erste Seite auf Platz 3 (links unten), vierte Seite im nächsten Bogen auf Platz 1
+        LabelPrintSettings p;
+        p.start = 3;
+        output::Imposition imp = output::imposeLabels(s, p, {{0, -1}, {1, -1}, {2, -1}});
+        QCOMPARE(imp.sheets.size(), 2);
+        QCOMPARE(imp.sheets[0].pages.size(), 2);
+        QCOMPARE(imp.sheets[0].pages[0].second, QPointF(5, 35));
+        QCOMPARE(imp.sheets[0].pages[1].second, QPointF(55, 35));
+        QCOMPARE(imp.sheets[1].pages[0].second, QPointF(5, 10));
+        QVERIFY(imp.labels && !imp.marks);
+        // Füllen: jede Seite einen ganzen Bogen, die erste ab dem Startplatz
+        p.fill = 1;
+        imp = output::imposeLabels(s, p, {{0, -1}, {1, -1}});
+        QCOMPARE(imp.sheets.size(), 2);
+        QCOMPARE(imp.sheets[0].pages.size(), 2);
+        QCOMPARE(imp.sheets[1].pages.size(), 4);
+        QCOMPARE(imp.sheets[1].pages[3].first, 1);
+        p.start = 1;
+        imp = output::imposeLabels(s, p, {{0, -1}});
+        QCOMPARE(imp.sheets.size(), 1);
+        QCOMPARE(imp.sheets[0].pages.size(), 4);
+        // n-mal: 3 Wiederholungen je Seite, die Wiederholungen laufen über den Bogen hinaus
+        p.fill = 2;
+        p.repeat = 3;
+        imp = output::imposeLabels(s, p, {{0, -1}, {1, -1}});
+        QCOMPARE(imp.sheets.size(), 2);
+        QCOMPARE(imp.sheets[0].pages.size(), 4);
+        QCOMPARE(imp.sheets[1].pages.size(), 2);
+        QCOMPARE(imp.sheets[0].pages[3].first, 1);
+        // Mehrere Ursprünge (zwei Raster auf einem Bogen): Platz 5 ist das erste weitere Etikett
+        s.extra = {QPointF(60, 70), QPointF(60, 90)};
+        QCOMPARE(s.perSheet(), 6);
+        QCOMPARE(s.labelOrigin(4), QPointF(60, 70));
+        QCOMPARE(s.labelOrigin(5), QPointF(60, 90));
+        p = {};
+        imp = output::imposeLabels(s, p, {{0, -1}, {0, -1}, {0, -1}, {0, -1}, {0, -1}, {0, -1}, {0, -1}});
+        QCOMPARE(imp.sheets.size(), 2);
+        QCOMPARE(imp.sheets[0].pages[5].second, QPointF(60, 90));
+        // aus den Optionen: A4 ohne gespeicherte Grösse, mit Name eines alten Bogens ebenfalls
+        Options& o = Options::instance();
+        o.attach(m_editor.get());
+        o.set(QStringLiteral("doc/label/labels"), 1);
+        o.set(QStringLiteral("doc/label/name"), QStringLiteral("Avery Zweckform 3474 (70 × 37)"));
+        o.set(QStringLiteral("doc/label/w"), 70.0);
+        o.set(QStringLiteral("doc/label/h"), 37.0);
+        o.set(QStringLiteral("doc/label/cols"), 3);
+        o.set(QStringLiteral("doc/label/rows"), 8);
+        QCOMPARE(output::impose(*m_canvas, {0}).sheetSize, QSizeF(210, 297));
+        o.set(QStringLiteral("doc/label/sheetW"), 215.9);
+        o.set(QStringLiteral("doc/label/sheetH"), 279.4);
+        QCOMPARE(output::impose(*m_canvas, {0}).sheetSize, QSizeF(215.9, 279.4));
+        o.set(QStringLiteral("doc/label/start"), 4);
+        QCOMPARE(output::impose(*m_canvas, {0, 0}).sheets[0].pages[0].second, QPointF(0, 37));
+        resetLabelOptions();
+    }
+
+    void labelSheetsAsPdfAndMergeOnLabels()
+    {
+        resetLabelOptions();
+        Options& o = Options::instance();
+        o.attach(m_editor.get());
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(60, 20));
+        text->setPlainText(QStringLiteral("{Name}"), CharFormat(QStringLiteral("Arial"), 14));
+        text->setTransform(QTransform::fromTranslate(2, 2));
+        m_editor->addObject(std::move(text), QStringLiteral("Text"));
+        // Bogen mit 2 × 3 Etiketten zu 90 × 50 mm auf A4
+        const LabelStock stock = [] {
+            LabelStock s;
+            s.name = QStringLiteral("Prüf");
+            s.label = QSizeF(90, 50);
+            s.columns = 2;
+            s.rows = 3;
+            s.left = 10;
+            s.top = 20;
+            s.hGap = 5;
+            s.vGap = 2;
+            return s;
+        }();
+        QVariantMap map = labelStockToOptions(stock);
+        map.insert(QStringLiteral("doc/label/labels"), 1);
+        o.apply(map);
+        m_editor->setPageSize(stock.label, true);
+        m_editor->insertPage(1);
+        m_editor->insertPage(2);
+        QCOMPARE(m_editor->document().pageCount(), 3);
+        QTemporaryDir dir;
+        QString error;
+        // PDF: Bögen (3 Seiten = 3 Etiketten = 1 Bogen) oder einzelne Etiketten (3 PDF-Seiten)
+        output::ExportOptions options;
+        options.pages = {0, 1, 2};
+        options.labelSheets = true;
+        const QString sheets = dir.filePath(QStringLiteral("bogen.pdf"));
+        QVERIFY2(output::exportPdf(*m_canvas, sheets, options, &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(sheets), 1);
+        options.labelSheets = false;
+        const QString single = dir.filePath(QStringLiteral("einzeln.pdf"));
+        QVERIFY2(output::exportPdf(*m_canvas, single, options, &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(single), 3);
+        // Füllen: jede der 3 Seiten füllt einen Bogen (6 Plätze) = 3 Bogen; Startplatz 5 lässt den ersten Bogen mit 2 Plätzen
+        o.set(QStringLiteral("doc/label/fill"), 1);
+        options.labelSheets = true;
+        const QString filled = dir.filePath(QStringLiteral("gefuellt.pdf"));
+        QVERIFY2(output::exportPdf(*m_canvas, filled, options, &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(filled), 3);
+        o.set(QStringLiteral("doc/label/fill"), 0);
+        // Seriendruck: 7 Datensätze × 3 Seiten = 21 Etiketten = 4 Bogen (6 je Bogen)
+        merge::Data data;
+        data.fields = {QStringLiteral("Name")};
+        for (int i = 0; i < 7; ++i)
+            data.rows.append({QStringLiteral("Name %1").arg(i + 1)});
+        QVERIFY2(merge::writePdf(*m_canvas, data, {}, dir.filePath(QStringLiteral("serie.pdf")), &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(dir.filePath(QStringLiteral("serie.pdf"))), 4);
+        o.set(QStringLiteral("doc/label/start"), 5); // Startplatz 5: erst 2 Plätze auf dem ersten Bogen
+        QVERIFY2(merge::writePdf(*m_canvas, data, {1, 2}, dir.filePath(QStringLiteral("serie2.pdf")), &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(dir.filePath(QStringLiteral("serie2.pdf"))), 2); // 2 Datensätze × 3 Seiten + 4 = 10 Plätze
+        // Der Text des jeweiligen Datensatzes steht auf seinem Etikett (Bogen als Bild)
+        const merge::Data one = [&] {
+            merge::Data d2;
+            d2.fields = {QStringLiteral("Name")};
+            d2.rows = {{QStringLiteral("Anna")}};
+            return d2;
+        }();
+        QVERIFY2(merge::writePdf(*m_canvas, one, {}, dir.filePath(QStringLiteral("eins.pdf")), &error), qPrintable(error));
+        QFile pdf(dir.filePath(QStringLiteral("eins.pdf")));
+        QVERIFY(pdf.open(QIODevice::ReadOnly) && pdf.size() > 500);
+        resetLabelOptions();
+    }
+
+    void labelScreenshots()
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            QSKIP("VEK_SCREENSHOT_DIR nicht gesetzt");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        Options& o = Options::instance();
+        o.attach(m_editor.get());
+        auto path = [&](const char* name) { return dir + QLatin1Char('/') + QLatin1String(name) + QStringLiteral(".png"); };
+        // Optionen-Seite hell und dunkel mit Suche und gewähltem Bogen
+        for (const theme::Scheme scheme : {theme::Scheme::Light, theme::Scheme::Dark}) {
+            theme::apply(scheme);
+            OptionsDialog dialog(*m_editor, nullptr);
+            QString page;
+            for (const QString& p : dialog.pagePaths())
+                if (p.endsWith(QStringLiteral("Etikett")))
+                    page = p;
+            QVERIFY(!page.isEmpty());
+            dialog.selectPage(page);
+            dialog.setPending(QStringLiteral("doc/label/labels"), 1);
+            auto* panel = dialog.findChild<LabelOptionsPanel*>();
+            QVERIFY(panel);
+            panel->setLabelMode(true);
+            panel->catalog()->searchEdit()->setText(QStringLiteral("rund"));
+            QTreeWidgetItem* pick = nullptr;
+            for (QTreeWidgetItem* it : panel->catalog()->tree()->findItems(QStringLiteral("4040K"), Qt::MatchStartsWith | Qt::MatchRecursive))
+                pick = it;
+            if (!pick)
+                for (QTreeWidgetItem* it : panel->catalog()->tree()->findItems(QStringLiteral("6500040"), Qt::MatchStartsWith | Qt::MatchRecursive))
+                    pick = it;
+            QVERIFY(pick);
+            panel->catalog()->tree()->setCurrentItem(pick);
+            dialog.resize(1000, 760);
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            dialog.grab().save(path(scheme == theme::Scheme::Light ? "etikett-optionen-hell" : "etikett-optionen-dunkel"));
+        }
+        theme::apply(theme::Scheme::Light);
+        // Dialog «Etikett anpassen» mit CD
+        {
+            LabelStock cd;
+            for (const LabelStock& s : labelStocks())
+                if (s.maker == QLatin1String("Avery Zweckform") && s.name.startsWith(QLatin1String("3654")))
+                    cd = s;
+            QVERIFY(!cd.label.isEmpty());
+            LabelStockDialog d(cd);
+            d.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&d));
+            d.grab().save(path("etikett-anpassen-cd"));
+            const auto avery = findLabelStock(QStringLiteral("Avery Zweckform 3474 (70 × 37)"));
+            QVERIFY(avery);
+            LabelStockDialog d2(*avery);
+            d2.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&d2));
+            d2.grab().save(path("etikett-anpassen-3474"));
+        }
+        // Zeichenfläche mit rundem Etikett, Bogen mit Probedruck-Rändern als Bild
+        LabelStock round;
+        for (const LabelStock& s : labelStocks())
+            if (round.label.isEmpty() && s.shape == LabelShape::Round && qAbs(s.label.width() - 40) < 0.01 && s.perSheet() == 24)
+                round = s;
+        QVERIFY(!round.label.isEmpty());
+        QVariantMap map = labelStockToOptions(round);
+        map.insert(QStringLiteral("doc/label/labels"), 1);
+        map.insert(QStringLiteral("doc/label/marks"), true);
+        map.insert(QStringLiteral("doc/label/start"), 5);
+        o.apply(map);
+        m_editor->setPageSize(round.label, true);
+        auto circle = std::make_unique<RectangleObject>(QSizeF(40, 40));
+        Style fill;
+        fill.fill = Fill::solid(Color(230, 120, 40));
+        circle->setStyle(fill);
+        m_editor->addObject(std::move(circle), QStringLiteral("Fläche"));
+        m_canvas->resize(500, 500);
+        m_canvas->fitPage();
+        m_canvas->grab().save(path("etikett-zeichenflaeche-rund"));
+        const output::Imposition imp = output::impose(*m_canvas, {0, 0, 0});
+        QImage sheet(int(210 * 3), int(297 * 3), QImage::Format_ARGB32_Premultiplied);
+        sheet.fill(Qt::white);
+        {
+            QPainter p(&sheet);
+            p.setRenderHint(QPainter::Antialiasing);
+            output::paintSheet(*m_canvas, p, imp, 0, 3.0);
+        }
+        sheet.save(path("etikett-bogen-gedruckt"));
+        resetLabelOptions();
+    }
+
+    // --- Etiketten in «Einfach»: Kachel, Dialog «Etiketten wählen», «Etikettenbogen …», Herunterladen als Bögen
+
+
+    // --- Etiketten aus einer Tabelle füllen, nach Beispiel
+
+    static labelfill::Table addressTable()
+    {
+        const sheet::Data d = sheet::readCsv(
+            "Anrede;Vorname;Name;Firma;Strasse;PLZ;Ort\n"
+            "Herr;Max;Muster;Muster AG;Bahnhofstrasse 1;8000;Zürich\n"
+            "Frau;Erika;Beispiel;;Hauptgasse 12a;3011;Bern\n"
+            "Herr;Hans;Meier;Meier & Söhne;Seeweg 3;9000;St. Gallen\n"
+            ";;;;;;\n"
+            "Frau;Anna;Keller;Keller GmbH;Dorfplatz 7;6003;Luzern\n");
+        return labelfill::tableFromSheet(d, QStringLiteral("adressen.csv"));
+    }
+
+    void labelFillMatchesExampleByValues()
+    {
+        const labelfill::Table t = addressTable();
+        QVERIFY(t.header);
+        QCOMPARE(t.columns(), QStringList({"Anrede", "Vorname", "Name", "Firma", "Strasse", "PLZ", "Ort"}));
+        QCOMPARE(t.rowCount(), 5);
+        QCOMPARE(t.activeRows(true), QList<int>({0, 1, 2, 4})); // die leere Zeile fällt weg
+        QCOMPARE(t.activeRows(false).size(), 5);
+        QCOMPARE(labelfill::columnRoles(t), QStringList({"salutation", "first", "last", "company", "street", "zip", "city"}));
+        // Beispiel = Zeile 3 (Meier), mit festem Text «z. H.» und «8000 Zürich»-Art Stück «9000 St. Gallen»
+        const QString plain = QStringLiteral("Meier & Söhne\nz. H. Hans Meier\nSeeweg 3\n9000 St. Gallen");
+        const labelfill::Mapping m = labelfill::detect(plain, t);
+        QVERIFY(m.byValues);
+        QCOMPARE(m.row, 2);
+        QCOMPARE(labelfill::withPlaceholders(plain, m, t), QStringLiteral("{Firma}\nz. H. {Vorname} {Name}\n{Strasse}\n{PLZ} {Ort}"));
+        // PLZ und Ort in einem Stück der Zeile: zwei Felder; fester Text bleibt
+        int fields = 0;
+        for (const labelfill::Piece& p : m.pieces)
+            fields += p.column >= 0;
+        QCOMPARE(fields, 6);
+        // ohne Gross-/Kleinschreibung und mit doppeltem Leerraum
+        const labelfill::Mapping loose = labelfill::detect(QStringLiteral("max   MUSTER\nbahnhofstrasse 1"), t);
+        QCOMPARE(loose.row, 0);
+        QCOMPARE(labelfill::withPlaceholders(QStringLiteral("max   MUSTER\nbahnhofstrasse 1"), loose, t), QStringLiteral("{Vorname}   {Name}\n{Strasse}"));
+        // Teilwörter zählen nicht: «Maxim» enthält «Max», ist aber kein Treffer
+        QVERIFY(!labelfill::matchByValues(QStringLiteral("Maxim"), t).byValues);
+    }
+
+    void labelFillGuessesInventedExample()
+    {
+        // Englische Überschriften, ein erfundenes Beispiel (keine Zeile passt): Zuordnung nach Überschrift und Gestalt
+        const sheet::Data d = sheet::readCsv("First name,Last name,Company,Street,Zip,City,Country\nAnn,Lee,Acme,Main Road 4,5000,Aarau,CH\n");
+        const labelfill::Table t = labelfill::tableFromSheet(d, QStringLiteral("x.csv"));
+        QVERIFY(t.header);
+        const QString plain = QStringLiteral("Franz Huber\nFirma Beispiel AG\nMusterweg 22\n4051 Basel\nSchweiz");
+        const labelfill::Mapping m = labelfill::detect(plain, t);
+        QVERIFY(!m.byValues);
+        QCOMPARE(labelfill::withPlaceholders(plain, m, t), QStringLiteral("{First name} {Last name}\n{Company}\n{Street}\n{Zip} {City}\n{Country}"));
+        // französische und italienische Überschriften
+        QCOMPARE(labelfill::columnRole(QStringLiteral("Prénom")), QStringLiteral("first"));
+        QCOMPARE(labelfill::columnRole(QStringLiteral("Cognome")), QStringLiteral("last"));
+        QCOMPARE(labelfill::columnRole(QStringLiteral("NPA")), QStringLiteral("zip"));
+        QCOMPARE(labelfill::columnRole(QStringLiteral("Località")), QStringLiteral("city"));
+        QCOMPARE(labelfill::columnRole(QStringLiteral("Société")), QStringLiteral("company"));
+        QCOMPARE(labelfill::columnRole(QStringLiteral("Rue")), QStringLiteral("street"));
+        QCOMPARE(labelfill::columnRole(QStringLiteral("Pays")), QStringLiteral("country"));
+        QCOMPARE(labelfill::columnRole(QStringLiteral("Unbekannt")), QString());
+        // Ohne Überschriften: Spaltenfolge
+        const sheet::Data raw = sheet::readCsv("Ann;Lee;Aarau\nBob;Fox;Bern\n");
+        labelfill::Table plainTable = labelfill::tableFromSheet(raw, QStringLiteral("y.csv"));
+        QVERIFY(!plainTable.header);
+        QCOMPARE(plainTable.columns(), QStringList({"Spalte A", "Spalte B", "Spalte C"}));
+        const labelfill::Mapping seq = labelfill::detect(QStringLiteral("Zeile eins\nZeile zwei\nZeile drei"), plainTable);
+        QCOMPARE(labelfill::withPlaceholders(QStringLiteral("Zeile eins\nZeile zwei\nZeile drei"), seq, plainTable),
+                 QStringLiteral("{Spalte A}\n{Spalte B}\n{Spalte C}"));
+        // Zwischenablage aus Excel (Tabulator)
+        const labelfill::Table clip = labelfill::tableFromSheet(sheet::readTsv(QStringLiteral("Vorname\tName\nMax\tMuster\n")), QString());
+        QVERIFY(clip.header);
+        QCOMPARE(clip.cell(0, 1), QStringLiteral("Muster"));
+    }
+
+    void labelFillEmptyLabelGetsAddressLayoutAndKeepsFormat()
+    {
+        const labelfill::Table t = addressTable();
+        const QList<TextParagraph> layout = labelfill::addressLayout(t, CharFormat(QStringLiteral("Sans"), 10));
+        QStringList lines;
+        for (const TextParagraph& p : layout)
+            lines << p.runs.first().text;
+        QCOMPARE(lines, QStringList({"{Firma}", "{Anrede}", "{Vorname} {Name}", "{Strasse}", "{PLZ} {Ort}"}));
+        // Ersetzen behält die Schrift der ersetzten Zeichen
+        TextObject text(TextObject::Kind::Paragraph, QSizeF(60, 20));
+        TextParagraph p;
+        CharFormat bold(QStringLiteral("Sans"), 12, true);
+        p.runs = {TextRun{QStringLiteral("Max "), bold}, TextRun{QStringLiteral("Muster"), CharFormat(QStringLiteral("Sans"), 12)}};
+        text.setParagraphs({p});
+        const labelfill::Mapping m = labelfill::detect(text.plainText(), t);
+        QVERIFY(labelfill::applyMapping(text, m, t));
+        QCOMPARE(text.plainText(), QStringLiteral("{Vorname} {Name}"));
+        QCOMPARE(text.paragraphs().first().runs.first().format.bold, true);
+        QCOMPARE(text.paragraphs().first().runs.last().format.bold, false);
+        QCOMPARE(TextObject::applyMerge(text.plainText(), t.record(0)), QStringLiteral("Max Muster"));
+        // Speichern und Laden behält Daten, Überschrift und abgewählte Zeilen
+        labelfill::Table copy = t;
+        copy.excluded.insert(1);
+        labelfill::Settings s;
+        s.shrink = false;
+        labelfill::Table back;
+        labelfill::Settings sb;
+        QVERIFY(labelfill::fromJson(labelfill::toJson(copy, s), &back, &sb));
+        QCOMPARE(back.raw, copy.raw);
+        QCOMPARE(back.excluded, copy.excluded);
+        QVERIFY(back.header && !sb.shrink && sb.skipEmpty);
+        QCOMPARE(back.activeRows(true), QList<int>({0, 2, 4}));
+    }
+
+    // --- Etiketten in «Einfach»: Einstieg nach Zweck, Liste, Bögen (ROKA 20.12.2026)
+
+    // Beantwortet die Dialoge des Etikettenablaufs: Zweck und erster passender Bogen, dann «Erstellen»; Meldungen mit dem Knopf offer
+    static QTimer* driveLabelDialogs(LabelPurpose purpose, const QString& offer = QStringLiteral("Später"), int tile = 0)
+    {
+        auto* timer = new QTimer(qApp);
+        timer->setInterval(40);
+        QObject::connect(timer, &QTimer::timeout, qApp, [=] {
+            QWidget* w = QApplication::activeModalWidget();
+            if (!w)
+                return;
+            if (auto* d = qobject_cast<SimpleLabelDialog*>(w)) {
+                if (d->step() == 0)
+                    d->setPurpose(purpose);
+                if (!d->hasStock() && d->stockTiles().size() > tile)
+                    d->stockTiles()[tile]->click();
+                d->acceptButton()->click();
+            } else if (auto* box = qobject_cast<QMessageBox*>(w)) {
+                for (QAbstractButton* b : box->buttons())
+                    if (b->text() == offer)
+                        b->click();
+            } else if (auto* a = qobject_cast<LabelMyAddressDialog*>(w)) {
+                a->nameEdit()->setText(QStringLiteral("Muster AG"));
+                a->streetEdit()->setText(QStringLiteral("Bahnhofstrasse 1"));
+                a->zipEdit()->setText(QStringLiteral("8000"));
+                a->townEdit()->setText(QStringLiteral("Zürich"));
+                a->accept();
+            }
+        });
+        timer->start();
+        return timer;
+    }
+
+    // Fenster auf 1366 × 768 bringen, warten, bis die Leisten stehen, und als Bild liefern
+    static QPixmap grabLabelWindow(MainWindow& window)
+    {
+        window.resize(1366, 768);
+        QTest::qWait(500);
+        QApplication::processEvents();
+        qInfo() << "Fenstergrösse" << window.size();
+        return window.grab();
+    }
+
+    static void clearLabelGlobals()
+    {
+        Options& o = Options::instance();
+        for (const char* key : {"name", "street", "postalCode", "town"})
+            o.set(QStringLiteral("global/me/") + QLatin1String(key), QString());
+        for (const char* key : {"name", "street", "building", "postalCode", "town"})
+            o.set(QStringLiteral("global/qrbill/") + QLatin1String(key), QString());
+    }
+
+    void simpleLabelsPurposeDialogAndStocks()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        // Kachel auf der Startseite, gefunden mit mehreren Wörtern
+        {
+            StartPanel start;
+            start.resize(1100, 800);
+            start.show();
+            QVERIFY(StartPanel::formats().last().id == QLatin1String("etiketten"));
+            for (const char* word : {"Etikett", "Aufkleber", "Adressetikett", "label"}) {
+                start.searchField()->setText(QString::fromLatin1(word));
+                QVERIFY2(start.visibleFormats().contains(QStringLiteral("etiketten")), word);
+            }
+            QSignalSpy spy(&start, &StartPanel::labelsRequested);
+            start.searchField()->setText(QStringLiteral("Aufkleber"));
+            QTest::mouseClick(start.findChild<QAbstractButton*>(QStringLiteral("startFormat-etiketten")), Qt::LeftButton);
+            QCOMPARE(spy.count(), 1);
+        }
+        // Zwecke: neun Kacheln, jeder mit passenden Bögen im Katalog (ausser «Eigene»: Adressbögen)
+        QCOMPARE(labelPurposes().size(), 9);
+        for (const LabelPurposeInfo& info : labelPurposes())
+            QVERIFY2(!labelStocksFor(info.id).isEmpty() || info.id == LabelPurpose::Custom, qPrintable(info.key));
+        for (const LabelStock& s : labelStocksFor(LabelPurpose::Spines))
+            QVERIFY2(s.label.width() > 150, qPrintable(s.fullName()));
+        for (const LabelStock& s : labelStocksFor(LabelPurpose::Round))
+            QVERIFY(s.shape == LabelShape::Round || s.shape == LabelShape::Disc);
+        {
+            SimpleLabelDialog dialog(SimpleLabelDialog::Mode::Create, LabelChoice());
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            QCOMPARE(dialog.step(), 0);
+            QCOMPARE(dialog.purposeTiles().size(), 9);
+            QVERIFY(!dialog.acceptButton()->isVisible() && !dialog.hasStock());
+            const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+            if (!dir.isEmpty()) {
+                dialog.grab().save(dir + QStringLiteral("/etiketten-zweck.png"));
+                theme::apply(theme::Scheme::Dark);
+                dialog.grab().save(dir + QStringLiteral("/etiketten-zweck-dunkel.png"));
+                theme::apply(theme::Scheme::Light);
+            }
+            // Zweck wählen: weiter zum Bogen
+            QTest::mouseClick(dialog.findChild<QAbstractButton*>(QStringLiteral("simpleLabelPurpose-addresses")), Qt::LeftButton);
+            QCOMPARE(dialog.step(), 1);
+            QVERIFY(dialog.backButton()->isVisible() && !dialog.acceptButton()->isEnabled());
+            QVERIFY(!dialog.stockTiles().isEmpty() && !dialog.catalog()->isVisible());
+            dialog.stockTiles()[0]->click();
+            QVERIFY(dialog.hasStock() && dialog.acceptButton()->isEnabled());
+            QCOMPARE(dialog.choice().purpose, LabelPurpose::Addresses);
+            // Suche nach der Nummer auf der Packung
+            dialog.searchEdit()->setText(QStringLiteral("L7160"));
+            QVERIFY(dialog.allToggle()->isChecked() && dialog.catalog()->visibleCount() >= 1 && dialog.catalog()->visibleCount() < 10);
+            QTreeWidgetItem* item = dialog.catalog()->tree()->findItems(QStringLiteral("L7160"), Qt::MatchStartsWith | Qt::MatchRecursive).value(0);
+            QVERIFY(item);
+            dialog.catalog()->tree()->setCurrentItem(item);
+            QVERIFY(dialog.choice().stock.fullName().startsWith(QStringLiteral("Avery L7160")));
+            if (!dir.isEmpty()) {
+                dialog.searchEdit()->clear();
+                dialog.allToggle()->setChecked(false);
+                dialog.stockTiles()[0]->click();
+                dialog.grab().save(dir + QStringLiteral("/etiketten-bogen.png"));
+                theme::apply(theme::Scheme::Dark);
+                dialog.grab().save(dir + QStringLiteral("/etiketten-bogen-dunkel.png"));
+                theme::apply(theme::Scheme::Light);
+            }
+            // Zurück zu den Zwecken
+            dialog.backButton()->click();
+            QCOMPARE(dialog.step(), 0);
+            // Optionen der Wahl
+            LabelChoice sender;
+            sender.purpose = LabelPurpose::Sender;
+            sender.stock = *findLabelStock(QStringLiteral("Avery Zweckform 3474 (70 × 37)"));
+            QVariantMap map = labelChoiceOptions(sender);
+            QCOMPARE(map.value(QStringLiteral("doc/label/fill")).toInt(), 1);
+            QCOMPARE(map.value(QStringLiteral("doc/label/purpose")).toString(), QStringLiteral("sender"));
+            QVERIFY(map.value(QStringLiteral("doc/label/table")).toString().isEmpty());
+            LabelChoice addresses = sender;
+            addresses.purpose = LabelPurpose::Addresses;
+            map = labelChoiceOptions(addresses);
+            QCOMPARE(map.value(QStringLiteral("doc/label/fill")).toInt(), 0);
+            labelfill::Table t;
+            QVERIFY(labelfill::fromJson(map.value(QStringLiteral("doc/label/table")).toString(), &t));
+            QCOMPARE(t.columns(), QStringList({"Vorname", "Nachname", "Strasse", "PLZ", "Ort"}));
+            QCOMPARE(t.rowCount(), 1);
+        }
+        // Im offenen Dokument nur der Bogen
+        {
+            LabelChoice c;
+            c.purpose = LabelPurpose::Captions;
+            c.stock = *findLabelStock(QStringLiteral("Avery Zweckform 3474 (70 × 37)"));
+            SimpleLabelDialog dialog(SimpleLabelDialog::Mode::Edit, c);
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            QCOMPARE(dialog.step(), 1);
+            QVERIFY(!dialog.backButton()->isVisible() && dialog.acceptButton()->isEnabled());
+            QCOMPARE(dialog.choice().stock.fullName(), c.stock.fullName());
+        }
+        // zuletzt benutzt
+        QSettings().remove(QStringLiteral("labels/recent"));
+        rememberLabelStock(*findLabelStock(QStringLiteral("Avery Zweckform 3474 (70 × 37)")));
+        QCOMPARE(recentLabelStocks().size(), 1);
+        {
+            SimpleLabelDialog dialog(SimpleLabelDialog::Mode::Create, LabelChoice());
+            dialog.setPurpose(LabelPurpose::Captions);
+            QCOMPARE(dialog.recentTiles().size(), 1);
+        }
+        QSettings().remove(QStringLiteral("labels/recent"));
+        resetLabelOptions();
+    }
+
+    // Fall A: ein Bogen Absenderetiketten, gleiche Adresse auf allen Plätzen; «Meine Adresse»; benutzte Plätze; Anzahl
+    void labelCaseASenderSheet()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        clearLabelGlobals();
+        // «Meine Adresse» fehlt: ohne Angaben leer, sonst der Zahlungsempfänger der QR-Rechnung
+        QVERIFY(labelMyAddress().isEmpty());
+        Options::instance().apply({{QStringLiteral("global/qrbill/name"), QStringLiteral("Beispiel GmbH")},
+                                   {QStringLiteral("global/qrbill/street"), QStringLiteral("Hauptgasse")},
+                                   {QStringLiteral("global/qrbill/building"), QStringLiteral("12a")},
+                                   {QStringLiteral("global/qrbill/postalCode"), QStringLiteral("3011")},
+                                   {QStringLiteral("global/qrbill/town"), QStringLiteral("Bern")}});
+        QCOMPARE(labelMyAddress(), QStringList({"Beispiel GmbH", "Hauptgasse 12a", "3011 Bern"}));
+        saveLabelMyAddress(QStringLiteral("Muster AG"), QStringLiteral("Bahnhofstrasse 1"), QStringLiteral("8000"), QStringLiteral("Zürich"));
+        QCOMPARE(labelMyAddress(), QStringList({"Muster AG", "Bahnhofstrasse 1", "8000 Zürich"}));
+
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        SimpleTopBar* top = window.simpleTopBar();
+        QTRY_VERIFY(top->isVisible());
+        QVERIFY(!window.labelDock()->isVisible());
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Sender);
+        window.newLabelDocument();
+        drive->deleteLater();
+        Editor& ed = window.canvas()->editor();
+        const Options& o = Options::instance();
+        QCOMPARE(o.integer(QStringLiteral("doc/label/labels")), 1);
+        QCOMPARE(o.integer(QStringLiteral("doc/label/fill")), 1);
+        QCOMPARE(o.text(QStringLiteral("doc/label/purpose")), QStringLiteral("sender"));
+        QVERIFY(o.text(QStringLiteral("doc/label/table")).isEmpty());
+        const LabelStock stock = labelStockFromOptions(o);
+        QCOMPARE(ed.currentPage().size(), stock.label);
+        // das Etikett trägt die Adresse
+        QString all;
+        for (NodeId id : window.labelTextObjects())
+            all += ed.document().findAs<TextObject>(id)->plainText();
+        QVERIFY2(all.contains(QStringLiteral("Muster AG")) && all.contains(QStringLiteral("Bahnhofstrasse 1")) && all.contains(QStringLiteral("8000 Zürich")),
+                 qPrintable(all));
+        // Liste rechts: ohne Liste «Dasselbe Etikett …» mit Anzahl «ganzer Bogen» und «Liste anlegen»
+        QTRY_VERIFY(window.labelDock()->isVisible());
+        SimpleLabelPanel* panel = window.labelPanel();
+        QVERIFY(panel->createListButton()->isVisible() && panel->countBox()->isVisible());
+        QCOMPARE(panel->countBox()->value(), 0);
+        QVERIFY(!panel->importButton()->isVisible());
+        // der Seitenstreifen zeigt die Bögen, die Seiten nicht
+        QVERIFY(!window.simplePageStrip()->isVisible());
+        SimpleLabelSheets* sheets = window.labelSheets();
+        sheets->refresh(true);
+        QCOMPARE(sheets->sheetCount(), 1);
+        QVERIFY(sheets->sheetWidget(0));
+        output::Imposition imp = output::impose(*window.canvas(), {0});
+        QCOMPARE(imp.sheets.size(), 1);
+        QCOMPARE(imp.sheets[0].pages.size(), stock.perSheet());
+        // Ein Klick auf einen Platz: schon benutzt; das Etikett rutscht auf den nächsten freien
+        window.toggleLabelSlot(0);
+        window.toggleLabelSlot(2);
+        QCOMPARE(o.text(QStringLiteral("doc/label/used")), QStringLiteral("1,3"));
+        imp = output::impose(*window.canvas(), {0});
+        QCOMPARE(imp.sheets[0].pages.size(), stock.perSheet() - 2);
+        QCOMPARE(imp.sheets[0].pages[0].second, stock.labelOrigin(1));
+        QCOMPARE(imp.sheets[0].pages[1].second, stock.labelOrigin(3));
+        QTemporaryDir dir;
+        QString error;
+        const QStringList written = window.downloadFor(int(download::Purpose::PrintPdf), {0}, dir.filePath(QStringLiteral("absender.pdf")), &error);
+        QVERIFY2(!written.isEmpty(), qPrintable(error));
+        QCOMPARE(pdfPageCount(written.first()), 1);
+        // wieder frei
+        window.toggleLabelSlot(0);
+        QCOMPARE(o.text(QStringLiteral("doc/label/used")), QStringLiteral("3"));
+        // Anzahl: ein Bogen und ein bisschen mehr = zwei Bögen; «ganzer Bogen» zurück
+        const int many = stock.perSheet() + 5;
+        panel->countBox()->setValue(many);
+        QCOMPARE(o.integer(QStringLiteral("doc/label/fill")), 2);
+        QCOMPARE(o.integer(QStringLiteral("doc/label/repeat")), many);
+        imp = output::impose(*window.canvas(), {0});
+        QCOMPARE(imp.sheets.size(), 2);
+        panel->countBox()->setValue(0);
+        QCOMPARE(o.integer(QStringLiteral("doc/label/fill")), 1);
+        // Speichern und Laden: Zweck, benutzte Plätze, Bogen
+        QString saveError;
+        const QByteArray bytes = io::saveToBytes(ed.document(), &saveError);
+        QVERIFY2(!bytes.isEmpty(), qPrintable(saveError));
+        const std::unique_ptr<Document> loaded = io::loadFromBytes(bytes, &saveError);
+        QVERIFY2(loaded, qPrintable(saveError));
+        const QJsonObject saved = loaded->masterPage().options();
+        QCOMPARE(saved.value(QStringLiteral("doc/label/used")).toString(), QStringLiteral("3"));
+        QCOMPARE(saved.value(QStringLiteral("doc/label/purpose")).toString(), QStringLiteral("sender"));
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!shots.isEmpty()) {
+            sheets->refresh(true);
+            QApplication::processEvents();
+            grabLabelWindow(window).save(shots + QStringLiteral("/etiketten-A-absender.png"));
+            theme::apply(theme::Scheme::Dark);
+            grabLabelWindow(window).save(shots + QStringLiteral("/etiketten-A-absender-dunkel.png"));
+            theme::apply(theme::Scheme::Light);
+        }
+        // «Liste anlegen»: eine Spalte «Text» mit einer Zeile
+        panel->createListButton()->click();
+        QVERIFY(!labelfill::tableFromOptions().isEmpty());
+        QCOMPARE(labelfill::tableFromOptions().columns(), QStringList({"Text"}));
+        QVERIFY(panel->importButton()->isVisible());
+        ed.document().undo();
+        QTRY_VERIFY(labelfill::tableFromOptions().isEmpty());
+        resetLabelOptions();
+        clearLabelGlobals();
+    }
+
+    // Fall B: Empfängeretiketten aus einer CSV, Bogen angebrochen; Platzhalter, Hinweisband, Daten/Platzhalter, Zeilen löschen
+    void labelCaseBAddressesFromTable()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        SimpleTopBar* top = window.simpleTopBar();
+        QTRY_VERIFY(top->isVisible());
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Addresses, QStringLiteral("Später"));
+        window.newLabelDocument();
+        drive->deleteLater();
+        Editor& ed = window.canvas()->editor();
+        const Options& o = Options::instance();
+        QCOMPARE(o.text(QStringLiteral("doc/label/purpose")), QStringLiteral("addresses"));
+        QCOMPARE(o.integer(QStringLiteral("doc/label/fill")), 0);
+        const LabelStock stock = labelStockFromOptions(o);
+        // gestaltetes Etikett mit sichtbaren Platzhaltern, Liste mit einer leeren Zeile
+        QList<NodeId> texts = window.labelTextObjects();
+        QCOMPARE(texts.size(), 1);
+        QCOMPARE(ed.document().findAs<TextObject>(texts[0])->plainText(), QStringLiteral("{Vorname} {Nachname}\n{Strasse}\n{PLZ} {Ort}"));
+        QTRY_VERIFY(window.labelDock()->isVisible());
+        SimpleLabelPanel* panel = window.labelPanel();
+        QVERIFY(panel->importButton()->isVisible() && panel->table()->isVisible());
+        QCOMPARE(panel->table()->columnCount(), 6); // fünf Spalten und «Anzahl»
+        QCOMPARE(panel->table()->rowCount(), 1);
+        QVERIFY(!window.labelBand()->isVisible());
+        QVERIFY(TextObject::highlightFields()); // Platzhalter-Ansicht
+        QVERIFY(top->labelFieldButton()->isVisible() && top->labelPlaceholderButton()->isChecked());
+        // Importieren: Spalten «Name» statt «Nachname»: der Platzhalter folgt nach der Rolle
+        const labelfill::Table csv = addressTable();
+        QVERIFY(window.importLabelTable(csv));
+        texts = window.labelTextObjects();
+        QCOMPARE(texts.size(), 1);
+        QCOMPARE(ed.document().findAs<TextObject>(texts[0])->plainText(), QStringLiteral("{Vorname} {Name}\n{Strasse}\n{PLZ} {Ort}"));
+        QVERIFY(window.labelBand()->isVisible());
+        QVERIFY(window.labelBand()->textLabel()->text().contains(QStringLiteral("{Vorname}")));
+        qInfo() << "Band" << window.labelBand()->geometry() << window.labelBand()->parentWidget()->geometry() << top->geometry() << window.size() << window.labelBand()->isVisible();
+        QTRY_VERIFY(window.labelBand()->width() > window.width() / 2); // volle Breite über Etikett und Liste
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!shots.isEmpty()) {
+            QTest::qWait(200);
+            grabLabelWindow(window).save(shots + QStringLiteral("/etiketten-B-hinweisband.png"));
+            // «Feld einfügen ▾»: die Liste der Spalten
+            QMenu* menu = top->labelFieldButton()->menu();
+            menu->popup(top->labelFieldButton()->mapToGlobal(QPoint(0, top->labelFieldButton()->height())));
+            QApplication::processEvents();
+            menu->grab().save(shots + QStringLiteral("/etiketten-B-feld-einfuegen.png"));
+            menu->close();
+        }
+        window.labelBand()->closeButton()->click();
+        QVERIFY(!window.labelBand()->isVisible());
+        labelfill::Settings st;
+        labelfill::Table t = labelfill::tableFromOptions(&st);
+        QCOMPARE(t.columns(), csv.columns());
+        QCOMPARE(t.activeRows(true).size(), 4);
+        QCOMPARE(panel->table()->rowCount(), t.rowCount());
+        QCOMPARE(panel->table()->columnCount(), csv.columnCount() + 1);
+        QCOMPARE(panel->table()->item(0, 1)->text(), QStringLiteral("Max"));
+        QCOMPARE(panel->table()->item(0, csv.columnCount())->text(), QStringLiteral("1"));
+        // «Daten»: das Etikett zeigt die Werte der gewählten Zeile
+        top->labelDataButton()->click();
+        QVERIFY(window.labelDataView() && !TextObject::highlightFields());
+        QCOMPARE(TextObject::applyMerge(ed.document().findAs<TextObject>(texts[0])->plainText(), TextObject::mergeRecord()),
+                 QStringLiteral("Max Muster\nBahnhofstrasse 1\n8000 Zürich"));
+        panel->table()->setCurrentCell(1, 0);
+        QCOMPARE(TextObject::applyMerge(ed.document().findAs<TextObject>(texts[0])->plainText(), TextObject::mergeRecord()),
+                 QStringLiteral("Erika Beispiel\nHauptgasse 12a\n3011 Bern"));
+        top->labelPlaceholderButton()->click();
+        QVERIFY(!window.labelDataView() && TextObject::highlightFields() && TextObject::mergeRecord().id == 0);
+        // Bögen: 4 Adressen, Plätze 1 und 2 schon benutzt: ein Bogen mit den echten Daten
+        window.toggleLabelSlot(0);
+        window.toggleLabelSlot(1);
+        output::Imposition imp = output::impose(*window.canvas(), {0});
+        QCOMPARE(imp.sheets.size(), 1);
+        QCOMPARE(imp.sheets[0].pages.size(), 4);
+        QCOMPARE(imp.sheets[0].pages[0].second, stock.labelOrigin(2));
+        QCOMPARE(imp.sheets[0].records, QList<int>({0, 1, 2, 4}));
+        QTemporaryDir dir;
+        QString error;
+        const QStringList written = window.downloadFor(int(download::Purpose::PrintPdf), {0}, dir.filePath(QStringLiteral("adressen.pdf")), &error);
+        QVERIFY2(!written.isEmpty(), qPrintable(error));
+        QCOMPARE(pdfPageCount(written.first()), 1);
+        window.toggleLabelSlot(0);
+        window.toggleLabelSlot(1);
+        // Zeilen löschen (Mehrfachauswahl) und Rückgängig
+        const int rowsBefore = labelfill::tableFromOptions().rowCount();
+        window.deleteLabelRows({1, 2});
+        QCOMPARE(labelfill::tableFromOptions().rowCount(), rowsBefore - 2);
+        ed.document().undo();
+        QCOMPARE(labelfill::tableFromOptions().rowCount(), rowsBefore);
+        QCOMPARE(labelfill::tableFromOptions().cell(1, 1), QStringLiteral("Erika"));
+        // über die Liste: Auswahl und Knopf
+        panel->table()->clearSelection();
+        panel->table()->selectRow(3);
+        QCOMPARE(panel->selectedRows(), QList<int>({3}));
+        panel->deleteButton()->click();
+        QCOMPARE(labelfill::tableFromOptions().rowCount(), rowsBefore - 1);
+        ed.document().undo();
+        // Anzahl: zwei Etiketten für Erika, Rest des Bogens für Hans
+        panel->table()->item(1, csv.columnCount())->setText(QStringLiteral("2"));
+        QCOMPARE(labelfill::tableFromOptions().count(1), 2);
+        imp = output::impose(*window.canvas(), {0});
+        QCOMPARE(imp.sheets[0].pages.size(), 5);
+        QCOMPARE(imp.sheets[0].records, QList<int>({0, 1, 1, 2, 4}));
+        panel->table()->item(2, csv.columnCount())->setText(QStringLiteral("ganzer Bogen"));
+        QCOMPARE(labelfill::tableFromOptions().count(2), 0);
+        imp = output::impose(*window.canvas(), {0});
+        QCOMPARE(imp.sheets[0].pages.size(), stock.perSheet()); // Rest des ersten Bogens
+        QCOMPARE(imp.sheets.size(), 2);                          // Anna kommt auf den zweiten
+        QCOMPARE(SimpleLabelPanel::parseCount(QStringLiteral("abc")), -1);
+        QCOMPARE(SimpleLabelPanel::parseCount(QStringLiteral(" 12 ")), 12);
+        if (!shots.isEmpty()) {
+            panel->table()->item(2, csv.columnCount())->setText(QStringLiteral("1"));
+            window.toggleLabelSlot(0);
+            window.labelSheets()->refresh(true);
+            QApplication::processEvents();
+            grabLabelWindow(window).save(shots + QStringLiteral("/etiketten-B-adressen.png"));
+            theme::apply(theme::Scheme::Dark);
+            window.labelSheets()->refresh(true);
+            grabLabelWindow(window).save(shots + QStringLiteral("/etiketten-B-adressen-dunkel.png"));
+            theme::apply(theme::Scheme::Light);
+        }
+        resetLabelOptions();
+    }
+
+    // Fall C: Namen für Ablagekästchen aus einer getippten Liste; Spalten, Felder, Nummern
+    void labelCaseCCaptionsTypedList()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(window.simpleTopBar()->isVisible());
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Captions);
+        window.newLabelDocument();
+        drive->deleteLater();
+        Editor& ed = window.canvas()->editor();
+        const LabelStock stock = labelStockFromOptions(Options::instance());
+        QCOMPARE(labelfill::tableFromOptions().columns(), QStringList({"Text"}));
+        const QList<NodeId> texts = window.labelTextObjects();
+        QVERIFY(!texts.isEmpty());
+        auto labelText = [&] {
+            QString all;
+            for (NodeId id : window.labelTextObjects())
+                all += ed.document().findAs<TextObject>(id)->plainText() + QLatin1Char('\n');
+            return all;
+        };
+        QVERIFY(labelText().contains(QStringLiteral("{Text}")));
+        // Zeilen tippen; unter der letzten wächst die Liste von selbst
+        window.setLabelCell(0, 0, QStringLiteral("Schrauben"));
+        window.setLabelCell(1, 0, QStringLiteral("Muttern"));
+        window.setLabelCell(2, 0, QStringLiteral("Dübel"));
+        labelfill::Table t = labelfill::tableFromOptions();
+        QCOMPARE(t.activeRows(true), QList<int>({0, 1, 2}));
+        QCOMPARE(t.rowCount(), 4);
+        output::Imposition imp = output::impose(*window.canvas(), {0});
+        QCOMPARE(imp.sheets[0].pages.size(), 3);
+        // Einfügen aus Excel: mehrere Zeilen auf einmal
+        window.pasteLabelCells(3, 0, {QStringList({"Nägel"}), QStringList({"Haken"})});
+        t = labelfill::tableFromOptions();
+        QCOMPARE(t.activeRows(true).size(), 5);
+        QCOMPARE(t.cell(4, 0), QStringLiteral("Haken"));
+        // Spalte hinzufügen und umbenennen: die Platzhalter im Etikett ziehen mit, ein Rückgängig-Schritt
+        QCOMPARE(window.addLabelColumn(QStringLiteral("Fach")), QStringLiteral("Fach"));
+        QCOMPARE(window.renameLabelColumn(0, QStringLiteral("Inhalt")), QStringLiteral("Inhalt"));
+        QVERIFY(labelText().contains(QStringLiteral("{Inhalt}")) && !labelText().contains(QStringLiteral("{Text}")));
+        QVERIFY(window.labelOrphans().isEmpty());
+        ed.document().undo(); // ein Schritt macht beides rückgängig
+        QCOMPARE(labelfill::tableFromOptions().columns().first(), QStringLiteral("Text"));
+        QVERIFY(labelText().contains(QStringLiteral("{Text}")));
+        // Spalte löschen: der Platzhalter ist verwaist und die Liste meldet es
+        window.removeLabelColumn(0);
+        QCOMPARE(window.labelOrphans(), QStringList({"Text"}));
+        QVERIFY(window.labelPanel()->warningLabel()->isVisibleTo(window.labelPanel()));
+        ed.document().undo();
+        QVERIFY(window.labelOrphans().isEmpty());
+        // Feld einfügen ohne Schreibmarke: neue Zeile im Etikett
+        const qsizetype before = window.labelTextObjects().size();
+        window.insertLabelField(QStringLiteral("Fach"));
+        QCOMPARE(window.labelTextObjects().size(), before + 1);
+        QVERIFY(labelText().contains(QStringLiteral("{Fach}")));
+        ed.document().undo();
+        QCOMPARE(window.labelTextObjects().size(), before);
+        // Feld einfügen an der Schreibmarke
+        {
+            TextTool& tool = window.canvas()->textTool();
+            window.canvas()->setTool(ToolId::Text);
+            tool.beginEditing(texts[0]);
+            QVERIFY(tool.editing());
+            window.insertLabelField(QStringLiteral("Fach"));
+            tool.finishEditing();
+            QVERIFY(ed.document().findAs<TextObject>(texts[0])->plainText().contains(QStringLiteral("{Fach}")));
+            ed.document().undo();
+        }
+        // Leere Felder ergeben keine Leerzeile: ein Absatz nur aus leeren Feldern entfällt
+        {
+            TextObject text(TextObject::Kind::Artistic); // Grafiktext: die Höhe folgt den Zeilen
+            TextParagraph a, b, c;
+            a.runs = {TextRun{QStringLiteral("{Firma}"), CharFormat(QStringLiteral("Sans"), 10)}};
+            b.runs = {TextRun{QStringLiteral("{Name}"), CharFormat(QStringLiteral("Sans"), 10)}};
+            c.runs = {TextRun{QStringLiteral("{PLZ} {Ort}"), CharFormat(QStringLiteral("Sans"), 10)}};
+            text.setParagraphs({a, b, c});
+            TextObject::MergeRecord full, noFirm, nothing;
+            full.id = 9001;
+            full.values = {{"Firma", "Muster AG"}, {"Name", "Max"}, {"PLZ", "8000"}, {"Ort", "Zürich"}};
+            noFirm = full;
+            noFirm.id = 9002;
+            noFirm.values["Firma"] = QString();
+            nothing = noFirm;
+            nothing.id = 9003;
+            nothing.values["PLZ"] = QString();
+            nothing.values["Ort"] = QString();
+            double hFull = 0, hNoFirm = 0, hNothing = 0;
+            {
+                TextObject::MergeScope m(full);
+                hFull = text.boundingRect().height();
+            }
+            {
+                TextObject::MergeScope m(noFirm);
+                hNoFirm = text.boundingRect().height();
+            }
+            {
+                TextObject::MergeScope m(nothing);
+                hNothing = text.boundingRect().height();
+            }
+            QVERIFY2(hNoFirm < hFull - 2.0, qPrintable(QString::number(hNoFirm) + QLatin1Char(' ') + QString::number(hFull)));
+            QVERIFY(hNothing < hNoFirm - 2.0);
+        }
+        // Nummern erzeugen: INV-001 … INV-120 sind fünf Bögen
+        QVERIFY(window.createLabelNumbers(QStringLiteral("INV-"), 1, 120, 3));
+        t = labelfill::tableFromOptions();
+        QCOMPARE(t.cell(0, 0), QStringLiteral("INV-001"));
+        QCOMPARE(t.cell(119, 0), QStringLiteral("INV-120"));
+        QCOMPARE(t.activeRows(true).size(), 120);
+        imp = output::impose(*window.canvas(), {0});
+        QCOMPARE(imp.sheets.size(), (120 + stock.perSheet() - 1) / stock.perSheet());
+        window.labelSheets()->refresh(true);
+        QCOMPARE(window.labelSheets()->sheetCount(), int(imp.sheets.size()));
+        QVERIFY(window.labelSheets()->sheetWidget(0));
+        QCOMPARE(window.labelSheets()->renderSheet(0, 300).width(), 300);
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!shots.isEmpty()) {
+            QVERIFY(window.createLabelNumbers(QStringLiteral(""), 1, 3, 1));
+            window.setLabelCell(0, 0, QStringLiteral("Schrauben"));
+            window.setLabelCell(1, 0, QStringLiteral("Muttern M8 verzinkt"));
+            window.setLabelCell(2, 0, QStringLiteral("Dübel"));
+            window.setLabelDataView(true);
+            window.labelSheets()->refresh(true);
+            QApplication::processEvents();
+            grabLabelWindow(window).save(shots + QStringLiteral("/etiketten-C-beschriftungen.png"));
+            theme::apply(theme::Scheme::Dark);
+            grabLabelWindow(window).save(shots + QStringLiteral("/etiketten-C-beschriftungen-dunkel.png"));
+            theme::apply(theme::Scheme::Light);
+        }
+        resetLabelOptions();
+    }
+
+    // Jeder Zweck: gestaltetes Etikett mit den Spalten seiner Liste
+    void labelPurposesBuildDesigns()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(window.simpleTopBar()->isVisible());
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        for (const LabelPurposeInfo& info : labelPurposes()) {
+            if (info.id == LabelPurpose::Sender || info.id == LabelPurpose::Addresses)
+                continue;
+            QTimer* drive = driveLabelDialogs(info.id);
+            window.newLabelDocument();
+            drive->deleteLater();
+            Editor& ed = window.canvas()->editor();
+            QCOMPARE(Options::instance().text(QStringLiteral("doc/label/purpose")), info.key);
+            const labelfill::Table t = labelfill::tableFromOptions();
+            QCOMPARE(t.columns(), info.columns);
+            QCOMPARE(t.isEmpty(), info.columns.isEmpty());
+            QString all;
+            for (NodeId id : window.labelTextObjects())
+                all += ed.document().findAs<TextObject>(id)->plainText() + QLatin1Char('\n');
+            for (const QString& c : info.columns)
+                QVERIFY2(all.contains(QStringLiteral("{%1}").arg(c)), qPrintable(info.key + QLatin1Char(' ') + c + QLatin1Char(' ') + all));
+            if (info.id == LabelPurpose::Inventory) {
+                QTRY_VERIFY(window.labelPanel()->numbersButton()->isVisibleTo(window.labelPanel()));
+                QVERIFY(window.createLabelNumbers(QStringLiteral("INV-"), 1, 12, 3));
+            } else if (!info.columns.isEmpty()) {
+                const QString first = info.id == LabelPurpose::Spines ? QStringLiteral("Steuern")
+                                      : info.id == LabelPurpose::Badges ? QStringLiteral("Anna Keller")
+                                      : info.id == LabelPurpose::Jars   ? QStringLiteral("Aprikosenkonfitüre")
+                                                                        : QStringLiteral("Bestellung");
+                window.setLabelCell(0, 0, first);
+                if (info.columns.size() > 1)
+                    window.setLabelCell(0, 1, info.id == LabelPurpose::Spines ? QStringLiteral("2026")
+                                              : info.id == LabelPurpose::Badges ? QStringLiteral("Leiterin")
+                                                                                : QStringLiteral("12.08.2026"));
+            }
+            if (!shots.isEmpty()) {
+                window.setLabelDataView(true);
+                window.labelSheets()->refresh(true);
+                QApplication::processEvents();
+                grabLabelWindow(window).save(shots + QStringLiteral("/etiketten-zweck-") + info.key + QStringLiteral(".png"));
+                window.setLabelDataView(false);
+            }
+        }
+        resetLabelOptions();
+    }
+
+    // Die {Felder} eines Etiketts erscheinen hinterlegt, aber nur auf dem Bildschirm: Ausgabe und Export malen sie wie Text
+    void labelPlaceholdersAreMarkedOnScreenOnly()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        m_editor->setPageSize(QSizeF(60, 20), true);
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(50, 12));
+        TextParagraph p;
+        p.runs = {TextRun{QStringLiteral("Hallo {Name}"), CharFormat(QStringLiteral("Sans"), 16)}};
+        text->setParagraphs({p});
+        text->setTransform(QTransform::fromTranslate(2, 2));
+        m_editor->addObject(std::move(text), QStringLiteral("T"));
+        auto printedImage = [&] {
+            QImage img(240, 80, QImage::Format_ARGB32_Premultiplied);
+            img.fill(Qt::white);
+            QPainter painter(&img);
+            m_canvas->renderPage(painter, 0, 4.0, QPointF(0, 0), true);
+            return img;
+        };
+        TextObject::setHighlightFields(true);
+        m_canvas->update();
+        const QImage shown = m_canvas->grab().toImage(); // Bildschirm: hinterlegt
+        const QImage printed = printedImage();            // Ausgabe: wie Text
+        TextObject::setHighlightFields(false);
+        m_canvas->update();
+        const QImage shownPlain = m_canvas->grab().toImage();
+        const QImage printedPlain = printedImage();
+        QVERIFY(shown != shownPlain);
+        QCOMPARE(printed, printedPlain);
+    }
+
+    void labelListRoundTripsCountsAndOldDocuments()
+    {
+        // Anzahl und Zeilen im JSON; ältere Tabellen ohne Anzahl und mit abgewählten Zeilen laden weiter
+        labelfill::Table t = labelfill::Table::withColumns({"A", "B"});
+        t.addRow(-1, {"1", "x"});
+        t.addRow(-1, {"2", "y"});
+        t.setCount(1, 3);
+        t.setCount(0, 0);
+        labelfill::Table back;
+        QVERIFY(labelfill::fromJson(labelfill::toJson(t, labelfill::Settings()), &back));
+        QCOMPARE(back.count(0), 0);
+        QCOMPARE(back.count(1), 3);
+        QCOMPARE(back.count(7), 1);
+        labelfill::Table old;
+        QVERIFY(labelfill::fromJson(QStringLiteral("{\"raw\":[[\"A\"],[\"1\"],[\"2\"],[\"3\"]],\"h\":true,\"x\":[1],\"skip\":true}"), &old));
+        QCOMPARE(old.activeRows(true), QList<int>({0, 2}));
+        QCOMPARE(old.count(0), 1);
+        // Zeilen entfernen: Anzahl und abgewählte Zeilen rutschen mit
+        old.setCount(2, 4);
+        old.removeRows({0});
+        QCOMPARE(old.rowCount(), 2);
+        QCOMPARE(old.count(1), 4);
+        QCOMPARE(old.excluded, QSet<int>({0}));
+        // Spalten: eindeutige Namen ohne Klammern
+        labelfill::Table c = labelfill::Table::withColumns({"A", "B"});
+        QCOMPARE(c.addColumn(QStringLiteral("{B}")), QStringLiteral("B 2"));
+        QCOMPARE(c.renameColumn(0, QStringLiteral("B")), QStringLiteral("B 3"));
+        c.removeColumn(1);
+        QCOMPARE(c.columns(), QStringList({"B 3", "B 2"}));
+        // Datensätze: gleiche Werte, gleiche Kennung; geänderte Zelle, andere Kennung (Zwischenspeicher des Satzes)
+        labelfill::Table d = labelfill::Table::withColumns({"N"});
+        d.addRow(-1, {"x"});
+        d.addRow(-1, {"x"});
+        QCOMPARE(d.record(0).id, d.record(1).id);
+        const int idBefore = d.record(0).id;
+        d.setCell(0, 0, QStringLiteral("y"));
+        QVERIFY(d.record(0).id != idBefore && d.record(0).id > 0 && d.record(0).id < 0x20000000);
+        // «Meine Adresse» ist eine Seite der Optionen (die Suche nach «Adresse» findet sie)
+        QVERIFY(OptionsDialog::myAddressPagePath().endsWith(QStringLiteral("Meine Adresse")));
+    }
+
+
+
+    // --- Nachträge: verkleinern, Ablegen und Einfügen, «Fortgeschritten», Ausgrauen, leere Zeilen
+
+    void labelFillShrinksTooLongTexts()
+    {
+        TextObject text(TextObject::Kind::Paragraph, QSizeF(40, 10));
+        TextParagraph p;
+        p.runs = {TextRun{QStringLiteral("{Vorname} {Name}"), CharFormat(QStringLiteral("Sans"), 14)}};
+        text.setParagraphs({p});
+        const QSizeF page(44, 14);
+        TextObject::MergeRecord shortRec, longRec, hugeRec;
+        shortRec.id = 1;
+        shortRec.values = {{"Vorname", "Max"}, {"Name", "Muster"}};
+        longRec.id = 2;
+        longRec.values = {{"Vorname", "Maximilian Alexander"}, {"Name", "Muster-Beispielmann"}};
+        hugeRec.id = 3;
+        hugeRec.values = {{"Vorname", QStringLiteral("Muster ").repeated(40)}, {"Name", QStringLiteral("Beispiel ").repeated(40)}};
+        QVERIFY(labelfill::textFits(text, shortRec, page));
+        QVERIFY(!labelfill::textFits(text, longRec, page));
+        // verkleinern: Zwischenwerte passen, die Schrift wird proportional kleiner, nie unter 50 %
+        TextObject::ShrinkState on{true, page};
+        {
+            TextObject::ShrinkScope shrink(on);
+            {
+                TextObject::MergeScope merge(shortRec);
+                QCOMPARE(text.shrinkScale(), 1.0);
+            }
+            {
+                TextObject::MergeScope merge(longRec);
+                const double k = text.shrinkScale();
+                QVERIFY2(k < 1.0 && k >= TextObject::kMinShrink, qPrintable(QString::number(k)));
+                QVERIFY(text.fitsAt(page, k));
+                QVERIFY(!text.fitsAt(page, std::min(1.0, k * 1.12)) || k > 0.88);
+            }
+            {
+                TextObject::MergeScope merge(hugeRec);
+                QCOMPARE(text.shrinkScale(), TextObject::kMinShrink);
+            }
+        }
+        // Ohne Verkleinern bleibt es bei 1
+        {
+            TextObject::MergeScope merge(longRec);
+            QCOMPARE(text.shrinkScale(), 1.0);
+        }
+        // «zu lang» zählt erst, wenn es auch bei 50 % nicht passt
+        QVERIFY(labelfill::textFits(text, longRec, page, true));
+        QVERIFY(!labelfill::textFits(text, hugeRec, page, true));
+        // Die Zeichenfläche (Vorgabe-Datensatz) und der Satz folgen der Einstellung
+        TextObject::setDefaultMergeRecord(longRec);
+        TextObject::setDefaultShrink(on);
+        QVERIFY(text.shrinkScale() < 1.0);
+        TextObject::setDefaultShrink({});
+        QCOMPARE(text.shrinkScale(), 1.0);
+        TextObject::setDefaultMergeRecord({});
+    }
+
+    void labelFillShrinkAppliesWhenPrinting()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        Options& o = Options::instance();
+        o.attach(m_editor.get());
+        LabelStock s;
+        s.name = QStringLiteral("S");
+        s.label = QSizeF(44, 14);
+        s.columns = 3;
+        s.rows = 8;
+        QVariantMap map = labelStockToOptions(s);
+        map.insert(QStringLiteral("doc/label/labels"), 1);
+        o.apply(map);
+        m_editor->setPageSize(s.label, true);
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(40, 10));
+        TextParagraph p;
+        p.runs = {TextRun{QStringLiteral("{Name}"), CharFormat(QStringLiteral("Sans"), 14)}};
+        text->setParagraphs({p});
+        text->setTransform(QTransform::fromTranslate(2, 2));
+        m_editor->addObject(std::move(text), QStringLiteral("T"));
+        labelfill::Table t;
+        t.raw = {QStringList({"Name"}), QStringList({"Kurz"}), QStringList({QStringLiteral("Wwwww Wwwww Wwwww Wwwww Wwwww Wwwww")})};
+        auto render = [&](bool shrink) {
+            labelfill::Settings st;
+            st.shrink = shrink;
+            o.set(QStringLiteral("doc/label/table"), labelfill::toJson(t, st));
+            const output::Imposition imp = output::impose(*m_canvas, {0});
+            QImage img(int(210 * 4), int(297 * 4), QImage::Format_ARGB32_Premultiplied);
+            img.fill(Qt::white);
+            QPainter painter(&img);
+            output::paintSheet(*m_canvas, painter, imp, 0, 4.0);
+            return img;
+        };
+        const QImage plain = render(false), small = render(true);
+        // Das zweite Etikett (lange Adresse) sieht mit Verkleinern anders aus, das erste (kurze) nicht
+        const QRect first(0, 0, 44 * 4, 14 * 4), second(44 * 4, 0, 44 * 4, 14 * 4);
+        QCOMPARE(plain.copy(first), small.copy(first));
+        QVERIFY(plain.copy(second) != small.copy(second));
+        o.set(QStringLiteral("doc/label/table"), QString());
+        resetLabelOptions();
+        m_editor->setPageSize(QSizeF(210, 297), true);
+    }
+
+    void labelOptionsPageGraysOutForPlainPaper()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        Options::instance().attach(m_editor.get());
+        OptionsDialog dialog(*m_editor, nullptr);
+        auto* panel = dialog.findChild<LabelOptionsPanel*>();
+        QVERIFY(panel);
+        dialog.selectPage(QStringLiteral("x")); // unbekannt: nichts
+        QString page;
+        for (const QString& pth : dialog.pagePaths())
+            if (pth.endsWith(QStringLiteral("Etikett")))
+                page = pth;
+        dialog.selectPage(page);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        auto widgets = [&] {
+            return QList<QWidget*>{panel->catalog()->tree(), panel->catalog()->searchEdit(), panel->preview(), panel->customizeButton(),
+                                   panel->findChild<QSpinBox*>(QStringLiteral("labelStart")), panel->findChild<QComboBox*>(QStringLiteral("labelFill")),
+                                   panel->findChild<QCheckBox*>(QStringLiteral("labelMarks"))};
+        };
+        for (QWidget* w : widgets())
+            QVERIFY2(!w->isEnabled(), qPrintable(w->objectName()));
+        // «Etiketten»: sofort aktiv
+        auto* holder = dialog.field(QStringLiteral("doc/label/labels"));
+        QVERIFY(holder);
+        const QList<QRadioButton*> radios = holder->findChildren<QRadioButton*>();
+        QCOMPARE(radios.size(), 2);
+        radios[1]->click();
+        for (QWidget* w : widgets())
+            QVERIFY2(w->isEnabled(), qPrintable(w->objectName()));
+        radios[0]->click();
+        for (QWidget* w : widgets())
+            QVERIFY2(!w->isEnabled(), qPrintable(w->objectName()));
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!dir.isEmpty()) {
+            dialog.resize(1000, 760);
+            dialog.grab().save(dir + QStringLiteral("/etikett-optionen-normales-papier.png"));
+            radios[1]->click();
+            dialog.grab().save(dir + QStringLiteral("/etikett-optionen-etiketten.png"));
+        }
+    }
+
+
+    void labelGuideShowsShapeOnCanvas()
+    {
+        resetLabelOptions();
+        Options& o = Options::instance();
+        o.attach(m_editor.get());
+        LabelStock s;
+        s.name = QStringLiteral("Rund");
+        s.label = QSizeF(60, 60);
+        s.shape = LabelShape::Round;
+        s.columns = 3;
+        s.rows = 4;
+        s.left = 10;
+        s.top = 10;
+        QVariantMap map = labelStockToOptions(s);
+        map.insert(QStringLiteral("doc/label/labels"), 1);
+        o.apply(map);
+        m_editor->setPageSize(s.label, true);
+        m_canvas->fitPage();
+        const QImage with = m_canvas->grab().toImage();
+        o.set(QStringLiteral("doc/page/showBorder"), false);
+        const QImage without = m_canvas->grab().toImage();
+        o.set(QStringLiteral("doc/page/showBorder"), true);
+        // Die Ecke der Seite ausserhalb des Kreises ist mit Hilfslinie abgedunkelt
+        const QPoint corner = screen(QPointF(2, 2));
+        QVERIFY2(with.pixelColor(corner).lightness() < without.pixelColor(corner).lightness(), qPrintable(with.pixelColor(corner).name()));
+        const QPoint middle = screen(QPointF(30, 30));
+        QVERIFY(qAbs(with.pixelColor(middle).lightness() - without.pixelColor(middle).lightness()) < 3);
+        resetLabelOptions();
+        m_editor->setPageSize(QSizeF(210, 297), true);
     }
 
     void spellingInTextToolAndDialog()
@@ -11095,7 +12578,7 @@ private slots:
 
         const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
         if (!shots.isEmpty())
-            window.grab().save(shots + QStringLiteral("/00-hauptfenster.png"));
+            grabLabelWindow(window).save(shots + QStringLiteral("/00-hauptfenster.png"));
 
         // Strg+Bild ab / Strg+Bild auf ordnen; Rechtsklick öffnet das Kontextmenü
         ed.duplicateSelection(); // zweites Objekt auf der Ebene, damit es etwas zu ordnen gibt
@@ -23612,7 +25095,7 @@ private slots:
                 docker->refresh();
                 QTest::qWait(50);
                 dock->grab().save(shots + QStringLiteral("/ci-andockfenster-%1.png").arg(suffix));
-                window.grab().save(shots + QStringLiteral("/ci-hauptfenster-%1.png").arg(suffix));
+                grabLabelWindow(window).save(shots + QStringLiteral("/ci-hauptfenster-%1.png").arg(suffix));
                 for (int tab : {0, 1, 2, 4, 6}) {
                     editor.tabs()->setCurrentIndex(tab);
                     QTest::qWait(30);
@@ -23990,6 +25473,186 @@ private slots:
 
 private slots:
     // Fehler aus der Hilfe-Durchsicht (ROKA 08.12.) ---------------------------------------------------------------
+
+    // Suchfeld im Optionsfenster (ROKA 20.12.2026): filtert den Baum, tolerant bei Umlauten, Esc leert zuerst das Feld
+    void optionsSearch()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        Options::instance().attach(m_editor.get());
+        OptionsDialog dialog(*m_editor, nullptr);
+        auto* search = dialog.findChild<QLineEdit*>(QStringLiteral("optionsSearch"));
+        QVERIFY(search);
+        QVERIFY(search->isClearButtonEnabled());
+        QVERIFY(!search->placeholderText().isEmpty());
+        auto* info = dialog.findChild<QLabel*>(QStringLiteral("optionsSearchInfo"));
+        QVERIFY(info);
+        const QStringList paths = dialog.pagePaths();
+        QVERIFY(paths.size() >= 60);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        // leer: alles sichtbar
+        for (const QString& path : paths)
+            QVERIFY2(dialog.pageVisible(path), qPrintable(path));
+        QVERIFY(!info->isVisible());
+        const QString first = dialog.currentPagePath();
+
+        // ein Wort einer bekannten Seite: nur diese Seite (und ihre Eltern) bleiben
+        const QString spiral = QStringLiteral("Arbeitsbereich/Hilfsmittelpalette/Spirale");
+        QVERIFY(paths.contains(spiral));
+        dialog.setSearchText(QStringLiteral("spirale"));
+        QVERIFY(dialog.pageVisible(spiral));
+        QVERIFY(dialog.pageVisible(QStringLiteral("Arbeitsbereich/Hilfsmittelpalette")));
+        QVERIFY(!dialog.pageVisible(QStringLiteral("Dokument/Gitter")));
+        QVERIFY(!dialog.pageVisible(QStringLiteral("Global/Drucken")));
+        QCOMPARE(dialog.currentPagePath(), spiral); // die gezeigte Seite war kein Treffer: erste Trefferseite
+        QVERIFY(info->isVisible() && !info->text().isEmpty() && info->text() != QStringLiteral("Keine Treffer"));
+        QVERIFY(dialog.searchHitCount() >= 1);
+        QVERIFY(dialog.findChildren<QWidget*>(QStringLiteral("optionsSearchMark")).size() >= 1); // Hervorhebung
+
+        // mehrere Wörter: alle müssen vorkommen; Gross/Klein egal
+        dialog.setSearchText(QStringLiteral("GITTER anzeigen"));
+        QVERIFY(dialog.pageVisible(QStringLiteral("Dokument/Gitter")));
+        QVERIFY(!dialog.pageVisible(spiral));
+        const int both = dialog.searchHitCount();
+        dialog.setSearchText(QStringLiteral("gitter"));
+        QVERIFY(dialog.searchHitCount() >= both);
+
+        // Umlaute: «groesse», «grosse» und «Grösse» finden dasselbe
+        dialog.setSearchText(QStringLiteral("Grösse"));
+        QStringList hits;
+        for (const QString& path : paths)
+            if (dialog.pageVisible(path))
+                hits << path;
+        QVERIFY(hits.contains(QStringLiteral("Dokument/Seitengrösse")));
+        QVERIFY(hits.size() < paths.size());
+        for (const QString& spelling : {QStringLiteral("groesse"), QStringLiteral("grosse"), QStringLiteral("GROESSE")}) {
+            dialog.setSearchText(spelling);
+            QStringList other;
+            for (const QString& path : paths)
+                if (dialog.pageVisible(path))
+                    other << path;
+            QVERIFY2(other == hits, qPrintable(spelling));
+        }
+
+        // Unsinn: keine Treffer, nichts ausser dem Hinweis
+        dialog.setSearchText(QStringLiteral("qqxzyw"));
+        QCOMPARE(dialog.searchHitCount(), 0);
+        QCOMPARE(info->text(), QStringLiteral("Keine Treffer"));
+        for (const QString& path : paths)
+            QVERIFY2(!dialog.pageVisible(path), qPrintable(path));
+        QVERIFY(dialog.findChildren<QWidget*>(QStringLiteral("optionsSearchMark")).isEmpty());
+
+        // Enter springt zur nächsten Trefferseite, schliesst das Fenster nicht
+        dialog.setSearchText(QStringLiteral("gitter"));
+        QVERIFY(dialog.searchHitCount() >= 2);
+        search->setFocus();
+        const QString before = dialog.currentPagePath();
+        QTest::keyClick(search, Qt::Key_Return);
+        QVERIFY(dialog.isVisible());
+        QVERIFY(dialog.currentPagePath() != before);
+        QVERIFY(dialog.pageVisible(dialog.currentPagePath()));
+
+        // Esc leert zuerst das Feld; erst bei leerem Feld schliesst es das Fenster
+        QTest::keyClick(search, Qt::Key_Escape);
+        QVERIFY(dialog.isVisible());
+        QVERIFY(search->text().isEmpty());
+        for (const QString& path : paths)
+            QVERIFY2(dialog.pageVisible(path), qPrintable(path));
+        QVERIFY(!info->isVisible());
+        QVERIFY(dialog.findChildren<QWidget*>(QStringLiteral("optionsSearchMark")).isEmpty());
+        Q_UNUSED(first);
+        QTest::keyClick(search, Qt::Key_Escape);
+        QVERIFY(!dialog.isVisible());
+
+        // Bildschirmfotos (hell und dunkel)
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!dir.isEmpty()) {
+            QDir().mkpath(dir);
+            OptionsDialog shot(*m_editor, nullptr);
+            shot.resize(980, 660);
+            shot.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&shot));
+            shot.setSearchText(QStringLiteral("gitter"));
+            QApplication::processEvents();
+            shot.grab().save(dir + QStringLiteral("/optionen-suche-hell.png"));
+            shot.setSearchText(QStringLiteral("groesse"));
+            QApplication::processEvents();
+            shot.grab().save(dir + QStringLiteral("/optionen-suche-groesse.png"));
+            theme::apply(theme::Scheme::Dark);
+            shot.setSearchText(QStringLiteral("gitter"));
+            QApplication::processEvents();
+            shot.grab().save(dir + QStringLiteral("/optionen-suche-dunkel.png"));
+            theme::apply(theme::Scheme::Light);
+        }
+    }
+
+    // Optionen aus «Einfach» (ROKA 20.12.2026): Fenster › Optionen … und Zahnrad rechts in der oberen Leiste
+    void simpleOptionsEntry()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(window.simpleTopBar()->isVisible());
+        QMenu* windowMenu = window.menuBar()->findChild<QMenu*>(QStringLiteral("simple-menu-window"));
+        QVERIFY(windowMenu);
+        emit windowMenu->aboutToShow();
+        QAction* menuEntry = nullptr;
+        for (QAction* a : windowMenu->actions())
+            if (a->objectName() == QLatin1String("toolsOptions"))
+                menuEntry = a;
+        QVERIFY(menuEntry);
+        QVERIFY(!menuEntry->icon().isNull());
+        QVERIFY(menuEntry->property("withoutDocument").toBool()); // geht auch auf der Startseite
+        // Trennlinie zwischen «Perspektive» und «Optionen …»
+        const QList<QAction*> actions = windowMenu->actions();
+        const int at = int(actions.indexOf(menuEntry));
+        QVERIFY(at >= 2 && actions.at(at - 1)->isSeparator() && actions.at(at - 2)->menu());
+
+        QToolButton* gear = window.simpleTopBar()->optionsButton();
+        QVERIFY(gear);
+        QCOMPARE(gear->objectName(), QStringLiteral("simpleOptions"));
+        QCOMPARE(gear->toolTip(), QStringLiteral("Optionen: Einstellungen für Programm und Dokument"));
+        QVERIFY(gear->text().isEmpty() && !gear->icon().isNull());
+        // ganz rechts, nach «Suchen», im sichtbaren Bereich
+        QToolButton* find = window.simpleTopBar()->searchButton();
+        QVERIFY(gear->mapTo(&window, QPoint(0, 0)).x() > find->mapTo(&window, QPoint(0, 0)).x());
+        QVERIFY(window.rect().contains(QRect(gear->mapTo(&window, QPoint(0, 0)), gear->size())));
+
+        // Der Knopf öffnet den Dialog (nicht modal blockieren lassen: ein Zeitgeber schliesst ihn)
+        for (int round = 0; round < 2; ++round) {
+            bool opened = false;
+            auto* closer = new QTimer(&window);
+            closer->setInterval(50);
+            connect(closer, &QTimer::timeout, closer, [closer, &opened] {
+                for (QWidget* w : QApplication::topLevelWidgets())
+                    if (auto* dialog = qobject_cast<OptionsDialog*>(w); dialog && dialog->isVisible()) {
+                        opened = true;
+                        closer->stop();
+                        dialog->reject();
+                        return;
+                    }
+            });
+            closer->start();
+            if (round == 0)
+                gear->click();
+            else
+                menuEntry->trigger();
+            closer->stop();
+            closer->deleteLater();
+            QVERIFY2(opened, round == 0 ? "Zahnrad" : "Menü");
+        }
+
+        // Die Befehlssuche von «Einfach» findet «Optionen»
+        bool found = false;
+        for (const commandsearch::Entry& e : commandsearch::commands(&window, {}))
+            found = found || e.key == QLatin1String("toolsOptions");
+        QVERIFY(found);
+    }
+
 
     void optionsGuidePresetWaitsForOk()
     {
@@ -28172,7 +29835,7 @@ private slots:
         const QRegularExpression point(QStringLiteral("\\d\\.\\d"));
         for (const StartPanel::Format& f : StartPanel::formats()) {
             QVERIFY2(!f.detail.contains(point), qPrintable(f.detail));
-            if (f.size.isEmpty())
+            if (f.size.isEmpty() || f.id == QLatin1String("etiketten")) // «Etiketten» öffnet einen Dialog, die Grösse gilt nur der Kachel
                 continue;
             // jedes Format der Startseite kennt die obere Leiste mit demselben Namen
             const std::optional<pageformat::Format> known = pageformat::match(f.size);
@@ -31950,6 +33613,8 @@ private slots:
                 QWidget* content = bar->registerWidget(reg);
                 QWidget* last = nullptr;
                 const QList<QLabel*> titles = content->findChildren<QLabel*>(QStringLiteral("simpleBigButtonTitle"));
+                if (reg == QLatin1String("marke") && titles.isEmpty())
+                    continue; // Marke: Karte «Aktueller Stil» und Brandings statt grosser Knöpfe
                 QVERIFY2(!titles.isEmpty(), qPrintable(reg));
                 for (QLabel* title : titles) {
                     auto* button = qobject_cast<QPushButton*>(title->parentWidget());
@@ -39383,7 +41048,9 @@ private slots:
         ed.setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
         const NodeId band = ed.addObject(canvaRect(QRectF(0, 0, 210, 60), Color(0x13, 0x8d, 0x90)), QStringLiteral("Band"));
         Q_UNUSED(band);
-        QTRY_VERIFY(!pane->roleButtons().at(int(ds::Role::Second))->property("color").isValid() || pane->roleButtons().at(int(ds::Role::Second))->property("color").toString().isEmpty());
+        // Die Rolle ist nicht leer, sondern zeigt die Grundfarbe (Stil des Dokuments, ROKA 20.12.2026)
+        QTRY_COMPARE(pane->roleButtons().at(int(ds::Role::Second))->property("color").toString(), QStringLiteral("#f6b93b"));
+        QTRY_COMPARE(pane->roleButtons().at(int(ds::Role::Main))->property("color").toString(), QStringLiteral("#138d90"));
         QToolButton* second = pane->roleButtons().at(int(ds::Role::Second));
         QVERIFY(second->isEnabled());
         const int undo2 = ed.document().undoCount();
@@ -39401,6 +41068,141 @@ private slots:
         QCOMPARE(ds::stored(ed.document()).palette->colors[std::size_t(ds::Role::Second)], Color(0xf2, 0x79, 0x3a));
         ed.document().undo();
         QVERIFY(!ds::stored(ed.document()).palette);
+    }
+
+    // Stil als Dokumentzustand (ROKA 20.12.2026): auch ein leeres Dokument zeigt nach einem Branding dessen Farben und Schriften;
+    // eine Rolle über das Popup und eine Schrift ohne Text gelten sofort; neue Elemente und Texte nehmen sie; Speichern/Laden
+    void canvaStyleState()
+    {
+        namespace ds = simple::docstyle;
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        ed.setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
+        bar->setCurrent(QStringLiteral("marke"));
+        auto* pane = bar->registerWidget(QStringLiteral("marke"))->findChild<ds::StylesPane*>();
+        QVERIFY(pane);
+        QTRY_VERIFY(pane->isVisible());
+        QTRY_COMPARE(pane->roleButtons().size(), 5);
+        // Leeres Dokument ohne Stil: «Eigener Stil», alle fünf Rollen gefüllt, beide Schriften da
+        QVERIFY(ds::currentStyle(ed).own);
+        for (QToolButton* b : pane->roleButtons())
+            QVERIFY(!b->property("color").toString().isEmpty());
+        QVERIFY(!pane->fontButton(true)->property("family").toString().isEmpty());
+        QVERIFY(pane->fontButton(true)->isEnabled() && pane->fontButton(false)->isEnabled()); // auch ohne Text im Dokument
+        // Branding wählen (Kachel, wenn die Schriften da sind, sonst direkt): Rollen und Schriften zeigen es
+        const ds::Branding* b = ds::findBranding(QStringLiteral("senf-petrol"));
+        QVERIFY(b);
+        pane->showCategory(b->category);
+        QTRY_VERIFY(pane->brandingButton(b->id));
+        const int undo = ed.document().undoCount();
+        if (pane->brandingButton(b->id)->property("available").toBool())
+            QTest::mouseClick(pane->brandingButton(b->id), Qt::LeftButton);
+        else
+            QVERIFY(ds::applyBranding(ed, *b) == 0);
+        QCOMPARE(ed.document().undoCount(), undo + 1);
+        for (int i = 0; i < ds::RoleCount; ++i)
+            QTRY_COMPARE(pane->roleButtons().at(i)->property("color").toString(), b->palette.colors[std::size_t(i)].toHex());
+        QTRY_COMPARE(pane->fontButton(true)->property("family").toString(), b->fonts.heading);
+        QCOMPARE(pane->fontButton(false)->property("family").toString(), b->fonts.body);
+        QTRY_VERIFY(pane->brandingButton(b->id)->isChecked());
+        {
+            const ds::CurrentStyle style = ds::currentStyle(ed);
+            QVERIFY(!style.own && !style.modified);
+            QCOMPARE(style.name, b->name);
+            auto* name = pane->findChild<QLabel*>(QStringLiteral("simpleStyleName"));
+            QVERIFY(name && name->text().contains(b->name) && !name->property("modified").toBool());
+        }
+        // Neue Elemente nehmen die Rollenfarben, ein eingefügter Titel die Titelschrift
+        QCOMPARE(simple::elementColors(ed).primary, b->palette.colors[std::size_t(ds::Role::Main)]);
+        QCOMPARE(simple::elementColors(ed).second, b->palette.colors[std::size_t(ds::Role::Second)]);
+        bar->setCurrent(QStringLiteral("text"));
+        QPushButton* heading = bar->findChild<QPushButton*>(QStringLiteral("simpleTextHeading"));
+        QVERIFY(heading);
+        QTest::mouseClick(heading, Qt::LeftButton);
+        {
+            const auto* text = node_cast<TextObject>(ed.selectedObjects().value(0));
+            QVERIFY(text);
+            QCOMPARE(text->paragraphs().first().runs.first().format.family, b->fonts.heading);
+            QCOMPARE(text->paragraphs().first().runs.first().format.color, b->palette.colors[std::size_t(ds::Role::Text)]);
+        }
+        ed.document().undo(); // Titel weg: das Dokument ist wieder leer
+        ed.clearSelection();
+        bar->setCurrent(QStringLiteral("marke"));
+        QTRY_VERIFY(pane->isVisible());
+        // Rolle über das Popup: der Knopf zeigt die Farbe, gespeichert, ein Rückgängig-Schritt, «angepasst»
+        const int undo2 = ed.document().undoCount();
+        QTest::mouseClick(pane->roleButtons().at(int(ds::Role::Accent)), Qt::LeftButton);
+        auto* popup = qobject_cast<SimpleColorPopup*>(QApplication::activePopupWidget());
+        QVERIFY(popup);
+        QToolButton* swatch = nullptr;
+        for (QToolButton* sw : popup->findChildren<QToolButton*>(QStringLiteral("color")))
+            if (sw->property("color").toString() == QLatin1String("#6e3a78"))
+                swatch = sw;
+        QVERIFY(swatch);
+        QTest::mouseClick(swatch, Qt::LeftButton);
+        QCOMPARE(ed.document().undoCount(), undo2 + 1);
+        QTRY_COMPARE(pane->roleButtons().at(int(ds::Role::Accent))->property("color").toString(), QStringLiteral("#6e3a78"));
+        QCOMPARE(ds::stored(ed.document()).palette->colors[std::size_t(ds::Role::Accent)], Color(0x6e, 0x3a, 0x78));
+        QCOMPARE(ds::stored(ed.document()).palette->colors[std::size_t(ds::Role::Main)], b->palette.colors[std::size_t(ds::Role::Main)]);
+        QVERIFY(ds::currentStyle(ed).modified);
+        QTRY_VERIFY(pane->findChild<QLabel*>(QStringLiteral("simpleStyleName"))->property("modified").toBool());
+        QTRY_VERIFY(!pane->brandingButton(b->id)->isChecked());
+        ed.document().undo();
+        QTRY_COMPARE(pane->roleButtons().at(int(ds::Role::Accent))->property("color").toString(), b->palette.colors[std::size_t(ds::Role::Accent)].toHex());
+        QVERIFY(!ds::currentStyle(ed).modified);
+        // Schrift ohne Text: gespeichert; ein danach eingefügter Text nimmt sie
+        QTest::mouseClick(pane->fontButton(false), Qt::LeftButton);
+        QWidget* choice = QApplication::activePopupWidget();
+        QVERIFY(choice && choice->objectName() == QLatin1String("simpleFontChoice"));
+        choice->close();
+        ds::FontPair custom = ds::currentStyle(ed).fonts;
+        custom.id = QStringLiteral("custom");
+        custom.name = simpleTestFamily();
+        custom.body = simpleTestFamily();
+        QCOMPARE(ds::applyFontPair(ed, custom), 0); // keine Texte
+        QCOMPARE(ds::stored(ed.document()).fonts->body, simpleTestFamily());
+        QVERIFY(ds::currentStyle(ed).modified);
+        QTRY_COMPARE(pane->fontButton(false)->property("family").toString(), simpleTestFamily());
+        bar->setCurrent(QStringLiteral("text"));
+        QTest::mouseClick(bar->findChild<QPushButton*>(QStringLiteral("simpleTextBody")), Qt::LeftButton);
+        {
+            const auto* text = node_cast<TextObject>(ed.selectedObjects().value(0));
+            QVERIFY(text);
+            QCOMPARE(text->paragraphs().first().runs.first().format.family, simpleTestFamily());
+        }
+        ed.clearSelection();
+        // Speichern und Laden behält den Stil
+        auto back = serial::fromJson(serial::toJson(ed.document().masterPage()), serial::Ids::Keep);
+        QVERIFY(back);
+        const QJsonObject options = ed.document().masterPage().options();
+        QVERIFY(options.contains(QStringLiteral("simpleStyle")));
+        QCOMPARE(options.value(QStringLiteral("simpleStyle")).toObject().value(QStringLiteral("branding")).toString(), b->name);
+        // Älteres Dokument ohne Stil: einmal aus den Objekten abgeleitet; eine Rolle zu setzen speichert den ganzen Stil
+        ed.setDocument(std::make_unique<Document>(QSizeF(210, 297)), QString());
+        const CanvaSample s = canvaSample(ed);
+        Q_UNUSED(s);
+        bar->setCurrent(QStringLiteral("marke"));
+        QTRY_COMPARE(pane->roleButtons().first()->property("color").toString(), QStringLiteral("#138d90"));
+        QVERIFY(!ds::stored(ed.document()).palette);
+        QVERIFY(ds::currentStyle(ed).own);
+        ds::applyRole(ed, ds::Role::Second, Color(0x6e, 0x3a, 0x78));
+        QVERIFY(ds::stored(ed.document()).palette);
+        QCOMPARE(ds::stored(ed.document()).palette->colors[std::size_t(ds::Role::Main)], Color(0x13, 0x8d, 0x90));
+        QCOMPARE(ds::stored(ed.document()).palette->colors[std::size_t(ds::Role::Second)], Color(0x6e, 0x3a, 0x78));
+        // Bildschirmfotos der Karte: ohne CI (mit Branding) und mit CI
+        if (!qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty()) {
+            loadBundledFontsForShots();
+            ds::applyBranding(ed, *ds::findBranding(QStringLiteral("bergsee")));
+            canvaBWindowShots(window, QStringLiteral("marke-karte"), [bar] { bar->setCurrent(QStringLiteral("marke")); });
+            ci::Package customer = ciCustomerPackage(false);
+            ed.applyCi(ci::merge({customer}), {}, QStringLiteral("CI"));
+            QTRY_VERIFY(!bar->findChildren<QToolButton*>(QStringLiteral("simpleBrandColor")).isEmpty());
+            canvaBWindowShots(window, QStringLiteral("marke-karte-ci"), [bar] { bar->setCurrent(QStringLiteral("marke")); });
+        }
+        cleanDocuments(window);
     }
 
     // Register «Marke» › Stil des Dokuments: Farbrollen (Klick ändert die Rolle), Schriften, Brandings, Farben aus Fotos;
@@ -41967,7 +43769,7 @@ private slots:
         QCOMPARE(shown.first(), QStringLiteral("plakat-a3"));
         QCOMPARE(shown.mid(shown.indexOf(QStringLiteral("a3"))), ids(QLocale()));
         auto* poster = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-plakat-a3"));
-        auto* last = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-praesentation"));
+        auto* last = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-etiketten")); // letzte Zweck-Kachel
         auto* a4 = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-a4"));
         auto* a5 = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-a5"));
         auto* custom = start->findChild<QAbstractButton*>(QStringLiteral("startFormat-custom"));
@@ -42173,6 +43975,537 @@ private slots:
         for (int i = 0; i < ed.documentCount(); ++i)
             ed.documentAt(i).setClean();
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+
+    // --- Einzelinstanz (ROKA 20.12.2026) ---
+    static QString singleName(const char* tag) { return QStringLiteral("tangenta-test-%1-%2").arg(QLatin1String(tag)).arg(QCoreApplication::applicationPid()); }
+
+    // Zweiter Start in eigenem Thread; der erste (im Hauptthread) braucht dabei die Ereignisschleife
+    static void inThread(const std::function<void()>& fn)
+    {
+        std::atomic<bool> done{false};
+        std::thread t([&] {
+            fn();
+            done = true;
+        });
+        QElapsedTimer clock;
+        clock.start();
+        while (!done && clock.elapsed() < 10000) {
+            QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+            QThread::msleep(2);
+        }
+        t.join();
+    }
+
+    static vek::SingleInstance::ForwardResult forwardAsync(const QString& name, const QStringList& files, int timeoutMs = 2000)
+    {
+        auto r = vek::SingleInstance::ForwardResult::NoInstance;
+        inThread([&] { r = vek::SingleInstance(name).forward(files, timeoutMs); });
+        return r;
+    }
+
+    void singleInstanceForwardsFiles()
+    {
+        const QString name = singleName("fwd");
+        vek::SingleInstance first(name);
+        QCOMPARE(first.start({}), vek::SingleInstance::Role::Primary);
+        QList<QStringList> got;
+        QObject::connect(&first, &vek::SingleInstance::requested, &first, [&got](const QStringList& f) { got << f; });
+        first.setReady();
+        // Argumente wie von Explorer/Linux: relativ, file://, tangenta:-Link
+        const QString work = QDir::cleanPath(QDir::tempPath());
+        QStringList files;
+        QVERIFY(vek::SingleInstance::parseArguments({QStringLiteral("a.vek"), QStringLiteral("file:///C:/x/b.vek"), QStringLiteral("tangenta:ofe|u|https://x/y")}, work, &files));
+        QCOMPARE(files.size(), 3);
+        QCOMPARE(files.at(0), work + QStringLiteral("/a.vek"));
+        QVERIFY(files.at(1).endsWith(QStringLiteral("/x/b.vek")) && !files.at(1).startsWith(QStringLiteral("file:")));
+        QCOMPARE(files.at(2), QStringLiteral("tangenta:ofe|u|https://x/y"));
+        auto role = vek::SingleInstance::Role::Standalone;
+        inThread([&] { role = vek::SingleInstance(name).start(files); });
+        QCOMPARE(role, vek::SingleInstance::Role::Forwarded);
+        QCOMPARE(got.size(), 1);
+        QCOMPARE(got.at(0), files);
+        // ohne Datei: leere Liste = nur nach vorne
+        QCOMPARE(forwardAsync(name, {}), vek::SingleInstance::ForwardResult::Forwarded);
+        QCOMPARE(got.size(), 2);
+        QVERIFY(got.at(1).isEmpty());
+    }
+
+    void singleInstanceTimeoutWhenNobodyAnswers()
+    {
+        const QString name = singleName("hang");
+        QLocalServer::removeServer(name);
+        QLocalServer silent; // hört, antwortet aber nie (hängende Instanz)
+        QVERIFY(silent.listen(name));
+        QElapsedTimer clock;
+        clock.start();
+        QCOMPARE(forwardAsync(name, {QStringLiteral("x.vek")}, 400), vek::SingleInstance::ForwardResult::NoAnswer);
+        QVERIFY(clock.elapsed() >= 300 && clock.elapsed() < 3000);
+        // start() fällt dann auf normales Starten zurück
+        auto role = vek::SingleInstance::Role::Primary;
+        inThread([&] { role = vek::SingleInstance(name).start({}, 300); });
+        QCOMPARE(role, vek::SingleInstance::Role::Standalone);
+        // niemand da: NoInstance
+        QCOMPARE(forwardAsync(singleName("nobody"), {}), vek::SingleInstance::ForwardResult::NoInstance);
+    }
+
+    void singleInstanceBuffersUntilReady()
+    {
+        const QString name = singleName("buf");
+        vek::SingleInstance first(name);
+        QCOMPARE(first.start({}), vek::SingleInstance::Role::Primary);
+        QStringList order;
+        QObject::connect(&first, &vek::SingleInstance::requested, &first, [&order](const QStringList& f) { order << f.join(QLatin1Char(',')); });
+        for (const char* n : {"1", "2", "3"})
+            QCOMPARE(forwardAsync(name, {QStringLiteral("/tmp/%1.vek").arg(QLatin1String(n))}), vek::SingleInstance::ForwardResult::Forwarded);
+        QCOMPARE(first.pendingCount(), 3);
+        QVERIFY(order.isEmpty()); // noch nicht bereit: nichts ausgeliefert
+        first.setReady();
+        QCOMPARE(order, (QStringList{QStringLiteral("/tmp/1.vek"), QStringLiteral("/tmp/2.vek"), QStringLiteral("/tmp/3.vek")}));
+        // Modaldialog offen: die Anfrage wartet (einmal «waiting»), danach wird geliefert
+        bool busy = true;
+        first.setBusyCheck([&busy] { return busy; });
+        int waiting = 0;
+        QObject::connect(&first, &vek::SingleInstance::waiting, &first, [&waiting] { ++waiting; });
+        QCOMPARE(forwardAsync(name, {QStringLiteral("/tmp/4.vek")}), vek::SingleInstance::ForwardResult::Forwarded);
+        QCOMPARE(waiting, 1);
+        QCOMPARE(order.size(), 3);
+        QTest::qWait(500);
+        QCOMPARE(waiting, 1);
+        QCOMPARE(order.size(), 3);
+        busy = false;
+        QTRY_COMPARE_WITH_TIMEOUT(order.size(), 4, 3000);
+        QCOMPARE(order.last(), QStringLiteral("/tmp/4.vek"));
+    }
+
+    void singleInstanceArgumentFilter()
+    {
+        QStringList files;
+        QVERIFY(vek::SingleInstance::parseArguments({}, QStringLiteral("/w"), &files));
+        QVERIFY(files.isEmpty());
+        for (const char* a : {"--mcp", "--mcp=7000", "--new-instance", "--startup-trace", "--fonts-dialog", "--unknown"})
+            QVERIFY2(!vek::SingleInstance::parseArguments({QStringLiteral("x.vek"), QLatin1String(a)}, QStringLiteral("/w"), &files), a);
+        // Name hängt vom Programmpfad und Benutzer ab, nicht von der Schreibweise
+        const auto name = [](const char* path, const char* user) { return vek::SingleInstance::serverNameFor(QLatin1String(path), QLatin1String(user)); };
+        QVERIFY(name("/a/tangenta.exe", "u1") != name("/b/tangenta.exe", "u1"));
+        QVERIFY(name("/a/tangenta.exe", "u1") != name("/a/tangenta.exe", "u2"));
+        QCOMPARE(name("/a/Tangenta.exe", "U1"), name("/a/tangenta.exe", "u1"));
+    }
+
+    void singleInstanceSimultaneousStarts()
+    {
+        // mehrere Starts fast zugleich: genau einer wird die Instanz, alle anderen leiten weiter
+        const QString name = singleName("race");
+        constexpr int kN = 5;
+        std::atomic<int> primaries{0}, forwarded{0}, received{0};
+        // QThread statt std::thread: die Instanz braucht in ihrem Thread eine Ereignisschleife
+        std::vector<QThread*> threads;
+        for (int i = 0; i < kN; ++i)
+            threads.push_back(QThread::create([&, i] {
+                vek::SingleInstance si(name);
+                QObject::connect(&si, &vek::SingleInstance::requested, &si, [&received] { ++received; });
+                const auto role = si.start({QStringLiteral("/tmp/r%1.vek").arg(i)});
+                if (role == vek::SingleInstance::Role::Forwarded)
+                    ++forwarded;
+                else if (role == vek::SingleInstance::Role::Primary) {
+                    ++primaries;
+                    si.setReady();
+                    QElapsedTimer clock;
+                    clock.start();
+                    while (received < kN - 1 && clock.elapsed() < 8000) { // die Instanz bedient die anderen
+                        QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+                        QThread::msleep(2);
+                    }
+                }
+            }));
+        for (QThread* t : threads)
+            t->start();
+        for (QThread* t : threads) {
+            t->wait();
+            delete t;
+        }
+        QCOMPARE(primaries.load(), 1);
+        QCOMPARE(forwarded.load(), kN - 1);
+        QCOMPARE(received.load(), kN - 1);
+    }
+
+    // --- Druckdialog (ROKA 20.12.2026) -----------------------------------------------------------------------------------
+private:
+    // Seitengrössen (mm) aller Seiten einer PDF-Datei
+    static QList<QSizeF> pdfPageSizesMm(const QString& path)
+    {
+        QFile file(path);
+        QList<QSizeF> sizes;
+        if (!file.open(QIODevice::ReadOnly))
+            return sizes;
+        const QByteArray data = file.readAll();
+        static const QRegularExpression re(QStringLiteral("/MediaBox\\s*\\[\\s*([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s*\\]"));
+        const QString text = QString::fromLatin1(data);
+        auto it = re.globalMatch(text);
+        while (it.hasNext()) {
+            const auto m = it.next();
+            sizes << QSizeF((m.captured(3).toDouble() - m.captured(1).toDouble()) * 25.4 / 72.0,
+                            (m.captured(4).toDouble() - m.captured(2).toDouble()) * 25.4 / 72.0);
+        }
+        return sizes;
+    }
+    static void pdfPrinter(QPrinter& printer, const QString& path)
+    {
+        printer.setOutputFormat(QPrinter::PdfFormat);
+        printer.setOutputFileName(path);
+        printer.setPageSize(QPageSize(QPageSize::A4));
+        printer.setPageOrientation(QPageLayout::Portrait);
+    }
+
+private slots:
+    // Teil 1: Das Papier richtet sich nach der Seite. Querformat-Seiten kamen verkleinert auf Hochformat-Papier.
+    void printOrientationFollowsPage()
+    {
+        QCOMPARE(output::defaultPrintOptions().orientation, output::PrintOptions::Orientation::Auto);
+        // Planung: A4 quer auf A4 hoch dreht das Papier, ohne zu verkleinern
+        {
+            output::PrintOptions o;
+            o.scale = output::PrintOptions::Scale::Actual;
+            const output::SheetPlan plan = output::planSheet(QSizeF(297, 210), QSizeF(210, 297), o);
+            QVERIFY(plan.rotate); // Papier konnte nicht gedreht werden: Inhalt drehen
+            QCOMPARE(plan.scale, 1.0);
+            QVERIFY(!plan.clipped);
+            QVERIFY(std::abs(plan.offset.x()) < 1e-9);
+            o.orientation = output::PrintOptions::Orientation::Portrait;
+            const output::SheetPlan fixed = output::planSheet(QSizeF(297, 210), QSizeF(210, 297), o);
+            QVERIFY(!fixed.rotate);
+            QVERIFY(fixed.orientationMismatch);
+            QVERIFY(fixed.clipped);
+        }
+        // Querformat-Dokument: gedruckte Bögen sind quer, 100 %
+        m_editor->setPageSize(QSizeF(297, 210), true);
+        drawRect(QRectF(10, 10, 100, 50));
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        {
+            QPrinter printer(QPrinter::HighResolution);
+            const QString path = dir.filePath(QStringLiteral("quer.pdf"));
+            pdfPrinter(printer, path);
+            QString error;
+            QVERIFY2(output::print(*m_canvas, printer, {0}, &error), qPrintable(error));
+            const QList<QSizeF> sizes = pdfPageSizesMm(path);
+            QCOMPARE(sizes.size(), 1);
+            QVERIFY2(std::abs(sizes[0].width() - 297) < 1.0 && std::abs(sizes[0].height() - 210) < 1.0,
+                     qPrintable(QStringLiteral("%1 x %2").arg(sizes[0].width()).arg(sizes[0].height())));
+        }
+        // Gemischt: hoch, quer, hoch
+        m_editor->insertPage(1);
+        m_editor->setCurrentPageIndex(1);
+        m_editor->setPageSize(QSizeF(210, 297), false);
+        m_editor->insertPage(2);
+        m_editor->setCurrentPageIndex(2);
+        m_editor->setPageSize(QSizeF(297, 210), false);
+        QCOMPARE(m_editor->document().pageCount(), 3);
+        {
+            QPrinter printer(QPrinter::HighResolution);
+            const QString path = dir.filePath(QStringLiteral("gemischt.pdf"));
+            pdfPrinter(printer, path);
+            QString error;
+            QVERIFY2(output::print(*m_canvas, printer, {0, 1, 2}, &error), qPrintable(error));
+            const QList<QSizeF> sizes = pdfPageSizesMm(path);
+            QCOMPARE(sizes.size(), 3);
+            QVERIFY(output::isLandscape(sizes[0]));
+            QVERIFY(!output::isLandscape(sizes[1]));
+            QVERIFY(output::isLandscape(sizes[2]));
+        }
+        // Feste Ausrichtung Hochformat: alle hoch (Seite wird eingepasst bzw. abgeschnitten)
+        {
+            QPrinter printer(QPrinter::HighResolution);
+            const QString path = dir.filePath(QStringLiteral("fest.pdf"));
+            pdfPrinter(printer, path);
+            output::PrintOptions o;
+            o.orientation = output::PrintOptions::Orientation::Portrait;
+            QVERIFY(output::print(*m_canvas, printer, {0, 1, 2}, o));
+            for (const QSizeF& s : pdfPageSizesMm(path))
+                QVERIFY(!output::isLandscape(s));
+        }
+    }
+
+    // Teil 2: Druckbereich «1-3, 5» und Gerade/Ungerade
+    void printDialogRangeAndParity()
+    {
+        using printdlg::Parity;
+        using printdlg::Range;
+        bool ok = false;
+        QCOMPARE(printdlg::parsePages(QStringLiteral("1-3, 5"), 8, &ok), (QList<int>{0, 1, 2, 4}));
+        QVERIFY(ok);
+        QCOMPARE(printdlg::parsePages(QStringLiteral("-2; 7-"), 8, &ok), (QList<int>{0, 1, 6, 7}));
+        QVERIFY(ok);
+        printdlg::parsePages(QStringLiteral("1-3, x"), 8, &ok);
+        QVERIFY(!ok);
+        printdlg::parsePages(QStringLiteral("12"), 8, &ok); // hinter dem Ende
+        QVERIFY(!ok);
+        printdlg::Settings s;
+        s.range = Range::Pages;
+        s.pages = QStringLiteral("1-3, 5");
+        QCOMPARE(printdlg::pagesFor(s, 8, 0), (QList<int>{0, 1, 2, 4}));
+        s.parity = Parity::Even; // gerade Seitenzahlen: 2
+        QCOMPARE(printdlg::pagesFor(s, 8, 0), (QList<int>{1}));
+        s.parity = Parity::Odd; // 1, 3, 5
+        QCOMPARE(printdlg::pagesFor(s, 8, 0), (QList<int>{0, 2, 4}));
+        s.range = Range::All;
+        s.parity = Parity::Even;
+        QCOMPARE(printdlg::pagesFor(s, 8, 0), (QList<int>{1, 3, 5, 7}));
+        s.range = Range::Current;
+        QCOMPARE(printdlg::pagesFor(s, 8, 3), (QList<int>{3}));
+    }
+
+    // Kopien und Sortieren, an den Drucker (PDF-Ausgabe): Reihenfolge der Bögen
+    void printDialogCopiesCollate()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        Options::instance().attach(m_editor.get());
+        m_editor->setPageSize(QSizeF(297, 210), true); // quer
+        m_editor->insertPage(1);
+        m_editor->setCurrentPageIndex(1);
+        m_editor->setPageSize(QSizeF(210, 297), false); // hoch
+        m_editor->insertPage(2);
+        m_editor->setCurrentPageIndex(2);
+        m_editor->setPageSize(QSizeF(297, 210), false);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto run = [&](const QString& name, bool collate) {
+            PrintDialog dialog(*m_canvas, QStringLiteral("Test"));
+            dialog.setOutputFile(dir.filePath(name));
+            printdlg::Settings s = dialog.settings();
+            s.copies = 2;
+            s.collate = collate;
+            dialog.setSettings(s);
+            QString error;
+            QVERIFY2(dialog.printNow(&error), qPrintable(error));
+            QCOMPARE(dialog.printer()->outputFormat(), QPrinter::PdfFormat);
+            QCOMPARE(dialog.printer()->copyCount(), 2);
+            QCOMPARE(dialog.printer()->collateCopies(), collate);
+        };
+        run(QStringLiteral("sortiert.pdf"), true);
+        run(QStringLiteral("unsortiert.pdf"), false);
+        auto pattern = [&](const QString& name) {
+            QString text;
+            for (const QSizeF& size : pdfPageSizesMm(dir.filePath(name)))
+                text += output::isLandscape(size) ? QLatin1Char('Q') : QLatin1Char('H');
+            return text;
+        };
+        QCOMPARE(pattern(QStringLiteral("sortiert.pdf")), QStringLiteral("QHQQHQ"));   // 1 2 3, 1 2 3
+        QCOMPARE(pattern(QStringLiteral("unsortiert.pdf")), QStringLiteral("QQHHQQ")); // 1 1, 2 2, 3 3
+    }
+
+    // Graustufen rechnet TANGENTA selbst um (Bild in Grau), Farbe bleibt Vektor
+    void printDialogGrayscale()
+    {
+        drawRect(QRectF(20, 40, 100, 50));
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto print = [&](const QString& name, output::PrintOptions::Color color) {
+            QPrinter printer(QPrinter::HighResolution);
+            pdfPrinter(printer, dir.filePath(name));
+            output::PrintOptions o;
+            o.color = color;
+            o.bitmapDpi = 150;
+            QString error;
+            QVERIFY2(output::print(*m_canvas, printer, {0}, o, &error), qPrintable(error));
+            QFile f(dir.filePath(name));
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            const QByteArray data = f.readAll();
+            const bool image = data.contains("/Subtype /Image");
+            const bool gray = data.contains("/DeviceGray");
+            if (color == output::PrintOptions::Color::Color) {
+                QVERIFY(!image); // Vektor
+            } else {
+                QVERIFY(image);
+                QVERIFY2(gray, "Graustufenbild erwartet");
+            }
+        };
+        print(QStringLiteral("farbe.pdf"), output::PrintOptions::Color::Color);
+        print(QStringLiteral("grau.pdf"), output::PrintOptions::Color::Gray);
+        print(QStringLiteral("sw.pdf"), output::PrintOptions::Color::BlackWhite);
+    }
+
+    // Druckstile: speichern, laden, löschen
+    void printDialogStyles()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        const QString name = QStringLiteral("Testdruck Graustufen");
+        printdlg::removeStyle(name);
+        QVERIFY(!printdlg::styleNames().contains(name));
+        printdlg::Settings s;
+        s.color = 1;
+        s.orientation = 2;
+        s.scale = 1;
+        s.dpi = 600;
+        s.copies = 5; // gehört nicht zum Stil
+        printdlg::saveStyle(name, s);
+        QVERIFY(printdlg::styleNames().contains(name));
+        const auto loaded = printdlg::loadStyle(name);
+        QVERIFY(loaded.has_value());
+        QCOMPARE(loaded->color, 1);
+        QCOMPARE(loaded->orientation, 2);
+        QCOMPARE(loaded->scale, 1);
+        QCOMPARE(loaded->dpi, 600);
+        QCOMPARE(loaded->copies, 1);
+        QVERIFY(printdlg::matchesStyle(s, *loaded));
+        QVERIFY(!printdlg::matchesStyle(printdlg::defaults(), *loaded));
+        // Im Dialog: Wahl des Stils setzt die Einstellungen, Löschen entfernt ihn
+        PrintDialog dialog(*m_canvas, QStringLiteral("Test"));
+        const int at = dialog.styleCombo()->findData(name);
+        QVERIFY(at >= 2);
+        dialog.styleCombo()->setCurrentIndex(at);
+        emit dialog.styleCombo()->activated(at);
+        QCOMPARE(dialog.settings().color, 1);
+        QCOMPARE(dialog.settings().dpi, 600);
+        QCOMPARE(dialog.styleCombo()->currentData().toString(), name);
+        // Eine Änderung macht den Stil «Angepasst»
+        printdlg::Settings changed = dialog.settings();
+        changed.color = 2;
+        dialog.setSettings(changed);
+        QCOMPARE(dialog.styleCombo()->currentData().toString(), QStringLiteral("custom"));
+        printdlg::removeStyle(name);
+        QVERIFY(!printdlg::styleNames().contains(name));
+        QVERIFY(!printdlg::loadStyle(name).has_value());
+    }
+
+    // Probleme-Reiter, Vorschau und Gemerktes im Dokument
+    void printDialogProblemsPreviewAndMemory()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        Options::instance().attach(m_editor.get());
+        m_editor->setPageSize(QSizeF(297, 210), true); // Querformat-Seite
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        PrintDialog dialog(*m_canvas, QStringLiteral("Test"));
+        dialog.setOutputFile(dir.filePath(QStringLiteral("probe.pdf")));
+        dialog.show();
+        dialog.flush();
+        // Anpassen: Papier dreht sich, die Vorschau zeigt A4 quer ohne Warnung
+        QVERIFY(output::isLandscape(dialog.preview()->paperMm()));
+        QVERIFY(!dialog.preview()->warning());
+        QVERIFY(!dialog.preview()->plan().clipped);
+        QCOMPARE(dialog.preview()->plan().scale, 1.0);
+        QVERIFY2(dialog.previewInfo()->text().contains(QStringLiteral("A4 quer")), qPrintable(dialog.previewInfo()->text()));
+        QVERIFY(dialog.previewInfo()->text().contains(QStringLiteral("100 %")));
+        QVERIFY(dialog.previewInfo()->text().contains(QStringLiteral("Blatt 1 von 1")));
+        const int before = dialog.problemCount();
+        // Hochformat fest: Seite und Papier verschieden ausgerichtet, Warnung, Reiter zählt
+        printdlg::Settings s = dialog.settings();
+        s.orientation = 1;
+        dialog.setSettings(s);
+        dialog.flush();
+        QVERIFY(!output::isLandscape(dialog.preview()->paperMm()));
+        QVERIFY(dialog.preview()->warning());
+        QVERIFY(dialog.preview()->plan().orientationMismatch || dialog.preview()->plan().clipped);
+        QVERIFY2(dialog.problemCount() > before, qPrintable(QString::number(dialog.problemCount())));
+        QVERIFY2(dialog.tabs()->tabText(3).contains(QStringLiteral("Problem")) && !dialog.tabs()->tabText(3).contains(QStringLiteral("Keine")),
+                 qPrintable(dialog.tabs()->tabText(3)));
+        QVERIFY(dialog.problemList()->count() >= 1);
+        // Zurück auf Anpassen: wieder ohne Probleme
+        s.orientation = 0;
+        dialog.setSettings(s);
+        dialog.flush();
+        QCOMPARE(dialog.problemCount(), before);
+        QCOMPARE(dialog.tabs()->tabText(3), QStringLiteral("Keine Probleme"));
+        // A5-Papier bei 100 %: die Seite wird abgeschnitten
+        const int a5 = dialog.paperCombo()->findData(QString::number(int(QPageSize::A5)));
+        QVERIFY(a5 >= 0);
+        s.paper = QString::number(int(QPageSize::A5));
+        dialog.setSettings(s);
+        dialog.flush();
+        QVERIFY(dialog.preview()->plan().clipped);
+        QVERIFY(dialog.preview()->warning());
+        QVERIFY(dialog.problemCount() > before);
+        // «An Papier anpassen»: verkleinert, nur ein Hinweis
+        s.scale = 1;
+        dialog.setSettings(s);
+        dialog.flush();
+        QVERIFY(dialog.preview()->plan().shrunk);
+        QVERIFY(!dialog.preview()->plan().clipped);
+        QCOMPARE(dialog.problemCount(), before);
+        // Gemerkt im Dokument
+        s = printdlg::Settings();
+        s.copies = 3;
+        s.collate = false;
+        s.orientation = 2;
+        s.scale = 2;
+        s.percent = 80;
+        s.color = 1;
+        s.range = printdlg::Range::Pages;
+        s.pages = QStringLiteral("1");
+        dialog.setSettings(s);
+        dialog.remember();
+        QVERIFY(Options::instance().flag(QStringLiteral("doc/print/saved")));
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/print/copies")), 3);
+        const printdlg::Settings back = printdlg::load();
+        QCOMPARE(back.copies, 3);
+        QCOMPARE(back.collate, false);
+        QCOMPARE(back.percent, 80);
+        QCOMPARE(back.pages, QStringLiteral("1"));
+        QCOMPARE(int(back.range), int(printdlg::Range::Pages));
+        PrintDialog again(*m_canvas, QStringLiteral("Test"));
+        QCOMPARE(again.settings().copies, 3);
+        QCOMPARE(again.settings().scale, 2);
+    }
+
+    // Bildschirmfotos des Druckdialogs (hell und dunkel), 1366 x 768 reicht
+    void printDialogScreenshots()
+    {
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (shots.isEmpty())
+            QSKIP("VEK_SCREENSHOT_DIR nicht gesetzt");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        Options::instance().attach(m_editor.get());
+        m_editor->setPageSize(QSizeF(297, 210), true);
+        drawRect(QRectF(30, 50, 200, 80));
+        for (int i = 1; i < 4; ++i) {
+            m_editor->insertPage(i);
+            m_editor->setCurrentPageIndex(i);
+            drawRect(QRectF(30 + 10 * i, 50, 150, 60));
+        }
+        m_editor->setCurrentPageIndex(0);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for (bool dark : {false, true}) {
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            PrintDialog dialog(*m_canvas, QStringLiteral("Test"));
+            dialog.setOutputFile(dir.filePath(QStringLiteral("x.pdf")));
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            dialog.flush();
+            QCOMPARE(dialog.size().height() <= 768 && dialog.size().width() <= 1366, true);
+            const QString tag = dark ? QStringLiteral("dunkel") : QStringLiteral("hell");
+            dialog.grab().save(shots + QStringLiteral("/druck-allgemein-%1.png").arg(tag));
+            // Hochformat fest: Warnung in der Vorschau, Reiter Probleme
+            printdlg::Settings s = dialog.settings();
+            s.orientation = 1;
+            dialog.setSettings(s);
+            dialog.tabs()->setCurrentIndex(3);
+            dialog.flush();
+            dialog.grab().save(shots + QStringLiteral("/druck-probleme-%1.png").arg(tag));
+            dialog.tabs()->setCurrentIndex(1);
+            dialog.grab().save(shots + QStringLiteral("/druck-farbe-%1.png").arg(tag));
+            dialog.tabs()->setCurrentIndex(2);
+            dialog.grab().save(shots + QStringLiteral("/druck-layout-%1.png").arg(tag));
+            // Vorschau zugeklappt (und gemerkt), Allgemein
+            QVERIFY(dialog.previewOpen());
+            dialog.setPreviewOpen(false);
+            QVERIFY(!dialog.previewOpen());
+            QVERIFY(!QSettings().value(QStringLiteral("print/previewOpen"), true).toBool());
+            dialog.tabs()->setCurrentIndex(0);
+            s.orientation = 0;
+            dialog.setSettings(s);
+            dialog.flush();
+            QVERIFY2(dialog.orientationCombo()->itemText(0).contains(QStringLiteral("(Querformat)")), qPrintable(dialog.orientationCombo()->itemText(0)));
+            dialog.grab().save(shots + QStringLiteral("/druck-allgemein-zu-%1.png").arg(tag));
+            dialog.setPreviewOpen(true);
+            QVERIFY(dialog.previewOpen());
+        }
+        theme::apply(theme::Scheme::Light);
     }
 };
 

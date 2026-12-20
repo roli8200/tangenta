@@ -1,11 +1,13 @@
 #pragma once
 
+#include <QStringList>
 #include <QToolBar>
 
 #include <functional>
 
 class QAction;
 class QLabel;
+class QMenu;
 class QToolButton;
 
 namespace vek {
@@ -32,15 +34,29 @@ public:
     QToolButton* undoButton() const { return m_undo; }
     QToolButton* redoButton() const { return m_redo; }
     QToolButton* resizeButton() const { return m_resize; }
+    // «Etikettenbogen …»: nur in einem Etikettendokument sichtbar
+    QToolButton* labelSheetButton() const { return m_labelSheet; }
+    // Etiketten (ROKA 20.12.2026): «Platzhalter | Daten» über dem Etikett und «Feld einfügen ▾» (nur mit Liste sichtbar);
+    // columns = Spalten der Liste (leer = ohne Liste)
+    QToolButton* labelPlaceholderButton() const { return m_viewPlaceholders; }
+    QToolButton* labelDataButton() const { return m_viewData; }
+    QToolButton* labelFieldButton() const { return m_fieldsButton; }
+    void setLabelColumns(const QStringList& columns, bool dataView);
     // «Suchen»: Befehlssuche (Teil C, ROKA 15.12.2026)
     QToolButton* searchButton() const { return m_search; }
+    // Zahnrad ganz rechts: Optionen (ROKA 20.12.2026)
+    QToolButton* optionsButton() const { return m_options; }
     QLabel* nameLabel() const { return m_name; }
     QLabel* formatLabel() const { return m_format; }
 
 signals:
     void startPageRequested(bool show);
     void resizeRequested();
+    void labelSheetRequested();
+    void labelViewChanged(bool data);   // «Platzhalter | Daten»
+    void labelFieldRequested(const QString& column); // «Feld einfügen»
     void searchRequested();
+    void optionsRequested();
 
 private:
     Editor& m_editor;
@@ -49,7 +65,14 @@ private:
     QToolButton* m_undo = nullptr;
     QToolButton* m_redo = nullptr;
     QToolButton* m_resize = nullptr;
+    QToolButton* m_labelSheet = nullptr;
+    QToolButton* m_viewPlaceholders = nullptr;
+    QToolButton* m_viewData = nullptr;
+    QToolButton* m_fieldsButton = nullptr;
+    QMenu* m_fieldsMenu = nullptr;
+    QList<QWidget*> m_labelWidgets;
     QToolButton* m_search = nullptr;
+    QToolButton* m_options = nullptr;
     QLabel* m_name = nullptr;
     QLabel* m_format = nullptr;
 };

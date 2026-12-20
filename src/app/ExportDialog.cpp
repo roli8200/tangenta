@@ -3,6 +3,7 @@
 #include "Canvas.h"
 #include "Editor.h"
 #include "Options.h"
+#include "Output.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -46,6 +47,18 @@ ExportDialog::ExportDialog(Kind kind, const QString& suffix, Canvas& canvas, QWi
         main->addWidget(pages);
         connect(m_selectionOnly, &QCheckBox::toggled, pages, [pages](bool on) { pages->setEnabled(!on); });
         pages->setEnabled(!m_selectionOnly->isChecked());
+        if (output::labelModeActive()) {
+            // Etikettendokument: Vorgabe sind die Bögen zum Drucken (Startplatz und Füllen der Optionen gelten)
+            auto* labels = new QGroupBox(tr("Etiketten"), this);
+            auto* labelsLayout = new QVBoxLayout(labels);
+            m_labelMode = new QComboBox(labels);
+            m_labelMode->setObjectName(QStringLiteral("labelMode"));
+            m_labelMode->addItems({tr("Etikettenbögen (zum Drucken)"), tr("Einzelne Etiketten")});
+            labelsLayout->addWidget(m_labelMode);
+            main->addWidget(labels);
+            connect(m_selectionOnly, &QCheckBox::toggled, labels, [labels](bool on) { labels->setEnabled(!on); });
+            labels->setEnabled(!m_selectionOnly->isChecked());
+        }
     }
 
     if (kind == Kind::Bitmap) {
@@ -142,6 +155,7 @@ output::ExportOptions ExportDialog::options() const
     if (m_allPages && m_allPages->isChecked() && o.only.isEmpty())
         for (int i = 0; i < ed.document().pageCount(); ++i)
             o.pages << i;
+    o.labelSheets = m_labelMode && m_labelMode->currentIndex() == 0 && o.only.isEmpty();
     if (m_dpi)
         o.dpi = m_dpi->value();
     if (m_transparent)

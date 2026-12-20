@@ -14,6 +14,10 @@
 #include "PropertyBar.h"
 #include "ResizeDocumentDialog.h"
 #include "SimpleDownload.h"
+#include "Options.h"
+#include "LabelFill.h"
+#include "SimpleLabelPanel.h"
+#include "SimpleLabels.h"
 #include "SimpleElementsRegister.h"
 #include "SimpleHints.h"
 #include "SimpleImageWidgets.h"
@@ -29,6 +33,11 @@
 #include <QDir>
 #include <QDockWidget>
 #include <QFileInfo>
+#include <QInputDialog>
+#include <QLineEdit>
+#include <QSplitter>
+#include <QToolBar>
+#include <QTimer>
 #include <QMdiArea>
 #include <QMdiSubWindow>
 #include <QMenu>
@@ -91,7 +100,28 @@ void MainWindow::setupSimpleBars()
     insertToolBarBreak(m_propertyBar);
     connect(m_simpleTopBar, &SimpleTopBar::startPageRequested, this, &MainWindow::showStartPage);
     connect(m_simpleTopBar, &SimpleTopBar::resizeRequested, this, &MainWindow::resizeDocument);
+    connect(m_simpleTopBar, &SimpleTopBar::labelSheetRequested, this, &MainWindow::editLabelSheet);
+    connect(m_simpleTopBar, &SimpleTopBar::labelViewChanged, this, &MainWindow::setLabelDataView);
+    connect(m_simpleTopBar, &SimpleTopBar::labelFieldRequested, this, &MainWindow::insertLabelField);
+    connect(&m_editor, &Editor::documentReplaced, this, [this] {
+        m_labelRecord = 0;
+        updateLabelMode();
+        updateLabelTable();
+    });
+    // Etikett, Liste und Bögen halten Schritt mit dem Dokument (entprellt: viele Zeilen sind teuer)
+    m_labelTimer = new QTimer(this);
+    m_labelTimer->setSingleShot(true);
+    m_labelTimer->setInterval(150);
+    connect(m_labelTimer, &QTimer::timeout, this, [this] {
+        updateLabelMode();
+        updateLabelTable();
+    });
+    connect(&m_editor, &Editor::documentChanged, this, [this] {
+        if (Options::instance().integer(QStringLiteral("doc/label/labels")) == 1 || m_labelPreviewSet)
+            scheduleLabelRefresh();
+    });
     connect(m_simpleTopBar, &SimpleTopBar::searchRequested, this, [this] { showCommandSearch(); });
+    connect(m_simpleTopBar, &SimpleTopBar::optionsRequested, this, &MainWindow::openOptions);
     m_perspectives->registerWidget(m_simpleTopBar, Perspective::Simple);
 
     // Seitenstreifen rechts oder unten (Ansicht › Seiten rechts / Seiten unten)
@@ -101,6 +131,79 @@ void MainWindow::setupSimpleBars()
     // Gehören zur Perspektive: nicht über die Kontextmenüs der Leisten ein- oder ausschaltbar
     m_simpleTopBar->toggleViewAction()->setVisible(false);
     m_simplePageDock->toggleViewAction()->setVisible(false);
+
+    // Etiketten: Liste «Was steht drauf?» und die Bögen in einem Andockfenster rechts (nur in einem Etikettendokument)
+    m_labelPanel = new SimpleLabelPanel;
+    m_labelSheets = new SimpleLabelSheets(*m_canvas);
+    auto* labelSplit = new QSplitter(Qt::Horizontal);
+    labelSplit->setObjectName(QStringLiteral("simpleLabelSplit"));
+    labelSplit->setChildrenCollapsible(false);
+    labelSplit->addWidget(m_labelPanel);
+    labelSplit->addWidget(m_labelSheets);
+    labelSplit->setStretchFactor(0, 3);
+    labelSplit->setStretchFactor(1, 2);
+    labelSplit->setSizes({350, 180});
+    m_labelSheets->setMinimumWidth(m_labelSheets->minimumSizeHint().width());
+    m_labelDock = new QDockWidget(tr("Etiketten"), this);
+    m_labelDock->setObjectName(QStringLiteral("simpleLabelDock"));
+    m_labelDock->setFeatures(QDockWidget::NoDockWidgetFeatures);
+    m_labelDock->setAllowedAreas(Qt::RightDockWidgetArea);
+    m_labelDock->setTitleBarWidget(new QWidget(m_labelDock));
+    m_labelDock->setWidget(labelSplit);
+    addDockWidget(Qt::RightDockWidgetArea, m_labelDock);
+    m_labelDock->hide();
+    // Nicht bei den Perspektiven angemeldet: zeigen und verbergen regelt updateLabelMode (Perspektive, Dokument, Startseite)
+    m_labelDock->toggleViewAction()->setVisible(false);
+    // Hinweisband über dem Etikett
+    m_labelBandBar = new QToolBar(tr("Hinweis zu den Etiketten"), this);
+    m_labelBandBar->setObjectName(QStringLiteral("simpleLabelBandBar"));
+    m_labelBandBar->setMovable(false);
+    m_labelBandBar->setFloatable(false);
+    m_labelBandBar->setContextMenuPolicy(Qt::PreventContextMenu);
+    m_labelBand = new SimpleLabelBand(m_labelBandBar);
+    m_labelBandBar->addWidget(m_labelBand);
+    insertToolBar(m_propertyBar, m_labelBandBar);
+    insertToolBarBreak(m_propertyBar);
+    m_labelBandBar->hide();
+    m_labelBandBar->toggleViewAction()->setVisible(false);
+    connect(m_labelBand, &SimpleLabelBand::closed, this, [this] {
+        m_labelBandDone.insert(&m_editor.document());
+        m_labelBandBar->hide();
+    });
+    connect(m_labelPanel, &SimpleLabelPanel::importRequested, this, &MainWindow::importLabelFile);
+    connect(m_labelPanel, &SimpleLabelPanel::createListRequested, this, &MainWindow::createLabelList);
+    connect(m_labelPanel, &SimpleLabelPanel::addRowRequested, this, &MainWindow::addLabelRow);
+    connect(m_labelPanel, &SimpleLabelPanel::deleteRowsRequested, this, &MainWindow::deleteLabelRows);
+    connect(m_labelPanel, &SimpleLabelPanel::cellEdited, this, &MainWindow::setLabelCell);
+    connect(m_labelPanel, &SimpleLabelPanel::countEdited, this, &MainWindow::setLabelCount);
+    connect(m_labelPanel, &SimpleLabelPanel::singleCountChanged, this, &MainWindow::setLabelSingleCount);
+    connect(m_labelPanel, &SimpleLabelPanel::insertFieldRequested, this, &MainWindow::insertLabelField);
+    connect(m_labelPanel, &SimpleLabelPanel::addColumnRequested, this, [this] {
+        bool ok = false;
+        const QString name = QInputDialog::getText(this, tr("Spalte hinzufügen"), tr("Name der Spalte:"), QLineEdit::Normal, QString(), &ok);
+        if (ok && !name.trimmed().isEmpty())
+            addLabelColumn(name);
+    });
+    connect(m_labelPanel, &SimpleLabelPanel::renameColumnRequested, this, [this](int column) {
+        bool ok = false;
+        const QString old = labelfill::tableFromOptions().columns().value(column);
+        const QString name = QInputDialog::getText(this, tr("Spalte umbenennen"), tr("Neuer Name der Spalte:"), QLineEdit::Normal, old, &ok);
+        if (ok && !name.trimmed().isEmpty())
+            renameLabelColumn(column, name);
+    });
+    connect(m_labelPanel, &SimpleLabelPanel::removeColumnRequested, this, &MainWindow::removeLabelColumn);
+    connect(m_labelPanel, &SimpleLabelPanel::numbersRequested, this, &MainWindow::askLabelNumbers);
+    connect(m_labelPanel, &SimpleLabelPanel::pasted, this, &MainWindow::pasteLabelCells);
+    connect(m_labelPanel, &SimpleLabelPanel::rowSelected, this, [this](int row) {
+        if (row == m_labelRecord)
+            return;
+        m_labelRecord = row;
+        if (m_labelDataView)
+            updateLabelTable();
+    });
+    connect(m_labelSheets, &SimpleLabelSheets::slotToggled, this, &MainWindow::toggleLabelSlot);
+    connect(m_labelSheets, &SimpleLabelSheets::printRequested, this, [this] { printLabelSheets(false); });
+    connect(m_labelSheets, &SimpleLabelSheets::proofRequested, this, [this] { printLabelSheets(true); });
 
     // Kontextleiste: die Eigenschaftsleiste in der kurzen Stufe
     PropertyBar* bar = propertyBar();
@@ -129,6 +232,7 @@ void MainWindow::setupSimpleBars()
         m_simplePageStrip->applyPlacement();
         if (!simple && m_startOverlay)
             showStartPage(false);
+        updateLabelMode();
     });
 
     // Befehle für das Menü Datei von «Einfach» (perspective::simpleMenus)
@@ -194,6 +298,17 @@ void MainWindow::fillSimpleMoreMenu(QMenu* menu, const QString& kind)
         QObject::connect(a, &QAction::triggered, menu, fn);
         return a;
     };
+    // Etikett mit Liste: «Feld einfügen» auch beim Bearbeiten von Text (Kontextleiste › Mehr …)
+    if (kind == QLatin1String("text")) {
+        const labelfill::Table list = labelfill::tableFromOptions();
+        if (Options::instance().integer(QStringLiteral("doc/label/labels")) == 1 && !list.isEmpty()) {
+            QMenu* fields = menu->addMenu(icon(QStringLiteral("edit")), tr("Feld einfügen"));
+            fields->setObjectName(QStringLiteral("simpleLabelFieldMoreMenu"));
+            for (const QString& name : list.columns())
+                fields->addAction(QStringLiteral("{%1}").arg(name), this, [this, name] { insertLabelField(name); });
+            menu->addSeparator();
+        }
+    }
     if (kind == QLatin1String("page")) {
         add(QStringLiteral("page-settings"), tr("Seite einrichten …"), [this] {
             OptionsDialog dialog(m_editor, this, this);
@@ -281,6 +396,7 @@ void MainWindow::showStartPage(bool show)
             m_perspectives->refreshWidgets();
         if (m_simplePageStrip)
             m_simplePageStrip->applyPlacement(); // die gewählte Lage des Seitenstreifens gilt
+        updateLabelMode();
         for (const QPointer<QAction>& a : std::as_const(m_lockedActions))
             if (a)
                 a->setEnabled(true);
@@ -368,6 +484,11 @@ void MainWindow::resizeDocument()
 {
     if (m_documentless)
         return;
+    // Etikettendokument: die Grösse bestimmt der Bogen
+    if (Options::instance().integer(QStringLiteral("doc/label/labels")) == 1) {
+        editLabelSheet();
+        return;
+    }
     ResizeDocumentDialog dialog(documentBaseName(), m_editor.currentPage().size(), this);
     if (dialog.exec() != QDialog::Accepted)
         return;

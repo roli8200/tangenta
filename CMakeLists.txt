@@ -491,6 +491,12 @@ if(VEK_BUILD_APP)
         src/app/Options.cpp
         src/app/OptionsDialog.cpp
         src/app/Labels.cpp
+        src/app/LabelWidgets.cpp
+        src/app/SimpleLabels.cpp
+        src/app/LabelFill.cpp
+        src/app/MainWindowLabels.cpp
+        src/app/LabelPurposes.cpp
+        src/app/SimpleLabelPanel.cpp
         src/app/DimensionTool.cpp
         src/app/ConnectorTool.cpp
         src/app/SmartDrawingTool.cpp
@@ -570,6 +576,7 @@ if(VEK_BUILD_APP)
         src/app/MainWindowCommandSearch.cpp
         src/app/PrintCheck.cpp
         src/app/PrintCheckDialog.cpp
+        src/app/PrintDialog.cpp
         src/app/SimpleColumnsDialog.cpp
         src/app/MainWindowPrintCheck.cpp
         src/app/MainWindowSimple.cpp
@@ -605,6 +612,7 @@ if(VEK_BUILD_APP)
         src/app/RemoteDocument.cpp
         src/app/TemplateLibrary.cpp
         src/app/TemplateRefresh.cpp
+        src/app/SingleInstance.cpp
         src/app/TemplateDialog.cpp
         src/app/ExpressionSpinBox.cpp
         src/app/Blur.cpp
@@ -732,6 +740,9 @@ if(VEK_BUILD_APP)
     # Nur diese Datei kennt den Quellordner des Grafikpakets (keine neue Definition für alle Ziele)
     set_source_files_properties(src/app/SimpleGraphics.cpp PROPERTIES COMPILE_DEFINITIONS VEK_GRAPHICS_SOURCE="${VEK_GRAPHICS_SOURCE}")
     qt_add_resources(vekapp "claude-skill" PREFIX "/claude-skill" BASE resources/claude-skill FILES resources/claude-skill/SKILL.md)
+    # Etikettenkatalog: gLabels-Vorlagen (MIT), tools/convert-label-templates.py
+    qt_add_resources(vekapp "labels" PREFIX "/labels" BASE resources/labels FILES resources/labels/labels.json
+        resources/labels/LICENSE-glabels-templates.txt)
     qt_add_resources(vekapp "brand" PREFIX "/brand" BASE resources/brand FILES
         resources/brand/tangenta.svg resources/brand/tangenta-mark.svg resources/brand/santa-hat.svg
         resources/brand/tangenta-16.png resources/brand/tangenta-24.png

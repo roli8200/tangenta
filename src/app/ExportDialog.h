@@ -36,6 +36,7 @@ private:
     Canvas& m_canvas;
     QCheckBox* m_selectionOnly = nullptr;
     QRadioButton* m_allPages = nullptr;
+    QComboBox* m_labelMode = nullptr; // Etikettenmodus: Bögen oder einzelne Etiketten
     QSpinBox* m_dpi = nullptr;
     QSpinBox* m_width = nullptr;
     QSpinBox* m_height = nullptr;

@@ -86,6 +86,7 @@
 #include "FontInstallDialog.h"
 #include "FontMatchDialog.h"
 #include "ImpositionDialog.h"
+#include "PrintDialog.h"
 #include "PdfExport.h"
 #include "PdfSettingsDialog.h"
 #include "PerspectiveDialog.h"
@@ -453,6 +454,8 @@ MainWindow::MainWindow(QWidget* parent)
         const QJsonObject units{{QStringLiteral("doc/rulers/units"), 5}, {QStringLiteral("doc/rulers/unitsV"), 5}}; // Pixel
         withPerspectiveQuestion([this, size, pixels, units] { createDocument(size, 1, false, false, pixels ? units : QJsonObject()); }, name);
     });
+    connect(m_startPanel, &StartPanel::labelsRequested, this,
+            [this] { withPerspectiveQuestion([this] { newLabelDocument(); }, tr("Etiketten")); });
     connect(m_startPanel, &StartPanel::templateOpenRequested, this,
             [this](const QString& path, const QString& title) { withPerspectiveQuestion([this, path] { openFile(path); }, title); });
     connect(m_startPanel, &StartPanel::videosRequested, this, [] {
@@ -2106,6 +2109,8 @@ void MainWindow::createMenusAndToolbars()
     QAction* options = extras->addAction(tr("&Optionen …"), this, &MainWindow::openOptions);
     options->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_J));
     options->setObjectName(QStringLiteral("toolsOptions"));
+    options->setIcon(icon(QStringLiteral("options")));
+    options->setProperty("commandKeywords", tr("Einstellungen Voreinstellungen Preferences Settings Zahnrad"));
     options->setStatusTip(tr("Einstellungen für Arbeitsbereich, Dokument und Programm"));
     options->setProperty("withoutDocument", true);
     QAction* assistant = extras->addAction(tr("&KI-Assistent"), this, [this] {
@@ -6000,38 +6005,13 @@ void MainWindow::publishHtml()
 
 void MainWindow::printDocument()
 {
-    QPrinter printer(QPrinter::HighResolution);
-    printer.setDocName(documentBaseName());
-    QPrintDialog dialog(&printer, this);
-    dialog.setOption(QAbstractPrintDialog::PrintCurrentPage, true);
-    dialog.setOption(QAbstractPrintDialog::PrintPageRange, true);
-    dialog.setMinMax(1, m_editor.document().pageCount());
-    if (Options::instance().flag(QStringLiteral("global/print/currentOnly")))
-        dialog.setPrintRange(QAbstractPrintDialog::CurrentPage);
-    if (dialog.exec() != QDialog::Accepted)
+    if (m_documentless || !m_canvas)
         return;
-    QList<int> pages;
-    switch (printer.printRange()) {
-    case QPrinter::CurrentPage:
-    case QPrinter::Selection:
-        pages << m_editor.currentPageIndex();
-        break;
-    case QPrinter::PageRange:
-        for (int i = std::max(1, printer.fromPage()); i <= std::min(printer.toPage(), m_editor.document().pageCount()); ++i)
-            pages << i - 1;
-        break;
-    case QPrinter::AllPages:
-        pages = allPages();
-        break;
-    }
-    QString error;
-    bool ok = false;
-    {
-        busy::Scope busy(tr("Wird gedruckt …"));
-        ok = output::print(*m_canvas, printer, pages, &error);
-    }
-    if (!ok)
-        QMessageBox::warning(this, tr("Drucken"), error);
+    // Eigener Druckdialog mit Reitern und Vorschau; er druckt selbst
+    PrintDialog dialog(*m_canvas, documentBaseName(), this);
+    connect(&dialog, &PrintDialog::helpRequested, this, [this](const QString& topic) { showHelp(topic); });
+    if (dialog.exec() == QDialog::Accepted)
+        statusBar()->showMessage(tr("Gedruckt."), 4000);
 }
 
 void MainWindow::printPreview()
@@ -6043,7 +6023,10 @@ void MainWindow::printPreview()
     const QList<int> pages = Options::instance().flag(QStringLiteral("global/print/currentOnly"))
                                  ? QList<int>{m_editor.currentPageIndex()}
                                  : allPages();
-    connect(&dialog, &QPrintPreviewDialog::paintRequested, this, [this, pages](QPrinter* p) { output::print(*m_canvas, *p, pages); });
+    // Papier und Grösse wie im Druckdialog zuletzt eingestellt (ohne Kopien: die Vorschau zeigt einen Satz)
+    output::PrintOptions options = printdlg::toOptions(printdlg::load(), {});
+    options.copies = 1;
+    connect(&dialog, &QPrintPreviewDialog::paintRequested, this, [this, pages, options](QPrinter* p) { output::print(*m_canvas, *p, pages, options); });
     dialog.exec();
 }
 
@@ -6482,6 +6465,11 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("vek::FeedbackDialog"), QStringLiteral("dlg-feedback")},
         {QStringLiteral("vek::UpscaleDialog"), QStringLiteral("dlg-ai-upscale")},
         {QStringLiteral("vek::PrintCheckDialog"), QStringLiteral("simple-print-check")},
+        // Etiketten in «Einfach»
+        {QStringLiteral("vek::SimpleLabelDialog"), QStringLiteral("simple-labels")},
+        {QStringLiteral("vek::LabelMyAddressDialog"), QStringLiteral("simple-labels-address")},
+        {QStringLiteral("vek::LabelStockDialog"), QStringLiteral("dlg-label-stock")},
+        {QStringLiteral("labelNumbersDialog"), QStringLiteral("simple-labels-numbers")},
         {QStringLiteral("vek::SimpleColumnsDialog"), QStringLiteral("simple-columns")},
         {QStringLiteral("vek::AiProgressWindow"), QStringLiteral("ai-progress")},
         {QStringLiteral("vek::OptionsDialog"), QStringLiteral("dlg-options")},
@@ -6538,6 +6526,7 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("vek::PdfSettingsDialog"), QStringLiteral("dlg-pdf")},
         {QStringLiteral("vek::PdfSaveDialog"), QStringLiteral("dlg-pdf")},
         {QStringLiteral("vek::ImpositionDialog"), QStringLiteral("dlg-imposition")},
+        {QStringLiteral("vek::PrintDialog"), QStringLiteral("dlg-print")},
         {QStringLiteral("vek::ColorDialog"), QStringLiteral("dlg-color")},
         {QStringLiteral("vek::GradientDialog"), QStringLiteral("dlg-gradient")},
         {QStringLiteral("vek::PatternFillDialog"), QStringLiteral("dlg-pattern")},
@@ -6595,6 +6584,7 @@ const QHash<QString, QString>& MainWindow::dockerHelpTopics()
         {QStringLiteral("projectCi"), QStringLiteral("docker-project-ci")},
         // «Einfach»: Seitenstreifen und Seitenleiste (das «?» des Registers öffnet simple-<Register>, SimpleSidebar::helpTopic)
         {QStringLiteral("simplePageStrip"), QStringLiteral("simple-pages")},
+        {QStringLiteral("simpleLabelDock"), QStringLiteral("simple-labels-list")},
         {QStringLiteral("simpleSidebar"), QStringLiteral("simple-sidebar")},
     };
     return dockers;
@@ -6663,6 +6653,7 @@ const QList<std::pair<QStringList, QString>>& MainWindow::optionPageHelpTopics()
         {{QStringLiteral("Global"), QStringLiteral("/Drucken/Treiberkompatibilität")}, QStringLiteral("opt-print-driver")},
         {{QStringLiteral("Global"), QStringLiteral("/Bitmap Effects")}, QStringLiteral("opt-bitmap-effects")},
         {{QStringLiteral("Global"), QStringLiteral("/Vorlagen")}, QStringLiteral("template-folders")},
+        {{QStringLiteral("Global"), QStringLiteral("/Meine Adresse")}, QStringLiteral("opt-global-me")},
         {{QStringLiteral("Global"), QStringLiteral("/QR-Rechnung")}, QStringLiteral("dlg-options-qrbill")},
         {{QStringLiteral("Global"), QStringLiteral("/Filter")}, QStringLiteral("opt-filters")},
         {{QStringLiteral("Global"), QStringLiteral("/Filter/Verknüpfen")}, QStringLiteral("opt-associate")},

@@ -2,6 +2,8 @@
 
 #include "Editor.h"
 #include "Icons.h"
+#include "Labels.h"
+#include "Options.h"
 #include "PageFormats.h"
 #include "Theme.h"
 
@@ -10,6 +12,8 @@
 #include <QHBoxLayout>
 #include <QKeySequence>
 #include <QLabel>
+#include <QMenu>
+#include <QSignalBlocker>
 #include <QToolButton>
 
 namespace vek {
@@ -92,12 +96,61 @@ SimpleTopBar::SimpleTopBar(Editor& editor, QAction* undo, QAction* redo, QWidget
     m_resize = textButton(QStringLiteral("page-resize"), tr("Grösse ändern …"),
                           tr("Dasselbe Dokument in einem anderen Format, der Inhalt wird eingepasst"), QStringLiteral("simpleResize"));
     connect(m_resize, &QToolButton::clicked, this, &SimpleTopBar::resizeRequested);
+    m_labelSheet = textButton(QStringLiteral("page-resize"), tr("Etikettenbogen …"), tr("Anderen Bogen wählen"), QStringLiteral("simpleLabelSheet"));
+    connect(m_labelSheet, &QToolButton::clicked, this, &SimpleTopBar::labelSheetRequested);
+    // «Platzhalter | Daten» und «Feld einfügen» in einer eigenen Gruppe: nur mit Liste da, sonst ohne jede Breite
+    auto* group = new QWidget(row);
+    group->setObjectName(QStringLiteral("simpleLabelGroup"));
+    auto* gl = new QHBoxLayout(group);
+    gl->setContentsMargins(0, 0, 0, 0);
+    gl->setSpacing(4);
+    auto* line = new QFrame(group);
+    line->setObjectName(QStringLiteral("barSeparator"));
+    line->setFixedSize(1, 24);
+    gl->addSpacing(4);
+    gl->addWidget(line);
+    gl->addSpacing(4);
+    auto groupButton = [group, gl](const QString& iconName, const QString& text, const QString& tip, const QString& name) {
+        auto* b = new QToolButton(group);
+        b->setObjectName(name);
+        if (!iconName.isEmpty())
+            b->setIcon(icon(iconName));
+        b->setIconSize(QSize(20, 20));
+        b->setText(text);
+        b->setToolTip(tip);
+        b->setAccessibleName(text);
+        b->setToolButtonStyle(iconName.isEmpty() ? Qt::ToolButtonTextOnly : Qt::ToolButtonTextBesideIcon);
+        b->setAutoRaise(true);
+        b->setFocusPolicy(Qt::NoFocus);
+        gl->addWidget(b);
+        return b;
+    };
+    m_viewPlaceholders = groupButton(QString(), tr("Platzhalter"), tr("Das Etikett mit den Feldern der Liste, z. B. {Vorname}"), QStringLiteral("simpleLabelViewPlaceholders"));
+    m_viewData = groupButton(QString(), tr("Daten"), tr("Das Etikett mit den Werten der gewählten Zeile der Liste"), QStringLiteral("simpleLabelViewData"));
+    for (QToolButton* b : {m_viewPlaceholders, m_viewData}) {
+        b->setCheckable(true);
+        b->setAutoExclusive(true);
+    }
+    m_viewPlaceholders->setChecked(true);
+    connect(m_viewData, &QToolButton::toggled, this, [this](bool on) { emit labelViewChanged(on); });
+    m_fieldsButton = groupButton(QStringLiteral("edit"), tr("Feld einfügen"), tr("Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}"), QStringLiteral("simpleLabelFieldBar"));
+    m_fieldsButton->setPopupMode(QToolButton::InstantPopup);
+    m_fieldsMenu = new QMenu(m_fieldsButton);
+    m_fieldsMenu->setObjectName(QStringLiteral("simpleLabelFieldBarMenu"));
+    m_fieldsButton->setMenu(m_fieldsMenu);
+    layout->addWidget(group);
+    group->hide();
+    m_labelWidgets << group;
     layout->addStretch(1);
     // Befehlssuche (Teil C): alle Befehle beider Perspektiven und die Hilfe; «/» und Strg+F öffnen sie auch
     m_search = textButton(QStringLiteral("edit-find"), tr("Suchen"),
                           tr("Befehle und Hilfe suchen (/ oder %1)").arg(QKeySequence(Qt::CTRL | Qt::Key_F).toString(QKeySequence::NativeText)),
                           QStringLiteral("simpleSearch"));
     connect(m_search, &QToolButton::clicked, this, &SimpleTopBar::searchRequested);
+    // Optionen (ROKA 20.12.2026): nur das Zahnrad, ganz rechts; dasselbe wie Fenster › Optionen …
+    m_options = textButton(QStringLiteral("options"), QString(), tr("Optionen: Einstellungen für Programm und Dokument"),
+                           QStringLiteral("simpleOptions"));
+    connect(m_options, &QToolButton::clicked, this, &SimpleTopBar::optionsRequested);
     row->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     addWidget(row);
 
@@ -121,9 +174,36 @@ void SimpleTopBar::refresh()
     m_name->setText(name);
     m_name->setVisible(!name.isEmpty());
     const QSizeF size = m_editor.currentPage().size();
-    m_format->setText(pageformat::describe(size));
+    const bool labels = Options::instance().integer(QStringLiteral("doc/label/labels")) == 1;
+    if (labels) {
+        // «Etikett 70 × 37 mm (Avery Zweckform 3474)»
+        const LabelStock stock = labelStockFromOptions(Options::instance());
+        QString text = tr("Etikett %1 × %2 mm").arg(labelNumber(size.width(), 1), labelNumber(size.height(), 1));
+        if (!stock.name.isEmpty())
+            text += QStringLiteral(" (%1)").arg(stock.fullName().section(QLatin1String(" ("), 0, 0));
+        m_format->setText(text);
+    } else {
+        m_format->setText(pageformat::describe(size));
+    }
+    m_labelSheet->setVisible(labels);
+    if (!labels)
+        for (QWidget* w : std::as_const(m_labelWidgets))
+            w->setVisible(false);
     m_name->setToolTip(name);
     m_format->setToolTip(tr("Format der aktuellen Seite: %1").arg(m_format->text()));
+}
+
+void SimpleTopBar::setLabelColumns(const QStringList& columns, bool dataView)
+{
+    const bool list = !columns.isEmpty();
+    for (QWidget* w : std::as_const(m_labelWidgets))
+        w->setVisible(list);
+    m_fieldsMenu->clear();
+    for (const QString& name : columns)
+        m_fieldsMenu->addAction(QStringLiteral("{%1}").arg(name), this, [this, name] { emit labelFieldRequested(name); });
+    const QSignalBlocker block(m_viewData);
+    m_viewData->setChecked(dataView);
+    m_viewPlaceholders->setChecked(!dataView);
 }
 
 void SimpleTopBar::setStartPageShown(bool shown)

@@ -298,6 +298,44 @@ public:
         QHash<QString, QString> values;
     };
     static void setDefaultMergeRecord(const MergeRecord& record);
+    // Etiketten (ROKA 20.12.2026): ohne Datensatz die {Felder} im Satz dezent hinterlegt, damit man sie als Felder erkennt;
+    // nur für die Zeichenfläche (beim Ausgeben gilt immer ein Datensatz)
+    static void setHighlightFields(bool on);
+    static bool highlightFields();
+    // Die Zeichenfläche malt auf den Bildschirm: nur dann gilt die Hinterlegung (Ausgabe und Export nie)
+    class ScreenScope {
+    public:
+        ScreenScope();
+        ~ScreenScope();
+        ScreenScope(const ScreenScope&) = delete;
+        ScreenScope& operator=(const ScreenScope&) = delete;
+
+    private:
+        bool m_saved;
+    };
+    // Zu lange Texte verkleinern (Etiketten aus Tabelle, ROKA 20.12.2026): mit on passt ein Text, der mit dem Datensatz nicht in
+    // seinen Rahmen (Mengentext) bzw. die Seite (Grafiktext) passt, die Schrift proportional an, höchstens bis 50 %
+    struct ShrinkState {
+        bool on = false;
+        QSizeF page; // Seite = Etikett (mm)
+    };
+    static void setDefaultShrink(const ShrinkState& state);
+    class ShrinkScope {
+    public:
+        explicit ShrinkScope(const ShrinkState& state);
+        ~ShrinkScope();
+        ShrinkScope(const ShrinkScope&) = delete;
+        ShrinkScope& operator=(const ShrinkScope&) = delete;
+
+    private:
+        const ShrinkState* m_saved;
+        ShrinkState m_state;
+    };
+    static constexpr double kMinShrink = 0.5;
+    // Passt der Text mit dem aktuellen Datensatz bei dieser Schriftgrösse (Faktor) in seinen Rahmen bzw. die Seite?
+    bool fitsAt(const QSizeF& page, double scale) const;
+    // Faktor, mit dem der Satz die Schrift gerade verkleinert (1 = nicht)
+    double shrinkScale() const;
     static const MergeRecord& mergeRecord();
     class MergeScope {
     public:

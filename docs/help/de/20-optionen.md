@@ -3,6 +3,8 @@
 Dieses Kapitel beschreibt jede Seite des Dialogs Optionen: alle Felder, was sie bewirken und welche Werte vorgegeben sind. Einen kurzen Überblick über den Dialog gibt [Der Dialog Optionen](13-anpassen.md#dlg-options).
 
 - Öffnen Sie **Extras > Optionen …** (`Strg+J`). Einige Stellen öffnen die Optionen gleich auf der passenden Seite, zum Beispiel **Ansicht > Ausrichten an > Einstellungen …**.
+- In «Einfach» öffnen Sie die Optionen mit dem Zahnrad ganz rechts in der oberen Leiste oder mit **Fenster > Optionen …** (siehe [Die obere Leiste](21-einfach.md#simple-topbar)).
+- Oben links steht das Feld **Optionen suchen** (`Strg+F` setzt den Cursor hinein). Tippen Sie ein oder mehrere Wörter, zum Beispiel «Raster» oder «Grösse ändern»: Der Baum zeigt nur noch die Seiten, auf denen alle Wörter vorkommen (in Titeln, Beschriftungen, Auswahllisten und Kurzinfos). Gross- und Kleinschreibung spielt keine Rolle, Umlaute auch nicht («groesse», «grosse» und «Grösse» finden dasselbe). Unter dem Feld steht die Zahl der Seiten oder «Keine Treffer». Die passenden Felder auf der Seite sind farbig hinterlegt. `Eingabe` springt zur nächsten Trefferseite, `Esc` leert zuerst das Feld und schliesst erst bei leerem Feld das Fenster.
 - Links steht der Baum mit den Bereichen **Arbeitsbereich**, **Dokument** und **Global**, rechts die gewählte Seite. Ein Eintrag ohne eigene Seite (zum Beispiel **Text** oder **Hilfsmittelpalette**) zeigt seine erste Unterseite.
 - `F1`, der «?»-Knopf oben rechts und **Hilfe** unten öffnen die Hilfe beim Abschnitt der Seite, die gerade zu sehen ist.
 - Änderungen gelten erst mit **OK**; **Abbrechen** verwirft sie. Ausnahmen sind Knöpfe, die selbst etwas ausführen, etwa **Seitenrahmen hinzufügen** oder die Knöpfe für eigene Symbolleisten.

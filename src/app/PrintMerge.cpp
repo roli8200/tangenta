@@ -5,6 +5,9 @@
 #include "Busy.h"
 #include "Canvas.h"
 #include "Editor.h"
+#include "Labels.h"
+#include "Options.h"
+#include "Output.h"
 
 #include <QApplication>
 #include <QDialogButtonBox>
@@ -179,6 +182,25 @@ bool paintAll(const Canvas& canvas, Device& device, QPainter& p, const Data& dat
     return true;
 }
 
+// Etikettenmodus: jeder Datensatz (mal Seiten des Dokuments) kommt auf das nächste Etikett; Startplatz und Ränder der Optionen
+// gelten, «füllt den Bogen» und «n-mal» nicht (ein Datensatz, ein Etikett)
+output::Imposition labelImposition(const Canvas& canvas, const QList<int>& rows)
+{
+    QList<std::pair<int, int>> items;
+    const int pageCount = canvas.editor().document().pageCount();
+    for (int row : rows)
+        for (int page = 0; page < pageCount; ++page)
+            items.append({page, row});
+    LabelPrintSettings settings = labelPrintSettingsFromOptions(Options::instance());
+    settings.fill = 0;
+    return output::imposeLabels(labelStockFromOptions(Options::instance()), settings, items);
+}
+
+std::function<std::shared_ptr<void>(int)> recordScope(const Data& data)
+{
+    return [&data](int row) -> std::shared_ptr<void> { return std::make_shared<TextObject::MergeScope>(data.record(row)); };
+}
+
 QList<int> allRows(const Data& data, const QList<int>& rows)
 {
     if (!rows.isEmpty())
@@ -199,6 +221,8 @@ bool writePdf(const Canvas& canvas, const Data& data, const QList<int>& rowsIn, 
             *error = QObject::tr("Keine Datensätze.");
         return false;
     }
+    if (output::labelModeActive())
+        return output::writeSheetsPdf(canvas, labelImposition(canvas, rows), path, error, recordScope(data));
     QPdfWriter writer(path);
     writer.setResolution(600);
     writer.setCreator(QStringLiteral("TANGENTA"));
@@ -227,6 +251,8 @@ bool print(const Canvas& canvas, QPrinter& printer, const Data& data, const QLis
             *error = QObject::tr("Keine Datensätze.");
         return false;
     }
+    if (output::labelModeActive())
+        return output::printSheets(canvas, printer, labelImposition(canvas, rows), error, recordScope(data));
     printer.setFullPage(true);
     printer.setPageLayout(layoutFor(canvas.editor().document().page(0).size()));
     QPainter p;
@@ -255,6 +281,13 @@ PrintMergeDialog::PrintMergeDialog(Editor& editor, Canvas& canvas, QWidget* pare
                              this);
     intro->setWordWrap(true);
     layout->addWidget(intro);
+    if (output::labelModeActive()) {
+        auto* labelNote = new QLabel(tr("Das Dokument ist ein Etikettenbogen: Jeder Datensatz kommt auf das nächste Etikett, ab dem Startplatz der "
+                                        "Etiketten-Optionen."),
+                                     this);
+        labelNote->setWordWrap(true);
+        layout->addWidget(labelNote);
+    }
     auto* fileRow = new QHBoxLayout;
     auto* open = new QPushButton(tr("Datentabelle öffnen …"), this);
     m_file = new QLabel(tr("Keine Datentabelle"), this);

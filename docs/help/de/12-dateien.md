@@ -23,6 +23,7 @@ Dieses Kapitel beschreibt, welche Dateiformate TANGENTA liest und schreibt, wie 
 ### Öffnen und Importieren {#import}
 
 - **Datei > Öffnen …** (`Strg+O`) öffnet eine Datei als eigenes Dokument. Vektordateien (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) erhalten ein neues Dokument in ihrer Seitengrösse; jede Seite der Datei wird eine Seite des Dokuments. Bilder öffnen sich in einem neuen A4-Dokument.
+- Läuft TANGENTA schon, öffnet ein Doppelklick auf eine Datei im Explorer sie im laufenden Programm und holt dessen Fenster nach vorne; es startet kein zweites. Ist gerade ein Dialog offen, wird die Datei geöffnet, sobald er geschlossen ist. Mit `tangenta --new-instance` starten Sie bewusst ein zweites Programm.
 - **Datei > Importieren …** (`Strg+I`) setzt eine oder mehrere Dateien in das aktuelle Dokument. Eine Vektordatei kommt dabei als Gruppe auf die aktuelle Seite. Hat sie mehrere Seiten (zum Beispiel ein PDF), fragt der Dialog **Seiten importieren**, welche: **Alle Seiten**, **Nur Seite:** oder **Seiten von:** … **bis** …. Eine einzelne Seite kommt auf die aktuelle Seite, mehrere als neue Seiten dahinter; Bestehendes bleibt unverändert (siehe [Seiten importieren](#dlg-import-pages)).
 
 Enthält eine TANGENTA-Datei dieselbe Objektnummer mehrmals (etwa aus einem Skript, das Dateien erzeugt), macht TANGENTA die Nummern beim Öffnen eindeutig. Verweise wie Text am Pfad, Klone und Verbinder zeigen danach auf das Objekt derselben Seite. Eine Meldung nennt, wie viele Nummern und Verweise angepasst wurden; prüfen Sie das Dokument und speichern Sie es. Text am Pfad folgt nur einem Pfad auf derselben Seite oder der Masterseite.
@@ -269,12 +270,44 @@ Einige Einstellungen brauchen Ghostscript: CMYK- und Graustufen-Ausgabe, PDF/X, 
 
 > **Ablauf:** Schritt für Schritt unter [Auf dem eigenen Drucker drucken](18-ablaeufe.md#workflow-print).
 
-- **Datei > Drucken …** (`Strg+P`) öffnet den Druckdialog des Systems. Sie drucken alle Seiten, die aktuelle Seite oder einen Seitenbereich.
-- **Datei > Druckvorschau …** zeigt die Seiten vor dem Druck, siehe unten.
+**Datei > Drucken …** (`Strg+P`) öffnet den Druckdialog. Links stellen Sie in vier Reitern ein, was und wie gedruckt wird, rechts zeigt eine **Vorschau** das Blatt: Papier im richtigen Seitenverhältnis und in der richtigen Ausrichtung, darauf die Seite, der nicht bedruckbare Rand des Druckers schraffiert. Die Zeile darunter nennt Papier, Ausrichtung, Massstab und Blatt, zum Beispiel «A4 quer · 100 % · Blatt 1 von 8». Mit ◀ und ▶ blättern Sie durch die Blätter. Wird die Seite verkleinert oder abgeschnitten, färben sich Rahmen und Zeile rot. Die Vorschau folgt jeder Änderung.
 
-Unter **Extras > Optionen > Global > Drucken** legen Sie fest, ob standardmässig nur die aktuelle Seite gedruckt wird. Unter **Treiberkompatibilität** bestimmt **Drucker kann Dokumentseitengrössen anpassen**, wie die Seite aufs Papier kommt: Ohne diese Option wird der Bogen mittig auf das Papier gesetzt und wenn nötig verkleinert. Text wird immer als Kurven gedruckt.
+**Das Papier richtet sich nach der Seite.** Mit **Seite: Ausrichtung anpassen** (Vorgabe) dreht sich das Papier je Blatt: Seiten im Querformat kommen auf Papier im Querformat, Seiten im Hochformat auf Papier im Hochformat, auch wenn sie im selben Auftrag wechseln. Nimmt ein Druckertreiber den Wechsel mitten im Auftrag nicht an, dreht TANGENTA den Inhalt um 90° statt ihn zu verkleinern. Dasselbe gilt für die Druckvorschau und den Seriendruck.
 
-Etiketten und Layouts wie «Buch» aus den Dokumentoptionen werden beim Drucken auf die Bogen verteilt.
+### Allgemein
+
+| Bereich | Einstellung |
+|---|---|
+| **Ziel** | **Drucker:** (der Standarddrucker ist vorgewählt, der zuletzt benutzte wird gemerkt) mit **Druckereinstellungen …** (öffnet den Systemdialog mit den Treibereinstellungen; was er zurückgibt, gilt). **Seite:** **Ausrichtung anpassen** (die wirksame Ausrichtung steht in Klammern), **Hochformat** oder **Querformat**. Dazu **Status**, **Position** und **Kommentar** des Druckers. **In Datei drucken (PDF)** fragt beim Drucken nach einem Dateinamen. |
+| **Druckbereich** | **Alle Seiten**, **Aktuelle Seite**, **Auswahl** (nur die gewählten Objekte) oder **Seiten:** mit Eingabe wie `1-3, 5`. Dazu **Gerade und ungerade**, **Nur ungerade** oder **Nur gerade** (für Alle Seiten und Seiten, zum Beispiel für den beidseitigen Druck von Hand). Eine ungültige Eingabe wird rot. |
+| **Kopien** | **Anzahl der Kopien:** und **Sortieren** (1-2-3, 1-2-3 statt 1-1, 2-2, 3-3); die Skizze zeigt die Stapel. |
+| **Als Bild drucken** | Schickt jede Seite mit der gewählten Auflösung (**dpi**) als Bild an den Drucker; das hilft bei Druckern, die Linien, Verläufe oder Schriften falsch ausgeben. |
+
+Unter den Reitern stellen Sie den **Druckstil** ein: gespeicherte Einstellungen für Papier, Ausrichtung, Grösse, Beidseitig und Farbe. **TANGENTA-Standard** ist die Vorgabe. Weichen Ihre Einstellungen von allen Stilen ab, steht **Angepasst (nicht gespeichert)** da; **Speichern unter …** legt einen eigenen Stil an, **Löschen** entfernt ihn. Die Stile gelten für alle Dokumente.
+
+### Farbe
+
+**Farbe**, **Graustufen** oder **Schwarzweiss**. Graustufen und Schwarzweiss rechnet TANGENTA selbst um (die Seite wird dafür als Bild gedruckt, die Vorschau zeigt es schon so; die Auflösung stellen Sie unter **Als Bild drucken** im Reiter Allgemein ein).
+
+### Layout
+
+| Bereich | Einstellung |
+|---|---|
+| **Papier und Grösse** | **Papier:** **Wie Dokument** oder eine der Grössen, die der Drucker kennt. Hat der Drucker das Papier der Seite nicht, steht im Reiter Probleme ein Hinweis und die Seite kommt auf das Standardpapier. **Grösse:** **Tatsächliche Grösse (100 %)** (Vorgabe), **An Papier anpassen** oder **Eigene Grösse** in Prozent. Die Seite sitzt zentriert auf dem Papier. |
+| **Beidseitig** | **Aus**, **Lange Kante** oder **Kurze Kante**, nur wenn der Drucker es kann. |
+| **Ausschiessen** | Zeigt, wie die Seiten auf den Bogen kommen: das Layout (**Ganze Seite**, **Buch**, **Heft** …) bzw. den Etikettenbogen, die Bogengrösse und die Zahl der Bogen. **Ausschiessen …** öffnet das [Ausschiessen](#dlg-imposition); dort stellen Sie auch Schnittmarken, Anschnitt und Falzmarken ein. |
+
+### Probleme
+
+Der Reiter heisst **Keine Probleme** oder **n Probleme** mit Warnzeichen. Er prüft den gewählten Druckbereich wie die [Prüfung vor dem Druck](21-einfach.md#simple-print-check) (Text am Rand, kleine Schrift, schwacher Kontrast, Bilder mit geringer Auflösung, liegen gebliebene Platzhalter, CI) und dazu die Einstellungen: Seite und Papier verschieden ausgerichtet bei fester Ausrichtung, Seite grösser als das Papier bei 100 % (wird abgeschnitten) und Verkleinerung. Ein Klick auf einen Befund zeigt die Stelle im Dokument.
+
+### Knöpfe
+
+**Druckvorschau** öffnet die grosse Vorschau mit denselben Einstellungen, der Knopf **»** daneben blendet die Vorschau rechts ein oder aus (das merkt sich TANGENTA), **Drucken** druckt, **Abbrechen** schliesst, **Übernehmen** merkt die Einstellungen, ohne zu drucken, **Hilfe** (`F1`) öffnet diesen Abschnitt. Bereich, Kopien, Ausrichtung und Grösse merkt sich TANGENTA im Dokument (**Dokument** bei **Extras > Optionen**), den zuletzt benutzten Drucker für alle Dokumente.
+
+Unter **Extras > Optionen > Global > Drucken** legen Sie fest, ob standardmässig nur die aktuelle Seite gedruckt wird, welcher Druckstil gilt und wie sich das Papier standardmässig ausrichtet (**Papierausrichtung beim Drucken**, wirkt für Seriendruck und Drucken ohne Dialog). Unter **Treiberkompatibilität** bestimmt **Drucker kann Dokumentseitengrössen anpassen**, ob das Papier die Grösse des Bogens bekommt; ohne diese Option bleibt das Papier des Druckers, der Bogen wird mittig daraufgesetzt und wenn nötig verkleinert. Text wird immer als Kurven gedruckt.
+
+Etiketten und Layouts wie «Buch» aus den Dokumentoptionen werden beim Drucken auf die Bogen verteilt (bei Etiketten mit Startplatz, Füllen und Rändern, siehe [Etiketten](#label-printing)).
 
 ### Druckvorschau {#dlg-print-preview}
 
@@ -282,29 +315,59 @@ Etiketten und Layouts wie «Buch» aus den Dokumentoptionen werden beim Drucken 
 
 3D-Objekte werden für Druck und Export in der Auflösung der Ausgabe gerechnet und mit ihrem Umriss als Vektorpfad scharf beschnitten; siehe [3D in Druck und Export](07-effekte.md#print-3d).
 
+## Etikettenbogen einrichten {#dlg-label-stock}
+
+Der Dialog für eigene Etiketten und Bogenmasse: siehe [Etiketten](#labels).
+
 ## Etiketten {#labels}
 
 > **Ablauf:** Schritt für Schritt unter [Visitenkarten und Etiketten auf einem Bogen](18-ablaeufe.md#workflow-step-repeat).
 
-Für Etikettenbogen (Adressetiketten, Namensschilder, Aufkleber) stellen Sie unter **Extras > Optionen … > Dokument > Etikett** auf **Etiketten** um und wählen in der Liste **Etikettenarten** den Bogen nach Hersteller und Bezeichnung. Rechts zeigt eine Vorschau den Bogen mit allen Etiketten.
+Für Etikettenbogen (Adressetiketten, Namensschilder, Aufkleber, CD-Etiketten) stellen Sie unter **Extras > Optionen … > Dokument > Etikett** auf **Etiketten** um und wählen im Baum **Etikettenarten** den Bogen. Der Katalog umfasst rund 1500 Bogen von über 30 Herstellern (Avery, Avery Zweckform, Herma, Endisch, Rayfilm, Online Labels, Dymo, Brother und andere) mit rechteckigen, runden und ovalen Etiketten und CD/DVD-Scheiben in A4, Letter und weiteren Bogengrössen. Die Vorlagendaten stammen aus der gLabels-Vorlagendatenbank (MIT-Lizenz).
 
-- Mit **OK** wird jede Seite des Dokuments so gross wie ein Etikett. Gestalten Sie je Etikett eine Seite. Der [Seriendruck](#dlg-print-merge) verteilt seine Datensätze nicht auf Etiketten; er gibt jede Seite auf einem eigenen Blatt aus.
-- Beim Drucken kommt jede Seite auf das nächste Etikett des Bogens; ist der Bogen voll, beginnt ein neuer.
-- **Etikett anpassen …** gibt die Masse selbst ein, siehe unten. Der Bogen heisst dann «Benutzerdefiniert».
-- **Normales Papier** schaltet zurück: Jede Seite wird wieder als ganzes Blatt gedruckt.
+- **Suchfeld** über dem Baum: Tippen Sie Hersteller, Artikelnummer oder Grösse, zum Beispiel «L7160», «Zweckform», «70 x 37», «rund» oder «CD». Mehrere Wörter müssen alle passen. Der Baum zeigt nur die Treffer; unter **Eigene Etiketten** stehen Ihre gespeicherten Bogen.
+- Jeder Eintrag heisst «Nummer – Breite × Höhe mm, n je Bogen». Rechts zeigt die Vorschau den Bogen mit allen Etiketten in ihrer Form (abgerundete Ecken, Kreise, CD-Loch); darunter steht eine Zeile wie «63,5 × 38,1 mm · 3 × 7 = 21 je Bogen · A4».
+- Mit **OK** wird jede Seite des Dokuments so gross wie ein Etikett. Gestalten Sie je Etikett eine Seite.
+- **Etikett anpassen …** gibt die Masse selbst ein, siehe unten.
+- **Normales Papier** schaltet zurück: Jede Seite wird wieder als ganzes Blatt gedruckt; Baum und Knöpfe sind dann ausgegraut.
+- Bei runden, ovalen und abgerundeten Etiketten zeigt die Zeichenfläche die Form als gestrichelte Hilfslinie (nur mit **Seitenrand anzeigen**). Was ausserhalb liegt, ist abgedunkelt und wird beim Drucken weggelassen.
+
+### Beim Drucken {#label-printing}
+
+Unter **Beim Drucken** auf der Seite **Etikett** stellen Sie ein, wie die Seiten auf den Bogen kommen:
+
+| Einstellung | Wirkung |
+|---|---|
+| **Beginnen bei Etikett Nr.:** | für angebrochene Bogen: das erste Etikett, das bedruckt wird; frühere Plätze bleiben leer. Die Vorschau zeigt sie grau. |
+| **Jede Seite:** **belegt ein Etikett** | jede Seite kommt auf das nächste freie Etikett; ist der Bogen voll, beginnt ein neuer |
+| **Jede Seite:** **füllt den ganzen Bogen** | dasselbe Etikett auf allen Plätzen; jede Seite gibt einen eigenen Bogen (der erste ab dem Startplatz) |
+| **Jede Seite:** **wird mehrfach gedruckt** | jede Seite kommt n-mal hintereinander auf den Bogen |
+| **Etikettenränder mitdrucken** | zeichnet die Ränder aller Etiketten; für einen Probedruck auf gewöhnliches Papier |
+
+**Datei > Drucken …** und die Druckvorschau verteilen die Seiten so auf die Bogen. Auch beim **Exportieren** als PDF (**Datei > Exportieren …**, Format PDF) gilt dies: Unter **Etiketten** wählen Sie **Etikettenbögen (zum Drucken)** (Vorgabe, eine PDF-Seite je Bogen) oder **Einzelne Etiketten** (eine PDF-Seite je Etikett).
+
+In «Einfach» geht es mit der Liste **Was steht drauf?** neben dem Etikett: **Importieren …**, die Spalten stehen als {Platzhalter} im Etikett (siehe [Etiketten](21-einfach.md#simple-labels)); die Zuordnung ist danach ein gewöhnlicher Seriendruck mit den Spaltennamen als {Platzhalter}.
+
+Der [Seriendruck](#dlg-print-merge) setzt jeden Datensatz auf das nächste Etikett: Datensätze mal Seiten des Dokuments ergeben die Etiketten, mit Startplatz und Rändern wie oben. **Füllt den ganzen Bogen** und **mehrfach** gelten dabei nicht.
 
 ### Etikett anpassen {#dlg-label-custom}
 
-Fehlt Ihr Bogen in der Liste oder druckt der Drucker versetzt, geben Sie unter **Extras > Optionen … > Dokument > Etikett** mit **Etikett anpassen …** die Masse selbst ein (vorbelegt mit dem gewählten Bogen):
+Fehlt Ihr Bogen im Katalog oder druckt der Drucker versetzt, geben Sie unter **Extras > Optionen … > Dokument > Etikett** mit **Etikett anpassen …** die Masse selbst ein (vorbelegt mit dem gewählten Bogen). Die Vorschau im Dialog folgt jeder Eingabe.
 
 | Feld | Wirkung |
 |---|---|
-| **Etikettbreite (mm):**, **Etiketthöhe (mm):** | Grösse eines Etiketts; so gross wird jede Seite |
-| **Spalten:**, **Zeilen:** | wie viele Etiketten nebeneinander und untereinander auf einem Bogen |
-| **Rand links (mm):**, **Rand oben (mm):** | Abstand des ersten Etiketts von der linken bzw. oberen Blattkante; damit gleichen Sie einen versetzt druckenden Drucker aus |
-| **Spaltenabstand (mm):**, **Zeilenabstand (mm):** | Lücke zwischen den Etiketten |
+| **Bogen:** | A4, Letter, Legal, A5, A6, A3 oder **Eigene Grösse …** mit **Bogenbreite** und **Bogenhöhe** |
+| **Form:** | **Rechteck** (mit **Eckenradius**), **Rund** (ein **Durchmesser**), **Oval** oder **CD/DVD** (Durchmesser und **Lochdurchmesser**) |
+| **Etikettbreite**, **Etiketthöhe** | Grösse eines Etiketts; so gross wird jede Seite |
+| **Spalten**, **Zeilen** | wie viele Etiketten nebeneinander und untereinander auf einem Bogen |
+| **Rand links**, **Rand rechts**, **Rand oben**, **Rand unten** | Abstand des Rasters von den Blattkanten; damit gleichen Sie einen versetzt druckenden Drucker aus |
+| **Abstand waagrecht**, **Abstand senkrecht** | Lücke zwischen den Etiketten |
 
-Die Vorschau auf der Optionen-Seite zeigt den Bogen mit allen Etiketten.
+Drei Betriebsarten gehören zusammen: Ohne Haken geben Sie **Rand links**, **Rand oben** und die Abstände ein; die rechten und unteren Ränder rechnet TANGENTA aus. **Automatische Ränder (Raster zentriert)** rechnet alle Ränder aus den Abständen. **Automatischer Abstand** rechnet die Abstände aus den Rändern; mit **Gleiche Ränder** gilt rechts der gleiche Rand wie links und unten wie oben.
+
+Passen die Etiketten nicht auf den Bogen, steht ein roter Hinweis im Dialog und **OK** ist gesperrt.
+
+**Als eigenes Etikett speichern …** legt den Bogen unter einem Namen ab; er steht danach für alle Dokumente unter **Eigene Etiketten**. **Löschen** entfernt einen gespeicherten Bogen wieder.
 
 Soll dasselbe Motiv mehrfach auf normales Papier oder Karton, ohne für jedes Stück eine Seite anzulegen, nehmen Sie beim [Ausschiessen](#dlg-imposition) die Anordnung **Nutzen wiederholen (z.B. Visitenkarten)**.
 
@@ -320,6 +383,8 @@ Mit dem Seriendruck drucken Sie ein Dokument mehrmals mit wechselnden Angaben, e
 4. Mit **Vorschau Datensatz:** oder einem Klick in die Tabelle sehen Sie auf der Zeichenfläche, wie ein Datensatz aussieht. **Platzhalter zeigen** zeigt wieder die Felder.
 5. Unter **Datensätze:** schränken Sie bei Bedarf ein, z. B. «1-3, 7». Leer bedeutet alle.
 6. **Als PDF speichern …** schreibt alle Datensätze in ein PDF (jeder Datensatz mit allen Seiten), **Drucken …** schickt sie an den Drucker.
+
+Ist unter **Dokument > Etikett** ein [Etikettenbogen](#labels) gewählt, kommt jeder Datensatz auf das nächste Etikett; die Bogen werden gefüllt, mit dem Startplatz **Beginnen bei Etikett Nr.** für angebrochene Bogen.
 
 Der Dialog zeigt, welche Platzhalter im Dokument stehen und für welche es keine Spalte in der Tabelle gibt. Platzhalter ohne Spalte bleiben unverändert stehen.
 

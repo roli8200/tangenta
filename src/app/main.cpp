@@ -7,6 +7,7 @@
 #include "MainWindow.h"
 #include "Options.h"
 #include "Perspective.h"
+#include "SingleInstance.h"
 #include "SimpleHints.h"
 #include "Splash.h"
 #include "StartupTrace.h"
@@ -25,6 +26,7 @@
 #include <optional>
 #include <cstdio>
 #include <cstdlib>
+#include <QDir>
 #include <QFileInfo>
 #include <QFileOpenEvent>
 #include <QFontDatabase>
@@ -40,7 +42,7 @@ int main(int argc, char* argv[])
         // Hauptfenster ging auf)
         static const QList<QByteArray> known = {"--install-fonts", "--remove-fonts", "--apply-fonts", "--template-refresh",
                                                 "--template-shrink-images",
-                                                "--fonts-dialog", "--mcp", "--startup-trace", "--screen"};
+                                                "--fonts-dialog", "--mcp", "--startup-trace", "--screen", "--new-instance"};
         if (a == "--help" || a == "-h" || a == "/?" || a == "--version") {
             std::fputs("TANGENTA " VEK_VERSION " Build " VEK_BUILD_TEXT VEK_RELEASE_SUFFIX "\n"
                        "  tangenta [Datei …]                 Dateien oder tangenta:-Links öffnen\n"
@@ -104,6 +106,23 @@ int main(int argc, char* argv[])
     // Farbschema (Optionen > Arbeitsbereich > Allgemein) vor dem ersten Fenster; Hell lässt Stil und Palette unberührt
     vek::theme::applySetting();
     appPhase.reset();
+    // Nur ein laufendes TANGENTA (ROKA 20.12.2026): läuft schon eines, bekommt es die Dateien und dieser Start endet; sonst
+    // hören wir, bis das Hauptfenster bereit ist (macOS: Finder startet das Programm ohnehin nur einmal)
+    std::unique_ptr<vek::SingleInstance> single;
+#ifndef Q_OS_MACOS
+    if (traceFile.isEmpty()) {
+        QStringList files;
+        if (vek::SingleInstance::parseArguments(QApplication::arguments().mid(1), QDir::currentPath(), &files)) {
+            vek::startuptrace::Scope phase("Einzelinstanz");
+            single = std::make_unique<vek::SingleInstance>(vek::SingleInstance::defaultServerName());
+            const auto role = single->start(files);
+            if (role == vek::SingleInstance::Role::Forwarded)
+                return 0;
+            if (role != vek::SingleInstance::Role::Primary)
+                single.reset();
+        }
+    }
+#endif
     QApplication::setApplicationDisplayName(QStringLiteral("TANGENTA"));
     QApplication::setDesktopFileName(QStringLiteral("tangenta"));
     QApplication::setApplicationVersion(QStringLiteral(VEK_VERSION));
@@ -166,8 +185,8 @@ int main(int argc, char* argv[])
             skipNext = false;
         else if (a == QLatin1String("--startup-trace"))
             skipNext = true; // Datei der Messung, kein Dokument
-        else if (a == QLatin1String("--screen"))
-            continue; // gehört zu --startup-trace
+        else if (a == QLatin1String("--screen") || a == QLatin1String("--new-instance"))
+            continue; // gehört zu --startup-trace bzw. keine Datei
         else if (a == QLatin1String("--mcp"))
             mcpPort = 0;
         else if (a.startsWith(QLatin1String("--mcp=")))
@@ -235,6 +254,31 @@ int main(int argc, char* argv[])
             vek::startuptrace::Scope phase("Startverhalten (applyStartup)");
             window.applyStartup();
         });
+    // Dateien, die ein zweiter Start schickt: wie Datei > Öffnen, danach das Fenster nach vorne. Erst jetzt ausliefern, wenn
+    // das Hauptfenster und die eigene Startdatei fertig sind; bei offenem Modaldialog wartet die Anfrage bis zu dessen Ende.
+    if (single) {
+        single->setBusyCheck([] { return QApplication::activeModalWidget() != nullptr; });
+        const auto toFront = [&window] {
+            QWidget* target = QApplication::activeModalWidget() ? QApplication::activeModalWidget() : &window;
+            if (target->isMinimized())
+                target->setWindowState(target->windowState() & ~Qt::WindowMinimized); // maximiert bleibt maximiert
+            target->show();
+            target->raise();
+            target->activateWindow();
+            // Verweigert Windows den Fokus, blinkt wenigstens die Taskleiste
+            QTimer::singleShot(150, target, [target] {
+                if (QApplication::activeWindow() != target && QApplication::activeWindow() != target->window())
+                    QApplication::alert(target, 0);
+            });
+        };
+        QObject::connect(single.get(), &vek::SingleInstance::waiting, &window, toFront);
+        QObject::connect(single.get(), &vek::SingleInstance::requested, &window, [&window, toFront](const QStringList& files) {
+            for (const QString& file : files)
+                window.withPerspectiveQuestion([&window, file] { window.openFile(file); });
+            toFront();
+        });
+        QTimer::singleShot(0, &window, [&single] { single->setReady(); });
+    }
     if (vek::startuptrace::active()) {
         // Ruhe: ein Null-Zeitgeber läuft erst, wenn alle anstehenden Ereignisse (Zeichnen, verzögerte Aufgaben) erledigt
         // sind; danach 3 s beobachten, wie lange die Oberfläche höchstens blockiert (verschobene Arbeit zählt mit)

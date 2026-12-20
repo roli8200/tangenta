@@ -1570,17 +1570,6 @@ void ImageSearchRegister::insertHit(int row, std::optional<QPointF> at, NodeId f
 
 namespace {
 
-// Farben des Dokuments: die eigene Dokumentpalette, dann die verwendeten (ohne doppelte)
-QList<Color> paletteOf(const Document& doc)
-{
-    QList<Color> out;
-    for (const QList<Color>& list : {doc.paletteColors(), DocumentPalette::documentColors(doc)})
-        for (const Color& c : list)
-            if (!out.contains(c))
-                out << c;
-    return out;
-}
-
 class BrandRegister : public QWidget {
 public:
     explicit BrandRegister(SimpleSidebar& bar)
@@ -1634,50 +1623,15 @@ private:
         const Editor& ed = m_bar.editor();
         const ci::Link link = ed.ciLink();
         const StyleSheet sheet = ed.styles();
-        // Nur neu aufbauen, wenn sich CI, Stile oder (ohne CI) die Farben des Dokuments geändert haben
+        // Nur neu aufbauen, wenn sich CI oder Stile geändert haben
         QByteArray key = QJsonDocument(link.toJson()).toJson(QJsonDocument::Compact) + QJsonDocument(sheet.toJson()).toJson(QJsonDocument::Compact);
-        const QList<Color> documentColors = paletteOf(ed.document());
-        if (link.isEmpty())
-            for (const Color& c : documentColors)
-                key += c.toHex().toLatin1();
-        if (key == m_key && m_box->count() > 0)
+        if (key == m_key)
             return;
         m_key = key;
         clearLayout(m_box);
-        if (link.isEmpty()) {
-            auto* hint = new QLabel(SimpleSidebar::tr("Dieses Dokument ist mit keinem CI-Paket verknüpft. Ein CI-Paket bringt Hausfarben, Schriften, "
-                                       "Logos und Absatzstile mit."),
-                                    this);
-            hint->setWordWrap(true);
-            hintStyled(hint);
-            m_box->addWidget(hint);
-            QPushButton* linkButton = bigButton(SimpleSidebar::tr("CI-Paket verknüpfen …"), SimpleSidebar::tr("Farben, Schriften und Logos der Firma oder des Vereins"),
-                                                icon(QStringLiteral("color-palettes")), this);
-            linkButton->setObjectName(QStringLiteral("simpleLinkCi"));
-            connect(linkButton, &QPushButton::clicked, &m_bar, [this] {
-                if (m_bar.hooks().linkCi)
-                    m_bar.hooks().linkCi();
-            });
-            m_box->addWidget(linkButton);
-            m_box->addWidget(sectionLabel(SimpleSidebar::tr("Farben des Dokuments"), this));
-            auto* colors = new QWidget(this);
-            auto* flow = new FlowLayout(colors, 6);
-            for (const Color& c : documentColors) {
-                QToolButton* b = swatch(c, QString());
-                b->setObjectName(QStringLiteral("simpleDocumentColor"));
-                b->setProperty("color", c.toHex());
-                b->setToolTip(SimpleSidebar::tr("%1: klicken wählt eine neue Farbe, die diese im ganzen Dokument ersetzt").arg(c.toHex().toUpper()));
-                connect(b, &QToolButton::clicked, &m_bar, [this, c, b] { replaceDocumentColor(c, b); });
-                flow->addWidget(b);
-            }
-            if (flow->count() == 0) {
-                auto* none = new QLabel(SimpleSidebar::tr("Noch keine Farben im Dokument."), colors);
-                hintStyled(none);
-                flow->addWidget(none);
-            }
-            m_box->addWidget(colors);
+        // Ohne CI steht alles im Stil darunter (Karte «Aktueller Stil», «Im Dokument verwendet», «CI-Paket verknüpfen …»)
+        if (link.isEmpty())
             return;
-        }
         auto* title = new QLabel(SimpleSidebar::tr("CI-Paket «%1»").arg(link.name), this);
         QFont f = title->font();
         f.setBold(true);
@@ -1764,27 +1718,6 @@ private:
                 m_box->addWidget(b);
             }
         }
-    }
-
-    // «Farben des Dokuments»: Klick öffnet die Farbwahl, die gewählte Farbe ersetzt diese überall (wie «Farbe überall ändern»,
-    // ein Rückgängig-Schritt); eine Farbe, die nur in der Dokumentpalette steht, ändert nur dort
-    void replaceDocumentColor(const Color& from, QWidget* anchor)
-    {
-        auto* popup = new SimpleColorPopup(m_bar.editor(), SimpleSidebar::tr("Neue Farbe für %1").arg(from.toHex().toUpper()), false, anchor);
-        connect(popup, &SimpleColorPopup::colorChosen, this, [this, from](std::optional<Color> c, const QString&) {
-            if (!c)
-                return;
-            Editor& ed = m_bar.editor();
-            const Color source(from.r, from.g, from.b);
-            int n = 0;
-            if (docstyle::colorUsage(ed, source).objects == 0)
-                docstyle::replaceColor(ed, source, *c);
-            else if (!docstyle::replaceColorAsking(ed, source, *c, window(), &n))
-                return;
-            if (m_bar.hooks().message)
-                m_bar.hooks().message(SimpleSidebar::tr("Farbe %1 überall ersetzt: %n Objekt(e).", nullptr, n).arg(from.toHex().toUpper()));
-        });
-        popup->popup(anchor);
     }
 
     // Füllung der Auswahl: CI-Farbe als Verweis auf den Farbstil (wenn es ihn gibt), sonst als Wert
