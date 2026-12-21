@@ -1179,30 +1179,34 @@ void MainWindow::applyLabelDockMode(bool simple)
         m_labelDock->setFeatures(QDockWidget::NoDockWidgetFeatures);
         m_labelDock->setAllowedAreas(Qt::RightDockWidgetArea);
         m_labelDock->setTitleBarWidget(new QWidget(m_labelDock));
-        if (m_labelHeader)
-            m_labelHeader->hide();
+        if (m_labelPanel)
+            m_labelPanel->setDockMode(false);
+        if (m_labelSheets)
+            m_labelSheets->setDockMode(false);
         if (m_labelSplit)
             m_labelSplit->setOrientation(Qt::Horizontal);
         m_labelDock->toggleViewAction()->setVisible(false);
-        if (auto* scroll = qobject_cast<QScrollArea*>(m_labelDock->widget()))
+        if (auto* scroll = m_labelScroll)
             scroll->setMinimumWidth(0);
     } else {
-        // «Fortgeschritten»: ein normales Andockfenster mit Kopf (Ablauf 1–4); Liste über den Bögen, damit es schmal bleibt
+        // «Fortgeschritten»: ein normales Andockfenster mit Etikettenkarte oben; Liste über den Bögen, damit es schmal bleibt
         m_labelDock->setFeatures(QDockWidget::DockWidgetClosable | QDockWidget::DockWidgetMovable | QDockWidget::DockWidgetFloatable);
         m_labelDock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
         m_labelDock->setTitleBarWidget(nullptr);
-        if (m_labelHeader)
-            m_labelHeader->show();
+        if (m_labelPanel)
+            m_labelPanel->setDockMode(true);
+        if (m_labelSheets)
+            m_labelSheets->setDockMode(true);
         if (m_labelSplit) {
             m_labelSplit->setOrientation(Qt::Vertical);
             m_labelSplit->setSizes({320, 220});
         }
         m_labelDock->toggleViewAction()->setVisible(true);
         m_labelDock->toggleViewAction()->setIcon(icon(QStringLiteral("docker")));
-        if (m_labelHeader && m_dockerMenu && !m_dockerMenu->actions().contains(m_labelDock->toggleViewAction()))
+        if (m_dockerMenu && !m_dockerMenu->actions().contains(m_labelDock->toggleViewAction()))
             m_dockerMenu->addAction(m_labelDock->toggleViewAction());
         // Mindestbreite nach dem Inhalt: Knöpfe und Texte werden nie abgeschnitten
-        if (auto* scroll = qobject_cast<QScrollArea*>(m_labelDock->widget()); scroll && scroll->widget())
+        if (auto* scroll = m_labelScroll; scroll && scroll->widget())
             scroll->setMinimumWidth(scroll->widget()->minimumSizeHint().width() + scroll->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, scroll) + 2);
     }
 }
@@ -1263,7 +1267,7 @@ void MainWindow::updateLabelMode()
     // Mindestbreite des Andockfensters nach dem Inhalt, auch mit der Etikettenleiste: nichts wird abgeschnitten, auch nicht die Bogenspalte
     // in «Einfach» (dort hielt sie zuvor 0, und die Bögen ragten bei offener Seitenleiste über den Fensterrand)
     if (m_labelDock)
-        if (auto* scroll = qobject_cast<QScrollArea*>(m_labelDock->widget()); scroll && scroll->widget())
+        if (auto* scroll = m_labelScroll; scroll && scroll->widget())
             scroll->setMinimumWidth(scroll->widget()->minimumSizeHint().width() + scroll->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, scroll) + 2);
     updateLabelActions();
 }
@@ -1461,6 +1465,7 @@ void MainWindow::updateLabelTable()
                 m_labelHintTimer->start();
         }
         ss.hint = hint;
+        ss.columns = list ? table.columns() : QStringList();
         ss.alsoThere = canAlso && m_labelNote.isEmpty();
         ss.hintUndo = m_labelNoteUndo && !m_labelNote.isEmpty() && m_labelNoteMark == m_editor.document().undoMark();
         for (LabelStrip* bar : {m_labelStrip, m_labelDockStrip})
@@ -1471,8 +1476,8 @@ void MainWindow::updateLabelTable()
         m_simpleTopBar->refresh();
         m_simpleTopBar->setLabelColumns(list ? table.columns() : QStringList(), m_labelDataView);
     }
-    if (m_labelHeader && labels) {
-        // «Avery Zweckform 3474 · 70 × 37 mm · 24 je Bogen»
+    if (m_labelSheets && labels) {
+        // «Avery Zweckform 3474 · 70 × 37 mm · 24 je Bogen» (Kopfzeile des Abschnitts «Bogen»)
         const LabelStock stock = labelStockFromOptions(Options::instance());
         const QSizeF size = m_editor.currentPage().size();
         QStringList parts;
@@ -1480,12 +1485,7 @@ void MainWindow::updateLabelTable()
         parts << tr("%1 × %2 mm").arg(labelNumber(size.width(), 1), labelNumber(size.height(), 1));
         if (stock.perSheet() > 0 && !stock.name.isEmpty())
             parts << tr("%1 je Bogen").arg(stock.perSheet());
-        m_labelHeader->setSheetText(parts.join(QStringLiteral(" · ")));
-        m_labelHeader->setColumns(list ? table.columns() : QStringList(), m_labelDataView);
-        int filled = 0;
-        for (int r = 0; list && r < table.rowCount(); ++r)
-            filled += !table.rowIsEmpty(r);
-        m_labelHeader->setAddressCount(filled);
+        m_labelSheets->setSheetText(parts.join(QStringLiteral(" · ")));
     }
     if (labels && m_labelSheets)
         m_labelSheets->refresh(false);

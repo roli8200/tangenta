@@ -21,6 +21,7 @@
 class QAction;
 class QComboBox;
 class QDockWidget;
+class QScrollArea;
 class QSplitter;
 class QTimer;
 class QLabel;
@@ -222,7 +223,7 @@ public:
     QAction* labelNewAction() const { return m_labelNewAction; }
     QAction* labelImportAction() const { return m_labelImportAction; }
     QAction* labelDockAction() const { return m_labelDockAction; }
-    class SimpleLabelDockHeader* labelHeader() const { return m_labelHeader; }
+    QScrollArea* labelScroll() const { return m_labelScroll; }
     // Andockfenster wieder öffnen, auch wenn es für dieses Dokument geschlossen wurde (Extras › Etiketten › Andockfenster)
     void showLabelDock(bool show);
     void scheduleLabelRefresh();
@@ -651,7 +652,7 @@ private:
     class SimpleLabelSheets* m_labelSheets = nullptr;
     class SimpleLabelBand* m_labelBand = nullptr;
     QDockWidget* m_labelDock = nullptr;
-    class SimpleLabelDockHeader* m_labelHeader = nullptr; // Ablauf 1–4 oben im Andockfenster (nur «Fortgeschritten»)
+    QScrollArea* m_labelScroll = nullptr; // Rollbereich unter der Etikettenleiste im Andockfenster
     QSplitter* m_labelSplit = nullptr;
     QAction* m_labelNewAction = nullptr;
     QAction* m_labelImportAction = nullptr;

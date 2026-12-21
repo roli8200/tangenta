@@ -499,6 +499,7 @@ if(VEK_BUILD_APP)
         src/app/LabelPurposes.cpp
         src/app/SimpleLabelPanel.cpp
         src/app/LabelStrip.cpp
+        src/app/LabelUi.cpp
         src/app/LabelValues.cpp
         src/app/LabelImportDialog.cpp
         src/app/DimensionTool.cpp
