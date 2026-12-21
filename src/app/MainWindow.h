@@ -21,6 +21,7 @@
 class QAction;
 class QComboBox;
 class QDockWidget;
+class QSplitter;
 class QTimer;
 class QLabel;
 class QMdiArea;
@@ -215,6 +216,15 @@ public:
     // Liste, Bögen, Band, Platzhalter neu nachführen; updateLabelMode zeigt bzw. verbirgt sie nach Perspektive und Dokument
     void updateLabelTable();
     void updateLabelMode();
+    // Menüeinträge für Etiketten (Datei › Neue Etiketten …, Extras › Etiketten): gesperrt ohne Etikettendokument, mit Grund in der Statuszeile
+    void updateLabelActions();
+    // «Neue Etiketten …» (Datei, Extras, Befehlssuche)
+    QAction* labelNewAction() const { return m_labelNewAction; }
+    QAction* labelImportAction() const { return m_labelImportAction; }
+    QAction* labelDockAction() const { return m_labelDockAction; }
+    class SimpleLabelDockHeader* labelHeader() const { return m_labelHeader; }
+    // Andockfenster wieder öffnen, auch wenn es für dieses Dokument geschlossen wurde (Extras › Etiketten › Andockfenster)
+    void showLabelDock(bool show);
     void scheduleLabelRefresh();
     // Zeilen der Liste (Nummern in der Liste), deren Text auch verkleinert nicht auf das Etikett passt
     QList<int> longLabelRows();
@@ -593,6 +603,20 @@ private:
     class SimpleLabelSheets* m_labelSheets = nullptr;
     class SimpleLabelBand* m_labelBand = nullptr;
     QDockWidget* m_labelDock = nullptr;
+    class SimpleLabelDockHeader* m_labelHeader = nullptr; // Ablauf 1–4 oben im Andockfenster (nur «Fortgeschritten»)
+    QSplitter* m_labelSplit = nullptr;
+    QAction* m_labelNewAction = nullptr;
+    QAction* m_labelImportAction = nullptr;
+    QAction* m_labelSheetAction = nullptr;
+    QAction* m_labelDockAction = nullptr;
+    QAction* m_labelProofAction = nullptr;
+    QAction* m_labelPrintAction = nullptr;
+    QSet<const Document*> m_labelDockClosed; // Dokumente, deren Etiketten-Andockfenster der Benutzer geschlossen hat
+    int m_labelDockMode = -1;                // 0 «Einfach» (fest, ohne Titel), 1 «Fortgeschritten» (normales Andockfenster)
+    bool m_labelDockPlaced = false;
+    void applyLabelDockMode(bool simple);
+    void createLabelActions();
+    QMenu* m_labelMenu = nullptr;
     class QToolBar* m_labelBandBar = nullptr;
     QTimer* m_labelTimer = nullptr;
     bool m_labelHidPageStrip = false; // der Seitenstreifen ist wegen der Bögen verborgen

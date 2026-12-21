@@ -112,7 +112,11 @@ SimpleLabelDialog::SimpleLabelDialog(Mode mode, const LabelChoice& initial, QWid
         tile->setToolTip(info.text);
         tile->setFixedSize(280, 150);
         tile->setCursor(Qt::PointingHandCursor);
-        tile->setStyleSheet(QStringLiteral("QToolButton { font-size: 10pt; padding: 6px; }"));
+        theme::bind(tile, [tile] {
+            tile->setStyleSheet(theme::css(QStringLiteral(
+                "QToolButton { font-size: 10pt; padding: 6px; color: @text; background: @panel; border: 1px solid @fieldBorder; border-radius: 6px; }"
+                "QToolButton:hover { background: @hover; border-color: @hoverBorder; }")));
+        });
         grid->addWidget(tile, index / 3, index % 3);
         m_purposeTiles << tile;
         const LabelPurpose id = info.id;

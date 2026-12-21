@@ -8,7 +8,9 @@
 #include "Editor.h"
 #include "LabelFill.h"
 #include "LabelPurposes.h"
+#include "LabelImportDialog.h"
 #include "Labels.h"
+#include "Icons.h"
 #include "Options.h"
 #include "Output.h"
 #include "Page.h"
@@ -33,8 +35,11 @@
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QMenu>
 #include <QRegularExpression>
+#include <QScrollArea>
 #include <QSpinBox>
+#include <QStyle>
 #include <QSplitter>
 #include <QStatusBar>
 #include <QTableWidget>
@@ -195,6 +200,7 @@ void MainWindow::newLabelDocument()
     if (choice.purpose == LabelPurpose::Addresses) {
         QMessageBox ask(QMessageBox::Question, tr("Adressen"), tr("Möchten Sie jetzt eine Liste mit Adressen holen?"), QMessageBox::NoButton, this);
         ask.setObjectName(QStringLiteral("simpleLabelImportOffer"));
+        ask.setInformativeText(tr("Sie können die Liste jederzeit mit «Importieren …» im Andockfenster Etiketten oder unter Extras › Etiketten › Liste importieren … holen."));
         QPushButton* now = ask.addButton(tr("Importieren …"), QMessageBox::AcceptRole);
         ask.addButton(tr("Später"), QMessageBox::RejectRole);
         ask.exec();
@@ -523,7 +529,11 @@ bool MainWindow::loadLabelTable(const QString& path, const QString& sheetName)
         QMessageBox::warning(this, tr("Importieren"), data.error.isEmpty() ? tr("In der Tabelle stehen keine Daten.") : data.error);
         return false;
     }
-    labelfill::Table table = labelfill::tableFromSheet(data, QFileInfo(path).fileName());
+    // Spaltenüberschriften und Feldnamen prüfen lassen (statt still zu raten)
+    LabelImportDialog check(data, QFileInfo(path).fileName(), name, this);
+    if (check.exec() != QDialog::Accepted)
+        return false;
+    labelfill::Table table = check.table();
     // Schon Zeilen in der Liste: ersetzen oder anhängen?
     bool replace = true;
     const labelfill::Table old = labelfill::tableFromOptions();
@@ -775,22 +785,71 @@ void MainWindow::printLabelSheets(bool proof)
 
 // --- Anzeige -----------------------------------------------------------------------------------------------------------------
 
+void MainWindow::applyLabelDockMode(bool simple)
+{
+    if (!m_labelDock || m_labelDockMode == (simple ? 0 : 1))
+        return;
+    m_labelDockMode = simple ? 0 : 1;
+    m_labelDockPlaced = false;
+    if (simple) {
+        // «Einfach»: fest rechts, ohne Titelleiste; die obere Leiste trägt Bogen, Platzhalter und Felder
+        if (m_labelDock->isFloating())
+            m_labelDock->setFloating(false);
+        m_labelDock->setFeatures(QDockWidget::NoDockWidgetFeatures);
+        m_labelDock->setAllowedAreas(Qt::RightDockWidgetArea);
+        m_labelDock->setTitleBarWidget(new QWidget(m_labelDock));
+        if (m_labelHeader)
+            m_labelHeader->hide();
+        if (m_labelSplit)
+            m_labelSplit->setOrientation(Qt::Horizontal);
+        m_labelDock->toggleViewAction()->setVisible(false);
+        if (auto* scroll = qobject_cast<QScrollArea*>(m_labelDock->widget()))
+            scroll->setMinimumWidth(0);
+    } else {
+        // «Fortgeschritten»: ein normales Andockfenster mit Kopf (Ablauf 1–4); Liste über den Bögen, damit es schmal bleibt
+        m_labelDock->setFeatures(QDockWidget::DockWidgetClosable | QDockWidget::DockWidgetMovable | QDockWidget::DockWidgetFloatable);
+        m_labelDock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
+        m_labelDock->setTitleBarWidget(nullptr);
+        if (m_labelHeader)
+            m_labelHeader->show();
+        if (m_labelSplit) {
+            m_labelSplit->setOrientation(Qt::Vertical);
+            m_labelSplit->setSizes({320, 220});
+        }
+        m_labelDock->toggleViewAction()->setVisible(true);
+        m_labelDock->toggleViewAction()->setIcon(icon(QStringLiteral("docker")));
+        if (m_labelHeader && m_dockerMenu && !m_dockerMenu->actions().contains(m_labelDock->toggleViewAction()))
+            m_dockerMenu->addAction(m_labelDock->toggleViewAction());
+        // Mindestbreite nach dem Inhalt: Knöpfe und Texte werden nie abgeschnitten
+        if (auto* scroll = qobject_cast<QScrollArea*>(m_labelDock->widget()); scroll && scroll->widget())
+            scroll->setMinimumWidth(scroll->widget()->minimumSizeHint().width() + scroll->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, scroll) + 2);
+    }
+}
+
 void MainWindow::updateLabelMode()
 {
     if (!m_labelDock)
         return;
     const bool simple = m_perspectives && m_perspectives->current() == Perspective::Simple;
+    applyLabelDockMode(simple);
     const bool labels = !m_documentless && !m_startOverlay && Options::instance().integer(QStringLiteral("doc/label/labels")) == 1;
-    const bool show = simple && labels;
-    const bool pagesToo = show && m_editor.document().pageCount() > 1; // ältere Dokumente mit mehreren Etiketten
+    // In «Fortgeschritten» öffnet es sich mit dem Etikettendokument von selbst, ausser der Benutzer hat es dafür geschlossen
+    const bool closedByUser = !simple && m_labelDockClosed.contains(&m_editor.document());
+    const bool show = labels && !closedByUser;
+    const bool simpleShow = simple && show;
+    const bool pagesToo = simpleShow && m_editor.document().pageCount() > 1; // ältere Dokumente mit mehreren Etiketten
     if (m_labelDock->isVisible() != show) {
         if (!show) {
             m_labelDock->hide();
         } else {
-            addDockWidget(Qt::RightDockWidgetArea, m_labelDock, Qt::Horizontal);
+            if (simple || !m_labelDockPlaced) {
+                addDockWidget(Qt::RightDockWidgetArea, m_labelDock, Qt::Horizontal);
+                m_labelDockPlaced = true;
+            }
             m_labelDock->setVisible(true);
-            // Liste und Bögen nehmen etwa 40 % des Fensters, bei breitem Fenster etwas mehr
-            const int width = std::clamp(int(this->width() * 0.4), 480, 620);
+            // «Einfach»: Liste und Bögen nehmen etwa 40 % des Fensters, bei breitem Fenster etwas mehr;
+            // «Fortgeschritten»: schmal, Liste über den Bögen
+            const int width = simple ? std::clamp(int(this->width() * 0.4), 480, 620) : std::clamp(int(this->width() * 0.25), 320, 380);
             resizeDocks({m_labelDock}, {width}, Qt::Horizontal);
             // Die Seite neu einpassen, wenn das Andockfenster Platz genommen hat
             QTimer::singleShot(150, this, [this] {
@@ -801,10 +860,10 @@ void MainWindow::updateLabelMode()
     }
     // Der Seitenstreifen zeigt in einem Etikettendokument die Bögen (rechts): die Seiten bleiben nur bei mehreren
     if (m_simplePageDock) {
-        if (show && !pagesToo && m_simplePageDock->isVisible()) {
+        if (simpleShow && !pagesToo && m_simplePageDock->isVisible()) {
             m_simplePageDock->hide();
             m_labelHidPageStrip = true;
-        } else if ((!show || pagesToo) && m_labelHidPageStrip) {
+        } else if ((!simpleShow || pagesToo) && m_labelHidPageStrip) {
             m_labelHidPageStrip = false;
             if (simple && !m_documentless && !m_startOverlay)
                 m_simplePageDock->show();
@@ -812,6 +871,96 @@ void MainWindow::updateLabelMode()
     }
     if (!show && m_labelBandBar)
         m_labelBandBar->hide();
+    updateLabelActions();
+}
+
+void MainWindow::showLabelDock(bool show)
+{
+    if (!m_labelDock || m_documentless || Options::instance().integer(QStringLiteral("doc/label/labels")) != 1)
+        return;
+    if (m_perspectives && m_perspectives->current() == Perspective::Simple)
+        return; // dort steht die Liste immer rechts
+    if (show)
+        m_labelDockClosed.remove(&m_editor.document());
+    else
+        m_labelDockClosed.insert(&m_editor.document());
+    updateLabelMode();
+    if (show) {
+        m_labelDock->raise();
+        if (m_labelDock->isFloating())
+            m_labelDock->activateWindow();
+    }
+}
+
+// --- Menüs: Datei › Neue Etiketten …, Extras › Etiketten ---------------------------------------------------------------------
+
+void MainWindow::createLabelActions()
+{
+    auto make = [this](const QString& iconName, const QString& text, const QString& objectName, const QString& tip, const QString& keywords) {
+        auto* a = new QAction(icon(iconName), text, this);
+        a->setObjectName(objectName);
+        a->setStatusTip(tip);
+        a->setProperty("labelTip", tip);
+        a->setProperty("commandKeywords", keywords);
+        return a;
+    };
+    const QString words = tr("Etikett Etiketten Aufkleber Adressetiketten Label Labels Sticker Avery Zweckform Herma Versand Adressen");
+    m_labelNewAction = make(QStringLiteral("doc-new"), tr("Neue &Etiketten …"), QStringLiteral("fileNewLabels"),
+                            tr("Etikettenbogen anlegen: Zweck und Bogen wählen, die Liste mit Adressen holen"), words);
+    connect(m_labelNewAction, &QAction::triggered, this, [this] { withPerspectiveQuestion([this] { newLabelDocument(); }, tr("Etiketten")); });
+    m_labelNewAction->setProperty("withoutDocument", true);
+
+    m_labelImportAction = make(QStringLiteral("doc-import"), tr("Liste &importieren …"), QStringLiteral("labelsImport"),
+                               tr("Adressen aus CSV oder Excel holen; Sie prüfen vorher die Spaltenüberschriften"), words + tr(" CSV Excel Seriendruck"));
+    connect(m_labelImportAction, &QAction::triggered, this, &MainWindow::importLabelFile);
+    m_labelSheetAction = make(QStringLiteral("page-resize"), tr("Etikettenbogen &wechseln …"), QStringLiteral("labelsSheet"),
+                              tr("Anderen Etikettenbogen wählen"), words);
+    connect(m_labelSheetAction, &QAction::triggered, this, &MainWindow::editLabelSheet);
+    m_labelDockAction = make(QStringLiteral("docker"), tr("&Andockfenster Etiketten"), QStringLiteral("labelsDock"),
+                             tr("Liste, Bögen und Ablauf der Etiketten rechts zeigen oder verbergen"), words + tr(" Liste Bogen"));
+    m_labelDockAction->setCheckable(true);
+    connect(m_labelDockAction, &QAction::triggered, this, [this](bool on) { showLabelDock(on); });
+    m_labelProofAction = make(QStringLiteral("doc-print-preview"), tr("&Probedruck"), QStringLiteral("labelsProof"),
+                              tr("Zuerst auf Normalpapier drucken: der Bogen mit den Umrissen der Etiketten"), words + tr(" Test"));
+    connect(m_labelProofAction, &QAction::triggered, this, [this] { printLabelSheets(true); });
+    m_labelPrintAction = make(QStringLiteral("doc-print"), tr("Etiketten &drucken …"), QStringLiteral("labelsPrint"),
+                              tr("Die Bögen auf die Etiketten drucken"), words);
+    connect(m_labelPrintAction, &QAction::triggered, this, [this] { printLabelSheets(false); });
+
+    m_labelMenu = new QMenu(tr("E&tiketten"), this);
+    m_labelMenu->setObjectName(QStringLiteral("menu-labels"));
+    m_labelMenu->setIcon(icon(QStringLiteral("doc-new")));
+    m_labelMenu->addAction(m_labelNewAction);
+    m_labelMenu->addSeparator();
+    m_labelMenu->addAction(m_labelImportAction);
+    m_labelMenu->addAction(m_labelSheetAction);
+    m_labelMenu->addAction(m_labelDockAction);
+    m_labelMenu->addSeparator();
+    m_labelMenu->addAction(m_labelProofAction);
+    m_labelMenu->addAction(m_labelPrintAction);
+    updateLabelActions();
+}
+
+void MainWindow::updateLabelActions()
+{
+    if (!m_labelImportAction)
+        return;
+    const bool labels = !m_documentless && !m_startOverlay && Options::instance().integer(QStringLiteral("doc/label/labels")) == 1;
+    const bool simple = m_perspectives && m_perspectives->current() == Perspective::Simple;
+    const QString why = tr("Nur in einem Etikettendokument: legen Sie es mit Datei › Neue Etiketten … an.");
+    for (QAction* a : {m_labelImportAction, m_labelSheetAction, m_labelDockAction, m_labelProofAction, m_labelPrintAction}) {
+        bool on = labels;
+        QString tip = on ? a->property("labelTip").toString() : why;
+        if (a == m_labelDockAction && labels && simple) {
+            on = false;
+            tip = tr("In «Einfach» steht die Liste immer rechts; das Andockfenster gibt es in «Fortgeschritten».");
+        }
+        a->setEnabled(on);
+        a->setStatusTip(tip);
+        a->setToolTip(tip);
+    }
+    if (m_labelDock)
+        m_labelDockAction->setChecked(m_labelDock->isVisible());
 }
 
 void MainWindow::scheduleLabelRefresh()
@@ -861,6 +1010,22 @@ void MainWindow::updateLabelTable()
     if (m_simpleTopBar) {
         m_simpleTopBar->refresh();
         m_simpleTopBar->setLabelColumns(list ? table.columns() : QStringList(), m_labelDataView);
+    }
+    if (m_labelHeader && labels) {
+        // «Avery Zweckform 3474 · 70 × 37 mm · 24 je Bogen»
+        const LabelStock stock = labelStockFromOptions(Options::instance());
+        const QSizeF size = m_editor.currentPage().size();
+        QStringList parts;
+        parts << (stock.name.isEmpty() ? tr("Etikett") : stock.fullName().section(QLatin1String(" ("), 0, 0));
+        parts << tr("%1 × %2 mm").arg(labelNumber(size.width(), 1), labelNumber(size.height(), 1));
+        if (stock.perSheet() > 0 && !stock.name.isEmpty())
+            parts << tr("%1 je Bogen").arg(stock.perSheet());
+        m_labelHeader->setSheetText(parts.join(QStringLiteral(" · ")));
+        m_labelHeader->setColumns(list ? table.columns() : QStringList(), m_labelDataView);
+        int filled = 0;
+        for (int r = 0; list && r < table.rowCount(); ++r)
+            filled += !table.rowIsEmpty(r);
+        m_labelHeader->setAddressCount(filled);
     }
     if (labels && m_labelSheets)
         m_labelSheets->refresh(false);

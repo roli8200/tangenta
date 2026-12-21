@@ -19,6 +19,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPushButton>
+#include <QFontMetrics>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSignalBlocker>
@@ -709,6 +710,146 @@ QPoint SimpleLabelSheets::slotCenter(int sheet, int slot) const
 {
     auto* view = static_cast<SheetView*>(sheetWidget(sheet));
     return view ? view->slotRect(slot).center().toPoint() : QPoint();
+}
+
+// --- Kopf des Andockfensters in «Fortgeschritten» -------------------------------------------------------------------------------
+
+SimpleLabelDockHeader::SimpleLabelDockHeader(QWidget* parent) : QWidget(parent)
+{
+    setObjectName(QStringLiteral("simpleLabelDockHeader"));
+    auto* outer = new QVBoxLayout(this);
+    outer->setContentsMargins(8, 8, 8, 4);
+    outer->setSpacing(6);
+    // Ein Schritt: Nummer und Name links, rechts Text und Knöpfe (die Knöpfe brechen bei schmalem Fenster nicht um, sondern stehen in eigenen Zeilen)
+    auto step = [this, outer](int number, const QString& title, QVBoxLayout** content) {
+        auto* row = new QHBoxLayout;
+        row->setSpacing(8);
+        auto* head = new QLabel(QStringLiteral("%1  %2").arg(number).arg(title), this);
+        head->setObjectName(QStringLiteral("simpleLabelStep%1").arg(number));
+        QFont f = head->font();
+        f.setBold(true);
+        head->setFont(f);
+        head->setFixedWidth(QFontMetrics(f).horizontalAdvance(QStringLiteral("0  ") + tr("Gestalten")) + 6);
+        head->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+        auto* box = new QVBoxLayout;
+        box->setSpacing(4);
+        row->addWidget(head, 0, Qt::AlignTop);
+        row->addLayout(box, 1);
+        outer->addLayout(row);
+        *content = box;
+    };
+    auto button = [this](const QString& name, const QString& text, const QString& tip) {
+        auto* b = new QPushButton(text, this);
+        b->setObjectName(name);
+        b->setToolTip(tip);
+        b->setCursor(Qt::PointingHandCursor);
+        b->setFocusPolicy(Qt::NoFocus);
+        b->ensurePolished();
+        b->setMinimumWidth(b->sizeHint().width());
+        return b;
+    };
+    QVBoxLayout* box = nullptr;
+    // 1 Bogen
+    step(1, tr("Bogen"), &box);
+    m_sheet = new QLabel(this);
+    m_sheet->setObjectName(QStringLiteral("simpleLabelDockSheet"));
+    m_sheet->setWordWrap(true);
+    box->addWidget(m_sheet);
+    m_sheetButton = button(QStringLiteral("simpleLabelDockSheetButton"), tr("Wechseln …"), tr("Anderen Bogen wählen"));
+    {
+        auto* r = new QHBoxLayout;
+        r->addWidget(m_sheetButton);
+        r->addStretch(1);
+        box->addLayout(r);
+    }
+    // 2 Liste
+    step(2, tr("Liste"), &box);
+    m_count = new QLabel(this);
+    m_count->setObjectName(QStringLiteral("simpleLabelDockCount"));
+    m_count->setWordWrap(true);
+    box->addWidget(m_count);
+    m_import = button(QStringLiteral("simpleLabelDockImport"), tr("Importieren …"), tr("Eine Liste aus einer Datei holen (CSV, Excel, Calc)"));
+    {
+        auto* r = new QHBoxLayout;
+        r->addWidget(m_import);
+        r->addStretch(1);
+        box->addLayout(r);
+    }
+    // 3 Gestalten
+    step(3, tr("Gestalten"), &box);
+    {
+        auto* r = new QHBoxLayout;
+        r->setSpacing(0);
+        m_placeholders = button(QStringLiteral("simpleLabelDockPlaceholders"), tr("Platzhalter"), tr("Das Etikett mit den Feldern der Liste, z. B. {Vorname}"));
+        m_data = button(QStringLiteral("simpleLabelDockData"), tr("Daten"), tr("Das Etikett mit den Werten der gewählten Zeile der Liste"));
+        for (QPushButton* b : {m_placeholders, m_data}) {
+            b->setCheckable(true);
+            b->setAutoExclusive(true);
+            r->addWidget(b);
+        }
+        m_placeholders->setChecked(true);
+        r->addStretch(1);
+        box->addLayout(r);
+        auto* r2 = new QHBoxLayout;
+        m_field = button(QStringLiteral("simpleLabelDockField"), tr("Feld einfügen"), tr("Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}"));
+        m_fieldMenu = new QMenu(m_field);
+        m_fieldMenu->setObjectName(QStringLiteral("simpleLabelDockFieldMenu"));
+        m_field->setMenu(m_fieldMenu);
+        r2->addWidget(m_field);
+        r2->addStretch(1);
+        box->addLayout(r2);
+    }
+    // 4 Drucken
+    step(4, tr("Drucken"), &box);
+    {
+        auto* r = new QHBoxLayout;
+        m_proof = button(QStringLiteral("simpleLabelDockProof"), tr("Probedruck"), tr("Zuerst auf Normalpapier: der Bogen mit den Umrissen der Etiketten"));
+        r->addWidget(m_proof);
+        r->addStretch(1);
+        box->addLayout(r);
+        auto* r2 = new QHBoxLayout;
+        m_print = button(QStringLiteral("simpleLabelDockPrint"), tr("Etiketten drucken …"), tr("Die Bögen auf die Etiketten drucken"));
+        r2->addWidget(m_print);
+        r2->addStretch(1);
+        box->addLayout(r2);
+    }
+    auto* line = new QFrame(this);
+    line->setFrameShape(QFrame::HLine);
+    line->setFrameShadow(QFrame::Sunken);
+    outer->addWidget(line);
+
+    connect(m_sheetButton, &QPushButton::clicked, this, &SimpleLabelDockHeader::sheetRequested);
+    connect(m_import, &QPushButton::clicked, this, &SimpleLabelDockHeader::importRequested);
+    connect(m_data, &QPushButton::toggled, this, [this](bool on) { emit viewChanged(on); });
+    connect(m_proof, &QPushButton::clicked, this, &SimpleLabelDockHeader::proofRequested);
+    connect(m_print, &QPushButton::clicked, this, &SimpleLabelDockHeader::printRequested);
+    setColumns({}, false);
+    setAddressCount(0);
+}
+
+void SimpleLabelDockHeader::setSheetText(const QString& text)
+{
+    m_sheet->setText(text);
+    m_sheet->setToolTip(text);
+}
+
+void SimpleLabelDockHeader::setColumns(const QStringList& columns, bool dataView)
+{
+    const bool list = !columns.isEmpty();
+    m_placeholders->setEnabled(list);
+    m_data->setEnabled(list);
+    m_field->setEnabled(list);
+    m_fieldMenu->clear();
+    for (const QString& name : columns)
+        m_fieldMenu->addAction(QStringLiteral("{%1}").arg(name), this, [this, name] { emit fieldRequested(name); });
+    const QSignalBlocker block(m_data);
+    m_data->setChecked(dataView);
+    m_placeholders->setChecked(!dataView);
+}
+
+void SimpleLabelDockHeader::setAddressCount(int rows)
+{
+    m_count->setText(rows <= 0 ? tr("Noch keine Liste") : rows == 1 ? tr("1 Zeile") : tr("%1 Zeilen").arg(rows));
 }
 
 // --- Hinweisband --------------------------------------------------------------------------------------------------------------

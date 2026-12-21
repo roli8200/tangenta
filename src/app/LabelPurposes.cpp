@@ -151,6 +151,8 @@ QPixmap labelPurposeIcon(LabelPurpose purpose, const QSize& size, qreal dpr)
         bar(x0 + bw * 0.28, y0 + bh * 0.46, bw * 0.44, 5, ink);
         break;
     case LabelPurpose::Custom:
+        p.setBrush(QColor(0xee, 0xf2, 0xf8)); // leeres Etikett leicht getönt: auf dunklem Grund keine grosse weisse Fläche
+        p.drawRoundedRect(body.adjusted(1, 1, -1, -1), 4, 4);
         p.setBrush(Qt::NoBrush);
         p.setPen(QPen(line, 1.4, Qt::DashLine));
         p.drawRoundedRect(body.adjusted(6, 6, -6, -6), 3, 3);

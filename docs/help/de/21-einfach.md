@@ -1096,7 +1096,7 @@ Der Inhalt wird gleichmässig skaliert und mittig gesetzt, nichts wird verzerrt.
 
 ## Etiketten {#simple-labels}
 
-Für Absender, Adressen, Beschriftungen, Gläser, Ordnerrücken, Namensschilder und runde Etiketten gibt es auf der [Startseite](#simple-start) die Kachel **Etiketten**. Die Suche findet sie auch mit «Aufkleber», «Adressetikett» oder «label».
+Für Absender, Adressen, Beschriftungen, Gläser, Ordnerrücken, Namensschilder und runde Etiketten gibt es auf der [Startseite](#simple-start) die Kachel **Etiketten**. Die Suche findet sie auch mit «Aufkleber», «Adressetikett» oder «label». Dasselbe starten Sie jederzeit über **Datei > Neue Etiketten …**, in «Einfach» wie in «Fortgeschritten»; dort gibt es zusätzlich das Menü **Extras > Etiketten** (siehe [Etiketten](12-dateien.md#labels)).
 
 **Zwei Schritte:** Zuerst fragt der Dialog **Wofür brauchen Sie Etiketten?** Jede Kachel zeigt ein kleines Beispiel: **Absender**, **Adressen**, **Beschriftungen** (Kästchen, Fächer, Ablage), **Gläser und Geschenke**, **Ordnerrücken**, **Namensschilder**, **Inventar** (Nummern), **Rund und CD/DVD** und **Eigene** (leer). Danach fragt er **Welcher Bogen?** Tippen Sie die Nummer von der Packung ins Suchfeld (zum Beispiel «3474» oder «L7160»), oder wählen Sie eine der Kacheln. Oben stehen die zuletzt benutzten Bogen, darunter die passenden für Ihren Zweck. **Alle Hersteller** klappt die ganze Liste mit rund 1500 Bogen auf. **Erstellen** legt das Dokument an: Die Seite ist ein Etikett, schon gestaltet, in den Farben und Schriften des Dokuments.
 
@@ -1104,7 +1104,7 @@ In einem Etikettendokument zeigt die obere Leiste die Grösse als «Etikett 70 �
 
 **Links das Etikett, rechts die Liste:** Rechts neben dem Etikett steht die Liste **Was steht drauf?**, daneben die fertigen **Bogen**. Die Liste ist eine Tabelle mit den Spalten des Zwecks (zum Beispiel Vorname, Nachname, Strasse, PLZ, Ort) und der Spalte **Anzahl** (Vorgabe 1; **ganzer Bogen** füllt alle freien Plätze). Zellen bearbeiten Sie direkt; unter der letzten Zeile wächst die Liste von selbst. Dazu:
 
-- **Importieren …** holt eine Liste aus Excel, Calc oder einer CSV-Datei (bei mehreren Blättern fragt TANGENTA nach dem Blatt). Enthält die Liste schon Zeilen, fragt es: ersetzen oder anhängen.
+- **Importieren …** holt eine Liste aus Excel, Calc oder einer CSV-Datei (bei mehreren Blättern fragt TANGENTA nach dem Blatt). Danach prüfen Sie im Dialog [Liste importieren](#simple-labels-import), ob die erste Zeile Spaltenüberschriften sind und wie die Spalten heissen. Enthält die Liste schon Zeilen, fragt es: ersetzen oder anhängen.
 - **+ Zeile** fügt eine leere Zeile an. Aus Excel kopierte Zellen oder eine Liste von Zeilen fügen Sie mit `Strg+V` ein; sie legen Zeilen an.
 - **Zeilen löschen** (oder `Entf`) löscht die gewählten Zeilen; mit der Maus wählen Sie mehrere. **Rückgängig** bringt sie zurück.
 - **Spalte** fügt Spalten hinzu, benennt sie um (auch Doppelklick auf den Spaltenkopf) oder löscht sie. Beim Umbenennen ziehen die Platzhalter im Etikett mit; löschen Sie eine Spalte, die das Etikett noch braucht, meldet die Liste es unter der Tabelle.
@@ -1121,7 +1121,18 @@ Leere Felder ergeben keine Leerzeile: Eine Zeile, die nur aus leeren Feldern bes
 
 ### Die Liste und die Bogen {#simple-labels-list}
 
-Das Andockfenster rechts neben dem Etikett: die Liste **Was steht drauf?** und die fertigen Bogen, wie oben beschrieben.
+Das Andockfenster rechts neben dem Etikett: die Liste **Was steht drauf?** und die fertigen Bogen, wie oben beschrieben. In «Fortgeschritten» ist es ein normales Andockfenster **Etiketten** mit Titelleiste (schliessbar, verschiebbar) und oben dem Ablauf **1 Bogen**, **2 Liste**, **3 Gestalten**, **4 Drucken**; siehe [Etiketten](12-dateien.md#labels-dock).
+
+### Liste importieren {#simple-labels-import}
+
+Nach der Dateiwahl zeigt der Dialog **Liste importieren** die ersten Zeilen der Tabelle, bevor etwas übernommen wird:
+
+- **Erste Zeile enthält die Spaltenüberschriften:** TANGENTA schlägt das Häkchen vor; Sie können es umschalten. Die Vorschau zeigt sofort, ob die erste Zeile Überschrift oder schon eine Adresse ist.
+- **Feld:** Über jeder Spalte steht der Name des Felds. Er stammt aus der Überschrift, ohne Überschrift rät TANGENTA ihn aus dem Inhalt (vier oder fünf Ziffern ergeben **PLZ**, der Text danach **Ort**, Text mit Hausnummer **Strasse**, mit @ **E-Mail**), sonst heisst die Spalte «Spalte A», «Spalte B» und so weiter. Sie wählen einen bekannten Namen (Vorname, Nachname, Firma, Strasse, PLZ, Ort, Land …) oder tippen einen eigenen. **(nicht übernehmen)** lässt die Spalte weg.
+- Die Namen werden die Spalten der Liste und damit die Platzhalter im Etikett, zum Beispiel {PLZ}.
+- Unter der Vorschau stehen die Datei, bei CSV das erkannte Trennzeichen und der Zeichensatz sowie die Zahl der Adressen.
+
+**Importieren** übernimmt die Liste, **Abbrechen** lässt alles, wie es war. Wer beim Anlegen der Etiketten auf **Später** geklickt hat, holt die Liste mit **Importieren …** im Andockfenster oder unter **Extras > Etiketten > Liste importieren …**.
 
 ### Meine Adresse für Absenderetiketten {#simple-labels-address}
 

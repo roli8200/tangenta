@@ -46,6 +46,8 @@ struct Data {
     double fontSize = 0;             // pt
     int frozenRows = 0, frozenCols = 0; // Excel «Fenster fixieren»
     QString error; // gesetzt: nicht lesbar
+    QString delimiter; // nur CSV: erkanntes Trennzeichen («;», «,» oder Tabulator «	»)
+    QString encoding;  // nur CSV: erkannter Zeichensatz («UTF-8» oder «Windows-1252»)
     int columns() const;
     static quint64 key(int row, int col) { return (quint64(quint32(row)) << 32) | quint32(col); }
 };

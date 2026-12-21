@@ -348,6 +348,20 @@ Unter **Beim Drucken** auf der Seite **Etikett** stellen Sie ein, wie die Seiten
 
 In «Einfach» geht es mit der Liste **Was steht drauf?** neben dem Etikett: **Importieren …**, die Spalten stehen als {Platzhalter} im Etikett (siehe [Etiketten](21-einfach.md#simple-labels)); die Zuordnung ist danach ein gewöhnlicher Seriendruck mit den Spaltennamen als {Platzhalter}.
 
+### Etiketten aus den Menüs und das Andockfenster {#labels-dock}
+
+Den Assistenten **Wofür brauchen Sie Etiketten?** (Zweck, dann Bogen) starten Sie in beiden Perspektiven mit **Datei > Neue Etiketten …** (unter **Neu aus Vorlage …**), auch ohne offenes Dokument, und mit der Kachel **Etiketten** auf der Startseite. Das Menü **Extras > Etiketten** enthält:
+
+- **Neue Etiketten …**: wie im Menü Datei.
+- **Liste importieren …**: holt die Adressliste (CSV, Excel, Calc). Vor der Übernahme prüfen Sie im Dialog [Liste importieren](21-einfach.md#simple-labels-import) die Spaltenüberschriften und die Namen der Felder.
+- **Etikettenbogen wechseln …**: anderen Bogen wählen.
+- **Andockfenster Etiketten**: zeigt oder verbirgt das Andockfenster.
+- **Probedruck** und **Etiketten drucken …**.
+
+Was ein Etikettendokument braucht, ist ohne ein solches grau; die Statuszeile nennt den Grund.
+
+In allen Perspektiven ausser «Einfach» (auch Illustrator und InDesign) öffnet sich rechts das Andockfenster **Etiketten**, sobald ein Etikettendokument aktiv wird (auch nach dem Öffnen einer Datei); bei anderen Dokumenten ist es verborgen. Oben zeigt es den Ablauf: **1 Bogen** (Bogen mit Grösse und Zahl je Bogen, **Wechseln …**), **2 Liste** (**Importieren …**), **3 Gestalten** (**Platzhalter | Daten**, **Feld einfügen**) und **4 Drucken** (**Probedruck**, **Etiketten drucken …**). Darunter stehen die Liste **Was steht drauf?** und die fertigen Bogen wie in «Einfach». Schliessen Sie das Andockfenster, bleibt es für dieses Dokument zu; über **Extras > Etiketten > Andockfenster Etiketten** oder **Fenster > Andockfenster** holen Sie es zurück. Wie jedes Andockfenster lässt es sich verschieben und lösen.
+
 Der [Seriendruck](#dlg-print-merge) setzt jeden Datensatz auf das nächste Etikett: Datensätze mal Seiten des Dokuments ergeben die Etiketten, mit Startplatz und Rändern wie oben. **Füllt den ganzen Bogen** und **mehrfach** gelten dabei nicht.
 
 ### Etikett anpassen {#dlg-label-custom}

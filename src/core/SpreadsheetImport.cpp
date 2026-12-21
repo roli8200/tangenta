@@ -244,8 +244,11 @@ Data readCsv(const QByteArray& bytes)
     {
         QStringDecoder utf8(QStringDecoder::Utf8);
         text = utf8.decode(bytes);
-        if (utf8.hasError())
+        d.encoding = QStringLiteral("UTF-8");
+        if (utf8.hasError()) {
             text = QString::fromLatin1(bytes);
+            d.encoding = QStringLiteral("Windows-1252");
+        }
     }
     if (text.startsWith(QChar(0xfeff)))
         text.remove(0, 1);
@@ -265,6 +268,7 @@ Data readCsv(const QByteArray& bytes)
         const int best = int(std::max_element(counts, counts + 3) - counts);
         sep = best == 0 ? u';' : best == 1 ? u',' : u'\t';
     }
+    d.delimiter = QString(sep);
     parseDelimited(text, sep, d);
     tidy(d);
     return d;
