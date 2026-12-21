@@ -196,8 +196,9 @@ void trackChange(QList<ValuePiece>& pieces, int pos, int removed, int added, con
             piece.length += added - removed; // im Wert
         } else {
             const int lost = std::min(cend, e) - std::max(pos, s);
-            if (pos < s) {
-                // beginnt vor dem Wert: der Rest des Werts bleibt, der neue Text ist fester Text davor
+            if (pos <= s) {
+                // beginnt vor dem Wert oder genau an seinem Anfang (Alles markieren und überschreiben, wenn der Text mit einem Wert beginnt):
+                // der Rest des Werts bleibt, der neue Text ist fester Text davor; er wandert nie in den Wert
                 piece.length = std::max(0, piece.length - lost);
                 piece.pos = pos + added;
             } else {

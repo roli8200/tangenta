@@ -336,6 +336,27 @@ QString columnRole(const QString& heading)
     return {};
 }
 
+bool isCountColumn(const QString& heading)
+{
+    const QString h = letters(heading);
+    for (const char* w : {"anzahl", "menge", "kopien", "count", "quantity", "copies", "nombre", "quantita", "quantité"})
+        if (h == QString::fromUtf8(w))
+            return true;
+    return false;
+}
+
+QStringList columnRoleSet(const QString& heading)
+{
+    const QString h = letters(heading);
+    for (const char* w : {"plzort", "plzundort", "zipcity", "postleitzahlort", "plzstadt", "npalocalite", "capcitta", "codepostalville"})
+        if (h == QString::fromUtf8(w))
+            return {QStringLiteral("zip"), QStringLiteral("city")};
+    const QString role = columnRole(heading);
+    if (role == QLatin1String("name"))
+        return {QStringLiteral("name"), QStringLiteral("first"), QStringLiteral("last")};
+    return role.isEmpty() ? QStringList() : QStringList{role};
+}
+
 QStringList columnRoles(const Table& table)
 {
     QStringList out;
@@ -758,6 +779,55 @@ QList<TextParagraph> addressLayout(const Table& table, const CharFormat& base)
     for (const QString& line : lines) {
         TextParagraph p;
         p.runs = {TextRun{line, base}};
+        out << p;
+    }
+    return out;
+}
+
+QList<TextParagraph> listLayout(const Table& table, const TextParagraph& base)
+{
+    const QStringList names = table.columns();
+    const QStringList roles = columnRoles(table);
+    QStringList lines;
+    int nameLine = -1, placeLine = -1;
+    QList<std::pair<int, QString>> nameParts, placeParts; // Rang in der Zeile, Platzhalter
+    for (int c = 0; c < names.size(); ++c) {
+        if (isCountColumn(names[c]))
+            continue;
+        const QString ph = QStringLiteral("{%1}").arg(names[c]);
+        const QString& role = roles[c];
+        if (role == QLatin1String("first") || role == QLatin1String("last") || role == QLatin1String("name")) {
+            if (nameLine < 0) {
+                nameLine = int(lines.size());
+                lines << QString();
+            }
+            nameParts.append({role == QLatin1String("first") ? 0 : 1, ph});
+        } else if (role == QLatin1String("zip") || role == QLatin1String("city")) {
+            if (placeLine < 0) {
+                placeLine = int(lines.size());
+                lines << QString();
+            }
+            placeParts.append({role == QLatin1String("zip") ? 0 : 1, ph});
+        } else {
+            lines << ph;
+        }
+    }
+    auto join = [](QList<std::pair<int, QString>> parts) {
+        std::stable_sort(parts.begin(), parts.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+        QStringList out;
+        for (const auto& part : std::as_const(parts))
+            out << part.second;
+        return out.join(QLatin1Char(' '));
+    };
+    if (nameLine >= 0)
+        lines[nameLine] = join(nameParts);
+    if (placeLine >= 0)
+        lines[placeLine] = join(placeParts);
+    QList<TextParagraph> out;
+    for (const QString& line : lines) {
+        TextParagraph p = base;
+        const TextRun first = base.runs.isEmpty() ? TextRun() : base.runs.first();
+        p.runs = {TextRun{line, first.format}};
         out << p;
     }
     return out;

@@ -1169,7 +1169,7 @@ Nach der Dateiwahl zeigt der Dialog **Liste importieren** die ersten Zeilen der 
 - Die Namen werden die Spalten der Liste und damit die Platzhalter im Etikett, zum Beispiel {PLZ}.
 - Unter der Vorschau stehen die Datei, bei CSV das erkannte Trennzeichen und der Zeichensatz sowie die Zahl der Adressen.
 
-**Importieren** übernimmt die Liste, **Abbrechen** lässt alles, wie es war. Wer beim Anlegen der Etiketten auf **Später** geklickt hat, holt die Liste mit **Importieren …** im Andockfenster oder unter **Extras > Etiketten > Liste importieren …**.
+**Importieren** übernimmt die Liste und passt das Etikett an ihre Spalten an: Ein unveränderter Adressblock wird aus den Spalten der Liste neu gebaut (eine Zeile je Spalte; Vorname und Nachname bzw. PLZ und Ort in einer Zeile), bei einem selbst bearbeiteten Text werden die Platzhalter auf die Spalten umgestellt und Platzhalter ohne Spalte vom Etikett genommen; ein Hinweis über dem Etikett nennt, was entfernt wurde oder noch fehlt. Das Ganze lässt sich mit einem Schritt rückgängig machen. **Abbrechen** lässt alles, wie es war. Wer beim Anlegen der Etiketten auf **Später** geklickt hat, holt die Liste mit **Importieren …** im Andockfenster oder unter **Extras > Etiketten > Liste importieren …**.
 
 ### Meine Adresse für Absenderetiketten {#simple-labels-address}
 

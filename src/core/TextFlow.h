@@ -26,6 +26,8 @@ struct TextPiece {
     QPainterPath extras;
     // Hinterlegte Stellen (Zeichenformat mit Hintergrund, mm): Etiketten markieren so ihre {Felder}, nur am Bildschirm
     QPainterPath marks;
+    // Unbekannte Felder (nicht in der Liste): in der Warnfarbe statt dem dezenten Blau (nur Bildschirm)
+    QPainterPath warnMarks;
 };
 
 // Ein einzelnes Zeichen (Text an Pfad): Umriss an seiner Stelle, Mitte und Grundlinie (mm)

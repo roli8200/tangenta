@@ -89,6 +89,54 @@ bool renameInParagraphs(QList<TextParagraph>& paras, const QString& from, const 
     return any;
 }
 
+// {name} {name} (nur Leerzeichen dazwischen) zu einem {name} zusammenziehen: aus {PLZ} {Ort} wurde zweimal «PLZ Ort»
+bool collapseRepeated(QList<TextParagraph>& paras, const QString& name)
+{
+    bool any = false;
+    const QString one = QStringLiteral("\\{\\s*%1\\s*\\}").arg(QRegularExpression::escape(name));
+    const QRegularExpression re(QStringLiteral("(%1)[ \\t\\x{00A0}]+%1").arg(one));
+    for (TextParagraph& p : paras)
+        for (TextRun& r : p.runs) {
+            const QString before = r.text;
+            r.text.replace(re, QStringLiteral("\\1"));
+            any = any || r.text != before;
+        }
+    return any;
+}
+
+// {name} vom Etikett nehmen, samt einem Leerzeichen daneben; ein Absatz, der dadurch leer wird, entfällt
+bool removeFromParagraphs(QList<TextParagraph>& paras, const QString& name)
+{
+    bool any = false;
+    const QRegularExpression re(QStringLiteral("\\{\\s*%1\\s*\\}[ \\t]?").arg(QRegularExpression::escape(name)));
+    for (int i = int(paras.size()) - 1; i >= 0; --i) {
+        TextParagraph& p = paras[i];
+        bool hit = false;
+        for (TextRun& r : p.runs)
+            if (r.text.contains(re)) {
+                r.text.remove(re);
+                hit = true;
+            }
+        if (!hit)
+            continue;
+        any = true;
+        // Rest am Zeilenende: «{Name} {Vorname}» ohne den zweiten Namen endet auf ein Leerzeichen
+        for (int k = int(p.runs.size()) - 1; k >= 0; --k) {
+            QString& t = p.runs[k].text;
+            while (t.endsWith(QLatin1Char(' ')))
+                t.chop(1);
+            if (!t.isEmpty())
+                break;
+        }
+        QString all;
+        for (const TextRun& r : std::as_const(p.runs))
+            all += r.text;
+        if (all.trimmed().isEmpty() && paras.size() > 1)
+            paras.removeAt(i);
+    }
+    return any;
+}
+
 // Alle {Namen} in den Läufen
 QStringList placeholdersIn(const QList<TextParagraph>& paras)
 {
@@ -629,8 +677,9 @@ bool MainWindow::importLabelTable(const labelfill::Table& tableIn, bool replace)
     const QStringList names = table.columns();
     const QStringList roles = labelfill::columnRoles(table);
     QList<NodeId> ids = labelTextObjects();
-    // 1. Platzhalter im Etikett, die es in der neuen Liste nicht gibt: nach der Rolle («Name» für {Nachname}), dann der
-    //    Reihe nach auf die Spalten, die sonst nirgends vorkommen
+    // 1. Platzhalter im Etikett, die es in der neuen Liste nicht gibt: nach der Rolle («Name» für {Nachname}; «PLZ Ort» für {PLZ} und {Ort}),
+    //    sonst, wenn auch die Rolle unbekannt ist, der Reihe nach auf die Spalten, die sonst nirgends vorkommen. Platzhalter mit bekannter
+    //    Rolle ohne passende Spalte ({Vorname} bei einer Liste ohne Vornamen) kommen vom Etikett weg.
     QStringList present;
     for (NodeId id : ids)
         if (const auto* t = m_editor.document().findAs<TextObject>(id))
@@ -638,6 +687,8 @@ bool MainWindow::importLabelTable(const labelfill::Table& tableIn, bool replace)
                 if (!present.contains(n))
                     present << n;
     QHash<QString, QString> rename;
+    QStringList dropFields;
+    QSet<QString> shared; // Spalten, die mehrere Platzhalter aufnehmen ({PLZ} und {Ort} → «PLZ Ort»)
     if (!present.isEmpty()) {
         QStringList orphans;
         QSet<QString> used;
@@ -658,19 +709,53 @@ bool MainWindow::importLabelTable(const labelfill::Table& tableIn, bool replace)
         for (const QString& n : std::as_const(orphans)) {
             if (rename.contains(n))
                 continue;
+            const QString role = labelfill::columnRole(n);
+            if (role.isEmpty()) {
+                for (int c = 0; c < names.size(); ++c)
+                    if (!used.contains(names[c])) {
+                        rename.insert(n, names[c]);
+                        used.insert(names[c]);
+                        break;
+                    }
+                if (!rename.contains(n))
+                    dropFields << n;
+                continue;
+            }
             for (int c = 0; c < names.size(); ++c)
-                if (!used.contains(names[c])) {
+                if (labelfill::columnRoleSet(names[c]).contains(role) && labelfill::columnRoleSet(names[c]).size() > 1) {
                     rename.insert(n, names[c]);
-                    used.insert(names[c]);
+                    shared.insert(names[c]);
                     break;
                 }
+            if (!rename.contains(n))
+                dropFields << n;
+        }
+    }
+    // Unveränderte Vorlage (Adressen): der Text ist noch so, wie ihn der Zweck angelegt hat oder wie ihn ein früherer Import baute
+    bool rebuild = false;
+    TextParagraph rebuildBase;
+    if (ids.size() == 1 && Options::instance().text(QStringLiteral("doc/label/purpose")) == QLatin1String("addresses")) {
+        if (const auto* t = m_editor.document().findAs<TextObject>(ids.first()); t && !t->paragraphs().isEmpty()) {
+            const QString plain = plainOf(t->paragraphs());
+            const TextParagraph base = t->paragraphs().first();
+            const LabelPurposeInfo& info = labelPurposeInfo(LabelPurpose::Addresses);
+            const labelfill::Table stock = labelfill::Table::withColumns(info.columns);
+            rebuild = plain == plainOf(labelfill::addressLayout(stock, CharFormat()))
+                      || (old.columnCount() > 0 && (plain == plainOf(labelfill::addressLayout(old, CharFormat())) || plain == plainOf(labelfill::listLayout(old, base))));
+            if (rebuild)
+                rebuildBase = base;
         }
     }
     // Texte anfassen: Umbenennen, sonst Beispiel erkennen bzw. Adressblock
     {
         Transaction tx(m_editor.document(), tr("Liste importieren"));
         bool changed = false;
-        if (!present.isEmpty()) {
+        if (rebuild) {
+            // Adressblock aus den Spalten der Liste: eine Zeile je Spalte
+            const QList<TextParagraph> paras = labelfill::listLayout(table, rebuildBase);
+            tx.modify<TextObject>(ids.first(), [&](TextObject& o) { o.setParagraphs(paras); });
+            changed = true;
+        } else if (!present.isEmpty()) {
             for (NodeId id : ids) {
                 const auto* t = m_editor.document().findAs<TextObject>(id);
                 if (!t)
@@ -686,6 +771,10 @@ bool MainWindow::importLabelTable(const labelfill::Table& tableIn, bool replace)
                     any = renameInParagraphs(paras, it.key(), temp.value(it.key())) || any;
                 for (auto it = rename.cbegin(); it != rename.cend(); ++it)
                     renameInParagraphs(paras, temp.value(it.key()), it.value());
+                for (const QString& column : std::as_const(shared))
+                    any = collapseRepeated(paras, column) || any;
+                for (const QString& n : std::as_const(dropFields))
+                    any = removeFromParagraphs(paras, n) || any;
                 if (any) {
                     tx.modify<TextObject>(id, [&](TextObject& o) { o.setParagraphs(paras); });
                     changed = true;
@@ -773,6 +862,28 @@ bool MainWindow::importLabelTable(const labelfill::Table& tableIn, bool replace)
     updateLabelMode();
     updateLabelTable();
     showLabelBand();
+    // Hinweis: was der Import vom Etikett genommen hat und welche Spalten dort fehlen
+    if (!rebuild) {
+        QStringList notes;
+        if (!dropFields.isEmpty()) {
+            QStringList shown;
+            for (const QString& n : std::as_const(dropFields))
+                shown << QStringLiteral("{%1}").arg(n);
+            notes << tr("Vom Etikett entfernt: %1 (nicht in der Liste).").arg(shown.join(QStringLiteral(", ")));
+        }
+        QStringList absent;
+        for (const QString& n : names)
+            if (!labelfill::isCountColumn(n) && !labelFieldUsed(n))
+                absent << QStringLiteral("«%1»").arg(n);
+        if (!absent.isEmpty() && !present.isEmpty())
+            notes << tr("Nicht auf dem Etikett: %1. Mit «Feld einfügen» ergänzen.").arg(absent.join(QStringLiteral(", ")));
+        if (!notes.isEmpty()) {
+            m_labelNote = notes.join(QLatin1Char(' '));
+            m_labelNoteUndo = false;
+            m_labelNoteMark = m_editor.document().undoMark();
+            updateLabelTable();
+        }
+    }
     return true;
 }
 
