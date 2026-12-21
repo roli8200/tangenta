@@ -1104,7 +1104,7 @@ In einem Etikettendokument zeigt die obere Leiste die Grösse als «Etikett 70 �
 
 **Jedes Etikett einzeln:** Über dem Etikett steht die **Etikettenleiste**. Mit ihr bearbeiten Sie jedes Etikett für sich, ohne die gemeinsame Gestaltung zu verlieren. Sie erscheint bei jedem Etikettendokument mit einer Seite, auch bei älteren; einschalten müssen Sie nichts. Mehrseitige alte Dokumente haben sie nicht. Siehe [Die Etikettenleiste](#simple-labels-strip).
 
-**Links das Etikett, rechts die Liste:** Rechts neben dem Etikett steht die Liste **Was steht drauf?**, daneben die fertigen **Bogen**. Die Liste ist eine Tabelle mit den Spalten des Zwecks (zum Beispiel Vorname, Nachname, Strasse, PLZ, Ort) und der Spalte **Anzahl** (Vorgabe 1; **ganzer Bogen** füllt alle freien Plätze). Zellen bearbeiten Sie direkt; unter der letzten Zeile wächst die Liste von selbst. Dazu:
+**Links das Etikett, rechts die Liste:** Rechts neben dem Etikett steht der Abschnitt **Liste**, daneben die fertigen **Bogen**. Die Liste ist eine Tabelle mit den Spalten des Zwecks (zum Beispiel Vorname, Nachname, Strasse, PLZ, Ort) und der Spalte **Anzahl** (Vorgabe 1; **ganzer Bogen** füllt alle freien Plätze). Zellen bearbeiten Sie direkt; unter der letzten Zeile wächst die Liste von selbst. Dazu:
 
 - **Importieren …** holt eine Liste aus Excel, Calc oder einer CSV-Datei (bei mehreren Blättern fragt TANGENTA nach dem Blatt). Danach prüfen Sie im Dialog [Liste importieren](#simple-labels-import), ob die erste Zeile Spaltenüberschriften sind und wie die Spalten heissen. Enthält die Liste schon Zeilen, fragt es: ersetzen oder anhängen.
 - **+ Zeile** fügt eine leere Zeile an. Aus Excel kopierte Zellen oder eine Liste von Zeilen fügen Sie mit `Strg+V` ein; sie legen Zeilen an.
@@ -1123,11 +1123,11 @@ Leere Felder ergeben keine Leerzeile: Eine Zeile, die nur aus leeren Feldern bes
 
 ### Die Etikettenleiste {#simple-labels-strip}
 
-Die Leiste steht über dem Etikett; in den anderen Perspektiven steht sie zuoberst im Andockfenster **Etiketten** ([Etiketten](12-dateien.md#labels-dock)) und ist dort schmaler, in drei Zeilen. Von links nach rechts:
+Die Leiste steht über dem Etikett; in den anderen Perspektiven steht sie zuoberst im Andockfenster **Etiketten** ([Etiketten](12-dateien.md#labels-dock)) und ist dort eine schmale Karte in vier Zeilen (**Alle | Nur dieses** und **Daten | Platzhalter** gleich breit nebeneinander; zusätzlich **Feld einfügen ▾**). Von links nach rechts:
 
-- **◀ Etikett 4 von 12 ▶:** blättert durch die Etiketten. Die Nummer können Sie auch eintippen, um gleich dorthin zu springen. `Bild↑` und `Bild↓` blättern ebenfalls. Auch eine Zeile in der Liste oder ein Etikett im Bogen anzuklicken führt dorthin.
+- **◀ Etikett 4 von 12 ▶** (im Andockfenster **◀ 4 von 12 ▶**) blättert durch die Etiketten. Die Nummer können Sie auch eintippen, um gleich dorthin zu springen. `Bild↑` und `Bild↓` blättern ebenfalls. Auch eine Zeile in der Liste oder ein Etikett im Bogen anzuklicken führt dorthin.
 - **+ Neues Etikett** (`Strg+Enter`, auch beim Schreiben): legt hinter dem jetzigen eine Kopie an, schaltet auf **Nur dieses Etikett** und markiert den ersten Text; tippen Sie einfach drüber. Dasselbe tut ein Klick auf einen freien Platz im Bogen. Ein Dokument ohne Liste (zum Beispiel Absender) bekommt dabei die Liste von selbst.
-- **Alle Etiketten | Nur dieses Etikett:** der Schalter, siehe unten.
+- **Alle Etiketten | Nur dieses Etikett** (im Andockfenster **Alle | Nur dieses**): der Schalter, siehe unten.
 - **Wie die anderen:** nimmt alle eigenen Werte des jetzigen Etiketts zurück. Der Knopf ist nur aktiv, wenn das Etikett eigene Werte hat.
 - **Anzahl:** wie oft das Etikett gedruckt wird; **ganzer Bogen** füllt alle freien Plätze.
 - **Daten | Platzhalter:** zeigt auf dem Etikett die Werte der Liste (Vorgabe) oder die Felder als {Name}, dezent hinterlegt (nur am Bildschirm). In **Platzhalter** bearbeitet das Textwerkzeug die Vorlage direkt. Die Wahl gilt für das Dokument und bleibt beim Speichern erhalten.
@@ -1158,7 +1158,7 @@ Haben bei **Alle Etiketten** einzelne Etiketten einen eigenen Wert, behalten sie
 
 ### Die Liste und die Bogen {#simple-labels-list}
 
-Das Andockfenster rechts neben dem Etikett: die Liste **Was steht drauf?** und die fertigen Bogen, wie oben beschrieben. In «Fortgeschritten» ist es ein normales Andockfenster **Etiketten** mit Titelleiste (schliessbar, verschiebbar) und oben dem Ablauf **1 Bogen**, **2 Liste**, **3 Gestalten**, **4 Drucken**; siehe [Etiketten](12-dateien.md#labels-dock).
+Das Andockfenster rechts neben dem Etikett: die Abschnitte **Liste** (Titel, rechts leise die Zahl der Zeilen und die Datei; **Importieren …** ist nur blau, solange die Liste leer ist) und **Bogen** (die fertigen Bogen; **Drucken** ist der blaue Knopf), nebeneinander. Jeder Befehl steht dort genau einmal; **Feld einfügen** und **Etikettenbogen …** liegen in der oberen Leiste. In «Fortgeschritten» ist es ein normales Andockfenster **Etiketten** mit Titelleiste (schliessbar, verschiebbar), oben die Etikettenkarte, darunter die beiden Abschnitte untereinander, auf- und zuklappbar; siehe [Etiketten](12-dateien.md#labels-dock).
 
 ### Liste importieren {#simple-labels-import}
 
