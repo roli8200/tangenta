@@ -523,10 +523,26 @@ void TextObject::setHyphenate(bool on)
 namespace {
 bool s_highlightFields = false;
 bool s_markMerged = false;
+QStringList s_knownFields;
 thread_local bool t_screenPaint = false;
 thread_local bool t_nameFields = false; // fieldAt: eingesetzte Werte mit dem Feldnamen als Hinweistext bauen
 bool highlightActive() { return s_highlightFields && t_screenPaint; }
 bool markMergedActive() { return s_markMerged && t_screenPaint; }
+// Unbekanntes Feld (Etiketten): nicht in der Liste, die Liste hat Spalten
+bool unknownField(const QString& name)
+{
+    if (s_knownFields.isEmpty())
+        return false;
+    for (const QString& k : s_knownFields)
+        if (k == name)
+            return false;
+    return true;
+}
+QTextCharFormat unknownFormat(QTextCharFormat f)
+{
+    f.setBackground(QColor(0xf5, 0x9e, 0x0b, 110)); // Warnfarbe
+    return f;
+}
 const QRegularExpression& mergePattern();
 } // namespace
 
@@ -589,7 +605,8 @@ std::unique_ptr<QTextDocument> TextObject::toDocument(bool withHyphens) const
                     const QRegularExpressionMatch m = it.next();
                     if (m.capturedStart() > last)
                         segments.append({merged.text.mid(last, m.capturedStart() - last), runFormat});
-                    segments.append({m.captured(0), marked});
+                    const QString fname = (m.capturedLength(1) > 0 ? m.captured(1) : m.captured(2)).trimmed();
+                    segments.append({m.captured(0), unknownField(fname) ? unknownFormat(runFormat) : marked});
                     last = m.capturedEnd();
                 }
                 if (last < merged.text.size())
@@ -610,7 +627,7 @@ std::unique_ptr<QTextDocument> TextObject::toDocument(bool withHyphens) const
                         segments.append({mergeRecord().values.value(name), named});
                     }
                     else
-                        segments.append({m.captured(0), runFormat});
+                        segments.append({m.captured(0), mergeRecord().blankUnknown ? unknownFormat(runFormat) : runFormat});
                     last = m.capturedEnd();
                 }
                 if (last < run.text.size())
@@ -766,6 +783,11 @@ void TextObject::setDefaultMergeRecord(const MergeRecord& record)
 void TextObject::setHighlightFields(bool on)
 {
     s_highlightFields = on;
+}
+
+void TextObject::setKnownFields(const QStringList& names)
+{
+    s_knownFields = names;
 }
 
 void TextObject::setMarkMergedValues(bool on)
@@ -929,7 +951,10 @@ QString TextObject::applyMerge(const QString& text, const MergeRecord& record)
         const QRegularExpressionMatch m = it.next();
         const QString name = (m.capturedLength(1) > 0 ? m.captured(1) : m.captured(2)).trimmed();
         out += text.mid(last, m.capturedStart() - last);
-        out += record.values.contains(name) ? record.values.value(name) : m.captured(0);
+        if (record.values.contains(name))
+            out += record.values.value(name);
+        else if (!(record.blankUnknown && !t_screenPaint))
+            out += m.captured(0);
         last = m.capturedEnd();
     }
     return out + text.mid(last);
@@ -1037,7 +1062,7 @@ const TextObject::Cache& TextObject::cache() const
 {
     if (hasFields()) {
         const FieldContext f = fieldContext();
-        std::shared_ptr<const Cache>& slot = m_fieldCaches[{f.page, f.count, mergeRecord().id + (shrinkState().on ? 0x40000000 : 0) + (highlightActive() ? 0x20000000 : 0), hasVariables() ? m_variableRevision : 0}];
+        std::shared_ptr<const Cache>& slot = m_fieldCaches[{f.page, f.count, mergeRecord().id + (shrinkState().on ? 0x40000000 : 0) + (highlightActive() ? 0x20000000 + int(qHash(s_knownFields.join(QLatin1Char('|'))) & 0xFFFFF) : 0) + (t_screenPaint ? 0x10000000 : 0), hasVariables() ? m_variableRevision : 0}];
         if (!slot)
             slot = buildCache();
         m_cache = slot; // Folgerahmen teilen den zuletzt gesetzten

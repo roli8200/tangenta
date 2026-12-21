@@ -5,6 +5,7 @@
 #include <QHash>
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 namespace vek::labelfill {
 
@@ -36,7 +37,16 @@ void trackChange(QList<ValuePiece>& pieces, int pos, int removed, int added, con
 struct ValueResult {
     QList<TextParagraph> paragraphs;       // die Vorlage mit den Platzhaltern an ihren Stücken
     QHash<QString, QString> values;        // geänderte Werte je Spalte
+    // Felder, deren Wert man ganz gelöscht hat: sie kommen aus der Vorlage weg, die Zelle bleibt (ROKA 21.12.: Feld löschen
+    // löscht nie Daten). Ein Feld, dessen Wert schon vorher leer war, bleibt stehen.
+    QStringList removed;
 };
 ValueResult valueBack(const QList<TextParagraph>& edited, const QList<ValuePiece>& pieces);
+
+// Getippte {Name} in der Vorlage: Gross-/Kleinschreibung wie die Spalte (ohne Rücksicht auf sie verglichen). Namen ohne Spalte
+// stehen danach in unknown (ohne Doppelte, in der Reihenfolge des Textes). Liefert true, wenn sich ein Name geändert hat.
+bool adoptFields(QList<TextParagraph>& paragraphs, const QStringList& columns, QStringList* unknown);
+// Alle {Name} der Absätze, in der Reihenfolge, ohne Doppelte
+QStringList fieldNames(const QList<TextParagraph>& paragraphs);
 
 } // namespace vek::labelfill

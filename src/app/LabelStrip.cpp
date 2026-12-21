@@ -118,15 +118,6 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     c->addSpacing(4);
     c->addWidget(m_count);
     c->addSpacing(4);
-    m_more = tool(QStringLiteral("labelStripMore"), QStringLiteral("⋯"), tr("Mehr"));
-    m_more->setPopupMode(QToolButton::InstantPopup);
-    m_menu = new QMenu(m_more);
-    m_menu->setObjectName(QStringLiteral("labelStripMenu"));
-    m_namesAction = m_menu->addAction(tr("Felder als {Name} zeigen"));
-    m_namesAction->setCheckable(true);
-    m_namesAction->setToolTip(tr("Statt der Werte der Liste die Namen der Felder zeigen, z. B. {Vorname}, um die Vorlage umzubauen"));
-    m_more->setMenu(m_menu);
-    c->addWidget(m_more);
 
     // Zeile D: Gestaltung
     m_rowD = new QWidget(this);
@@ -153,6 +144,30 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     m_designDelete = new QMenu(tr("Gestaltung löschen"), m_designMenu);
     m_designDelete->setObjectName(QStringLiteral("labelStripDesignDelete"));
     d->addWidget(m_design);
+    d->addSpacing(10);
+    // «Daten | Platzhalter»: das Etikett mit den Werten der Zeile oder mit den Feldern als {Name}
+    m_data = new QPushButton(tr("Daten"), this);
+    m_data->setObjectName(QStringLiteral("labelStripData"));
+    m_data->setToolTip(tr("Das Etikett zeigt die Werte der Liste"));
+    m_names = new QPushButton(tr("Platzhalter"), this);
+    m_names->setObjectName(QStringLiteral("labelStripNames"));
+    m_names->setToolTip(tr("Das Etikett zeigt die Felder als {Name}, z. B. {Vorname}: so baut man die Vorlage um und tippt neue Felder"));
+    auto* view = new QButtonGroup(this);
+    view->setExclusive(true);
+    for (QPushButton* t : {m_data, m_names}) {
+        t->setCheckable(true);
+        t->setFocusPolicy(Qt::NoFocus);
+        t->setCursor(Qt::PointingHandCursor);
+        t->setProperty("segment", true);
+        d->addWidget(t);
+    }
+    view->addButton(m_data, 0);
+    view->addButton(m_names, 1);
+    m_data->setChecked(true);
+    connect(view, &QButtonGroup::idClicked, this, [this](int id) {
+        if (!m_busy)
+            emit fieldNamesChanged(id == 1);
+    });
     connect(m_designCopy, &QAction::triggered, this, [this] { emit newDesignRequested(true); });
     connect(m_designEmpty, &QAction::triggered, this, [this] { emit newDesignRequested(false); });
     connect(m_designRename, &QAction::triggered, this, &LabelStrip::renameDesignRequested);
@@ -168,7 +183,12 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     m_hint->setWordWrap(true);
     m_hint->setTextFormat(Qt::RichText); // mit dem Link «Auch dort ändern»
     m_hint->setTextInteractionFlags(Qt::TextBrowserInteraction);
-    connect(m_hint, &QLabel::linkActivated, this, [this] { emit alsoThereRequested(); });
+    connect(m_hint, &QLabel::linkActivated, this, [this](const QString& href) {
+        if (href == QLatin1String("undo"))
+            emit undoHintRequested();
+        else
+            emit alsoThereRequested();
+    });
     m_hint->hide();
     top->addWidget(m_hint);
 
@@ -188,12 +208,17 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
         if (!m_busy)
             emit countChanged(v);
     });
-    connect(m_namesAction, &QAction::toggled, this, [this](bool on) {
-        if (!m_busy)
-            emit fieldNamesChanged(on);
-    });
 
     theme::bind(this, [this] {
+        // «Daten | Platzhalter»: eigenes Stylesheet je Knopf (die Auswahl über das Eltern-Stylesheet griff hier nicht)
+        const QString segment = theme::css(QStringLiteral(
+            "QPushButton { padding: 3px 10px; border: 1px solid @fieldBorder; background: @field; color: @text; }"
+            "QPushButton:checked { background: @checked; color: @text; border-color: @blue; }"));
+        m_data->setStyleSheet(segment + QStringLiteral("QPushButton { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }"));
+        m_names->setStyleSheet(segment + QStringLiteral("QPushButton { border-top-right-radius: 4px; border-bottom-right-radius: 4px; border-left: 0; }"));
+        // dasselbe für «Alle | Nur dieses»: im Andockfenster griff die Auswahl über das Elternfenster nicht
+        m_all->setStyleSheet(m_data->styleSheet());
+        m_only->setStyleSheet(m_names->styleSheet());
         setStyleSheet(theme::css(QStringLiteral(R"(
             QFrame#labelStrip { background: transparent; }
             QFrame#labelStrip QPushButton[segment="true"] { padding: 3px 10px; border: 1px solid @fieldBorder; background: @field; color: @text; }
@@ -237,8 +262,10 @@ void LabelStrip::setState(const State& s)
         const QSignalBlocker block(m_count);
         m_count->setValue(s.count);
     }
-    m_namesAction->setEnabled(s.hasFields || s.fieldsAsNames);
-    m_namesAction->setChecked(s.fieldsAsNames);
+    m_data->setEnabled(s.hasFields || s.fieldsAsNames);
+    m_names->setEnabled(s.hasFields || s.fieldsAsNames);
+    m_data->setChecked(!s.fieldsAsNames);
+    m_names->setChecked(s.fieldsAsNames);
     // Gestaltung: Menü neu aufbauen
     {
         const QStringList names = s.designNames.isEmpty() ? QStringList{tr("Gestaltung 1")} : s.designNames;
@@ -272,7 +299,8 @@ void LabelStrip::setState(const State& s)
         m_designMenu->addMenu(m_designDelete);
     }
     m_hint->setVisible(!s.hint.isEmpty());
-    m_hint->setText(s.hint.toHtmlEscaped() + (s.alsoThere ? QStringLiteral(" · <a href=\"also\">%1</a>").arg(tr("Auch dort ändern")) : QString()));
+    m_hint->setText(s.hint.toHtmlEscaped() + (s.alsoThere ? QStringLiteral(" · <a href=\"also\">%1</a>").arg(tr("Auch dort ändern")) : QString())
+                    + (s.hintUndo ? QStringLiteral(" · <a href=\"undo\">%1</a>").arg(tr("Rückgängig")) : QString()));
     m_busy = false;
 }
 

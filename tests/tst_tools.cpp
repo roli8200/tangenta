@@ -2989,7 +2989,7 @@ private slots:
         Options& o = Options::instance();
         for (const char* key : {"labels", "name", "w", "h", "cols", "rows", "left", "top", "hgap", "vgap", "sheetW", "sheetH", "shape", "corner",
                                 "outer", "hole", "extra", "start", "fill", "repeat", "marks", "purpose", "used", "table", "design", "cur",
-                                "scope", "v"})
+                                "scope", "v", "names"})
             o.set(QStringLiteral("doc/label/") + QLatin1String(key), o.defaultValue(QStringLiteral("doc/label/") + QLatin1String(key)));
     }
 
@@ -5211,7 +5211,7 @@ private slots:
             QVERIFY(back.values.isEmpty());
             QCOMPARE(flatText(back.paragraphs).section(QLatin1Char('\n'), 0, 0), QStringLiteral("Absender: X{Vorname} {Nachname}"));
         }
-        // Wert ganz löschen: der Platzhalter bleibt, die Zelle wird leer
+        // Wert ganz löschen: das Feld verlässt die Vorlage, die Zelle bleibt (ROKA 21.12.: Feld löschen löscht nie Daten)
         {
             QList<labelfill::ValuePiece> pieces = view.pieces;
             QList<TextParagraph> edited = view.paragraphs;
@@ -5219,9 +5219,9 @@ private slots:
             labelfill::trackChange(pieces, 10, 3, 0, QString());
             QCOMPARE(pieces[0].length, 0);
             back = labelfill::valueBack(edited, pieces);
-            QCOMPARE(back.values.value(QStringLiteral("Vorname")), QString());
-            QVERIFY(back.values.contains(QStringLiteral("Vorname")));
-            QCOMPARE(flatText(back.paragraphs).section(QLatin1Char('\n'), 0, 0), QStringLiteral("Absender: {Vorname} {Nachname}"));
+            QVERIFY(back.values.isEmpty());
+            QCOMPARE(back.removed, QStringList({QStringLiteral("Vorname")}));
+            QCOMPARE(flatText(back.paragraphs).section(QLatin1Char('\n'), 0, 0), QStringLiteral("Absender:  {Nachname}"));
         }
         // Auswahl über eine Feldgrenze («x Mus» von «Max Muster»): beide Felder bleiben, der Rest bleibt Wert
         {
@@ -5538,13 +5538,15 @@ private slots:
         strip->nextButton()->click();
         QCOMPARE(labelmodel::read(doc).cur, 1);
         QCOMPARE(window.labelStrip()->numberBox()->value(), 2); // dieselbe Anzeige in beiden Leisten
-        // «Platzhalter | Daten» gibt es nicht mehr: «Felder als {Name} zeigen» im Menü
+        // «Daten | Platzhalter» steht in der Leiste (nicht im Kopf des Andockfensters), die Wahl gilt je Dokument
         QVERIFY(!window.labelHeader()->findChild<QPushButton*>(QStringLiteral("simpleLabelDockPlaceholders")));
-        QVERIFY(strip->fieldNamesAction()->isEnabled() && !strip->fieldNamesAction()->isChecked());
-        strip->fieldNamesAction()->setChecked(true);
+        QVERIFY(strip->dataButton()->isEnabled() && strip->dataButton()->isChecked() && !strip->namesButton()->isChecked());
+        strip->namesButton()->click();
         QVERIFY(!window.labelDataView() && TextObject::highlightFields());
-        strip->fieldNamesAction()->setChecked(false);
+        QVERIFY(window.labelDockStrip()->namesButton()->isChecked() && labelmodel::namesView(doc));
+        strip->dataButton()->click();
         QVERIFY(window.labelDataView() && !TextObject::highlightFields() && TextObject::markMergedValues());
+        QVERIFY(!labelmodel::namesView(doc));
         resetLabelOptions();
     }
 
@@ -5624,13 +5626,19 @@ private slots:
         QCOMPARE(tmpl(), QStringLiteral("{Text} M8"));
         window.goLabel(1);
         QCOMPARE(tmpl(), QStringLiteral("{Text} M8")); // «Alle»: auch Etikett 2 hat den festen Text
-        // Wert ganz löschen: der Platzhalter geht nicht verloren
+        // Wert ganz löschen: das Feld (hier der ganze Text) verlässt das Etikett, die Zellen bleiben; Rückgängig bringt es zurück
         tool.beginEditing(id);
         tool.cursor().select(QTextCursor::Document);
         tool.cursor().removeSelectedText();
         tool.finishEditing();
+        QVERIFY(!doc.findAs<TextObject>(id));
+        QCOMPARE(labelfill::tableFromOptions().cell(0, 0), QStringLiteral("Schraubenn"));
+        QCOMPARE(labelfill::tableFromOptions().cell(1, 0), QStringLiteral("Muttern"));
+        QCOMPARE(labelfill::tableFromOptions().cell(2, 0), QStringLiteral("Dübel"));
+        doc.undo();
+        QVERIFY(doc.findAs<TextObject>(id));
         QVERIFY(tmpl().contains(QStringLiteral("{Text}")));
-        QCOMPARE(labelfill::tableFromOptions().cell(1, 0), QString());
+        window.goLabel(1);
         // Strg+Enter beim Schreiben: neues Etikett (das Fenster bekommt die Taste), der Text wird vorher übernommen
         tool.beginEditing(id);
         tool.cursor().movePosition(QTextCursor::End);
@@ -5641,8 +5649,505 @@ private slots:
         window.newLabel();
         QVERIFY(!tool.editing());
         QCOMPARE(labelmodel::labelCount(labelmodel::read(doc)), rowsBefore + 1);
-        QCOMPARE(labelfill::tableFromOptions().cell(1, 0), QStringLiteral("x"));
+        // der Text steht als fester Text hinter dem Wert («{Text} M8»): die Zelle bleibt
+        QCOMPARE(labelfill::tableFromOptions().cell(1, 0), QStringLiteral("Muttern"));
+        QCOMPARE(window.canvas()->editor().document().findAs<TextObject>(id)->plainText(), QStringLiteral("{Text} M8x"));
         resetLabelOptions();
+    }
+
+    // ROKA 21.12.2026 (Build 761): getippte {Name} sind Platzhalter, Feld löschen lässt die Daten stehen
+private:
+    // Der Text, den das Etikett der Zeile zeigt: Vorlage mit den Werten der Zeile
+    static QString shownText(Document& doc, NodeId id, int row)
+    {
+        const auto* t = doc.findAs<TextObject>(id);
+        return t ? TextObject::applyMerge(t->plainText(), labelfill::tableFromOptions().record(row)) : QString();
+    }
+    NodeId addFixedText(MainWindow& window, const QString& text)
+    {
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(40, 10));
+        t->setPlainText(text, CharFormat(QStringLiteral("Arial"), 10));
+        t->setTransform(QTransform::fromTranslate(2, 30));
+        t->setName(QStringLiteral("Fest"));
+        return window.canvas()->editor().addObject(std::move(t), QStringLiteral("Fest"));
+    }
+    void typeInto(MainWindow& window, NodeId id, const QString& text, bool replaceAll = false)
+    {
+        TextTool& tool = window.canvas()->textTool();
+        tool.beginEditing(id);
+        if (replaceAll)
+            tool.cursor().select(QTextCursor::Document);
+        else
+            tool.cursor().movePosition(QTextCursor::End);
+        tool.cursor().insertText(text);
+        tool.finishEditing();
+    }
+
+private slots:
+    void labelTypedPlaceholderReplaced()
+    {
+        PerspectiveScope scope;
+        for (const int sc : {0, 1}) {
+            for (const bool names : {false, true}) {
+                std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+                MainWindow& window = *w;
+                Document& doc = window.canvas()->editor().document();
+                const int col = int(labelfill::tableFromOptions().columns().size());
+                window.addLabelColumn(QStringLiteral("Strasse"));
+                window.setLabelCell(0, col, QStringLiteral("Bahnhofstr. 1"));
+                window.setLabelCell(1, col, QStringLiteral("Hauptstr. 3"));
+                window.setLabelCell(2, col, QStringLiteral("Dorfweg 5"));
+                window.setLabelScope(sc);
+                window.setLabelDataView(!names);
+                const NodeId field = window.labelTextObjects().first();
+                const NodeId fixed = addFixedText(window, QStringLiteral("Fest"));
+                const QString tag = QStringLiteral("scope %1 names %2").arg(sc).arg(names);
+                // Feld-Text
+                typeInto(window, field, QStringLiteral(" {Strasse}"));
+                QVERIFY2(shownText(doc, field, 0).contains(QStringLiteral("Bahnhofstr. 1")), qPrintable(tag + ": Feld-Text " + shownText(doc, field, 0)));
+                // fester Text ohne Feld
+                typeInto(window, fixed, QStringLiteral(" {Strasse}"));
+                QVERIFY2(shownText(doc, fixed, 0).contains(QStringLiteral("Bahnhofstr. 1")), qPrintable(tag + ": fester Text " + shownText(doc, fixed, 0)));
+                window.goLabel(1);
+                // «Alle»: auch Etikett 2 hat den Platzhalter; «Nur dieses»: nur Etikett 1
+                QVERIFY2(shownText(doc, fixed, 1).contains(QStringLiteral("Hauptstr. 3")) == (sc == 0), qPrintable(tag + ": fester Text Etikett 2 " + shownText(doc, fixed, 1)));
+                resetLabelOptions();
+            }
+        }
+    }
+
+private:
+    // Spalte Strasse mit drei Werten (von Hand getippte Liste)
+    void addStreetColumn(MainWindow& window)
+    {
+        const int col = int(labelfill::tableFromOptions().columns().size());
+        window.addLabelColumn(QStringLiteral("Strasse"));
+        window.setLabelCell(0, col, QStringLiteral("Bahnhofstr. 1"));
+        window.setLabelCell(1, col, QStringLiteral("Hauptstr. 3"));
+        window.setLabelCell(2, col, QStringLiteral("Dorfweg 5"));
+    }
+    static QStringList columnCells(const QString& column)
+    {
+        const labelfill::Table t = labelfill::tableFromOptions();
+        const int c = int(t.columns().indexOf(column));
+        QStringList out;
+        for (int r = 0; r < t.rowCount() && r < 3; ++r) // die leere Schlusszeile zählt nicht
+            out << (c >= 0 ? t.cell(r, c) : QStringLiteral("<keine Spalte>"));
+        return out;
+    }
+    static QString hintText(MainWindow& window) { return window.labelStrip()->hintLabel()->text(); }
+    // Zeile 2 des Textes im Textwerkzeug löschen (samt Zeilenwechsel)
+    void deleteSecondLine(MainWindow& window, NodeId id)
+    {
+        TextTool& tool = window.canvas()->textTool();
+        tool.beginEditing(id);
+        QTextCursor& c = tool.cursor();
+        c.movePosition(QTextCursor::Start);
+        c.movePosition(QTextCursor::EndOfBlock);
+        c.movePosition(QTextCursor::End, QTextCursor::KeepAnchor);
+        c.removeSelectedText();
+        tool.finishEditing();
+    }
+
+private slots:
+    void labelTypedPlaceholderOnBoundText()
+    {
+        PerspectiveScope scope;
+        for (const bool names : {false, true}) {
+            std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+            MainWindow& window = *w;
+            Document& doc = window.canvas()->editor().document();
+            addStreetColumn(window);
+            window.setLabelScope(1);
+            window.setLabelDataView(!names);
+            const NodeId fixed = addFixedText(window, QStringLiteral("Fest"));
+            // erster eigener Text (Nur dieses): wird zur Textspalte, der Platzhalter darin gilt trotzdem
+            typeInto(window, fixed, QStringLiteral("Adresse {Strasse}"), true);
+            QVERIFY2(shownText(doc, fixed, 0).contains(QStringLiteral("Bahnhofstr. 1")), qPrintable(shownText(doc, fixed, 0)));
+            QCOMPARE(columnCells(QStringLiteral("Strasse")), QStringList({"Bahnhofstr. 1", "Hauptstr. 3", "Dorfweg 5"}));
+            resetLabelOptions();
+        }
+    }
+
+    void labelNewPlaceholderCreatesColumn()
+    {
+        PerspectiveScope scope;
+        for (const int sc : {0, 1})
+            for (const bool names : {false, true}) {
+                std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+                MainWindow& window = *w;
+                Document& doc = window.canvas()->editor().document();
+                window.setLabelScope(sc);
+                window.setLabelDataView(!names);
+                const NodeId id = window.labelTextObjects().first();
+                const QString tag = QStringLiteral("scope %1 names %2").arg(sc).arg(names);
+                const QStringList before = labelfill::tableFromOptions().columns();
+                typeInto(window, id, QStringLiteral(" {Neu}"));
+                const QStringList after = labelfill::tableFromOptions().columns();
+                QVERIFY2(after == before + QStringList({QStringLiteral("Neu")}), qPrintable(tag + ": " + after.join(',')));
+                QCOMPARE(columnCells(QStringLiteral("Neu")), QStringList({"", "", ""}));
+                QVERIFY(hintText(window).contains(QStringLiteral("Neue Spalte «Neu» in der Liste: tragen Sie dort die Werte ein.")));
+                QVERIFY(hintText(window).contains(QStringLiteral("Rückgängig")));
+                // ein Schritt: Text und Spalte
+                doc.undo();
+                QCOMPARE(labelfill::tableFromOptions().columns(), before);
+                QVERIFY(!doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Neu}")));
+                doc.redo();
+                QCOMPARE(labelfill::tableFromOptions().columns(), after);
+                QVERIFY(doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Neu}")));
+                // Zellen eintragen: die Daten erscheinen auf dem Etikett
+                window.setLabelCell(0, int(after.size()) - 1, QStringLiteral("Wert A"));
+                QVERIFY(shownText(doc, id, 0).contains(QStringLiteral("Wert A")));
+                // der Link «Rückgängig» der Hinweiszeile
+                resetLabelOptions();
+            }
+    }
+
+    void labelNewPlaceholderHintUndoLink()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Document& doc = window.canvas()->editor().document();
+        const NodeId id = window.labelTextObjects().first();
+        const QStringList before = labelfill::tableFromOptions().columns();
+        typeInto(window, id, QStringLiteral(" {Neu}"));
+        QVERIFY(labelfill::tableFromOptions().columns().contains(QStringLiteral("Neu")));
+        window.undoLabelNote(); // wie der Klick auf «Rückgängig»
+        QCOMPARE(labelfill::tableFromOptions().columns(), before);
+        QVERIFY(!doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Neu}")));
+        QVERIFY(!hintText(window).contains(QStringLiteral("Neue Spalte")));
+        resetLabelOptions();
+    }
+
+    void labelNewPlaceholderImportedList()
+    {
+        PerspectiveScope scope;
+        for (const bool names : {false, true}) {
+            std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+            MainWindow& window = *w;
+            Document& doc = window.canvas()->editor().document();
+            // Die Liste stammt aus einem Import
+            labelfill::Settings st;
+            labelfill::Table t = labelfill::tableFromOptions(&st);
+            t.source = QStringLiteral("empfaenger.csv");
+            Options::instance().apply({{QStringLiteral("doc/label/table"), labelfill::toJson(t, st)}});
+            window.updateLabelTable();
+            window.setLabelDataView(!names);
+            const NodeId id = window.labelTextObjects().first();
+            const QStringList before = labelfill::tableFromOptions().columns();
+            typeInto(window, id, QStringLiteral(" {Neu}"));
+            QCOMPARE(labelfill::tableFromOptions().columns(), before); // keine neue Spalte
+            QVERIFY(doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Neu}"))); // der Platzhalter bleibt
+            QVERIFY2(hintText(window).contains(QStringLiteral("Die importierte Liste hat keine Spalte «Neu». Vorhandene Spalten: Text")),
+                     qPrintable(hintText(window)));
+            // druckt leer, am Bildschirm unbekanntes Feld
+            const TextObject::MergeRecord rec = labelfill::tableFromOptions().record(0);
+            QCOMPARE(TextObject::applyMerge(QStringLiteral("a {Neu} b"), rec), QStringLiteral("a  b"));
+            {
+                const TextObject::ScreenScope screen;
+                QCOMPARE(TextObject::applyMerge(QStringLiteral("a {Neu} b"), rec), QStringLiteral("a {Neu} b"));
+            }
+            resetLabelOptions();
+        }
+    }
+
+    void labelTypoColumnRemovedAgain()
+    {
+        PerspectiveScope scope;
+        for (const int sc : {0, 1}) {
+            std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+            MainWindow& window = *w;
+            Document& doc = window.canvas()->editor().document();
+            window.setLabelScope(sc);
+            window.setLabelDataView(false);
+            const NodeId id = window.labelTextObjects().first();
+            const QStringList before = labelfill::tableFromOptions().columns();
+            typeInto(window, id, QStringLiteral(" {Stasse}"));
+            QVERIFY(labelfill::tableFromOptions().columns().contains(QStringLiteral("Stasse")));
+            // Vertippt: der Platzhalter wird korrigiert, die leere Spalte geht von selbst, alles in einem Schritt
+            TextTool& tool = window.canvas()->textTool();
+            tool.beginEditing(id);
+            tool.cursor().select(QTextCursor::Document);
+            tool.cursor().insertText(QStringLiteral("{Text} {Strasse}"));
+            tool.finishEditing();
+            QCOMPARE(labelfill::tableFromOptions().columns(), before + QStringList({QStringLiteral("Strasse")}));
+            QVERIFY(hintText(window).contains(QStringLiteral("Leere Spalte «Stasse» wieder entfernt.")) || hintText(window).contains(QStringLiteral("Neue Spalte «Strasse»")));
+            QVERIFY(hintText(window).contains(QStringLiteral("Stasse")));
+            doc.undo();
+            QVERIFY(labelfill::tableFromOptions().columns().contains(QStringLiteral("Stasse")));
+            QVERIFY(!labelfill::tableFromOptions().columns().contains(QStringLiteral("Strasse")));
+            resetLabelOptions();
+        }
+        // Spalte mit Daten: nie von selbst weg
+        {
+            std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+            MainWindow& window = *w;
+            window.setLabelDataView(false);
+            const NodeId id = window.labelTextObjects().first();
+            typeInto(window, id, QStringLiteral(" {Stasse}"));
+            window.setLabelCell(0, int(labelfill::tableFromOptions().columns().indexOf(QStringLiteral("Stasse"))), QStringLiteral("Daten"));
+            typeInto(window, id, QStringLiteral("x"), false);
+            TextTool& tool = window.canvas()->textTool();
+            tool.beginEditing(id);
+            tool.cursor().select(QTextCursor::Document);
+            tool.cursor().insertText(QStringLiteral("{Text}"));
+            tool.finishEditing();
+            QVERIFY(labelfill::tableFromOptions().columns().contains(QStringLiteral("Stasse")));
+            QCOMPARE(columnCells(QStringLiteral("Stasse")).value(0), QStringLiteral("Daten"));
+            // Von Hand löschen fragt bei Daten, ohne Daten nicht
+            window.removeLabelColumn(int(labelfill::tableFromOptions().columns().indexOf(QStringLiteral("Stasse"))));
+            QVERIFY(!labelfill::tableFromOptions().columns().contains(QStringLiteral("Stasse")));
+            resetLabelOptions();
+        }
+    }
+
+    void labelDeleteFieldKeepsData()
+    {
+        PerspectiveScope scope;
+        for (const int sc : {0, 1})
+            for (const bool dataView : {false, true}) {
+                std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+                MainWindow& window = *w;
+                Document& doc = window.canvas()->editor().document();
+                addStreetColumn(window);
+                window.setLabelScope(sc);
+                const NodeId id = window.labelTextObjects().first();
+                const QString tag = QStringLiteral("scope %1 data %2").arg(sc).arg(dataView);
+                window.setLabelDataView(false);
+                typeInto(window, id, QStringLiteral("\n{Strasse}"));
+                QVERIFY2(doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Strasse}")), qPrintable(tag + ": " + doc.findAs<TextObject>(id)->plainText() + " / " + hintText(window)));
+                window.setLabelDataView(dataView);
+                const QStringList cells = columnCells(QStringLiteral("Strasse"));
+                const QStringList texts = columnCells(QStringLiteral("Text"));
+                const QStringList columns = labelfill::tableFromOptions().columns();
+                deleteSecondLine(window, id);
+                QVERIFY2(!doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Strasse}")), qPrintable(tag));
+                QCOMPARE(columnCells(QStringLiteral("Strasse")), cells);
+                QCOMPARE(columnCells(QStringLiteral("Text")), texts);
+                QCOMPARE(labelfill::tableFromOptions().columns(), columns);
+                QVERIFY2(hintText(window).contains(sc == 0 ? QStringLiteral("Feld {Strasse} vom Etikett entfernt (für alle). Die Daten in der Liste bleiben.")
+                                                            : QStringLiteral("Feld {Strasse} vom Etikett entfernt (nur dieses). Die Daten in der Liste bleiben.")),
+                         qPrintable(tag + ": " + hintText(window)));
+                // Rückgängig bringt das Feld zurück, Redo entfernt es wieder (ein Schritt)
+                doc.undo();
+                QVERIFY2(doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Strasse}")), qPrintable(tag));
+                QCOMPARE(columnCells(QStringLiteral("Strasse")), cells);
+                doc.redo();
+                QVERIFY(!doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Strasse}")));
+                QCOMPARE(columnCells(QStringLiteral("Strasse")), cells);
+                // andere Etiketten: bei «Alle» auch ohne das Feld, bei «Nur dieses» unverändert (hatten es nie)
+                window.goLabel(1);
+                QVERIFY(!doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Strasse}")));
+                QCOMPARE(columnCells(QStringLiteral("Strasse")), cells);
+                resetLabelOptions();
+            }
+    }
+
+    void labelOverwriteValueChangesOnlyOneCell()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        addStreetColumn(window);
+        window.setLabelScope(0);
+        const NodeId id = window.labelTextObjects().first();
+        window.setLabelDataView(false);
+        typeInto(window, id, QStringLiteral("\n{Strasse}"));
+        window.setLabelDataView(true);
+        TextTool& tool = window.canvas()->textTool();
+        tool.beginEditing(id);
+        QCOMPARE(tool.text(), QStringLiteral("Schrauben\nBahnhofstr. 1"));
+        tool.cursor().movePosition(QTextCursor::End);
+        tool.cursor().movePosition(QTextCursor::StartOfBlock, QTextCursor::KeepAnchor);
+        tool.cursor().insertText(QStringLiteral("Hauptstr. 3"));
+        tool.finishEditing();
+        QCOMPARE(columnCells(QStringLiteral("Strasse")), QStringList({"Hauptstr. 3", "Hauptstr. 3", "Dorfweg 5"}));
+        QVERIFY(window.canvas()->editor().document().findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Strasse}")));
+        resetLabelOptions();
+    }
+
+    void labelViewSwitchInStrip()
+    {
+        PerspectiveScope scope;
+        for (const Perspective p : {Perspective::Simple, Perspective::Advanced}) {
+            std::unique_ptr<MainWindow> w = captionsWindow(p);
+            MainWindow& window = *w;
+            Document& doc = window.canvas()->editor().document();
+            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            QVERIFY(strip && strip->dataButton() && strip->namesButton());
+            QVERIFY(strip->dataButton()->isChecked() && window.labelDataView());
+            strip->namesButton()->click();
+            QVERIFY(!window.labelDataView() && TextObject::highlightFields() && labelmodel::namesView(doc));
+            const NodeId id = window.labelTextObjects().first();
+            // Ansicht «Platzhalter»: das Textwerkzeug bearbeitet die Vorlage direkt
+            TextTool& tool = window.canvas()->textTool();
+            tool.beginEditing(id);
+            QCOMPARE(tool.text(), QStringLiteral("{Text}"));
+            tool.finishEditing();
+            // je Dokument gemerkt: Speichern und Laden
+            QTemporaryDir dir;
+            const QString path = dir.filePath(QStringLiteral("e.tgt"));
+            QString error;
+            QVERIFY2(io::save(doc, path, &error), qPrintable(error));
+            std::unique_ptr<Document> loaded = io::load(path, &error);
+            QVERIFY(loaded && labelmodel::namesView(*loaded));
+            strip->dataButton()->click();
+            QVERIFY(window.labelDataView() && !labelmodel::namesView(doc));
+            resetLabelOptions();
+        }
+    }
+
+private:
+    std::unique_ptr<MainWindow> purposeWindow(LabelPurpose purpose, Perspective perspective)
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        auto window = std::make_unique<MainWindow>();
+        window->resize(1366, 768);
+        window->show();
+        [&] { QVERIFY(QTest::qWaitForWindowExposed(window.get())); }();
+        window->perspectives()->setCurrent(Perspective::Simple);
+        [&] { QTRY_VERIFY(window->simpleTopBar()->isVisible()); }();
+        QTimer* drive = driveLabelDialogs(purpose, QStringLiteral("Später"));
+        window->newLabelDocument();
+        drive->deleteLater();
+        if (perspective != Perspective::Simple)
+            window->perspectives()->setCurrent(perspective);
+        window->updateLabelMode();
+        window->updateLabelTable();
+        return window;
+    }
+
+private slots:
+    // ROKAs Fälle über die Oberfläche (Build 761): A Absender, B Empfänger aus einer CSV, C Ordnerrücken
+    void labelWalkthroughSenderTypedPlaceholder()
+    {
+        PerspectiveScope scope;
+        for (const Perspective p : {Perspective::Simple, Perspective::Advanced}) {
+            std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Sender, p);
+            MainWindow& window = *w;
+            Document& doc = window.canvas()->editor().document();
+            QVERIFY(labelfill::tableFromOptions().isEmpty()); // Absender hat keine Liste
+            const QList<NodeId> texts = window.labelTextObjects();
+            QVERIFY(!texts.isEmpty());
+            // {Strasse} in den Absender tippen: die Liste und die Spalte entstehen von selbst, der Platzhalter bleibt
+            typeInto(window, texts.first(), QStringLiteral("\n{Strasse}"));
+            QVERIFY(labelfill::tableFromOptions().columns().contains(QStringLiteral("Strasse")));
+            QVERIFY(doc.findAs<TextObject>(texts.first())->plainText().contains(QStringLiteral("{Strasse}")));
+            window.setLabelCell(0, int(labelfill::tableFromOptions().columns().indexOf(QStringLiteral("Strasse"))), QStringLiteral("Hauptgasse 12a"));
+            QVERIFY(shownText(doc, texts.first(), 0).contains(QStringLiteral("Hauptgasse 12a")));
+            // Eine Zelle von Hand setzen und zurücknehmen, dann der Schritt des getippten Platzhalters: Liste und Text gehen zusammen weg
+            doc.undo();
+            doc.undo();
+            const TextObject* back = doc.findAs<TextObject>(texts.first());
+            QVERIFY(back);
+            QVERIFY(!back->plainText().contains(QStringLiteral("{Strasse}")));
+            QVERIFY(labelfill::tableFromOptions().isEmpty());
+            resetLabelOptions();
+        }
+    }
+
+    void labelWalkthroughAddressesFromCsv()
+    {
+        PerspectiveScope scope;
+        for (const Perspective p : {Perspective::Simple, Perspective::Advanced}) {
+            std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, p);
+            MainWindow& window = *w;
+            Document& doc = window.canvas()->editor().document();
+            QVERIFY(window.importLabelTable(addressTable()));
+            QVERIFY(!labelfill::tableFromOptions().source.isEmpty()); // eine importierte Liste
+            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            const NodeId id = window.labelTextObjects().first();
+            const QStringList columns = labelfill::tableFromOptions().columns();
+            auto cellsOf = [&] {
+                const labelfill::Table t = labelfill::tableFromOptions();
+                QStringList all;
+                for (int r = 0; r < t.rowCount(); ++r)
+                    for (int c = 0; c < t.columnCount(); ++c)
+                        all << t.cell(r, c);
+                return all;
+            };
+            const QStringList cells = cellsOf();
+            // Platzhalter dazuschreiben: bekannte (auch klein geschrieben) ersetzt, unbekannte bleibt als unbekanntes Feld
+            strip->namesButton()->click();
+            typeInto(window, id, QStringLiteral("\n{land}"));
+            strip->dataButton()->click();
+            QVERIFY(doc.findAs<TextObject>(id)->plainText().endsWith(QStringLiteral("{land}"))); // kein «Land» in der Liste
+            QCOMPARE(labelfill::tableFromOptions().columns(), columns);
+            QVERIFY2(hintText(window).contains(QStringLiteral("Die importierte Liste hat keine Spalte «land».")), qPrintable(hintText(window)));
+            typeInto(window, id, QStringLiteral("\n{ort}"));
+            QVERIFY(doc.findAs<TextObject>(id)->plainText().endsWith(QStringLiteral("{Ort}"))); // wie die Spalte geschrieben
+            QVERIFY(shownText(doc, id, 0).endsWith(QStringLiteral("Zürich")));
+            // Löschen (beide Ansichten): die Zellen bleiben in allen Zeilen
+            for (const bool names : {true, false}) {
+                strip->namesButton()->setChecked(names);
+                strip->dataButton()->setChecked(!names);
+                emit strip->fieldNamesChanged(names);
+                deleteSecondLine(window, id);
+                QCOMPARE(cellsOf(), cells);
+                QCOMPARE(labelfill::tableFromOptions().columns(), columns);
+                doc.undo();
+                QCOMPARE(cellsOf(), cells);
+                QVERIFY2(doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Vorname}")), qPrintable(doc.findAs<TextObject>(id)->plainText()));
+            }
+            // Umschalten: Platzhalter hinterlegt (unbekannte in Warnfarbe), Daten zeigt die Werte
+            strip->namesButton()->click();
+            QVERIFY(TextObject::highlightFields() && !window.labelDataView());
+            strip->dataButton()->click();
+            QVERIFY(!TextObject::highlightFields() && window.labelDataView());
+            // Drucken in eine PDF-Ausgabe: ein Bogen und einzelne Etiketten, unbekanntes Feld druckt leer
+            QTemporaryDir dir;
+            QString error;
+            output::ExportOptions options;
+            options.page = 0;
+            options.labelSheets = true;
+            const QString sheets = dir.filePath(QStringLiteral("b.pdf"));
+            QVERIFY2(output::exportPdf(*window.canvas(), sheets, options, &error), qPrintable(error));
+            QCOMPARE(pdfPageCount(sheets), 1);
+            QCOMPARE(TextObject::applyMerge(QStringLiteral("x {land} y"), labelfill::tableFromOptions().record(0)), QStringLiteral("x  y"));
+            resetLabelOptions();
+        }
+    }
+
+    void labelWalkthroughSpinesTenTitles()
+    {
+        PerspectiveScope scope;
+        for (const Perspective p : {Perspective::Simple, Perspective::Advanced}) {
+            std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Spines, p);
+            MainWindow& window = *w;
+            Document& doc = window.canvas()->editor().document();
+            const QStringList columns = labelfill::tableFromOptions().columns();
+            for (int r = 0; r < 10; ++r) {
+                if (r >= labelfill::tableFromOptions().rowCount() - 1)
+                    window.addLabelRow();
+                window.setLabelCell(r, 0, QStringLiteral("Titel %1").arg(r + 1));
+            }
+            const QStringList before = columnCells(columns.first());
+            QCOMPARE(before.value(0), QStringLiteral("Titel 1"));
+            const NodeId id = window.labelTextObjects().first();
+            window.goLabel(4);
+            const QString tmpl = doc.findAs<TextObject>(id)->plainText();
+            QVERIFY(tmpl.contains(QStringLiteral("{%1}").arg(columns.first())));
+            // das Feld {Titel} vom Etikett nehmen (Platzhalter-Ansicht): die zehn Titel bleiben in der Liste
+            window.setLabelDataView(false);
+            TextTool& tool = window.canvas()->textTool();
+            tool.beginEditing(id);
+            tool.cursor().select(QTextCursor::Document);
+            tool.cursor().removeSelectedText();
+            tool.finishEditing();
+            QCOMPARE(columnCells(columns.first()), before);
+            QCOMPARE(labelfill::tableFromOptions().columns(), columns);
+            QVERIFY(hintText(window).contains(QStringLiteral("vom Etikett entfernt")));
+            doc.undo();
+            QVERIFY(doc.findAs<TextObject>(id) && doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{%1}").arg(columns.first())));
+            QCOMPARE(columnCells(columns.first()), before);
+            // Etikett 6 zeigt in «Daten» seinen eigenen Titel
+            window.setLabelDataView(true);
+            window.goLabel(5);
+            QCOMPARE(shownText(doc, id, 5).section(QLatin1Char('\n'), 0, 0), QStringLiteral("Titel 6"));
+            resetLabelOptions();
+        }
     }
 
     void labelModelSaveLoad()

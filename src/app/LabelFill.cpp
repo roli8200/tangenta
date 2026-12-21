@@ -137,6 +137,7 @@ TextObject::MergeRecord Table::record(int r) const
         content += names[c] + QLatin1Char('\x1f') + cell(r, c) + QLatin1Char('\x1e');
     }
     rec.id = recordId(content);
+    rec.blankUnknown = true; // Etiketten: unbekannte Felder drucken leer
     return rec;
 }
 

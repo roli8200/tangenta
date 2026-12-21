@@ -249,6 +249,15 @@ public:
     void mergeLabelUndo();
     // Werte, die man auf dem Etikett umgeschrieben hat (Spalte -> Wert): in die Zeile des jetzigen Etiketts
     void applyLabelValues(const QHash<QString, QString>& values);
+    // Getippte oder gelöschte Platzhalter im Etikett (Textwerkzeug): neue Spalte anlegen (nie bei importierter Liste), leere eigene
+    // Spalten wieder entfernen, Hinweiszeile setzen. Die Daten der Liste bleiben immer stehen.
+    void labelFieldsChanged(const QStringList& typed, const QStringList& removed);
+    bool labelFieldUsed(const QString& name);
+    void undoLabelNote();
+    // «Spalte löschen» aus der Liste: fragt nach, wenn die Spalte Daten enthält
+    void removeLabelColumnAsk(int column);
+    // Hinweiszeile (statt der «Auch dort ändern»-Zeile) und ob «Rückgängig» daran steht; leer = keine
+    QString labelNote() const { return m_labelNote; }
     class LabelStrip* labelStrip() const { return m_labelStrip; }
     class LabelStrip* labelDockStrip() const { return m_labelDockStrip; }
     QToolBar* labelStripBar() const { return m_labelStripBar; }
@@ -629,6 +638,10 @@ private:
     bool m_labelGoOpen = false;
     bool m_labelInGo = false;
     bool m_labelDataForced = false; // setLabelDataView(true) ausdrücklich (ältere Dokumente zeigen sonst Platzhalter)
+    QString m_labelNote;            // Hinweis nach getipptem oder gelöschtem Platzhalter
+    bool m_labelNoteUndo = false;
+    std::size_t m_labelNoteMark = 0;
+    QSet<QString> m_labelAutoColumns; // Spalten, die TANGENTA für einen getippten Platzhalter angelegt hat
     QString m_labelHint;            // Hinweiszeile unter der Etikettenleiste
     QTimer* m_labelHintTimer = nullptr; // blendet die Hinweiszeile nach 12 s aus
     int m_labelRecord = 0;          // gewählte Zeile der Etikettenliste (Nummer in der Liste)

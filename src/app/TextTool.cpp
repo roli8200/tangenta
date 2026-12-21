@@ -290,6 +290,14 @@ void TextTool::finishEditing()
         result->setParagraphs(back.paragraphs);
         newValues = back.values;
     }
+    // Getippte {Name}: schreibt man sie wie die Spalte (ohne Rücksicht auf Gross-/Kleinschreibung); Namen ohne Spalte merken
+    const bool fieldHooks = bool(ed.labelFieldHooks());
+    const QStringList columns = fieldHooks ? ed.labelFieldHooks().columns() : QStringList();
+    if (fieldHooks && !columns.isEmpty()) {
+        QList<TextParagraph> paragraphs = result->paragraphs();
+        if (labelfill::adoptFields(paragraphs, columns, nullptr))
+            result->setParagraphs(paragraphs);
+    }
     // Neuer Grafiktext: die beim Tippen nachgeführte Lage (bestehender Text: Transaction::modify hält den Anker)
     if (m_target == 0 && result->kind() == TextObject::Kind::Artistic && !m_frames.isEmpty())
         result->setTransform(m_frames[0].transform);
@@ -301,18 +309,43 @@ void TextTool::finishEditing()
     m_makeGrowing = false;
     stopEditing();
 
+    // Felder, die der Text vorher nicht hatte (typed) oder nicht mehr hat (removed): der Etikettenmodus legt Spalten an und meldet es
+    auto reportFields = [&](const QList<TextParagraph>& before, const QList<TextParagraph>& after, std::size_t mark) {
+        if (!fieldHooks)
+            return;
+        const QStringList had = labelfill::fieldNames(before), has = labelfill::fieldNames(after);
+        QStringList added, gone;
+        for (const QString& n : has)
+            if (!had.contains(n))
+                added << n;
+        for (const QString& n : had)
+            if (!has.contains(n))
+                gone << n;
+        if (added.isEmpty() && gone.isEmpty())
+            return;
+        ed.labelFieldHooks().changed(added, gone);
+        if (ed.document().undoMark() > mark + 1)
+            ed.document().mergeUndo(mark, QObject::tr("Text bearbeiten"));
+    };
     if (target == 0) {
-        if (!result->isEmpty())
+        if (!result->isEmpty()) {
+            const QList<TextParagraph> paragraphs = result->paragraphs();
+            const std::size_t mark = ed.document().undoMark();
             ed.addObject(std::move(result), QObject::tr("Text erstellen"));
+            reportFields({}, paragraphs, mark);
+        }
         return;
     }
     const auto* original = ed.document().findAs<TextObject>(target);
     if (!original)
         return;
+    const QList<TextParagraph> originalParagraphs = original->paragraphs();
     if (result->isEmpty() && !chained) {
         // Leerer Text verschwindet (verkettete Rahmen bleiben stehen)
+        const std::size_t mark = ed.document().undoMark();
         ed.setSelection({target});
         ed.deleteSelection();
+        reportFields(originalParagraphs, {}, mark);
         return;
     }
     if (original->followsBaselineGrid() != result->followsBaselineGrid()) {
@@ -337,6 +370,7 @@ void TextTool::finishEditing()
         // Vorlage und Zelle: ein Rückgängig-Schritt
         ed.document().mergeUndo(undoMark, QObject::tr("Text bearbeiten"));
     }
+    reportFields(originalParagraphs, result->paragraphs(), undoMark);
     ed.setSelection({ed.document().find(select) ? select : target});
 }
 

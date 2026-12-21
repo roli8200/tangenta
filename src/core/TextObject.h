@@ -296,6 +296,8 @@ public:
     struct MergeRecord {
         int id = 0;
         QHash<QString, QString> values;
+        // Etiketten: ein Feld, das der Datensatz nicht kennt, druckt leer (am Bildschirm bleibt es als unbekanntes Feld stehen)
+        bool blankUnknown = false;
     };
     static void setDefaultMergeRecord(const MergeRecord& record);
     // Etiketten (ROKA 20.12.2026): ohne Datensatz die {Felder} im Satz dezent hinterlegt, damit man sie als Felder erkennt;
@@ -305,6 +307,9 @@ public:
     // Etikett für Etikett: die eingesetzten Werte der Liste dezent hinterlegt (nur Bildschirm, wie highlightFields)
     static void setMarkMergedValues(bool on);
     static bool markMergedValues();
+    // Etiketten: die Spalten der Liste. Ist die Liste nicht leer, gelten {Felder} ausserhalb davon am Bildschirm als unbekannt
+    // (Warnfarbe, nur Bildschirm), auch ohne Datensatz in der Ansicht «Platzhalter»
+    static void setKnownFields(const QStringList& names);
     // Etikett für Etikett: Name des Felds, dessen eingesetzter Wert unter dem Punkt (Dokumentkoordinaten) steht; sonst leer
     QString fieldAt(const QPointF& docPoint) const;
     // Die Zeichenfläche malt auf den Bildschirm: nur dann gilt die Hinterlegung (Ausgabe und Export nie)

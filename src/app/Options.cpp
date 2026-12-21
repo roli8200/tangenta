@@ -332,6 +332,7 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("doc/label/cur"), 0},
         {QStringLiteral("doc/label/scope"), 0},
         {QStringLiteral("doc/label/v"), 0},
+        {QStringLiteral("doc/label/names"), 0}, // 1 = Etikett zeigt Platzhalter {Name} statt Daten
         // «Einfach»: Zweck des Etiketts (LabelPurposes.h) und schon benutzte Plätze des ersten Bogens (1-basiert, durch Komma)
         {QStringLiteral("doc/label/purpose"), QString()},
         {QStringLiteral("doc/label/used"), QString()},

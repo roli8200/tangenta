@@ -807,6 +807,7 @@ MainWindow::~MainWindow()
     TextObject::setDefaultShrink({});
     TextObject::setHighlightFields(false);
     TextObject::setMarkMergedValues(false);
+    TextObject::setKnownFields({});
     // Ein Feld der Eigenschaftsleiste übernimmt seine Eingabe beim Fokusverlust und schreibt dabei
     // in m_editor. Das muss jetzt geschehen: Beim Schliessen in ~QWidget gibt es m_editor nicht mehr.
     if (QWidget* f = QApplication::focusWidget(); f && isAncestorOf(f))

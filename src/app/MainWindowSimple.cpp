@@ -258,6 +258,7 @@ void MainWindow::setupSimpleBars()
         connect(strip, &LabelStrip::scopeChanged, this, &MainWindow::setLabelScope);
         connect(strip, &LabelStrip::resetRequested, this, &MainWindow::resetLabel);
         connect(strip, &LabelStrip::alsoThereRequested, this, &MainWindow::alsoChangeThere);
+        connect(strip, &LabelStrip::undoHintRequested, this, &MainWindow::undoLabelNote);
         connect(strip, &LabelStrip::designChosen, this, &MainWindow::goDesign);
         connect(strip, &LabelStrip::newDesignRequested, this, &MainWindow::newDesign);
         connect(strip, &LabelStrip::renameDesignRequested, this, &MainWindow::renameDesign);
@@ -291,7 +292,7 @@ void MainWindow::setupSimpleBars()
         if (ok && !name.trimmed().isEmpty())
             renameLabelColumn(column, name);
     });
-    connect(m_labelPanel, &SimpleLabelPanel::removeColumnRequested, this, &MainWindow::removeLabelColumn);
+    connect(m_labelPanel, &SimpleLabelPanel::removeColumnRequested, this, &MainWindow::removeLabelColumnAsk);
     connect(m_labelPanel, &SimpleLabelPanel::numbersRequested, this, &MainWindow::askLabelNumbers);
     connect(m_labelPanel, &SimpleLabelPanel::pasted, this, &MainWindow::pasteLabelCells);
     connect(m_labelPanel, &SimpleLabelPanel::rowSelected, this, [this](int row) {
@@ -315,6 +316,12 @@ void MainWindow::setupSimpleBars()
         newLabel();
     });
     m_editor.setLabelValueSink([this](const QHash<QString, QString>& values) { applyLabelValues(values); });
+    {
+        Editor::LabelFieldHooks hooks;
+        hooks.columns = [this] { return labelfill::tableFromOptions().columns(); };
+        hooks.changed = [this](const QStringList& typed, const QStringList& removed) { labelFieldsChanged(typed, removed); };
+        m_editor.setLabelFieldHooks(std::move(hooks));
+    }
     // Wechsel und nächste Änderung zu einem Rückgängig-Schritt
     connect(&m_editor, &Editor::documentChanged, this, &MainWindow::mergeLabelUndo);
     connect(m_labelSheets, &SimpleLabelSheets::printRequested, this, [this] { printLabelSheets(false); });
