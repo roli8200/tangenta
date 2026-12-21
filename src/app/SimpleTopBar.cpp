@@ -98,7 +98,7 @@ SimpleTopBar::SimpleTopBar(Editor& editor, QAction* undo, QAction* redo, QWidget
     connect(m_resize, &QToolButton::clicked, this, &SimpleTopBar::resizeRequested);
     m_labelSheet = textButton(QStringLiteral("page-resize"), tr("Etikettenbogen …"), tr("Anderen Bogen wählen"), QStringLiteral("simpleLabelSheet"));
     connect(m_labelSheet, &QToolButton::clicked, this, &SimpleTopBar::labelSheetRequested);
-    // «Platzhalter | Daten» und «Feld einfügen» in einer eigenen Gruppe: nur mit Liste da, sonst ohne jede Breite
+    // «Feld einfügen» in einer eigenen Gruppe: nur mit Liste da, sonst ohne jede Breite
     auto* group = new QWidget(row);
     group->setObjectName(QStringLiteral("simpleLabelGroup"));
     auto* gl = new QHBoxLayout(group);
@@ -125,14 +125,6 @@ SimpleTopBar::SimpleTopBar(Editor& editor, QAction* undo, QAction* redo, QWidget
         gl->addWidget(b);
         return b;
     };
-    m_viewPlaceholders = groupButton(QString(), tr("Platzhalter"), tr("Das Etikett mit den Feldern der Liste, z. B. {Vorname}"), QStringLiteral("simpleLabelViewPlaceholders"));
-    m_viewData = groupButton(QString(), tr("Daten"), tr("Das Etikett mit den Werten der gewählten Zeile der Liste"), QStringLiteral("simpleLabelViewData"));
-    for (QToolButton* b : {m_viewPlaceholders, m_viewData}) {
-        b->setCheckable(true);
-        b->setAutoExclusive(true);
-    }
-    m_viewPlaceholders->setChecked(true);
-    connect(m_viewData, &QToolButton::toggled, this, [this](bool on) { emit labelViewChanged(on); });
     m_fieldsButton = groupButton(QStringLiteral("edit"), tr("Feld einfügen"), tr("Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}"), QStringLiteral("simpleLabelFieldBar"));
     m_fieldsButton->setPopupMode(QToolButton::InstantPopup);
     m_fieldsMenu = new QMenu(m_fieldsButton);
@@ -201,9 +193,7 @@ void SimpleTopBar::setLabelColumns(const QStringList& columns, bool dataView)
     m_fieldsMenu->clear();
     for (const QString& name : columns)
         m_fieldsMenu->addAction(QStringLiteral("{%1}").arg(name), this, [this, name] { emit labelFieldRequested(name); });
-    const QSignalBlocker block(m_viewData);
-    m_viewData->setChecked(dataView);
-    m_viewPlaceholders->setChecked(!dataView);
+    Q_UNUSED(dataView);
 }
 
 void SimpleTopBar::setStartPageShown(bool shown)

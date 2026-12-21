@@ -86,6 +86,25 @@ void collectMeshes(const Node& node, QStringList& keys)
         collectMeshes(*node.child(i), keys);
 }
 
+// Bilder in den JSON-Texten der Etiketten-Optionen: Bildobjekte («image»), Muster und Tabellenzellen («imageKey»)
+void collectOptionImages(const QJsonValue& v, QStringList& keys)
+{
+    if (v.isArray()) {
+        for (const QJsonValue& c : v.toArray())
+            collectOptionImages(c, keys);
+    } else if (v.isObject()) {
+        const QJsonObject o = v.toObject();
+        for (auto it = o.begin(); it != o.end(); ++it) {
+            if ((it.key() == QLatin1String("image") || it.key() == QLatin1String("imageKey")) && it->isString()) {
+                if (!it->toString().isEmpty() && !keys.contains(it->toString()))
+                    keys << it->toString();
+            } else if (it->isArray() || it->isObject()) {
+                collectOptionImages(*it, keys);
+            }
+        }
+    }
+}
+
 // Schlüssel aller Bilder im Baum, jeder nur einmal
 void collectImages(const Node& node, QStringList& keys, bool imageObjects = true)
 {
@@ -129,6 +148,14 @@ void collectImages(const Node& node, QStringList& keys, bool imageObjects = true
         const QString bg = page->options().value(QStringLiteral("doc/background/bitmap")).toString();
         if (bg.startsWith(QLatin1String("pool:")) && !keys.contains(bg.mid(5)))
             keys << bg.mid(5);
+        // Bilder, die nur in den Etiketten-Optionen stehen (andere Gestaltung, Abweichung eines Etiketts)
+        for (const char* option : {"doc/label/table", "doc/label/design", "doc/label/designs"}) {
+            const QString text = page->options().value(QLatin1String(option)).toString();
+            if (text.isEmpty())
+                continue;
+            const QJsonDocument parsed = QJsonDocument::fromJson(text.toUtf8());
+            collectOptionImages(parsed.isArray() ? QJsonValue(parsed.array()) : QJsonValue(parsed.object()), keys);
+        }
     }
     for (int i = 0; i < node.childCount(); ++i)
         collectImages(*node.child(i), keys, imageObjects);

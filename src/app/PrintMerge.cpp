@@ -1,5 +1,7 @@
 #include "PrintMerge.h"
 
+#include <optional>
+
 #include "QrBillObject.h"
 
 #include "Busy.h"
@@ -198,7 +200,17 @@ output::Imposition labelImposition(const Canvas& canvas, const QList<int>& rows)
 
 std::function<std::shared_ptr<void>(int)> recordScope(const Data& data)
 {
-    return [&data](int row) -> std::shared_ptr<void> { return std::make_shared<TextObject::MergeScope>(data.record(row)); };
+    // Der Datensatz muss so lange leben wie der Gültigkeitsbereich (MergeScope merkt sich nur einen Zeiger)
+    struct Held {
+        TextObject::MergeRecord record;
+        std::optional<TextObject::MergeScope> scope;
+    };
+    return [&data](int row) -> std::shared_ptr<void> {
+        auto held = std::make_shared<Held>();
+        held->record = data.record(row);
+        held->scope.emplace(held->record);
+        return held;
+    };
 }
 
 QList<int> allRows(const Data& data, const QList<int>& rows)

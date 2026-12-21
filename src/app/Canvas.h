@@ -170,6 +170,9 @@ public:
     // Export, Vollbildvorschau): pxPerMm Massstab, offset = Lage des Seitenursprungs im Gerät.
     // background: Seitenhintergrund mitzeichnen (Optionen > Hintergrund drucken und exportieren)
     void renderPage(QPainter& p, int pageIndex, double pxPerMm, const QPointF& offset, bool background) const;
+    // Wie renderPage, aber für eine beliebige Seite (auch eine lose, nicht im Dokument: Etikett mit eigenen Werten);
+    // pageIndex dient der Seitennummer und dem Grösse-Rückfall. Klone, Verbinder und Textketten suchen ihr Ziel im Dokument.
+    void renderPageNode(QPainter& p, const Page& page, int pageIndex, double pxPerMm, const QPointF& offset, bool background) const;
     // Seitenhintergrund (Farbe oder Bitmap) in Bildschirmkoordinaten des aktuellen Massstabs
     void paintBackground(QPainter& p, const QRectF& pageRect) const;
     // Objekt mit zusätzlicher Transformation (Seitenkoordinaten) zeichnen, z.B. beim Ziehen

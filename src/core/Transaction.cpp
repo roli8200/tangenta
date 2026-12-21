@@ -194,6 +194,12 @@ void Transaction::commit()
     Q_ASSERT(m_open);
     if (!m_copied.isEmpty())
         relinkCopies();
+    // Haken (Etiketten): darf über modify() weitere Änderungen in dasselbe ChangeSet legen
+    if (m_doc.m_commitHook && !m_doc.m_inHook && !m_set.changes.empty()) {
+        m_doc.m_inHook = true;
+        m_doc.m_commitHook(*this);
+        m_doc.m_inHook = false;
+    }
     m_open = false;
     m_doc.m_inTransaction = false;
     if (!m_set.changes.empty())

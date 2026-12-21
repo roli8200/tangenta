@@ -1123,6 +1123,12 @@ void Canvas::paintObjectPreview(QPainter& p, const DrawObject& o, const QTransfo
 
 void Canvas::renderPage(QPainter& p, int pageIndex, double pxPerMm, const QPointF& offset, bool background) const
 {
+    const int index = std::clamp(pageIndex, 0, m_editor.document().pageCount() - 1);
+    renderPageNode(p, m_editor.document().page(index), index, pxPerMm, offset, background);
+}
+
+void Canvas::renderPageNode(QPainter& p, const Page& page, int pageIndex, double pxPerMm, const QPointF& offset, bool background) const
+{
     // Ansicht vorübergehend auf das Gerät umstellen (const: wird danach wiederhergestellt)
     auto* self = const_cast<Canvas*>(this);
     const double zoom = m_zoom;
@@ -1134,17 +1140,18 @@ void Canvas::renderPage(QPainter& p, int pageIndex, double pxPerMm, const QPoint
     m_rendering = true;
     m_output = true;
     m_renderArea = QRectF(QPointF(0, 0), QSizeF(p.device()->width(), p.device()->height()));
-    const Page& page = m_editor.document().page(std::clamp(pageIndex, 0, m_editor.document().pageCount() - 1));
     const QRectF pageRect = viewTransform().mapRect(QRectF(QPointF(0, 0), page.size()));
     if (background && Options::instance().flag(QStringLiteral("doc/background/printExport")))
         paintBackground(p, pageRect);
     p.setRenderHint(QPainter::Antialiasing);
-    const TextObject::FieldScope fields(m_editor.document().pageIndex(page.id()) + 1, m_editor.document().pageCount());
+    // Eine lose Seite (Etikett mit eigenen Werten, LabelModel) gehört nicht zum Dokument: Seitennummer nach pageIndex
+    const bool inDocument = m_editor.document().pageIndex(page.id()) >= 0 && m_editor.document().find(page.id()) == &page;
+    const TextObject::FieldScope fields((inDocument ? m_editor.document().pageIndex(page.id()) : pageIndex) + 1, m_editor.document().pageCount());
     paintPage(p, m_editor.document().masterPage());
     paintPage(p, page);
     // Buch: was von der anderen Seite der Doppelseite über den Bund reicht, gehört auch auf diese Seite – unabhängig
     // von der Ansicht, sonst änderte das Ausschalten der Buchansicht das Druckergebnis
-    if (spreadsDocument()) {
+    if (spreadsDocument() && inDocument) {
         const int index = m_editor.document().pageIndex(page.id());
         if (const auto partner = bookPartner(index)) {
             p.save();
@@ -3827,6 +3834,17 @@ bool Canvas::event(QEvent* e)
         if (const int curl = curlAt(help->pos()); curl >= 0) {
             QToolTip::showText(help->globalPos(), curl == 1 ? tr("Umblättern (Bild ab)") : tr("Zurückblättern (Bild auf)"), this);
             return true;
+        }
+        // Etikett für Etikett: ein eingesetzter Wert nennt sein Feld
+        if (TextObject::mergeRecord().id != 0) {
+            const QPointF at = toDoc(help->pos());
+            if (const auto* text = dynamic_cast<const TextObject*>(m_editor.objectAt(at, 0.5))) {
+                const QString field = text->fieldAt(at);
+                if (!field.isEmpty()) {
+                    QToolTip::showText(help->globalPos(), tr("Feld: %1").arg(field), this);
+                    return true;
+                }
+            }
         }
         // Link unter der Maus (ROKA 15.12.2026): die oberste Fläche gewinnt
         {

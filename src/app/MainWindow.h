@@ -228,6 +228,23 @@ public:
     void scheduleLabelRefresh();
     // Zeilen der Liste (Nummern in der Liste), deren Text auch verkleinert nicht auf das Etikett passt
     QList<int> longLabelRows();
+    // Etikettenleiste (ROKA 21.12.2026, LabelModel): Etikett wechseln, neu (Strg+Enter), Alle | Nur dieses, «Wie die anderen»
+    bool labelAvailable() const;
+    void goLabel(int row);
+    void newLabel();
+    void setLabelScope(int scope);
+    void resetLabel();
+    // «Auch dort ändern» (Hinweiszeile) und Rechtsklick «Wie bei allen»
+    void alsoChangeThere();
+    void resetLabelObjects(const QList<NodeId>& ids);
+    // Fügt dem Kontextmenü «Wie bei allen» an, wenn ein gewähltes Objekt im Etikett eigene Werte hat (liefert die Aktion oder null)
+    QAction* addLabelObjectAction(QMenu& menu);
+    void mergeLabelUndo();
+    // Werte, die man auf dem Etikett umgeschrieben hat (Spalte -> Wert): in die Zeile des jetzigen Etiketts
+    void applyLabelValues(const QHash<QString, QString>& values);
+    class LabelStrip* labelStrip() const { return m_labelStrip; }
+    class LabelStrip* labelDockStrip() const { return m_labelDockStrip; }
+    QToolBar* labelStripBar() const { return m_labelStripBar; }
     QList<NodeId> labelTextObjects();
     int labelRecord() const { return m_labelRecord; }
     class SimpleLabelPanel* labelPanel() const;
@@ -596,9 +613,20 @@ private:
     // Perspektiven: Wechsel, Lage je Perspektive, verkürzte Menüs; gezählte neue/geöffnete Dokumente (Frage)
     PerspectiveManager* m_perspectives = nullptr;
     quint64 m_documentsShown = 0;
+    class LabelStrip* m_labelStrip = nullptr;     // über dem Etikett («Einfach»)
+    class LabelStrip* m_labelDockStrip = nullptr; // im Andockfenster (andere Perspektiven)
+    QToolBar* m_labelStripBar = nullptr;
+    QAction* m_labelNewShortcut = nullptr;
+    std::size_t m_labelGoMark = 0;  // Marke vor dem ersten Etikettwechsel (mergeUndo)
+    std::size_t m_labelGoLast = 0;  // Stand des Verlaufs nach dem letzten Wechsel
+    bool m_labelGoOpen = false;
+    bool m_labelInGo = false;
+    bool m_labelDataForced = false; // setLabelDataView(true) ausdrücklich (ältere Dokumente zeigen sonst Platzhalter)
+    QString m_labelHint;            // Hinweiszeile unter der Etikettenleiste
+    QTimer* m_labelHintTimer = nullptr; // blendet die Hinweiszeile nach 12 s aus
     int m_labelRecord = 0;          // gewählte Zeile der Etikettenliste (Nummer in der Liste)
     bool m_labelPreviewSet = false; // Vorschau-Datensatz gesetzt (siehe updateLabelTable)
-    bool m_labelDataView = false;   // «Daten» statt «Platzhalter»
+    bool m_labelDataView = true;    // Werte der Liste auf dem Etikett (sonst «Felder als {Name} zeigen»)
     class SimpleLabelPanel* m_labelPanel = nullptr;
     class SimpleLabelSheets* m_labelSheets = nullptr;
     class SimpleLabelBand* m_labelBand = nullptr;

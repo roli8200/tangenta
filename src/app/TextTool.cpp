@@ -17,6 +17,7 @@
 #include <QTextFragment>
 #include <algorithm>
 #include <functional>
+#include <utility>
 #include <cmath>
 
 namespace vek {
@@ -168,6 +169,12 @@ void TextTool::changed()
     m_canvas.notifyToolState();
 }
 
+bool TextTool::releasesShortcut(const QKeyEvent* event) const
+{
+    return (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) && event->modifiers() == Qt::ControlModifier
+           && m_canvas.editor().labelValueSink() && TextObject::mergeRecord().id != 0;
+}
+
 void TextTool::startEditing(std::unique_ptr<TextObject> proto, NodeId target, const QList<TextFrameGeometry>& frames)
 {
     m_proto = std::move(proto);
@@ -176,6 +183,22 @@ void TextTool::startEditing(std::unique_ptr<TextObject> proto, NodeId target, co
     m_anchorShift = 0.0;
     m_doc = m_proto->toDocument();
     m_doc->setUndoRedoEnabled(true);
+    m_pieces = std::exchange(m_pendingPieces, {});
+    m_valueView = !m_pieces.isEmpty();
+    if (m_valueView) {
+        // contentsChange kommt nur bei einem Dokument mit Layout: das Standardlayout wird dazu angelegt
+        m_doc->documentLayout();
+        QObject::connect(m_doc.get(), &QTextDocument::contentsChange, m_doc.get(), [this](int pos, int removed, int added) {
+            QString text;
+            if (added > 0 && m_doc) {
+                QTextCursor c(m_doc.get());
+                c.setPosition(pos);
+                c.setPosition(std::min(pos + added, m_doc->characterCount() - 1), QTextCursor::KeepAnchor);
+                text = c.selectedText();
+            }
+            labelfill::trackChange(m_pieces, pos, removed, added, text);
+        });
+    }
     // Auch Änderungen von aussen (Eigenschaftsleiste über cursor()) setzen den Text neu
     QObject::connect(m_doc.get(), &QTextDocument::contentsChanged, m_doc.get(), [this] {
         m_flow.reset();
@@ -199,6 +222,8 @@ void TextTool::stopEditing()
     m_cursor = QTextCursor();
     m_flow.reset();
     m_doc.reset();
+    m_pieces.clear();
+    m_valueView = false;
     m_proto.reset();
     m_frames.clear();
     m_anchorExtent.reset();
@@ -227,6 +252,15 @@ void TextTool::beginEditing(NodeId id, std::optional<QPointF> at)
     if (!text)
         return;
     copy.release();
+    // Etikett für Etikett: auf dem Etikett steht der Wert der Zeile statt des Platzhalters; er lässt sich dort überschreiben
+    m_pendingPieces.clear();
+    if (ed.labelValueSink() && TextObject::mergeRecord().id != 0 && text->hasFields()) {
+        labelfill::ValueView view = labelfill::valueView(text->paragraphs(), TextObject::mergeRecord());
+        if (!view.pieces.isEmpty()) {
+            text->setParagraphs(view.paragraphs);
+            m_pendingPieces = view.pieces;
+        }
+    }
     m_selectAfter = id;
     QList<TextFrameGeometry> frames = m_canvas.textChainGeometry(headId);
     m_makeGrowing = m_canvas.beginnerHandles() && text->kind() == TextObject::Kind::Paragraph && !text->autoHeight()
@@ -249,6 +283,13 @@ void TextTool::finishEditing()
     flow(); // Lage des Grafiktexts nachführen (Anker)
     std::unique_ptr<TextObject> result = std::move(m_proto);
     result->setFromDocument(*m_doc);
+    // Werte auf dem Etikett: zurück in die Vorlage mit den Platzhaltern, die neuen Werte gehen an die Zelle des Etiketts
+    QHash<QString, QString> newValues;
+    if (m_valueView) {
+        labelfill::ValueResult back = labelfill::valueBack(result->paragraphs(), m_pieces);
+        result->setParagraphs(back.paragraphs);
+        newValues = back.values;
+    }
     // Neuer Grafiktext: die beim Tippen nachgeführte Lage (bestehender Text: Transaction::modify hält den Anker)
     if (m_target == 0 && result->kind() == TextObject::Kind::Artistic && !m_frames.isEmpty())
         result->setTransform(m_frames[0].transform);
@@ -280,6 +321,7 @@ void TextTool::finishEditing()
             members << f.id;
         ed.setTextBaselineGrid(members, result->followsBaselineGrid());
     }
+    const std::size_t undoMark = ed.document().undoMark();
     if (original->paragraphs() != result->paragraphs() || original->hyphenate() != result->hyphenate()) {
         const QList<TextParagraph> paragraphs = result->paragraphs();
         const bool hyphenate = result->hyphenate();
@@ -289,6 +331,11 @@ void TextTool::finishEditing()
             if (makeGrowing)
                 t.setAutoHeight(true); // «Einfach»: fester Rahmen wird zum Textfeld
         }, QObject::tr("Text bearbeiten"));
+    }
+    if (!newValues.isEmpty() && ed.labelValueSink()) {
+        ed.labelValueSink()(newValues);
+        // Vorlage und Zelle: ein Rückgängig-Schritt
+        ed.document().mergeUndo(undoMark, QObject::tr("Text bearbeiten"));
     }
     ed.setSelection({ed.document().find(select) ? select : target});
 }

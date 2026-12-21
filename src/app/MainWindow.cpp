@@ -15,6 +15,7 @@
 #include "Splash.h"
 #include "StartupTrace.h"
 #include "StartPanel.h"
+#include "LabelModel.h"
 #include "LanguageBar.h"
 #include "CiDialogs.h"
 #include "ProjectDocker.h"
@@ -801,6 +802,11 @@ MainWindow::~MainWindow()
     aidevice::setNoticeHandler({});
     ColorDialog::setRestriction({}); // fragt sonst das Dokument dieses Fensters (CI-Farben)
     setBusyCursor(-1);
+    // Etikettenansicht: was dieses Fenster als Vorgabe in TextObject gesetzt hat, räumt es auf (Datensatz, Verkleinern, Hinterlegung)
+    TextObject::setDefaultMergeRecord({});
+    TextObject::setDefaultShrink({});
+    TextObject::setHighlightFields(false);
+    TextObject::setMarkMergedValues(false);
     // Ein Feld der Eigenschaftsleiste übernimmt seine Eingabe beim Fokusverlust und schreibt dabei
     // in m_editor. Das muss jetzt geschehen: Beim Schliessen in ~QWidget gibt es m_editor nicht mehr.
     if (QWidget* f = QApplication::focusWidget(); f && isAncestorOf(f))
@@ -1519,13 +1525,17 @@ void MainWindow::createMenusAndToolbars()
     layoutMenu->addSeparator();
     // In der Buchansicht blättern Bild auf/ab um eine Doppelseite (mit Animation)
     layoutMenu->addAction(tr("Vorige Seite"), QKeySequence(Qt::Key_PageUp), this, [this] {
-        if (m_canvas->bookView())
+        if (labelAvailable()) // Etikettendokument: Bild↑ schaltet das Etikett (es gibt nur eine Seite)
+            goLabel(labelmodel::read(m_editor.document()).cur - 1);
+        else if (m_canvas->bookView())
             m_canvas->flipPage(-1);
         else
             m_editor.setCurrentPageIndex(m_editor.currentPageIndex() - 1);
     })->setObjectName(QStringLiteral("layoutPreviousPage"));
     layoutMenu->addAction(tr("Nächste Seite"), QKeySequence(Qt::Key_PageDown), this, [this] {
-        if (m_canvas->bookView())
+        if (labelAvailable())
+            goLabel(labelmodel::read(m_editor.document()).cur + 1);
+        else if (m_canvas->bookView())
             m_canvas->flipPage(1);
         else
             m_editor.setCurrentPageIndex(m_editor.currentPageIndex() + 1);
@@ -3002,6 +3012,7 @@ void MainWindow::showAdvancedContextMenu(const QPoint& globalPos)
     menu.addActions({m_hyperlink, m_altText});
     menu.addSeparator();
     menu.addMenu(m_arrangeMenu);
+    addLabelObjectAction(menu);
     menu.exec(globalPos);
 }
 

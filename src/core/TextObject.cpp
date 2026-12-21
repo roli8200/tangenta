@@ -522,8 +522,11 @@ void TextObject::setHyphenate(bool on)
 
 namespace {
 bool s_highlightFields = false;
+bool s_markMerged = false;
 thread_local bool t_screenPaint = false;
+thread_local bool t_nameFields = false; // fieldAt: eingesetzte Werte mit dem Feldnamen als Hinweistext bauen
 bool highlightActive() { return s_highlightFields && t_screenPaint; }
+bool markMergedActive() { return s_markMerged && t_screenPaint; }
 const QRegularExpression& mergePattern();
 } // namespace
 
@@ -591,6 +594,27 @@ std::unique_ptr<QTextDocument> TextObject::toDocument(bool withHyphens) const
                 }
                 if (last < merged.text.size())
                     segments.append({merged.text.mid(last), runFormat});
+            } else if (withHyphens && mergeRecord().id != 0 && (markMergedActive() || t_nameFields) && run.text.contains(QLatin1Char('{'))) {
+                // Etikett für Etikett: die Werte aus der Liste dezent hinterlegt (nur Bildschirm)
+                QTextCharFormat marked = runFormat;
+                marked.setBackground(QColor(0x2f, 0x80, 0xed, 36));
+                qsizetype last = 0;
+                for (auto it = mergePattern().globalMatch(run.text); it.hasNext();) {
+                    const QRegularExpressionMatch m = it.next();
+                    if (m.capturedStart() > last)
+                        segments.append({run.text.mid(last, m.capturedStart() - last), runFormat});
+                    const QString name = (m.capturedLength(1) > 0 ? m.captured(1) : m.captured(2)).trimmed();
+                    if (mergeRecord().values.contains(name)) {
+                        QTextCharFormat named = marked;
+                        named.setToolTip(name);
+                        segments.append({mergeRecord().values.value(name), named});
+                    }
+                    else
+                        segments.append({m.captured(0), runFormat});
+                    last = m.capturedEnd();
+                }
+                if (last < run.text.size())
+                    segments.append({run.text.mid(last), runFormat});
             } else {
                 segments.append({merged.text, runFormat});
             }
@@ -744,9 +768,54 @@ void TextObject::setHighlightFields(bool on)
     s_highlightFields = on;
 }
 
+void TextObject::setMarkMergedValues(bool on)
+{
+    s_markMerged = on;
+}
+
+bool TextObject::markMergedValues()
+{
+    return s_markMerged;
+}
+
 bool TextObject::highlightFields()
 {
     return s_highlightFields;
+}
+
+QString TextObject::fieldAt(const QPointF& docPoint) const
+{
+    if (m_kind != Kind::Paragraph || mergeRecord().id == 0 || !hasFields() || hasEnvelope() || fitted())
+        return {};
+    bool ok = false;
+    const QPointF local = transform().inverted(&ok).map(docPoint);
+    if (!ok)
+        return {};
+    const bool saved = t_nameFields;
+    t_nameFields = true;
+    const std::unique_ptr<QTextDocument> doc = toDocument(true);
+    t_nameFields = saved;
+    const QSizeF size = growsWithText() ? QSizeF(m_frame.width(), kGrowingFrameHeight) : m_frame;
+    const TextFlow flow(*doc, {size}, true, flowGrids(), flowOptions());
+    const int pos = flow.positionAt(0, local);
+    // das Zeichen rechts oder links der Einfügemarke gehört zum Feld, wenn der Punkt in seinem Kasten liegt
+    for (const int at : {pos, pos - 1}) {
+        if (at < 0)
+            continue;
+        QTextCursor c(doc.get());
+        c.setPosition(at + 1);
+        const QString tip = c.charFormat().toolTip();
+        if (tip.isEmpty())
+            continue;
+        const TextFlow::Caret a = flow.caret(at);
+        const TextFlow::Caret b = flow.caret(at + 1);
+        const bool sameLine = std::abs(a.top.y() - b.top.y()) < 0.01;
+        const double left = std::min(a.top.x(), sameLine ? b.top.x() : a.top.x());
+        const double right = sameLine ? std::max(a.top.x(), b.top.x()) : a.top.x() + 1.0;
+        if (local.y() >= a.top.y() && local.y() <= a.top.y() + a.height && local.x() >= left && local.x() <= right)
+            return tip;
+    }
+    return {};
 }
 
 TextObject::ScreenScope::ScreenScope() : m_saved(t_screenPaint)

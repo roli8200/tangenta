@@ -27,6 +27,7 @@ namespace vek {
 
 class Canvas;
 class Document;
+class Page;
 
 // Ausgabe ausserhalb der Zeichenfläche: Drucken (mit Etiketten- und Layout-Ausschiessen) und Export als PDF, Bitmap, SVG und HTML. Alles läuft über Canvas::renderPage,
 // damit Druck und Export genau so aussehen wie die Ansicht.
@@ -50,6 +51,8 @@ struct Imposition {
     LabelStock stock;
     // Seriendruck auf Etiketten: liefert für einen Datensatz ein Objekt, das ihn bis zum Ende der Seite gültig hält
     std::function<std::shared_ptr<void>(int record)> scopeFor;
+    // Etikett für Etikett (LabelModel): Seite mit den eigenen Werten des Datensatzes; null = die Seite des Dokuments. Leer = nie.
+    std::function<std::shared_ptr<const Page>(int record)> pageFor;
 };
 Imposition impose(const Canvas& canvas, const QList<int>& pages);
 // Etiketten auf Bögen verteilen: items = (Seitenindex, Datensatz oder -1) in Reihenfolge der Etiketten.
@@ -174,6 +177,7 @@ struct ExportOptions {
     enum class ColorMode { Rgb, Grayscale, BlackWhite };
     int page = 0;
     QList<int> pages;    // PDF: diese Seiten (leer = nur page)
+    int record = -1;     // Etikettenmodus mit Liste: nur dieses Etikett (Zeile der Liste, 0-basiert); -1 = alle (PDF) bzw. das im Editor
     bool labelSheets = false; // PDF im Etikettenmodus: Bögen wie beim Drucken statt einzelner Etiketten
     QList<NodeId> only;  // leer = ganze Seite
     QRectF area;         // ohne only: nur dieser Ausschnitt der Seite (mm), leer = ganze Seite

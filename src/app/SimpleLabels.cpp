@@ -1,5 +1,7 @@
 #include "SimpleLabels.h"
 
+#include "LabelModel.h"
+
 #include "LabelFill.h"
 #include "LabelWidgets.h"
 #include "Options.h"
@@ -44,6 +46,9 @@ QVariantMap labelChoiceOptions(const LabelChoice& choice)
     QVariantMap map = labelStockChangeOptions(choice.stock);
     const LabelPurposeInfo& info = labelPurposeInfo(choice.purpose);
     map.insert(QStringLiteral("doc/label/purpose"), info.key);
+    // Etikett für Etikett: «Nur dieses» bei Beschriftungen, Ordnerrücken, Gläser und Geschenke, Rund, Eigene; sonst «Alle»
+    map.insert(QStringLiteral("doc/label/scope"), labelmodel::defaultScope(info.key));
+    map.insert(QStringLiteral("doc/label/cur"), 0);
     // Absender: ein Etikett füllt den ganzen Bogen; sonst gehört zu jedem Zeile der Liste ein Etikett
     map.insert(QStringLiteral("doc/label/fill"), info.columns.isEmpty() && choice.purpose == LabelPurpose::Sender ? 1 : 0);
     map.insert(QStringLiteral("doc/label/start"), 1);

@@ -17,6 +17,8 @@
 #include "SimpleDownload.h"
 #include "Options.h"
 #include "LabelFill.h"
+#include "LabelModel.h"
+#include "LabelStrip.h"
 #include "SimpleLabelPanel.h"
 #include "SimpleLabels.h"
 #include "SimpleElementsRegister.h"
@@ -125,7 +127,6 @@ void MainWindow::setupSimpleBars()
     connect(m_simpleTopBar, &SimpleTopBar::startPageRequested, this, &MainWindow::showStartPage);
     connect(m_simpleTopBar, &SimpleTopBar::resizeRequested, this, &MainWindow::resizeDocument);
     connect(m_simpleTopBar, &SimpleTopBar::labelSheetRequested, this, &MainWindow::editLabelSheet);
-    connect(m_simpleTopBar, &SimpleTopBar::labelViewChanged, this, &MainWindow::setLabelDataView);
     connect(m_simpleTopBar, &SimpleTopBar::labelFieldRequested, this, &MainWindow::insertLabelField);
     connect(&m_editor, &Editor::documentReplaced, this, [this] {
         m_labelRecord = 0;
@@ -180,11 +181,16 @@ void MainWindow::setupSimpleBars()
     auto* hostLayout = new QVBoxLayout(labelHost);
     hostLayout->setContentsMargins(0, 0, 0, 0);
     hostLayout->setSpacing(0);
-    // Platz für die Etikettenleiste (◀ Etikett n von m ▶, + Neues Etikett, Alle | Nur dieses): kommt in einem Folgeauftrag, bleibt bis dahin leer
+    // Die Etikettenleiste (◀ Etikett n von m ▶, + Neues Etikett, Alle | Nur dieses): zuoberst im Andockfenster der anderen Perspektiven
+    // (in «Einfach» steht dieselbe Leiste über dem Etikett)
     auto* barSlot = new QWidget;
     barSlot->setObjectName(QStringLiteral("simpleLabelBarSlot"));
     auto* barLayout = new QVBoxLayout(barSlot);
     barLayout->setContentsMargins(0, 0, 0, 0);
+    m_labelDockStrip = new LabelStrip;
+    m_labelDockStrip->setObjectName(QStringLiteral("labelStripDock"));
+    m_labelDockStrip->setCompact(true);
+    barLayout->addWidget(m_labelDockStrip);
     barSlot->hide();
     hostLayout->addWidget(barSlot);
     hostLayout->addWidget(m_labelHeader);
@@ -219,7 +225,6 @@ void MainWindow::setupSimpleBars()
     // Kopf: dieselben Befehle wie die obere Leiste in «Einfach»
     connect(m_labelHeader, &SimpleLabelDockHeader::sheetRequested, this, &MainWindow::editLabelSheet);
     connect(m_labelHeader, &SimpleLabelDockHeader::importRequested, this, &MainWindow::importLabelFile);
-    connect(m_labelHeader, &SimpleLabelDockHeader::viewChanged, this, &MainWindow::setLabelDataView);
     connect(m_labelHeader, &SimpleLabelDockHeader::fieldRequested, this, &MainWindow::insertLabelField);
     connect(m_labelHeader, &SimpleLabelDockHeader::proofRequested, this, [this] { printLabelSheets(true); });
     connect(m_labelHeader, &SimpleLabelDockHeader::printRequested, this, [this] { printLabelSheets(false); });
@@ -234,6 +239,28 @@ void MainWindow::setupSimpleBars()
     insertToolBar(m_propertyBar, m_labelBandBar);
     insertToolBarBreak(m_propertyBar);
     m_labelBandBar->hide();
+    // Etikettenleiste über dem Etikett (nur «Einfach», nur im Etikettendokument)
+    m_labelStripBar = new QToolBar(tr("Etikettenleiste"), this);
+    m_labelStripBar->setObjectName(QStringLiteral("simpleLabelStripBar"));
+    m_labelStripBar->setMovable(false);
+    m_labelStripBar->setFloatable(false);
+    m_labelStripBar->setContextMenuPolicy(Qt::PreventContextMenu);
+    m_labelStrip = new LabelStrip(m_labelStripBar);
+    m_labelStrip->setObjectName(QStringLiteral("labelStripTop"));
+    m_labelStripBar->addWidget(m_labelStrip);
+    insertToolBar(m_labelBandBar, m_labelStripBar);
+    insertToolBarBreak(m_labelBandBar);
+    m_labelStripBar->hide();
+    m_labelStripBar->toggleViewAction()->setVisible(false);
+    for (LabelStrip* strip : {m_labelStrip, m_labelDockStrip}) {
+        connect(strip, &LabelStrip::goRequested, this, &MainWindow::goLabel);
+        connect(strip, &LabelStrip::newRequested, this, &MainWindow::newLabel);
+        connect(strip, &LabelStrip::scopeChanged, this, &MainWindow::setLabelScope);
+        connect(strip, &LabelStrip::resetRequested, this, &MainWindow::resetLabel);
+        connect(strip, &LabelStrip::alsoThereRequested, this, &MainWindow::alsoChangeThere);
+        connect(strip, &LabelStrip::countChanged, this, [this](int count) { setLabelCount(m_labelRecord, count); });
+        connect(strip, &LabelStrip::fieldNamesChanged, this, [this](bool names) { setLabelDataView(!names); });
+    }
     m_labelBandBar->toggleViewAction()->setVisible(false);
     connect(m_labelBand, &SimpleLabelBand::closed, this, [this] {
         m_labelBandDone.insert(&m_editor.document());
@@ -266,11 +293,26 @@ void MainWindow::setupSimpleBars()
     connect(m_labelPanel, &SimpleLabelPanel::rowSelected, this, [this](int row) {
         if (row == m_labelRecord)
             return;
+        if (labelAvailable()) {
+            // Etikett für Etikett: die gewählte Zeile ist das Etikett im Editor (die leere Schlusszeile nicht)
+            if (row < labelmodel::labelCount(labelmodel::read(m_editor.document())))
+                goLabel(row);
+            return;
+        }
         m_labelRecord = row;
         if (m_labelDataView)
             updateLabelTable();
     });
     connect(m_labelSheets, &SimpleLabelSheets::slotToggled, this, &MainWindow::toggleLabelSlot);
+    connect(m_labelSheets, &SimpleLabelSheets::labelClicked, this, &MainWindow::goLabel);
+    connect(m_labelSheets, &SimpleLabelSheets::freeSlotClicked, this, [this] {
+        // Freier Platz: neues Etikett hinter dem letzten
+        goLabel(labelmodel::labelCount(labelmodel::read(m_editor.document())) - 1);
+        newLabel();
+    });
+    m_editor.setLabelValueSink([this](const QHash<QString, QString>& values) { applyLabelValues(values); });
+    // Wechsel und nächste Änderung zu einem Rückgängig-Schritt
+    connect(&m_editor, &Editor::documentChanged, this, &MainWindow::mergeLabelUndo);
     connect(m_labelSheets, &SimpleLabelSheets::printRequested, this, [this] { printLabelSheets(false); });
     connect(m_labelSheets, &SimpleLabelSheets::proofRequested, this, [this] { printLabelSheets(true); });
 

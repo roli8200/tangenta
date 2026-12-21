@@ -76,6 +76,11 @@ public:
 
     Document& document() { return *m_doc; }
     const Document& document() const { return *m_doc; }
+    // Etikett für Etikett: schreibt man auf dem Etikett einen Wert aus der Liste um, meldet das Textwerkzeug die neuen Werte
+    // (Spalte -> Wert) hierhin; das Hauptfenster setzt sie in die Zelle des jetzigen Etiketts
+    using LabelValueSink = std::function<void(const QHash<QString, QString>&)>;
+    void setLabelValueSink(LabelValueSink sink) { m_labelValueSink = std::move(sink); }
+    const LabelValueSink& labelValueSink() const { return m_labelValueSink; }
     void setDocument(std::unique_ptr<Document> doc, const QString& filePath);
     QString filePath() const { return m_filePath; }
     // Neuer Speicherort: relative Pfade platzierter Seiten folgen (ohne Rückgängig-Schritt)
@@ -797,6 +802,7 @@ signals:
     void drawingSymmetryChanged();
 
 private:
+    LabelValueSink m_labelValueSink;
     // CI-Sperren durchsetzen (EditorCi.cpp): gesperrte Stile und Farbstile bekommen ihren CI-Wert zurück, gelöschte
     // kommen wieder. true = etwas wurde zurückgesetzt (message: Meldung dazu)
     bool enforceCiLocks(StyleSheet& sheet, QString* message) const;

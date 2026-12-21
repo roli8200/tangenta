@@ -153,6 +153,9 @@
 #include "LabelImportDialog.h"
 #include "SimpleLabels.h"
 #include "LabelFill.h"
+#include "LabelModel.h"
+#include "LabelStrip.h"
+#include "LabelValues.h"
 #include "LabelPurposes.h"
 #include "SimpleLabelPanel.h"
 #include "SpreadsheetImport.h"
@@ -2985,7 +2988,8 @@ private slots:
     {
         Options& o = Options::instance();
         for (const char* key : {"labels", "name", "w", "h", "cols", "rows", "left", "top", "hgap", "vgap", "sheetW", "sheetH", "shape", "corner",
-                                "outer", "hole", "extra", "start", "fill", "repeat", "marks", "purpose", "used", "table"})
+                                "outer", "hole", "extra", "start", "fill", "repeat", "marks", "purpose", "used", "table", "design", "cur",
+                                "scope", "v"})
             o.set(QStringLiteral("doc/label/") + QLatin1String(key), o.defaultValue(QStringLiteral("doc/label/") + QLatin1String(key)));
     }
 
@@ -3910,8 +3914,8 @@ private slots:
         QCOMPARE(panel->table()->columnCount(), 6); // fünf Spalten und «Anzahl»
         QCOMPARE(panel->table()->rowCount(), 1);
         QVERIFY(!window.labelBand()->isVisible());
-        QVERIFY(TextObject::highlightFields()); // Platzhalter-Ansicht
-        QVERIFY(top->labelFieldButton()->isVisible() && top->labelPlaceholderButton()->isChecked());
+        QVERIFY(!TextObject::highlightFields() && window.labelDataView()); // Etikett für Etikett: die Werte stehen auf dem Etikett
+        QVERIFY(top->labelFieldButton()->isVisible());
         // Importieren: Spalten «Name» statt «Nachname»: der Platzhalter folgt nach der Rolle
         const labelfill::Table csv = addressTable();
         QVERIFY(window.importLabelTable(csv));
@@ -3943,15 +3947,15 @@ private slots:
         QCOMPARE(panel->table()->columnCount(), csv.columnCount() + 1);
         QCOMPARE(panel->table()->item(0, 1)->text(), QStringLiteral("Max"));
         QCOMPARE(panel->table()->item(0, csv.columnCount())->text(), QStringLiteral("1"));
-        // «Daten»: das Etikett zeigt die Werte der gewählten Zeile
-        top->labelDataButton()->click();
+        // Werte: das Etikett zeigt die Werte der gewählten Zeile
+        window.setLabelDataView(true);
         QVERIFY(window.labelDataView() && !TextObject::highlightFields());
         QCOMPARE(TextObject::applyMerge(ed.document().findAs<TextObject>(texts[0])->plainText(), TextObject::mergeRecord()),
                  QStringLiteral("Max Muster\nBahnhofstrasse 1\n8000 Zürich"));
         panel->table()->setCurrentCell(1, 0);
         QCOMPARE(TextObject::applyMerge(ed.document().findAs<TextObject>(texts[0])->plainText(), TextObject::mergeRecord()),
                  QStringLiteral("Erika Beispiel\nHauptgasse 12a\n3011 Bern"));
-        top->labelPlaceholderButton()->click();
+        window.setLabelDataView(false); // «Felder als {Name} zeigen»
         QVERIFY(!window.labelDataView() && TextObject::highlightFields() && TextObject::mergeRecord().id == 0);
         // Bögen: 4 Adressen, Plätze 1 und 2 schon benutzt: ein Bogen mit den echten Daten
         window.toggleLabelSlot(0);
@@ -4419,7 +4423,7 @@ private slots:
         QVERIFY(window.labelHeader()->isVisible());
         QVERIFY(window.labelHeader()->sheetLabel()->text().contains(QStringLiteral("je Bogen")));
         QVERIFY(window.labelPanel()->isVisible() && window.labelSheets()->isVisible());
-        QVERIFY(window.labelHeader()->placeholderButton()->isEnabled() && window.labelHeader()->fieldButton()->isEnabled());
+        QVERIFY(window.labelHeader()->fieldButton()->isEnabled());
         QVERIFY(window.labelHeader()->importButton()->isVisible());
         // die Fenstergrösse bleibt (das Andockfenster macht das Fenster nicht breiter)
         QCOMPARE(window.size(), before);
@@ -4604,6 +4608,1221 @@ private slots:
         // «Meine Adresse» ist eine Seite der Optionen (die Suche nach «Adresse» findet sie)
         QVERIFY(OptionsDialog::myAddressPagePath().endsWith(QStringLiteral("Meine Adresse")));
     }
+
+
+    // --- Etikett für Etikett (LabelModel, Etappe 1a): Modell, Rückrechnung, Speichern, Ausgabe
+
+private:
+    struct ModelDoc {
+        NodeId stripe = 0, title = 0, layer = 0;
+    };
+
+    // Etikettendokument mit n Zeilen: roter Streifen (links, 30 x 50 mm) und ein Text «Text A»
+    ModelDoc makeModelDoc(int rows)
+    {
+        resetLabelOptions();
+        Options& o = Options::instance();
+        o.attach(m_editor.get());
+        LabelStock stock;
+        stock.name = QStringLiteral("Prüf");
+        stock.label = QSizeF(90, 50);
+        stock.columns = 2;
+        stock.rows = 3;
+        stock.left = 10;
+        stock.top = 20;
+        stock.hGap = 5;
+        stock.vGap = 2;
+        QVariantMap map = labelStockToOptions(stock);
+        map.insert(QStringLiteral("doc/label/labels"), 1);
+        o.apply(map);
+        m_editor->setPageSize(stock.label, true);
+        ModelDoc m;
+        auto stripe = std::make_unique<RectangleObject>(QSizeF(30, 50));
+        Style st = stripe->style();
+        st.fill = Fill::solid(Color(255, 0, 0));
+        stripe->setStyle(st);
+        stripe->setName(QStringLiteral("Streifen"));
+        m.stripe = m_editor->addObject(std::move(stripe), QStringLiteral("Streifen"));
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(50, 20));
+        text->setPlainText(QStringLiteral("Text A"), CharFormat(QStringLiteral("Arial"), 14));
+        text->setTransform(QTransform::fromTranslate(35, 5));
+        text->setName(QStringLiteral("Titel"));
+        m.title = m_editor->addObject(std::move(text), QStringLiteral("Titel"));
+        m.layer = m_editor->document().find(m.stripe)->parent()->id();
+        labelfill::Table t = labelfill::Table::withColumns({QStringLiteral("Name")});
+        for (int i = 0; i < rows; ++i)
+            t.addRow(-1, {QStringLiteral("Name %1").arg(i + 1)});
+        o.apply({{QStringLiteral("doc/label/table"), labelfill::toJson(t, labelfill::Settings())}});
+        return m;
+    }
+
+    void setStripeColor(NodeId id, const Color& c)
+    {
+        Transaction tx(m_editor->document(), QStringLiteral("Farbe"));
+        tx.modify<RectangleObject>(id, [&c](RectangleObject& r) {
+            Style s = r.style();
+            s.fill = Fill::solid(c);
+            r.setStyle(s);
+        });
+        tx.commit();
+    }
+
+    Fill stripeFill(NodeId id) const
+    {
+        return m_editor->document().findAs<RectangleObject>(id)->style().fill;
+    }
+
+    void setTitleText(NodeId id, const QString& text, double sizePt = 0)
+    {
+        Transaction tx(m_editor->document(), QStringLiteral("Text"));
+        tx.modify<TextObject>(id, [&text, sizePt](TextObject& t) {
+            CharFormat f = t.paragraphs().first().runs.first().format;
+            if (sizePt > 0)
+                f.sizePt = sizePt;
+            t.setPlainText(text, f);
+        });
+        tx.commit();
+    }
+
+    QString titleText(NodeId id) const
+    {
+        return m_editor->document().findAs<TextObject>(id)->plainText();
+    }
+
+private slots:
+    void labelModelRoundTrip()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        Document& doc = m_editor->document();
+        const Color red(255, 0, 0), blue(0, 0, 255), green(0, 200, 0), yellow(255, 255, 0);
+        // «Alle», noch keine Abweichung: die Seite ist die Gestaltung, nichts steht in den Optionen
+        QVERIFY(labelmodel::available(doc));
+        setStripeColor(m.stripe, blue);
+        QVERIFY(Options::instance().text(QStringLiteral("doc/label/design")).isEmpty());
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/v")), 0);
+        QVERIFY(!labelfill::tableFromOptions().hasDeviation(0));
+        // «Nur dieses»: Etikett 1 wird grün, die anderen bleiben blau
+        labelmodel::setScope(doc, 1);
+        setStripeColor(m.stripe, green);
+        QVERIFY(!Options::instance().text(QStringLiteral("doc/label/design")).isEmpty());
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/v")), 2);
+        labelfill::Table t = labelfill::tableFromOptions();
+        QVERIFY(t.hasDeviation(0) && !t.hasDeviation(1));
+        QCOMPARE(stripeFill(m.stripe), Fill::solid(green));
+        QVERIFY(labelmodel::go(doc, 1));
+        QCOMPARE(stripeFill(m.stripe), Fill::solid(blue));
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/cur")), 1);
+        QVERIFY(labelmodel::go(doc, 0));
+        QCOMPARE(stripeFill(m.stripe), Fill::solid(green));
+        // Zurück auf den Wert der Gestaltung: keine Abweichung mehr, die Gestaltung fällt weg
+        setStripeColor(m.stripe, blue);
+        QVERIFY(!labelfill::tableFromOptions().hasDeviation(0));
+        QVERIFY(Options::instance().text(QStringLiteral("doc/label/design")).isEmpty());
+        // Wieder Abweichung auf Etikett 1; «Alle» auf Etikett 2 ändert die Gestaltung, Etikett 1 behält sein Grün
+        setStripeColor(m.stripe, green);
+        labelmodel::setScope(doc, 0);
+        QVERIFY(labelmodel::go(doc, 1));
+        setStripeColor(m.stripe, yellow);
+        QVERIFY(!labelmodel::keptOverrides().isEmpty());
+        QCOMPARE(labelmodel::keptOverrides().first().row, 0);
+        QCOMPARE(labelmodel::keptOverrides().first().id, QString::number(m.stripe));
+        QVERIFY(labelmodel::go(doc, 0));
+        QCOMPARE(stripeFill(m.stripe), Fill::solid(green));
+        QVERIFY(labelmodel::go(doc, 2));
+        QCOMPARE(stripeFill(m.stripe), Fill::solid(yellow));
+        // «Alle» auf dem Etikett mit eigenem Wert: es übernimmt und verliert die Abweichung
+        QVERIFY(labelmodel::go(doc, 0));
+        setStripeColor(m.stripe, red);
+        QVERIFY(!labelfill::tableFromOptions().hasDeviation(0));
+        QVERIFY(labelmodel::go(doc, 2));
+        QCOMPARE(stripeFill(m.stripe), Fill::solid(red));
+        // Etikett wechseln ist ein Undo-Schritt, und Undo/Redo bleibt über Wechsel stimmig
+        QVERIFY(labelmodel::go(doc, 1));
+        QCOMPARE(doc.undoText(), QStringLiteral("Etikett wechseln"));
+        doc.undo();
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/cur")), 2);
+        doc.redo();
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/cur")), 1);
+        // Hinzufügen und Löschen nur auf diesem Etikett; Umordnen = eigene Gestaltung
+        labelmodel::setScope(doc, 1);
+        QVERIFY(labelmodel::go(doc, 0));
+        const NodeId extra = m_editor->addObject(std::make_unique<RectangleObject>(QSizeF(5, 5)), QStringLiteral("Extra"));
+        QVERIFY(labelfill::tableFromOptions().hasDeviation(0));
+        QVERIFY(labelmodel::go(doc, 1));
+        QVERIFY(!doc.find(extra));
+        QVERIFY(labelmodel::go(doc, 0));
+        QVERIFY(doc.find(extra));
+        {
+            Transaction tx(doc, QStringLiteral("Titel weg"));
+            tx.remove(m.title);
+            tx.commit();
+        }
+        QVERIFY(labelmodel::go(doc, 1));
+        QVERIFY(doc.find(m.title));
+        QVERIFY(labelmodel::go(doc, 0));
+        QVERIFY(!doc.find(m.title));
+        QVERIFY(labelmodel::go(doc, 2));
+        {
+            Transaction tx(doc, QStringLiteral("Nach vorn"));
+            tx.move(m.stripe, m.layer, 99);
+            tx.commit();
+        }
+        QVERIFY(labelfill::tableFromOptions().deviation(2).contains(QStringLiteral("own")));
+        QCOMPARE(doc.find(m.layer)->child(doc.find(m.layer)->childCount() - 1)->id(), m.stripe);
+        QVERIFY(labelmodel::go(doc, 1));
+        QCOMPARE(doc.find(m.layer)->child(0)->id(), m.stripe);
+        QVERIFY(labelmodel::go(doc, 2));
+        QCOMPARE(doc.find(m.layer)->child(doc.find(m.layer)->childCount() - 1)->id(), m.stripe);
+        resetLabelOptions();
+    }
+
+    // --- Etappe 2: «Alle | Nur dieses» für alles ----------------------------------------------------------------------
+private:
+
+    // Eine Eigenschaft des Etiketts, die man ändern kann: Farbe, Schrift, Textfarbe, Lage, Sichtbarkeit, Bild
+    struct LabelProp {
+        QString name, what; // what: Art in der Hinweiszeile (Kept::what)
+        NodeId id = 0;
+        std::function<void(int)> set; // Wert 0 = Gestaltung, 1 und 2 = Abweichungen
+        std::function<int()> get;     // welcher Wert steht jetzt auf der Seite
+        int alleValue = 2;            // was get() nach set(2) liefert (sichtbar kennt nur zwei Zustände)
+    };
+
+    QList<LabelProp> labelProps(const ModelDoc& m)
+    {
+        QList<LabelProp> list;
+        Document* doc = &m_editor->document();
+        QStringList imageKeys;
+        for (const QColor c : {QColor(10, 20, 30), QColor(200, 100, 50), QColor(1, 250, 1)}) {
+            QImage pic(8, 8, QImage::Format_RGB32);
+            pic.fill(c);
+            imageKeys << imagepool::addImage(pic);
+        }
+        auto image = std::make_unique<ImageObject>(imageKeys[0], QSizeF(10, 10));
+        image->setName(QStringLiteral("Bild"));
+        const NodeId imageId = m_editor->addObject(std::move(image), QStringLiteral("Bild"));
+        const Color colors[3] = {Color(255, 0, 0), Color(0, 0, 255), Color(0, 200, 0)};
+        list.append({QStringLiteral("Farbe"), QStringLiteral("color"), m.stripe,
+                     [this, m, colors](int v) { setStripeColor(m.stripe, colors[v]); },
+                     [this, m, colors]() {
+                         for (int v = 0; v < 3; ++v)
+                             if (stripeFill(m.stripe) == Fill::solid(colors[v]))
+                                 return v;
+                         return -1;
+                     }});
+        const double sizes[3] = {14, 20, 26};
+        list.append({QStringLiteral("Schrift"), QStringLiteral("font"), m.title,
+                     [this, m, sizes](int v) { setTitleText(m.title, titleText(m.title), sizes[v]); },
+                     [this, m, sizes]() {
+                         const double now = m_editor->document().findAs<TextObject>(m.title)->paragraphs().first().runs.first().format.sizePt;
+                         for (int v = 0; v < 3; ++v)
+                             if (std::abs(now - sizes[v]) < 0.01)
+                                 return v;
+                         return -1;
+                     }});
+        list.append({QStringLiteral("Lage"), QStringLiteral("position"), m.stripe,
+                     [doc, m](int v) {
+                         Transaction tx(*doc, QStringLiteral("Lage"));
+                         tx.modify<RectangleObject>(m.stripe, [v](RectangleObject& r) { r.setTransform(QTransform::fromTranslate(v * 3.0, v * 2.0)); });
+                         tx.commit();
+                     },
+                     [doc, m]() { return int(std::lround(doc->findAs<RectangleObject>(m.stripe)->transform().dx() / 3.0)); }});
+        list.append({QStringLiteral("sichtbar"), QStringLiteral("visible"), m.title,
+                     [this, m](int v) { m_editor->setObjectHidden(m.title, v != 0); },
+                     [doc, m]() { return doc->findAs<TextObject>(m.title)->hidden() ? 1 : 0; }});
+        list.append({QStringLiteral("Bild"), QStringLiteral("image"), imageId,
+                     [doc, imageId, imageKeys](int v) {
+                         Transaction tx(*doc, QStringLiteral("Bild"));
+                         tx.modify<ImageObject>(imageId, [&](ImageObject& o) { o.setKey(imageKeys[v]); });
+                         tx.commit();
+                     },
+                     [doc, imageId, imageKeys]() {
+                         const QString k = doc->findAs<ImageObject>(imageId)->key();
+                         return int(imageKeys.indexOf(k));
+                     }});
+        list[3].alleValue = 1;
+        return list;
+    }
+
+private slots:
+    void labelOnlyThisEveryProperty()
+    {
+        for (int index = 0; index < 5; ++index) {
+            const ModelDoc m = makeModelDoc(3);
+            Document& doc = m_editor->document();
+            const QList<LabelProp> props = labelProps(m);
+            const LabelProp& p = props[index];
+            QVERIFY2(p.get() == 0, qPrintable(p.name));
+            // «Nur dieses» auf Etikett 2: nur dieses weicht ab, die anderen behalten die Gestaltung
+            QVERIFY(labelmodel::go(doc, 1));
+            labelmodel::setScope(doc, 1);
+            p.set(1);
+            QVERIFY2(p.get() == 1, qPrintable(p.name));
+            // Undo und Redo: die Abweichung verschwindet und kommt zurück, Seite und Liste bleiben stimmig
+            doc.undo();
+            QVERIFY2(p.get() == 0 && !labelmodel::rowDeviates(labelmodel::read(doc), 1), qPrintable(p.name));
+            doc.redo();
+            QVERIFY2(p.get() == 1 && labelmodel::rowDeviates(labelmodel::read(doc), 1), qPrintable(p.name));
+            const labelmodel::State st = labelmodel::read(doc);
+            QVERIFY2(labelmodel::rowDeviates(st, 1) && !labelmodel::rowDeviates(st, 0) && !labelmodel::rowDeviates(st, 2), qPrintable(p.name));
+            QVERIFY(labelmodel::objectDeviates(st, 1, QString::number(p.id)));
+            QVERIFY(!labelmodel::objectDeviates(st, 0, QString::number(p.id)));
+            QVERIFY(labelmodel::go(doc, 0));
+            QVERIFY2(p.get() == 0, qPrintable(p.name));
+            QVERIFY(labelmodel::go(doc, 2));
+            QVERIFY2(p.get() == 0, qPrintable(p.name));
+            QVERIFY(labelmodel::go(doc, 1));
+            QVERIFY2(p.get() == 1, qPrintable(p.name));
+            // «Wie bei allen» auf dem Objekt: weg ist die Abweichung, der Punkt auch; ein Undo-Schritt, der zurückführt
+            const std::size_t mark = doc.undoMark();
+            QVERIFY(labelmodel::resetObjects(doc, {QString::number(p.id)}));
+            QCOMPARE(doc.undoMark(), mark + 1);
+            QVERIFY2(p.get() == 0, qPrintable(p.name));
+            QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1));
+            QVERIFY(!labelmodel::resetObjects(doc, {QString::number(p.id)})); // nichts mehr zu tun
+            doc.undo();
+            QVERIFY2(p.get() == 1, qPrintable(p.name));
+            QVERIFY(labelmodel::rowDeviates(labelmodel::read(doc), 1));
+            doc.redo();
+            QVERIFY2(p.get() == 0, qPrintable(p.name));
+            // «Alle»: Etikett 2 hat wieder einen eigenen Wert, Etikett 1 ändert die Gestaltung, Etikett 2 behält seinen
+            p.set(1);
+            QVERIFY(labelmodel::go(doc, 0));
+            labelmodel::setScope(doc, 0);
+            p.set(2);
+            QVERIFY2(p.get() == p.alleValue, qPrintable(p.name));
+            const QList<labelmodel::Kept> kept = labelmodel::keptOverrides();
+            QVERIFY2(!kept.isEmpty() && kept.first().row == 1, qPrintable(p.name));
+            QCOMPARE(kept.first().what, p.what);
+            QVERIFY(labelmodel::go(doc, 1));
+            QVERIFY2(p.get() == 1, qPrintable(p.name));
+            QVERIFY(labelmodel::go(doc, 2));
+            QVERIFY2(p.get() == p.alleValue, qPrintable(p.name)); // Etikett 3 folgt der Gestaltung
+            QVERIFY(labelmodel::go(doc, 0));
+            // «Auch dort ändern»: Etikett 2 übernimmt, ein Undo-Schritt; Undo bringt seinen Wert zurück
+            QVERIFY(!labelmodel::keptOverrides().isEmpty()); // (go hat es nicht gelöscht: das tut die Oberfläche)
+            const std::size_t mark2 = doc.undoMark();
+            QVERIFY(labelmodel::alsoThere(doc));
+            QCOMPARE(doc.undoMark(), mark2 + 1);
+            QVERIFY(labelmodel::keptOverrides().isEmpty());
+            doc.undo();
+            QVERIFY(labelmodel::rowDeviates(labelmodel::read(doc), 1)); // sein eigener Wert ist zurück
+            doc.redo();
+            QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1));
+            QVERIFY(labelmodel::go(doc, 1));
+            QVERIFY2(p.get() == p.alleValue, qPrintable(p.name));
+            QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1));
+            QVERIFY(!labelmodel::alsoThere(doc));
+        }
+        resetLabelOptions();
+    }
+
+    void labelAddAndRemoveBothModes()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        Document& doc = m_editor->document();
+        const std::size_t base = doc.find(m.layer)->childCount();
+        // «Alle»: ein neues Objekt gehört zur Gestaltung, jedes Etikett hat es (auch nach dem ersten eigenen Wert)
+        labelmodel::setScope(doc, 1);
+        QVERIFY(labelmodel::go(doc, 2));
+        setStripeColor(m.stripe, Color(0, 200, 0)); // Etikett 3 hat einen eigenen Wert: ab jetzt gilt eine Gestaltung
+        QVERIFY(labelmodel::go(doc, 0));
+        labelmodel::setScope(doc, 0);
+        const NodeId all = m_editor->addObject(std::make_unique<RectangleObject>(QSizeF(5, 5)), QStringLiteral("Für alle"));
+        QVERIFY(!labelfill::tableFromOptions().hasDeviation(0));
+        for (int row : {1, 2, 0}) {
+            QVERIFY(labelmodel::go(doc, row));
+            QVERIFY(doc.find(all));
+        }
+        QVERIFY(labelmodel::go(doc, 0));
+        QVERIFY(doc.find(all));
+        // Undo/Redo des Hinzufügens («Alle»)
+        // «Alle»: Löschen entfernt das Objekt überall
+        {
+            Transaction tx(doc, QStringLiteral("Löschen"));
+            tx.remove(all);
+            tx.commit();
+        }
+        for (int row : {1, 2, 0}) {
+            QVERIFY(labelmodel::go(doc, row));
+            QVERIFY(!doc.find(all));
+        }
+        // «Nur dieses»: Hinzufügen und Löschen gelten nur hier, Undo/Redo, «Wie die anderen» holt alles zurück
+        labelmodel::setScope(doc, 1);
+        QVERIFY(labelmodel::go(doc, 1));
+        const NodeId only = m_editor->addObject(std::make_unique<RectangleObject>(QSizeF(5, 5)), QStringLiteral("Nur hier"));
+        QVERIFY(labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 0));
+        doc.undo();
+        QVERIFY(!doc.find(only) && !labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        doc.redo();
+        QVERIFY(doc.find(only) && labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        {
+            Transaction tx(doc, QStringLiteral("Titel weg"));
+            tx.remove(m.title);
+            tx.commit();
+        }
+        QVERIFY(!doc.find(m.title));
+        doc.undo();
+        QVERIFY(doc.find(m.title));
+        doc.redo();
+        QVERIFY(!doc.find(m.title));
+        QVERIFY(labelmodel::go(doc, 0));
+        QVERIFY(doc.find(m.title) && !doc.find(only));
+        QVERIFY(labelmodel::go(doc, 1));
+        QVERIFY(!doc.find(m.title));
+        QVERIFY(labelmodel::resetLabel(doc));
+        QVERIFY(doc.find(m.title) && !doc.find(only));
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        QCOMPARE(int(doc.find(m.layer)->childCount()), int(base));
+        resetLabelOptions();
+    }
+
+    void labelHintAlsoThereAndMenu()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Editor& ed = window.canvas()->editor();
+        Document& doc = ed.document();
+        LabelStrip* strip = window.labelStrip();
+        const NodeId id = window.labelTextObjects().first();
+        auto sizeOf = [&] { return ed.document().findAs<TextObject>(id)->paragraphs().first().runs.first().format.sizePt; };
+        auto setSize = [&](double pt) {
+            ed.modifyText(id, [pt](TextObject& t) {
+                TextParagraph p = t.paragraphs().first();
+                p.runs.first().format.sizePt = pt;
+                t.setParagraphs({p});
+            }, QStringLiteral("Schrift"));
+        };
+        QVERIFY(!strip->hintLabel()->isVisibleTo(strip));
+        // Etikett 2 bekommt eine eigene Schrift (Nur dieses): Punkt im Bogen, «Wie die anderen» wirkt
+        window.goLabel(1);
+        window.setLabelScope(1);
+        setSize(31);
+        window.labelSheets()->refresh(true);
+        QVERIFY(window.labelSheets()->rowDeviates(1) && !window.labelSheets()->rowDeviates(0));
+        window.updateLabelTable();
+        QVERIFY(strip->resetButton()->isEnabled());
+        QVERIFY(!strip->hintLabel()->isVisibleTo(strip)); // «Nur dieses» lässt keinen Hinweis entstehen
+        // Etikett 1 ändert die Schrift für alle: Etikett 2 behält seine, die Hinweiszeile sagt es
+        window.goLabel(0);
+        window.setLabelScope(0);
+        setSize(22);
+        window.updateLabelTable();
+        QVERIFY(strip->hintLabel()->isVisibleTo(strip));
+        const QString hint = strip->hintLabel()->text();
+        QVERIFY2(hint.contains(QStringLiteral("Etikett 2 behält seine eigene Schrift")), qPrintable(hint));
+        QVERIFY2(hint.contains(QStringLiteral("Auch dort ändern")), qPrintable(hint));
+        // Der Hinweis endet mit dem Wechsel
+        window.goLabel(1);
+        QVERIFY(!strip->hintLabel()->isVisibleTo(strip));
+        QCOMPARE(sizeOf(), 31.0);
+        window.goLabel(0);
+        setSize(23);
+        window.updateLabelTable();
+        QVERIFY(strip->hintLabel()->isVisibleTo(strip));
+        // Link «Auch dort ändern»: Etikett 2 übernimmt die Schrift, der Hinweis verschwindet
+        emit strip->hintLabel()->linkActivated(QStringLiteral("also"));
+        QVERIFY(!strip->hintLabel()->isVisibleTo(strip));
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        window.goLabel(1);
+        QCOMPARE(sizeOf(), 23.0);
+        // Rechtsklick «Wie bei allen»: nur wenn das gewählte Objekt eigene Werte hat
+        window.setLabelScope(1);
+        setSize(40);
+        ed.setSelection({id});
+        {
+            QMenu menu;
+            QAction* act = window.addLabelObjectAction(menu);
+            QVERIFY(act && act->objectName() == QStringLiteral("labelMenuResetObject"));
+            act->trigger();
+        }
+        QCOMPARE(sizeOf(), 23.0);
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        {
+            QMenu menu;
+            QVERIFY(!window.addLabelObjectAction(menu)); // keine eigenen Werte mehr: kein Eintrag
+        }
+        doc.undo();
+        QCOMPARE(sizeOf(), 40.0);
+        resetLabelOptions();
+    }
+
+    void labelFieldTooltipNamesField()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Editor& ed = window.canvas()->editor();
+        const NodeId id = window.labelTextObjects().first();
+        const auto* text = ed.document().findAs<TextObject>(id);
+        QVERIFY(TextObject::mergeRecord().id != 0);
+        QStringList found;
+        const QRectF box = text->boundingRect();
+        for (double y = box.top(); y <= box.bottom(); y += 0.5)
+            for (double x = box.left(); x <= box.right(); x += 0.5) {
+                const QString name = text->fieldAt(QPointF(x, y));
+                if (!name.isEmpty() && !found.contains(name))
+                    found << name;
+            }
+        QCOMPARE(found, QStringList({QStringLiteral("Text")}));
+        // weit neben dem Text: kein Hinweis
+        QVERIFY(text->fieldAt(box.bottomRight() + QPointF(500, 500)).isEmpty());
+        resetLabelOptions();
+    }
+
+    void labelSingleWithoutListKeepsCount()
+    {
+        PerspectiveScope scope;
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        auto window = std::make_unique<MainWindow>();
+        window->resize(1366, 768);
+        window->show();
+        [&] { QVERIFY(QTest::qWaitForWindowExposed(window.get())); }();
+        window->perspectives()->setCurrent(Perspective::Simple);
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Sender);
+        window->newLabelDocument();
+        drive->deleteLater();
+        window->updateLabelMode();
+        if (labelmodel::available(window->canvas()->editor().document()))
+            QSKIP("Absender hat schon eine Liste");
+        window->setLabelSingleCount(0); // ganzer Bogen
+        window->newLabel();
+        labelfill::Table t = labelfill::tableFromOptions();
+        QCOMPARE(t.rowCount() >= 2, true);
+        QCOMPARE(t.count(0), 0);
+        QCOMPARE(t.count(1), 1);
+        resetLabelOptions();
+    }
+
+    void labelModelTextBecomesColumn()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        Document& doc = m_editor->document();
+        labelmodel::setScope(doc, 1);
+        // Erster eigener Text: eine Spalte «Titel», die Zelle dieser Zeile trägt ihn, die anderen zeigen den Text der Gestaltung
+        setTitleText(m.title, QStringLiteral("Hallo"));
+        labelfill::Table t = labelfill::tableFromOptions();
+        QCOMPARE(t.columns(), QStringList({"Name", "Titel"}));
+        QCOMPARE(t.cell(0, 1), QStringLiteral("Hallo"));
+        QCOMPARE(t.cell(1, 1), QString());
+        QCOMPARE(t.bind.value(QStringLiteral("Titel")), QString::number(m.title));
+        QVERIFY(labelmodel::go(doc, 1));
+        QCOMPARE(titleText(m.title), QStringLiteral("Text A"));
+        QVERIFY(labelmodel::go(doc, 0));
+        QCOMPARE(titleText(m.title), QStringLiteral("Hallo"));
+        // Zelle in der Liste ändern wirkt auf das Etikett (Etikett 3)
+        t.setCell(2, 1, QStringLiteral("Zelle"));
+        QJsonObject g = labelmodel::read(doc).design;
+        QCOMPARE(labelmodel::plainText(labelmodel::findNode(labelmodel::materialize(g, t, 2), QString::number(m.title)).value(QStringLiteral("paragraphs")).toArray()),
+                 QStringLiteral("Zelle"));
+        // Zurück auf den Text der Gestaltung: Zelle leer
+        setTitleText(m.title, QStringLiteral("Text A"));
+        QCOMPARE(labelfill::tableFromOptions().cell(0, 1), QString());
+        // «Alle»: neuer Text für die Gestaltung, die Zelle des aktuellen Etiketts bleibt leer
+        labelmodel::setScope(doc, 0);
+        setTitleText(m.title, QStringLiteral("Neu"));
+        QVERIFY(labelmodel::go(doc, 1));
+        QCOMPARE(titleText(m.title), QStringLiteral("Neu"));
+        // Text mit Feld bleibt Vorlage: «Nur dieses» legt keine Spalte an
+        labelmodel::setScope(doc, 1);
+        setTitleText(m.title, QStringLiteral("{Name}!"));
+        QCOMPARE(labelfill::tableFromOptions().columns(), QStringList({"Name", "Titel"}));
+        QCOMPARE(titleText(m.title), QStringLiteral("{Name}!"));
+        QVERIFY(labelmodel::go(doc, 0));
+        QCOMPARE(titleText(m.title), QStringLiteral("Neu"));
+        resetLabelOptions();
+    }
+
+    // --- Etappe 1b: Werte auf dem Etikett (reine Rechnung), Leiste, Wechsel, Bogen
+
+private:
+    static TextParagraph valuePara(const QList<std::pair<QString, bool>>& runs)
+    {
+        // (Text, fett)
+        TextParagraph p;
+        for (const auto& r : runs) {
+            CharFormat f(QStringLiteral("Arial"), 12);
+            f.bold = r.second;
+            p.runs.append(TextRun{r.first, f});
+        }
+        return p;
+    }
+    static QString flatText(const QList<TextParagraph>& paras)
+    {
+        QStringList parts;
+        for (const TextParagraph& p : paras) {
+            QString t;
+            for (const TextRun& r : p.runs)
+                t += r.text;
+            parts << t;
+        }
+        return parts.join(QLatin1Char('\n'));
+    }
+
+private slots:
+    void labelValuesTrackAndBack()
+    {
+        TextObject::MergeRecord rec;
+        rec.id = 7;
+        rec.values = {{QStringLiteral("Vorname"), QStringLiteral("Max")}, {QStringLiteral("Nachname"), QStringLiteral("Muster")}};
+        // Unverändert hin und zurück: dieselben Absätze (auch mit Formatlauf), kein Wert ändert sich
+        const QList<TextParagraph> tmpl = {valuePara({{QStringLiteral("Absender: "), true}, {QStringLiteral("{Vorname} {Nachname}"), false}}),
+                                           valuePara({{QStringLiteral("{Nachname}"), false}})};
+        labelfill::ValueView view = labelfill::valueView(tmpl, rec);
+        QCOMPARE(flatText(view.paragraphs), QStringLiteral("Absender: Max Muster\nMuster"));
+        QCOMPARE(view.pieces.size(), 3);
+        QCOMPARE(view.pieces[0].pos, 10);
+        QCOMPARE(view.pieces[0].length, 3);
+        labelfill::ValueResult back = labelfill::valueBack(view.paragraphs, view.pieces);
+        QVERIFY(back.values.isEmpty());
+        QCOMPARE(back.paragraphs, tmpl);
+        // Wert überschreiben (Auswahl «Max» ersetzen durch «Erika»): neue Zelle, Vorlage gleich
+        {
+            QList<labelfill::ValuePiece> pieces = view.pieces;
+            QList<TextParagraph> edited = view.paragraphs;
+            edited[0].runs.last().text = QStringLiteral("Erika Muster");
+            labelfill::trackChange(pieces, 10, 3, 5, QStringLiteral("Erika"));
+            back = labelfill::valueBack(edited, pieces);
+            QCOMPARE(back.values.value(QStringLiteral("Vorname")), QStringLiteral("Erika"));
+            QVERIFY(!back.values.contains(QStringLiteral("Nachname")));
+            QCOMPARE(back.paragraphs, tmpl);
+        }
+        // Buchstaben am Ende des Werts gehören dazu, Leerzeichen und Satzzeichen zum festen Text
+        {
+            QList<labelfill::ValuePiece> pieces = view.pieces;
+            labelfill::trackChange(pieces, 13, 0, 1, QStringLiteral("o")); // «Maxo»
+            QCOMPARE(pieces[0].length, 4);
+            labelfill::trackChange(pieces, 14, 0, 1, QStringLiteral("!")); // hinter «Maxo»: fester Text
+            QCOMPARE(pieces[0].length, 4);
+            QCOMPARE(pieces[1].pos, 16); // «Muster» rutscht um 2
+        }
+        // Am Anfang eines Werts eingefügter Text gehört zum festen Text davor
+        {
+            QList<labelfill::ValuePiece> pieces = view.pieces;
+            labelfill::trackChange(pieces, 10, 0, 1, QStringLiteral("X"));
+            QCOMPARE(pieces[0].pos, 11);
+            QCOMPARE(pieces[0].length, 3);
+            QList<TextParagraph> edited = view.paragraphs;
+            edited[0].runs.last().text = QStringLiteral("XMax Muster");
+            back = labelfill::valueBack(edited, pieces);
+            QVERIFY(back.values.isEmpty());
+            QCOMPARE(flatText(back.paragraphs).section(QLatin1Char('\n'), 0, 0), QStringLiteral("Absender: X{Vorname} {Nachname}"));
+        }
+        // Wert ganz löschen: der Platzhalter bleibt, die Zelle wird leer
+        {
+            QList<labelfill::ValuePiece> pieces = view.pieces;
+            QList<TextParagraph> edited = view.paragraphs;
+            edited[0].runs.last().text = QStringLiteral(" Muster");
+            labelfill::trackChange(pieces, 10, 3, 0, QString());
+            QCOMPARE(pieces[0].length, 0);
+            back = labelfill::valueBack(edited, pieces);
+            QCOMPARE(back.values.value(QStringLiteral("Vorname")), QString());
+            QVERIFY(back.values.contains(QStringLiteral("Vorname")));
+            QCOMPARE(flatText(back.paragraphs).section(QLatin1Char('\n'), 0, 0), QStringLiteral("Absender: {Vorname} {Nachname}"));
+        }
+        // Auswahl über eine Feldgrenze («x Mus» von «Max Muster»): beide Felder bleiben, der Rest bleibt Wert
+        {
+            QList<labelfill::ValuePiece> pieces = view.pieces;
+            // «ax Mus» (Position 11, 6 Zeichen) durch «Q» ersetzt
+            labelfill::trackChange(pieces, 11, 6, 1, QStringLiteral("Q"));
+            QList<TextParagraph> edited = view.paragraphs;
+            edited[0].runs.last().text = QStringLiteral("MQter");
+            back = labelfill::valueBack(edited, pieces);
+            QVERIFY(flatText(back.paragraphs).contains(QStringLiteral("{Vorname}")));
+            QVERIFY(flatText(back.paragraphs).contains(QStringLiteral("{Nachname}")));
+        }
+        // Fett vor dem Feld bleibt erhalten
+        QVERIFY(labelfill::valueBack(view.paragraphs, view.pieces).paragraphs[0].runs.first().format.bold);
+    }
+
+    void labelStorePageFollowsCell()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        Document& doc = m_editor->document();
+        labelmodel::setScope(doc, 1);
+        setTitleText(m.title, QStringLiteral("Hallo")); // eigener Text: Spalte «Titel» (Etikett 1)
+        QVERIFY(labelmodel::go(doc, 1));
+        labelfill::Settings st;
+        labelfill::Table t = labelfill::tableFromOptions(&st);
+        const int col = int(t.columns().indexOf(QStringLiteral("Titel")));
+        QVERIFY(col >= 0);
+        // Zelle des aktuellen Etiketts ändern: die Seite folgt im selben Undo-Schritt
+        t.setCell(1, col, QStringLiteral("Zelle 2"));
+        const std::size_t before = doc.undoMark();
+        QVERIFY(labelmodel::storeTable(doc, t, st, QStringLiteral("Liste bearbeiten")));
+        QCOMPARE(doc.undoMark(), before + 1);
+        QCOMPARE(titleText(m.title), QStringLiteral("Zelle 2"));
+        doc.undo();
+        QCOMPARE(titleText(m.title), QStringLiteral("Text A"));
+        QCOMPARE(labelfill::tableFromOptions().cell(1, col), QString());
+        doc.redo();
+        QCOMPARE(titleText(m.title), QStringLiteral("Zelle 2"));
+        // Neues Etikett: Kopie hinter dem jetzigen, «Nur dieses», ein Undo-Schritt, bleibt auch leer ein Etikett
+        const std::size_t mark = doc.undoMark();
+        const int row = labelmodel::newLabel(doc);
+        QCOMPARE(row, 2);
+        QCOMPARE(doc.undoMark(), mark + 1);
+        QCOMPARE(labelmodel::read(doc).cur, 2);
+        QCOMPARE(labelmodel::read(doc).scope, 1);
+        QCOMPARE(labelfill::tableFromOptions().rowCount(), 4);
+        QCOMPARE(labelfill::tableFromOptions().cell(2, 0), QStringLiteral("Name 2"));
+        QCOMPARE(labelfill::tableFromOptions().cell(2, col), QStringLiteral("Zelle 2")); // Kopie auch des eigenen Texts
+        QCOMPARE(titleText(m.title), QStringLiteral("Zelle 2"));
+        doc.undo();
+        QCOMPARE(labelfill::tableFromOptions().rowCount(), 3);
+        QCOMPARE(labelmodel::read(doc).cur, 1);
+        doc.redo();
+        // «Wie die anderen»: die eigenen Werte entfallen
+        QVERIFY(labelmodel::rowDeviates(labelmodel::read(doc), 2));
+        QVERIFY(labelmodel::resetLabel(doc));
+        QCOMPARE(titleText(m.title), QStringLiteral("Text A"));
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 2));
+        QVERIFY(labelmodel::read(doc).table.deviation(2).value(QStringLiteral("keep")).toBool()); // das Etikett bleibt
+        QVERIFY(labelmodel::go(doc, 0));
+        QCOMPARE(titleText(m.title), QStringLiteral("Hallo"));
+        // Zeilen löschen: die Seite folgt dem neuen jetzigen Etikett
+        t = labelfill::tableFromOptions(&st);
+        t.removeRows({0});
+        QVERIFY(labelmodel::storeTable(doc, t, st, QStringLiteral("Zeilen löschen")));
+        QCOMPARE(labelmodel::read(doc).cur, 0);
+        QCOMPARE(titleText(m.title), QStringLiteral("Zelle 2")); // der frühere Etikett 2 trägt seinen eigenen Text
+        resetLabelOptions();
+    }
+
+    void labelPurposeScopeDefaults()
+    {
+        for (const char* key : {"captions", "spines", "jars", "round", "custom"})
+            QCOMPARE(labelmodel::defaultScope(QString::fromLatin1(key)), 1);
+        for (const char* key : {"sender", "addresses", "badges", "inventory"})
+            QCOMPARE(labelmodel::defaultScope(QString::fromLatin1(key)), 0);
+        for (const LabelPurposeInfo& info : labelPurposes()) {
+            LabelChoice c;
+            c.purpose = info.id;
+            QCOMPARE(labelChoiceOptions(c).value(QStringLiteral("doc/label/scope")).toInt(), labelmodel::defaultScope(info.key));
+        }
+    }
+
+private:
+    // Etikettendokument «Beschriftungen» im Hauptfenster; die Liste trägt drei Texte
+    std::unique_ptr<MainWindow> captionsWindow(Perspective perspective)
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        auto window = std::make_unique<MainWindow>();
+        window->resize(1366, 768);
+        window->show();
+        [&] { QVERIFY(QTest::qWaitForWindowExposed(window.get())); }();
+        window->perspectives()->setCurrent(Perspective::Simple);
+        [&] { QTRY_VERIFY(window->simpleTopBar()->isVisible()); }();
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Captions);
+        window->newLabelDocument();
+        drive->deleteLater();
+        window->setLabelCell(0, 0, QStringLiteral("Schrauben"));
+        window->setLabelCell(1, 0, QStringLiteral("Muttern"));
+        window->setLabelCell(2, 0, QStringLiteral("Dübel"));
+        if (perspective != Perspective::Simple)
+            window->perspectives()->setCurrent(perspective);
+        window->updateLabelMode();
+        window->updateLabelTable();
+        return window;
+    }
+
+private slots:
+    void labelStripScreenshots()
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            QSKIP("VEK_SCREENSHOT_DIR nicht gesetzt");
+        PerspectiveScope scope;
+        for (const Perspective perspective : {Perspective::Simple, Perspective::Advanced}) {
+            std::unique_ptr<MainWindow> w = captionsWindow(perspective);
+            MainWindow& window = *w;
+            window.goLabel(1);
+            window.setLabelScope(1);
+            // Etikett 2 bekommt einen eigenen Text (Punkt im Bogen), die Liste zeigt ihn fett
+            const NodeId id = window.labelTextObjects().first();
+            window.canvas()->editor().modifyText(id, [](TextObject& t) {
+                TextParagraph p = t.paragraphs().first();
+                p.runs.first().text = QStringLiteral("Nur hier");
+                t.setParagraphs({p});
+            }, QStringLiteral("Text"));
+            window.labelSheets()->refresh(true);
+            window.updateLabelTable();
+            for (const theme::Scheme scheme : {theme::Scheme::Light, theme::Scheme::Dark}) {
+                theme::apply(scheme);
+                QTest::qWait(200);
+                window.resize(1366, 768);
+                QTest::qWait(500);
+                QApplication::processEvents();
+                // nichts breiter als das Fenster, kein Knopf abgeschnitten
+                LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                QVERIFY(strip->isVisible());
+                QVERIFY2(strip->mapTo(&window, QPoint(strip->width(), 0)).x() <= window.width(),
+                         qPrintable(QString::number(strip->mapTo(&window, QPoint(strip->width(), 0)).x())));
+                QVERIFY(window.width() == 1366);
+                const QString name = QStringLiteral("etikettenleiste-%1-%2.png")
+                                         .arg(perspective == Perspective::Simple ? QStringLiteral("einfach") : QStringLiteral("dock"),
+                                              scheme == theme::Scheme::Light ? QStringLiteral("hell") : QStringLiteral("dunkel"));
+                window.grab().save(dir + QLatin1Char('/') + name);
+            }
+            theme::apply(theme::Scheme::Light);
+        }
+        resetLabelOptions();
+    }
+
+    // Nichts im festen Andockfenster rechts ragt über seinen Rand oder den des Fensters hinaus (Seitenleiste auf und zu, Etikett schmal und breit)
+    void labelDockNeverClipsContent()
+    {
+        PerspectiveScope scope;
+        for (const bool sidebarOpen : {true, false})
+            for (const double labelWidth : {48.5, 120.0}) {
+                std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+                MainWindow& window = *w;
+                window.canvas()->editor().setPageSize(QSizeF(labelWidth, 25.4), true);
+                window.simpleSidebar()->setCurrent(sidebarOpen ? QStringLiteral("vorlagen") : QString());
+                window.updateLabelMode();
+                window.updateLabelTable();
+                window.labelSheets()->refresh(true);
+                window.resize(1366, 768);
+                QTest::qWait(400);
+                QApplication::processEvents();
+                const QString where = QStringLiteral("Seitenleiste %1, Etikett %2 mm").arg(sidebarOpen ? "offen" : "zu").arg(labelWidth);
+                QDockWidget* dock = window.labelDock();
+                QVERIFY2(dock->isVisible(), qPrintable(where));
+                QCOMPARE(window.width(), 1366);
+                const int dockRight = dock->mapTo(&window, QPoint(dock->width() - 1, 0)).x();
+                QVERIFY2(dockRight <= window.width(), qPrintable(where));
+                int checked = 0;
+                for (QWidget* child : dock->findChildren<QWidget*>()) {
+                    if (!(qobject_cast<QPushButton*>(child) || qobject_cast<QLabel*>(child) || qobject_cast<QToolButton*>(child)) || !child->isVisibleTo(dock))
+                        continue;
+                    bool inList = false; // Tabelle und Bogenrolle schneiden von sich aus
+                    for (QWidget* up = child->parentWidget(); up && up != dock; up = up->parentWidget())
+                        if (qobject_cast<QAbstractScrollArea*>(up) && up->objectName() != QLatin1String("simpleLabelScroll"))
+                            inList = true;
+                    if (inList)
+                        continue;
+                    ++checked;
+                    const int right = child->mapTo(&window, QPoint(child->width() - 1, 0)).x();
+                    QVERIFY2(right <= dockRight && right < window.width(),
+                             qPrintable(QStringLiteral("%1: %2 (%3) endet bei %4, Fenster %5, Andockfenster %6")
+                                            .arg(where, child->metaObject()->className(), child->objectName() + QLatin1Char('/') + (qobject_cast<QLabel*>(child) ? qobject_cast<QLabel*>(child)->text() : QString()) + QLatin1Char('/') + child->parentWidget()->objectName()).arg(right).arg(window.width()).arg(dockRight)));
+                    QVERIFY2(child->width() >= child->minimumSizeHint().width() - 1 || qobject_cast<QLabel*>(child),
+                             qPrintable(where + QStringLiteral(": ") + child->objectName()));
+                }
+                QVERIFY2(checked >= 6, qPrintable(where));
+                // der Inhalt rollt nicht seitwärts: er ist nicht breiter als der Rollbereich des Andockfensters
+                if (auto* scroll = qobject_cast<QScrollArea*>(dock->widget()))
+                    QVERIFY2(scroll->widget()->width() <= scroll->viewport()->width(), qPrintable(where));
+                // Probedruck, Drucken, Benutzte Plätze und der Hinweis liegen ganz im Fenster
+                SimpleLabelSheets* sh = window.labelSheets();
+                for (QWidget* b : {static_cast<QWidget*>(sh->printButton()), static_cast<QWidget*>(sh->proofButton()),
+                                   static_cast<QWidget*>(sh->usedButton()), static_cast<QWidget*>(sh->hintLabel())})
+                    QVERIFY2(b->mapTo(&window, QPoint(b->width() - 1, 0)).x() < window.width(), qPrintable(where));
+            }
+        resetLabelOptions();
+    }
+
+    void labelStripNeedsNoSwitchAndKeepsDocumentClean()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Document& doc = window.canvas()->editor().document();
+        // Kein Menüpunkt zum Einschalten: jedes Etikettendokument mit einer Liste und einer Seite hat die Leiste; doc/label/v fehlt noch
+        QVERIFY(window.labelAvailable() && window.labelStripBar()->isVisible());
+        QVERIFY(!doc.masterPage().options().contains(QStringLiteral("doc/label/v")));
+        doc.setClean();
+        // Perspektive wechseln und zurück, Etikett anschauen: das Dokument gilt nicht als geändert
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QTRY_VERIFY(window.labelDockStrip()->isVisible() && !window.labelStripBar()->isVisible());
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTRY_VERIFY(window.labelStripBar()->isVisible());
+        window.updateLabelTable();
+        QVERIFY(!doc.isModified());
+        QVERIFY(!doc.masterPage().options().contains(QStringLiteral("doc/label/v")));
+        // Mehrere Seiten (älteres Dokument «jede Seite ein Etikett»): keine Leiste
+        window.canvas()->editor().insertPage(1);
+        window.updateLabelMode();
+        QVERIFY(!window.labelAvailable());
+        QVERIFY(!window.labelStripBar()->isVisible());
+        resetLabelOptions();
+    }
+
+    void labelStripNavigateAndUndo()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Document& doc = window.canvas()->editor().document();
+        LabelStrip* strip = window.labelStrip();
+        QVERIFY(window.labelStripBar()->isVisible() && strip->isVisible());
+        QVERIFY(!window.labelDockStrip()->isVisibleTo(&window)); // «Einfach»: die Leiste steht über dem Etikett, nicht im Andockfenster
+        QVERIFY(strip->onlyButton()->isChecked());              // Beschriftungen: «Nur dieses Etikett»
+        QCOMPARE(strip->numberBox()->maximum(), 3);             // die leere Schlusszeile zählt nicht
+        QCOMPARE(strip->numberBox()->value(), 1);
+        QVERIFY(!strip->previousButton()->isEnabled() && strip->nextButton()->isEnabled());
+        QVERIFY(strip->width() <= window.width());
+        // Weiter: Etikett 2 mit seinen Werten
+        strip->nextButton()->click();
+        QCOMPARE(labelmodel::read(doc).cur, 1);
+        QCOMPARE(window.labelRecord(), 1);
+        QCOMPARE(strip->numberBox()->value(), 2);
+        QCOMPARE(TextObject::mergeRecord().values.value(QStringLiteral("Text")), QStringLiteral("Muttern"));
+        // ein allein stehender Wechsel ist der eigene Schritt «Etikett wechseln»
+        QCOMPARE(doc.undoText(), QStringLiteral("Etikett wechseln"));
+        doc.undo();
+        QCOMPARE(labelmodel::read(doc).cur, 0);
+        doc.redo();
+        QCOMPARE(labelmodel::read(doc).cur, 1);
+        // Wechsel und nächste Änderung sind ein Schritt (auch mehrere Wechsel davor)
+        window.goLabel(2);
+        window.goLabel(0);
+        QCOMPARE(doc.undoText(), QStringLiteral("Etikett wechseln"));
+        window.setLabelCell(0, 0, QStringLiteral("Bohrer"));
+        QCOMPARE(doc.undoText(), QStringLiteral("Liste bearbeiten"));
+        doc.undo();
+        QCOMPARE(labelmodel::read(doc).cur, 1); // beides zurück: Etikett 2 und die Zelle
+        QCOMPARE(labelfill::tableFromOptions().cell(0, 0), QStringLiteral("Schrauben"));
+        QCOMPARE(doc.undoText(), QStringLiteral("Etikett wechseln"));
+        // Springen mit der Nummer, Bild↑ und Bild↓
+        strip->numberBox()->setValue(3);
+        QCOMPARE(labelmodel::read(doc).cur, 2);
+        QKeyEvent down(QEvent::KeyPress, Qt::Key_PageUp, Qt::NoModifier);
+        window.findChild<QAction*>(QStringLiteral("layoutPreviousPage"))->trigger();
+        QCOMPARE(labelmodel::read(doc).cur, 1);
+        window.findChild<QAction*>(QStringLiteral("layoutNextPage"))->trigger();
+        QCOMPARE(labelmodel::read(doc).cur, 2);
+        // Neues Etikett (Strg+Enter): Kopie hinter dem jetzigen, «Nur dieses»
+        QAction* neu = window.findChild<QAction*>(QStringLiteral("labelsNewLabel"));
+        QVERIFY(neu && neu->shortcuts().contains(QKeySequence(Qt::CTRL | Qt::Key_Return)));
+        QVERIFY(neu->isEnabled());
+        neu->trigger();
+        QCOMPARE(labelmodel::read(doc).cur, 3);
+        QCOMPARE(strip->numberBox()->maximum(), 4);
+        QCOMPARE(labelfill::tableFromOptions().cell(3, 0), QStringLiteral("Dübel"));
+        QVERIFY(strip->onlyButton()->isChecked());
+        QCOMPARE(doc.undoText(), QStringLiteral("Neues Etikett"));
+        doc.undo();
+        QTRY_COMPARE(strip->numberBox()->maximum(), 3);
+        // Ein neues Etikett bleibt auch leer ein Etikett: es wird gedruckt
+        window.goLabel(0);
+        window.addLabelRow();
+        const labelfill::Table t = labelfill::tableFromOptions();
+        QVERIFY(t.activeRows(true).contains(t.rowCount() - 1)); // das angelegte Etikett wird gedruckt, auch leer
+        // Schalter: Alle | Nur dieses
+        strip->allButton()->click();
+        QCOMPARE(labelmodel::read(doc).scope, 0);
+        strip->onlyButton()->click();
+        QCOMPARE(labelmodel::read(doc).scope, 1);
+        resetLabelOptions();
+    }
+
+    void labelStripInDock()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Advanced);
+        MainWindow& window = *w;
+        Document& doc = window.canvas()->editor().document();
+        QTRY_VERIFY(window.labelDock()->isVisible());
+        LabelStrip* strip = window.labelDockStrip();
+        QVERIFY(strip->isVisible());
+        QVERIFY(!window.labelStripBar()->isVisible());
+        QCOMPARE(strip->numberBox()->maximum(), 3);
+        QTRY_VERIFY(strip->width() <= window.labelDock()->width() + 2);
+        QTRY_VERIFY2(strip->minimumSizeHint().width() <= window.labelDock()->width(),
+                     qPrintable(QStringLiteral("%1 > %2").arg(strip->minimumSizeHint().width()).arg(window.labelDock()->width())));
+        strip->nextButton()->click();
+        QCOMPARE(labelmodel::read(doc).cur, 1);
+        QCOMPARE(window.labelStrip()->numberBox()->value(), 2); // dieselbe Anzeige in beiden Leisten
+        // «Platzhalter | Daten» gibt es nicht mehr: «Felder als {Name} zeigen» im Menü
+        QVERIFY(!window.labelHeader()->findChild<QPushButton*>(QStringLiteral("simpleLabelDockPlaceholders")));
+        QVERIFY(strip->fieldNamesAction()->isEnabled() && !strip->fieldNamesAction()->isChecked());
+        strip->fieldNamesAction()->setChecked(true);
+        QVERIFY(!window.labelDataView() && TextObject::highlightFields());
+        strip->fieldNamesAction()->setChecked(false);
+        QVERIFY(window.labelDataView() && !TextObject::highlightFields() && TextObject::markMergedValues());
+        resetLabelOptions();
+    }
+
+    void labelSheetClickGoesToLabel()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Document& doc = window.canvas()->editor().document();
+        SimpleLabelSheets* sheets = window.labelSheets();
+        sheets->refresh(true);
+        QCOMPARE(sheets->rowAtSlot(0, 0), 0);
+        QCOMPARE(sheets->rowAtSlot(0, 2), 2);
+        QCOMPARE(sheets->rowAtSlot(0, 3), -1);
+        QCOMPARE(sheets->currentRow(), 0);
+        QVERIFY(sheets->hintLabel()->text().contains(QStringLiteral("Etikett bearbeiten")));
+        // Klick auf ein Etikett führt zu ihm
+        QTest::mouseClick(sheets->sheetWidget(0), Qt::LeftButton, Qt::NoModifier, sheets->slotCenter(0, 2));
+        QCOMPARE(labelmodel::read(doc).cur, 2);
+        QVERIFY(labelfill::tableFromOptions().rowCount() == 4); // und markiert keinen Platz als benutzt
+        QCOMPARE(Options::instance().text(QStringLiteral("doc/label/used")), QString());
+        // Klick auf einen freien Platz legt ein neues Etikett an
+        QTest::mouseClick(sheets->sheetWidget(0), Qt::LeftButton, Qt::NoModifier, sheets->slotCenter(0, 7));
+        QCOMPARE(labelmodel::read(doc).cur, 3);
+        QCOMPARE(labelmodel::labelCount(labelmodel::read(doc)), 4);
+        doc.undo();
+        window.goLabel(0);
+        // «Benutzte Plätze …»: ein Klick markiert den Platz, ohne das Etikett zu wechseln; «Fertig» beendet den Modus
+        sheets->usedButton()->click();
+        QVERIFY(sheets->usedMode() && sheets->usedButton()->text() == QStringLiteral("Fertig"));
+        QTest::mouseClick(sheets->sheetWidget(0), Qt::LeftButton, Qt::NoModifier, sheets->slotCenter(0, 1));
+        QCOMPARE(Options::instance().text(QStringLiteral("doc/label/used")), QStringLiteral("2"));
+        QCOMPARE(labelmodel::read(doc).cur, 0);
+        sheets->usedButton()->click();
+        QVERIFY(!sheets->usedMode());
+        sheets->refresh(true);
+        QCOMPARE(sheets->rowAtSlot(0, 1), -1); // Platz 2 ist benutzt
+        QCOMPARE(sheets->rowAtSlot(0, 0), 0);
+        QCOMPARE(sheets->rowAtSlot(0, 2), 1);
+        // Etikett mit eigenen Werten: Punkt im Bogen
+        QVERIFY(!sheets->rowDeviates(0));
+        resetLabelOptions();
+    }
+
+    void labelTextToFieldsAndSlots()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Editor& ed = window.canvas()->editor();
+        Document& doc = ed.document();
+        TextTool& tool = window.canvas()->textTool();
+        const NodeId id = window.labelTextObjects().first();
+        auto tmpl = [&] { return ed.document().findAs<TextObject>(id)->plainText(); };
+        QCOMPARE(tmpl(), QStringLiteral("{Text}"));
+        // Auf dem Etikett steht der Wert; wer ihn überschreibt, ändert die Zelle, die Vorlage bleibt
+        tool.beginEditing(id);
+        QCOMPARE(tool.text(), QStringLiteral("Schrauben"));
+        tool.cursor().select(QTextCursor::Document);
+        tool.cursor().insertText(QStringLiteral("Bohrer"));
+        tool.finishEditing();
+        QCOMPARE(tmpl(), QStringLiteral("{Text}"));
+        QCOMPARE(labelfill::tableFromOptions().cell(0, 0), QStringLiteral("Bohrer"));
+        QCOMPARE(labelfill::tableFromOptions().cell(1, 0), QStringLiteral("Muttern"));
+        QCOMPARE(doc.undoText(), QStringLiteral("Text bearbeiten"));
+        doc.undo(); // ein Schritt
+        QCOMPARE(labelfill::tableFromOptions().cell(0, 0), QStringLiteral("Schrauben"));
+        QCOMPARE(tmpl(), QStringLiteral("{Text}"));
+        // Buchstaben ans Ende: gehören zum Wert; ein Leerzeichen und Text dahinter zum festen Text der Vorlage
+        window.setLabelScope(0); // «Alle»: der feste Text geht in die Gestaltung
+        tool.beginEditing(id);
+        tool.cursor().movePosition(QTextCursor::End);
+        tool.cursor().insertText(QStringLiteral("n"));
+        tool.cursor().insertText(QStringLiteral(" M8"));
+        tool.finishEditing();
+        QCOMPARE(labelfill::tableFromOptions().cell(0, 0), QStringLiteral("Schraubenn"));
+        QCOMPARE(tmpl(), QStringLiteral("{Text} M8"));
+        window.goLabel(1);
+        QCOMPARE(tmpl(), QStringLiteral("{Text} M8")); // «Alle»: auch Etikett 2 hat den festen Text
+        // Wert ganz löschen: der Platzhalter geht nicht verloren
+        tool.beginEditing(id);
+        tool.cursor().select(QTextCursor::Document);
+        tool.cursor().removeSelectedText();
+        tool.finishEditing();
+        QVERIFY(tmpl().contains(QStringLiteral("{Text}")));
+        QCOMPARE(labelfill::tableFromOptions().cell(1, 0), QString());
+        // Strg+Enter beim Schreiben: neues Etikett (das Fenster bekommt die Taste), der Text wird vorher übernommen
+        tool.beginEditing(id);
+        tool.cursor().movePosition(QTextCursor::End);
+        tool.cursor().insertText(QStringLiteral("x"));
+        const QKeyEvent ctrlEnter(QEvent::ShortcutOverride, Qt::Key_Return, Qt::ControlModifier);
+        QVERIFY(tool.releasesShortcut(&ctrlEnter));
+        const int rowsBefore = labelmodel::labelCount(labelmodel::read(doc));
+        window.newLabel();
+        QVERIFY(!tool.editing());
+        QCOMPARE(labelmodel::labelCount(labelmodel::read(doc)), rowsBefore + 1);
+        QCOMPARE(labelfill::tableFromOptions().cell(1, 0), QStringLiteral("x"));
+        resetLabelOptions();
+    }
+
+    void labelModelSaveLoad()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        Document& doc = m_editor->document();
+        labelmodel::setScope(doc, 1);
+        // Etikett 1: eigenes Bild (nur in den Optionen, sobald man zu Etikett 2 wechselt) und eigener Text
+        QImage pixels(8, 8, QImage::Format_ARGB32);
+        pixels.fill(QColor(10, 200, 30));
+        const QString key = imagepool::addImage(pixels);
+        const NodeId img = m_editor->addObject(std::make_unique<ImageObject>(key, QSizeF(10, 10)), QStringLiteral("Bild"));
+        setTitleText(m.title, QStringLiteral("Mit Bild"));
+        QVERIFY(labelmodel::go(doc, 1));
+        QVERIFY(!doc.find(img));
+        // Speichern und Laden: Bild, Zellen und Abweichungen kommen mit; die Ids der Optionen sind reserviert
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("etiketten.tgt"));
+        QString error;
+        QVERIFY2(io::save(doc, path, &error), qPrintable(error));
+        QVERIFY(io::imageKeys(doc.root()).contains(key));
+        std::unique_ptr<Document> loaded = io::load(path, &error);
+        QVERIFY2(loaded, qPrintable(error));
+        QVERIFY(loaded->unusedId() > img);
+        QVERIFY(io::imageKeys(loaded->root()).contains(key));
+        const labelmodel::State st = labelmodel::read(*loaded);
+        QVERIFY(st.valid && st.table.hasDeviation(0) && !st.table.hasDeviation(1));
+        QCOMPARE(st.cur, 1);
+        QCOMPARE(st.scope, 1);
+        QCOMPARE(st.table.cell(0, 1), QStringLiteral("Mit Bild"));
+        // Datei in den Editor, auf Etikett 1 wechseln: Bild und Text sind da, Undo/Redo geht
+        m_editor->setDocument(std::move(loaded), path);
+        Options::instance().attach(m_editor.get());
+        Document& d2 = m_editor->document();
+        QVERIFY(labelmodel::go(d2, 0));
+        QVERIFY(d2.find(img));
+        QCOMPARE(titleText(m.title), QStringLiteral("Mit Bild"));
+        const NodeId fresh = m_editor->addObject(std::make_unique<RectangleObject>(QSizeF(3, 3)), QStringLiteral("Neu"));
+        QVERIFY(fresh != img && fresh != m.title && fresh != m.stripe);
+        d2.undo();
+        d2.undo();
+        QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/cur")), 1);
+        QVERIFY(!d2.find(img));
+        // Das blosse Öffnen und Wechseln ändert eine Datei ohne eigene Werte nicht
+        resetLabelOptions();
+    }
+
+    void labelModelOldDocumentUnchanged()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        // Liste ohne Abweichungen: das JSON trägt keinen Schlüssel von Etikett für Etikett, die Datei bleibt byte-gleich
+        const QString json = Options::instance().text(QStringLiteral("doc/label/table"));
+        QVERIFY(!json.contains(QStringLiteral("\"dev\"")) && !json.contains(QStringLiteral("\"dsg\"")) && !json.contains(QStringLiteral("\"bind\"")));
+        labelfill::Table back;
+        labelfill::Settings st;
+        QVERIFY(labelfill::fromJson(json, &back, &st));
+        QCOMPARE(labelfill::toJson(back, st), json);
+        // Öffnen, Wechseln im Modus «Alle» und Bearbeiten ohne Abweichung lassen die Optionen unverändert
+        labelmodel::go(m_editor->document(), 1);
+        setStripeColor(m.stripe, Color(1, 2, 3));
+        QCOMPARE(Options::instance().text(QStringLiteral("doc/label/table")), json);
+        // Mehrseitiges altes Dokument: keine Leiste, der Haken rechnet nichts zurück
+        m_editor->insertPage(1);
+        QVERIFY(!labelmodel::available(m_editor->document()));
+        labelmodel::setScope(m_editor->document(), 1);
+        setStripeColor(m.stripe, Color(9, 9, 9));
+        QCOMPARE(Options::instance().text(QStringLiteral("doc/label/table")), json);
+        resetLabelOptions();
+    }
+
+private:
+    // Farbe des Streifens (Mitte des linken Drittels) je Platz des ersten Bogens
+    QList<QColor> sheetStripeColors(output::Imposition& imp, int count)
+    {
+        const double px = 2.0;
+        QImage image(QSize(int(imp.sheetSize.width() * px), int(imp.sheetSize.height() * px)), QImage::Format_ARGB32);
+        image.fill(Qt::white);
+        {
+            QPainter p(&image);
+            output::paintSheet(*m_canvas, p, imp, 0, px);
+        }
+        QList<QColor> out;
+        for (int i = 0; i < count && i < imp.sheets.value(0).pages.size(); ++i) {
+            const QPointF at = imp.sheets[0].pages[i].second + QPointF(15, 25);
+            out << QColor(image.pixel(int(at.x() * px), int(at.y() * px)));
+        }
+        return out;
+    }
+
+private slots:
+    void labelPrintShowsPerLabelValues()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        Document& doc = m_editor->document();
+        const Color blue(0, 0, 255), green(0, 200, 0);
+        labelmodel::setScope(doc, 1);
+        setStripeColor(m.stripe, blue); // Etikett 1 blau, die anderen rot
+        QVERIFY(labelmodel::go(doc, 2));
+        setStripeColor(m.stripe, green); // Etikett 3 grün
+        QVERIFY(labelmodel::go(doc, 1));  // Editor zeigt Etikett 2 (rot, Gestaltung)
+        // Bogen: jeder Platz mit seiner Farbe, auch das Etikett, das im Editor liegt
+        output::Imposition imp = output::impose(*m_canvas, {0});
+        QVERIFY(imp.pageFor);
+        QCOMPARE(imp.sheets.value(0).pages.size(), 3);
+        const QList<QColor> colors = sheetStripeColors(imp, 3);
+        QCOMPARE(colors.value(0), QColor(0, 0, 255));
+        QCOMPARE(colors.value(1), QColor(255, 0, 0));
+        QCOMPARE(colors.value(2), QColor(0, 200, 0));
+        // PDF (Bögen und einzelne Etiketten), Probedruck
+        QTemporaryDir dir;
+        QString error;
+        output::ExportOptions options;
+        options.page = 0;
+        options.labelSheets = true;
+        QVERIFY2(output::exportPdf(*m_canvas, dir.filePath(QStringLiteral("b.pdf")), options, &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(dir.filePath(QStringLiteral("b.pdf"))), 1);
+        options.labelSheets = false;
+        QVERIFY2(output::exportPdf(*m_canvas, dir.filePath(QStringLiteral("e.pdf")), options, &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(dir.filePath(QStringLiteral("e.pdf"))), 3);
+        options.record = 2;
+        QVERIFY2(output::exportPdf(*m_canvas, dir.filePath(QStringLiteral("e2.pdf")), options, &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(dir.filePath(QStringLiteral("e2.pdf"))), 1);
+        imp.marks = true;
+        QCOMPARE(sheetStripeColors(imp, 3).value(0), QColor(0, 0, 255));
+        // Bild je Etikett
+        options.area = QRectF();
+        options.dpi = 50;
+        for (int row = 0; row < 3; ++row) {
+            options.record = row;
+            const QImage image = output::renderImage(*m_canvas, options, &error);
+            QVERIFY2(!image.isNull(), qPrintable(error));
+            const QColor c(image.pixel(int(15 * 50 / 25.4), int(25 * 50 / 25.4)));
+            QCOMPARE(c, row == 0 ? QColor(0, 0, 255) : row == 1 ? QColor(255, 0, 0) : QColor(0, 200, 0));
+        }
+        QVERIFY2(output::exportSvg(*m_canvas, dir.filePath(QStringLiteral("e.svg")), options, &error), qPrintable(error));
+        // Ein Etikett ohne eigene Werte druckt wie früher: ohne Gestaltung keine pageFor
+        resetLabelOptions();
+    }
+
+    void labelCsv500Fast()
+    {
+        const ModelDoc m = makeModelDoc(0);
+        Document& doc = m_editor->document();
+        labelfill::Table t = labelfill::Table::withColumns({QStringLiteral("Name"), QStringLiteral("Ort")});
+        for (int i = 0; i < 500; ++i)
+            t.addRow(-1, {QStringLiteral("Name %1").arg(i), QStringLiteral("Ort %1").arg(i)});
+        const QString plain = labelfill::toJson(t, labelfill::Settings());
+        Options::instance().apply({{QStringLiteral("doc/label/table"), plain}});
+        QVERIFY(!plain.contains(QStringLiteral("\"dev\"")));
+        QVERIFY(plain.size() < 20000); // Dateigrösse wie bisher: nur die Zellen
+        labelmodel::setScope(doc, 1);
+        QElapsedTimer timer;
+        timer.start();
+        // 40 Etiketten mit eigener Farbe
+        for (int row = 0; row < 500; row += 12) {
+            QVERIFY(labelmodel::go(doc, row));
+            setStripeColor(m.stripe, Color(row % 250, 10, 10));
+        }
+        const qint64 editMs = timer.elapsed();
+        timer.restart();
+        output::Imposition imp = output::impose(*m_canvas, {0});
+        QVERIFY(imp.pageFor);
+        int built = 0;
+        for (int row = 0; row < 500; ++row)
+            built += imp.pageFor(row) ? 1 : 0;
+        QVERIFY(built >= 499);
+        QImage image(QSize(420, 594), QImage::Format_ARGB32);
+        image.fill(Qt::white);
+        {
+            QPainter p(&image);
+            output::paintSheet(*m_canvas, p, imp, 0, 2.0);
+        }
+        const qint64 printMs = timer.elapsed();
+        qInfo("labelCsv500Fast: 42 Abweichungen setzen %lld ms, 500 Zeilen verteilen und Seiten bauen %lld ms, Liste %lld Zeichen",
+              editMs, printMs, qint64(plain.size()));
+        QVERIFY2(editMs < 20000, qPrintable(QString::number(editMs)));
+        QVERIFY2(printMs < 10000, qPrintable(QString::number(printMs)));
+        resetLabelOptions();
+    }
+
 
 
 

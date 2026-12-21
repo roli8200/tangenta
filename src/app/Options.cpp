@@ -326,6 +326,11 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("doc/label/marks"), false},
         // Etiketten aus einer Tabelle füllen: Tabelle und Einstellungen als JSON (LabelFill.h), leer = ohne Tabelle
         {QStringLiteral("doc/label/table"), QString()},
+        // Etikett für Etikett (LabelModel.h): Gestaltung als JSON, Etikett im Editor (0-basiert), 0 Alle / 1 Nur dieses, 2 = eigene Werte
+        {QStringLiteral("doc/label/design"), QString()},
+        {QStringLiteral("doc/label/cur"), 0},
+        {QStringLiteral("doc/label/scope"), 0},
+        {QStringLiteral("doc/label/v"), 0},
         // «Einfach»: Zweck des Etiketts (LabelPurposes.h) und schon benutzte Plätze des ersten Bogens (1-basiert, durch Komma)
         {QStringLiteral("doc/label/purpose"), QString()},
         {QStringLiteral("doc/label/used"), QString()},

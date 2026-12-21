@@ -96,6 +96,7 @@ QAction* MainWindow::fillSimpleContextMenu(QMenu& menu, const QPoint&)
         menu.addAction(m_editor.selectionHasUnlocked() ? m_lock : m_unlock);
         menu.addAction(m_ungroup->isEnabled() && !m_group->isEnabled() ? m_ungroup : m_group);
     }
+    addLabelObjectAction(menu);
     menu.addSeparator();
     QAction* all = menu.addAction(tr("Alle Befehle …"));
     all->setObjectName(QStringLiteral("simpleMenuAllCommands"));
