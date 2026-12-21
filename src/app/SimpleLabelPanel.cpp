@@ -47,7 +47,7 @@ SimpleLabelPanel::SimpleLabelPanel(QWidget* parent) : QWidget(parent)
     outer->setContentsMargins(8, 4, 8, 8);
     outer->setSpacing(8);
     // Kopfzeile des Abschnitts «Liste»: Titel, rechts leise «13 Zeilen · adressen.csv»; im Andockfenster klappt sie auf und zu
-    m_header = new LabelSectionHeader(tr("Liste"), QStringLiteral("list"), this);
+    m_header = new LabelSectionHeader(tr("2  Liste"), QStringLiteral("list"), this);
     outer->addWidget(m_header);
     m_body = new QWidget(this);
     m_body->setObjectName(QStringLiteral("simpleLabelPanelBody"));
@@ -72,9 +72,10 @@ SimpleLabelPanel::SimpleLabelPanel(QWidget* parent) : QWidget(parent)
     m_import->setText(tr("Importieren …"));
     m_import->setToolTip(tr("Eine Liste aus einer Datei holen (CSV, Excel, Calc)"));
     m_import->setToolButtonStyle(Qt::ToolButtonTextOnly);
-    m_addRow = new QPushButton(tr("+ Zeile"), listPage);
+    m_addRow = new QPushButton(tr("+ Etikett"), listPage);
     m_addRow->setObjectName(QStringLiteral("simpleLabelAddRow"));
-    m_addRow->setToolTip(tr("Eine leere Zeile ans Ende setzen. Aus Excel kopierte Zellen lassen sich auch einfügen (Strg+V)."));
+    m_addRow->setToolTip(tr("Ein neues Etikett (eine neue Zeile) hinter dem gewählten anlegen (%1). Aus Excel kopierte Zellen lassen sich auch einfügen (Strg+V).")
+                             .arg(QKeySequence(Qt::CTRL | Qt::Key_Return).toString(QKeySequence::NativeText)));
     m_delete = new QPushButton(tr("Zeile löschen"), listPage);
     m_delete->setObjectName(QStringLiteral("simpleLabelDeleteRows"));
     m_delete->setToolTip(tr("Die gewählten Zeilen löschen (Entf)"));
@@ -118,6 +119,14 @@ SimpleLabelPanel::SimpleLabelPanel(QWidget* parent) : QWidget(parent)
     m_empty->setProperty("muted", true);
     m_empty->hide();
     lv->addWidget(m_empty);
+
+    // Blätterzeile ◀ «n von m» ▶ direkt über der Tabelle (die Leiste setzt sie ein, setNavigation)
+    m_navHost = new QWidget(listPage);
+    m_navHost->setObjectName(QStringLiteral("simpleLabelNavigation"));
+    auto* navLayout = new QHBoxLayout(m_navHost);
+    navLayout->setContentsMargins(0, 0, 0, 0);
+    lv->addWidget(m_navHost);
+    lv->setSpacing(6);
 
     m_table = new QTableWidget(listPage);
     m_table->setObjectName(QStringLiteral("simpleLabelTable"));
@@ -201,7 +210,7 @@ SimpleLabelPanel::SimpleLabelPanel(QWidget* parent) : QWidget(parent)
         labelui::style(b);
     labelui::style(m_createList, true);
     fitButtons();
-    m_table->setMinimumHeight(72);
+    m_table->setMinimumHeight(m_table->verticalHeader()->defaultSectionSize() * 6 + 6); // Kopf und mindestens fünf Zeilen
     connect(m_header, &LabelSectionHeader::toggled, this, [this] {
         applyOpen();
         emit openChanged(isOpenNow());
@@ -271,6 +280,22 @@ SimpleLabelPanel::SimpleLabelPanel(QWidget* parent) : QWidget(parent)
     m_table->viewport()->installEventFilter(this);
 }
 
+void SimpleLabelPanel::setNavigation(QWidget* navigation)
+{
+    if (!navigation)
+        return;
+    // Eine Blätterzeile: die der anderen Leiste (Einfach oder Andockfenster) geht zurück zu ihrem Besitzer
+    QLayout* layout = m_navHost->layout();
+    for (int i = layout->count() - 1; i >= 0; --i)
+        if (QWidget* old = layout->itemAt(i)->widget(); old && old != navigation) {
+            layout->removeWidget(old);
+            old->hide();
+            old->setParent(nullptr);
+        }
+    layout->addWidget(navigation);
+    navigation->show();
+}
+
 void SimpleLabelPanel::showColumnMenu(const QPoint& globalPos, int column)
 {
     QMenu menu(this);
@@ -338,7 +363,7 @@ void SimpleLabelPanel::setState(const State& state)
     m_stack->setCurrentIndex(state.hasList ? 0 : 1);
     m_count->setValue(state.singleCount);
     m_summary->setText(state.summary);
-    m_summary->setVisible(!m_dock); // im Andockfenster spart die Zeile Höhe (die Zeilenzahl steht in der Kopfzeile)
+    m_summary->setVisible(false); // die Zusammenfassung steht leise in der Kopfzeile «4 Drucken»
     if (state.hasList) {
         const QStringList names = state.table.columns();
         const int rows = state.table.rowCount();
@@ -443,7 +468,6 @@ void SimpleLabelPanel::setDockMode(bool dock)
 {
     m_dock = dock;
     m_header->setCollapsible(dock);
-    m_summary->setVisible(!dock);
     applyOpen();
 }
 
@@ -665,14 +689,43 @@ private:
     QImage m_image;
 };
 
+SimpleLabelSheets::~SimpleLabelSheets()
+{
+    if (m_sheetPart && !m_sheetPart->parentWidget())
+        delete m_sheetPart.data(); // nie in ein Layout gesetzt
+}
+
 SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(parent), m_canvas(canvas)
 {
     setObjectName(QStringLiteral("simpleLabelSheets"));
     auto* outer = new QVBoxLayout(this);
     outer->setContentsMargins(6, 4, 6, 8);
     outer->setSpacing(8);
-    // Kopfzeile des Abschnitts «Bogen»: Titel, rechts leise «Avery Zweckform 3474 · 70 × 37 mm · 24 je Bogen» (nur im Andockfenster)
-    m_header = new LabelSectionHeader(tr("Bogen"), QStringLiteral("sheets"), this);
+    // Abschnitt 1 «Bogen» (eigenes Widget, das Hauptfenster setzt es an den Anfang): Titel, rechts leise «Avery Zweckform 3474 · 70 × 37 mm · 24 je Bogen»,
+    // darunter «Bogen wechseln …»
+    m_sheetPart = new QWidget;
+    m_sheetPart->setObjectName(QStringLiteral("simpleLabelSheetPart"));
+    auto* partLayout = new QVBoxLayout(m_sheetPart);
+    partLayout->setContentsMargins(6, 4, 6, 4);
+    partLayout->setSpacing(6);
+    m_sheetHeader = new LabelSectionHeader(tr("1  Bogen"), QStringLiteral("sheetinfo"), m_sheetPart);
+    partLayout->addWidget(m_sheetHeader);
+    m_sheetBody = new QWidget(m_sheetPart);
+    m_sheetBody->setObjectName(QStringLiteral("simpleLabelSheetPartBody"));
+    auto* sheetBodyLayout = new QHBoxLayout(m_sheetBody);
+    sheetBodyLayout->setContentsMargins(0, 0, 0, 0);
+    m_change = new QPushButton(tr("Bogen wechseln …"), m_sheetBody);
+    sheetBodyLayout->addWidget(m_change);
+    sheetBodyLayout->addStretch(1);
+    // schmale Spalte («Einfach»): der Bogentext steht unter der Kopfzeile statt rechts in ihr
+    m_sheetNote = new QLabel(m_sheetPart);
+    m_sheetNote->setObjectName(QStringLiteral("simpleLabelSheetNote"));
+    m_sheetNote->setWordWrap(true);
+    m_sheetNote->setProperty("muted", true);
+    partLayout->addWidget(m_sheetNote);
+    partLayout->addWidget(m_sheetBody);
+    // Abschnitt 4 «Drucken»: die Bogenvorschau, «Benutzte Plätze …», «Probedruck», «Drucken»
+    m_header = new LabelSectionHeader(tr("4  Drucken"), QStringLiteral("sheets"), this);
     outer->addWidget(m_header);
     m_body = new QWidget(this);
     m_body->setObjectName(QStringLiteral("simpleLabelSheetsBody"));
@@ -680,6 +733,11 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
     body->setContentsMargins(0, 0, 0, 0);
     body->setSpacing(8);
     outer->addWidget(m_body, 1);
+    m_printNote = new QLabel(m_body);
+    m_printNote->setObjectName(QStringLiteral("simpleLabelPrintNote"));
+    m_printNote->setWordWrap(true);
+    m_printNote->setProperty("muted", true);
+    body->addWidget(m_printNote);
     m_hint = new QLabel(m_body);
     m_hint->setObjectName(QStringLiteral("simpleLabelSheetsHint"));
     m_hint->setWordWrap(true);
@@ -697,7 +755,6 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
     m_scroll->setWidget(m_host);
     body->addWidget(m_scroll, 1);
     // Knöpfe: «Bogen wechseln …» und «Benutzte Plätze …», darunter «Probedruck» und «Drucken» (blau, der eine Knopf dieses Abschnitts)
-    m_change = new QPushButton(tr("Bogen wechseln …"), m_body);
     m_change->setObjectName(QStringLiteral("simpleLabelSheetChange"));
     m_change->setToolTip(tr("Anderen Etikettenbogen wählen"));
     m_usedButton = new QPushButton(tr("Benutzte Plätze …"), m_body);
@@ -721,15 +778,20 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
         setStyleSheet(labelui::buttonCss() + theme::css(QStringLiteral("QLabel[muted=\"true\"] { color: @mutedText; }")));
         fitButtons();
     });
-    m_scroll->setMinimumHeight(56);
+    theme::bind(m_sheetPart, [this] {
+        m_sheetPart->setStyleSheet(labelui::buttonCss() + theme::css(QStringLiteral("QLabel[muted=\"true\"] { color: @mutedText; }")));
+        fitButtons();
+    });
+    m_scroll->setMinimumHeight(110);
     connect(m_usedButton, &QPushButton::toggled, this, [this](bool on) { setUsedMode(on); });
     connect(m_print, &QPushButton::clicked, this, &SimpleLabelSheets::printRequested);
     connect(m_proof, &QPushButton::clicked, this, &SimpleLabelSheets::proofRequested);
     connect(m_change, &QPushButton::clicked, this, &SimpleLabelSheets::sheetRequested);
-    connect(m_header, &LabelSectionHeader::toggled, this, [this] {
-        applyOpen();
-        emit openChanged(isOpenNow());
-    });
+    for (LabelSectionHeader* h : {m_header, m_sheetHeader})
+        connect(h, &LabelSectionHeader::toggled, this, [this] {
+            applyOpen();
+            emit openChanged(isOpenNow());
+        });
     setUsedMode(false);
     setDockMode(false);
     m_timer = new QTimer(this);
@@ -738,22 +800,25 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
     connect(m_timer, &QTimer::timeout, this, &SimpleLabelSheets::rebuild);
 }
 
-// Andockfenster (Fortgeschritten): zuklappbar, mit «Bogen wechseln …», Knöpfe zu zweit. «Einfach» (schmale Spalte): die Knöpfe
-// untereinander; den Bogen wechselt dort die obere Leiste.
+// Andockfenster (Fortgeschritten): beide Abschnitte zuklappbar, die Knöpfe zu zweit. «Einfach» (schmale Spalte): immer offen, die Knöpfe untereinander.
 void SimpleLabelSheets::setDockMode(bool dock)
 {
     m_dock = dock;
     m_header->setCollapsible(dock);
-    m_header->setInfo(dock ? m_sheetText : QString());
+    m_sheetHeader->setCollapsible(dock);
+    m_sheetHeader->setInfo(dock ? m_sheetText : QString());
+    m_sheetNote->setVisible(!dock);
+    m_sheetNote->setText(m_sheetText);
+    m_printNote->setVisible(!dock);
+    m_printNote->setText(m_printText);
+    m_header->setInfo(dock ? m_printText : QString());
     while (m_buttons->count() > 0)
         delete m_buttons->takeAt(0);
-    m_change->setVisible(dock);
     m_hint->setVisible(!dock || m_usedMode);
     if (dock) {
-        m_buttons->addWidget(m_change, 0, 0);
-        m_buttons->addWidget(m_usedButton, 0, 1);
-        m_buttons->addWidget(m_proof, 1, 0);
-        m_buttons->addWidget(m_print, 1, 1);
+        m_buttons->addWidget(m_usedButton, 0, 0);
+        m_buttons->addWidget(m_proof, 0, 1);
+        m_buttons->addWidget(m_print, 1, 0, 1, 2);
     } else {
         m_buttons->addWidget(m_usedButton, 0, 0, 1, 2);
         m_buttons->addWidget(m_proof, 1, 0, 1, 2);
@@ -782,7 +847,15 @@ void SimpleLabelSheets::showEvent(QShowEvent* e)
 void SimpleLabelSheets::setSheetText(const QString& text)
 {
     m_sheetText = text;
+    m_sheetHeader->setInfo(m_dock ? text : QString());
+    m_sheetNote->setText(text);
+}
+
+void SimpleLabelSheets::setPrintInfo(const QString& text)
+{
+    m_printText = text;
     m_header->setInfo(m_dock ? text : QString());
+    m_printNote->setText(text);
 }
 
 bool SimpleLabelSheets::isOpenNow() const
@@ -795,6 +868,8 @@ void SimpleLabelSheets::applyOpen()
     const bool open = isOpenNow();
     m_body->setVisible(open);
     setMaximumHeight(open ? QWIDGETSIZE_MAX : m_header->sizeHint().height() + 12);
+    const bool sheetOpen = !m_dock || m_sheetHeader->isOpen();
+    m_sheetBody->setVisible(sheetOpen);
 }
 
 void SimpleLabelSheets::refresh(bool now)

@@ -172,7 +172,7 @@ Sie wollen zehn Ordnerrücken beschriften: Jeder hat einen anderen Titel, einer 
 1. **Etiketten anlegen:** Wählen Sie **Datei > Neue Etiketten …**, den Zweck **Ordnerrücken**, den Bogen (Nummer von der Packung ins Suchfeld) und **Erstellen**. Der Schalter über dem Etikett steht schon auf **Nur dieses Etikett**.
 2. **Etikett 1 schreiben:** Tippen Sie auf dem Etikett «Rechnungen» und «2027». Die Liste rechts füllt sich von selbst.
 3. **Etwas für alle ändern:** Schalten Sie für das Jahr auf **Alle Etiketten**, dann gilt es für alle Ordner. Schalten Sie danach zurück auf **Nur dieses Etikett**.
-4. **Weitere Etiketten:** Drücken Sie `Strg+Enter` (oder **+ Neues Etikett**) und tippen Sie «Belege» über den markierten Text. So weiter bis Etikett 10. Mehrere Titel auf einmal fügen Sie mit `Strg+V` in die Liste ein.
+4. **Weitere Etiketten:** Drücken Sie `Strg+Enter` (oder **+ Etikett** über der Tabelle) und tippen Sie «Belege» über den markierten Text. So weiter bis Etikett 10. Mehrere Titel auf einmal fügen Sie mit `Strg+V` in die Liste ein.
 5. **Ein Etikett anders machen:** Blättern Sie mit ◀ ▶ (oder einem Klick im Bogen) zu «Steuern», wählen Sie Rot und tippen Sie «2026». Das Etikett hat danach im Bogen einen Punkt; **Wie die anderen** nimmt das Eigene zurück.
 6. **Angebrochenen Bogen:** Klicken Sie **Benutzte Plätze …**, dann die schon beklebten Plätze, und schliessen Sie mit **Fertig**.
 7. **Drucken:** Zuerst **Probedruck** auf gewöhnliches Papier, dann **Drucken**. Bei zehn Etiketten und 7 je Bogen entstehen 2 Bogen (7 und 3 Etiketten); der Rest bleibt frei.

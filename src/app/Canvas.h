@@ -139,6 +139,9 @@ public:
     double zoomPercent() const;
     void setZoomPercent(double percent);
     void fitPage();
+    // Gemerkte Zwischenbilder (Effekte, Überblendungen, Ausschnitte) verwerfen und neu malen: die Etikettenvorschau ändert den Datensatz, ohne dass sich
+    // ein Objekt ändert, und ein Text mit Schatten oder Ausschnitt zeigte sonst das Bild der vorigen Zeile
+    void invalidateRenderCaches();
     void zoomToRect(const QRectF& docRect);
     void zoomBy(double factor, const QPointF& screenAnchor);
     void zoomIn() { zoomBy(1.25, rect().center()); }

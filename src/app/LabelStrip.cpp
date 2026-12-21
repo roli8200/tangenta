@@ -24,6 +24,12 @@ namespace {
 constexpr int kHeight = 26; // Höhe aller Bedienelemente der Leiste
 }
 
+LabelStrip::~LabelStrip()
+{
+    if (m_rowA && !m_rowA->parentWidget())
+        delete m_rowA.data(); // nie in einen Abschnitt eingesetzt
+}
+
 LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
 {
     setObjectName(QStringLiteral("labelStrip"));
@@ -36,8 +42,11 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     m_outer->setSpacing(10);
     top->addLayout(m_outer);
 
+    // Die Navigation ◀ n von m ▶ gehört in den Abschnitt «Liste» (über die Tabelle): sie hat keinen Platz in der Leiste, das Hauptfenster setzt sie dort ein
+    m_rowA = new QWidget;
+    m_rowA->setObjectName(QStringLiteral("labelStripNavigation"));
     auto tool = [this](const QString& name, const QString& text, const QString& tip) {
-        auto* b = new QToolButton(this);
+        auto* b = new QToolButton(m_rowA);
         b->setObjectName(name);
         b->setText(text);
         b->setToolTip(tip);
@@ -48,14 +57,18 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
         return b;
     };
 
-    // Gruppe Navigation: ◀ «Etikett n von m» ▶ und «+ Neues Etikett»
-    m_rowA = new QWidget(this);
+    // Gruppe Navigation: ◀ «n von m» ▶
     m_navLayout = new QHBoxLayout(m_rowA);
     m_navLayout->setContentsMargins(0, 0, 0, 0);
     m_navLayout->setSpacing(4);
     m_prev = tool(QStringLiteral("labelStripPrevious"), QStringLiteral("◀"), tr("Voriges Etikett (Bild↑)"));
     m_next = tool(QStringLiteral("labelStripNext"), QStringLiteral("▶"), tr("Nächstes Etikett (Bild↓)"));
-    m_number = new QSpinBox(this);
+    for (QToolButton* b : {m_prev, m_next}) {
+        labelui::style(b);
+        b->setAutoRaise(false);
+        b->setFixedSize(36, kHeight);
+    }
+    m_number = new QSpinBox(m_rowA);
     m_number->setObjectName(QStringLiteral("labelStripNumber"));
     m_number->setPrefix(tr("Etikett "));
     m_number->setMinimum(1);
@@ -64,17 +77,10 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     m_number->setKeyboardTracking(false);
     m_number->setButtonSymbols(QAbstractSpinBox::NoButtons);
     m_number->setAlignment(Qt::AlignCenter);
-    m_new = new QPushButton(tr("+ Neues Etikett"), this);
-    m_new->setObjectName(QStringLiteral("labelStripNew"));
-    m_new->setToolTip(tr("Ein neues Etikett hinter dem jetzigen anlegen, als Kopie (%1)").arg(QKeySequence(Qt::CTRL | Qt::Key_Return).toString(QKeySequence::NativeText)));
-    m_new->setFocusPolicy(Qt::NoFocus);
-    m_new->setCursor(Qt::PointingHandCursor);
     m_navLayout->addWidget(m_prev);
     m_navLayout->addWidget(m_number);
     m_navLayout->addWidget(m_next);
-    m_navLayout->addSpacing(4);
-    m_navLayout->addStretch(0);
-    m_navLayout->addWidget(m_new);
+    m_navLayout->addStretch(1);
 
     // Gruppe Umfang: «Alle | Nur dieses»
     m_rowB = new QWidget(this);
@@ -101,26 +107,13 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     b->addWidget(m_all, 1);
     b->addWidget(m_only, 1);
 
-    // Gruppe Anzahl und «Wie die anderen»
+    // «Wie die anderen»
     m_reset = new QPushButton(tr("Wie die anderen"), this);
     m_reset->setObjectName(QStringLiteral("labelStripReset"));
     m_reset->setToolTip(tr("Dieses Etikett wieder wie die anderen machen: seine eigenen Werte entfallen"));
     m_reset->setFocusPolicy(Qt::NoFocus);
     m_reset->setFlat(true);
     m_reset->setCursor(Qt::PointingHandCursor);
-    m_rowC = new QWidget(this);
-    auto* c = new QHBoxLayout(m_rowC);
-    c->setContentsMargins(0, 0, 0, 0);
-    c->setSpacing(4);
-    m_countLabel = new QLabel(tr("Anzahl"), this);
-    m_count = new QSpinBox(this);
-    m_count->setObjectName(QStringLiteral("labelStripCount"));
-    m_count->setRange(0, 9999);
-    m_count->setSpecialValueText(tr("ganzer Bogen"));
-    m_count->setToolTip(tr("Wie oft dieses Etikett gedruckt wird"));
-    m_count->setKeyboardTracking(false);
-    c->addWidget(m_countLabel);
-    c->addWidget(m_count);
 
     // Gestaltung
     m_design = new QToolButton(this);
@@ -128,6 +121,7 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     m_design->setPopupMode(QToolButton::InstantPopup);
     m_design->setToolButtonStyle(Qt::ToolButtonTextOnly);
     m_design->setFocusPolicy(Qt::NoFocus);
+    m_design->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     m_design->setCursor(Qt::PointingHandCursor);
     m_design->setToolTip(tr("Mehrere Gestaltungen auf einem Bogen: wählen, neu anlegen, umbenennen, löschen"));
     m_design->setAccessibleName(tr("Gestaltung"));
@@ -142,7 +136,6 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     m_designRename->setObjectName(QStringLiteral("labelStripDesignRename"));
     m_designDelete = new QMenu(tr("Gestaltung löschen"), m_designMenu);
     m_designDelete->setObjectName(QStringLiteral("labelStripDesignDelete"));
-    m_rowD = m_design;
 
     // «Feld einfügen ▾» (nur im Andockfenster; in «Einfach» steht der Befehl in der oberen Leiste)
     m_field = new QToolButton(this);
@@ -188,6 +181,13 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     connect(m_designEmpty, &QAction::triggered, this, [this] { emit newDesignRequested(false); });
     connect(m_designRename, &QAction::triggered, this, &LabelStrip::renameDesignRequested);
 
+    m_step = new QLabel(tr("3  Gestalten"), this);
+    m_step->setObjectName(QStringLiteral("labelStripStep"));
+    {
+        QFont f = m_step->font();
+        f.setBold(true);
+        m_step->setFont(f);
+    }
     m_hint = new QLabel(this);
     m_hint->setObjectName(QStringLiteral("labelStripHint"));
     m_hint->setWordWrap(true);
@@ -208,22 +208,15 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
         if (!m_busy)
             emit goRequested(v - 1);
     });
-    connect(m_new, &QPushButton::clicked, this, &LabelStrip::newRequested);
     connect(group, &QButtonGroup::idClicked, this, [this](int id) {
         if (!m_busy)
             emit scopeChanged(id);
     });
     connect(m_reset, &QPushButton::clicked, this, &LabelStrip::resetRequested);
-    connect(m_count, &QSpinBox::valueChanged, this, [this](int v) {
-        if (!m_busy)
-            emit countChanged(v);
-    });
 
     // Gleiche Höhe für alle Bedienelemente der Leiste
-    for (QWidget* w : std::initializer_list<QWidget*>{m_number, m_new, m_all, m_only, m_data, m_names, m_design, m_field, m_count, m_reset})
+    for (QWidget* w : std::initializer_list<QWidget*>{m_number, m_all, m_only, m_data, m_names, m_design, m_field, m_reset})
         w->setFixedHeight(kHeight);
-    m_new->setProperty("lbtn", true);
-    m_new->setProperty("accent", false);
     m_field->setProperty("lbtn", true);
     m_reset->setProperty("flatlink", true);
     m_reset->setProperty("lbtn", true);
@@ -247,16 +240,14 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
             QFrame[labelStrip="true"] QToolButton#labelStripDesign { padding: 0 8px; border: 1px solid @fieldBorder; border-radius: 4px; background: @field; color: @text; }
             QFrame[labelStrip="true"] QToolButton#labelStripDesign::menu-indicator { image: none; }
             QFrame[labelStrip="true"] QLabel#labelStripHint { color: @mutedText; padding: 2px 4px; }
-            QFrame[labelStrip="true"] QLabel#labelStripCountLabel { color: @mutedText; }
         )")));
     });
-    m_countLabel->setObjectName(QStringLiteral("labelStripCountLabel"));
     setCompact(false);
     setState({});
 }
 
-// Gruppen auf zwei Anordnungen verteilen. Schmal (Andockfenster, Karte): Zeile 1 Navigation und «+ Neues Etikett», Zeile 2 die beiden
-// Umschalter gleich breit, Zeile 3 Gestaltung und Anzahl, Zeile 4 «Feld einfügen» und «Wie die anderen». Sonst eine Zeile über dem Etikett.
+// Die Gruppen des Abschnitts «Gestalten» auf zwei Anordnungen verteilen. Schmal (Andockfenster): Zeile 1 «Daten | Platzhalter» und «Feld einfügen ▾»,
+// Zeile 2 «Alle | Nur dieses» und «Wie die anderen», Zeile 3 die Gestaltung. Sonst eine Zeile über dem Etikett (Einfach).
 void LabelStrip::setCompact(bool compact)
 {
     m_compact = compact;
@@ -274,42 +265,34 @@ void LabelStrip::setCompact(bool compact)
     if (compact) {
         auto* r1 = new QHBoxLayout;
         r1->setContentsMargins(0, 0, 0, 0);
-        r1->addWidget(m_rowA);
+        r1->setSpacing(8);
+        r1->addWidget(m_viewRow, 1);
+        r1->addWidget(m_field, 0);
         auto* r2 = new QHBoxLayout;
         r2->setContentsMargins(0, 0, 0, 0);
         r2->setSpacing(8);
         r2->addWidget(m_rowB, 1);
-        r2->addWidget(m_viewRow, 1);
+        r2->addWidget(m_reset, 0);
         auto* r3 = new QHBoxLayout;
         r3->setContentsMargins(0, 0, 0, 0);
-        r3->setSpacing(8);
         r3->addWidget(m_design, 1);
-        r3->addWidget(m_rowC, 0);
-        auto* r4 = new QHBoxLayout;
-        r4->setContentsMargins(0, 0, 0, 0);
-        r4->setSpacing(8);
-        r4->addWidget(m_field, 0);
-        r4->addStretch(1);
-        r4->addWidget(m_reset, 0);
-        for (QBoxLayout* r : {r1, r2, r3, r4})
+        for (QBoxLayout* r : {r1, r2, r3})
             m_outer->addLayout(r);
-        m_navLayout->setStretch(4, 1);
     } else {
-        m_navLayout->setStretch(4, 0);
-        for (QWidget* w : {static_cast<QWidget*>(m_rowA), static_cast<QWidget*>(m_rowB), static_cast<QWidget*>(m_reset), static_cast<QWidget*>(m_rowC),
-                           static_cast<QWidget*>(m_design), static_cast<QWidget*>(m_viewRow)})
+        m_outer->addWidget(m_step); // «3  Gestalten»: der Schritt des Arbeitsablaufs (im Andockfenster steht er in der Kopfzeile des Abschnitts)
+        for (QWidget* w : {static_cast<QWidget*>(m_viewRow), static_cast<QWidget*>(m_field), static_cast<QWidget*>(m_rowB), static_cast<QWidget*>(m_reset),
+                           static_cast<QWidget*>(m_design)})
             m_outer->addWidget(w);
         m_outer->addStretch(1);
     }
+    m_design->setSizePolicy(compact ? QSizePolicy::Expanding : QSizePolicy::Preferred, QSizePolicy::Fixed);
     m_all->setText(compact ? tr("Alle") : tr("Alle Etiketten"));
     m_only->setText(compact ? tr("Nur dieses") : tr("Nur dieses Etikett"));
-    m_number->setPrefix(compact ? QString() : tr("Etikett "));
-    m_field->setVisible(compact);
-    setProperty("card", compact);
-    style()->unpolish(this);
-    style()->polish(this);
+    m_number->setPrefix(QString());
+    m_field->setVisible(true);
+    m_step->setVisible(!compact);
     if (auto* l = qobject_cast<QVBoxLayout*>(layout()))
-        l->setContentsMargins(compact ? 8 : 6, compact ? 8 : 3, compact ? 8 : 6, compact ? 8 : 3);
+        l->setContentsMargins(compact ? 0 : 6, compact ? 0 : 3, compact ? 0 : 6, compact ? 0 : 3);
     layout()->invalidate();
     setState(m_state);
 }
@@ -327,17 +310,13 @@ void LabelStrip::setState(const State& s)
         m_number->setValue(cur + 1);
         // Breite nach der längsten Anzeige, damit die Leiste beim Blättern nicht springt
         const QFontMetrics fm(m_number->font());
-        m_number->setFixedWidth(fm.horizontalAdvance(m_compact ? tr("%1 von %2").arg(m_total).arg(m_total) : tr("Etikett %1 von %2").arg(m_total).arg(m_total)) + 22);
+        m_number->setFixedWidth(fm.horizontalAdvance(tr("%1 von %2").arg(m_total).arg(m_total)) + 22);
     }
     m_prev->setEnabled(cur > 0);
     m_next->setEnabled(cur < m_total - 1);
     m_all->setChecked(s.scope == 0);
     m_only->setChecked(s.scope != 0);
     m_reset->setEnabled(s.deviates);
-    {
-        const QSignalBlocker block(m_count);
-        m_count->setValue(s.count);
-    }
     m_data->setEnabled(s.hasFields || s.fieldsAsNames);
     m_names->setEnabled(s.hasFields || s.fieldsAsNames);
     m_data->setChecked(!s.fieldsAsNames);

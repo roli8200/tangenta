@@ -18,7 +18,9 @@
 #include "Options.h"
 #include "LabelFill.h"
 #include "LabelModel.h"
+#include <QTableWidget>
 #include "LabelStrip.h"
+#include "LabelUi.h"
 #include "SimpleLabelPanel.h"
 #include "SimpleLabels.h"
 #include "SimpleElementsRegister.h"
@@ -160,52 +162,61 @@ void MainWindow::setupSimpleBars()
     // Etiketten: Liste «Was steht drauf?» und die Bögen in einem Andockfenster rechts (nur in einem Etikettendokument)
     m_labelPanel = new SimpleLabelPanel;
     m_labelSheets = new SimpleLabelSheets(*m_canvas);
+    // Aufbau des Andockfensters nach dem Arbeitsablauf (ROKA 21.12.2026): 1 Bogen → 2 Liste (Blätterzeile direkt über der Tabelle) → 3 Gestalten → 4 Drucken.
+    // «Fortgeschritten»: die vier Abschnitte untereinander in einem Rollbereich (zugeklappte geben Platz frei, das Ganze rollt, wenn es nicht reicht).
+    // «Einfach»: die Liste links, rechts 1 und 4, die Leiste «Gestalten» über dem Etikett. applyLabelDockMode setzt die Abschnitte je nach Perspektive um.
     auto* labelSplit = new QSplitter(Qt::Horizontal);
     labelSplit->setObjectName(QStringLiteral("simpleLabelSplit"));
     labelSplit->setChildrenCollapsible(false);
-    labelSplit->addWidget(m_labelPanel);
-    labelSplit->addWidget(m_labelSheets);
-    labelSplit->setStretchFactor(0, 3);
-    labelSplit->setStretchFactor(1, 2);
-    labelSplit->setSizes({350, 180});
-    m_labelSheets->setMinimumWidth(m_labelSheets->minimumSizeHint().width());
     m_labelDock = new QDockWidget(tr("Etiketten"), this);
     m_labelDock->setObjectName(QStringLiteral("simpleLabelDock"));
     m_labelSplit = labelSplit;
-    // Aufbau des Andockfensters in «Fortgeschritten»: oben die Etikettenleiste als Karte (immer sichtbar, rollt nicht mit), darunter die
-    // Abschnitte «Liste» und «Bogen» (aufklappbar); nur diese rollen, damit das Andockfenster die Mindesthöhe des Fensters nicht hochtreibt.
-    // In «Einfach» sitzt dieselbe Bildsprache im festen Andockfenster (Liste und Bögen nebeneinander, die Leiste über dem Etikett).
+    // rechte Spalte («Einfach»): Bogen und Drucken
+    auto* rightColumn = new QWidget;
+    rightColumn->setObjectName(QStringLiteral("simpleLabelRightColumn"));
+    new QVBoxLayout(rightColumn);
+    rightColumn->layout()->setContentsMargins(0, 0, 0, 0);
+    rightColumn->layout()->setSpacing(0);
+    m_labelRightColumn = rightColumn;
+    labelSplit->addWidget(rightColumn); // Platzhalter, ersetzt durch die Liste in applyLabelDockMode
+    // Abschnitt 3 «Gestalten» im Andockfenster: Kopfzeile und Leiste
+    m_labelDesignSection = new QWidget;
+    m_labelDesignSection->setObjectName(QStringLiteral("simpleLabelDesignSection"));
+    auto* designLayout = new QVBoxLayout(m_labelDesignSection);
+    designLayout->setContentsMargins(8, 4, 8, 4);
+    designLayout->setSpacing(6);
+    m_labelDesignHeader = new LabelSectionHeader(tr("3  Gestalten"), QStringLiteral("design"), m_labelDesignSection);
+    designLayout->addWidget(m_labelDesignHeader);
+    m_labelDockStrip = new LabelStrip;
+    m_labelDockStrip->setObjectName(QStringLiteral("labelStripDock"));
+    m_labelDockStrip->setCompact(true);
+    designLayout->addWidget(m_labelDockStrip);
+    connect(m_labelDesignHeader, &LabelSectionHeader::toggled, this, [this](bool open) { m_labelDockStrip->setVisible(open); });
+    m_labelDockStrip->setVisible(m_labelDesignHeader->isOpen());
+    m_labelDesignSection->hide();
+    // Rollbereich mit den Abschnitten («Fortgeschritten»)
     auto* labelHost = new QWidget;
     labelHost->setObjectName(QStringLiteral("simpleLabelHost"));
     auto* hostLayout = new QVBoxLayout(labelHost);
     hostLayout->setContentsMargins(0, 0, 0, 0);
     hostLayout->setSpacing(0);
-    hostLayout->addWidget(labelSplit, 1);
     auto* labelScroll = new QScrollArea;
     labelScroll->setObjectName(QStringLiteral("simpleLabelScroll"));
     labelScroll->setFrameShape(QFrame::NoFrame);
     labelScroll->setWidgetResizable(true);
     labelScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     labelScroll->setWidget(labelHost);
-    auto* barSlot = new QWidget;
-    barSlot->setObjectName(QStringLiteral("simpleLabelBarSlot"));
-    auto* barLayout = new QVBoxLayout(barSlot);
-    barLayout->setContentsMargins(8, 8, 8, 4);
-    m_labelDockStrip = new LabelStrip;
-    m_labelDockStrip->setObjectName(QStringLiteral("labelStripDock"));
-    m_labelDockStrip->setCompact(true);
-    barLayout->addWidget(m_labelDockStrip);
-    barSlot->hide();
     auto* dockBody = new QWidget;
     dockBody->setObjectName(QStringLiteral("simpleLabelDockBody"));
     auto* dockLayout = new QVBoxLayout(dockBody);
     dockLayout->setContentsMargins(0, 0, 0, 0);
     dockLayout->setSpacing(0);
-    dockLayout->addWidget(barSlot);
+    dockLayout->addWidget(labelSplit, 1);
     dockLayout->addWidget(labelScroll, 1);
     m_labelScroll = labelScroll;
     m_labelDock->setWidget(dockBody);
     m_helpButtons->addTo(m_labelDock);
+    m_labelDockMode = -1; // noch keine Perspektive eingerichtet: applyLabelDockMode baut den Aufbau
     applyLabelDockMode(true);
     addDockWidget(Qt::RightDockWidgetArea, m_labelDock);
     m_labelDock->hide();
@@ -225,20 +236,8 @@ void MainWindow::setupSimpleBars()
         if (on && m_labelDockMode == 1)
             m_labelDockClosed.remove(&m_editor.document()); // über Fenster › Andockfenster wieder geöffnet
     });
-    // Befehle der Etikettenleiste im Andockfenster und der Bögen
+    // Befehle der Abschnitte
     connect(m_labelSheets, &SimpleLabelSheets::sheetRequested, this, &MainWindow::editLabelSheet);
-    connect(m_labelDockStrip, &LabelStrip::fieldRequested, this, &MainWindow::insertLabelField);
-    // Auf- und Zuklappen eines Abschnitts: die Höhe neu verteilen (Liste 3 : Bogen 2, wenn beide offen sind)
-    auto rebalance = [this] {
-        QTimer::singleShot(0, this, [this] {
-            if (m_labelSplit && m_labelSplit->orientation() == Qt::Vertical && m_labelPanel->isOpenNow() && m_labelSheets->isOpenNow()) {
-                const int total = m_labelSplit->height();
-                m_labelSplit->setSizes({total * 3 / 5, total - total * 3 / 5});
-            }
-        });
-    };
-    connect(m_labelPanel, &SimpleLabelPanel::openChanged, this, rebalance);
-    connect(m_labelSheets, &SimpleLabelSheets::openChanged, this, rebalance);
     // Hinweisband über dem Etikett
     m_labelBandBar = new QToolBar(tr("Hinweis zu den Etiketten"), this);
     m_labelBandBar->setObjectName(QStringLiteral("simpleLabelBandBar"));
@@ -263,9 +262,10 @@ void MainWindow::setupSimpleBars()
     insertToolBarBreak(m_labelBandBar);
     m_labelStripBar->hide();
     m_labelStripBar->toggleViewAction()->setVisible(false);
+    placeLabelSections(m_labelDockMode == 0); // die Blätterzeile der oberen Leiste kommt über die Tabelle
     for (LabelStrip* strip : {m_labelStrip, m_labelDockStrip}) {
         connect(strip, &LabelStrip::goRequested, this, &MainWindow::goLabel);
-        connect(strip, &LabelStrip::newRequested, this, &MainWindow::newLabel);
+        connect(strip, &LabelStrip::fieldRequested, this, &MainWindow::insertLabelField);
         connect(strip, &LabelStrip::scopeChanged, this, &MainWindow::setLabelScope);
         connect(strip, &LabelStrip::resetRequested, this, &MainWindow::resetLabel);
         connect(strip, &LabelStrip::alsoThereRequested, this, &MainWindow::alsoChangeThere);
@@ -274,7 +274,6 @@ void MainWindow::setupSimpleBars()
         connect(strip, &LabelStrip::newDesignRequested, this, &MainWindow::newDesign);
         connect(strip, &LabelStrip::renameDesignRequested, this, &MainWindow::renameDesign);
         connect(strip, &LabelStrip::deleteDesignRequested, this, &MainWindow::deleteDesign);
-        connect(strip, &LabelStrip::countChanged, this, [this](int count) { setLabelCount(m_labelRecord, count); });
         connect(strip, &LabelStrip::fieldNamesChanged, this, [this](bool names) { setLabelDataView(!names); });
     }
     m_labelBandBar->toggleViewAction()->setVisible(false);
@@ -284,7 +283,20 @@ void MainWindow::setupSimpleBars()
     });
     connect(m_labelPanel, &SimpleLabelPanel::importRequested, this, &MainWindow::importLabelFile);
     connect(m_labelPanel, &SimpleLabelPanel::createListRequested, this, &MainWindow::createLabelList);
-    connect(m_labelPanel, &SimpleLabelPanel::addRowRequested, this, &MainWindow::addLabelRow);
+    // «+ Etikett» (Abschnitt Liste) = «Neues Etikett»: hinter dem gewählten, eine neue Zeile; die erste Zelle ist gleich zum Schreiben offen
+    connect(m_labelPanel, &SimpleLabelPanel::addRowRequested, this, [this] {
+        if (!labelAvailable()) {
+            addLabelRow();
+            return;
+        }
+        newLabel();
+        QTableWidget* table = m_labelPanel->table();
+        const int row = labelmodel::read(m_editor.document()).cur;
+        if (row >= 0 && row < table->rowCount() && table->columnCount() > 1 && table->item(row, 0)) {
+            table->setCurrentCell(row, 0);
+            table->editItem(table->item(row, 0));
+        }
+    });
     connect(m_labelPanel, &SimpleLabelPanel::deleteRowsRequested, this, &MainWindow::deleteLabelRows);
     connect(m_labelPanel, &SimpleLabelPanel::cellEdited, this, &MainWindow::setLabelCell);
     connect(m_labelPanel, &SimpleLabelPanel::countEdited, this, &MainWindow::setLabelCount);

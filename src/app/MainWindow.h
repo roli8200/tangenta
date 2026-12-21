@@ -638,6 +638,7 @@ private:
     std::size_t m_labelGoLast = 0;  // Stand des Verlaufs nach dem letzten Wechsel
     bool m_labelGoOpen = false;
     bool m_labelInGo = false;
+    quint64 m_labelPreviewKey = 0; // Datensatz und Ansicht der Vorschau (Zwischenbilder des Canvas verwerfen, wenn sie wechseln)
     bool m_labelDataForced = false; // setLabelDataView(true) ausdrücklich (ältere Dokumente zeigen sonst Platzhalter)
     QString m_labelNote;            // Hinweis nach getipptem oder gelöschtem Platzhalter
     bool m_labelNoteUndo = false;
@@ -654,6 +655,9 @@ private:
     QDockWidget* m_labelDock = nullptr;
     QScrollArea* m_labelScroll = nullptr; // Rollbereich unter der Etikettenleiste im Andockfenster
     QSplitter* m_labelSplit = nullptr;
+    QWidget* m_labelRightColumn = nullptr;  // «Einfach»: Bogen und Drucken rechts neben der Liste
+    QWidget* m_labelDesignSection = nullptr; // Abschnitt «3 Gestalten» im Andockfenster (Kopfzeile und Leiste)
+    class LabelSectionHeader* m_labelDesignHeader = nullptr;
     QAction* m_labelNewAction = nullptr;
     QAction* m_labelImportAction = nullptr;
     QAction* m_labelSheetAction = nullptr;
@@ -664,6 +668,7 @@ private:
     int m_labelDockMode = -1;                // 0 «Einfach» (fest, ohne Titel), 1 «Fortgeschritten» (normales Andockfenster)
     bool m_labelDockPlaced = false;
     void applyLabelDockMode(bool simple);
+    void placeLabelSections(bool simple);
     void createLabelActions();
     QMenu* m_labelMenu = nullptr;
     class QToolBar* m_labelBandBar = nullptr;

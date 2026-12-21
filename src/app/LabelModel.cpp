@@ -986,7 +986,15 @@ int newLabel(Document& doc)
     if (!st.valid)
         return -1;
     const int at = std::min(st.cur + 1, st.table.rowCount());
-    const QStringList values = st.table.row(st.cur);
+    // Ein neues Etikett übernimmt die gebundenen Textspalten der Zeile (feste Texte der Gestaltung); Felder einer importierten Liste (Adressen, Namen)
+    // bleiben leer, sonst gäbe es die Adresse doppelt. Eine von Hand getippte Liste wird wie bisher kopiert.
+    QStringList values = st.table.row(st.cur);
+    if (!st.table.source.isEmpty()) {
+        const QStringList cols = st.table.columns();
+        for (int c = 0; c < values.size() && c < cols.size(); ++c)
+            if (!st.table.bind.contains(cols[c]))
+                values[c].clear();
+    }
     J dv = st.table.deviation(st.cur);
     const int design = st.table.design(st.cur);
     st.table.addRow(at, values);
