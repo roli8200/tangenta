@@ -328,6 +328,7 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("doc/label/table"), QString()},
         // Etikett für Etikett (LabelModel.h): Gestaltung als JSON, Etikett im Editor (0-basiert), 0 Alle / 1 Nur dieses, 2 = eigene Werte
         {QStringLiteral("doc/label/design"), QString()},
+        {QStringLiteral("doc/label/designs"), QString()},
         {QStringLiteral("doc/label/cur"), 0},
         {QStringLiteral("doc/label/scope"), 0},
         {QStringLiteral("doc/label/v"), 0},

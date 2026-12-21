@@ -12,6 +12,7 @@ Manche Aufgaben brauchen mehrere Befehle in der richtigen Reihenfolge: ein Heft 
 | ein geheftetes Heft oder eine Broschüre drucken | [Heft mit Rückendrahtheftung](#workflow-booklet) |
 | acht Seiten auf einen Bogen bringen und falzen | [Falzbogen mit 8 Seiten](#workflow-signature) |
 | Visitenkarten oder Etiketten drucken | [Visitenkarten und Etiketten auf einem Bogen](#workflow-step-repeat) |
+| Ordner oder Kästchen beschriften, jedes Etikett anders | [Ordnerrücken beschriften](#workflow-label-spines) |
 | ein Dokument in mehreren Sprachen herausgeben | [Mehrsprachige Dokumente](#workflow-languages) |
 | Briefe, Karten oder Schilder mit wechselnden Namen drucken | [Seriendruck](#workflow-print-merge) |
 | eine Vorlage für sich oder die Firma anlegen | [Vorlage erstellen und weitergeben](#workflow-template) |
@@ -163,6 +164,22 @@ Für Adressen aus einer Tabelle: [Seriendruck](12-dateien.md#dlg-print-merge); j
 > **Achtung:** Drucken Sie zuerst auf gewöhnliches Papier und legen Sie es gegen das Licht auf einen Etikettenbogen. Druckt der Drucker versetzt, korrigieren Sie **Rand links** und **Rand oben** unter **Etikett anpassen …**. Für den Probedruck schalten Sie **Etikettenränder mitdrucken** ein.
 
 Mehr dazu: [Etiketten](12-dateien.md#labels), [Ausschiessen](12-dateien.md#dlg-imposition).
+
+## Ordnerrücken beschriften {#workflow-label-spines}
+
+Sie wollen zehn Ordnerrücken beschriften: Jeder hat einen anderen Titel, einer eine andere Farbe, alle dasselbe Jahr. Das geht in «Einfach» Etikett für Etikett; in den anderen Perspektiven gilt dasselbe im Andockfenster **Etiketten**.
+
+1. **Etiketten anlegen:** Wählen Sie **Datei > Neue Etiketten …**, den Zweck **Ordnerrücken**, den Bogen (Nummer von der Packung ins Suchfeld) und **Erstellen**. Der Schalter über dem Etikett steht schon auf **Nur dieses Etikett**.
+2. **Etikett 1 schreiben:** Tippen Sie auf dem Etikett «Rechnungen» und «2027». Die Liste rechts füllt sich von selbst.
+3. **Etwas für alle ändern:** Schalten Sie für das Jahr auf **Alle Etiketten**, dann gilt es für alle Ordner. Schalten Sie danach zurück auf **Nur dieses Etikett**.
+4. **Weitere Etiketten:** Drücken Sie `Strg+Enter` (oder **+ Neues Etikett**) und tippen Sie «Belege» über den markierten Text. So weiter bis Etikett 10. Mehrere Titel auf einmal fügen Sie mit `Strg+V` in die Liste ein.
+5. **Ein Etikett anders machen:** Blättern Sie mit ◀ ▶ (oder einem Klick im Bogen) zu «Steuern», wählen Sie Rot und tippen Sie «2026». Das Etikett hat danach im Bogen einen Punkt; **Wie die anderen** nimmt das Eigene zurück.
+6. **Angebrochenen Bogen:** Klicken Sie **Benutzte Plätze …**, dann die schon beklebten Plätze, und schliessen Sie mit **Fertig**.
+7. **Drucken:** Zuerst **Probedruck** auf gewöhnliches Papier, dann **Drucken**. Bei zehn Etiketten und 7 je Bogen entstehen 2 Bogen (7 und 3 Etiketten); der Rest bleibt frei.
+
+> **Tipp:** Hat ein Etikett eine eigene Farbe und Sie ändern bei **Alle Etiketten** die Farbe, behält es seine eigene und TANGENTA nennt es unter der Leiste. **Auch dort ändern** übernimmt die neue Farbe auch dort.
+
+Mehr dazu: [Etiketten in «Einfach»](21-einfach.md#simple-labels), [Die Etikettenleiste](21-einfach.md#simple-labels-strip), [Etiketten](12-dateien.md#labels).
 
 ## Mehrsprachige Dokumente {#workflow-languages}
 

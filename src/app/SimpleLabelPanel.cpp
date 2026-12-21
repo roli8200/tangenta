@@ -375,8 +375,9 @@ void SimpleLabelPanel::setState(const State& state)
                 // Textspalte: eigene Werte fett, geerbte (leere Zelle = wie alle) grau mit dem Text der Gestaltung
                 QTableWidgetItem* item = m_table->item(r, c);
                 QFont f = item->font();
-                const auto inherited = state.inherited.constFind(c);
-                if (inherited != state.inherited.cend()) {
+                const auto rowInherited = state.inherited.constFind(r);
+                const auto inherited = rowInherited == state.inherited.cend() ? QHash<int, QString>::const_iterator() : rowInherited->constFind(c);
+                if (rowInherited != state.inherited.cend() && inherited != rowInherited->cend()) {
                     const bool own = !state.table.cell(r, c).isEmpty();
                     if (!own)
                         item->setText(*inherited);

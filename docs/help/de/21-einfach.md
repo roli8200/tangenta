@@ -236,7 +236,7 @@ Die obere Leiste gibt es nur in «Einfach». Von links nach rechts:
 | Rückgängig, Wiederholen | wie `Strg+Z` und `Strg+Umschalt+Z` |
 | Name und Format | Name des Dokuments und Format der aktuellen Seite, zum Beispiel «A3 Hochformat · 297 × 420 mm» |
 | **Grösse ändern …** | dasselbe Dokument in einem anderen Format, siehe [Grösse ändern](#simple-resize) |
-| **Etikettenbogen …** | nur in einem [Etikettendokument](#simple-labels): anderen Bogen wählen; daneben **Platzhalter \| Daten** und **Feld einfügen** |
+| **Etikettenbogen …** | nur in einem [Etikettendokument](#simple-labels): anderen Bogen wählen; daneben **Grösse ändern …** und **Feld einfügen** |
 | **Suchen** | öffnet die [Befehlssuche](#simple-command-search): jeden Befehl und die Hilfe finden, auch mit `/` |
 | **Optionen** (Zahnrad, ganz rechts) | öffnet die [Optionen](20-optionen.md): Einstellungen für Programm und Dokument. Dasselbe tut **Fenster > Optionen …** (`Strg+J`); auch die Befehlssuche findet «Optionen» |
 
@@ -1100,7 +1100,9 @@ Für Absender, Adressen, Beschriftungen, Gläser, Ordnerrücken, Namensschilder 
 
 **Zwei Schritte:** Zuerst fragt der Dialog **Wofür brauchen Sie Etiketten?** Jede Kachel zeigt ein kleines Beispiel: **Absender**, **Adressen**, **Beschriftungen** (Kästchen, Fächer, Ablage), **Gläser und Geschenke**, **Ordnerrücken**, **Namensschilder**, **Inventar** (Nummern), **Rund und CD/DVD** und **Eigene** (leer). Danach fragt er **Welcher Bogen?** Tippen Sie die Nummer von der Packung ins Suchfeld (zum Beispiel «3474» oder «L7160»), oder wählen Sie eine der Kacheln. Oben stehen die zuletzt benutzten Bogen, darunter die passenden für Ihren Zweck. **Alle Hersteller** klappt die ganze Liste mit rund 1500 Bogen auf. **Erstellen** legt das Dokument an: Die Seite ist ein Etikett, schon gestaltet, in den Farben und Schriften des Dokuments.
 
-In einem Etikettendokument zeigt die obere Leiste die Grösse als «Etikett 70 × 37 mm (Avery Zweckform 3474)» und daneben **Etikettenbogen …**: Das öffnet nur den zweiten Schritt, um einen anderen Bogen zu wählen.
+In einem Etikettendokument zeigt die obere Leiste die Grösse als «Etikett 70 × 37 mm (Avery Zweckform 3474)» und daneben **Grösse ändern …** und **Etikettenbogen …**: Das zweite öffnet nur den zweiten Schritt, um einen anderen Bogen zu wählen. Beides ändert die Grösse aller Etiketten des Bogens zugleich.
+
+**Jedes Etikett einzeln:** Über dem Etikett steht die **Etikettenleiste**. Mit ihr bearbeiten Sie jedes Etikett für sich, ohne die gemeinsame Gestaltung zu verlieren. Sie erscheint bei jedem Etikettendokument mit einer Seite, auch bei älteren; einschalten müssen Sie nichts. Mehrseitige alte Dokumente haben sie nicht. Siehe [Die Etikettenleiste](#simple-labels-strip).
 
 **Links das Etikett, rechts die Liste:** Rechts neben dem Etikett steht die Liste **Was steht drauf?**, daneben die fertigen **Bogen**. Die Liste ist eine Tabelle mit den Spalten des Zwecks (zum Beispiel Vorname, Nachname, Strasse, PLZ, Ort) und der Spalte **Anzahl** (Vorgabe 1; **ganzer Bogen** füllt alle freien Plätze). Zellen bearbeiten Sie direkt; unter der letzten Zeile wächst die Liste von selbst. Dazu:
 
@@ -1115,9 +1117,42 @@ In einem Etikettendokument zeigt die obere Leiste die Grösse als «Etikett 70 �
 - Klick auf einen **Spaltenkopf** der Liste, oder
 - **Feld einfügen** (in der Liste und in der oberen Leiste): setzt das Feld an die Schreibmarke, ohne Schreibmarke als neue Zeile ins Etikett.
 
-Leere Felder ergeben keine Leerzeile: Eine Zeile, die nur aus leeren Feldern besteht, entfällt. Über dem Etikett schaltet **Platzhalter | Daten** um: **Daten** zeigt das Etikett mit den Werten der gewählten Zeile der Liste.
+Leere Felder ergeben keine Leerzeile: Eine Zeile, die nur aus leeren Feldern besteht, entfällt. Das Etikett zeigt die Werte des gewählten Etiketts; wie ein Feld heisst, zeigt ein Hinweis, wenn Sie mit der Maus darauf stehen. Wollen Sie statt der Werte die Namen sehen, um die Vorlage umzubauen, wählen Sie im Menü **⋯** der Etikettenleiste **Felder als {Name} zeigen**.
 
-**Bogen:** Der Streifen rechts zeigt die fertigen Bogen mit den echten Daten (Bogen 1, Bogen 2 …). Ein Klick auf ein Etikett im ersten Bogen markiert den Platz als **schon benutzt** (ein zweiter Klick macht ihn wieder frei). So drucken Sie einen angebrochenen Bogen weiter. **Drucken** druckt die Bogen, **Probedruck** druckt auf gewöhnliches Papier mit den Rändern aller Etiketten.
+**Bogen:** Der Streifen rechts zeigt die fertigen Bogen mit den echten Daten (Bogen 1, Bogen 2 …). Ein Klick auf ein Etikett im Bogen führt zu diesem Etikett: Das grosse Etikett links springt dorthin. Der Rahmen im Bogen zeigt das jetzige Etikett, ein oranger Punkt ein Etikett mit eigenen Werten. Ein Klick auf einen freien Platz legt ein neues Etikett an. Unter dem Bogen steht der Hinweis «Klick: Etikett bearbeiten · Benutzte Plätze …». Mit **Benutzte Plätze …** wechselt der Bogen ins Markieren: Dann markiert ein Klick auf einen Platz im ersten Bogen ihn als **schon benutzt** (ein zweiter Klick macht ihn wieder frei), und **Fertig** führt zurück. So drucken Sie einen angebrochenen Bogen weiter. **Drucken** druckt die Bogen, **Probedruck** druckt auf gewöhnliches Papier mit den Rändern aller Etiketten.
+
+### Die Etikettenleiste {#simple-labels-strip}
+
+Die Leiste steht über dem Etikett; in den anderen Perspektiven steht sie zuoberst im Andockfenster **Etiketten** ([Etiketten](12-dateien.md#labels-dock)) und ist dort schmaler, in drei Zeilen. Von links nach rechts:
+
+- **◀ Etikett 4 von 12 ▶:** blättert durch die Etiketten. Die Nummer können Sie auch eintippen, um gleich dorthin zu springen. `Bild↑` und `Bild↓` blättern ebenfalls. Auch eine Zeile in der Liste oder ein Etikett im Bogen anzuklicken führt dorthin.
+- **+ Neues Etikett** (`Strg+Enter`, auch beim Schreiben): legt hinter dem jetzigen eine Kopie an, schaltet auf **Nur dieses Etikett** und markiert den ersten Text; tippen Sie einfach drüber. Dasselbe tut ein Klick auf einen freien Platz im Bogen. Ein Dokument ohne Liste (zum Beispiel Absender) bekommt dabei die Liste von selbst.
+- **Alle Etiketten | Nur dieses Etikett:** der Schalter, siehe unten.
+- **Wie die anderen:** nimmt alle eigenen Werte des jetzigen Etiketts zurück. Der Knopf ist nur aktiv, wenn das Etikett eigene Werte hat.
+- **Anzahl:** wie oft das Etikett gedruckt wird; **ganzer Bogen** füllt alle freien Plätze.
+- **⋯:** **Felder als {Name} zeigen**.
+- **Gestaltung: Name ▾:** für einen gemischten Bogen, siehe unten.
+
+**Die Liste füllt sich selbst:** Schreiben Sie bei **Nur dieses Etikett** einen eigenen Text auf ein Etikett, bekommt die Liste dafür von selbst eine Spalte, benannt wie das Textfeld (zum Beispiel «Titel»), und den Text in der Zeile dieses Etiketts. Umgekehrt ändert eine Zelle der Liste das Etikett dieser Zeile. In der Liste steht **fett** ein eigener Wert des Etiketts, **grau** ein Text, den es von der Gestaltung erbt («wie alle»). Mehrere Zeilen aus Excel, einer Mail oder Notizen fügen Sie mit `Strg+V` in die Liste ein: Jede Zeile wird ein Etikett. Eine CSV-Datei holen Sie wie bisher mit **Importieren …**.
+
+**Feldwerte auf dem Etikett:** Das Etikett zeigt die Werte statt der Platzhalter. Schreiben Sie in einen Wert, ändern Sie den Wert dieses Etiketts, zum Beispiel einen Tippfehler in einer Adresse; der Platzhalter bleibt für alle anderen erhalten. Buchstaben und Ziffern am Ende eines Werts gehören zum Wert. Text, den Sie am Anfang eines Werts einfügen oder mit Leerzeichen oder Satzzeichen abschliessen, wird fester Text und kein Teil des Werts. Wird eine Auswahl über zwei Felder ersetzt, bleiben beide Felder erhalten, und der neue Text ist fester Text. Löschen Sie einen Wert ganz, bleibt das Feld stehen, und die Zelle ist leer. Kein Platzhalter geht still verloren.
+
+**Alle | Nur dieses:** Der Schalter sagt, wofür eine Änderung gilt:
+
+| Sie ändern | **Alle Etiketten** | **Nur dieses Etikett** |
+|---|---|---|
+| Text schreiben | gilt für alle, die an dieser Stelle keinen eigenen Text haben | gilt nur hier |
+| Farbe, Schrift, Grösse, Lage | alle ohne eigene Farbe bzw. Schrift usw. | nur hier; das Etikett bekommt im Bogen einen Punkt |
+| Bild oder Symbol tauschen, Objekt hinzufügen, verschieben, löschen, ein- und ausblenden | alle | nur hier (zum Beispiel ein Stern nur auf «Wichtig») |
+| Feld aus der Liste ({Vorname}) | der Platzhalter gilt für alle | den Wert dieser Zeile korrigieren |
+
+Haben bei **Alle Etiketten** einzelne Etiketten einen eigenen Wert, behalten sie ihn, und unter der Leiste steht zum Beispiel «Etikett 4 und 7 behalten ihre eigene Farbe · **Auch dort ändern**». Der Link übernimmt die Änderung auch dort (ein Rückgängig-Schritt). Der Hinweis verschwindet nach einigen Sekunden oder beim nächsten Wechsel. **Wie die anderen** nimmt alles Eigene eines Etiketts zurück; ein Rechtsklick auf ein Objekt mit eigenen Werten bietet **Wie bei allen** nur für dieses Objekt.
+
+**Vorgabe des Schalters:** Er hängt vom Zweck ab. Bei **Beschriftungen**, **Ordnerrücken**, **Gläser und Geschenke**, **Rund und CD/DVD** und **Eigene** steht er auf **Nur dieses Etikett**, denn dort ist jedes Etikett anders. Bei **Absender**, **Adressen**, **Namensschilder** und **Inventar** steht er auf **Alle Etiketten**, denn dort kommt der Unterschied aus der Liste. Ihre Wahl bleibt im Dokument gespeichert.
+
+**Rückgängig:** Ein Wechsel des Etiketts und die Änderung danach sind zusammen ein Rückgängig-Schritt; ein Wechsel allein ist der Schritt **Etikett wechseln**.
+
+**Gestaltungen (gemischter Bogen):** Alle Etiketten eines Bogens haben dieselbe Grösse, aber nicht immer dieselbe Gestaltung: etwa ein Absender und mehrere Kästchen auf demselben Bogen. **Gestaltung: Name ▾** öffnet das Menü: Sie wählen eine Gestaltung (das Menü springt zu ihrem ersten Etikett), legen mit **+ Neue Gestaltung (Kopie der aktuellen)** oder **+ Neue Gestaltung (leer)** eine neue an (mit einem ersten Etikett dahinter), benennen sie mit **Gestaltung umbenennen …** oder löschen sie mit **Gestaltung löschen**. Löschen geht nur, wenn kein Etikett die Gestaltung mehr braucht. **Alle Etiketten** gilt dann für die Etiketten der Gestaltung des jetzigen Etiketts. Drucken, PDF und Bogenvorschau mischen die Gestaltungen in der Reihenfolge der Liste. Ändern Sie die Grösse des Etiketts (**Grösse ändern …** oder **Etikettenbogen …**), gilt sie für alle Gestaltungen zugleich, in einem Rückgängig-Schritt.
 
 ### Die Liste und die Bogen {#simple-labels-list}
 
@@ -1146,9 +1181,15 @@ Beim ersten Absenderetikett fragt TANGENTA einmal nach Name, Strasse, PLZ und Or
 
 **Ein Bogen Absenderetiketten:** Zweck **Absender**, Bogen wählen, **Erstellen**. Ihre Adresse steht schon auf dem Etikett: aus **Optionen > Global > Meine Adresse**, sonst aus dem Zahlungsempfänger der QR-Rechnung; ist nichts hinterlegt, fragt TANGENTA einmal danach. Dasselbe Etikett steht auf allen Plätzen des Bogens; die **Anzahl** bestimmt, wie oft es gedruckt wird. **Drucken** gibt den Bogen aus.
 
-**Empfängeretiketten aus einer Adressliste:** Zweck **Adressen**, Bogen wählen, **Erstellen**, dann **Importieren …** und die CSV- oder Excel-Datei wählen. Das Etikett zeigt die Spalten als Platzhalter; stehen auf dem Etikett schon eine Beispieladresse aus Ihrer Liste, macht TANGENTA Platzhalter daraus. In **Daten** blättern Sie durch die Zeilen. Zeilen, die Sie nicht brauchen, löschen Sie. Ist der Bogen angebrochen, klicken Sie die benutzten Plätze im Bogen an. **Drucken** gibt alle Bogen aus.
+**Empfängeretiketten aus einer Adressliste:** Zweck **Adressen**, Bogen wählen, **Erstellen**, dann **Importieren …** und die CSV- oder Excel-Datei wählen. Das Etikett enthält die Spalten als Platzhalter und zeigt die Werte des jetzigen Etiketts; stehen auf dem Etikett schon eine Beispieladresse aus Ihrer Liste, macht TANGENTA Platzhalter daraus. Mit der Etikettenleiste (◀ ▶) blättern Sie durch die Etiketten. Zeilen, die Sie nicht brauchen, löschen Sie. Ist der Bogen angebrochen, klicken Sie die benutzten Plätze im Bogen an. **Drucken** gibt alle Bogen aus.
 
 **Namen für Ablagekästchen aus einer getippten Liste:** Zweck **Beschriftungen**, Bogen wählen, **Erstellen**. Tippen Sie die Namen in die Spalte **Text** der Liste, einen pro Zeile. Der Text auf dem Etikett wird bei langen Namen kleiner, bei kurzen bleibt er gross. Für fortlaufende Nummern (zum Beispiel INV-001 bis INV-120) gibt es bei Zweck **Inventar** den Knopf **Nummern erzeugen …**: Vorsatz, von, bis und Stellen.
+
+**Zehn Ordnerrücken, jeder anders:** Zweck **Ordnerrücken**, Bogen wählen, **Erstellen**. Der Schalter steht schon auf **Nur dieses Etikett**. Tippen Sie auf Etikett 1 «Rechnungen» und «2027»; schalten Sie für das Jahr auf **Alle Etiketten**, dann gilt es für alle Ordner. Mit `Strg+Enter` legen Sie das nächste Etikett an und tippen «Belege» drüber. So weiter bis Etikett 10. Auf «Steuern» wählen Sie Rot und tippen «2026» (nur dieses Etikett). **Drucken** gibt 2 Bogen aus (7 und 3 Etiketten); der Rest bleibt frei.
+
+**Konfitürengläser:** Zweck **Gläser und Geschenke**, Bogen wählen. Etikett 1: «Erdbeere» und das Bild einer Erdbeere. `Strg+Enter`, «Aprikose», das Bild tauschen, die Bandfarbe Orange (nur dieses). Mit **Alle Etiketten** setzen Sie «Juli 2027» ins Datum; es gilt für alle Sorten. Stellen Sie die **Anzahl** je Sorte auf 6 und drucken Sie.
+
+**Ablagekästchen:** Zweck **Beschriftungen**, Bogen wählen. Kopieren Sie die Namen aus Ihren Notizen und fügen Sie sie in die Liste ein: Jede Zeile wird ein Etikett. Setzen Sie auf «Batterien» das Symbol Blitz dazu (nur dieses Etikett). Ist der Bogen angebrochen, wählen Sie **Benutzte Plätze …**, klicken die benutzten Plätze an und schliessen mit **Fertig**. Dann drucken Sie.
 
 **Herunterladen:** Bei einem Etikettendokument ergeben **PDF für die Druckerei** und **PDF zum Verschicken** die Etikettenbogen zum Drucken, mit allen Zeilen mal Anzahl und ohne die benutzten Plätze. Bilder (PNG, JPG) und SVG bleiben je Etikett eine Datei.
 

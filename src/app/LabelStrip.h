@@ -1,6 +1,8 @@
 #pragma once
 
 #include <QFrame>
+#include <QList>
+#include <QStringList>
 
 class QBoxLayout;
 class QLabel;
@@ -30,6 +32,9 @@ public:
         bool hasFields = false;   // die Liste hat Spalten, die als Felder vorkommen können
         QString hint;             // nicht modale Zeile unter der Leiste (leer = keine)
         bool alsoThere = false;   // an die Hinweiszeile schliesst «Auch dort ändern» an
+        QStringList designNames;  // Namen der Gestaltungen (mindestens eine)
+        QList<int> designLabels;  // Zahl der Etiketten je Gestaltung («Löschen» nur ohne)
+        int design = 0;           // Gestaltung des jetzigen Etiketts
     };
     void setState(const State& state);
     // Schmal (Andockfenster): zwei Zeilen untereinander; sonst eine Zeile
@@ -46,6 +51,12 @@ public:
     QToolButton* moreButton() const { return m_more; }
     QAction* fieldNamesAction() const { return m_namesAction; }
     QLabel* hintLabel() const { return m_hint; }
+    QToolButton* designButton() const { return m_design; }
+    QMenu* designMenu() const { return m_designMenu; }
+    QMenu* designDeleteMenu() const { return m_designDelete; }
+    QAction* designCopyAction() const { return m_designCopy; }
+    QAction* designEmptyAction() const { return m_designEmpty; }
+    QAction* designRenameAction() const { return m_designRename; }
 
 signals:
     void goRequested(int row);
@@ -56,6 +67,11 @@ signals:
     void alsoThereRequested();
     void countChanged(int count);
     void fieldNamesChanged(bool names);
+    // Gestaltung wählen (zum ersten Etikett dieser Gestaltung), neu (Kopie der jetzigen | leer), umbenennen, löschen
+    void designChosen(int index);
+    void newDesignRequested(bool copy);
+    void renameDesignRequested();
+    void deleteDesignRequested(int index);
 
 private:
     QBoxLayout* m_outer = nullptr;
@@ -72,6 +88,13 @@ private:
     QMenu* m_menu = nullptr;
     QAction* m_namesAction = nullptr;
     QLabel* m_hint = nullptr;
+    QToolButton* m_design = nullptr;
+    QMenu* m_designMenu = nullptr;
+    QMenu* m_designDelete = nullptr;
+    QAction* m_designCopy = nullptr;
+    QAction* m_designEmpty = nullptr;
+    QAction* m_designRename = nullptr;
+    QWidget* m_rowD = nullptr;
     QWidget* m_rowA = nullptr;
     QWidget* m_rowB = nullptr;
     QWidget* m_rowC = nullptr;

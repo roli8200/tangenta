@@ -128,9 +128,39 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
     m_more->setMenu(m_menu);
     c->addWidget(m_more);
 
+    // Zeile D: Gestaltung
+    m_rowD = new QWidget(this);
+    auto* d = new QHBoxLayout(m_rowD);
+    d->setContentsMargins(0, 0, 0, 0);
+    d->setSpacing(0);
+    m_design = new QToolButton(this);
+    m_design->setObjectName(QStringLiteral("labelStripDesign"));
+    m_design->setPopupMode(QToolButton::InstantPopup);
+    m_design->setToolButtonStyle(Qt::ToolButtonTextOnly);
+    m_design->setFocusPolicy(Qt::NoFocus);
+    m_design->setCursor(Qt::PointingHandCursor);
+    m_design->setToolTip(tr("Mehrere Gestaltungen auf einem Bogen: wählen, neu anlegen, umbenennen, löschen"));
+    m_design->setAccessibleName(tr("Gestaltung"));
+    m_designMenu = new QMenu(m_design);
+    m_designMenu->setObjectName(QStringLiteral("labelStripDesignMenu"));
+    m_design->setMenu(m_designMenu);
+    m_designCopy = new QAction(tr("+ Neue Gestaltung (Kopie der aktuellen)"), this);
+    m_designCopy->setObjectName(QStringLiteral("labelStripDesignCopy"));
+    m_designEmpty = new QAction(tr("+ Neue Gestaltung (leer)"), this);
+    m_designEmpty->setObjectName(QStringLiteral("labelStripDesignEmpty"));
+    m_designRename = new QAction(tr("Gestaltung umbenennen …"), this);
+    m_designRename->setObjectName(QStringLiteral("labelStripDesignRename"));
+    m_designDelete = new QMenu(tr("Gestaltung löschen"), m_designMenu);
+    m_designDelete->setObjectName(QStringLiteral("labelStripDesignDelete"));
+    d->addWidget(m_design);
+    connect(m_designCopy, &QAction::triggered, this, [this] { emit newDesignRequested(true); });
+    connect(m_designEmpty, &QAction::triggered, this, [this] { emit newDesignRequested(false); });
+    connect(m_designRename, &QAction::triggered, this, &LabelStrip::renameDesignRequested);
+
     m_outer->addWidget(m_rowA);
     m_outer->addWidget(m_rowB);
     m_outer->addWidget(m_rowC);
+    m_outer->addWidget(m_rowD);
     m_outer->addStretch(1);
 
     m_hint = new QLabel(this);
@@ -170,6 +200,8 @@ LabelStrip::LabelStrip(QWidget* parent) : QFrame(parent)
             QFrame#labelStrip QPushButton#labelStripAll { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
             QFrame#labelStrip QPushButton#labelStripOnly { border-top-right-radius: 4px; border-bottom-right-radius: 4px; border-left: 0; }
             QFrame#labelStrip QPushButton[segment="true"]:checked { background: @checked; color: @text; border-color: @blue; }
+            QFrame#labelStrip QToolButton#labelStripDesign { padding: 3px 8px; border: 1px solid @fieldBorder; border-radius: 4px; background: @field; color: @text; }
+            QFrame#labelStrip QToolButton#labelStripDesign::menu-indicator { image: none; }
             QFrame#labelStrip QLabel#labelStripHint { color: @text; padding: 2px 4px; }
         )")));
     });
@@ -207,6 +239,38 @@ void LabelStrip::setState(const State& s)
     }
     m_namesAction->setEnabled(s.hasFields || s.fieldsAsNames);
     m_namesAction->setChecked(s.fieldsAsNames);
+    // Gestaltung: Menü neu aufbauen
+    {
+        const QStringList names = s.designNames.isEmpty() ? QStringList{tr("Gestaltung 1")} : s.designNames;
+        const int dsg = std::clamp(s.design, 0, int(names.size()) - 1);
+        const QFontMetrics fm(m_design->font());
+        const QString label = tr("Gestaltung: %1 ▾").arg(fm.elidedText(names[dsg], Qt::ElideRight, 130));
+        m_design->setText(label);
+        m_design->setProperty("designName", names[dsg]);
+        m_designMenu->clear();
+        m_designDelete->clear();
+        for (int i = 0; i < names.size(); ++i) {
+            const int used = i < s.designLabels.size() ? s.designLabels[i] : 1;
+            QAction* a = m_designMenu->addAction(tr("%1 (%2 Etiketten)").arg(names[i]).arg(used));
+            a->setObjectName(QStringLiteral("labelStripDesign%1").arg(i));
+            a->setCheckable(true);
+            a->setChecked(i == dsg);
+            connect(a, &QAction::triggered, this, [this, i] { emit designChosen(i); });
+        }
+        m_designMenu->addSeparator();
+        m_designMenu->addAction(m_designCopy);
+        m_designMenu->addAction(m_designEmpty);
+        m_designMenu->addAction(m_designRename);
+        for (int i = 0; i < names.size(); ++i) {
+            const int used = i < s.designLabels.size() ? s.designLabels[i] : 1;
+            QAction* a = m_designDelete->addAction(names[i]);
+            a->setObjectName(QStringLiteral("labelStripDesignDelete%1").arg(i));
+            a->setEnabled(used == 0 && names.size() > 1 && i != dsg);
+            a->setToolTip(tr("Eine Gestaltung lässt sich nur löschen, wenn kein Etikett sie braucht"));
+            connect(a, &QAction::triggered, this, [this, i] { emit deleteDesignRequested(i); });
+        }
+        m_designMenu->addMenu(m_designDelete);
+    }
     m_hint->setVisible(!s.hint.isEmpty());
     m_hint->setText(s.hint.toHtmlEscaped() + (s.alsoThere ? QStringLiteral(" · <a href=\"also\">%1</a>").arg(tr("Auch dort ändern")) : QString()));
     m_busy = false;
