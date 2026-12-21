@@ -177,7 +177,9 @@ void SimpleTopBar::refresh()
     } else {
         m_format->setText(pageformat::describe(size));
     }
-    m_labelSheet->setVisible(labels);
+    // «Bogen wechseln …» steht im Abschnitt «1 Bogen», «Feld einfügen ▾» in der Etikettenleiste (jeder Befehl einmal)
+    m_labelSheet->setVisible(false);
+    Q_UNUSED(labels);
     if (!labels)
         for (QWidget* w : std::as_const(m_labelWidgets))
             w->setVisible(false);
@@ -187,9 +189,8 @@ void SimpleTopBar::refresh()
 
 void SimpleTopBar::setLabelColumns(const QStringList& columns, bool dataView)
 {
-    const bool list = !columns.isEmpty();
     for (QWidget* w : std::as_const(m_labelWidgets))
-        w->setVisible(list);
+        w->setVisible(false);
     m_fieldsMenu->clear();
     for (const QString& name : columns)
         m_fieldsMenu->addAction(QStringLiteral("{%1}").arg(name), this, [this, name] { emit labelFieldRequested(name); });

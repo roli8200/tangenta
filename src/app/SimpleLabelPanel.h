@@ -71,6 +71,8 @@ public:
     void setDockMode(bool dock);
     bool isOpenNow() const;
     void fitButtons();
+    // Blätterzeile ◀ n von m ▶ direkt über die Tabelle setzen (die Gruppe gehört der Etikettenleiste, das Panel übernimmt sie)
+    void setNavigation(QWidget* navigation);
     // Zeilen der Auswahl (Nummern der Liste, aufsteigend)
     QList<int> selectedRows() const;
     // Spalte «Anzahl»: Text einer Zahl, «ganzer Bogen» = 0; -1 = ungültig
@@ -117,6 +119,7 @@ private:
     QLabel* m_warningText = nullptr;
     LabelSectionHeader* m_header = nullptr;
     QWidget* m_body = nullptr;
+    QWidget* m_navHost = nullptr;
     QLabel* m_empty = nullptr;
     bool m_dock = false;
     QStringList m_names;
@@ -133,6 +136,7 @@ class SimpleLabelSheets : public QWidget {
 
 public:
     explicit SimpleLabelSheets(Canvas& canvas, QWidget* parent = nullptr);
+    ~SimpleLabelSheets() override;
 
     // Bögen neu berechnen (verzögert, nach einer Änderung); gleich = sofort
     void refresh(bool now = false);
@@ -145,11 +149,16 @@ public:
     QPoint slotCenter(int sheet, int slot) const;
     QWidget* sheetWidget(int sheet) const;
     LabelSectionHeader* header() const { return m_header; }
+    // Abschnitt 1 «Bogen» (Kopfzeile, Bogentext, «Bogen wechseln …»): eigenes Widget, das das Hauptfenster vor die Liste setzt
+    QWidget* sheetPart() const { return m_sheetPart.data(); }
+    LabelSectionHeader* sheetHeader() const { return m_sheetHeader; }
     QPushButton* changeButton() const { return m_change; }
     // Andockfenster (Fortgeschritten): zuklappbar, «Bogen wechseln …», Knöpfe zu zweit; sonst (Einfach) schmale Spalte
     void setDockMode(bool dock);
     // «Avery Zweckform 3474 · 70 × 37 mm · 24 je Bogen» (Kopfzeile, nur im Andockfenster)
     void setSheetText(const QString& text);
+    // Leise Zusammenfassung in der Kopfzeile «Drucken»: «7 Etiketten auf 1 Bogen»
+    void setPrintInfo(const QString& text);
     bool isOpenNow() const;
     void fitButtons();
     QPushButton* printButton() const { return m_print; }
@@ -190,10 +199,16 @@ private:
     QVBoxLayout* m_hostLayout = nullptr;
     QLabel* m_hint = nullptr;
     LabelSectionHeader* m_header = nullptr;
+    QPointer<QWidget> m_sheetPart;
+    LabelSectionHeader* m_sheetHeader = nullptr;
+    QWidget* m_sheetBody = nullptr;
     QWidget* m_body = nullptr;
     QGridLayout* m_buttons = nullptr;
     QPushButton* m_change = nullptr;
     QString m_sheetText;
+    QString m_printText;
+    QLabel* m_sheetNote = nullptr;
+    QLabel* m_printNote = nullptr;
     bool m_dock = false;
     QPushButton* m_usedButton = nullptr;
     QPushButton* m_print = nullptr;

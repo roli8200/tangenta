@@ -603,6 +603,20 @@ void Canvas::resizeEvent(QResizeEvent* event)
     emit viewChanged();
 }
 
+void Canvas::invalidateRenderCaches()
+{
+    m_effectCache.clear();
+    m_blendCache.clear();
+    m_clipContentCache.clear();
+    m_clipMaskCache.clear();
+    m_fxKeys.clear();
+    m_fxCache.clear();
+    m_fxPending.clear();
+    m_fxLatest.clear();
+    ++m_fxEpoch;
+    update();
+}
+
 void Canvas::paintEvent(QPaintEvent*)
 {
     const TextObject::ScreenScope screen; // Felder {Spalte} der Etiketten erscheinen hinterlegt (nur hier, nie in der Ausgabe)

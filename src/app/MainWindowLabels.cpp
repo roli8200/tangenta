@@ -11,6 +11,7 @@
 #include "LabelImportDialog.h"
 #include "LabelModel.h"
 #include "LabelStrip.h"
+#include "LabelUi.h"
 #include "Labels.h"
 #include "Icons.h"
 #include "Options.h"
@@ -1166,6 +1167,53 @@ void MainWindow::printLabelSheets(bool proof)
 
 // --- Anzeige -----------------------------------------------------------------------------------------------------------------
 
+// Die Abschnitte des Andockfensters nach dem Arbeitsablauf setzen: 1 Bogen, 2 Liste (mit der Blätterzeile über der Tabelle), 3 Gestalten, 4 Drucken.
+// «Fortgeschritten»: untereinander im Rollbereich. «Einfach»: Liste links, rechts 1 und 4; «Gestalten» ist die Leiste über dem Etikett.
+void MainWindow::placeLabelSections(bool simple)
+{
+    if (!m_labelPanel || !m_labelSheets || !m_labelSplit || !m_labelScroll || !m_labelScroll->widget() || !m_labelRightColumn)
+        return;
+    auto empty = [](QLayout* l) {
+        while (QLayoutItem* item = l->takeAt(0))
+            delete item; // die Widgets bleiben, ihre Eltern wechseln beim Einsetzen
+    };
+    auto* host = qobject_cast<QVBoxLayout*>(m_labelScroll->widget()->layout());
+    auto* right = qobject_cast<QVBoxLayout*>(m_labelRightColumn->layout());
+    if (!host || !right)
+        return;
+    empty(host);
+    empty(right);
+    QWidget* sheetPart = m_labelSheets->sheetPart();
+    LabelStrip* strip = simple ? m_labelStrip : m_labelDockStrip;
+    if (simple) {
+        m_labelSplit->insertWidget(0, m_labelPanel);
+        right->addWidget(sheetPart);
+        right->addWidget(m_labelSheets, 1);
+        m_labelSheets->setMinimumWidth(m_labelSheets->minimumSizeHint().width());
+        m_labelSplit->setStretchFactor(0, 3);
+        m_labelSplit->setStretchFactor(1, 2);
+        m_labelSplit->setSizes({320, 220});
+        m_labelSplit->show();
+        m_labelScroll->hide();
+        m_labelDesignSection->hide();
+    } else {
+        m_labelDesignHeader->setCollapsible(true);
+        host->addWidget(sheetPart);
+        host->addWidget(m_labelPanel, 3);
+        host->addWidget(m_labelDesignSection);
+        host->addWidget(m_labelSheets, 2);
+        m_labelSheets->setMinimumWidth(0);
+        m_labelSplit->hide();
+        m_labelScroll->show();
+        m_labelDesignSection->show();
+    }
+    sheetPart->show();
+    m_labelPanel->show();
+    m_labelSheets->show();
+    if (strip && strip->navigationWidget())
+        m_labelPanel->setNavigation(strip->navigationWidget());
+}
+
 void MainWindow::applyLabelDockMode(bool simple)
 {
     if (!m_labelDock || m_labelDockMode == (simple ? 0 : 1))
@@ -1183,8 +1231,7 @@ void MainWindow::applyLabelDockMode(bool simple)
             m_labelPanel->setDockMode(false);
         if (m_labelSheets)
             m_labelSheets->setDockMode(false);
-        if (m_labelSplit)
-            m_labelSplit->setOrientation(Qt::Horizontal);
+        placeLabelSections(true);
         m_labelDock->toggleViewAction()->setVisible(false);
         if (auto* scroll = m_labelScroll)
             scroll->setMinimumWidth(0);
@@ -1197,10 +1244,7 @@ void MainWindow::applyLabelDockMode(bool simple)
             m_labelPanel->setDockMode(true);
         if (m_labelSheets)
             m_labelSheets->setDockMode(true);
-        if (m_labelSplit) {
-            m_labelSplit->setOrientation(Qt::Vertical);
-            m_labelSplit->setSizes({320, 220});
-        }
+        placeLabelSections(false);
         m_labelDock->toggleViewAction()->setVisible(true);
         m_labelDock->toggleViewAction()->setIcon(icon(QStringLiteral("docker")));
         if (m_dockerMenu && !m_dockerMenu->actions().contains(m_labelDock->toggleViewAction()))
@@ -1260,8 +1304,8 @@ void MainWindow::updateLabelMode()
     const bool stripOn = labels && m_editor.document().pageCount() == 1;
     if (m_labelStripBar)
         m_labelStripBar->setVisible(simple && stripOn);
-    if (m_labelDockStrip && m_labelDockStrip->parentWidget())
-        m_labelDockStrip->parentWidget()->setVisible(!simple && stripOn);
+    if (m_labelDesignSection)
+        m_labelDesignSection->setVisible(!simple && stripOn);
     if (m_labelStrip)
         m_labelStrip->setCompact(false);
     // Mindestbreite des Andockfensters nach dem Inhalt, auch mit der Etikettenleiste: nichts wird abgeschnitten, auch nicht die Bogenspalte
@@ -1430,7 +1474,6 @@ void MainWindow::updateLabelTable()
         ss.current = model.valid ? model.cur : 0;
         ss.scope = model.valid ? model.scope : labelmodel::defaultScope(Options::instance().text(QStringLiteral("doc/label/purpose")));
         ss.deviates = model.valid && labelmodel::rowDeviates(model, model.cur);
-        ss.count = model.valid ? model.table.count(model.cur) : 1;
         if (model.valid) {
             for (int d = 0; d < labelmodel::designCount(model); ++d) {
                 ss.designNames << labelmodel::designName(model, d);
@@ -1529,6 +1572,14 @@ void MainWindow::updateLabelTable()
             state.summary = tr("%n Etikett(en) auf %1 Bogen", nullptr, placed).arg(int(imp.sheets.size()));
         }
         m_labelPanel->setState(state);
+        if (m_labelSheets)
+            m_labelSheets->setPrintInfo(state.summary);
+    }
+    // Andere Zeile oder andere Ansicht: Zwischenbilder von Effekten gelten für die vorige (der Text im Objekt hat sich nicht geändert)
+    const quint64 previewKey = (list ? quint64(TextObject::mergeRecord().id) : 0) ^ (quint64(values) << 62) ^ (quint64(list && !values) << 61);
+    if (previewKey != m_labelPreviewKey) {
+        m_labelPreviewKey = previewKey;
+        m_canvas->invalidateRenderCaches();
     }
     m_canvas->update();
 }
