@@ -31,7 +31,8 @@ public:
         bool fieldsAsNames = false; // «Felder als {Name} zeigen»
         bool hasFields = false;   // die Liste hat Spalten, die als Felder vorkommen können
         QString hint;             // nicht modale Zeile unter der Leiste (leer = keine)
-        bool alsoThere = false;   // an die Hinweiszeile schliesst «Auch dort ändern» an
+        bool hintUndo = false;    // an die Hinweiszeile schliesst «Rückgängig» an (neue Spalte angelegt)
+    bool alsoThere = false;   // an die Hinweiszeile schliesst «Auch dort ändern» an
         QStringList designNames;  // Namen der Gestaltungen (mindestens eine)
         QList<int> designLabels;  // Zahl der Etiketten je Gestaltung («Löschen» nur ohne)
         int design = 0;           // Gestaltung des jetzigen Etiketts
@@ -48,8 +49,8 @@ public:
     QPushButton* onlyButton() const { return m_only; }
     QPushButton* resetButton() const { return m_reset; }
     QSpinBox* countBox() const { return m_count; }
-    QToolButton* moreButton() const { return m_more; }
-    QAction* fieldNamesAction() const { return m_namesAction; }
+    QPushButton* dataButton() const { return m_data; }
+    QPushButton* namesButton() const { return m_names; }
     QLabel* hintLabel() const { return m_hint; }
     QToolButton* designButton() const { return m_design; }
     QMenu* designMenu() const { return m_designMenu; }
@@ -65,6 +66,7 @@ signals:
     void resetRequested();
     // Link «Auch dort ändern» in der Hinweiszeile
     void alsoThereRequested();
+    void undoHintRequested();
     void countChanged(int count);
     void fieldNamesChanged(bool names);
     // Gestaltung wählen (zum ersten Etikett dieser Gestaltung), neu (Kopie der jetzigen | leer), umbenennen, löschen
@@ -84,9 +86,8 @@ private:
     QPushButton* m_reset = nullptr;
     QSpinBox* m_count = nullptr;
     QLabel* m_countLabel = nullptr;
-    QToolButton* m_more = nullptr;
-    QMenu* m_menu = nullptr;
-    QAction* m_namesAction = nullptr;
+    QPushButton* m_data = nullptr;
+    QPushButton* m_names = nullptr;
     QLabel* m_hint = nullptr;
     QToolButton* m_design = nullptr;
     QMenu* m_designMenu = nullptr;

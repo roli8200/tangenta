@@ -510,6 +510,13 @@ void MainWindow::insertLabelField(const QString& column)
 void MainWindow::setLabelDataView(bool data)
 {
     m_labelDataForced = true;
+    if (labelAvailable()) {
+        // Etikett für Etikett: die Ansicht wird je Dokument gemerkt
+        labelmodel::setNamesView(m_editor.document(), !data);
+        m_labelDataView = data;
+        updateLabelTable();
+        return;
+    }
     if (m_labelDataView == data) {
         updateLabelTable();
         return;
@@ -784,6 +791,7 @@ void MainWindow::goLabel(int row)
     row = std::clamp(row, 0, labelmodel::labelCount(st) - 1);
     if (row == st.cur)
         return;
+    m_labelNote.clear();
     // Wechsel und die nächste Änderung bilden einen Rückgängig-Schritt; mehrere Wechsel hintereinander ebenso, ein einzelner Wechsel
     // bleibt der eigene Schritt «Etikett wechseln» (mergeLabelUndo schliesst ab)
     m_labelInGo = true;
@@ -814,6 +822,121 @@ void MainWindow::applyLabelValues(const QHash<QString, QString>& values)
         if (c >= 0)
             setLabelCell(row, int(c), it.value());
     }
+}
+
+void MainWindow::labelFieldsChanged(const QStringList& typed, const QStringList& removed)
+{
+    if (m_documentless || Options::instance().integer(QStringLiteral("doc/label/labels")) != 1)
+        return;
+    labelfill::Settings st;
+    labelfill::Table table = labelTable(&st);
+    auto hasColumn = [](const labelfill::Table& t, const QString& name) {
+        for (const QString& c : t.columns())
+            if (c.compare(name, Qt::CaseInsensitive) == 0)
+                return true;
+        return false;
+    };
+    // Neue Platzhalter: eine leere Spalte, wenn die Liste leer ist oder von Hand getippt wurde; bei einer importierten Liste nicht
+    QStringList created, missing, dropped;
+    for (const QString& name : typed) {
+        table = labelTable(&st);
+        if (hasColumn(table, name))
+            continue;
+        if (!table.isEmpty() && !table.source.isEmpty()) {
+            missing << name;
+            continue;
+        }
+        if (table.isEmpty() && !ensureLabelList(nullptr))
+            continue;
+        const QString actual = addLabelColumn(name);
+        if (!actual.isEmpty()) {
+            created << actual;
+            m_labelAutoColumns.insert(actual);
+        }
+    }
+    // Eine selbst angelegte Spalte, die leer ist und die kein Platzhalter mehr braucht (Vertippt), geht wieder
+    for (const QString& name : QStringList(m_labelAutoColumns.begin(), m_labelAutoColumns.end())) {
+        table = labelTable(&st);
+        const int c = int(table.columns().indexOf(name));
+        if (c < 0) {
+            m_labelAutoColumns.remove(name);
+            continue;
+        }
+        bool empty = true;
+        for (int r = 0; r < table.rowCount() && empty; ++r)
+            empty = table.cell(r, c).isEmpty();
+        if (!empty) {
+            m_labelAutoColumns.remove(name); // jetzt mit Daten: nie mehr von selbst
+            continue;
+        }
+        if (table.columnCount() < 2 || table.bind.contains(name) || created.contains(name) || labelFieldUsed(name) || !table.source.isEmpty())
+            continue;
+        removeLabelColumn(c);
+        m_labelAutoColumns.remove(name);
+        dropped << name;
+    }
+    QStringList notes;
+    if (!created.isEmpty())
+        notes << tr("Neue Spalte «%1» in der Liste: tragen Sie dort die Werte ein.").arg(created.join(QStringLiteral("», «")));
+    if (!missing.isEmpty())
+        notes << tr("Die importierte Liste hat keine Spalte «%1». Vorhandene Spalten: %2").arg(missing.join(QStringLiteral("», «")), labelTable().columns().join(QStringLiteral(", ")));
+    if (!dropped.isEmpty())
+        notes << tr("Leere Spalte «%1» wieder entfernt.").arg(dropped.join(QStringLiteral("», «")));
+    if (notes.isEmpty() && !removed.isEmpty()) {
+        const labelmodel::State model = labelmodel::read(m_editor.document());
+        const bool all = !model.valid || model.scope == 0;
+        QStringList names;
+        for (const QString& n : removed)
+            names << QStringLiteral("{%1}").arg(n);
+        notes << (all ? tr("Feld %1 vom Etikett entfernt (für alle). Die Daten in der Liste bleiben.")
+                      : tr("Feld %1 vom Etikett entfernt (nur dieses). Die Daten in der Liste bleiben.")).arg(names.join(QStringLiteral(", ")));
+    }
+    m_labelNote = notes.join(QLatin1Char(' '));
+    m_labelNoteUndo = !created.isEmpty();
+    m_labelNoteMark = m_editor.document().undoMark();
+    updateLabelTable();
+}
+
+bool MainWindow::labelFieldUsed(const QString& name)
+{
+    const QString curly = QLatin1Char('{') + name + QLatin1Char('}');
+    const QString guillemets = QChar(0x00AB) + name + QChar(0x00BB);
+    auto has = [&](const QString& s) { return s.contains(curly, Qt::CaseInsensitive) || s.contains(guillemets, Qt::CaseInsensitive); };
+    const Options& o = Options::instance();
+    if (has(o.text(QStringLiteral("doc/label/design"))) || has(o.text(QStringLiteral("doc/label/designs"))) || has(o.text(QStringLiteral("doc/label/table"))))
+        return true;
+    for (NodeId id : labelTextObjects())
+        if (const auto* t = m_editor.document().findAs<TextObject>(id))
+            if (has(t->plainText()))
+                return true;
+    return false;
+}
+
+void MainWindow::undoLabelNote()
+{
+    Document& doc = m_editor.document();
+    if (m_labelNoteMark == doc.undoMark() && doc.canUndo())
+        doc.undo();
+    m_labelNote.clear();
+    m_labelNoteUndo = false;
+    updateLabelTable();
+}
+
+void MainWindow::removeLabelColumnAsk(int column)
+{
+    const labelfill::Table t = labelTable();
+    if (t.isEmpty() || column < 0 || column >= t.columnCount())
+        return;
+    bool data = false;
+    for (int r = 0; r < t.rowCount() && !data; ++r)
+        data = !t.cell(r, column).isEmpty();
+    const QString name = t.columns().value(column);
+    if (data
+        && QMessageBox::question(this, tr("Spalte löschen"), tr("Die Spalte «%1» enthält Daten. Sie gehen mit der Spalte verloren (Rückgängig bringt sie zurück). Löschen?").arg(name))
+               != QMessageBox::Yes)
+        return;
+    m_labelAutoColumns.remove(name);
+    removeLabelColumn(column);
 }
 
 void MainWindow::mergeLabelUndo()
@@ -1276,6 +1399,10 @@ void MainWindow::updateLabelTable()
     const bool strip = labelAvailable();
     if (strip && model.valid)
         m_labelRecord = model.cur;
+    if (strip)
+        m_labelDataView = !labelmodel::namesView(m_editor.document());
+    // Felder, die die Liste nicht kennt, sind am Bildschirm als unbekannt markiert
+    TextObject::setKnownFields(list ? table.columns() : QStringList());
     // Platzhalter hinterlegt (nur Bildschirm) oder die Werte der gewählten Zeile; ältere Dokumente (mehrere Seiten) zeigen Platzhalter
     const bool values = m_labelDataView && (strip || m_labelDataForced);
     TextObject::setHighlightFields(list && !values);
@@ -1312,7 +1439,9 @@ void MainWindow::updateLabelTable()
         // Hinweiszeile nach einer «Alle»-Änderung: wer seine eigenen Werte behielt (12 s, oder bis zum nächsten Wechsel)
         bool canAlso = false;
         QString hint;
-        if (strip && model.valid && !m_editor.document().canRedo())
+        if (!m_labelNote.isEmpty())
+            hint = m_labelNote;
+        else if (strip && model.valid && !m_editor.document().canRedo())
             hint = labelmodel::keptHint(labelmodel::keptOverrides(), &canAlso);
         if (hint != m_labelHint) {
             m_labelHint = hint;
@@ -1322,6 +1451,7 @@ void MainWindow::updateLabelTable()
                 m_labelHintTimer->setInterval(12000);
                 connect(m_labelHintTimer, &QTimer::timeout, this, [this] {
                     labelmodel::clearKept();
+                    m_labelNote.clear();
                     updateLabelTable();
                 });
             }
@@ -1331,7 +1461,8 @@ void MainWindow::updateLabelTable()
                 m_labelHintTimer->start();
         }
         ss.hint = hint;
-        ss.alsoThere = canAlso;
+        ss.alsoThere = canAlso && m_labelNote.isEmpty();
+        ss.hintUndo = m_labelNoteUndo && !m_labelNote.isEmpty() && m_labelNoteMark == m_editor.document().undoMark();
         for (LabelStrip* bar : {m_labelStrip, m_labelDockStrip})
             if (bar)
                 bar->setState(ss);

@@ -852,6 +852,21 @@ void setScope(Document& doc, int scope)
     tx.commitWithoutUndo();
 }
 
+bool namesView(const Document& doc)
+{
+    return doc.masterPage().options().value(QStringLiteral("doc/label/names")).toInt(0) == 1;
+}
+
+void setNamesView(Document& doc, bool names)
+{
+    if (namesView(doc) == names)
+        return;
+    const Suppress quiet;
+    Transaction tx(doc, tr("Daten oder Platzhalter"));
+    writeOptions(tx, doc, {{QStringLiteral("doc/label/names"), names ? QJsonValue(1) : QJsonValue()}});
+    tx.commitWithoutUndo();
+}
+
 bool go(Document& doc, int row)
 {
     const State st = read(doc);

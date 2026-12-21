@@ -81,6 +81,15 @@ public:
     using LabelValueSink = std::function<void(const QHash<QString, QString>&)>;
     void setLabelValueSink(LabelValueSink sink) { m_labelValueSink = std::move(sink); }
     const LabelValueSink& labelValueSink() const { return m_labelValueSink; }
+    // Etiketten: Spalten der Liste (leer = keine Liste) und «Felder geändert»: nach dem Schreiben melden sich die neu getippten
+    // {Name} ohne Spalte (typed) und die Felder, die aus dem Text verschwunden sind (removed)
+    struct LabelFieldHooks {
+        std::function<QStringList()> columns;
+        std::function<void(const QStringList& typed, const QStringList& removed)> changed;
+        explicit operator bool() const { return bool(columns) && bool(changed); }
+    };
+    void setLabelFieldHooks(LabelFieldHooks hooks) { m_labelFieldHooks = std::move(hooks); }
+    const LabelFieldHooks& labelFieldHooks() const { return m_labelFieldHooks; }
     void setDocument(std::unique_ptr<Document> doc, const QString& filePath);
     QString filePath() const { return m_filePath; }
     // Neuer Speicherort: relative Pfade platzierter Seiten folgen (ohne Rückgängig-Schritt)
@@ -803,6 +812,7 @@ signals:
 
 private:
     LabelValueSink m_labelValueSink;
+    LabelFieldHooks m_labelFieldHooks;
     // CI-Sperren durchsetzen (EditorCi.cpp): gesperrte Stile und Farbstile bekommen ihren CI-Wert zurück, gelöschte
     // kommen wieder. true = etwas wurde zurückgesetzt (message: Meldung dazu)
     bool enforceCiLocks(StyleSheet& sheet, QString* message) const;

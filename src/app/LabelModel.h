@@ -114,6 +114,9 @@ bool resetObjects(Document& doc, const QStringList& ids);
 
 // Ansichtszustand (ohne Undo-Schritt)
 void setScope(Document& doc, int scope);
+// «Daten | Platzhalter»: je Dokument gemerkt (Vorgabe Daten)
+bool namesView(const Document& doc);
+void setNamesView(Document& doc, bool names);
 // Auf Etikett row wechseln: ein Undo-Schritt «Etikett wechseln» (Seite und doc/label/cur im selben ChangeSet)
 bool go(Document& doc, int row);
 

@@ -272,7 +272,7 @@ void SimpleLabelPanel::showColumnMenu(const QPoint& globalPos, int column)
     menu.setObjectName(QStringLiteral("simpleLabelHeaderMenu"));
     menu.addAction(tr("Feld {%1} einfügen").arg(m_names.value(column)), this, [this, column] { emit insertFieldRequested(m_names.value(column)); });
     menu.addAction(tr("Spalte umbenennen …"), this, [this, column] { emit renameColumnRequested(column); });
-    menu.addAction(tr("Spalte löschen"), this, [this, column] { emit removeColumnRequested(column); });
+    menu.addAction(tr("Spalte «%1» löschen").arg(m_names.value(column)), this, [this, column] { emit removeColumnRequested(column); });
     menu.exec(globalPos);
 }
 
