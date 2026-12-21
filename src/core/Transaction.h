@@ -45,6 +45,8 @@ public:
         modifyImpl(id, true, [&](Node& n) { fn(dynamic_cast<T&>(n)); });
     }
 
+    // Bisher festgehaltene Änderungen (für den Commit-Haken des Dokuments)
+    const ChangeSet& changes() const { return m_set; }
     void commit();
     // Wie commit(), aber ohne Rückgängig-Schritt und ohne das Dokument als geändert zu markieren
     // (reine Ansichtseinstellungen, die mit der Datei gespeichert werden)
@@ -53,6 +55,7 @@ public:
     bool isEmpty() const { return m_set.changes.empty(); }
 
     Document& document() { return m_doc; }
+    bool isOpen() const { return m_open; }
 
 private:
     void modifyImpl(NodeId id, bool subtree, const std::function<void(Node&)>& fn);

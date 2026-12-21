@@ -1,4 +1,5 @@
 #include "Editor.h"
+#include "LabelModel.h"
 
 #include "BlurBake.h"
 #include "ChartObject.h"
@@ -83,6 +84,7 @@ void Editor::install(std::unique_ptr<Document> doc, const QString& filePath)
     if (m_doc)
         m_doc->disconnect(this);
     m_doc = std::move(doc);
+    labelmodel::install(*m_doc); // Etiketten: Änderungen der Seite in die Liste zurückrechnen
     m_filePath = filePath;
     m_doc->setFileName(filePath); // Textvariable «Dateiname»
     m_currentPage = 0;

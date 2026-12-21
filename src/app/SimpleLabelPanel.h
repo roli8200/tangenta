@@ -47,6 +47,8 @@ public:
         bool inventory = false;
         QString summary;
         int currentRow = -1;
+        // Spalten mit festem Text auf dem Etikett (Textspalten): Text der Gestaltung. Eine leere Zelle gilt als «wie alle» und zeigt ihn grau.
+        QHash<int, QString> inherited;
     };
     void setState(const State& state);
 
@@ -110,9 +112,10 @@ private:
     bool m_inventory = false;
 };
 
-// Der Seitenstreifen der Etiketten: die fertigen Bögen mit den echten Daten (Bogen 1, Bogen 2 …). Ein Klick auf einen Platz im
-// ersten Bogen schaltet «schon benutzt» um (ersetzt «Beginnen bei Etikett Nr.»); Drucken und Probedruck darunter. Die Bögen
-// werden erst gezeichnet, wenn sie sichtbar sind.
+// Der Seitenstreifen der Etiketten: die fertigen Bögen mit den echten Daten (Bogen 1, Bogen 2 …). Ein Klick auf ein Etikett führt zu
+// ihm, ein Klick auf einen freien Platz legt ein neues Etikett an; mit «Benutzte Plätze …» (Markiermodus, «Fertig») schaltet ein Klick
+// auf einen Platz des ersten Bogens «schon benutzt» um (ersetzt «Beginnen bei Etikett Nr.»). Das jetzige Etikett hat einen Rahmen,
+// Etiketten mit eigenen Werten einen Punkt. Drucken und Probedruck darunter. Die Bögen werden erst gezeichnet, wenn sie sichtbar sind.
 class SimpleLabelSheets : public QWidget {
     Q_OBJECT
 
@@ -132,11 +135,21 @@ public:
     QPushButton* printButton() const { return m_print; }
     QPushButton* proofButton() const { return m_proof; }
     QLabel* hintLabel() const { return m_hint; }
+    QPushButton* usedButton() const { return m_usedButton; }
+    // Markiermodus «Benutzte Plätze …»: Klick schaltet «schon benutzt» um; sonst führt ein Klick zum Etikett
+    bool usedMode() const { return m_usedMode; }
+    void setUsedMode(bool on);
+    // Zeile (Etikett) auf einem Platz eines Bogens (-1 = leer oder benutzt) und Zeile des jetzigen Etiketts
+    int rowAtSlot(int sheet, int slot) const;
+    int currentRow() const { return m_currentRow; }
+    bool rowDeviates(int row) const { return m_deviating.contains(row); }
     // Bogen als Bild (Tests und Bildschirmfotos)
     QImage renderSheet(int sheet, int width);
 
 signals:
     void slotToggled(int slot);
+    void labelClicked(int row);   // Klick auf ein Etikett im Bogen
+    void freeSlotClicked();       // Klick auf einen freien Platz: neues Etikett
     void printRequested();
     void proofRequested();
 
@@ -152,11 +165,16 @@ private:
     QWidget* m_host = nullptr;
     QVBoxLayout* m_hostLayout = nullptr;
     QLabel* m_hint = nullptr;
+    QPushButton* m_usedButton = nullptr;
     QPushButton* m_print = nullptr;
     QPushButton* m_proof = nullptr;
     QTimer* m_timer = nullptr;
     std::shared_ptr<output::Imposition> m_imposition;
     QSet<int> m_used;
+    bool m_usedMode = false;
+    int m_currentRow = -1;
+    QSet<int> m_deviating;          // Zeilen mit eigenen Werten (Punkt)
+    QList<QHash<int, int>> m_slotRows; // je Bogen: Platz -> Zeile
     QList<QWidget*> m_views; // die Ansichten der Bögen (SheetView)
     int m_sheets = 0;
 };
@@ -178,8 +196,6 @@ public:
     QLabel* sheetLabel() const { return m_sheet; }
     QPushButton* sheetButton() const { return m_sheetButton; }
     QPushButton* importButton() const { return m_import; }
-    QPushButton* placeholderButton() const { return m_placeholders; }
-    QPushButton* dataButton() const { return m_data; }
     QPushButton* fieldButton() const { return m_field; }
     QPushButton* proofButton() const { return m_proof; }
     QPushButton* printButton() const { return m_print; }
@@ -187,7 +203,6 @@ public:
 signals:
     void sheetRequested();
     void importRequested();
-    void viewChanged(bool data);
     void fieldRequested(const QString& column);
     void proofRequested();
     void printRequested();
@@ -197,8 +212,6 @@ private:
     QLabel* m_count = nullptr;
     QPushButton* m_sheetButton = nullptr;
     QPushButton* m_import = nullptr;
-    QPushButton* m_placeholders = nullptr;
-    QPushButton* m_data = nullptr;
     QPushButton* m_field = nullptr;
     QPushButton* m_proof = nullptr;
     QPushButton* m_print = nullptr;

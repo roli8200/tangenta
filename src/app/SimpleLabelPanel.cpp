@@ -2,6 +2,7 @@
 
 #include "Canvas.h"
 #include "Editor.h"
+#include "LabelModel.h"
 #include "Labels.h"
 #include "Options.h"
 #include "Theme.h"
@@ -225,6 +226,10 @@ SimpleLabelPanel::SimpleLabelPanel(QWidget* parent) : QWidget(parent)
             }
             emit countEdited(row, n);
         } else {
+            // Geerbter (grauer) Text unverändert: die Zelle bleibt leer
+            const QVariant inherited = item->data(Qt::UserRole + 1);
+            if (inherited.isValid() && item->text() == inherited.toString())
+                return;
             emit cellEdited(row, column, item->text());
         }
     });
@@ -365,8 +370,26 @@ void SimpleLabelPanel::setState(const State& state)
         }
         const QSet<int> warn(state.tooLong.cbegin(), state.tooLong.cend());
         for (int r = 0; r < rows; ++r) {
-            for (int c = 0; c < names.size(); ++c)
+            for (int c = 0; c < names.size(); ++c) {
                 fillItem(r, c, state.table.cell(r, c), warn.contains(r));
+                // Textspalte: eigene Werte fett, geerbte (leere Zelle = wie alle) grau mit dem Text der Gestaltung
+                QTableWidgetItem* item = m_table->item(r, c);
+                QFont f = item->font();
+                const auto inherited = state.inherited.constFind(c);
+                if (inherited != state.inherited.cend()) {
+                    const bool own = !state.table.cell(r, c).isEmpty();
+                    if (!own)
+                        item->setText(*inherited);
+                    item->setData(Qt::UserRole + 1, own ? QVariant() : QVariant(*inherited));
+                    item->setForeground(own ? QBrush() : QBrush(theme::color(theme::Ui::FaintText)));
+                    f.setBold(own);
+                } else {
+                    item->setData(Qt::UserRole + 1, QVariant());
+                    item->setForeground(QBrush());
+                    f.setBold(false);
+                }
+                item->setFont(f);
+            }
             fillItem(r, names.size(), countText(state.table.count(r)), warn.contains(r));
         }
         if (state.currentRow >= 0 && state.currentRow < rows && m_table->currentRow() != state.currentRow)
@@ -468,6 +491,27 @@ protected:
         p.drawImage(0, 0, m_image);
         const LabelStock& stock = m_owner.m_imposition->stock;
         p.setRenderHint(QPainter::Antialiasing, true);
+        // Das jetzige Etikett mit Rahmen, Etiketten mit eigenen Werten mit orangem Punkt (alle Bögen)
+        const double pxAll = width() / std::max(1.0, stock.sheet.width());
+        for (auto it = m_owner.m_slotRows.value(m_index).cbegin(); it != m_owner.m_slotRows.value(m_index).cend(); ++it) {
+            const int slot = it.key(), row = it.value();
+            if (slot >= stock.perSheet())
+                continue;
+            if (row == m_owner.m_currentRow) {
+                QPainterPath path = stock.outline();
+                path.translate(stock.labelOrigin(slot));
+                p.setBrush(Qt::NoBrush);
+                p.setPen(QPen(theme::color(theme::Ui::Accent), 2.5));
+                p.drawPath(QTransform::fromScale(pxAll, pxAll).map(path));
+            }
+            if (m_owner.m_deviating.contains(row)) {
+                const QRectF r = slotRect(slot);
+                const double d = std::clamp(std::min(r.width(), r.height()) * 0.16, 5.0, 9.0);
+                p.setPen(QPen(Qt::white, 1));
+                p.setBrush(QColor(0xe8, 0x89, 0x0c));
+                p.drawEllipse(QPointF(r.right() - d * 1.1, r.top() + d * 1.1), d / 2, d / 2);
+            }
+        }
         if (m_index == 0) {
             // Benutzte Plätze: abgedunkelt mit Kreuz
             for (int slot : std::as_const(m_owner.m_used)) {
@@ -484,6 +528,8 @@ protected:
                 p.drawLine(QPointF(r.center().x() - m, r.center().y() - m), QPointF(r.center().x() + m, r.center().y() + m));
                 p.drawLine(QPointF(r.center().x() - m, r.center().y() + m), QPointF(r.center().x() + m, r.center().y() - m));
             }
+        }
+        {
             if (m_hover >= 0 && m_hover < stock.perSheet()) {
                 QPainterPath path = stock.outline();
                 path.translate(stock.labelOrigin(m_hover));
@@ -497,8 +543,6 @@ protected:
 
     void mouseMoveEvent(QMouseEvent* e) override
     {
-        if (m_index != 0)
-            return;
         const int slot = slotAt(e->pos());
         if (slot != m_hover) {
             m_hover = slot;
@@ -520,24 +564,47 @@ protected:
         const int slot = slotAt(e->pos());
         if (slot < 0)
             return;
-        if (m_index != 0) {
-            QToolTip::showText(e->globalPosition().toPoint(), tr("Nur im ersten Bogen können Plätze schon benutzt sein."), this);
+        if (m_owner.m_usedMode) {
+            if (m_index != 0) {
+                QToolTip::showText(e->globalPosition().toPoint(), tr("Nur im ersten Bogen können Plätze schon benutzt sein."), this);
+                return;
+            }
+            m_owner.toggleSlot(slot);
             return;
         }
-        m_owner.toggleSlot(slot);
+        const int row = m_owner.rowAtSlot(m_index, slot);
+        if (row >= 0) {
+            emit m_owner.labelClicked(row);
+        } else if (m_index == 0 && m_owner.m_used.contains(slot)) {
+            QToolTip::showText(e->globalPosition().toPoint(), tr("Schon benutzter Platz: mit «Benutzte Plätze …» wieder frei machen"), this);
+        } else if (m_owner.m_currentRow >= 0) {
+            emit m_owner.freeSlotClicked();
+        }
     }
 
     bool event(QEvent* e) override
     {
-        if (e->type() == QEvent::ToolTip && m_index == 0) {
+        if (e->type() == QEvent::ToolTip) {
             auto* help = static_cast<QHelpEvent*>(e);
             const int slot = slotAt(help->pos());
-            if (slot >= 0)
-                QToolTip::showText(help->globalPos(), m_owner.m_used.contains(slot) ? tr("Schon benutzt: Klick macht den Platz wieder frei")
-                                                                                   : tr("Klick: Platz als schon benutzt markieren"),
-                                   this);
-            else
+            if (slot < 0) {
                 QToolTip::hideText();
+                return true;
+            }
+            QString tip;
+            const int row = m_owner.rowAtSlot(m_index, slot);
+            if (m_owner.m_usedMode)
+                tip = m_index != 0 ? tr("Nur im ersten Bogen können Plätze schon benutzt sein.")
+                                   : m_owner.m_used.contains(slot) ? tr("Schon benutzt: Klick macht den Platz wieder frei")
+                                                                  : tr("Klick: Platz als schon benutzt markieren");
+            else if (row >= 0)
+                tip = m_owner.m_deviating.contains(row) ? tr("Etikett %1 (mit eigenen Werten): Klick bearbeitet es").arg(row + 1)
+                                                        : tr("Etikett %1: Klick bearbeitet es").arg(row + 1);
+            else if (m_index == 0 && m_owner.m_used.contains(slot))
+                tip = tr("Schon benutzt");
+            else
+                tip = tr("Freier Platz: Klick legt ein neues Etikett an");
+            QToolTip::showText(help->globalPos(), tip, this);
             return true;
         }
         return QWidget::event(e);
@@ -562,11 +629,19 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
     f.setPointSizeF(f.pointSizeF() * 1.15);
     title->setFont(f);
     outer->addWidget(title);
-    m_hint = new QLabel(tr("Klick auf ein Etikett: schon benutzt oder wieder frei"), this);
+    m_hint = new QLabel(this);
     m_hint->setObjectName(QStringLiteral("simpleLabelSheetsHint"));
     m_hint->setWordWrap(true);
     m_hint->setEnabled(false);
     outer->addWidget(m_hint);
+    m_usedButton = new QPushButton(tr("Benutzte Plätze …"), this);
+    m_usedButton->setObjectName(QStringLiteral("simpleLabelUsedButton"));
+    m_usedButton->setCheckable(true);
+    m_usedButton->setFocusPolicy(Qt::NoFocus);
+    m_usedButton->setToolTip(tr("Plätze markieren, die auf dem Bogen schon beklebt sind"));
+    outer->addWidget(m_usedButton);
+    connect(m_usedButton, &QPushButton::toggled, this, [this](bool on) { setUsedMode(on); });
+    setUsedMode(false);
     m_scroll = new QScrollArea(this);
     m_scroll->setObjectName(QStringLiteral("simpleLabelSheetsScroll"));
     m_scroll->setWidgetResizable(true);
@@ -627,6 +702,29 @@ void SimpleLabelSheets::rebuild()
     for (int i = 0; i < start - 1; ++i)
         m_used.insert(i);
     m_sheets = int(m_imposition->sheets.size());
+    // Platz -> Zeile der Liste (Etikett für Etikett) und welche Etiketten eigene Werte haben
+    const labelmodel::State model = labelmodel::read(m_canvas.editor().document());
+    m_currentRow = model.valid ? model.cur : -1;
+    m_deviating.clear();
+    if (model.valid)
+        for (int r = 0; r < model.table.rowCount(); ++r)
+            if (labelmodel::rowDeviates(model, r))
+                m_deviating.insert(r);
+    m_slotRows.clear();
+    const LabelStock& stock = m_imposition->stock;
+    for (int s = 0; s < m_sheets; ++s) {
+        QHash<int, int> rows;
+        const output::Sheet& sheet = m_imposition->sheets[s];
+        if (model.valid && sheet.records.size() == sheet.pages.size())
+            for (int k = 0; k < sheet.pages.size(); ++k)
+                for (int slot = 0; slot < stock.perSheet(); ++slot)
+                    if (QLineF(stock.labelOrigin(slot), sheet.pages[k].second).length() < 0.01) {
+                        if (sheet.records[k] >= 0)
+                            rows.insert(slot, sheet.records[k]);
+                        break;
+                    }
+        m_slotRows << rows;
+    }
     // Vorhandene Ansichten behalten, wenn die Zahl gleich bleibt
     while (m_hostLayout->count() > 0) {
         QLayoutItem* item = m_hostLayout->takeAt(0);
@@ -694,6 +792,28 @@ QImage SimpleLabelSheets::renderSheet(int sheet, int width)
     output::paintSheet(m_canvas, p, *m_imposition, sheet, pxPerMm);
     p.end();
     return image;
+}
+
+int SimpleLabelSheets::rowAtSlot(int sheet, int slot) const
+{
+    return m_slotRows.value(sheet).value(slot, -1);
+}
+
+void SimpleLabelSheets::setUsedMode(bool on)
+{
+    m_usedMode = on;
+    if (m_usedButton) {
+        const QSignalBlocker block(m_usedButton);
+        m_usedButton->setChecked(on);
+        m_usedButton->setText(on ? tr("Fertig") : tr("Benutzte Plätze …"));
+    }
+    if (m_hint) {
+        m_hint->setEnabled(on);
+        m_hint->setText(on ? tr("Klick auf einen Platz: schon benutzt oder wieder frei. Mit «Fertig» zurück.")
+                           : tr("Klick: Etikett bearbeiten · Benutzte Plätze …"));
+    }
+    for (QWidget* v : std::as_const(m_views))
+        v->update();
 }
 
 void SimpleLabelSheets::toggleSlot(int slot)
@@ -778,18 +898,6 @@ SimpleLabelDockHeader::SimpleLabelDockHeader(QWidget* parent) : QWidget(parent)
     // 3 Gestalten
     step(3, tr("Gestalten"), &box);
     {
-        auto* r = new QHBoxLayout;
-        r->setSpacing(0);
-        m_placeholders = button(QStringLiteral("simpleLabelDockPlaceholders"), tr("Platzhalter"), tr("Das Etikett mit den Feldern der Liste, z. B. {Vorname}"));
-        m_data = button(QStringLiteral("simpleLabelDockData"), tr("Daten"), tr("Das Etikett mit den Werten der gewählten Zeile der Liste"));
-        for (QPushButton* b : {m_placeholders, m_data}) {
-            b->setCheckable(true);
-            b->setAutoExclusive(true);
-            r->addWidget(b);
-        }
-        m_placeholders->setChecked(true);
-        r->addStretch(1);
-        box->addLayout(r);
         auto* r2 = new QHBoxLayout;
         m_field = button(QStringLiteral("simpleLabelDockField"), tr("Feld einfügen"), tr("Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}"));
         m_fieldMenu = new QMenu(m_field);
@@ -820,7 +928,6 @@ SimpleLabelDockHeader::SimpleLabelDockHeader(QWidget* parent) : QWidget(parent)
 
     connect(m_sheetButton, &QPushButton::clicked, this, &SimpleLabelDockHeader::sheetRequested);
     connect(m_import, &QPushButton::clicked, this, &SimpleLabelDockHeader::importRequested);
-    connect(m_data, &QPushButton::toggled, this, [this](bool on) { emit viewChanged(on); });
     connect(m_proof, &QPushButton::clicked, this, &SimpleLabelDockHeader::proofRequested);
     connect(m_print, &QPushButton::clicked, this, &SimpleLabelDockHeader::printRequested);
     setColumns({}, false);
@@ -836,15 +943,11 @@ void SimpleLabelDockHeader::setSheetText(const QString& text)
 void SimpleLabelDockHeader::setColumns(const QStringList& columns, bool dataView)
 {
     const bool list = !columns.isEmpty();
-    m_placeholders->setEnabled(list);
-    m_data->setEnabled(list);
     m_field->setEnabled(list);
     m_fieldMenu->clear();
     for (const QString& name : columns)
         m_fieldMenu->addAction(QStringLiteral("{%1}").arg(name), this, [this, name] { emit fieldRequested(name); });
-    const QSignalBlocker block(m_data);
-    m_data->setChecked(dataView);
-    m_placeholders->setChecked(!dataView);
+    Q_UNUSED(dataView);
 }
 
 void SimpleLabelDockHeader::setAddressCount(int rows)

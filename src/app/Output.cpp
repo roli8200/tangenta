@@ -17,6 +17,7 @@
 
 #include <QGradient>
 #include "LabelFill.h"
+#include "LabelModel.h"
 #include "Labels.h"
 #include "Options.h"
 
@@ -161,6 +162,60 @@ Imposition imposeLabels(const LabelStock& stock, const LabelPrintSettings& setti
     return result;
 }
 
+namespace {
+
+// Datensatz und «Zu lange Texte verkleinern» einer Zeile der Liste, gültig bis das Objekt stirbt
+std::shared_ptr<void> labelScope(const labelfill::Table& table, const TextObject::ShrinkState& shrinkState, int row)
+{
+    struct Scope {
+        TextObject::MergeRecord record;
+        std::optional<TextObject::MergeScope> merge;
+        std::optional<TextObject::ShrinkScope> shrink;
+    };
+    auto scope = std::make_shared<Scope>();
+    scope->record = table.record(row);
+    scope->merge.emplace(scope->record);
+    scope->shrink.emplace(shrinkState);
+    return scope;
+}
+
+// Die Etiketten der Liste des offenen Dokuments für die Ausgabe einzeln (Bild, SVG, PDF je Etikett)
+struct LabelRows {
+    std::shared_ptr<labelfill::Table> table;
+    TextObject::ShrinkState shrink;
+    QList<int> rows; // auszugebende Zeilen
+    std::function<std::shared_ptr<const Page>(int)> pageFor;
+    bool any() const { return table && !rows.isEmpty(); }
+};
+LabelRows labelRowsOf(const Canvas& canvas, int only = -1)
+{
+    LabelRows out;
+    if (!labelModeActive())
+        return out;
+    labelfill::Settings settings;
+    auto table = std::make_shared<labelfill::Table>(labelfill::tableFromOptions(&settings));
+    if (table->isEmpty())
+        return out;
+    out.table = table;
+    out.shrink = TextObject::ShrinkState{settings.shrink, labelStockFromOptions(Options::instance()).label};
+    out.rows = only >= 0 ? (only < table->rowCount() ? QList<int>{only} : QList<int>()) : table->activeRows(settings.skipEmpty);
+    out.pageFor = labelmodel::pageForRows(doc(canvas));
+    return out;
+}
+// Etikett row (mit seinen Werten) in den Maler zeichnen
+void renderLabel(const Canvas& canvas, QPainter& p, const LabelRows& labels, int pageIndex, int row, double pxPerMm, const QPointF& offset,
+                 bool background)
+{
+    const std::shared_ptr<void> scope = labelScope(*labels.table, labels.shrink, row);
+    const std::shared_ptr<const Page> loose = labels.pageFor ? labels.pageFor(row) : nullptr;
+    if (loose)
+        canvas.renderPageNode(p, *loose, pageIndex, pxPerMm, offset, background);
+    else
+        canvas.renderPage(p, pageIndex, pxPerMm, offset, background);
+}
+
+} // namespace
+
 Imposition impose(const Canvas& canvas, const QList<int>& pages)
 {
     const Options& o = Options::instance();
@@ -185,19 +240,10 @@ Imposition impose(const Canvas& canvas, const QList<int>& pages)
             settings.fill = 0;
             Imposition imp = imposeLabels(labelStockFromOptions(o), settings, items, counts);
             // Datensatz und «Zu lange Texte verkleinern» gelten bis zum Ende der Seite
-            struct Scope {
-                TextObject::MergeRecord record;
-                std::optional<TextObject::MergeScope> merge;
-                std::optional<TextObject::ShrinkScope> shrink;
-            };
             const TextObject::ShrinkState shrinkState{fillSettings.shrink, imp.stock.label};
-            imp.scopeFor = [table, shrinkState](int row) -> std::shared_ptr<void> {
-                auto scope = std::make_shared<Scope>();
-                scope->record = table->record(row);
-                scope->merge.emplace(scope->record);
-                scope->shrink.emplace(shrinkState);
-                return scope;
-            };
+            imp.scopeFor = [table, shrinkState](int row) { return labelScope(*table, shrinkState, row); };
+            // Etikett für Etikett: Zeilen mit eigenen Werten haben ihre eigene Seite
+            imp.pageFor = labelmodel::pageForRows(doc(canvas));
             return imp;
         }
         QList<std::pair<int, int>> items;
@@ -248,7 +294,13 @@ void paintSheet(const Canvas& canvas, QPainter& p, const Imposition& imposition,
             else if (imposition.scopeFor)
                 scope = imposition.scopeFor(sh.records[i]);
         }
-        canvas.renderPage(p, index, pxPerMm, origin * pxPerMm, true);
+        std::shared_ptr<const Page> loose;
+        if (imposition.pageFor && i < sh.records.size() && sh.records[i] >= 0)
+            loose = imposition.pageFor(sh.records[i]);
+        if (loose)
+            canvas.renderPageNode(p, *loose, index, pxPerMm, origin * pxPerMm, true);
+        else
+            canvas.renderPage(p, index, pxPerMm, origin * pxPerMm, true);
         p.restore();
     }
     if (imposition.labels && imposition.marks) {
@@ -981,7 +1033,11 @@ void renderArea(const Canvas& canvas, QPainter& p, const ExportOptions& options,
 {
     auto& c = const_cast<Canvas&>(canvas);
     c.setRenderFilter(options.only);
-    canvas.renderPage(p, options.page, pxPerMm, -area.topLeft() * pxPerMm, background && options.only.isEmpty());
+    const LabelRows labels = options.record >= 0 ? labelRowsOf(canvas, options.record) : LabelRows();
+    if (labels.any())
+        renderLabel(canvas, p, labels, options.page, options.record, pxPerMm, -area.topLeft() * pxPerMm, background && options.only.isEmpty());
+    else
+        canvas.renderPage(p, options.page, pxPerMm, -area.topLeft() * pxPerMm, background && options.only.isEmpty());
     c.setRenderFilter({});
 }
 
@@ -1099,6 +1155,38 @@ bool exportPdf(const Canvas& canvas, const QString& path, const ExportOptions& o
     if (options.only.isEmpty() && options.labelSheets && labelModeActive()) {
         // Etikettenbögen: Startplatz, Füllen und Ränder der Optionen gelten wie beim Drucken
         return writeSheetsPdf(canvas, impose(canvas, options.pages.isEmpty() ? QList<int>{options.page} : options.pages), path, error);
+    }
+    if (options.only.isEmpty() && labelModeActive()) {
+        // Einzelne Etiketten: je Zeile der Liste (mit ihren Werten) und Seite eine PDF-Seite
+        const LabelRows labels = labelRowsOf(canvas, options.record);
+        if (labels.any()) {
+            const QList<int> pages = options.pages.isEmpty() ? QList<int>{options.page} : options.pages;
+            if (!prepare3D(canvas, pages, 600.0 / 25.4, output3d::Device::Vector, error))
+                return false;
+            QPdfWriter writer(path);
+            writer.setResolution(600);
+            writer.setCreator(QStringLiteral("TANGENTA"));
+            writer.setTitle(QFileInfo(path).completeBaseName());
+            writer.setPageLayout(layoutFor(pageSize(canvas, pages.first())));
+            QPainter p;
+            if (!p.begin(&writer)) {
+                setError(error, QObject::tr("%1 lässt sich nicht schreiben.").arg(path));
+                return false;
+            }
+            const double pxPerMm = writer.resolution() / 25.4;
+            bool first = true;
+            for (int row : labels.rows)
+                for (int page : pages) {
+                    if (!first) {
+                        writer.setPageLayout(layoutFor(pageSize(canvas, page)));
+                        writer.newPage();
+                    }
+                    first = false;
+                    renderLabel(canvas, p, labels, page, row, pxPerMm, QPointF(0, 0), true);
+                }
+            p.end();
+            return true;
+        }
     }
     if (options.only.isEmpty())
         return exportPdf(canvas, path, options.pages.isEmpty() ? QList<int>{options.page} : options.pages, error);

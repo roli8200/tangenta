@@ -302,6 +302,11 @@ public:
     // nur für die Zeichenfläche (beim Ausgeben gilt immer ein Datensatz)
     static void setHighlightFields(bool on);
     static bool highlightFields();
+    // Etikett für Etikett: die eingesetzten Werte der Liste dezent hinterlegt (nur Bildschirm, wie highlightFields)
+    static void setMarkMergedValues(bool on);
+    static bool markMergedValues();
+    // Etikett für Etikett: Name des Felds, dessen eingesetzter Wert unter dem Punkt (Dokumentkoordinaten) steht; sonst leer
+    QString fieldAt(const QPointF& docPoint) const;
     // Die Zeichenfläche malt auf den Bildschirm: nur dann gilt die Hinterlegung (Ausgabe und Export nie)
     class ScreenScope {
     public:

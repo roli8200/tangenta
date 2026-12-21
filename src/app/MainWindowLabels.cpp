@@ -9,6 +9,8 @@
 #include "LabelFill.h"
 #include "LabelPurposes.h"
 #include "LabelImportDialog.h"
+#include "LabelModel.h"
+#include "LabelStrip.h"
 #include "Labels.h"
 #include "Icons.h"
 #include "Options.h"
@@ -191,7 +193,11 @@ void MainWindow::newLabelDocument()
     }
     rememberLabelStock(choice.stock);
     createDocument(choice.stock.label, 1, false, false, QJsonObject::fromVariantMap(labelChoiceOptions(choice)));
-    buildLabelDesign(m_editor, choice.purpose, choice.stock, address);
+    {
+        // Das Etikett entsteht als Gestaltung, nicht als Abweichung des ersten Etiketts («Nur dieses» ist hier schon die Vorgabe)
+        const labelmodel::Suppress quiet;
+        buildLabelDesign(m_editor, choice.purpose, choice.stock, address);
+    }
     m_editor.document().setClean(); // das gestaltete Etikett ist der Anfang, nicht eine Änderung
     m_labelRecord = 0;
     updateLabelMode();
@@ -238,6 +244,9 @@ labelfill::Table MainWindow::labelTable(labelfill::Settings* settings) const
 
 void MainWindow::storeLabelTable(const labelfill::Table& table, const labelfill::Settings& settings, const QString& label)
 {
+    // Etikett für Etikett: die Seite im Editor folgt der Liste (gebundener Text), alles in einem Undo-Schritt
+    if (!table.isEmpty() && labelmodel::storeTable(m_editor.document(), table, settings, label))
+        return;
     Options::instance().apply({{QStringLiteral("doc/label/table"), table.isEmpty() ? QString() : labelfill::toJson(table, settings)}}, label);
 }
 
@@ -248,6 +257,7 @@ void MainWindow::addLabelRow()
     if (t.isEmpty())
         return;
     const int row = t.addRow();
+    t.setDeviation(row, QJsonObject{{QStringLiteral("keep"), true}}); // ein Etikett, das man angelegt hat, wird auch leer gedruckt
     storeLabelTable(t, st, tr("Zeile hinzufügen"));
     m_labelRecord = row;
     updateLabelTable();
@@ -493,8 +503,11 @@ void MainWindow::insertLabelField(const QString& column)
 
 void MainWindow::setLabelDataView(bool data)
 {
-    if (m_labelDataView == data)
+    m_labelDataForced = true;
+    if (m_labelDataView == data) {
+        updateLabelTable();
         return;
+    }
     m_labelDataView = data;
     updateLabelTable();
 }
@@ -732,14 +745,178 @@ bool MainWindow::importLabelTable(const labelfill::Table& tableIn, bool replace)
         table.header = true;
     if (!table.rowIsEmpty(table.rowCount() - 1) || table.rowCount() == 0)
         table.addRow(); // leere Schlusszeile zum Weiterschreiben
-    Options::instance().apply({{QStringLiteral("doc/label/table"), labelfill::toJson(table, settings)}, {QStringLiteral("doc/label/fill"), 0}},
-                              tr("Liste importieren"));
+    QVariantMap importMap{{QStringLiteral("doc/label/table"), labelfill::toJson(table, settings)}, {QStringLiteral("doc/label/fill"), 0}};
+    if (replace || old.isEmpty()) {
+        // Neue Liste: die jetzige Seite ist die Gestaltung, alle Etiketten beginnen ohne eigene Werte
+        importMap.insert(QStringLiteral("doc/label/design"), QString());
+        importMap.insert(QStringLiteral("doc/label/cur"), 0);
+        importMap.insert(QStringLiteral("doc/label/v"), 0);
+    }
+    Options::instance().apply(importMap, tr("Liste importieren"));
     m_editor.document().mergeUndo(mark, tr("Liste importieren"));
     m_labelRecord = 0;
     updateLabelMode();
     updateLabelTable();
     showLabelBand();
     return true;
+}
+
+// --- Etikettenleiste ---------------------------------------------------------------------------------------------------------
+
+bool MainWindow::labelAvailable() const
+{
+    return !m_documentless && !m_startOverlay && labelmodel::available(m_editor.document());
+}
+
+void MainWindow::goLabel(int row)
+{
+    Document& doc = m_editor.document();
+    const labelmodel::State st = labelmodel::read(doc);
+    if (!st.valid)
+        return;
+    row = std::clamp(row, 0, labelmodel::labelCount(st) - 1);
+    if (row == st.cur)
+        return;
+    // Wechsel und die nächste Änderung bilden einen Rückgängig-Schritt; mehrere Wechsel hintereinander ebenso, ein einzelner Wechsel
+    // bleibt der eigene Schritt «Etikett wechseln» (mergeLabelUndo schliesst ab)
+    m_labelInGo = true;
+    if (!m_labelGoOpen || doc.undoMark() != m_labelGoLast) {
+        m_labelGoMark = doc.undoMark();
+        m_labelGoOpen = true;
+    }
+    labelmodel::clearKept(); // der Hinweis «behalten ihre eigene …» endet mit dem Wechsel
+    labelmodel::go(doc, row);
+    if (doc.undoMark() > m_labelGoMark + 1 && doc.mergeUndo(m_labelGoMark, tr("Etikett wechseln")))
+        m_labelGoMark = doc.undoMark() - 1; // die zusammengefassten Schritte zählen im Verlauf als einer
+    m_labelGoLast = doc.undoMark();
+    m_labelInGo = false;
+    m_labelRecord = row;
+    updateLabelTable();
+}
+
+void MainWindow::applyLabelValues(const QHash<QString, QString>& values)
+{
+    labelfill::Settings st;
+    const labelfill::Table t = labelTable(&st);
+    if (t.isEmpty() || t.rowCount() < 1)
+        return;
+    const int row = std::clamp(m_labelRecord, 0, t.rowCount() - 1);
+    const QStringList cols = t.columns();
+    for (auto it = values.cbegin(); it != values.cend(); ++it) {
+        const qsizetype c = cols.indexOf(it.key());
+        if (c >= 0)
+            setLabelCell(row, int(c), it.value());
+    }
+}
+
+void MainWindow::mergeLabelUndo()
+{
+    if (!m_labelGoOpen || m_labelInGo)
+        return;
+    Document& doc = m_editor.document();
+    const std::size_t pushed = doc.undoMark();
+    if (pushed == m_labelGoLast && !doc.canRedo())
+        return; // nichts Neues (Ansicht, Schalter)
+    m_labelGoOpen = false;
+    if (pushed > m_labelGoLast && !doc.canRedo())
+        doc.mergeUndo(m_labelGoMark, doc.undoText());
+}
+
+void MainWindow::newLabel()
+{
+    if (m_documentless || m_startOverlay || Options::instance().integer(QStringLiteral("doc/label/labels")) != 1
+        || m_editor.document().pageCount() != 1)
+        return;
+    if (m_canvas->textTool().editing())
+        m_canvas->textTool().finishEditing(); // der Text, an dem man schreibt, gehört noch zum jetzigen Etikett
+    Document& doc = m_editor.document();
+    if (!labelmodel::available(doc)) {
+        // Noch keine Liste (Absender): sie entsteht mit dem zweiten Etikett, das erste bleibt ein gedrucktes Etikett
+        const std::size_t mark = doc.undoMark();
+        // die Anzahl des ersten Etiketts (ganzer Bogen oder n-mal) bleibt ihm
+        const int oldFill = Options::instance().integer(QStringLiteral("doc/label/fill"));
+        const int oldRepeat = Options::instance().integer(QStringLiteral("doc/label/repeat"));
+        createLabelList();
+        labelfill::Settings st;
+        labelfill::Table t = labelTable(&st);
+        if (t.isEmpty())
+            return;
+        if (oldFill == 1)
+            t.setCount(0, 0);
+        else if (oldFill == 2 && oldRepeat > 1)
+            t.setCount(0, oldRepeat);
+        t.setDeviation(0, QJsonObject{{QStringLiteral("keep"), true}});
+        storeLabelTable(t, st, tr("Liste anlegen"));
+        if (!labelmodel::available(doc))
+            return;
+        const int row = labelmodel::newLabel(doc);
+        doc.mergeUndo(mark, tr("Neues Etikett"));
+        m_labelRecord = row;
+        updateLabelTable();
+        return;
+    }
+    const int row = labelmodel::newLabel(doc);
+    if (row < 0)
+        return;
+    m_labelRecord = row;
+    // Den ersten Text markieren: gleich überschreiben
+    const QList<NodeId> texts = labelTextObjects();
+    if (!texts.isEmpty())
+        m_editor.setSelection({texts.first()});
+    updateLabelTable();
+}
+
+void MainWindow::setLabelScope(int scope)
+{
+    if (!labelAvailable())
+        return;
+    labelmodel::setScope(m_editor.document(), scope);
+    updateLabelTable();
+}
+
+void MainWindow::alsoChangeThere()
+{
+    if (!labelAvailable())
+        return;
+    if (labelmodel::alsoThere(m_editor.document()))
+        updateLabelTable();
+}
+
+void MainWindow::resetLabelObjects(const QList<NodeId>& ids)
+{
+    if (!labelAvailable() || ids.isEmpty())
+        return;
+    QStringList list;
+    for (const NodeId id : ids)
+        list << QString::number(id);
+    if (labelmodel::resetObjects(m_editor.document(), list))
+        updateLabelTable();
+}
+
+QAction* MainWindow::addLabelObjectAction(QMenu& menu)
+{
+    if (!labelAvailable())
+        return nullptr;
+    const labelmodel::State st = labelmodel::read(m_editor.document());
+    QList<NodeId> ids;
+    for (const DrawObject* o : m_editor.selectedObjects())
+        if (labelmodel::objectDeviates(st, st.cur, QString::number(o->id())))
+            ids << o->id();
+    if (ids.isEmpty())
+        return nullptr;
+    menu.addSeparator();
+    QAction* a = menu.addAction(tr("Wie bei allen"), this, [this, ids] { resetLabelObjects(ids); });
+    a->setObjectName(QStringLiteral("labelMenuResetObject"));
+    a->setStatusTip(tr("Die eigenen Werte dieses Objekts auf diesem Etikett entfernen: es sieht wieder aus wie bei den anderen"));
+    return a;
+}
+
+void MainWindow::resetLabel()
+{
+    if (!labelAvailable())
+        return;
+    if (labelmodel::resetLabel(m_editor.document()))
+        updateLabelTable();
 }
 
 // --- Hinweisband -------------------------------------------------------------------------------------------------------------
@@ -871,6 +1048,19 @@ void MainWindow::updateLabelMode()
     }
     if (!show && m_labelBandBar)
         m_labelBandBar->hide();
+    // Etikettenleiste: «Einfach» über dem Etikett, sonst oben im Andockfenster; jedes Etikettendokument mit einer Seite hat sie
+    const bool stripOn = labels && m_editor.document().pageCount() == 1;
+    if (m_labelStripBar)
+        m_labelStripBar->setVisible(simple && stripOn);
+    if (m_labelDockStrip && m_labelDockStrip->parentWidget())
+        m_labelDockStrip->parentWidget()->setVisible(!simple && stripOn);
+    if (m_labelStrip)
+        m_labelStrip->setCompact(false);
+    // Mindestbreite des Andockfensters nach dem Inhalt, auch mit der Etikettenleiste: nichts wird abgeschnitten, auch nicht die Bogenspalte
+    // in «Einfach» (dort hielt sie zuvor 0, und die Bögen ragten bei offener Seitenleiste über den Fensterrand)
+    if (m_labelDock)
+        if (auto* scroll = qobject_cast<QScrollArea*>(m_labelDock->widget()); scroll && scroll->widget())
+            scroll->setMinimumWidth(scroll->widget()->minimumSizeHint().width() + scroll->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, scroll) + 2);
     updateLabelActions();
 }
 
@@ -927,10 +1117,17 @@ void MainWindow::createLabelActions()
                               tr("Die Bögen auf die Etiketten drucken"), words);
     connect(m_labelPrintAction, &QAction::triggered, this, [this] { printLabelSheets(false); });
 
+    m_labelNewShortcut = make(QStringLiteral("doc-new"), tr("&Neues Etikett"), QStringLiteral("labelsNewLabel"),
+                              tr("Ein neues Etikett hinter dem jetzigen anlegen, als Kopie; schaltet auf «Nur dieses Etikett»"),
+                              words + tr(" einzeln"));
+    m_labelNewShortcut->setShortcuts({QKeySequence(Qt::CTRL | Qt::Key_Return), QKeySequence(Qt::CTRL | Qt::Key_Enter)});
+    connect(m_labelNewShortcut, &QAction::triggered, this, &MainWindow::newLabel);
+
     m_labelMenu = new QMenu(tr("E&tiketten"), this);
     m_labelMenu->setObjectName(QStringLiteral("menu-labels"));
     m_labelMenu->setIcon(icon(QStringLiteral("doc-new")));
     m_labelMenu->addAction(m_labelNewAction);
+    m_labelMenu->addAction(m_labelNewShortcut);
     m_labelMenu->addSeparator();
     m_labelMenu->addAction(m_labelImportAction);
     m_labelMenu->addAction(m_labelSheetAction);
@@ -948,7 +1145,7 @@ void MainWindow::updateLabelActions()
     const bool labels = !m_documentless && !m_startOverlay && Options::instance().integer(QStringLiteral("doc/label/labels")) == 1;
     const bool simple = m_perspectives && m_perspectives->current() == Perspective::Simple;
     const QString why = tr("Nur in einem Etikettendokument: legen Sie es mit Datei › Neue Etiketten … an.");
-    for (QAction* a : {m_labelImportAction, m_labelSheetAction, m_labelDockAction, m_labelProofAction, m_labelPrintAction}) {
+    for (QAction* a : {m_labelImportAction, m_labelSheetAction, m_labelDockAction, m_labelProofAction, m_labelPrintAction, m_labelNewShortcut}) {
         bool on = labels;
         QString tip = on ? a->property("labelTip").toString() : why;
         if (a == m_labelDockAction && labels && simple) {
@@ -993,9 +1190,16 @@ void MainWindow::updateLabelTable()
     const labelfill::Table table = labelfill::tableFromOptions(&settings);
     const bool labels = !m_documentless && Options::instance().integer(QStringLiteral("doc/label/labels")) == 1;
     const bool list = labels && !table.isEmpty();
-    // Platzhalter hinterlegt (nur Bildschirm) oder die Werte der gewählten Zeile
-    TextObject::setHighlightFields(list && !m_labelDataView);
-    if (list && m_labelDataView) {
+    // Etikett für Etikett: das Etikett im Editor ist Zeile cur der Liste, seine Werte stehen darauf
+    const labelmodel::State model = labelmodel::read(m_editor.document());
+    const bool strip = labelAvailable();
+    if (strip && model.valid)
+        m_labelRecord = model.cur;
+    // Platzhalter hinterlegt (nur Bildschirm) oder die Werte der gewählten Zeile; ältere Dokumente (mehrere Seiten) zeigen Platzhalter
+    const bool values = m_labelDataView && (strip || m_labelDataForced);
+    TextObject::setHighlightFields(list && !values);
+    TextObject::setMarkMergedValues(list && values);
+    if (list && values) {
         m_labelRecord = std::clamp(m_labelRecord, 0, std::max(0, table.rowCount() - 1));
         TextObject::setDefaultMergeRecord(table.rowCount() > 0 ? table.record(m_labelRecord) : TextObject::MergeRecord());
         TextObject::setDefaultShrink({settings.shrink, m_editor.currentPage().size()});
@@ -1006,6 +1210,43 @@ void MainWindow::updateLabelTable()
             TextObject::setDefaultShrink({});
         }
         m_labelPreviewSet = false;
+    }
+    // Die Etikettenleisten (über dem Etikett und im Andockfenster) zeigen denselben Zustand
+    {
+        LabelStrip::State ss;
+        ss.total = model.valid ? labelmodel::labelCount(model) : 1;
+        ss.current = model.valid ? model.cur : 0;
+        ss.scope = model.valid ? model.scope : labelmodel::defaultScope(Options::instance().text(QStringLiteral("doc/label/purpose")));
+        ss.deviates = model.valid && labelmodel::rowDeviates(model, model.cur);
+        ss.count = model.valid ? model.table.count(model.cur) : 1;
+        ss.fieldsAsNames = !m_labelDataView;
+        ss.hasFields = list;
+        // Hinweiszeile nach einer «Alle»-Änderung: wer seine eigenen Werte behielt (12 s, oder bis zum nächsten Wechsel)
+        bool canAlso = false;
+        QString hint;
+        if (strip && model.valid && !m_editor.document().canRedo())
+            hint = labelmodel::keptHint(labelmodel::keptOverrides(), &canAlso);
+        if (hint != m_labelHint) {
+            m_labelHint = hint;
+            if (!m_labelHintTimer) {
+                m_labelHintTimer = new QTimer(this);
+                m_labelHintTimer->setSingleShot(true);
+                m_labelHintTimer->setInterval(12000);
+                connect(m_labelHintTimer, &QTimer::timeout, this, [this] {
+                    labelmodel::clearKept();
+                    updateLabelTable();
+                });
+            }
+            if (hint.isEmpty())
+                m_labelHintTimer->stop();
+            else
+                m_labelHintTimer->start();
+        }
+        ss.hint = hint;
+        ss.alsoThere = canAlso;
+        for (LabelStrip* bar : {m_labelStrip, m_labelDockStrip})
+            if (bar)
+                bar->setState(ss);
     }
     if (m_simpleTopBar) {
         m_simpleTopBar->refresh();
@@ -1036,6 +1277,15 @@ void MainWindow::updateLabelTable()
         if (list)
             state.tooLong = longLabelRows();
         state.orphans = list ? labelOrphans() : QStringList();
+        if (model.valid && !model.design.isEmpty()) {
+            // Textspalten: der Text der Gestaltung ist der geerbte Wert
+            const QStringList cols = table.columns();
+            for (auto it = model.table.bind.cbegin(); it != model.table.bind.cend(); ++it) {
+                const qsizetype c = cols.indexOf(it.key());
+                if (c >= 0)
+                    state.inherited.insert(int(c), labelmodel::plainText(labelmodel::findNode(model.design, it.value()).value(QStringLiteral("paragraphs")).toArray()));
+            }
+        }
         state.currentRow = m_labelRecord;
         const Options& o = Options::instance();
         const int fill = o.integer(QStringLiteral("doc/label/fill"));

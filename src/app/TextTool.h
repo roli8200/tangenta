@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Canvas.h"
+#include "LabelValues.h"
 #include "SpellChecker.h"
 #include "TextObject.h"
 #include "Tool.h"
@@ -62,6 +63,8 @@ public:
     // Querverweis auf einen verankerten Absatz in der gewählten Form (siehe CrossRefDialog::Form, als int)
     void insertCrossReference(const QString& anchor, int form);
     bool capturesKeyboard() const override { return editing() || linking(); }
+    // Etikett für Etikett: Strg+Enter (neues Etikett) gehört dem Fenster, auch beim Schreiben
+    bool releasesShortcut(const QKeyEvent* event) const override;
     void paintOverlay(QPainter& p) override;
 
     bool editing() const { return m_doc != nullptr; }
@@ -135,6 +138,10 @@ private:
 
     std::unique_ptr<TextObject> m_proto; // Lage, Stil, Art, Rahmen; Inhalt steht in m_doc
     std::unique_ptr<QTextDocument> m_doc;
+    // Etikett für Etikett: die Werte der Liste, die statt der {Felder} im Text stehen (verfolgt beim Schreiben)
+    QList<labelfill::ValuePiece> m_pieces;
+    QList<labelfill::ValuePiece> m_pendingPieces;
+    bool m_valueView = false;
     QTextCursor m_cursor;
     NodeId m_target = 0;
     std::function<void(QMenu&)> m_contextExtension;

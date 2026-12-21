@@ -101,7 +101,7 @@ QList<int> Table::activeRows(bool skipEmpty) const
     for (int r = 0; r < rowCount(); ++r) {
         if (excluded.contains(r))
             continue;
-        if (skipEmpty && row(r).join(QString()).trimmed().isEmpty())
+        if (skipEmpty && rowIsEmpty(r))
             continue;
         out << r;
     }
@@ -149,6 +149,35 @@ void Table::setCount(int r, int n)
     counts[r] = std::max(0, n);
 }
 
+void Table::setDeviation(int r, const QJsonObject& d)
+{
+    if (r < 0)
+        return;
+    if (d.isEmpty() && r >= dev.size())
+        return;
+    while (dev.size() <= r)
+        dev.append(QJsonObject());
+    dev[r] = d;
+}
+
+bool Table::hasDeviation(int r) const
+{
+    const QJsonObject d = deviation(r);
+    for (auto it = d.begin(); it != d.end(); ++it)
+        if (it.key() != QLatin1String("keep"))
+            return true;
+    return false;
+}
+
+void Table::setDesign(int r, int d)
+{
+    if (r < 0)
+        return;
+    while (dsg.size() <= r)
+        dsg.append(0);
+    dsg[r] = std::max(0, d);
+}
+
 void Table::makeHeader()
 {
     if (header && !raw.isEmpty())
@@ -176,6 +205,10 @@ int Table::addRow(int at, const QStringList& values)
     raw.insert(index + 1, row);
     if (counts.size() > index)
         counts.insert(index, 1);
+    if (dev.size() > index)
+        dev.insert(index, QJsonObject());
+    if (dsg.size() > index)
+        dsg.insert(index, 0);
     QSet<int> moved;
     for (int e : std::as_const(excluded))
         moved.insert(e >= index ? e + 1 : e);
@@ -196,6 +229,10 @@ void Table::removeRows(const QList<int>& rows)
         raw.removeAt(r + offset);
         if (r < counts.size())
             counts.removeAt(r);
+        if (r < dev.size())
+            dev.removeAt(r);
+        if (r < dsg.size())
+            dsg.removeAt(r);
         QSet<int> shifted;
         for (int e : std::as_const(excluded))
             if (e != r)
@@ -252,6 +289,8 @@ QString Table::renameColumn(int c, const QString& name)
     QStringList& head = raw.first();
     while (head.size() <= c)
         head << QString();
+    if (head[c] != unique && bind.contains(head[c]))
+        bind.insert(unique, bind.take(head[c]));
     head[c] = unique;
     return unique;
 }
@@ -260,6 +299,7 @@ void Table::removeColumn(int c)
 {
     if (c < 0 || c >= columnCount())
         return;
+    bind.remove(columns().value(c));
     for (QStringList& row : raw)
         if (c < row.size())
             row.removeAt(c);
@@ -743,6 +783,30 @@ QString toJson(const Table& table, const Settings& settings)
     }
     if (anyCount)
         o[QLatin1String("cnt")] = counts;
+    // Etikett für Etikett: nur schreiben, wenn es etwas gibt (sonst bleibt die Datei byte-gleich zu früher)
+    bool anyDev = false, anyDsg = false;
+    for (const QJsonObject& d : table.dev)
+        anyDev = anyDev || !d.isEmpty();
+    for (int d : table.dsg)
+        anyDsg = anyDsg || d != 0;
+    if (anyDev) {
+        QJsonArray devs;
+        for (const QJsonObject& d : table.dev)
+            devs.append(d.isEmpty() ? QJsonValue(QJsonValue::Null) : QJsonValue(d));
+        o[QLatin1String("dev")] = devs;
+    }
+    if (anyDsg) {
+        QJsonArray dsgs;
+        for (int d : table.dsg)
+            dsgs.append(d);
+        o[QLatin1String("dsg")] = dsgs;
+    }
+    if (!table.bind.isEmpty()) {
+        QJsonObject b;
+        for (auto it = table.bind.begin(); it != table.bind.end(); ++it)
+            b[it.key()] = it.value();
+        o[QLatin1String("bind")] = b;
+    }
     o[QLatin1String("skip")] = settings.skipEmpty;
     o[QLatin1String("shrink")] = settings.shrink;
     return QString::fromUtf8(QJsonDocument(o).toJson(QJsonDocument::Compact));
@@ -768,6 +832,13 @@ bool fromJson(const QString& json, Table* table, Settings* settings)
         t.excluded.insert(v.toInt());
     for (const QJsonValue& v : o.value(QLatin1String("cnt")).toArray())
         t.counts.append(std::max(0, v.toInt(1)));
+    for (const QJsonValue& v : o.value(QLatin1String("dev")).toArray())
+        t.dev.append(v.toObject());
+    for (const QJsonValue& v : o.value(QLatin1String("dsg")).toArray())
+        t.dsg.append(std::max(0, v.toInt()));
+    const QJsonObject binds = o.value(QLatin1String("bind")).toObject();
+    for (auto it = binds.begin(); it != binds.end(); ++it)
+        t.bind.insert(it.key(), it.value().toString());
     if (table)
         *table = t;
     if (settings) {

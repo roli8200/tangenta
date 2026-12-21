@@ -3,7 +3,9 @@
 #include "SpreadsheetImport.h"
 #include "TextObject.h"
 
+#include <QJsonObject>
 #include <QList>
+#include <QMap>
 #include <QMetaType>
 #include <QSet>
 #include <QString>
@@ -23,6 +25,12 @@ struct Table {
     QString source;           // Dateiname (Anzeige)
     QSet<int> excluded;       // abgewählte Datenzeilen (0-basiert ohne Überschrift); nur ältere Dokumente (früherer Dialog)
     QList<int> counts;        // «Anzahl» je Datenzeile (Liste in «Einfach»): fehlt = 1, 0 = ganzer Bogen
+    // Etikett für Etikett (LabelModel): Abweichungen der Zeile von der Gestaltung ({"p":{id:{Eigenschaft:Wert}}, "rm":[id],
+    // "add":[{parent,index,node}], "own":Seitenbaum, "keep":true}); fehlt oder leer = keine. dsg = Gestaltung je Zeile
+    // (0 = die erste). bind = Spalte -> Objekt-Id (Text), deren Zellen den Text dieses Objekts auf dem Etikett setzen.
+    QList<QJsonObject> dev;
+    QList<int> dsg;
+    QMap<QString, QString> bind;
 
     int columnCount() const;
     // Namen der Spalten: Überschriften, sonst «Spalte A» …; leere und doppelte Namen werden eindeutig gemacht
@@ -37,6 +45,13 @@ struct Table {
     // Anzahl der Etiketten dieser Zeile (1, wenn nichts gesetzt; 0 = den Bogen füllen)
     int count(int row) const { return row >= 0 && row < counts.size() ? std::max(0, counts[row]) : 1; }
     void setCount(int row, int count);
+    // Abweichungen und Gestaltung einer Zeile
+    QJsonObject deviation(int row) const { return row >= 0 && row < dev.size() ? dev[row] : QJsonObject(); }
+    void setDeviation(int row, const QJsonObject& deviation);
+    // Weicht die Zeile von der Gestaltung ab (sichtbar: Punkt im Bogen)? «keep» allein zählt nicht.
+    bool hasDeviation(int row) const;
+    int design(int row) const { return row >= 0 && row < dsg.size() ? dsg[row] : 0; }
+    void setDesign(int row, int design);
 
     // Bearbeiten (Liste in «Einfach»); die Überschriftenzeile wird bei Bedarf angelegt
     void makeHeader();
@@ -51,7 +66,7 @@ struct Table {
     QString renameColumn(int column, const QString& name);
     void removeColumn(int column);
     // Zeile ohne jeden Wert (sie wird beim Drucken übergangen)
-    bool rowIsEmpty(int row) const { return this->row(row).join(QString()).trimmed().isEmpty(); }
+    bool rowIsEmpty(int row) const { return deviation(row).isEmpty() && this->row(row).join(QString()).trimmed().isEmpty(); }
 };
 
 // Tabelle aus gelesenen Daten; die Überschriftenzeile wird erkannt (alle Zellen der ersten Zeile Text, mindestens eine

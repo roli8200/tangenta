@@ -39,6 +39,47 @@ Document::Document(std::unique_ptr<DocumentRoot> root, QObject* parent)
     updateTextFlow();
 }
 
+namespace {
+
+// Grösste Id in einem Teil der Etiketten-Optionen (JSON-Texte): «id», «parent», Schlüssel von «p», Einträge von «rm», Werte von «bind»
+NodeId maxIdIn(const QJsonValue& v, const QString& key = QString())
+{
+    NodeId best = 0;
+    auto asId = [](const QJsonValue& x) { return x.isString() ? x.toString().toULongLong() : NodeId(0); };
+    if (v.isObject()) {
+        const QJsonObject o = v.toObject();
+        for (auto it = o.begin(); it != o.end(); ++it) {
+            if ((it.key() == QLatin1String("id") || it.key() == QLatin1String("parent")) && it->isString())
+                best = std::max(best, asId(*it));
+            if (key == QLatin1String("p") || key == QLatin1String("bind"))
+                best = std::max(best, key == QLatin1String("p") ? it.key().toULongLong() : asId(*it));
+            best = std::max(best, maxIdIn(*it, it.key()));
+        }
+    } else if (v.isArray()) {
+        for (const QJsonValue& c : v.toArray()) {
+            if (key == QLatin1String("rm"))
+                best = std::max(best, asId(c));
+            best = std::max(best, maxIdIn(c, key == QLatin1String("rm") ? QString() : key));
+        }
+    }
+    return best;
+}
+
+} // namespace
+
+NodeId Document::labelOptionIds(const QJsonObject& options)
+{
+    NodeId best = 0;
+    for (const char* key : {"doc/label/table", "doc/label/design", "doc/label/designs"}) {
+        const QString text = options.value(QLatin1String(key)).toString();
+        if (text.isEmpty())
+            continue;
+        const QJsonDocument parsed = QJsonDocument::fromJson(text.toUtf8());
+        best = std::max(best, maxIdIn(parsed.isArray() ? QJsonValue(parsed.array()) : QJsonValue(parsed.object())));
+    }
+    return best;
+}
+
 std::unique_ptr<Document> Document::fromTree(std::unique_ptr<Node> root, QString* error)
 {
     auto fail = [error](const QString& msg) {
@@ -56,7 +97,10 @@ std::unique_ptr<Document> Document::fromTree(std::unique_ptr<Node> root, QString
             return fail(tr("Mehr als eine Masterseite."));
     }
     root.release();
-    return std::unique_ptr<Document>(new Document(std::unique_ptr<DocumentRoot>(typedRoot), nullptr));
+    std::unique_ptr<Document> doc(new Document(std::unique_ptr<DocumentRoot>(typedRoot), nullptr));
+    // Etiketten: Ids, die nur in den Optionen der Masterseite stehen (Abweichungen, Gestaltung), nicht doppelt vergeben
+    doc->reserveIds(labelOptionIds(doc->masterPage().options()) + 1);
+    return doc;
 }
 
 Document::~Document() = default;

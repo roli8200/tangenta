@@ -1,0 +1,82 @@
+#pragma once
+
+#include <QFrame>
+
+class QBoxLayout;
+class QLabel;
+class QMenu;
+class QPushButton;
+class QSpinBox;
+class QToolButton;
+
+namespace vek {
+
+// Die Etikettenleiste (ROKA 21.12.2026): ◀ «Etikett n von m» ▶, «+ Neues Etikett», Schalter «Alle Etiketten | Nur dieses Etikett»,
+// «Wie die anderen», Anzahl und das Menü ⋯. In «Einfach» steht sie über dem Etikett, in den anderen Perspektiven oben im Andockfenster
+// «Etiketten». Sie kennt nur die Anzeige; Befehle meldet sie als Signale, das Hauptfenster führt sie am LabelModel aus.
+class LabelStrip : public QFrame {
+    Q_OBJECT
+
+public:
+    explicit LabelStrip(QWidget* parent = nullptr);
+
+    struct State {
+        int current = 0;          // 0-basiert
+        int total = 1;            // Zahl der Etiketten
+        int scope = 0;            // 0 Alle, 1 Nur dieses
+        bool deviates = false;    // das Etikett hat eigene Werte («Wie die anderen» wirkt)
+        int count = 1;            // Anzahl des Etiketts
+        bool fieldsAsNames = false; // «Felder als {Name} zeigen»
+        bool hasFields = false;   // die Liste hat Spalten, die als Felder vorkommen können
+        QString hint;             // nicht modale Zeile unter der Leiste (leer = keine)
+        bool alsoThere = false;   // an die Hinweiszeile schliesst «Auch dort ändern» an
+    };
+    void setState(const State& state);
+    // Schmal (Andockfenster): zwei Zeilen untereinander; sonst eine Zeile
+    void setCompact(bool compact);
+
+    QToolButton* previousButton() const { return m_prev; }
+    QToolButton* nextButton() const { return m_next; }
+    QSpinBox* numberBox() const { return m_number; }
+    QPushButton* newButton() const { return m_new; }
+    QPushButton* allButton() const { return m_all; }
+    QPushButton* onlyButton() const { return m_only; }
+    QPushButton* resetButton() const { return m_reset; }
+    QSpinBox* countBox() const { return m_count; }
+    QToolButton* moreButton() const { return m_more; }
+    QAction* fieldNamesAction() const { return m_namesAction; }
+    QLabel* hintLabel() const { return m_hint; }
+
+signals:
+    void goRequested(int row);
+    void newRequested();
+    void scopeChanged(int scope);
+    void resetRequested();
+    // Link «Auch dort ändern» in der Hinweiszeile
+    void alsoThereRequested();
+    void countChanged(int count);
+    void fieldNamesChanged(bool names);
+
+private:
+    QBoxLayout* m_outer = nullptr;
+    QToolButton* m_prev = nullptr;
+    QToolButton* m_next = nullptr;
+    QSpinBox* m_number = nullptr;
+    QPushButton* m_new = nullptr;
+    QPushButton* m_all = nullptr;
+    QPushButton* m_only = nullptr;
+    QPushButton* m_reset = nullptr;
+    QSpinBox* m_count = nullptr;
+    QLabel* m_countLabel = nullptr;
+    QToolButton* m_more = nullptr;
+    QMenu* m_menu = nullptr;
+    QAction* m_namesAction = nullptr;
+    QLabel* m_hint = nullptr;
+    QWidget* m_rowA = nullptr;
+    QWidget* m_rowB = nullptr;
+    QWidget* m_rowC = nullptr;
+    bool m_busy = false;
+    int m_total = 1;
+};
+
+} // namespace vek

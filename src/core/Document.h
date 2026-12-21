@@ -6,6 +6,7 @@
 
 #include <QObject>
 
+#include <functional>
 #include <memory>
 #include <map>
 #include <unordered_map>
@@ -76,6 +77,12 @@ public:
     QString contentHash(const Page& page) const;
     // Erste Id, die noch frei ist (für Kopien mit neu vergebenen Ids)
     NodeId unusedId() const { return m_nextId; }
+    // Ids, die nur in Optionen stehen (Etiketten-Abweichungen), nach dem Laden freihalten
+    // Grösste Id in den Etiketten-Optionen (doc/label/table, design, designs) einer Masterseite; 0 = keine
+    static NodeId labelOptionIds(const QJsonObject& options);
+    void reserveIds(NodeId next) { if (next > m_nextId) m_nextId = next; }
+    // Haken vor dem Ablegen einer Transaktion (Etiketten: Rückrechnung in dasselbe ChangeSet); leer = keiner
+    void setCommitHook(std::function<void(Transaction&)> hook) { m_commitHook = std::move(hook); }
 
     const Node* find(NodeId id) const;
     template <class T>
@@ -182,6 +189,8 @@ private:
     NodeId m_nextId = 1;
     History m_history;
     bool m_inTransaction = false;
+    std::function<void(Transaction&)> m_commitHook;
+    bool m_inHook = false;
     QString m_loadNotice;
     QString m_templateTitle, m_templateLanguage;
     QString m_language; // aktive Sprache, leer = Originalsprache
