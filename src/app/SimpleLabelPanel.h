@@ -161,6 +161,50 @@ private:
     int m_sheets = 0;
 };
 
+// Kopf des Andockfensters «Etiketten» in «Fortgeschritten» (ROKA 21.12.2026): was in «Einfach» die obere Leiste übernimmt, als Ablauf
+// 1 Bogen, 2 Liste, 3 Gestalten, 4 Drucken. Er kennt nur die Anzeige; die Befehle meldet er als Signale.
+class SimpleLabelDockHeader : public QWidget {
+    Q_OBJECT
+
+public:
+    explicit SimpleLabelDockHeader(QWidget* parent = nullptr);
+
+    // «Avery Zweckform 3474 · 70 × 37 mm · 24 je Bogen»
+    void setSheetText(const QString& text);
+    // Spalten der Liste (leer = noch keine Liste: Platzhalter und Felder gesperrt) und Ansicht
+    void setColumns(const QStringList& columns, bool dataView);
+    void setAddressCount(int rows);
+
+    QLabel* sheetLabel() const { return m_sheet; }
+    QPushButton* sheetButton() const { return m_sheetButton; }
+    QPushButton* importButton() const { return m_import; }
+    QPushButton* placeholderButton() const { return m_placeholders; }
+    QPushButton* dataButton() const { return m_data; }
+    QPushButton* fieldButton() const { return m_field; }
+    QPushButton* proofButton() const { return m_proof; }
+    QPushButton* printButton() const { return m_print; }
+
+signals:
+    void sheetRequested();
+    void importRequested();
+    void viewChanged(bool data);
+    void fieldRequested(const QString& column);
+    void proofRequested();
+    void printRequested();
+
+private:
+    QLabel* m_sheet = nullptr;
+    QLabel* m_count = nullptr;
+    QPushButton* m_sheetButton = nullptr;
+    QPushButton* m_import = nullptr;
+    QPushButton* m_placeholders = nullptr;
+    QPushButton* m_data = nullptr;
+    QPushButton* m_field = nullptr;
+    QPushButton* m_proof = nullptr;
+    QPushButton* m_print = nullptr;
+    QMenu* m_fieldMenu = nullptr;
+};
+
 // Hinweisband unter der oberen Leiste, über dem Etikett: einmal je Dokument nach dem Import, schliessbar
 class SimpleLabelBand : public QFrame {
     Q_OBJECT

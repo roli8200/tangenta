@@ -158,7 +158,7 @@ Sie wollen eine Visitenkarte, ein Namensschild oder ein Etikett mehrfach auf ein
 2. Gestalten Sie für jedes Etikett eine Seite. Sollen alle Etiketten gleich sein, stellen Sie unter **Beim Drucken** **Jede Seite:** auf **füllt den ganzen Bogen**; sonst gibt jede Seite ein Etikett.
 3. Ist der Bogen schon angebrochen, tragen Sie unter **Beginnen bei Etikett Nr.:** das erste freie Etikett ein.
 4. **Datei > Drucken …**: Jede Seite kommt auf ihr Etikett. Als Datei: **Datei > Exportieren …** als PDF, **Etikettenbögen (zum Drucken)**.
-Für Adressen aus einer Tabelle: [Seriendruck](12-dateien.md#dlg-print-merge); jeder Datensatz kommt auf das nächste Etikett. In «Einfach» geht es mit der Liste neben dem Etikett: Zweck **Adressen** wählen, **Importieren …**, die Spalten stehen als Platzhalter im Etikett, siehe [Etiketten](21-einfach.md#simple-labels).
+Für Adressen aus einer Tabelle: [Seriendruck](12-dateien.md#dlg-print-merge); jeder Datensatz kommt auf das nächste Etikett. Am einfachsten über **Datei > Neue Etiketten …** (in «Einfach» und «Fortgeschritten»): Zweck **Adressen** wählen, danach **Importieren …** im Andockfenster **Etiketten** oder unter **Extras > Etiketten > Liste importieren …**; im Dialog prüfen Sie die Spaltenüberschriften, die Spalten stehen als Platzhalter im Etikett, siehe [Etiketten](21-einfach.md#simple-labels).
 
 > **Achtung:** Drucken Sie zuerst auf gewöhnliches Papier und legen Sie es gegen das Licht auf einen Etikettenbogen. Druckt der Drucker versetzt, korrigieren Sie **Rand links** und **Rand oben** unter **Etikett anpassen …**. Für den Probedruck schalten Sie **Etikettenränder mitdrucken** ein.
 

@@ -8,6 +8,7 @@
 #include "Busy.h"
 #include "Canvas.h"
 #include "DocumentIO.h"
+#include "HelpButton.h"
 #include "Icons.h"
 #include "OptionsDialog.h"
 #include "PageFormats.h"
@@ -35,7 +36,9 @@
 #include <QFileInfo>
 #include <QInputDialog>
 #include <QLineEdit>
+#include <QScrollArea>
 #include <QSplitter>
+#include <QVBoxLayout>
 #include <QToolBar>
 #include <QTimer>
 #include <QMdiArea>
@@ -90,6 +93,27 @@ PropertyBar* MainWindow::propertyBar() const
 {
     return static_cast<PropertyBar*>(m_propertyBar);
 }
+
+namespace {
+
+// Meldet, wenn ein Andockfenster geschlossen wird (X, Menü); verbergen per hide() meldet es nicht
+class CloseWatcher : public QObject {
+public:
+    CloseWatcher(QObject* parent, std::function<void()> closed) : QObject(parent), m_closed(std::move(closed)) {}
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override
+    {
+        if (event->type() == QEvent::Close && m_closed)
+            m_closed();
+        return QObject::eventFilter(watched, event);
+    }
+
+private:
+    std::function<void()> m_closed;
+};
+
+} // namespace
 
 void MainWindow::setupSimpleBars()
 {
@@ -146,14 +170,59 @@ void MainWindow::setupSimpleBars()
     m_labelSheets->setMinimumWidth(m_labelSheets->minimumSizeHint().width());
     m_labelDock = new QDockWidget(tr("Etiketten"), this);
     m_labelDock->setObjectName(QStringLiteral("simpleLabelDock"));
-    m_labelDock->setFeatures(QDockWidget::NoDockWidgetFeatures);
-    m_labelDock->setAllowedAreas(Qt::RightDockWidgetArea);
-    m_labelDock->setTitleBarWidget(new QWidget(m_labelDock));
-    m_labelDock->setWidget(labelSplit);
+    m_labelSplit = labelSplit;
+    // Kopf mit dem Ablauf 1–4 über Liste und Bögen: nur in «Fortgeschritten» (in «Einfach» ist es die obere Leiste); das Ganze rollt,
+    // damit das Andockfenster die Mindesthöhe des Fensters nicht hochtreibt
+    m_labelHeader = new SimpleLabelDockHeader;
+    m_labelHeader->hide();
+    auto* labelHost = new QWidget;
+    labelHost->setObjectName(QStringLiteral("simpleLabelHost"));
+    auto* hostLayout = new QVBoxLayout(labelHost);
+    hostLayout->setContentsMargins(0, 0, 0, 0);
+    hostLayout->setSpacing(0);
+    // Platz für die Etikettenleiste (◀ Etikett n von m ▶, + Neues Etikett, Alle | Nur dieses): kommt in einem Folgeauftrag, bleibt bis dahin leer
+    auto* barSlot = new QWidget;
+    barSlot->setObjectName(QStringLiteral("simpleLabelBarSlot"));
+    auto* barLayout = new QVBoxLayout(barSlot);
+    barLayout->setContentsMargins(0, 0, 0, 0);
+    barSlot->hide();
+    hostLayout->addWidget(barSlot);
+    hostLayout->addWidget(m_labelHeader);
+    hostLayout->addWidget(labelSplit, 1);
+    auto* labelScroll = new QScrollArea;
+    labelScroll->setObjectName(QStringLiteral("simpleLabelScroll"));
+    labelScroll->setFrameShape(QFrame::NoFrame);
+    labelScroll->setWidgetResizable(true);
+    labelScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    labelScroll->setWidget(labelHost);
+    m_labelDock->setWidget(labelScroll);
+    m_helpButtons->addTo(m_labelDock);
+    applyLabelDockMode(true);
     addDockWidget(Qt::RightDockWidgetArea, m_labelDock);
     m_labelDock->hide();
     // Nicht bei den Perspektiven angemeldet: zeigen und verbergen regelt updateLabelMode (Perspektive, Dokument, Startseite)
-    m_labelDock->toggleViewAction()->setVisible(false);
+    // Schliesst der Benutzer das Andockfenster (X, Menü Fenster), bleibt es für dieses Dokument zu
+    m_labelDock->installEventFilter(new CloseWatcher(m_labelDock, [this] {
+        if (m_labelDockMode == 1 && !m_documentless && !m_startOverlay && Options::instance().integer(QStringLiteral("doc/label/labels")) == 1)
+            m_labelDockClosed.insert(&m_editor.document());
+        if (m_labelDockAction)
+            m_labelDockAction->setChecked(false);
+    }));
+    connect(m_labelDock, &QDockWidget::visibilityChanged, this, [this](bool visible) {
+        if (m_labelDockAction)
+            m_labelDockAction->setChecked(visible);
+    });
+    connect(m_labelDock->toggleViewAction(), &QAction::toggled, this, [this](bool on) {
+        if (on && m_labelDockMode == 1)
+            m_labelDockClosed.remove(&m_editor.document()); // über Fenster › Andockfenster wieder geöffnet
+    });
+    // Kopf: dieselben Befehle wie die obere Leiste in «Einfach»
+    connect(m_labelHeader, &SimpleLabelDockHeader::sheetRequested, this, &MainWindow::editLabelSheet);
+    connect(m_labelHeader, &SimpleLabelDockHeader::importRequested, this, &MainWindow::importLabelFile);
+    connect(m_labelHeader, &SimpleLabelDockHeader::viewChanged, this, &MainWindow::setLabelDataView);
+    connect(m_labelHeader, &SimpleLabelDockHeader::fieldRequested, this, &MainWindow::insertLabelField);
+    connect(m_labelHeader, &SimpleLabelDockHeader::proofRequested, this, [this] { printLabelSheets(true); });
+    connect(m_labelHeader, &SimpleLabelDockHeader::printRequested, this, [this] { printLabelSheets(false); });
     // Hinweisband über dem Etikett
     m_labelBandBar = new QToolBar(tr("Hinweis zu den Etiketten"), this);
     m_labelBandBar->setObjectName(QStringLiteral("simpleLabelBandBar"));

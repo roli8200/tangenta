@@ -1094,6 +1094,7 @@ void MainWindow::createMenusAndToolbars()
     // Kennungen der Befehle in den Menüs von «Einfach» (perspective::simpleMenus)
     newDoc->setObjectName(QStringLiteral("fileNew"));
     newTemplate->setObjectName(QStringLiteral("fileNewFromTemplate"));
+    createLabelActions(); // Datei › Neue Etiketten …, Extras › Etiketten (MainWindowLabels.cpp)
     openDoc->setObjectName(QStringLiteral("fileOpen"));
     openUrl->setObjectName(QStringLiteral("fileOpenAddress"));
     saveDoc->setObjectName(QStringLiteral("fileSave"));
@@ -1145,7 +1146,7 @@ void MainWindow::createMenusAndToolbars()
     // --- Menüs ---
     QMenu* file = menuBar()->addMenu(tr("&Datei"));
     file->setObjectName(QStringLiteral("menu-file"));
-    file->addActions({newDoc, newTemplate, openDoc});
+    file->addActions({newDoc, newTemplate, m_labelNewAction, openDoc});
     // Zuletzt geöffnete Zeichnungen (neueste zuerst); beim Aufklappen frisch, fehlende Dateien grau
     QMenu* recent = file->addMenu(icon(QStringLiteral("doc-open")), tr("&Zuletzt geöffnete"));
     recent->setObjectName(QStringLiteral("menu-recent"));
@@ -2141,6 +2142,8 @@ void MainWindow::createMenusAndToolbars()
         fonts->setStatusTip(tr("Mitgelieferte Schriften auswählen, installieren oder wieder entfernen"));
         fonts->setProperty("withoutDocument", true);
     }
+    // Etiketten: neue anlegen, Liste holen, Bogen wechseln, Andockfenster, Probedruck (ROKA 21.12.2026)
+    extras->addMenu(m_labelMenu);
     // Skripte (JavaScript) statt VBA
     QMenu* scriptMenu = extras->addMenu(tr("&Skripte"));
     connect(scriptMenu, &QMenu::aboutToShow, this, [this, scriptMenu] {
@@ -2752,6 +2755,7 @@ void MainWindow::updateActions()
     m_redo->setText(doc.canRedo() ? tr("Wieder&herstellen: %1").arg(doc.redoText()) : tr("Wieder&herstellen"));
     m_paste->setEnabled(Editor::canPaste());
     m_pasteSpecial->setEnabled(Editor::canPaste());
+    updateLabelActions();
     const bool hasSelection = !m_editor.selection().isEmpty();
     for (QAction* a : std::as_const(m_selectionActions))
         a->setEnabled(hasSelection);
@@ -3758,6 +3762,7 @@ void MainWindow::setDocumentless(bool on)
         m_lockedActions.clear();
         m_lockedWidgets.clear();
         updateActions();
+        updateLabelMode(); // das gemerkte Andockfenster passt zum jetzigen Dokument, nicht zum früheren
         if (m_canvas)
             m_canvas->setFocus();
     }
@@ -6468,6 +6473,7 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         // Etiketten in «Einfach»
         {QStringLiteral("vek::SimpleLabelDialog"), QStringLiteral("simple-labels")},
         {QStringLiteral("vek::LabelMyAddressDialog"), QStringLiteral("simple-labels-address")},
+        {QStringLiteral("vek::LabelImportDialog"), QStringLiteral("simple-labels-import")},
         {QStringLiteral("vek::LabelStockDialog"), QStringLiteral("dlg-label-stock")},
         {QStringLiteral("labelNumbersDialog"), QStringLiteral("simple-labels-numbers")},
         {QStringLiteral("vek::SimpleColumnsDialog"), QStringLiteral("simple-columns")},

@@ -249,7 +249,7 @@ const QList<SimpleMenu>& simpleMenus()
     // Vorschlag ROKA 14.12.2026; Etappen B1–B3 ergänzen hier ihre Befehle
     static const QList<SimpleMenu> menus{
         {QStringLiteral("menu-file"),
-         {QStringLiteral("fileNew"), QStringLiteral("fileNewFromTemplate"), QStringLiteral("fileOpen"), QStringLiteral("menu-recent"),
+         {QStringLiteral("fileNew"), QStringLiteral("fileNewFromTemplate"), QStringLiteral("fileNewLabels"), QStringLiteral("fileOpen"), QStringLiteral("menu-recent"),
           QStringLiteral("-"), QStringLiteral("fileSave"), QStringLiteral("fileSaveAs"), QStringLiteral("fileSaveAsTemplate"),
           QStringLiteral("-"), QStringLiteral("fileResizeDocument"), QStringLiteral("-"), QStringLiteral("fileDownload"),
           QStringLiteral("filePrintCheck"), QStringLiteral("fileSharePdf"), QStringLiteral("fileExport"), QStringLiteral("filePrint"), QStringLiteral("-"),

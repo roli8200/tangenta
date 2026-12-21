@@ -150,6 +150,7 @@
 #include "CornersDocker.h"
 #include "OptionsDialog.h"
 #include "LabelWidgets.h"
+#include "LabelImportDialog.h"
 #include "SimpleLabels.h"
 #include "LabelFill.h"
 #include "LabelPurposes.h"
@@ -4145,6 +4146,341 @@ private slots:
     }
 
     // Jeder Zweck: gestaltetes Etikett mit den Spalten seiner Liste
+    // --- Etiketten aus den Menüs, Import mit Prüfung der Spalten, Andockfenster in «Fortgeschritten» (ROKA 21.12.2026)
+
+    // Einträge im Menü der Menüleiste suchen (nach objectName der Aktion)
+    static bool menuBarHasAction(MainWindow& window, const QString& menuName, const QAction* wanted)
+    {
+        for (QAction* top : window.menuBar()->actions())
+            if (QMenu* menu = top->menu(); menu && menu->objectName() == menuName)
+                return menu->actions().contains(const_cast<QAction*>(wanted));
+        return false;
+    }
+
+    static sheet::Data csvData(const QByteArray& text)
+    {
+        return sheet::readCsv(text);
+    }
+
+    void labelMenuEntriesInBothPerspectives()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        clearLabelGlobals();
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QAction* neu = window.labelNewAction();
+        QVERIFY(neu && neu->objectName() == QLatin1String("fileNewLabels"));
+        QVERIFY(neu->property("withoutDocument").toBool());
+        QVERIFY(neu->property("commandKeywords").toString().contains(QStringLiteral("Aufkleber")));
+        for (Perspective p : {Perspective::Advanced, Perspective::Simple}) {
+            window.perspectives()->setCurrent(p);
+            QTest::qWait(50);
+            // Datei › Neue Etiketten … direkt unter «Neu aus Vorlage …»
+            QMenu* file = nullptr;
+            for (QAction* top : window.menuBar()->actions())
+                if (top->menu() && top->menu()->actions().contains(neu))
+                    file = top->menu();
+            QVERIFY2(file, p == Perspective::Simple ? "Einfach" : "Fortgeschritten");
+            const QList<QAction*> entries = file->actions();
+            const int at = int(entries.indexOf(neu));
+            QVERIFY(at > 0 && entries[at - 1]->objectName() == QLatin1String("fileNewFromTemplate"));
+            // ohne Dokument bleibt der Eintrag frei
+            window.setDocumentless(true);
+            QVERIFY(neu->isEnabled());
+            window.setDocumentless(false);
+            // und startet den Assistenten
+            QTimer* drive = driveLabelDialogs(LabelPurpose::Sender);
+            clearLabelGlobals();
+            saveLabelMyAddress(QStringLiteral("Muster AG"), QStringLiteral("Bahnhofstrasse 1"), QStringLiteral("8000"), QStringLiteral("Zürich"));
+            neu->trigger();
+            drive->deleteLater();
+            QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/labels")), 1);
+            // ein gewöhnliches Dokument dazu: die Etikettenbefehle sind gesperrt, mit Grund
+            window.createDocument(QSizeF(210, 297), 1);
+            QMenu* labels = window.findChild<QMenu*>(QStringLiteral("menu-labels"));
+            QVERIFY(labels);
+            QCOMPARE(Options::instance().integer(QStringLiteral("doc/label/labels")), 0);
+            for (const char* name : {"labelsImport", "labelsSheet", "labelsDock", "labelsProof", "labelsPrint"}) {
+                QAction* a = window.findChild<QAction*>(QLatin1String(name));
+                QVERIFY2(a, name);
+                QVERIFY2(!a->isEnabled(), name);
+                QVERIFY2(a->statusTip().contains(QStringLiteral("Etikettendokument")), name);
+            }
+            QVERIFY(labels->actions().contains(neu) && neu->isEnabled());
+        }
+        // Extras › Etiketten steht in «Fortgeschritten» im Menü Extras
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QMenu* extras = nullptr;
+        for (QAction* top : window.menuBar()->actions())
+            if (top->menu() && top->menu()->objectName() == QLatin1String("menu-tools"))
+                extras = top->menu();
+        QVERIFY(extras);
+        QVERIFY(extras->actions().contains(window.findChild<QMenu*>(QStringLiteral("menu-labels"))->menuAction()));
+    }
+
+    // «Später»: die Liste lässt sich danach über Extras › Etiketten und das Andockfenster holen
+    void labelLaterThenImportFromMenuAndDock()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        // Später: der Hinweis nennt, wo es weitergeht
+        QString info;
+        auto* drive = new QTimer(qApp);
+        drive->setInterval(40);
+        QObject::connect(drive, &QTimer::timeout, qApp, [&] {
+            QWidget* w = QApplication::activeModalWidget();
+            if (auto* d = qobject_cast<SimpleLabelDialog*>(w)) {
+                if (d->step() == 0)
+                    d->setPurpose(LabelPurpose::Addresses);
+                if (!d->hasStock() && !d->stockTiles().isEmpty())
+                    d->stockTiles()[0]->click();
+                d->acceptButton()->click();
+            } else if (auto* box = qobject_cast<QMessageBox*>(w)) {
+                info = box->informativeText();
+                for (QAbstractButton* b : box->buttons())
+                    if (b->text() == QStringLiteral("Später"))
+                        b->click();
+            }
+        });
+        drive->start();
+        window.labelNewAction()->trigger();
+        drive->deleteLater();
+        QVERIFY2(info.contains(QStringLiteral("Extras")) && info.contains(QStringLiteral("Andockfenster Etiketten")), qPrintable(info));
+        QVERIFY(window.labelImportAction()->isEnabled());
+        // Extras › Etiketten › Liste importieren … öffnet die Dateiwahl
+        bool fileDialog = false;
+        auto* closer = new QTimer(qApp);
+        closer->setInterval(40);
+        QObject::connect(closer, &QTimer::timeout, qApp, [&] {
+            if (auto* f = qobject_cast<QFileDialog*>(QApplication::activeModalWidget())) {
+                fileDialog = true;
+                f->reject();
+            }
+        });
+        closer->start();
+        window.labelImportAction()->trigger();
+        closer->deleteLater();
+        QVERIFY(fileDialog);
+        // dasselbe über den Kopf des Andockfensters
+        QTRY_VERIFY(window.labelDock()->isVisible());
+        fileDialog = false;
+        closer = new QTimer(qApp);
+        closer->setInterval(40);
+        QObject::connect(closer, &QTimer::timeout, qApp, [&] {
+            if (auto* f = qobject_cast<QFileDialog*>(QApplication::activeModalWidget())) {
+                fileDialog = true;
+                f->reject();
+            }
+        });
+        closer->start();
+        window.labelHeader()->importButton()->click();
+        closer->deleteLater();
+        QVERIFY(fileDialog);
+        // eine Datei lesen: der Dialog «Liste importieren» prüft vor der Übernahme
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString path = dir.filePath(QStringLiteral("adressen.csv"));
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("Vorname;Nachname;Strasse;PLZ;Ort\nAnna;Muster;Hauptstrasse 1;8000;Z\xc3\xbcrich\nBeat;Beispiel;Dorfweg 5;3000;Bern\n");
+        f.close();
+        bool seen = false;
+        int addresses = 0;
+        auto* importDriver = new QTimer(qApp);
+        importDriver->setInterval(40);
+        QObject::connect(importDriver, &QTimer::timeout, qApp, [&] {
+            if (auto* d = qobject_cast<LabelImportDialog*>(QApplication::activeModalWidget())) {
+                seen = true;
+                addresses = d->addressCount();
+                d->accept();
+            }
+        });
+        importDriver->start();
+        QVERIFY(window.loadLabelTable(path));
+        importDriver->deleteLater();
+        QVERIFY(seen);
+        QCOMPARE(addresses, 2);
+        QCOMPARE(labelfill::tableFromOptions().columns(), QStringList({"Vorname", "Nachname", "Strasse", "PLZ", "Ort"}));
+        QVERIFY(labelfill::tableFromOptions().rowCount() >= 2); // plus leere Zeile zum Weitertippen
+        QCOMPARE(labelfill::tableFromOptions().cell(1, 0), QStringLiteral("Beat"));
+    }
+
+    void labelImportDialogChecksHeaders()
+    {
+        // Semikolon, mit Überschriften
+        {
+            LabelImportDialog d(csvData("Vorname;Nachname;Strasse;PLZ;Ort\nAnna;Muster;Hauptstrasse 1;8000;Z\xc3\xbcrich\nBeat;Beispiel;Dorfweg 5;3000;Bern\n"),
+                                QStringLiteral("a.csv"), QString());
+            d.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&d));
+            QVERIFY(d.hasHeader());
+            QCOMPARE(d.columnCount(), 5);
+            QCOMPARE(d.fieldNames(), QStringList({"Vorname", "Nachname", "Strasse", "PLZ", "Ort"}));
+            QCOMPARE(d.addressCount(), 2);
+            QVERIFY(d.infoLabel()->text().contains(QStringLiteral("Semikolon")) && d.infoLabel()->text().contains(QStringLiteral("UTF-8")));
+            // Vorschau: Feldzeile, Überschrift, zwei Adressen
+            QCOMPARE(d.preview()->rowCount(), 4);
+            QCOMPARE(d.preview()->columnCount(), 5);
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+                d.grab().save(dir + QStringLiteral("/etiketten-import-dialog.png"));
+                theme::apply(theme::Scheme::Dark);
+                QTest::qWait(100);
+                d.grab().save(dir + QStringLiteral("/etiketten-import-dialog-dunkel.png"));
+                theme::apply(theme::Scheme::Light);
+            }
+            // Häkchen weg: die Überschrift wird zur Adresse, die Namen werden aus dem Inhalt geraten
+            d.headerCheck()->setChecked(false);
+            QVERIFY(!d.hasHeader());
+            QCOMPARE(d.addressCount(), 3);
+            QCOMPARE(d.preview()->rowCount(), 4);
+            QCOMPARE(d.fieldNames().value(3), QStringLiteral("PLZ"));
+            QCOMPARE(d.fieldNames().value(4), QStringLiteral("Ort"));
+            QCOMPARE(d.fieldNames().value(2), QStringLiteral("Strasse"));
+            QCOMPARE(d.fieldNames().value(0), QStringLiteral("Spalte A"));
+            QCOMPARE(d.table().rowCount(), 3);
+            d.setHasHeader(true);
+            QCOMPARE(d.table().rowCount(), 2);
+            QCOMPARE(d.table().columns().value(1), QStringLiteral("Nachname"));
+        }
+        // Komma, ohne Überschriften, Windows-1252
+        {
+            LabelImportDialog d(csvData("Anna,Muster,Hauptstrasse 1,8000,Z\xfcrich\nBeat,Beispiel,Dorfweg 5,3000,Bern\nCarla,Probe,Seeweg 12a,9000,St. Gallen\n"),
+                                QStringLiteral("b.csv"), QString());
+            QVERIFY(!d.hasHeader());
+            QCOMPARE(d.addressCount(), 3);
+            QCOMPARE(d.fieldNames(), QStringList({"Spalte A", "Spalte B", "Strasse", "PLZ", "Ort"}));
+            QVERIFY(d.infoLabel()->text().contains(QStringLiteral("Komma")) && d.infoLabel()->text().contains(QStringLiteral("Windows-1252")));
+            QCOMPARE(d.preview()->rowCount(), 4);
+            // umbenennen und eine Spalte weglassen
+            d.setFieldName(0, QStringLiteral("Vorname"));
+            d.setFieldName(1, QStringLiteral("Nachname"));
+            d.skipColumn(4);
+            QVERIFY(d.isSkipped(4));
+            labelfill::Table t = d.table();
+            QCOMPARE(t.columns(), QStringList({"Vorname", "Nachname", "Strasse", "PLZ"}));
+            QCOMPARE(t.rowCount(), 3);
+            QCOMPARE(t.cell(0, 3), QStringLiteral("8000"));
+            QCOMPARE(t.cell(2, 0), QStringLiteral("Carla"));
+            // alles weglassen: nichts zu importieren
+            for (int c = 0; c < d.columnCount(); ++c)
+                d.skipColumn(c);
+            QVERIFY(!d.importButton()->isEnabled());
+        }
+        // Raten ohne Überschrift: E-Mail, Telefon, PLZ Ort
+        {
+            const QStringList g = LabelImportDialog::guessFieldNames(
+                {{"a@b.ch", "044 123 45 67", "8000 Zürich", "x"}, {"c@d.ch", "+41 79 123 45 67", "3000 Bern", "y"}}, 4);
+            QCOMPARE(g, QStringList({"E-Mail", "Telefon", "PLZ Ort", ""}));
+        }
+        // Tabulator
+        {
+            LabelImportDialog d(csvData("Firma\tPLZ\nAcme AG\t8000\n"), QStringLiteral("c.txt"), QString());
+            QVERIFY(d.infoLabel()->text().contains(QStringLiteral("Tabulator")));
+            QVERIFY(d.hasHeader());
+        }
+    }
+
+    void labelDockInAdvancedFollowsTheDocument()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        clearLabelGlobals();
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QTest::qWait(100);
+        QVERIFY(!window.labelDock()->isVisible());
+        window.resize(1366, 768);
+        QTest::qWait(150);
+        const QSize before = window.size();
+        QCOMPARE(before, QSize(1366, 768));
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Addresses);
+        window.newLabelDocument();
+        drive->deleteLater();
+        QTRY_VERIFY(window.labelDock()->isVisible());
+        // ein normales Andockfenster: Titelleiste, schliessbar, verschiebbar; mit dem Ablauf 1–4 oben
+        QDockWidget* dock = window.labelDock();
+        QVERIFY(!dock->titleBarWidget());
+        QVERIFY(dock->features() & QDockWidget::DockWidgetClosable);
+        QVERIFY(dock->features() & QDockWidget::DockWidgetMovable);
+        QVERIFY(window.labelHeader()->isVisible());
+        QVERIFY(window.labelHeader()->sheetLabel()->text().contains(QStringLiteral("je Bogen")));
+        QVERIFY(window.labelPanel()->isVisible() && window.labelSheets()->isVisible());
+        QVERIFY(window.labelHeader()->placeholderButton()->isEnabled() && window.labelHeader()->fieldButton()->isEnabled());
+        QVERIFY(window.labelHeader()->importButton()->isVisible());
+        // die Fenstergrösse bleibt (das Andockfenster macht das Fenster nicht breiter)
+        QCOMPARE(window.size(), before);
+        // die Knöpfe sind nie abgeschnitten
+        for (QAbstractButton* b : dock->findChildren<QAbstractButton*>())
+            if (b->isVisible() && !b->text().isEmpty() && !b->inherits("QToolBarExtension"))
+                QVERIFY2(b->width() + 2 >= b->sizeHint().width(), qPrintable(b->text()));
+        QVERIFY(dock->width() <= 420);
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!shots.isEmpty()) {
+            QVERIFY(window.importLabelTable(addressTable()));
+            QTest::qWait(300);
+            window.grab().save(shots + QStringLiteral("/etiketten-fortgeschritten-andockfenster.png"));
+            dock->grab().save(shots + QStringLiteral("/etiketten-fortgeschritten-andockfenster-nah.png"));
+            theme::apply(theme::Scheme::Dark);
+            QTest::qWait(200);
+            window.grab().save(shots + QStringLiteral("/etiketten-fortgeschritten-andockfenster-dunkel.png"));
+            dock->grab().save(shots + QStringLiteral("/etiketten-fortgeschritten-andockfenster-nah-dunkel.png"));
+            theme::apply(theme::Scheme::Light);
+            QTest::qWait(100);
+        }
+        // schliessen: bleibt für dieses Dokument zu, auch wenn sich das Dokument ändert
+        dock->close();
+        QVERIFY(!dock->isVisible());
+        window.updateLabelMode();
+        window.canvas()->editor().setPageSize(window.canvas()->editor().currentPage().size(), true);
+        QTest::qWait(300);
+        QVERIFY(!dock->isVisible());
+        QVERIFY(!window.labelDockAction()->isChecked());
+        // über Extras › Etiketten › Andockfenster wieder öffnen
+        window.labelDockAction()->trigger();
+        QTRY_VERIFY(dock->isVisible());
+        QVERIFY(window.labelDockAction()->isChecked());
+        // ein gewöhnliches Dokument: verborgen
+        window.createDocument(QSizeF(210, 297), 1);
+        QTRY_VERIFY(!dock->isVisible());
+        QVERIFY(!window.labelDockAction()->isEnabled());
+        // Illustrator- und InDesign-Perspektive: dasselbe Andockfenster (alle ausser «Einfach»)
+        for (Perspective p : {Perspective::Illustrator, Perspective::InDesign}) {
+            window.perspectives()->setCurrent(p);
+            QTimer* driveP = driveLabelDialogs(LabelPurpose::Addresses);
+            window.newLabelDocument();
+            driveP->deleteLater();
+            QTRY_VERIFY(dock->isVisible());
+            QVERIFY(!dock->titleBarWidget() && window.labelHeader()->isVisible());
+            QVERIFY(window.findChild<QWidget*>(QStringLiteral("simpleLabelBarSlot")));
+            QVERIFY(window.labelDockAction()->isEnabled());
+            window.createDocument(QSizeF(210, 297), 1);
+            QTRY_VERIFY(!dock->isVisible());
+        }
+        // «Einfach»: wie bisher fest rechts, ohne Titelleiste und ohne Kopf
+        window.perspectives()->setCurrent(Perspective::Simple);
+        QTimer* drive2 = driveLabelDialogs(LabelPurpose::Addresses);
+        window.newLabelDocument();
+        drive2->deleteLater();
+        QTRY_VERIFY(dock->isVisible());
+        QVERIFY(dock->titleBarWidget());
+        QVERIFY(!window.labelHeader()->isVisible());
+        QVERIFY(!(dock->features() & QDockWidget::DockWidgetClosable));
+    }
+
     void labelPurposesBuildDesigns()
     {
         QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
