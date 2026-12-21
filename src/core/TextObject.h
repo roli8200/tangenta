@@ -251,6 +251,8 @@ public:
     static constexpr char16_t kPageNumberField = 0xE100;
     static constexpr char16_t kPageCountField = 0xE101;
     // Eigenschaft des «#» im QTextDocument beim Bearbeiten (Wert: Feldzeichen)
+    // Hintergrund eines Felds, das die Liste nicht kennt (Etiketten, nur Bildschirm): Warnfarbe
+    static QColor unknownFieldColor() { return QColor(0xf5, 0x9e, 0x0b, 110); }
     static constexpr int kFieldFormatProperty = QTextFormat::UserProperty + 5;
     // Textvariablen (ROKA 02.12.): lebender Kolumnentitel, Datum, Dateiname, später Querverweise. Im Text als
     // kVariableStart + «Art:Parameter» + kVariableEnd gespeichert, im Satz durch den Wert ersetzt, den das Dokument je

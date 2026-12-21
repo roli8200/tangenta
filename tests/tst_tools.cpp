@@ -3923,7 +3923,8 @@ private slots:
         QVERIFY(window.importLabelTable(csv));
         texts = window.labelTextObjects();
         QCOMPARE(texts.size(), 1);
-        QCOMPARE(ed.document().findAs<TextObject>(texts[0])->plainText(), QStringLiteral("{Vorname} {Name}\n{Strasse}\n{PLZ} {Ort}"));
+        // der unveränderte Adressblock wird aus den Spalten der Liste neu gebaut (eine Zeile je Spalte, in der Reihenfolge der Liste)
+        QCOMPARE(ed.document().findAs<TextObject>(texts[0])->plainText(), QStringLiteral("{Anrede}\n{Vorname} {Name}\n{Firma}\n{Strasse}\n{PLZ} {Ort}"));
         QVERIFY(window.labelBand()->isVisible());
         QVERIFY(window.labelBand()->textLabel()->text().contains(QStringLiteral("{Vorname}")));
         qInfo() << "Band" << window.labelBand()->geometry() << window.labelBand()->parentWidget()->geometry() << top->geometry() << window.size() << window.labelBand()->isVisible();
@@ -3953,10 +3954,10 @@ private slots:
         window.setLabelDataView(true);
         QVERIFY(window.labelDataView() && !TextObject::highlightFields());
         QCOMPARE(TextObject::applyMerge(ed.document().findAs<TextObject>(texts[0])->plainText(), TextObject::mergeRecord()),
-                 QStringLiteral("Max Muster\nBahnhofstrasse 1\n8000 Zürich"));
+                 QStringLiteral("Herr\nMax Muster\nMuster AG\nBahnhofstrasse 1\n8000 Zürich"));
         panel->table()->setCurrentCell(1, 0);
         QCOMPARE(TextObject::applyMerge(ed.document().findAs<TextObject>(texts[0])->plainText(), TextObject::mergeRecord()),
-                 QStringLiteral("Erika Beispiel\nHauptgasse 12a\n3011 Bern"));
+                 QStringLiteral("Frau\nErika Beispiel\n\nHauptgasse 12a\n3011 Bern")); // die leere Firma gibt eine leere Zeile, die beim Zeichnen und Drucken entfällt
         window.setLabelDataView(false); // «Felder als {Name} zeigen»
         QVERIFY(!window.labelDataView() && TextObject::highlightFields() && TextObject::mergeRecord().id == 0);
         // Bögen: 4 Adressen, Plätze 1 und 2 schon benutzt: ein Bogen mit den echten Daten
@@ -6576,6 +6577,333 @@ private slots:
                 QVERIFY2(shotOf(window) == data, qPrintable(tag + ": ▶ führt nicht zu Zeile 7 zurück"));
                 resetLabelOptions();
             }
+    }
+
+    // ROKAs Liste (erfundene Daten, aber mit seinen Eigenheiten): Semikolon, «&», «und», Umlaute, mehrere Leerzeichen hintereinander,
+    // Hausnummer mit Buchstaben, Ort aus zwei Wörtern, gleicher Ort mehrfach. Spalten Name; Strasse; PLZOrt
+    static labelfill::Table rokaCsvTable()
+    {
+        const sheet::Data d = sheet::readCsv(
+            "Name;Strasse;PLZOrt\n"
+            "Anna & Beat Müller;Mustergasse 12;8000 Zürich\n"
+            "Carla Beispiel;Testweg 3;3000 Bern\n"
+            "Dario und Elena Probst;Ahornstrasse 7;4000 Basel\n"
+            "Fritz und Gerda Häberli;Lindenweg 1;9000 St. Gallen\n"
+            "Hans & Ida Muster;Bahnhofplatz 5;8000 Zürich\n"
+            "Jonas & Käthi Vogel;Seeblick 44;6000 Luzern\n"
+            "Lea      Dürr;Bergstrasse 10 B;7000 Chur Altstadt\n");
+        return labelfill::tableFromSheet(d, QStringLiteral("Adressen.csv"));
+    }
+    // Wie ein Benutzer in der Ansicht «Daten»: den Text «needle» im Textwerkzeug Zeichen für Zeichen mit Entf löschen (oder
+    // markieren und löschen)
+    void eraseInTextTool(MainWindow& window, NodeId id, const QString& needle, int mode)
+    {
+        TextTool& tool = window.canvas()->textTool();
+        tool.beginEditing(id);
+        QTextCursor& c = tool.cursor();
+        const int at = int(c.document()->toPlainText().indexOf(needle));
+        QVERIFY2(at >= 0, qPrintable(c.document()->toPlainText()));
+        if (mode == 1) { // markiert und gelöscht
+            c.setPosition(at);
+            c.setPosition(at + int(needle.size()), QTextCursor::KeepAnchor);
+            c.removeSelectedText();
+        } else if (mode == 2) { // Rückschritt von hinten
+            c.setPosition(at + int(needle.size()));
+            for (int k = 0; k < needle.size(); ++k)
+                c.deletePreviousChar();
+        } else { // Entf von vorn
+            c.setPosition(at);
+            for (int k = 0; k < needle.size(); ++k)
+                c.deleteChar();
+        }
+        tool.finishEditing();
+    }
+
+    // ROKA 21.12.2026 (Build 767): nach dem Import stehen {Vorname} und {PLZ} auf dem Etikett; ROKA tippt sie in «Daten» weg. Die Vorlage darf dabei
+    // nie die Werte der Zeile als festen Text bekommen (sonst ändert sich beim Blättern nichts mehr)
+    void labelErasePlaceholdersInDataViewKeepsTemplate()
+    {
+        PerspectiveScope scope;
+        for (const Perspective p : {Perspective::Advanced, Perspective::Simple})
+            for (const int mode : {0, 1, 2})
+              for (const int showRow : {0, 4, 6}) {
+                QString tag = QStringLiteral("%1 %2").arg(p == Perspective::Simple ? "Einfach" : "Fortgeschritten", mode == 1 ? "markiert" : (mode == 2 ? "Rückschritt" : "Entf")).append(QStringLiteral(" Zeile %1").arg(showRow + 1));
+                std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, p);
+                MainWindow& window = *w;
+                Document& doc = window.canvas()->editor().document();
+                LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                // Stand von Build 767 nach dem Import: {Vorname} {Name} / {Strasse} / {PLZ} {PLZOrt}
+                QVERIFY(window.importLabelTable(rokaCsvTable()));
+                const NodeId id = window.labelTextObjects().first();
+                QTest::mouseClick(strip->namesButton(), Qt::LeftButton);
+                typeInto(window, id, QStringLiteral("{Vorname} {Name}\n{Strasse}\n{PLZ} {PLZOrt}"), true);
+                QTest::mouseClick(strip->dataButton(), Qt::LeftButton);
+                if (p == Perspective::Advanced)
+                    window.labelDock()->setFloating(true);
+                window.labelSheets()->refresh(true);
+                window.updateLabelTable();
+                QTest::qWait(200);
+                window.goLabel(showRow);
+                eraseInTextTool(window, id, QStringLiteral("{Vorname} "), mode);
+                eraseInTextTool(window, id, QStringLiteral("{PLZ} "), mode);
+                const QString plain = doc.findAs<TextObject>(id)->plainText();
+                QCOMPARE(plain, QStringLiteral("{Name}\n{Strasse}\n{PLZOrt}"));
+                const labelfill::Table t = labelfill::tableFromOptions();
+                for (int c = 0; c < 3; ++c)
+                    for (int r = 0; r < 7; ++r)
+                        QVERIFY2(!plain.contains(t.cell(r, c)), qPrintable(tag + ": Wert als fester Text: " + t.cell(r, c)));
+                // Alles markieren und den Block neu tippen, wenn der Text mit einem Wert beginnt: der getippte Text wandert nie in eine Zelle
+                QStringList cellsBefore;
+                for (int r = 0; r < t.rowCount(); ++r)
+                    for (int c = 0; c < t.columnCount(); ++c)
+                        cellsBefore << t.cell(r, c);
+                typeInto(window, id, QStringLiteral("{Name}\n{Strasse}\n{PLZOrt}"), true);
+                QCOMPARE(doc.findAs<TextObject>(id)->plainText(), QStringLiteral("{Name}\n{Strasse}\n{PLZOrt}"));
+                {
+                    const labelfill::Table after = labelfill::tableFromOptions();
+                    QStringList cellsAfter;
+                    for (int r = 0; r < after.rowCount(); ++r)
+                        for (int c = 0; c < after.columnCount(); ++c)
+                            cellsAfter << after.cell(r, c);
+                    QCOMPARE(cellsAfter, cellsBefore);
+                }
+                QImage prev;
+                for (int row = 0; row < 7; ++row) {
+                    clickRow(window, row);
+                    QCOMPARE(shownText(doc, id, row), QStringLiteral("%1\n%2\n%3").arg(t.cell(row, 0), t.cell(row, 1), t.cell(row, 2)));
+                    const QImage now = shotOf(window);
+                    if (row > 0)
+                        QVERIFY2(now != prev, qPrintable(tag + QStringLiteral(": Zeile %1 ändert die Zeichenfläche nicht").arg(row + 1)));
+                    prev = now;
+                }
+                QTest::mouseClick(strip->namesButton(), Qt::LeftButton);
+                const QImage names = shotOf(window);
+                QTest::mouseClick(strip->dataButton(), Qt::LeftButton);
+                QVERIFY2(shotOf(window) != names, qPrintable(tag + ": Umschalten ändert das Bild nicht"));
+                resetLabelOptions();
+            }
+    }
+
+    // Pixel in der Warnfarbe (Orange, hinterlegt) im Bild der Zeichenfläche zählen
+    static int warnPixels(const QImage& img)
+    {
+        int n = 0;
+        for (int y = 0; y < img.height(); ++y)
+            for (int x = 0; x < img.width(); ++x) {
+                const QColor c = img.pixelColor(x, y);
+                if (c.red() > 235 && c.green() > 190 && c.green() < 235 && c.blue() > 110 && c.blue() < 190)
+                    ++n;
+            }
+        return n;
+    }
+
+    // Unbekannte Platzhalter (später getippt) stehen in der Warnfarbe und drucken leer; gerendert geprüft
+    void labelUnknownPlaceholderWarnColor()
+    {
+        PerspectiveScope scope;
+        for (const Perspective p : {Perspective::Advanced, Perspective::Simple})
+            for (const bool floating : {false, true}) {
+                if (floating && p == Perspective::Simple)
+                    continue;
+                for (const bool names : {false, true}) {
+                    const QString tag = QStringLiteral("%1%2 %3").arg(p == Perspective::Simple ? "Einfach" : "Fortgeschritten", floating ? " schwebend" : "", names ? "Platzhalter" : "Daten");
+                    std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, p);
+                    MainWindow& window = *w;
+                    Document& doc = window.canvas()->editor().document();
+                    QVERIFY(window.importLabelTable(rokaCsvTable()));
+                    LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                    if (floating)
+                        window.labelDock()->setFloating(true);
+                    window.labelSheets()->refresh(true);
+                    window.updateLabelTable();
+                    QTest::qWait(200);
+                    QTest::mouseClick(names ? strip->namesButton() : strip->dataButton(), Qt::LeftButton);
+                    const NodeId id = window.labelTextObjects().first();
+                    const QImage before = shotOf(window);
+                    QCOMPARE(warnPixels(before), 0);
+                    // ein Platzhalter ohne Spalte, getippt in der Ansicht «Daten» (Werte stehen im Text)
+                    TextTool& tool = window.canvas()->textTool();
+                    tool.beginEditing(id);
+                    tool.cursor().movePosition(QTextCursor::End);
+                    tool.cursor().insertText(QStringLiteral("\n{Vorname}"));
+                    tool.finishEditing();
+                    QVERIFY2(doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("{Vorname}")), qPrintable(tag));
+                    QVERIFY2(!doc.findAs<TextObject>(id)->plainText().contains(QStringLiteral("Müller")), qPrintable(tag + ": Wert in der Vorlage"));
+                    const QImage after = shotOf(window);
+                    after.save(QStringLiteral("C:/Users/isn-roland.INTERSOFT/build/shots-imp/warn-%1.png").arg(tag.simplified().replace(QLatin1Char(' '), QLatin1Char('-'))));
+                    QVERIFY2(warnPixels(after) > 40, qPrintable(tag + QStringLiteral(": keine Warnfarbe im Bild (%1 Pixel)").arg(warnPixels(after))));
+                    // gedruckt: leer
+                    QVERIFY(TextObject::applyMerge(doc.findAs<TextObject>(id)->plainText(), labelfill::tableFromOptions().record(0)).endsWith(QStringLiteral("\n")));
+                    resetLabelOptions();
+                }
+            }
+    }
+
+    static labelfill::Table csvTable(const char* csv, const QString& name = QStringLiteral("Adressen.csv"))
+    {
+        return labelfill::tableFromSheet(sheet::readCsv(csv), name);
+    }
+    // Die Zeilen des Etiketts, so wie die Zeile row sie zeigt (ohne Platzhalter)
+    static QString lineText(Document& doc, NodeId id, int row) { return shownText(doc, id, row); }
+
+    // Teil 1 (ROKA 21.12.2026, Build 767): der Import baut den unveränderten Adressblock aus den Spalten der Liste neu
+    void labelImportRebuildsStockAddress()
+    {
+        PerspectiveScope scope;
+        struct Variant {
+            const char* csv;
+            const char* template_;     // Vorlage
+            int lines;                 // gezeigte Zeilen
+            const char* firstRow;      // Zeile 1 gezeigt
+        };
+        const Variant variants[] = {
+            {"Name;Strasse;PLZOrt\nAnna & Beat Müller;Mustergasse 12;8000 Zürich\nCarla Beispiel;Testweg 3;3000 Bern\n",
+             "{Name}\n{Strasse}\n{PLZOrt}", 3, "Anna & Beat Müller\nMustergasse 12\n8000 Zürich"},
+            {"Anrede;Vorname;Nachname;Strasse;PLZ;Ort\nHerr;Dario;Probst;Ahornstrasse 7;4000;Basel\nFrau;Lea;Dürr;Bergstrasse 10 B;7000;Chur Altstadt\n",
+             "{Anrede}\n{Vorname} {Nachname}\n{Strasse}\n{PLZ} {Ort}", 4, "Herr\nDario Probst\nAhornstrasse 7\n4000 Basel"},
+            {"Name;Strasse;PLZ Ort;Anzahl\nFritz und Gerda Häberli;Lindenweg 1;9000 St. Gallen;2\nHans & Ida Muster;Bahnhofplatz 5;8000 Zürich;1\n",
+             "{Name}\n{Strasse}\n{PLZ Ort}", 3, "Fritz und Gerda Häberli\nLindenweg 1\n9000 St. Gallen"},
+        };
+        for (const Perspective p : {Perspective::Advanced, Perspective::Simple})
+            for (const bool floating : {false, true}) {
+                if (floating && p == Perspective::Simple)
+                    continue;
+                for (const Variant& v : variants) {
+                    const QString tag = QStringLiteral("%1%2 %3").arg(p == Perspective::Simple ? "Einfach" : "Fortgeschritten", floating ? " schwebend" : "", QString::fromUtf8(v.template_).replace(QLatin1Char('\n'), QLatin1Char('|')));
+                    std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, p);
+                    MainWindow& window = *w;
+                    Document& doc = window.canvas()->editor().document();
+                    const NodeId id = window.labelTextObjects().first();
+                    const CharFormat before = doc.findAs<TextObject>(id)->paragraphs().first().runs.first().format;
+                    QVERIFY(window.importLabelTable(csvTable(v.csv)));
+                    QCOMPARE(window.labelTextObjects().size(), 1);
+                    const TextObject* text = doc.findAs<TextObject>(window.labelTextObjects().first());
+                    QVERIFY2(text->plainText() == QString::fromUtf8(v.template_), qPrintable(tag + ": Vorlage " + text->plainText()));
+                    // Schrift und Format der Vorlage bleiben
+                    for (const TextParagraph& para : text->paragraphs()) {
+                        QCOMPARE(para.runs.first().format.family, before.family);
+                        QCOMPARE(para.runs.first().format.sizePt, before.sizePt);
+                    }
+                    QVERIFY2(window.labelNote().isEmpty(), qPrintable(tag + ": Hinweis " + window.labelNote()));
+                    // der Import ist ein Undo-Schritt: zurück, dann wieder vor
+                    doc.undo();
+                    QVERIFY2(doc.findAs<TextObject>(id) && doc.findAs<TextObject>(id)->plainText() != QString::fromUtf8(v.template_), qPrintable(tag + ": Undo"));
+                    QVERIFY2(labelfill::tableFromOptions().source.isEmpty(), qPrintable(tag + ": Undo nimmt die Liste nicht zurück"));
+                    doc.redo();
+                    QCOMPARE(doc.findAs<TextObject>(id)->plainText(), QString::fromUtf8(v.template_));
+                    QVERIFY(!labelfill::tableFromOptions().source.isEmpty());
+                    if (floating)
+                        window.labelDock()->setFloating(true);
+                    window.labelSheets()->refresh(true);
+                    window.updateLabelTable();
+                    QTest::qWait(150);
+                    LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                    QTest::mouseClick(strip->dataButton(), Qt::LeftButton);
+                    const QString shown = lineText(doc, text->id(), 0);
+                    QCOMPARE(shown, QString::fromUtf8(v.firstRow));
+                    QCOMPARE(int(shown.count(QLatin1Char('\n'))) + 1, v.lines);
+                    QVERIFY2(!shown.contains(QLatin1Char('{')) && !shown.contains(QLatin1Char('}')), qPrintable(tag));
+                    const QImage first = shotOf(window);
+                    QCOMPARE(warnPixels(first), 0); // nichts Unbekanntes auf dem Etikett
+                    clickRow(window, 1);
+                    QVERIFY2(shotOf(window) != first, qPrintable(tag + ": Zeile 2 ändert die Zeichenfläche nicht"));
+                    resetLabelOptions();
+                }
+            }
+    }
+
+    // Teil 1: bearbeitete Vorlage – Platzhalter werden auf die Spalten umgestellt, fehlende entfernt, der Hinweis nennt es
+    void labelImportAdaptsEditedAddress()
+    {
+        PerspectiveScope scope;
+        struct Variant {
+            const char* csv;
+            const char* expected;
+            const char* removed;  // im Hinweis
+            const char* absent;   // im Hinweis als «auf dem Etikett fehlt»
+        };
+        const Variant variants[] = {
+            {"Name;Strasse;PLZOrt\nAnna & Beat Müller;Mustergasse 12;8000 Zürich\n", "{Name}\n{Strasse}\n{PLZOrt}\nBitte nachsenden", "{Vorname}", ""},
+            {"Name;Strasse;PLZ Ort\nAnna & Beat Müller;Mustergasse 12;8000 Zürich\n", "{Name}\n{Strasse}\n{PLZ Ort}\nBitte nachsenden", "{Vorname}", ""},
+            {"Name;Strasse;Ort\nAnna & Beat Müller;Mustergasse 12;Zürich\n", "{Name}\n{Strasse}\n{Ort}\nBitte nachsenden", "{Vorname}, {PLZ}", ""},
+            {"Name;Strasse;PLZOrt;Firma\nAnna & Beat Müller;Mustergasse 12;8000 Zürich;Müller AG\n", "{Name}\n{Strasse}\n{PLZOrt}\nBitte nachsenden", "{Vorname}", "Firma"},
+        };
+        for (const Perspective p : {Perspective::Advanced, Perspective::Simple})
+            for (const Variant& v : variants) {
+                const QString tag = QStringLiteral("%1 %2").arg(p == Perspective::Simple ? "Einfach" : "Fortgeschritten", QString::fromUtf8(v.csv).section(QLatin1Char('\n'), 0, 0));
+                std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, p);
+                MainWindow& window = *w;
+                Document& doc = window.canvas()->editor().document();
+                const NodeId id = window.labelTextObjects().first();
+                // der Benutzer hat den Text bearbeitet (fester Text dazu)
+                {
+                    // wie getippt, aber ohne die Feld-Eigenschaft des letzten Platzhalters (die das Textwerkzeug beim Tippen löscht)
+                    QList<TextParagraph> paras = doc.findAs<TextObject>(id)->paragraphs();
+                    TextParagraph extra = paras.last();
+                    extra.runs = {TextRun{QStringLiteral("Bitte nachsenden"), paras.last().runs.first().format}};
+                    paras << extra;
+                    Transaction tx(doc, QStringLiteral("Text"));
+                    tx.modify<TextObject>(id, [&](TextObject& o) { o.setParagraphs(paras); });
+                    tx.commit();
+                }
+                const QString edited = doc.findAs<TextObject>(id)->plainText();
+                QVERIFY2(edited.contains(QStringLiteral("{Vorname}")) && edited.contains(QStringLiteral("{PLZ}")), qPrintable(edited));
+                QVERIFY(window.importLabelTable(csvTable(v.csv)));
+                const QString plain = doc.findAs<TextObject>(window.labelTextObjects().first())->plainText();
+                QVERIFY2(plain == QString::fromUtf8(v.expected), qPrintable(tag + ": Vorlage «" + plain + "» vorher «" + edited + "»"));
+                QVERIFY2(!plain.contains(QStringLiteral("{PLZ} {PLZ")), qPrintable(tag));
+                const QString note = window.labelNote();
+                QVERIFY2(note.contains(QStringLiteral("Vom Etikett entfernt: %1 (nicht in der Liste).").arg(QString::fromUtf8(v.removed))), qPrintable(tag + ": Hinweis «" + note + "»"));
+                if (*v.absent)
+                    QVERIFY2(note.contains(QStringLiteral("«%1»").arg(QString::fromUtf8(v.absent))) && note.contains(QStringLiteral("Feld einfügen")), qPrintable(tag + ": Hinweis «" + note + "»"));
+                else
+                    QVERIFY2(!note.contains(QStringLiteral("Nicht auf dem Etikett")), qPrintable(tag + ": Hinweis «" + note + "»"));
+                // der Hinweis steht auch in der Etikettenleiste, und die Liste meldet keinen Platzhalter ohne Spalte
+                LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                QVERIFY2(strip->hintLabel()->text().contains(QStringLiteral("Vom Etikett entfernt")), qPrintable(tag + ": Leiste «" + strip->hintLabel()->text() + "»"));
+                QVERIFY2(window.labelPanel()->warningLabel() == nullptr || !window.labelPanel()->warningLabel()->isVisible(), qPrintable(tag));
+                // gezeigt: keine Klammern, eine Zeile weniger als vorher
+                const QString shown = shownText(doc, window.labelTextObjects().first(), 0);
+                QVERIFY2(!shown.contains(QLatin1Char('{')), qPrintable(tag + ": " + shown));
+                // ein Undo-Schritt für Import und Anpassung
+                doc.undo();
+                QCOMPARE(doc.findAs<TextObject>(id)->plainText(), edited);
+                QVERIFY(labelfill::tableFromOptions().source.isEmpty());
+                resetLabelOptions();
+            }
+    }
+
+    // Bildschirmfotos nach dem Import (VEK_SCREENSHOT_DIR): Fortgeschritten schwebend und Einfach, hell
+    void labelImportScreenshots()
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            QSKIP("VEK_SCREENSHOT_DIR nicht gesetzt");
+        PerspectiveScope scope;
+        theme::apply(theme::Scheme::Light);
+        for (const Perspective p : {Perspective::Advanced, Perspective::Simple}) {
+            std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, p);
+            MainWindow& window = *w;
+            window.resize(1366, 768);
+            QVERIFY(window.importLabelTable(rokaCsvTable()));
+            if (p == Perspective::Advanced)
+                window.labelDock()->setFloating(true);
+            window.labelSheets()->refresh(true);
+            window.updateLabelMode();
+            window.updateLabelTable();
+            QTest::qWait(500);
+            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            QTest::mouseClick(strip->dataButton(), Qt::LeftButton);
+            clickRow(window, 6); // «Lea      Dürr»: mehrere Leerzeichen
+            QTest::qWait(300);
+            const QString name = p == Perspective::Simple ? QStringLiteral("einfach") : QStringLiteral("fortgeschritten-schwebend");
+            QVERIFY(window.grab().save(QDir(dir).filePath(QStringLiteral("import-%1.png").arg(name))));
+            if (p == Perspective::Advanced) {
+                QWidget* dock = window.labelDock();
+                QVERIFY(dock->grab().save(QDir(dir).filePath(QStringLiteral("import-%1-dock.png").arg(name))));
+            }
+            resetLabelOptions();
+        }
     }
 
     void labelWalkthroughSpinesTenTitles()

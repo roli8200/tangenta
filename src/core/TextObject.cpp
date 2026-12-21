@@ -540,7 +540,7 @@ bool unknownField(const QString& name)
 }
 QTextCharFormat unknownFormat(QTextCharFormat f)
 {
-    f.setBackground(QColor(0xf5, 0x9e, 0x0b, 110)); // Warnfarbe
+    f.setBackground(TextObject::unknownFieldColor());
     return f;
 }
 const QRegularExpression& mergePattern();

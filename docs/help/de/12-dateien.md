@@ -346,7 +346,7 @@ Unter **Beim Drucken** auf der Seite **Etikett** stellen Sie ein, wie die Seiten
 
 **Datei > Drucken …** und die Druckvorschau verteilen die Seiten so auf die Bogen. Auch beim **Exportieren** als PDF (**Datei > Exportieren …**, Format PDF) gilt dies: Unter **Etiketten** wählen Sie **Etikettenbögen (zum Drucken)** (Vorgabe, eine PDF-Seite je Bogen) oder **Einzelne Etiketten** (eine PDF-Seite je Etikett).
 
-In «Einfach» geht es mit dem Abschnitt **Liste** neben dem Etikett und der Etikettenleiste über dem Etikett: **Importieren …**, die Spalten stehen als {Platzhalter} im Etikett, und jedes Etikett lässt sich einzeln ändern (siehe [Etiketten](21-einfach.md#simple-labels)); die Zuordnung ist danach ein gewöhnlicher Seriendruck mit den Spaltennamen als {Platzhalter}.
+In «Einfach» geht es mit dem Abschnitt **Liste** neben dem Etikett und der Etikettenleiste über dem Etikett: **Importieren …** (der Import passt das Etikett an die Spalten der Liste an), die Spalten stehen als {Platzhalter} im Etikett, und jedes Etikett lässt sich einzeln ändern (siehe [Etiketten](21-einfach.md#simple-labels)); die Zuordnung ist danach ein gewöhnlicher Seriendruck mit den Spaltennamen als {Platzhalter}.
 
 ### Etiketten aus den Menüs und das Andockfenster {#labels-dock}
 

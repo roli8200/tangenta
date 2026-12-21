@@ -438,6 +438,7 @@ QList<TextPiece> TextFlow::pieces(int frame) const
                 color = Color::fromQColor(cf.foreground().color());
             TextPiece& target = pieceFor(color);
             const bool marked = cf.background().style() != Qt::NoBrush;
+            const bool warned = marked && cf.background().color() == TextObject::unknownFieldColor();
             // Hochgestellt (Fussnotennummer): Qt verkleinert nur; um ein Drittel der Schriftgrösse anheben
             const double raise = cf.verticalAlignment() == QTextCharFormat::AlignSuperScript
                                      ? -std::max(1, cf.font().pixelSize()) * 0.35
@@ -456,7 +457,7 @@ QList<TextPiece> TextFlow::pieces(int frame) const
                     target.path.addPath(font.pathForGlyph(glyphs[i]).translated(positions[i]));
                 target.runs << run;
                 if (marked && !positions.isEmpty())
-                    target.marks.addRoundedRect(run.boundingRect().adjusted(-0.15 * TextObject::kUnitsPerMm, 0.1 * TextObject::kUnitsPerMm,
+                    (warned ? target.warnMarks : target.marks).addRoundedRect(run.boundingRect().adjusted(-0.15 * TextObject::kUnitsPerMm, 0.1 * TextObject::kUnitsPerMm,
                                                                            0.15 * TextObject::kUnitsPerMm, -0.1 * TextObject::kUnitsPerMm),
                                                 0.4 * TextObject::kUnitsPerMm, 0.4 * TextObject::kUnitsPerMm);
                 if (cf.fontUnderline() && !positions.isEmpty()) {
@@ -521,6 +522,7 @@ QList<TextPiece> TextFlow::pieces(int frame) const
         p.path = toMm.map(p.path);
         p.extras = toMm.map(p.extras);
         p.marks = toMm.map(p.marks);
+        p.warnMarks = toMm.map(p.warnMarks);
     }
     return pieces;
 }

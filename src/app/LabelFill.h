@@ -95,7 +95,14 @@ Mapping matchByShape(const QString& plain, const Table& table);
 Mapping detect(const QString& plain, const Table& table);
 // Rolle einer Spalte nach der Überschrift: salutation, first, last, company, street, zip, city, country, name; leer = unbekannt
 QString columnRole(const QString& heading);
+// Spalte mit der Anzahl der Etiketten je Zeile («Anzahl», «Menge», «Kopien»): kommt nicht aufs Etikett
+bool isCountColumn(const QString& heading);
+// Alle Rollen, die eine Spalte abdeckt: «PLZ Ort» zip und city, ein voller «Name» auch first und last, sonst nur ihre eigene
+QStringList columnRoleSet(const QString& heading);
 QStringList columnRoles(const Table& table);
+// Adressblock aus den Spalten der Liste (Import): eine Zeile je Spalte in der Reihenfolge der Liste; Vorname und Nachname bzw. Name
+// stehen in einer Zeile, PLZ und Ort ebenso. Die Absatzform und die Schrift nimmt es von base.
+QList<TextParagraph> listLayout(const Table& table, const TextParagraph& base);
 
 // Der Beispieltext mit {Spalte} statt der erkannten Stücke
 QString withPlaceholders(const QString& plain, const Mapping& mapping, const Table& table);

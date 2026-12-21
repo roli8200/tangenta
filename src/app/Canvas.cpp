@@ -3230,6 +3230,8 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
             // Etiketten: die {Felder} dezent hinterlegt, nur am Bildschirm
             if (!m_output && !piece.marks.isEmpty())
                 p.fillPath(toScreen.map(piece.marks), theme::pick(QColor(0x2f, 0x80, 0xed, 52), QColor(0x6a, 0xa8, 0xff, 80)));
+            if (!m_output && !piece.warnMarks.isEmpty())
+                p.fillPath(toScreen.map(piece.warnMarks), theme::pick(QColor(0xf5, 0x9e, 0x0b, 120), QColor(0xf5, 0xa6, 0x23, 130)));
             // Echte Schrift: einfarbige Bereiche als Glyphenläufe (die PDF-Ausgabe bettet die Schrift ein)
             const std::optional<QColor> solid = piece.color ? std::optional<QColor>(piece.color->toQColor())
                                                 : s.fill.type == Fill::Type::Solid ? std::optional<QColor>(s.fill.color.toQColor())
