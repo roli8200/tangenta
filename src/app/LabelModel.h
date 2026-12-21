@@ -23,6 +23,8 @@ class Transaction;
 // legt eine Abweichung der Zeile an. Alles steht in den Optionen der Masterseite (alte Builds ignorieren es):
 //   doc/label/table   Liste mit dev / dsg / bind (LabelFill.h)
 //   doc/label/design  G als Seitenbaum (JSON-Text); fehlt = G ist die Seite selbst
+//   doc/label/designs Mehrere Gestaltungen (Etappe 3): JSON-Liste {name, tree}; die Zeile wählt mit dsg (Tabelle) eine davon.
+//                     Steht die Liste, gilt sie statt doc/label/design und jede Gestaltung steht ausdrücklich darin.
 //   doc/label/cur     Zeile des Etiketts im Editor (0-basiert)
 //   doc/label/scope   0 Alle, 1 Nur dieses (Ansichtszustand)
 //   doc/label/v       2 = das Dokument hat eigene Werte (erst beim ersten eigenen Wert geschrieben)
@@ -49,17 +51,42 @@ QJsonObject findNode(const QJsonObject& tree, const QString& id);
 
 // --- Zustand im Dokument ----------------------------------------------------------------------------------------------
 
+// Eine benannte Gestaltung (gemischter Bogen)
+struct Design {
+    QString name;
+    QJsonObject tree;
+};
+
 struct State {
     labelfill::Table table;
     labelfill::Settings settings;
-    QJsonObject design; // G; leer = die Seite selbst
+    QJsonObject design; // G der Gestaltung des jetzigen Etiketts; leer = die Seite selbst
+    QList<Design> designs; // leer = eine einzige Gestaltung ohne Namen (design)
     int cur = 0;
     int scope = 0;      // 0 Alle, 1 Nur dieses
     bool valid = false; // Etikettenmodus, eine Seite, Liste mit Zeilen
 };
 State read(const Document& doc);
+// Gestaltung der Zeile (0 ohne Liste der Gestaltungen), ihr Baum und ihr Name (leer benannt: «Gestaltung n»)
+int designIndex(const State& st, int row);
+QJsonObject designOf(const State& st, int row);
+QString designName(const State& st, int index);
+int designCount(const State& st);
+// Zahl der Etiketten (Zeilen ohne die leere Schlusszeile) einer Gestaltung
+int designLabels(const State& st, int index);
+// Neue Gestaltung (Kopie der jetzigen oder leer) mit einem ersten Etikett hinter dem jetzigen; wechselt dorthin; ein Undo-Schritt.
+// Liefert die Zeile (-1: kein Etikettendokument)
+int newDesign(Document& doc, bool copy, const QString& name = QString());
+bool renameDesign(Document& doc, int index, const QString& name);
+// Nur ohne Etiketten; false sonst
+bool deleteDesign(Document& doc, int index);
+
 // Hat dieses Dokument eine Etikettenleiste: Etikettenmodus, genau eine Seite und eine Liste mit Zeilen
 bool available(const Document& doc);
+
+// Seitengrösse ändern: alle Gestaltungen (und eigene Gestaltungen einzelner Etiketten) im selben Schritt auf die Grösse bringen,
+// der Inhalt bleibt in der Mitte. Ruft Editor::setPageSize in dessen Transaktion (der Haken ist dabei aus, siehe Suppress).
+void resizeDesigns(Transaction& tx, Document& doc, const QSizeF& size);
 
 // Haken ins Dokument legen (Editor::install ruft es für jedes Dokument)
 void install(Document& doc);

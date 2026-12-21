@@ -4571,6 +4571,8 @@ void Editor::setPageSize(const QSizeF& size, bool allPages)
 {
     if (refuseCiPage())
         return;
+    // Etikettendokument: alle Gestaltungen liegen auf demselben Bogen und folgen der Grösse; der Haken rechnet hier nichts zurück
+    const labelmodel::Suppress quiet;
     Transaction tx(*m_doc, tr("Seitengrösse"));
     // Wie im klassischen Vorbild wächst bzw. schrumpft die Seite nach allen Seiten gleich: der Inhalt bleibt in der Mitte
     // (ROKA 14.12.2026, Kalender: vorher blieb er oben links)
@@ -4592,6 +4594,7 @@ void Editor::setPageSize(const QSizeF& size, bool allPages)
     } else {
         resizeEverywhere(currentPage());
     }
+    labelmodel::resizeDesigns(tx, *m_doc, size);
     tx.commit();
 }
 

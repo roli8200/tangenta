@@ -48,7 +48,8 @@ public:
         QString summary;
         int currentRow = -1;
         // Spalten mit festem Text auf dem Etikett (Textspalten): Text der Gestaltung. Eine leere Zelle gilt als «wie alle» und zeigt ihn grau.
-        QHash<int, QString> inherited;
+        // Zeile -> (Spalte -> Text): jede Zeile erbt aus der Gestaltung, zu der sie gehört
+        QHash<int, QHash<int, QString>> inherited;
     };
     void setState(const State& state);
 

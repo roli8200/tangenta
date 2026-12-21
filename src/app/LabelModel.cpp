@@ -1,6 +1,7 @@
 #include "LabelModel.h"
 
 #include "Document.h"
+#include "DrawObject.h"
 #include "Page.h"
 #include "Serialization.h"
 #include "Transaction.h"
@@ -179,13 +180,27 @@ State readOptions(const J& opts)
     const QString design = opts.value(QStringLiteral("doc/label/design")).toString();
     if (!design.isEmpty())
         st.design = QJsonDocument::fromJson(design.toUtf8()).object();
+    const QString designList = opts.value(QStringLiteral("doc/label/designs")).toString();
+    if (!designList.isEmpty())
+        for (const QJsonValue& v : QJsonDocument::fromJson(designList.toUtf8()).array())
+            st.designs.append({v.toObject().value(QStringLiteral("name")).toString(), v.toObject().value(QStringLiteral("tree")).toObject()});
     st.cur = opts.value(QStringLiteral("doc/label/cur")).toInt(0);
     st.scope = opts.contains(QStringLiteral("doc/label/scope")) ? opts.value(QStringLiteral("doc/label/scope")).toInt(0)
                                                                 : defaultScope(opts.value(QStringLiteral("doc/label/purpose")).toString());
     st.valid = opts.value(QStringLiteral("doc/label/labels")).toInt() == 1 && st.table.rowCount() > 0;
     if (st.cur < 0 || st.cur >= st.table.rowCount())
         st.cur = 0;
+    if (!st.designs.isEmpty())
+        st.design = st.designs[designIndex(st, st.cur)].tree;
     return st;
+}
+
+QString designsJson(const QList<Design>& designs)
+{
+    QJsonArray a;
+    for (const Design& d : designs)
+        a.append(J{{QStringLiteral("name"), d.name}, {QStringLiteral("tree"), d.tree}});
+    return QString::fromUtf8(QJsonDocument(a).toJson(QJsonDocument::Compact));
 }
 
 QString compact(const J& o)
@@ -344,7 +359,7 @@ public:
             if (m_rm[i].toString() == id)
                 m_rm.removeAt(i);
         for (int r = 0; r < m_st.table.rowCount(); ++r) {
-            if (r == m_st.cur)
+            if (r == m_st.cur || designIndex(m_st, r) != designIndex(m_st, m_st.cur))
                 continue;
             J dv = m_st.table.deviation(r);
             if (dv.isEmpty())
@@ -426,7 +441,7 @@ private:
             m_p[id] = pe;
         // Andere Etiketten mit eigenem Wert behalten ihn
         for (int r = 0; r < m_st.table.rowCount(); ++r) {
-            if (r == m_st.cur)
+            if (r == m_st.cur || designIndex(m_st, r) != designIndex(m_st, m_st.cur))
                 continue;
             const J pr = m_st.table.deviation(r).value(QStringLiteral("p")).toObject().value(id).toObject();
             for (auto it = d.begin(); it != d.end(); ++it)
@@ -607,6 +622,58 @@ State read(const Document& doc)
     return st;
 }
 
+// Baum einer Gestaltung auf eine neue Seitengrösse: Inhalt bleibt in der Mitte (wie Editor::setPageSize)
+static QJsonObject resizedTree(const QJsonObject& tree, const QSizeF& size)
+{
+    if (tree.isEmpty())
+        return tree;
+    std::unique_ptr<Node> node = serial::fromJson(tree, serial::Ids::Keep);
+    Page* page = node_cast<Page>(node.get());
+    if (!page)
+        return tree;
+    const QSizeF old = page->size();
+    if (old == size)
+        return tree;
+    const QPointF shift((size.width() - old.width()) / 2, (size.height() - old.height()) / 2);
+    page->setSize(size);
+    for (Guide& g : page->guides())
+        g.anchor += shift;
+    if (!shift.isNull())
+        for (int l = 0; l < page->childCount(); ++l)
+            for (int i = 0; i < page->child(l)->childCount(); ++i)
+                if (auto* o = node_cast<DrawObject>(page->child(l)->child(i)))
+                    o->applyTransform(xform::translation(shift));
+    return serial::toJson(*node);
+}
+
+void resizeDesigns(Transaction& tx, Document& doc, const QSizeF& size)
+{
+    State st = readOptions(doc.masterPage().options());
+    if (!st.valid)
+        return;
+    QMap<QString, QJsonValue> out;
+    if (!st.designs.isEmpty()) {
+        for (Design& d : st.designs)
+            d.tree = resizedTree(d.tree, size);
+        out.insert(QStringLiteral("doc/label/designs"), designsJson(st.designs));
+    } else if (!st.design.isEmpty()) {
+        out.insert(QStringLiteral("doc/label/design"), compact(resizedTree(st.design, size)));
+    }
+    bool tableChanged = false;
+    for (int r = 0; r < st.table.rowCount(); ++r) {
+        J dv = st.table.deviation(r);
+        if (dv.value(QStringLiteral("own")).isObject()) {
+            dv[QStringLiteral("own")] = resizedTree(dv.value(QStringLiteral("own")).toObject(), size);
+            st.table.setDeviation(r, dv);
+            tableChanged = true;
+        }
+    }
+    if (tableChanged)
+        out.insert(QStringLiteral("doc/label/table"), labelfill::toJson(st.table, st.settings));
+    if (!out.isEmpty())
+        writeOptions(tx, doc, out);
+}
+
 bool available(const Document& doc)
 {
     return read(doc).valid;
@@ -652,6 +719,7 @@ void commitHook(Transaction& tx)
     const int cur = st.cur;
     const QString origTable = labelfill::toJson(st.table, st.settings);
     const J origDesign = st.design;
+    const QString origDesigns = designsJson(st.designs);
 
     // Änderungen an der Seite (nicht an der Masterseite)
     QSet<NodeId> masterIds;
@@ -678,7 +746,7 @@ void commitHook(Transaction& tx)
     g_kept.clear(); // der Hinweis gilt nur für den letzten Schritt
     if (alle) {
         for (int r = 0; r < st.table.rowCount(); ++r)
-            if (r != cur && st.table.deviation(r).contains(QStringLiteral("own")))
+            if (r != cur && designIndex(st, r) == designIndex(st, cur) && st.table.deviation(r).contains(QStringLiteral("own")))
                 g_kept.append({r, QString(), QStringLiteral("own"), QStringLiteral("own")});
     }
 
@@ -691,6 +759,18 @@ void commitHook(Transaction& tx)
         const QString table = labelfill::toJson(st.table, st.settings);
         if (table != origTable)
             out.insert(QStringLiteral("doc/label/table"), table);
+        if (!st.designs.isEmpty()) {
+            // Mehrere Gestaltungen: G der Gestaltung des Etiketts steht ausdrücklich in der Liste
+            st.designs[designIndex(st, cur)].tree = g;
+            const QString list = designsJson(st.designs);
+            if (list != origDesigns) {
+                out.insert(QStringLiteral("doc/label/designs"), list);
+                out.insert(QStringLiteral("doc/label/v"), 2);
+            }
+            if (!out.isEmpty())
+                writeOptions(tx, doc, out);
+            return;
+        }
         const J design = any ? g : J();
         if (design != origDesign) {
             out.insert(QStringLiteral("doc/label/design"), design.isEmpty() ? QString() : compact(design));
@@ -781,11 +861,44 @@ bool go(Document& doc, int row)
         return true;
     const Suppress quiet;
     Transaction tx(doc, tr("Etikett wechseln"));
-    if (!st.design.isEmpty())
-        syncNode(tx, doc.page(0), materialize(st.design, st.table, row));
+    if (const J g = designOf(st, row); !g.isEmpty())
+        syncNode(tx, doc.page(0), materialize(g, st.table, row));
     writeOptions(tx, doc, {{QStringLiteral("doc/label/cur"), row == 0 ? QJsonValue() : QJsonValue(row)}});
     tx.commit();
     return true;
+}
+
+int designIndex(const State& st, int row)
+{
+    if (st.designs.isEmpty())
+        return 0;
+    return std::clamp(st.table.design(row), 0, int(st.designs.size()) - 1);
+}
+
+QJsonObject designOf(const State& st, int row)
+{
+    return st.designs.isEmpty() ? st.design : st.designs[designIndex(st, row)].tree;
+}
+
+int designCount(const State& st)
+{
+    return std::max(1, int(st.designs.size()));
+}
+
+QString designName(const State& st, int index)
+{
+    if (index >= 0 && index < st.designs.size() && !st.designs[index].name.isEmpty())
+        return st.designs[index].name;
+    return tr("Gestaltung %1").arg(index + 1);
+}
+
+int designLabels(const State& st, int index)
+{
+    int n = 0;
+    for (int r = 0, rows = labelCount(st); r < rows; ++r)
+        if (designIndex(st, r) == index)
+            ++n;
+    return n;
 }
 
 bool rowDeviates(const State& st, int row)
@@ -822,13 +935,17 @@ void writeState(Transaction& tx, Document& doc, State st)
     bool any = !st.table.bind.isEmpty();
     for (int r = 0; r < rows && !any; ++r)
         any = st.table.hasDeviation(r);
-    if (!any && !st.design.isEmpty()) {
+    if (!st.designs.isEmpty()) {
+        out.insert(QStringLiteral("doc/label/designs"), designsJson(st.designs));
+        out.insert(QStringLiteral("doc/label/design"), QString());
+        out.insert(QStringLiteral("doc/label/v"), 2);
+    } else if (!any && !st.design.isEmpty()) {
         // keine Abweichung mehr: G ist wieder die Seite selbst (sie steht schon im Editor, siehe unten)
         out.insert(QStringLiteral("doc/label/design"), QString());
         out.insert(QStringLiteral("doc/label/v"), QString());
     }
-    if (!st.design.isEmpty())
-        syncNode(tx, doc.page(0), materialize(st.design, st.table, st.cur));
+    if (const J g = designOf(st, st.cur); !g.isEmpty())
+        syncNode(tx, doc.page(0), materialize(g, st.table, st.cur));
     writeOptions(tx, doc, out);
 }
 
@@ -868,6 +985,91 @@ int newLabel(Document& doc)
     writeOptions(tx, doc, {{QStringLiteral("doc/label/scope"), 1}});
     tx.commit();
     return at;
+}
+
+namespace {
+
+// Gestaltung ohne Inhalt: die Seite mit ihren Ebenen, aber ohne Objekte
+J emptiedDesign(J tree)
+{
+    QJsonArray kept;
+    for (const QJsonValue& c : tree.value(kChildren).toArray()) {
+        J layer = c.toObject();
+        if (layer.value(kType).toString() != QLatin1String("layer"))
+            continue;
+        layer.remove(kChildren);
+        kept.append(layer);
+    }
+    tree[kChildren] = kept;
+    return tree;
+}
+
+} // namespace
+
+int newDesign(Document& doc, bool copy, const QString& name)
+{
+    State st = read(doc);
+    if (!st.valid)
+        return -1;
+    const J page = serial::toJson(doc.page(0));
+    if (st.designs.isEmpty())
+        st.designs.append({QString(), st.design.isEmpty() ? page : st.design});
+    const int k = int(st.designs.size());
+    st.designs.append({name, copy ? page : emptiedDesign(page)});
+    const int at = std::min(st.cur + 1, st.table.rowCount());
+    st.table.addRow(at, copy ? st.table.row(st.cur) : QStringList());
+    J dv;
+    dv[QStringLiteral("keep")] = true; // ein leeres Etikett wird trotzdem gedruckt
+    st.table.setDeviation(at, dv);
+    st.table.setDesign(at, k);
+    st.cur = at;
+    const Suppress quiet;
+    Transaction tx(doc, tr("Neue Gestaltung"));
+    writeState(tx, doc, st);
+    tx.commit();
+    return at;
+}
+
+bool renameDesign(Document& doc, int index, const QString& name)
+{
+    State st = read(doc);
+    if (!st.valid || index < 0 || index >= designCount(st))
+        return false;
+    if (st.designs.isEmpty())
+        st.designs.append({QString(), st.design.isEmpty() ? serial::toJson(doc.page(0)) : st.design});
+    if (st.designs[index].name == name)
+        return false;
+    st.designs[index].name = name;
+    const Suppress quiet;
+    Transaction tx(doc, tr("Gestaltung umbenennen"));
+    writeState(tx, doc, st);
+    tx.commit();
+    return true;
+}
+
+bool deleteDesign(Document& doc, int index)
+{
+    State st = read(doc);
+    if (!st.valid || st.designs.size() < 2 || index < 0 || index >= st.designs.size() || designLabels(st, index) > 0
+        || designIndex(st, st.cur) == index)
+        return false;
+    // auch die leere Schlusszeile kann noch auf die Gestaltung zeigen
+    for (int r = 0; r < st.table.rowCount(); ++r) {
+        const int d = designIndex(st, r);
+        if (d == index)
+            st.table.setDesign(r, designIndex(st, st.cur));
+    }
+    st.designs.removeAt(index);
+    for (int r = 0; r < st.table.rowCount(); ++r)
+        if (st.table.design(r) > index)
+            st.table.setDesign(r, st.table.design(r) - 1);
+    // st.cur zeigt jetzt auf die um eins verschobene Gestaltung; die Seite im Editor bleibt, wie sie ist
+    st.design = designOf(st, st.cur);
+    const Suppress quiet;
+    Transaction tx(doc, tr("Gestaltung löschen"));
+    writeState(tx, doc, st);
+    tx.commit();
+    return true;
 }
 
 bool resetLabel(Document& doc)
@@ -1048,6 +1250,8 @@ std::function<std::shared_ptr<const Page>(int row)> pageForRows(const Document& 
     return [st, cache](int row) -> std::shared_ptr<const Page> {
         if (row < 0 || row >= st->table.rowCount() || row == st->cur)
             return nullptr;
+        if (st->designs.isEmpty() && st->design.isEmpty())
+            return nullptr;
         bool own = st->table.hasDeviation(row);
         if (!own && !st->table.bind.isEmpty()) {
             const QStringList cols = st->table.columns();
@@ -1056,10 +1260,10 @@ std::function<std::shared_ptr<const Page>(int row)> pageForRows(const Document& 
                 own = c >= 0 && !st->table.cell(row, int(c)).isEmpty();
             }
         }
-        const int key = own ? row : -1; // Zeilen ohne eigene Werte teilen sich die Gestaltung
+        const int key = own ? row : -1 - designIndex(*st, row); // Zeilen ohne eigene Werte teilen sich die Gestaltung
         if (const auto it = cache->constFind(key); it != cache->constEnd())
             return *it;
-        std::unique_ptr<Node> node = serial::fromJson(materialize(st->design, st->table, row), serial::Ids::Keep);
+        std::unique_ptr<Node> node = serial::fromJson(materialize(designOf(*st, row), st->table, row), serial::Ids::Keep);
         std::shared_ptr<const Page> page;
         if (node && dynamic_cast<Page*>(node.get()))
             page.reset(static_cast<Page*>(node.release()));

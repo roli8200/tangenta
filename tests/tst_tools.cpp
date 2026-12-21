@@ -5782,6 +5782,422 @@ private slots:
         resetLabelOptions();
     }
 
+    // --- Gemischter Bogen (Etappe 3): mehrere Gestaltungen im selben Dokument
+
+private:
+    // 24er-Bogen (4 x 6, Etikett 45 x 30 mm): n Absender-Etiketten (Gestaltung 1, roter Streifen)
+    ModelDoc makeMixedDoc(int senders)
+    {
+        const ModelDoc m = makeModelDoc(senders);
+        LabelStock stock;
+        stock.name = QStringLiteral("Prüf 24");
+        stock.label = QSizeF(45, 30);
+        stock.columns = 4;
+        stock.rows = 6;
+        stock.left = 5;
+        stock.top = 5;
+        stock.hGap = 2;
+        stock.vGap = 2;
+        QVariantMap map = labelStockToOptions(stock);
+        map.insert(QStringLiteral("doc/label/labels"), 1);
+        Options::instance().apply(map);
+        m_editor->setPageSize(stock.label, true);
+        return m;
+    }
+
+    // Farbe des Streifens (3 mm rechts, 10 mm unterhalb der Ecke; der Streifen wird mit der Seitengrösse schmaler) je Platz des ersten Bogens
+    QList<QColor> mixedColors(output::Imposition& imp)
+    {
+        const double px = 4.0;
+        QImage image(QSize(int(imp.sheetSize.width() * px), int(imp.sheetSize.height() * px)), QImage::Format_ARGB32);
+        image.fill(Qt::white);
+        {
+            QPainter p(&image);
+            output::paintSheet(*m_canvas, p, imp, 0, px);
+        }
+        QList<QColor> out;
+        for (const auto& page : imp.sheets.value(0).pages) {
+            const QPointF at = page.second + QPointF(3, 10);
+            out << QColor(image.pixel(int(at.x() * px), int(at.y() * px)));
+        }
+        return out;
+    }
+
+private slots:
+    void labelMixedSheet()
+    {
+        const ModelDoc m = makeMixedDoc(1);
+        Document& doc = m_editor->document();
+        const QColor red(255, 0, 0), green(0, 200, 0), blue(0, 0, 255);
+        // Ein Absender, dazu 21 Kästchen als zweite Gestaltung; danach zwei Absender hinter die Kästchen
+        QVERIFY(labelmodel::available(doc));
+        QCOMPARE(labelmodel::newDesign(doc, true), 1);
+        labelmodel::State st = labelmodel::read(doc);
+        QCOMPARE(labelmodel::designCount(st), 2);
+        QCOMPARE(st.cur, 1);
+        QCOMPARE(labelmodel::designIndex(st, 1), 1);
+        QCOMPARE(labelmodel::designIndex(st, 0), 0);
+        QVERIFY(!st.design.isEmpty());
+        labelmodel::setScope(doc, 0); // Alle
+        setStripeColor(m.stripe, Color(0, 200, 0)); // Kästchen grün: nur die Gestaltung 2
+        for (int i = 0; i < 20; ++i)
+            QVERIFY(labelmodel::newLabel(doc) >= 0);
+        labelmodel::setScope(doc, 0);
+        st = labelmodel::read(doc);
+        QCOMPARE(labelmodel::labelCount(st), 22);
+        QCOMPARE(labelmodel::designLabels(st, 1), 21);
+        QCOMPARE(labelmodel::designLabels(st, 0), 1);
+        // zwei Absender hinter den Kästchen: Zeilen der Gestaltung 1 anhängen (Etikett 0 kopieren)
+        {
+            labelfill::Table t = st.table;
+            for (int i = 0; i < 2; ++i) {
+                const int row = t.addRow(-1, {QStringLiteral("Absender %1").arg(i + 2)});
+                t.setDesign(row, 0);
+                t.setDeviation(row, QJsonObject{{QStringLiteral("keep"), true}});
+            }
+            QVERIFY(labelmodel::storeTable(doc, t, st.settings, QStringLiteral("Absender")));
+        }
+        st = labelmodel::read(doc);
+        QCOMPARE(labelmodel::labelCount(st), 24);
+        // Bogen: Absender, 21 Kästchen, 2 Absender in der Reihenfolge der Liste
+        auto expectMix = [&](const QColor& a, const QColor& b) {
+            output::Imposition imp = output::impose(*m_canvas, {0});
+            QVERIFY(imp.pageFor);
+            QCOMPARE(imp.sheets.value(0).pages.size(), 24);
+            const QList<QColor> colors = mixedColors(imp);
+            QCOMPARE(colors.size(), 24);
+            for (int i = 0; i < 24; ++i) {
+                const bool box = i >= 1 && i <= 21;
+                QVERIFY2(colors[i] == (box ? b : a), qPrintable(QStringLiteral("Platz %1: %2").arg(i).arg(colors[i].name())));
+            }
+        };
+        expectMix(red, green);
+        // PDF: ein Bogen mit allen 24 Plätzen, je Etikett eine Seite bei der Einzelausgabe
+        {
+            QTemporaryDir dir;
+            QString error;
+            output::ExportOptions options;
+            options.page = 0;
+            options.labelSheets = true;
+            QVERIFY2(output::exportPdf(*m_canvas, dir.filePath(QStringLiteral("b.pdf")), options, &error), qPrintable(error));
+            QCOMPARE(pdfPageCount(dir.filePath(QStringLiteral("b.pdf"))), 1);
+            options.labelSheets = false;
+            QVERIFY2(output::exportPdf(*m_canvas, dir.filePath(QStringLiteral("e.pdf")), options, &error), qPrintable(error));
+            QCOMPARE(pdfPageCount(dir.filePath(QStringLiteral("e.pdf"))), 24);
+            // Bild je Etikett: Zeile 0 rot, Zeile 5 grün, Zeile 23 rot
+            options.area = QRectF();
+            options.dpi = 50;
+            for (const int row : {0, 5, 21, 22, 23}) {
+                options.record = row;
+                const QImage image = output::renderImage(*m_canvas, options, &error);
+                QVERIFY2(!image.isNull(), qPrintable(error));
+                const QColor c(image.pixel(int(3 * 50 / 25.4), int(10 * 50 / 25.4)));
+                QCOMPARE(c, row >= 1 && row <= 21 ? green : red);
+            }
+        }
+        // «Alle» gilt je Gestaltung: im Editor liegt Etikett 22 (Absender); Blau ändert nur Gestaltung 1
+        QVERIFY(labelmodel::go(doc, 22));
+        QCOMPARE(labelmodel::designIndex(labelmodel::read(doc), 22), 0);
+        labelmodel::setScope(doc, 0);
+        setStripeColor(m.stripe, Color(0, 0, 255));
+        expectMix(blue, green);
+        QVERIFY(labelmodel::keptOverrides().isEmpty());
+        // Wechsel zu einem Kästchen: grün, und «Alle» ändert nur die 21 Kästchen
+        QVERIFY(labelmodel::go(doc, 7));
+        {
+            const auto* stripe = static_cast<const RectangleObject*>(doc.find(m.stripe));
+            QVERIFY(stripe);
+            QCOMPARE(stripe->style().fill.color.toQColor(), green);
+        }
+        setStripeColor(m.stripe, Color(200, 0, 200));
+        expectMix(blue, QColor(200, 0, 200));
+        // «Nur dieses» im Kästchen 3: nur dieses weicht ab, die anderen Kästchen nicht
+        labelmodel::setScope(doc, 1);
+        QVERIFY(labelmodel::go(doc, 3));
+        setStripeColor(m.stripe, Color(250, 250, 0));
+        {
+            output::Imposition imp = output::impose(*m_canvas, {0});
+            const QList<QColor> colors = mixedColors(imp);
+            QCOMPARE(colors[3], QColor(250, 250, 0));
+            QCOMPARE(colors[2], QColor(200, 0, 200));
+            QCOMPARE(colors[22], blue);
+        }
+        resetLabelOptions();
+    }
+
+    void labelMixedAllIsPerDesign()
+    {
+        const ModelDoc m = makeMixedDoc(2);
+        Document& doc = m_editor->document();
+        QVERIFY(labelmodel::go(doc, 1));
+        labelmodel::setScope(doc, 1);
+        setStripeColor(m.stripe, Color(1, 2, 3)); // Absender 2 behält seine Farbe
+        QCOMPARE(labelmodel::newDesign(doc, false), 2); // leere Gestaltung: nur die Ebenen, keine Objekte
+        QCOMPARE(labelmodel::designIndex(labelmodel::read(doc), 2), 1);
+        QVERIFY(!doc.find(m.stripe));
+        QVERIFY(!doc.find(m.title));
+        // in der leeren Gestaltung entsteht ein Objekt: es gehört nur ihr
+        labelmodel::setScope(doc, 0);
+        const NodeId box = m_editor->addObject(std::make_unique<RectangleObject>(QSizeF(10, 10)), QStringLiteral("Kasten"));
+        QVERIFY(doc.find(box));
+        QVERIFY(labelmodel::go(doc, 0));
+        QVERIFY(!doc.find(box));
+        QVERIFY(doc.find(m.stripe));
+        QVERIFY(labelmodel::go(doc, 2));
+        QVERIFY(doc.find(box));
+        QVERIFY(!doc.find(m.stripe));
+        // Wechsel ist ein Undo-Schritt, auch über die Gestaltungsgrenze
+        QVERIFY(labelmodel::go(doc, 0));
+        doc.undo();
+        QCOMPARE(labelmodel::read(doc).cur, 2);
+        QVERIFY(doc.find(box));
+        QVERIFY(!doc.find(m.stripe));
+        doc.redo();
+        QCOMPARE(labelmodel::read(doc).cur, 0);
+        QVERIFY(doc.find(m.stripe));
+        QVERIFY(!doc.find(box));
+        // Alle in Gestaltung 1: Etikett 2 (Zeile 1) behält seine eigene Farbe
+        labelmodel::setScope(doc, 0);
+        setStripeColor(m.stripe, Color(9, 9, 200));
+        QVERIFY(!labelmodel::keptOverrides().isEmpty());
+        QCOMPARE(labelmodel::keptOverrides().first().row, 1);
+        // Umbenennen und Löschen
+        QVERIFY(labelmodel::renameDesign(doc, 1, QStringLiteral("Kästchen")));
+        labelmodel::State st = labelmodel::read(doc);
+        QCOMPARE(labelmodel::designName(st, 1), QStringLiteral("Kästchen"));
+        QCOMPARE(labelmodel::designName(st, 0), QStringLiteral("Gestaltung 1"));
+        QVERIFY(!labelmodel::deleteDesign(doc, 0)); // hat Etiketten
+        QVERIFY(!labelmodel::deleteDesign(doc, 1)); // hat ein Etikett
+        QCOMPARE(labelmodel::designLabels(st, 1), 1);
+        // das Etikett der Gestaltung 2 aus der Liste löschen: dann geht das Löschen
+        labelfill::Table t = st.table;
+        t.removeRows({2});
+        QVERIFY(labelmodel::storeTable(doc, t, st.settings, QStringLiteral("Zeile löschen")));
+        st = labelmodel::read(doc);
+        QCOMPARE(labelmodel::designLabels(st, 1), 0);
+        QVERIFY(labelmodel::deleteDesign(doc, 1));
+        QCOMPARE(labelmodel::designCount(labelmodel::read(doc)), 1);
+        doc.undo(); // Löschen zurück
+        QCOMPARE(labelmodel::designCount(labelmodel::read(doc)), 2);
+        doc.redo();
+        QCOMPARE(labelmodel::designCount(labelmodel::read(doc)), 1);
+        resetLabelOptions();
+    }
+
+    void labelMixedSaveLoad()
+    {
+        const ModelDoc m = makeMixedDoc(2);
+        Document& doc = m_editor->document();
+        QCOMPARE(labelmodel::newDesign(doc, true, QStringLiteral("Kästchen")), 1);
+        labelmodel::setScope(doc, 0);
+        setStripeColor(m.stripe, Color(0, 200, 0));
+        QVERIFY(labelmodel::renameDesign(doc, 0, QStringLiteral("Absender")));
+        QTemporaryDir dir;
+        const QString path = dir.filePath(QStringLiteral("gemischt.tgt"));
+        QString error;
+        QVERIFY2(io::save(doc, path, &error), qPrintable(error));
+        std::unique_ptr<Document> loaded = io::load(path, &error);
+        QVERIFY2(loaded, qPrintable(error));
+        const labelmodel::State st = labelmodel::read(*loaded);
+        QVERIFY(st.valid);
+        QCOMPARE(labelmodel::designCount(st), 2);
+        QCOMPARE(labelmodel::designName(st, 0), QStringLiteral("Absender"));
+        QCOMPARE(labelmodel::designName(st, 1), QStringLiteral("Kästchen"));
+        QCOMPARE(st.cur, 1);
+        QCOMPARE(labelmodel::designIndex(st, 1), 1);
+        QCOMPARE(labelmodel::designIndex(st, 0), 0);
+        QCOMPARE(st.table.rowCount(), 3); // Absender, Kästchen (hinter dem ersten), Absender
+        m_editor->setDocument(std::move(loaded), path);
+        Options::instance().attach(m_editor.get());
+        Document& d2 = m_editor->document();
+        QVERIFY(d2.find(m.stripe));
+        QVERIFY(labelmodel::go(d2, 0));
+        const auto* stripe = static_cast<const RectangleObject*>(d2.find(m.stripe));
+        QVERIFY(stripe);
+        QCOMPARE(stripe->style().fill.color.toQColor(), QColor(255, 0, 0));
+        QVERIFY(labelmodel::go(d2, 1));
+        stripe = static_cast<const RectangleObject*>(d2.find(m.stripe));
+        QCOMPARE(stripe->style().fill.color.toQColor(), QColor(0, 200, 0));
+        // alles in einem Undo-Schritt zurück
+        d2.undo();
+        QCOMPARE(labelmodel::read(d2).cur, 0);
+        resetLabelOptions();
+    }
+
+    void labelMixedStripAndMenus()
+    {
+        PerspectiveScope scope;
+        for (const Perspective perspective : {Perspective::Simple, Perspective::Advanced}) {
+            std::unique_ptr<MainWindow> w = captionsWindow(perspective);
+            MainWindow& window = *w;
+            LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            QVERIFY(strip->designButton());
+            QVERIFY2(strip->designButton()->text().contains(QStringLiteral("Gestaltung")), qPrintable(strip->designButton()->text()));
+            QVERIFY(!strip->designRenameAction()->text().isEmpty());
+            QVERIFY(strip->designCopyAction()->text().contains(QStringLiteral("Kopie")));
+            QVERIFY(strip->designEmptyAction()->text().contains(QStringLiteral("leer")));
+            const int before = labelmodel::labelCount(labelmodel::read(window.canvas()->editor().document()));
+            strip->designCopyAction()->trigger();
+            Document& doc = window.canvas()->editor().document();
+            labelmodel::State st = labelmodel::read(doc);
+            QCOMPARE(labelmodel::designCount(st), 2);
+            QCOMPARE(labelmodel::labelCount(st), before + 1);
+            QCOMPARE(labelmodel::designIndex(st, st.cur), 1);
+            QVERIFY2(strip->designButton()->text().contains(QStringLiteral("Gestaltung 2")), qPrintable(strip->designButton()->text()));
+            // wählen: zurück zur Gestaltung 1
+            QAction* first = nullptr;
+            for (QAction* a : strip->designMenu()->actions())
+                if (a->objectName() == QLatin1String("labelStripDesign0"))
+                    first = a;
+            QVERIFY(first);
+            first->trigger();
+            QCOMPARE(labelmodel::designIndex(labelmodel::read(doc), labelmodel::read(doc).cur), 0);
+            QVERIFY(strip->designButton()->text().contains(QStringLiteral("Gestaltung 1")));
+            window.renameDesignTo(0, QStringLiteral("Adressen"));
+            QVERIFY(strip->designButton()->text().contains(QStringLiteral("Adressen")));
+            // Löschen: alle Einträge gesperrt, solange beide Gestaltungen Etiketten haben
+            QCOMPARE(strip->designDeleteMenu()->actions().size(), 2);
+            for (QAction* a : strip->designDeleteMenu()->actions())
+                QVERIFY(!a->isEnabled());
+            // neue leere Gestaltung
+            strip->designEmptyAction()->trigger();
+            st = labelmodel::read(doc);
+            QCOMPARE(labelmodel::designCount(st), 3);
+            // alles Rückgängig: Undo bringt die Gestaltungen Schritt für Schritt zurück
+            doc.undo();
+            QCOMPARE(labelmodel::designCount(labelmodel::read(doc)), 2);
+        }
+        resetLabelOptions();
+    }
+
+    // Teil 1: Seitengrösse ändern wirkt auf alle Gestaltungen des Bogens, ein Undo-Schritt (beide Schalterstellungen)
+    void labelMixedResizeAllDesigns()
+    {
+        for (const int scopeValue : {0, 1}) {
+            const ModelDoc m = makeMixedDoc(2);
+            Document& doc = m_editor->document();
+            QCOMPARE(labelmodel::newDesign(doc, true, QStringLiteral("Kästchen")), 1); // Zeile 1 = Gestaltung 2
+            labelmodel::setScope(doc, scopeValue);
+            // null = die Seite des Dokuments selbst
+            auto sizeOf = [&](const std::function<std::shared_ptr<const Page>(int)>& f, int r) {
+                const std::shared_ptr<const Page> p = f(r);
+                return p ? p->size() : doc.page(0).size();
+            };
+            auto sizes = [&] {
+                const auto pageFor = labelmodel::pageForRows(doc);
+                const labelmodel::State st = labelmodel::read(doc);
+                QList<QSizeF> out;
+                for (int r = 0; r < labelmodel::labelCount(st); ++r)
+                    out << sizeOf(pageFor, r);
+                return out;
+            };
+            const QList<QSizeF> before = sizes();
+            m_editor->setPageSize(QSizeF(50, 28), true);
+            const auto pageFor = labelmodel::pageForRows(doc);
+            const labelmodel::State st = labelmodel::read(doc);
+            QVERIFY(labelmodel::labelCount(st) >= 3);
+            for (int r = 0; r < labelmodel::labelCount(st); ++r)
+                QCOMPARE(sizeOf(pageFor, r), QSizeF(50, 28));
+            QCOMPARE(doc.page(0).size(), QSizeF(50, 28));
+            // der Bogen druckt alle Etiketten gleich gross
+            output::Imposition imp = output::impose(*m_canvas, {0});
+            QVERIFY(!imp.sheets.isEmpty());
+            QVERIFY(imp.pageFor);
+            for (int r = 0; r < 3; ++r)
+                QCOMPARE(sizeOf(imp.pageFor, r), QSizeF(50, 28));
+            // ein Undo-Schritt stellt alle zurück
+            doc.undo();
+            QCOMPARE(doc.page(0).size(), QSizeF(45, 30));
+            const auto pageBack = labelmodel::pageForRows(doc);
+            for (int r = 0; r < labelmodel::labelCount(labelmodel::read(doc)); ++r)
+                QCOMPARE(sizeOf(pageBack, r), QSizeF(45, 30));
+            QCOMPARE(sizes(), before);
+            doc.redo();
+            QCOMPARE(sizeOf(labelmodel::pageForRows(doc), 1), QSizeF(50, 28));
+            resetLabelOptions();
+        }
+    }
+
+    // Liste und Etikett einer anderen Gestaltung gehören zusammen: Zelle leer = Text der Gestaltung der Zeile, Zelle gefüllt = eigener Text
+    void labelMixedListMatchesLabel()
+    {
+        const ModelDoc m = makeMixedDoc(3);
+        Document& doc = m_editor->document();
+        labelmodel::setScope(doc, 1);
+        setTitleText(m.title, QStringLiteral("Hallo")); // Spalte «Titel», Zelle von Etikett 1
+        QCOMPARE(labelmodel::newDesign(doc, true, QStringLiteral("Kästchen")), 1);
+        labelmodel::setScope(doc, 0);
+        setTitleText(m.title, QStringLiteral("Zwei")); // Alle in Gestaltung 2: die kopierte Zelle «Hallo» entfällt
+        labelmodel::State st = labelmodel::read(doc);
+        const int col = int(st.table.columns().indexOf(QStringLiteral("Titel")));
+        QVERIFY(col >= 0);
+        QCOMPARE(st.table.cell(1, col), QString());
+        QCOMPARE(labelmodel::plainText(labelmodel::findNode(labelmodel::designOf(st, 1), st.table.bind.value(QStringLiteral("Titel"))).value(QStringLiteral("paragraphs")).toArray()),
+                 QStringLiteral("Zwei"));
+        QCOMPARE(labelmodel::plainText(labelmodel::findNode(labelmodel::designOf(st, 0), st.table.bind.value(QStringLiteral("Titel"))).value(QStringLiteral("paragraphs")).toArray()),
+                 QStringLiteral("Text A"));
+        auto pageTitle = [&](int row) {
+            const std::shared_ptr<const Page> p = labelmodel::pageForRows(doc)(row);
+            std::function<QString(const Node&)> search = [&](const Node& n) -> QString {
+                if (n.id() == m.title)
+                    if (const auto* t = node_cast<TextObject>(&n))
+                        return t->plainText();
+                for (int k = 0; k < n.childCount(); ++k) {
+                    const QString r = search(*n.child(k));
+                    if (!r.isNull())
+                        return r;
+                }
+                return QString();
+            };
+            return search(p ? static_cast<const Node&>(*p) : static_cast<const Node&>(doc.page(0)));
+        };
+        QCOMPARE(pageTitle(0), QStringLiteral("Hallo"));
+        QCOMPARE(pageTitle(1), QStringLiteral("Zwei"));
+        // Zelle von Etikett 2 (Gestaltung 2) ändern: das Etikett folgt
+        st.table.setCell(1, col, QStringLiteral("Drei"));
+        QVERIFY(labelmodel::storeTable(doc, st.table, st.settings, QStringLiteral("Liste bearbeiten")));
+        QCOMPARE(titleText(m.title), QStringLiteral("Drei"));
+        QCOMPARE(pageTitle(1), QStringLiteral("Drei"));
+        resetLabelOptions();
+    }
+
+    void labelMixedScreenshots()
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            QSKIP("VEK_SCREENSHOT_DIR nicht gesetzt");
+        PerspectiveScope scope;
+        for (const Perspective perspective : {Perspective::Simple, Perspective::Advanced}) {
+            std::unique_ptr<MainWindow> w = captionsWindow(perspective);
+            MainWindow& window = *w;
+            window.newDesign(true);
+            window.setLabelScope(0);
+            window.setLabelCell(1, 0, QStringLiteral("Kästchen")); // Zelle der Zeile 2 (Gestaltung 2): das Etikett folgt
+            window.labelSheets()->refresh(true);
+            window.updateLabelTable();
+            for (const theme::Scheme scheme : {theme::Scheme::Light, theme::Scheme::Dark}) {
+                theme::apply(scheme);
+                QTest::qWait(200);
+                window.resize(1366, 768);
+                QTest::qWait(500);
+                QApplication::processEvents();
+                LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                QVERIFY(strip->isVisible());
+                QVERIFY2(strip->mapTo(&window, QPoint(strip->width(), 0)).x() <= window.width(), "Leiste breiter als das Fenster");
+                QVERIFY(window.width() == 1366);
+                const QString tag = QStringLiteral("%1-%2").arg(perspective == Perspective::Simple ? QStringLiteral("einfach") : QStringLiteral("dock"),
+                                                                scheme == theme::Scheme::Light ? QStringLiteral("hell") : QStringLiteral("dunkel"));
+                window.grab().save(dir + QStringLiteral("/gestaltung-") + tag + QStringLiteral(".png"));
+                strip->designMenu()->popup(strip->designButton()->mapToGlobal(QPoint(0, strip->designButton()->height())));
+                QTest::qWait(150);
+                strip->designMenu()->grab().save(dir + QStringLiteral("/gestaltung-menue-") + tag + QStringLiteral(".png"));
+                strip->designMenu()->close();
+            }
+            theme::apply(theme::Scheme::Light);
+        }
+        resetLabelOptions();
+    }
+
     void labelCsv500Fast()
     {
         const ModelDoc m = makeModelDoc(0);
@@ -5827,6 +6243,24 @@ private slots:
 
 
     // --- Nachträge: verkleinern, Ablegen und Einfügen, «Fortgeschritten», Ausgrauen, leere Zeilen
+
+    // Der Wert einer gebundenen Textspalte steht als fester Text im Etikett (ohne Platzhalter): zu langer Text wird auch dann kleiner
+    void labelBoundTextShrinks()
+    {
+        TextObject text(TextObject::Kind::Paragraph, QSizeF(40, 10));
+        TextParagraph p;
+        p.runs = {TextRun{QStringLiteral("Kästchen Kästchen Kästchen"), CharFormat(QStringLiteral("Sans"), 14)}};
+        text.setParagraphs({p});
+        const QSizeF page(44, 14);
+        TextObject::MergeRecord rec;
+        rec.id = 1;
+        QCOMPARE(text.shrinkScale(), 1.0);
+        TextObject::ShrinkScope shrink(TextObject::ShrinkState{true, page});
+        TextObject::MergeScope merge(rec);
+        const double k = text.shrinkScale();
+        QVERIFY2(k < 1.0 && k >= TextObject::kMinShrink, qPrintable(QString::number(k)));
+        QVERIFY(text.fitsAt(page, k));
+    }
 
     void labelFillShrinksTooLongTexts()
     {

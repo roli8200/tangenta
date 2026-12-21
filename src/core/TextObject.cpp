@@ -876,7 +876,8 @@ double TextObject::shrinkScale() const
     if (t_forcedScale > 0)
         return t_forcedScale;
     const ShrinkState& st = shrinkState();
-    if (!st.on || mergeRecord().id == 0 || !hasFields())
+    // Auch Text ohne Platzhalter: der Wert einer gebundenen Textspalte steht als fester Text im Etikett (LabelModel)
+    if (!st.on || mergeRecord().id == 0)
         return 1.0;
     if (fitsAt(st.page, 1.0))
         return 1.0;

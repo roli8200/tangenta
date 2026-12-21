@@ -45,14 +45,14 @@ namespace {
 NodeId maxIdIn(const QJsonValue& v, const QString& key = QString())
 {
     NodeId best = 0;
-    auto asId = [](const QJsonValue& x) { return x.isString() ? x.toString().toULongLong() : NodeId(0); };
+    auto asId = [](const QJsonValue& x) -> NodeId { return x.isString() ? NodeId(x.toString().toULongLong()) : NodeId(0); };
     if (v.isObject()) {
         const QJsonObject o = v.toObject();
         for (auto it = o.begin(); it != o.end(); ++it) {
             if ((it.key() == QLatin1String("id") || it.key() == QLatin1String("parent")) && it->isString())
                 best = std::max(best, asId(*it));
             if (key == QLatin1String("p") || key == QLatin1String("bind"))
-                best = std::max(best, key == QLatin1String("p") ? it.key().toULongLong() : asId(*it));
+                best = std::max(best, key == QLatin1String("p") ? NodeId(it.key().toULongLong()) : asId(*it));
             best = std::max(best, maxIdIn(*it, it.key()));
         }
     } else if (v.isArray()) {

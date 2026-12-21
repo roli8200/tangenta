@@ -232,6 +232,13 @@ public:
     bool labelAvailable() const;
     void goLabel(int row);
     void newLabel();
+    // Gestaltungen (Etappe 3): wählen, neu (Kopie | leer), umbenennen, löschen
+    void goDesign(int index);
+    void newDesign(bool copy);
+    void renameDesign();
+    void renameDesignTo(int index, const QString& name);
+    void deleteDesign(int index);
+    bool ensureLabelList(std::size_t* mark);
     void setLabelScope(int scope);
     void resetLabel();
     // «Auch dort ändern» (Hinweiszeile) und Rechtsklick «Wie bei allen»

@@ -258,6 +258,10 @@ void MainWindow::setupSimpleBars()
         connect(strip, &LabelStrip::scopeChanged, this, &MainWindow::setLabelScope);
         connect(strip, &LabelStrip::resetRequested, this, &MainWindow::resetLabel);
         connect(strip, &LabelStrip::alsoThereRequested, this, &MainWindow::alsoChangeThere);
+        connect(strip, &LabelStrip::designChosen, this, &MainWindow::goDesign);
+        connect(strip, &LabelStrip::newDesignRequested, this, &MainWindow::newDesign);
+        connect(strip, &LabelStrip::renameDesignRequested, this, &MainWindow::renameDesign);
+        connect(strip, &LabelStrip::deleteDesignRequested, this, &MainWindow::deleteDesign);
         connect(strip, &LabelStrip::countChanged, this, [this](int count) { setLabelCount(m_labelRecord, count); });
         connect(strip, &LabelStrip::fieldNamesChanged, this, [this](bool names) { setLabelDataView(!names); });
     }
