@@ -107,8 +107,13 @@ public:
     const output::SheetPlan& plan() const { return m_plan; }
     bool warning() const { return m_warn; }
 
+signals:
+    // Grösse geändert: der Dialog rechnet das Bild in der neuen Auflösung
+    void resized();
+
 protected:
     void paintEvent(QPaintEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
 
 private:
     bool dark() const;

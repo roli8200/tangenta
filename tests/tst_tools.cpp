@@ -47802,6 +47802,43 @@ private slots:
         }
     }
 
+    // Grösserer Druckdialog: die Einstellungen links bleiben gleich breit, nur die Vorschau rechts wächst (und wird schärfer)
+    void printDialogPreviewGrowsControlsStay()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        Options::instance().attach(m_editor.get());
+        drawRect(QRectF(20, 20, 80, 50));
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        PrintDialog dialog(*m_canvas, QStringLiteral("Test"));
+        dialog.setOutputFile(dir.filePath(QStringLiteral("probe.pdf")));
+        dialog.setPreviewOpen(true);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        dialog.flush();
+        auto* stack = dialog.findChild<QStackedWidget*>();
+        QVERIFY(stack);
+        const int controls = stack->width();
+        const QSize preview = dialog.preview()->size();
+        // «Ausrichtung anpassen (Hochformat)» ist ganz lesbar, auch bei der schmalen linken Seite
+        QComboBox* orient = dialog.orientationCombo();
+        QVERIFY2(orient->width() >= orient->fontMetrics().horizontalAdvance(orient->itemText(0)) + 20,
+                 qPrintable(QStringLiteral("%1 / %2").arg(orient->width()).arg(orient->itemText(0))));
+        dialog.resize(dialog.width() + 400, dialog.height() + 200);
+        QTRY_COMPARE(dialog.preview()->width(), preview.width() + 400);
+        QCOMPARE(stack->width(), controls);
+        QVERIFY2(dialog.preview()->height() >= preview.height() + 150, qPrintable(QString::number(dialog.preview()->height())));
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            QTest::qWait(400);
+            dialog.grab().save(shots + QStringLiteral("/print-dialog-wide.png"));
+        }
+        // Ohne Vorschau füllt die linke Seite den Dialog
+        dialog.setPreviewOpen(false);
+        QTRY_VERIFY(stack->width() > controls);
+        dialog.setPreviewOpen(true);
+    }
+
     // Ohne eingerichteten Drucker (Linux ohne CUPS) gibt der Haken «In Datei drucken (PDF)» den Knopf frei
     void printDialogToFileWithoutPrinter()
     {

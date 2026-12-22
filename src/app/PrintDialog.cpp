@@ -405,6 +405,12 @@ void PrintPreview::paintEvent(QPaintEvent*)
     p.drawRect(sheetRect);
 }
 
+void PrintPreview::resizeEvent(QResizeEvent* event)
+{
+    QWidget::resizeEvent(event);
+    emit resized();
+}
+
 bool PrintPreview::dark() const
 {
     return palette().color(QPalette::Window).lightness() < 128;
@@ -511,7 +517,8 @@ void PrintDialog::build()
     auto* paneLayout = new QHBoxLayout(pane);
     paneLayout->setContentsMargins(10, 10, 10, 10);
     paneLayout->setSpacing(12);
-    paneLayout->addWidget(m_stack, 1);
+    // Links die Einstellungen in ihrer natürlichen Breite; wird der Dialog grösser, wächst nur die Vorschau
+    paneLayout->addWidget(m_stack, 0);
     // Vorschau: ein ruhiges Feld rechts, auf- und zuklappbar
     m_previewPanel = new QWidget(pane);
     auto* right = new QVBoxLayout(m_previewPanel);
@@ -537,8 +544,18 @@ void PrintDialog::build()
     pager->addWidget(m_next);
     pager->addStretch();
     right->addLayout(pager);
-    m_previewPanel->setFixedWidth(250);
-    paneLayout->addWidget(m_previewPanel, 0);
+    m_previewPanel->setMinimumWidth(250);
+    m_previewPanel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    paneLayout->addWidget(m_previewPanel, 1);
+    // Grössere Vorschau: Bild in der neuen Auflösung (verzögert, solange am Rand gezogen wird)
+    auto* sharpen = new QTimer(this);
+    sharpen->setSingleShot(true);
+    sharpen->setInterval(150);
+    connect(sharpen, &QTimer::timeout, this, [this] {
+        if (!m_loading && previewOpen())
+            refreshPreview();
+    });
+    connect(m_preview, &PrintPreview::resized, sharpen, qOverload<>(&QTimer::start));
     root->addWidget(pane, 1);
     root->addSpacing(8);
 
@@ -668,6 +685,8 @@ void PrintDialog::setPreviewOpen(bool open)
         return;
     m_previewPanelSet = true;
     const int delta = m_previewPanel->width() + 12;
+    // Mit Vorschau bleibt die linke Seite gleich breit, ohne füllt sie den Dialog
+    m_stack->setSizePolicy(open ? QSizePolicy::Fixed : QSizePolicy::Preferred, QSizePolicy::Preferred);
     m_previewPanel->setVisible(open);
     if (isVisible())
         resize(std::max(minimumSizeHint().width(), width() + (open ? delta : -delta)), height());
@@ -718,7 +737,14 @@ QWidget* PrintDialog::buildGeneral()
     form->addWidget(m_printerSettings, 0, 2);
     form->addWidget(rowLabel(tr("Seite:"), target), 1, 0);
     m_orientation = new QComboBox(target);
+    // Der erste Eintrag bekommt später die wirksame Ausrichtung in Klammern: Breite gleich für den längeren Text bemessen
+    // (die linke Seite des Dialogs ist so breit wie ihr Inhalt)
+    // (die linke Seite des Dialogs ist so breit wie ihr Inhalt); in Zeichen, damit die Schrift nach dem Polieren zählt
+    const int fitChars = int(std::max(tr("Ausrichtung anpassen (%1)").arg(tr("Querformat")).size(),
+                                      tr("Ausrichtung anpassen (%1)").arg(tr("Hochformat")).size()));
     m_orientation->addItems({tr("Ausrichtung anpassen"), tr("Hochformat"), tr("Querformat")});
+    m_orientation->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    m_orientation->setMinimumContentsLength(fitChars + 3);
     form->addWidget(m_orientation, 1, 1);
     form->addWidget(rowLabel(tr("Status:"), target), 2, 0);
     m_status = new QLabel(target);
@@ -1346,7 +1372,9 @@ void PrintDialog::refreshPreview()
         const QMarginsF m = m_printer->pageLayout().minimumMargins();
         margin = std::max({m.left(), m.top(), m.right(), m.bottom()});
     }
-    QImage image = renderSheet(m_sheet, 800);
+    // Auflösung nach der Grösse der Vorschau (scharf auch im grossen Dialog), mindestens 800 Bildpunkte
+    const int longSide = std::clamp(int(std::lround(std::max(m_preview->width(), m_preview->height()) * m_preview->devicePixelRatioF())), 800, 2400);
+    QImage image = renderSheet(m_sheet, longSide);
     const printdlg::Settings s = fromWidgets();
     if (s.color == 1)
         image = image.convertToFormat(QImage::Format_Grayscale8);
