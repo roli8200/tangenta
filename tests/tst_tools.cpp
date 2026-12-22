@@ -6953,6 +6953,37 @@ private slots:
         }
     }
 
+    // Ordnerrücken: mit Strg+V eingefügte Titel bekommen das Jahr der Zeile darüber, wie mit «+ Etikett»
+    void labelPasteRowsTakeYearFromRowAbove()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Spines, Perspective::Advanced);
+        MainWindow& window = *w;
+        QCOMPARE(labelfill::tableFromOptions().columns(), QStringList({"Titel", "Jahr"}));
+        window.setLabelCell(0, 0, QStringLiteral("Rechnungen"));
+        window.setLabelCell(0, 1, QStringLiteral("2027"));
+        window.goLabel(0);
+        window.newLabel(); // «+ Etikett» bzw. Strg+Enter
+        window.setLabelCell(1, 0, QStringLiteral("Belege"));
+        labelfill::Table t = labelfill::tableFromOptions();
+        QCOMPARE(t.cell(1, 1), QStringLiteral("2027")); // das neue Etikett übernimmt das Jahr
+        const int at = t.rowCount() - 1;                 // die leere Schlusszeile
+        QVERIFY(t.rowIsEmpty(at));
+        window.pasteLabelCells(at, 0, {QStringList({"Steuern"}), QStringList({"Bank"}), QStringList({"Auto"})});
+        t = labelfill::tableFromOptions();
+        for (int r = at; r < at + 3; ++r)
+            QCOMPARE(t.cell(r, 1), QStringLiteral("2027"));
+        QCOMPARE(t.cell(at + 2, 0), QStringLiteral("Auto"));
+        QVERIFY(t.rowIsEmpty(t.rowCount() - 1)); // darunter wieder eine leere Zeile
+        // Über bestehende Zeilen eingefügt: nur die eingefügte Spalte ändert sich
+        window.setLabelCell(1, 1, QStringLiteral("2026"));
+        window.pasteLabelCells(1, 0, {QStringList({"Belege 2"})});
+        t = labelfill::tableFromOptions();
+        QCOMPARE(t.cell(1, 0), QStringLiteral("Belege 2"));
+        QCOMPARE(t.cell(1, 1), QStringLiteral("2026"));
+        resetLabelOptions();
+    }
+
     void labelWalkthroughSpinesTenTitles()
     {
         PerspectiveScope scope;
