@@ -731,6 +731,11 @@ QWidget* PrintDialog::buildGeneral()
     form->addWidget(m_comment, 4, 1);
     m_toFile = new QCheckBox(tr("In Datei drucken (PDF)"), target);
     form->addWidget(m_toFile, 4, 2, Qt::AlignRight);
+    // Ohne Drucker (Linux ohne CUPS) ist der Haken der einzige Weg: «Drucken» muss ihm folgen
+    connect(m_toFile, &QCheckBox::toggled, this, [this] {
+        if (!m_loading)
+            m_timer.start(0);
+    });
     v->addWidget(target);
 
     auto* lower = new QHBoxLayout;
@@ -1198,7 +1203,7 @@ void PrintDialog::refreshNow()
         m_sheetKey = key;
         m_sheetImage = QImage();
     }
-    m_print->setEnabled(!list.isEmpty() && pagesOk && (!m_outputFile.isEmpty() || !m_info.isNull()));
+    m_print->setEnabled(!list.isEmpty() && pagesOk && (!m_outputFile.isEmpty() || !m_info.isNull() || m_toFile->isChecked()));
     syncPrinter();
     refreshLayoutInfo();
     refreshProblems();

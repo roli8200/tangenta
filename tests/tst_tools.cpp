@@ -47660,6 +47660,25 @@ private slots:
         QVERIFY(!printdlg::loadStyle(name).has_value());
     }
 
+    // Ohne eingerichteten Drucker (Linux ohne CUPS) gibt der Haken «In Datei drucken (PDF)» den Knopf frei
+    void printDialogToFileWithoutPrinter()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        Options::instance().attach(m_editor.get());
+        PrintDialog dialog(*m_canvas, QStringLiteral("Test"));
+        dialog.show();
+        dialog.flush();
+        const bool noPrinter = QPrinterInfo::availablePrinterNames().isEmpty();
+        dialog.toFileCheck()->setChecked(false);
+        dialog.flush();
+        if (noPrinter)
+            QVERIFY(!dialog.printButton()->isEnabled());
+        dialog.toFileCheck()->setChecked(true);
+        dialog.flush();
+        QVERIFY2(dialog.printButton()->isEnabled(), noPrinter ? "kein Drucker: Haken muss «Drucken» freigeben" : "Drucker vorhanden");
+    }
+
     // Probleme-Reiter, Vorschau und Gemerktes im Dokument
     void printDialogProblemsPreviewAndMemory()
     {
