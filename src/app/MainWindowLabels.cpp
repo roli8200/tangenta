@@ -368,13 +368,35 @@ void MainWindow::pasteLabelCells(int row, int column, const QList<QStringList>& 
     labelfill::Table t = labelTable(&st);
     if (t.isEmpty() || cells.isEmpty())
         return;
-    // Aus Excel kopierte Zellen oder eine Liste von Zeilen: ab der Zelle, nötigenfalls neue Zeilen; leere Schlussszeile bleibt
+    // Aus Excel kopierte Zellen oder eine Liste von Zeilen: ab der Zelle, nötigenfalls neue Zeilen; leere Schlussszeile bleibt.
+    // Zeilen, die vorher leer waren, werden wie mit «+ Etikett» angelegt: die übrigen Spalten (zum Beispiel das Jahr der
+    // Ordnerrücken) und die Gestaltung kommen von der Zeile darüber; bei einer importierten Liste nur die gebundenen
+    // Textspalten, sonst stünde die Adresse doppelt da
+    QStringList base;
+    int baseDesign = 0;
+    if (row > 0 && row - 1 < t.rowCount() && !t.rowIsEmpty(row - 1)) {
+        base = t.row(row - 1);
+        baseDesign = t.design(row - 1);
+        if (!t.source.isEmpty()) {
+            const QStringList cols = t.columns();
+            for (int c = 0; c < base.size() && c < cols.size(); ++c)
+                if (!t.bind.contains(cols[c]))
+                    base[c].clear();
+        }
+    }
     int r = row;
     for (const QStringList& line : cells) {
         while (r >= t.rowCount())
             t.addRow();
+        const bool fresh = t.rowIsEmpty(r);
         for (int k = 0; k < line.size() && column + k < t.columnCount(); ++k)
             t.setCell(r, column + k, line[k].trimmed());
+        if (fresh && !base.isEmpty()) {
+            for (int c = 0; c < base.size() && c < t.columnCount(); ++c)
+                if ((c < column || c >= column + line.size()) && t.cell(r, c).isEmpty())
+                    t.setCell(r, c, base[c]);
+            t.setDesign(r, baseDesign);
+        }
         ++r;
     }
     if (!t.rowIsEmpty(t.rowCount() - 1))
