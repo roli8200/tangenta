@@ -486,6 +486,17 @@ void SimpleLabelPanel::applyOpen()
 
 bool SimpleLabelPanel::eventFilter(QObject* watched, QEvent* event)
 {
+    // Strg+V und Entf gehören der Liste, nicht den gleichnamigen Befehlen des Hauptfensters (sonst landet der Text in
+    // «Fortgeschritten» auf der Zeichenfläche): die Kürzel zurückhalten, dann kommt der Tastendruck hier an
+    if (watched == m_table && event->type() == QEvent::ShortcutOverride) {
+        auto* key = static_cast<QKeyEvent*>(event);
+        QWidget* focus = QApplication::focusWidget();
+        const bool editing = focus && focus != m_table && m_table->isAncestorOf(focus);
+        if (!editing && ((key->key() == Qt::Key_Delete && key->modifiers() == Qt::NoModifier) || key->matches(QKeySequence::Paste))) {
+            event->accept();
+            return true;
+        }
+    }
     if (watched == m_table && event->type() == QEvent::KeyPress) {
         auto* key = static_cast<QKeyEvent*>(event);
         QWidget* focus = QApplication::focusWidget();

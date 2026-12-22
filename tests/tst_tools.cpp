@@ -297,6 +297,8 @@
 #include <QBuffer>
 #include <QPrinter>
 #include <QPrinterInfo>
+#include <QPrintPreviewDialog>
+#include <QPrintPreviewWidget>
 #include <QComboBox>
 #include <QDir>
 #include <QFile>
@@ -4014,6 +4016,51 @@ private slots:
             theme::apply(theme::Scheme::Light);
         }
         resetLabelOptions();
+    }
+
+    // Strg+V in der Liste des Andockfensters (Fortgeschritten): jede Zeile wird ein Etikett, nichts landet auf der Zeichenfläche
+    void labelListPasteWithShortcutInAdvanced()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Captions);
+        window.newLabelDocument();
+        drive->deleteLater();
+        QTRY_VERIFY(window.labelDock()->isVisible());
+        Editor& ed = window.canvas()->editor();
+        window.setLabelCell(0, 0, QStringLiteral("Rechnungen"));
+        auto countObjects = [&ed] {
+            int n = 0;
+            const Page& page = ed.currentPage();
+            for (int l = 0; l < page.childCount(); ++l)
+                n += page.child(l)->childCount();
+            return n;
+        };
+        const int objects = countObjects();
+        window.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        QTableWidget* table = window.labelPanel()->table();
+        table->setFocus();
+        table->setCurrentCell(1, 0);
+        QTRY_VERIFY(table->hasFocus());
+        QApplication::clipboard()->setText(QStringLiteral("Belege\nSteuern\nBank\n"));
+        QTest::keyClick(table, Qt::Key_V, Qt::ControlModifier);
+        labelfill::Table t = labelfill::tableFromOptions();
+        QCOMPARE(t.activeRows(true).size(), 4);
+        QCOMPARE(t.cell(3, 0), QStringLiteral("Bank"));
+        QCOMPARE(countObjects(), objects); // kein neuer Text auf der Zeichenfläche
+        // Entf löscht die gewählte Zeile der Liste, nicht ein Objekt auf der Zeichenfläche
+        table->clearSelection();
+        table->selectRow(3);
+        QTest::keyClick(table, Qt::Key_Delete);
+        QCOMPARE(labelfill::tableFromOptions().activeRows(true).size(), 3);
+        QCOMPARE(countObjects(), objects);
     }
 
     // Fall C: Namen für Ablagekästchen aus einer getippten Liste; Spalten, Felder, Nummern
@@ -47658,6 +47705,120 @@ private slots:
         printdlg::removeStyle(name);
         QVERIFY(!printdlg::styleNames().contains(name));
         QVERIFY(!printdlg::loadStyle(name).has_value());
+    }
+
+    // Druckvorschau öffnen (Datei › Druckvorschau … oder der Knopf im Druckdialog), Seiten zählen, dunkle Bildpunkte
+    // der gezeichneten Vorschau zählen, schliessen
+    static void lookAtPrintPreview(const std::function<void()>& open, int* pages, int* ink, const QString& shot = QString())
+    {
+        *pages = -1;
+        *ink = -1;
+        int ticks = 0;
+        auto* timer = new QTimer(qApp);
+        timer->setInterval(50);
+        QObject::connect(timer, &QTimer::timeout, qApp, [=]() mutable {
+            auto* d = qobject_cast<QPrintPreviewDialog*>(QApplication::activeModalWidget());
+            if (!d || ++ticks < 6)
+                return;
+            auto* w = d->findChild<QPrintPreviewWidget*>();
+            *pages = w ? w->pageCount() : -2;
+            if (w) {
+                w->fitInView();
+                QCoreApplication::processEvents();
+                const QImage img = w->grab().toImage();
+                if (!shot.isEmpty() && !qEnvironmentVariable("VEK_SCREENSHOT_DIR").isEmpty())
+                    img.save(qEnvironmentVariable("VEK_SCREENSHOT_DIR") + QLatin1Char('/') + shot + QStringLiteral(".png"));
+                int n = 0;
+                for (int y = 0; y < img.height(); ++y)
+                    for (int x = 0; x < img.width(); ++x)
+                        if (qGray(img.pixel(x, y)) < 70)
+                            ++n;
+                *ink = n;
+            }
+            timer->stop();
+            timer->deleteLater();
+            d->reject();
+        });
+        timer->start();
+        open();
+    }
+
+    void printPreviewShowsPages()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        clearLabelGlobals();
+        saveLabelMyAddress(QStringLiteral("Muster AG"), QStringLiteral("Bahnhofstrasse 1"), QStringLiteral("8000"), QStringLiteral("Zürich"));
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        if (window.isDocumentless())
+            window.findChild<QAction*>(QStringLiteral("fileNew"))->trigger();
+        QVERIFY(!window.isDocumentless());
+        QAction* preview = nullptr;
+        for (QAction* a : window.findChildren<QAction*>())
+            if (a->text() == QStringLiteral("Druck&vorschau …"))
+                preview = a;
+        QVERIFY(preview);
+        // Normales Dokument mit einem schwarzen Rechteck
+        Editor& ed = window.canvas()->editor();
+        auto rect = std::make_unique<RectangleObject>(QSizeF(120, 80));
+        rect->setTransform(QTransform::fromTranslate(40, 60));
+        Style st = rect->style();
+        st.fill = Fill::solid(Color(0, 0, 0));
+        rect->setStyle(st);
+        ed.addObject(std::move(rect), QStringLiteral("R"));
+        int pages = 0, ink = 0;
+        lookAtPrintPreview([&] { preview->trigger(); }, &pages, &ink, QStringLiteral("preview-normal"));
+        qInfo() << "normal: pages" << pages << "ink" << ink;
+        QVERIFY2(pages >= 1, qPrintable(QString::number(pages)));
+        QVERIFY2(ink > 500, qPrintable(QString::number(ink)));
+        // Etiketten (Absender, ganzer Bogen)
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Sender);
+        window.newLabelDocument();
+        drive->deleteLater();
+        QVERIFY(Options::instance().integer(QStringLiteral("doc/label/labels")) == 1);
+        lookAtPrintPreview([&] { preview->trigger(); }, &pages, &ink, QStringLiteral("preview-labels"));
+        qInfo() << "labels: pages" << pages << "ink" << ink;
+        QVERIFY2(pages >= 1, qPrintable(QString::number(pages)));
+        QVERIFY2(ink > 200, qPrintable(QString::number(ink)));
+        // Knopf «Druckvorschau» im Druckdialog (Etiketten): derselbe Inhalt
+        {
+            PrintDialog dialog(*window.canvas(), QStringLiteral("Test"), &window);
+            dialog.show();
+            dialog.flush();
+            QPushButton* full = nullptr;
+            for (QPushButton* b : dialog.findChildren<QPushButton*>())
+                if (b->text() == QStringLiteral("Druckvorschau"))
+                    full = b;
+            QVERIFY(full);
+            lookAtPrintPreview([&] { full->click(); }, &pages, &ink, QStringLiteral("preview-dialog-labels"));
+            qInfo() << "dialog labels: pages" << pages << "ink" << ink;
+            QVERIFY2(pages >= 1, qPrintable(QString::number(pages)));
+            QVERIFY2(ink > 200, qPrintable(QString::number(ink)));
+        }
+    }
+
+    // Ohne eingerichteten Drucker (Linux ohne CUPS) gibt der Haken «In Datei drucken (PDF)» den Knopf frei
+    void printDialogToFileWithoutPrinter()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        Options::instance().attach(m_editor.get());
+        PrintDialog dialog(*m_canvas, QStringLiteral("Test"));
+        dialog.show();
+        dialog.flush();
+        const bool noPrinter = QPrinterInfo::availablePrinterNames().isEmpty();
+        dialog.toFileCheck()->setChecked(false);
+        dialog.flush();
+        if (noPrinter)
+            QVERIFY(!dialog.printButton()->isEnabled());
+        dialog.toFileCheck()->setChecked(true);
+        dialog.flush();
+        QVERIFY2(dialog.printButton()->isEnabled(), noPrinter ? "kein Drucker: Haken muss «Drucken» freigeben" : "Drucker vorhanden");
     }
 
     // Probleme-Reiter, Vorschau und Gemerktes im Dokument

@@ -176,6 +176,7 @@ public:
     QPrinter* printer() const { return m_printer.get(); }
     QListWidget* problemList() const { return m_problems; }
     QPushButton* printButton() const { return m_print; }
+    QCheckBox* toFileCheck() const { return m_toFile; }
     QLineEdit* pagesEdit() const { return m_pagesEdit; }
     QComboBox* duplexCombo() const { return m_duplex; }
 
