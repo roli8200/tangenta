@@ -128,9 +128,12 @@ private:
 };
 
 // Der Seitenstreifen der Etiketten: die fertigen Bögen mit den echten Daten (Bogen 1, Bogen 2 …). Ein Klick auf ein Etikett führt zu
-// ihm, ein Klick auf einen freien Platz legt ein neues Etikett an; mit «Benutzte Plätze …» (Markiermodus, «Fertig») schaltet ein Klick
-// auf einen Platz des ersten Bogens «schon benutzt» um (ersetzt «Beginnen bei Etikett Nr.»). Das jetzige Etikett hat einen Rahmen,
-// Etiketten mit eigenen Werten einen Punkt. Drucken und Probedruck darunter. Die Bögen werden erst gezeichnet, wenn sie sichtbar sind.
+// ihm, ein Klick auf einen freien Platz legt ein neues Etikett an. Abschnitt 4 «Drucken» folgt dem Ablauf (ROKA 22.12.2026): über der
+// Vorschau der angebrochene Bogen («Bogen schon angebrochen?» bzw. «9 Plätze schon benutzt» und «Benutzte Plätze markieren …»), dann
+// die Bögen, unten abgesetzt «Probedruck» und «Drucken». Im Markiermodus steht über der Vorschau ein blaues Band mit der Anleitung und
+// «Fertig», die Vorschau hat einen blauen Rahmen und ein Klick auf einen Platz des ersten Bogens schaltet «schon benutzt» um (ersetzt
+// «Beginnen bei Etikett Nr.»); Drucken und Probedruck warten bis «Fertig». Das jetzige Etikett hat einen Rahmen, Etiketten mit eigenen
+// Werten einen Punkt. Die Bögen werden erst gezeichnet, wenn sie sichtbar sind.
 class SimpleLabelSheets : public QWidget {
     Q_OBJECT
 
@@ -153,7 +156,7 @@ public:
     QWidget* sheetPart() const { return m_sheetPart.data(); }
     LabelSectionHeader* sheetHeader() const { return m_sheetHeader; }
     QPushButton* changeButton() const { return m_change; }
-    // Andockfenster (Fortgeschritten): zuklappbar, «Bogen wechseln …», Knöpfe zu zweit; sonst (Einfach) schmale Spalte
+    // Andockfenster (Fortgeschritten): zuklappbar, «Bogen wechseln …», Knöpfe nebeneinander; sonst (Einfach) schmale Spalte, untereinander
     void setDockMode(bool dock);
     // «Avery Zweckform 3474 · 70 × 37 mm · 24 je Bogen» (Kopfzeile, nur im Andockfenster)
     void setSheetText(const QString& text);
@@ -164,8 +167,14 @@ public:
     QPushButton* printButton() const { return m_print; }
     QPushButton* proofButton() const { return m_proof; }
     QLabel* hintLabel() const { return m_hint; }
+    // «Benutzte Plätze markieren …» (startet den Markiermodus) und «Fertig» im blauen Band (beendet ihn)
     QPushButton* usedButton() const { return m_usedButton; }
-    // Markiermodus «Benutzte Plätze …»: Klick schaltet «schon benutzt» um; sonst führt ein Klick zum Etikett
+    QPushButton* usedDoneButton() const { return m_usedDone; }
+    QWidget* usedRow() const { return m_usedRow; }
+    QWidget* usedBand() const { return m_usedBand; }
+    QLabel* usedInfoLabel() const { return m_usedInfo; }
+    QLabel* usedBandLabel() const { return m_usedBandText; }
+    // Markiermodus: Klick schaltet «schon benutzt» um; sonst führt ein Klick zum Etikett
     bool usedMode() const { return m_usedMode; }
     void setUsedMode(bool on);
     // Zeile (Etikett) auf einem Platz eines Bogens (-1 = leer oder benutzt) und Zeile des jetzigen Etiketts
@@ -192,6 +201,7 @@ private:
     friend class SheetView;
     void rebuild();
     void applyOpen();
+    void updateUsedTexts();
 
     Canvas& m_canvas;
     QScrollArea* m_scroll = nullptr;
@@ -211,6 +221,13 @@ private:
     QLabel* m_printNote = nullptr;
     bool m_dock = false;
     QPushButton* m_usedButton = nullptr;
+    QWidget* m_usedRow = nullptr;
+    QGridLayout* m_usedGrid = nullptr;
+    QLabel* m_usedInfo = nullptr;
+    QFrame* m_usedBand = nullptr;
+    QGridLayout* m_usedBandGrid = nullptr;
+    QLabel* m_usedBandText = nullptr;
+    QPushButton* m_usedDone = nullptr;
     QPushButton* m_print = nullptr;
     QPushButton* m_proof = nullptr;
     QTimer* m_timer = nullptr;

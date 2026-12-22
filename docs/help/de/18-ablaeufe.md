@@ -174,7 +174,7 @@ Sie wollen zehn Ordnerrücken beschriften: Jeder hat einen anderen Titel, einer 
 3. **Etwas für alle ändern:** Schalten Sie für das Jahr auf **Alle Etiketten**, dann gilt es für alle Ordner. Schalten Sie danach zurück auf **Nur dieses Etikett**.
 4. **Weitere Etiketten:** Drücken Sie `Strg+Enter` (oder **+ Etikett** über der Tabelle) und tippen Sie «Belege» über den markierten Text. So weiter bis Etikett 10. Mehrere Titel auf einmal fügen Sie mit `Strg+V` in die Liste ein.
 5. **Ein Etikett anders machen:** Blättern Sie mit ◀ ▶ (oder einem Klick im Bogen) zu «Steuern», wählen Sie Rot und tippen Sie «2026». Das Etikett hat danach im Bogen einen Punkt; **Wie die anderen** nimmt das Eigene zurück.
-6. **Angebrochenen Bogen:** Klicken Sie **Benutzte Plätze …**, dann die schon beklebten Plätze, und schliessen Sie mit **Fertig**.
+6. **Angebrochenen Bogen:** Klicken Sie unter **4 Drucken** auf **Benutzte Plätze markieren …**. Ein blaues Band erscheint über der Vorschau: Klicken Sie die schon beklebten Plätze an und schliessen Sie mit **Fertig** im Band. Danach steht dort, wie viele Plätze schon benutzt sind.
 7. **Drucken:** Zuerst **Probedruck** auf gewöhnliches Papier, dann **Drucken**. Bei zehn Etiketten und 7 je Bogen entstehen 2 Bogen (7 und 3 Etiketten); der Rest bleibt frei.
 
 > **Tipp:** Hat ein Etikett eine eigene Farbe und Sie ändern bei **Alle Etiketten** die Farbe, behält es seine eigene und TANGENTA nennt es unter der Leiste. **Auch dort ändern** übernimmt die neue Farbe auch dort.
