@@ -26,6 +26,7 @@ QString buttonCss()
         QPushButton[lbtn="true"]:disabled, QToolButton[lbtn="true"]:disabled { color: @disabledText; background: transparent; border-color: @dropBorder; }
         QPushButton[lbtn="true"][accent="true"], QToolButton[lbtn="true"][accent="true"] { background: @blue; color: @{#ffffff|#0f2340}; border: 1px solid @blue; }
         QPushButton[lbtn="true"][accent="true"]:hover, QToolButton[lbtn="true"][accent="true"]:hover { background: @darkBlue; border-color: @darkBlue; }
+        QPushButton[lbtn="true"][accent="true"]:disabled, QToolButton[lbtn="true"][accent="true"]:disabled { background: @{#b7cdea|#2a3a52}; border-color: @{#b7cdea|#2a3a52}; color: @{#f4f7fb|#7d8ea8}; }
         QPushButton[lbtn="true"][flatlink="true"], QToolButton[lbtn="true"][flatlink="true"] { background: transparent; border: 0; color: @blue; padding: 0 4px; }
         QPushButton[lbtn="true"][flatlink="true"]:hover, QToolButton[lbtn="true"][flatlink="true"]:hover { text-decoration: underline; }
         QPushButton[lbtn="true"][flatlink="true"]:disabled { color: @disabledText; background: transparent; border: 0; }
