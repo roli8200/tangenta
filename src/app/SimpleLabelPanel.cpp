@@ -8,6 +8,7 @@
 #include "Options.h"
 #include "Theme.h"
 
+#include <QAbstractButton>
 #include <QApplication>
 #include <QClipboard>
 #include <QEvent>
@@ -34,6 +35,7 @@
 #include <QToolButton>
 #include <QToolTip>
 #include <QVBoxLayout>
+#include <QWheelEvent>
 
 #include <algorithm>
 
@@ -660,7 +662,7 @@ protected:
         if (row >= 0) {
             emit m_owner.labelClicked(row);
         } else if (m_index == 0 && m_owner.m_used.contains(slot)) {
-            QToolTip::showText(e->globalPosition().toPoint(), tr("Schon benutzter Platz: mit «Benutzte Plätze markieren …» wieder frei machen"), this);
+            QToolTip::showText(e->globalPosition().toPoint(), tr("Schon benutzter Platz: mit «Benutzte Plätze markieren» wieder frei machen"), this);
         } else if (m_owner.m_currentRow >= 0) {
             emit m_owner.freeSlotClicked();
         }
@@ -701,6 +703,56 @@ private:
     QImage m_image;
 };
 
+// Papierfläche der Karte: zeichnet unter dem jetzigen Bogen einen weichen Schatten; das Mausrad blättert (ab zwei Bögen)
+class SheetPaper : public QWidget {
+public:
+    explicit SheetPaper(SimpleLabelSheets& owner) : QWidget(&owner), m_owner(owner)
+    {
+        setObjectName(QStringLiteral("simpleLabelPaper"));
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QWidget* v = m_owner.sheetWidget(m_owner.m_page);
+        if (!v || !v->isVisible())
+            return;
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing, true);
+        p.setPen(Qt::NoPen);
+        const QRectF r(v->geometry());
+        const int strength = theme::isDark() ? 2 : 1;
+        for (int i = 9; i >= 1; --i) {
+            p.setBrush(QColor(0, 0, 0, std::max(1, (10 - i) * strength)));
+            p.drawRoundedRect(r.adjusted(-i, -i + 3, i, i + 3), i + 1, i + 1);
+        }
+    }
+
+    void resizeEvent(QResizeEvent* e) override
+    {
+        QWidget::resizeEvent(e);
+        m_owner.layoutSheets();
+    }
+
+    void wheelEvent(QWheelEvent* e) override
+    {
+        if (m_owner.m_usedMode || m_owner.m_sheets < 2) {
+            e->ignore();
+            return;
+        }
+        m_wheel += e->angleDelta().y();
+        while (std::abs(m_wheel) >= 120) {
+            m_owner.showSheet(m_owner.m_page + (m_wheel < 0 ? 1 : -1));
+            m_wheel += m_wheel < 0 ? 120 : -120;
+        }
+        e->accept();
+    }
+
+private:
+    SimpleLabelSheets& m_owner;
+    int m_wheel = 0;
+};
+
 SimpleLabelSheets::~SimpleLabelSheets()
 {
     if (m_sheetPart && !m_sheetPart->parentWidget())
@@ -736,14 +788,17 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
     m_sheetNote->setProperty("muted", true);
     partLayout->addWidget(m_sheetNote);
     partLayout->addWidget(m_sheetBody);
-    // Abschnitt 4 «Drucken» nach dem Ablauf: angebrochener Bogen («Benutzte Plätze markieren …»), die Bogenvorschau, unten «Probedruck» | «Drucken»
+    // Abschnitt 4 «Drucken» (ROKA 22.12.2026): eine ruhige Karte mit dem ganzen jetzigen Bogen als Papier (weicher Schatten, mittig,
+    // nichts abgeschnitten). Oben in der Karte eine schmale Leiste: «Bogen 1 von 2» mit ‹ ›, rechts der Schalter «Benutzte Plätze
+    // markieren». Im Markiermodus wird die Leiste hellblau, zeigt die Anleitung und «Fertig», die Karte bekommt einen blauen Rand.
+    // Unter der Karte rechts «Probedruck» und «Drucken» (blau).
     m_header = new LabelSectionHeader(tr("4  Drucken"), QStringLiteral("sheets"), this);
     outer->addWidget(m_header);
     m_body = new QWidget(this);
     m_body->setObjectName(QStringLiteral("simpleLabelSheetsBody"));
     auto* body = new QVBoxLayout(m_body);
-    body->setContentsMargins(0, 0, 0, 0);
-    body->setSpacing(8);
+    body->setContentsMargins(0, 2, 0, 0);
+    body->setSpacing(10);
     outer->addWidget(m_body, 1);
     m_printNote = new QLabel(m_body);
     m_printNote->setObjectName(QStringLiteral("simpleLabelPrintNote"));
@@ -755,56 +810,48 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
     m_hint->setWordWrap(true);
     m_hint->setProperty("muted", true);
     body->addWidget(m_hint);
-    // Angebrochener Bogen, vor der Vorschau (er betrifft den Bogen, nicht das Drucken): links leise «Bogen schon angebrochen?» bzw.
-    // «9 Plätze schon benutzt», rechts «Benutzte Plätze markieren …» (schmale Spalte: untereinander)
-    m_usedRow = new QWidget(m_body);
-    m_usedRow->setObjectName(QStringLiteral("simpleLabelUsedRow"));
-    m_usedGrid = new QGridLayout(m_usedRow);
-    m_usedGrid->setContentsMargins(0, 0, 0, 0);
-    m_usedGrid->setHorizontalSpacing(8);
-    m_usedGrid->setVerticalSpacing(4);
-    m_usedInfo = new QLabel(m_usedRow);
-    m_usedInfo->setObjectName(QStringLiteral("simpleLabelUsedInfo"));
-    m_usedInfo->setWordWrap(true);
-    m_usedInfo->setProperty("muted", true);
-    m_usedButton = new QPushButton(tr("Benutzte Plätze markieren …"), m_usedRow);
+    m_card = new QFrame(m_body);
+    m_card->setObjectName(QStringLiteral("simpleLabelSheetCard"));
+    auto* card = new QVBoxLayout(m_card);
+    card->setContentsMargins(1, 1, 1, 1);
+    card->setSpacing(0);
+    m_bar = new QWidget(m_card);
+    m_bar->setObjectName(QStringLiteral("simpleLabelSheetBar"));
+    m_bar->setAttribute(Qt::WA_StyledBackground, true);
+    m_barGrid = new QGridLayout(m_bar);
+    m_barGrid->setContentsMargins(12, 6, 6, 6);
+    m_barGrid->setHorizontalSpacing(4);
+    m_barGrid->setVerticalSpacing(6);
+    m_pageLabel = new QLabel(m_bar);
+    m_pageLabel->setObjectName(QStringLiteral("simpleLabelPageLabel"));
+    m_prevSheet = new QToolButton(m_bar);
+    m_prevSheet->setObjectName(QStringLiteral("simpleLabelPrevSheet"));
+    m_prevSheet->setText(QStringLiteral("‹"));
+    m_prevSheet->setToolTip(tr("Vorheriger Bogen"));
+    m_nextSheet = new QToolButton(m_bar);
+    m_nextSheet->setObjectName(QStringLiteral("simpleLabelNextSheet"));
+    m_nextSheet->setText(QStringLiteral("›"));
+    m_nextSheet->setToolTip(tr("Nächster Bogen"));
+    m_barSpring = new QWidget(m_bar);
+    m_barSpring->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Minimum);
+    m_markText = new QLabel(m_bar);
+    m_markText->setObjectName(QStringLiteral("simpleLabelMarkText"));
+    m_markText->setWordWrap(true);
+    m_markText->setTextFormat(Qt::RichText);
+    m_markText->setText(QStringLiteral("<b>%1</b> %2").arg(tr("Benutzte Plätze:").toHtmlEscaped(),
+                                                           tr("Klicken Sie auf die schon beklebten Plätze.").toHtmlEscaped()));
+    m_usedButton = new QPushButton(m_bar);
     m_usedButton->setObjectName(QStringLiteral("simpleLabelUsedButton"));
-    m_usedButton->setToolTip(tr("Plätze markieren, die auf dem Bogen schon beklebt sind; die Etiketten rücken nach"));
-    body->addWidget(m_usedRow);
-    // Markiermodus: blaues Band mit der Anleitung und dem einen Ausweg «Fertig» (statt der Zeile darüber)
-    m_usedBand = new QFrame(m_body);
-    m_usedBand->setObjectName(QStringLiteral("simpleLabelUsedBand"));
-    m_usedBandGrid = new QGridLayout(m_usedBand);
-    m_usedBandGrid->setContentsMargins(10, 6, 8, 6);
-    m_usedBandGrid->setHorizontalSpacing(10);
-    m_usedBandGrid->setVerticalSpacing(6);
-    m_usedBandText = new QLabel(m_usedBand);
-    m_usedBandText->setObjectName(QStringLiteral("simpleLabelUsedBandText"));
-    m_usedBandText->setWordWrap(true);
-    m_usedBandText->setTextFormat(Qt::RichText);
-    m_usedBandText->setText(QStringLiteral("<b>%1</b><br>%2").arg(
-        tr("Benutzte Plätze markieren").toHtmlEscaped(),
-        tr("Klicken Sie auf die schon beklebten Plätze. Nochmals klicken gibt einen Platz frei.").toHtmlEscaped()));
-    m_usedDone = new QPushButton(tr("Fertig"), m_usedBand);
+    m_usedDone = new QPushButton(tr("Fertig"), m_bar);
     m_usedDone->setObjectName(QStringLiteral("simpleLabelUsedDone"));
     m_usedDone->setToolTip(tr("Markieren beenden"));
-    body->addWidget(m_usedBand);
-    m_scroll = new QScrollArea(m_body);
-    m_scroll->setObjectName(QStringLiteral("simpleLabelSheetsScroll"));
-    m_scroll->setWidgetResizable(true);
-    m_scroll->setFrameShape(QFrame::NoFrame);
-    m_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    m_host = new QWidget;
-    m_hostLayout = new QVBoxLayout(m_host);
-    m_hostLayout->setContentsMargins(0, 0, 0, 0);
-    m_hostLayout->setSpacing(8);
-    m_scroll->setWidget(m_host);
-    body->addWidget(m_scroll, 1);
-    // Fuss des Abschnitts, mit einer feinen Linie abgesetzt: «Probedruck» und «Drucken» (blau, der eine Knopf dieses Abschnitts)
-    auto* rule = new QFrame(m_body);
-    rule->setObjectName(QStringLiteral("simpleLabelPrintRule"));
-    rule->setFixedHeight(1);
-    body->addWidget(rule);
+    m_paper = new SheetPaper(*this);
+    m_paper->setParent(m_card);
+    m_paper->setMinimumHeight(170);
+    card->addWidget(m_bar);
+    card->addWidget(m_paper, 1);
+    body->addWidget(m_card, 1);
+    // Unter der Karte: «Probedruck» (hell) und «Drucken» (blau), rechts; in der schmalen Spalte untereinander
     m_change->setObjectName(QStringLiteral("simpleLabelSheetChange"));
     m_change->setToolTip(tr("Anderen Etikettenbogen wählen"));
     m_proof = new QPushButton(tr("Probedruck"), m_body);
@@ -818,19 +865,50 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
     m_buttons->setVerticalSpacing(6);
     body->addLayout(m_buttons);
     labelui::style(m_change);
-    labelui::style(m_usedButton);
-    labelui::style(m_usedDone, true);
-    labelui::style(m_proof);
-    labelui::style(m_print, true);
+    for (QAbstractButton* b : {static_cast<QAbstractButton*>(m_usedButton), static_cast<QAbstractButton*>(m_usedDone),
+                               static_cast<QAbstractButton*>(m_proof), static_cast<QAbstractButton*>(m_print),
+                               static_cast<QAbstractButton*>(m_prevSheet), static_cast<QAbstractButton*>(m_nextSheet)}) {
+        b->setCursor(Qt::PointingHandCursor);
+        b->setFocusPolicy(Qt::NoFocus);
+    }
+    // «accent» kennzeichnet wie bei den anderen Abschnitten den einen blauen Knopf (eigener Stil unten, nicht labelui)
+    m_print->setProperty("accent", true);
+    m_usedDone->setProperty("accent", true);
     theme::bind(this, [this] {
-        // Die Vorschau hat immer einen Rahmen von 2 px (sonst durchsichtig), damit sie im Markiermodus nicht springt
-        setStyleSheet(labelui::buttonCss() + theme::css(QStringLiteral(R"(
+        setStyleSheet(theme::css(QStringLiteral(R"(
             QLabel[muted="true"] { color: @mutedText; }
-            QFrame#simpleLabelUsedBand { background: @{#e8f1fc|#24364f}; border: 1px solid @{#9fbbe0|#4a6a96}; border-left: 4px solid @blue; border-radius: 4px; }
-            QFrame#simpleLabelUsedBand QLabel { color: @text; background: transparent; border: 0; }
-            QScrollArea#simpleLabelSheetsScroll { border: 2px solid transparent; border-radius: 4px; background: transparent; }
-            QScrollArea#simpleLabelSheetsScroll[marking="true"] { border-color: @blue; }
-            QFrame#simpleLabelPrintRule { background: @fieldBorder; border: 0; }
+            QFrame#simpleLabelSheetCard { background: @{#e9ecf1|#1b1f26}; border: 1px solid @{#d9dee6|#2e3440}; border-radius: 8px; }
+            QFrame#simpleLabelSheetCard[marking="true"] { border-color: @blue; }
+            QWidget#simpleLabelSheetBar { background: transparent; border: 0; border-bottom: 1px solid @{#d9dee6|#2e3440};
+                                          border-top-left-radius: 7px; border-top-right-radius: 7px; }
+            QWidget#simpleLabelSheetBar[marking="true"] { background: @{#e2ecfa|#1f3149}; border-bottom-color: @{#bccfeb|#34507a}; }
+            QLabel#simpleLabelPageLabel { color: @mutedText; font-weight: 600; }
+            QLabel#simpleLabelMarkText { color: @text; background: transparent; }
+            QToolButton#simpleLabelPrevSheet, QToolButton#simpleLabelNextSheet {
+                border: 0; border-radius: 11px; padding: 0; min-width: 22px; max-width: 22px; min-height: 22px; max-height: 22px;
+                background: transparent; color: @text; font-size: 16px; }
+            QToolButton#simpleLabelPrevSheet:hover, QToolButton#simpleLabelNextSheet:hover { background: @{#dce1e8|#2b323d}; }
+            QToolButton#simpleLabelPrevSheet:disabled, QToolButton#simpleLabelNextSheet:disabled { color: @disabledText; }
+            QPushButton#simpleLabelUsedButton {
+                background: @{#ffffff|#262c36}; border: 1px solid @{#cdd3dc|#3a4250}; border-radius: 12px; padding: 0 12px;
+                min-height: 24px; max-height: 24px; color: @text; }
+            QPushButton#simpleLabelUsedButton:hover { border-color: @blue; color: @blue; }
+            QPushButton#simpleLabelUsedButton:pressed { background: @{#eef3fb|#22344d}; }
+            QPushButton#simpleLabelUsedDone {
+                background: @blue; border: 1px solid @blue; border-radius: 12px; padding: 0 16px; min-height: 24px; max-height: 24px;
+                color: @{#ffffff|#0f2340}; font-weight: 600; }
+            QPushButton#simpleLabelUsedDone:hover { background: @darkBlue; border-color: @darkBlue; }
+            QPushButton#simpleLabelProof {
+                background: @{#ffffff|#262c36}; border: 1px solid @{#cdd3dc|#3a4250}; border-radius: 6px; padding: 0 18px;
+                min-height: 30px; max-height: 30px; color: @text; }
+            QPushButton#simpleLabelProof:hover { background: @{#f4f6f9|#2d3440}; border-color: @{#b5bdc9|#4a5363}; }
+            QPushButton#simpleLabelProof:pressed { background: @{#e9ecf1|#232831}; }
+            QPushButton#simpleLabelPrint {
+                background: @blue; border: 1px solid @blue; border-radius: 6px; padding: 0 26px; min-height: 30px; max-height: 30px;
+                color: @{#ffffff|#0f2340}; font-weight: 600; }
+            QPushButton#simpleLabelPrint:hover { background: @darkBlue; border-color: @darkBlue; }
+            QPushButton#simpleLabelProof:disabled, QPushButton#simpleLabelPrint:disabled {
+                background: @{#e6e9ee|#22272f}; border-color: @{#e6e9ee|#22272f}; color: @disabledText; }
         )")));
         fitButtons();
     });
@@ -838,9 +916,10 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
         m_sheetPart->setStyleSheet(labelui::buttonCss() + theme::css(QStringLiteral("QLabel[muted=\"true\"] { color: @mutedText; }")));
         fitButtons();
     });
-    m_scroll->setMinimumHeight(110);
     connect(m_usedButton, &QPushButton::clicked, this, [this] { setUsedMode(true); });
     connect(m_usedDone, &QPushButton::clicked, this, [this] { setUsedMode(false); });
+    connect(m_prevSheet, &QToolButton::clicked, this, [this] { showSheet(m_page - 1); });
+    connect(m_nextSheet, &QToolButton::clicked, this, [this] { showSheet(m_page + 1); });
     connect(m_print, &QPushButton::clicked, this, &SimpleLabelSheets::printRequested);
     connect(m_proof, &QPushButton::clicked, this, &SimpleLabelSheets::proofRequested);
     connect(m_change, &QPushButton::clicked, this, &SimpleLabelSheets::sheetRequested);
@@ -857,7 +936,8 @@ SimpleLabelSheets::SimpleLabelSheets(Canvas& canvas, QWidget* parent) : QWidget(
     connect(m_timer, &QTimer::timeout, this, &SimpleLabelSheets::rebuild);
 }
 
-// Andockfenster (Fortgeschritten): beide Abschnitte zuklappbar, die Knöpfe nebeneinander. «Einfach» (schmale Spalte): immer offen, die Knöpfe untereinander.
+// Andockfenster (Fortgeschritten): beide Abschnitte zuklappbar, die Leiste der Karte in einer Zeile, «Probedruck» und «Drucken» rechts
+// nebeneinander. «Einfach» (schmale Spalte): immer offen, die Leiste zweizeilig, die Knöpfe untereinander.
 void SimpleLabelSheets::setDockMode(bool dock)
 {
     m_dock = dock;
@@ -871,35 +951,36 @@ void SimpleLabelSheets::setDockMode(bool dock)
     m_header->setInfo(dock ? m_printText : QString());
     while (m_buttons->count() > 0)
         delete m_buttons->takeAt(0);
-    while (m_usedGrid->count() > 0)
-        delete m_usedGrid->takeAt(0);
-    while (m_usedBandGrid->count() > 0)
-        delete m_usedBandGrid->takeAt(0);
+    while (m_barGrid->count() > 0)
+        delete m_barGrid->takeAt(0);
     m_hint->setVisible(!dock && !m_usedMode);
-    // Band: Anleitung links, «Fertig» rechts; in der schmalen Spalte «Fertig» unter der Anleitung
-    m_usedBandGrid->addWidget(m_usedBandText, 0, 0);
-    m_usedBandGrid->addWidget(m_usedDone, dock ? 0 : 1, dock ? 1 : 0, dock ? Qt::AlignVCenter : Qt::AlignRight);
-    m_usedBandGrid->setColumnStretch(0, 1);
-    m_usedBandGrid->setColumnStretch(1, 0);
+    // Leiste: «Bogen 1 von 2» ‹ › … «Benutzte Plätze markieren»; im Markiermodus Anleitung … «Fertig» (Feder und Anleitung teilen
+    // sich eine Zelle, sichtbar ist je eines)
+    for (int c = 0; c < 6; ++c)
+        m_barGrid->setColumnStretch(c, c == 3 ? 1 : 0);
     if (dock) {
-        // eine Zeile: Text links, Knopf rechts; unten «Probedruck» | «Drucken» gleich breit, der blaue Knopf rechts
-        m_usedGrid->addWidget(m_usedInfo, 0, 0, Qt::AlignVCenter);
-        m_usedGrid->addWidget(m_usedButton, 0, 1);
-        m_usedGrid->setColumnStretch(0, 1);
-        m_usedGrid->setColumnStretch(1, 0);
-        m_buttons->addWidget(m_proof, 0, 0);
-        m_buttons->addWidget(m_print, 0, 1);
+        m_barGrid->addWidget(m_pageLabel, 0, 0);
+        m_barGrid->addWidget(m_prevSheet, 0, 1);
+        m_barGrid->addWidget(m_nextSheet, 0, 2);
+        m_barGrid->addWidget(m_barSpring, 0, 3);
+        m_barGrid->addWidget(m_markText, 0, 0, 1, 4);
+        m_barGrid->addWidget(m_usedButton, 0, 4);
+        m_barGrid->addWidget(m_usedDone, 0, 5);
+        m_buttons->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum), 0, 0);
+        m_buttons->addWidget(m_proof, 0, 1);
+        m_buttons->addWidget(m_print, 0, 2);
         m_buttons->setColumnStretch(0, 1);
-        m_buttons->setColumnStretch(1, 1);
     } else {
-        m_usedGrid->addWidget(m_usedInfo, 0, 0);
-        m_usedGrid->addWidget(m_usedButton, 1, 0);
-        m_usedGrid->setColumnStretch(0, 1);
-        m_usedGrid->setColumnStretch(1, 0);
-        m_buttons->addWidget(m_proof, 0, 0, 1, 2);
-        m_buttons->addWidget(m_print, 1, 0, 1, 2);
-        m_buttons->setColumnStretch(0, 1);
-        m_buttons->setColumnStretch(1, 1);
+        m_barGrid->addWidget(m_pageLabel, 0, 0);
+        m_barGrid->addWidget(m_prevSheet, 0, 1);
+        m_barGrid->addWidget(m_nextSheet, 0, 2);
+        m_barGrid->addWidget(m_barSpring, 0, 3);
+        m_barGrid->addWidget(m_markText, 0, 0, 1, 6);
+        m_barGrid->addWidget(m_usedButton, 1, 0, 1, 6);
+        m_barGrid->addWidget(m_usedDone, 1, 0, 1, 6, Qt::AlignRight);
+        m_buttons->addWidget(m_proof, 0, 0, 1, 3);
+        m_buttons->addWidget(m_print, 1, 0, 1, 3);
+        m_buttons->setColumnStretch(0, 0);
     }
     applyOpen();
 }
@@ -1000,49 +1081,61 @@ void SimpleLabelSheets::rebuild()
                     }
         m_slotRows << rows;
     }
-    // Vorhandene Ansichten behalten, wenn die Zahl gleich bleibt
-    while (m_hostLayout->count() > 0) {
-        QLayoutItem* item = m_hostLayout->takeAt(0);
-        if (QWidget* w = item->widget())
-            w->deleteLater();
-        delete item;
+    // Eine Ansicht je Bogen auf dem Papier; sichtbar ist nur der jetzige (‹ › oder Mausrad), im Markiermodus der erste
+    for (QWidget* v : std::as_const(m_views)) {
+        v->hide();
+        v->deleteLater();
     }
     m_views.clear();
     for (int i = 0; i < m_sheets; ++i) {
-        auto* caption = new QLabel(tr("Bogen %1").arg(i + 1), m_host);
-        caption->setObjectName(QStringLiteral("simpleLabelSheetCaption-%1").arg(i));
-        caption->setEnabled(false);
-        m_hostLayout->addWidget(caption);
         auto* view = new SheetView(*this, i);
-        m_hostLayout->addWidget(view);
-        view->setParent(m_host);
+        view->setParent(m_paper);
         m_views << view;
     }
-    m_hostLayout->addStretch(1);
-    // Grösse: Breite des Streifens, Höhe nach dem Bogen
-    const int width = std::max(120, m_scroll->viewport()->width() - 4);
+    m_page = m_usedMode ? 0 : std::clamp(m_page, 0, std::max(0, m_sheets - 1));
+    layoutSheets();
+}
+
+// Der jetzige Bogen so gross wie möglich und ganz sichtbar, mittig auf dem Papier (Rand für den Schatten); dazu die Leiste
+void SimpleLabelSheets::layoutSheets()
+{
+    if (!m_paper)
+        return;
+    const bool many = m_sheets > 1;
+    m_pageLabel->setText(many ? tr("Bogen %1 von %2").arg(m_page + 1).arg(m_sheets) : tr("Bogen 1"));
+    m_prevSheet->setVisible(many && !m_usedMode);
+    m_nextSheet->setVisible(many && !m_usedMode);
+    m_prevSheet->setEnabled(m_page > 0);
+    m_nextSheet->setEnabled(m_page + 1 < m_sheets);
+    if (!m_imposition)
+        return;
     const QSizeF sheet = m_imposition->stock.sheet;
-    const int height = int(width * sheet.height() / std::max(1.0, sheet.width()));
-    for (QWidget* v : std::as_const(m_views))
-        v->setFixedSize(width, height);
-    m_host->update();
+    const QRect area = m_paper->rect().adjusted(16, 14, -16, -18);
+    const double scale = std::max(0.05, std::min(area.width() / std::max(1.0, sheet.width()), area.height() / std::max(1.0, sheet.height())));
+    const QSize size(std::max(40, int(sheet.width() * scale)), std::max(40, int(sheet.height() * scale)));
+    const QRect place(QPoint(area.x() + (area.width() - size.width()) / 2, area.y() + (area.height() - size.height()) / 2), size);
+    for (int i = 0; i < m_views.size(); ++i) {
+        QWidget* v = m_views[i];
+        if (v->geometry() != place)
+            v->setGeometry(place);
+        v->setVisible(i == m_page);
+    }
+    m_paper->update();
+}
+
+void SimpleLabelSheets::showSheet(int sheet)
+{
+    const int page = std::clamp(sheet, 0, std::max(0, m_sheets - 1));
+    if (page == m_page || (m_usedMode && page != 0))
+        return;
+    m_page = page;
+    layoutSheets();
 }
 
 void SimpleLabelSheets::resizeEvent(QResizeEvent* e)
 {
     QWidget::resizeEvent(e);
-    if (m_imposition) {
-        const int width = std::max(120, m_scroll->viewport()->width() - 4);
-        const QSizeF sheet = m_imposition->stock.sheet;
-        const int height = int(width * sheet.height() / std::max(1.0, sheet.width()));
-        for (QWidget* w : std::as_const(m_views)) {
-            auto* v = static_cast<SheetView*>(w);
-            if (v->width() != width) {
-                v->setFixedSize(width, height);
-                v->invalidate();
-            }
-        }
-    }
+    layoutSheets();
 }
 
 QImage SimpleLabelSheets::renderSheet(int sheet, int width)
@@ -1074,37 +1167,49 @@ int SimpleLabelSheets::rowAtSlot(int sheet, int slot) const
     return m_slotRows.value(sheet).value(slot, -1);
 }
 
-// Markiermodus ein: blaues Band statt der Zeile «Bogen schon angebrochen?», blauer Rahmen um die Vorschau, Drucken wartet bis «Fertig»
+// Markiermodus: die Leiste wird hellblau mit Anleitung und «Fertig», die Karte bekommt einen blauen Rand, der erste Bogen steht da,
+// Drucken wartet bis «Fertig»
 void SimpleLabelSheets::setUsedMode(bool on)
 {
     m_usedMode = on;
-    if (m_usedRow)
-        m_usedRow->setVisible(!on);
-    if (m_usedBand)
-        m_usedBand->setVisible(on);
+    if (on)
+        m_page = 0;
+    if (m_bar) {
+        m_pageLabel->setVisible(!on);
+        m_barSpring->setVisible(!on);
+        m_usedButton->setVisible(!on);
+        m_markText->setVisible(on);
+        m_usedDone->setVisible(on);
+        for (QWidget* w : {static_cast<QWidget*>(m_card), m_bar})
+            if (w->property("marking").toBool() != on) {
+                w->setProperty("marking", on);
+                w->style()->unpolish(w);
+                w->style()->polish(w);
+            }
+    }
     if (m_hint) {
-        m_hint->setVisible(!m_dock && !on); // im Andockfenster nie (spart Höhe), im Markiermodus erklärt das Band
+        m_hint->setVisible(!m_dock && !on); // im Andockfenster nie (spart Höhe), im Markiermodus erklärt die Leiste
         m_hint->setText(tr("Klick: Etikett bearbeiten · freier Platz: neues Etikett"));
     }
     for (QPushButton* b : {m_print, m_proof})
         if (b)
             b->setEnabled(!on);
-    if (m_scroll && m_scroll->property("marking").toBool() != on) {
-        m_scroll->setProperty("marking", on);
-        m_scroll->style()->unpolish(m_scroll);
-        m_scroll->style()->polish(m_scroll);
-    }
     updateUsedTexts();
+    layoutSheets();
     for (QWidget* v : std::as_const(m_views))
         v->update();
 }
 
-// «Bogen schon angebrochen?» bzw. «9 Plätze schon benutzt» (im Markiermodus zeigen die Kreuze im Bogen die Zahl)
+// Der Schalter sagt, was gilt: «Benutzte Plätze markieren» oder «9 Plätze schon benutzt» (ein Klick ändert sie)
 void SimpleLabelSheets::updateUsedTexts()
 {
+    if (!m_usedButton)
+        return;
     const int n = int(m_used.size());
-    if (m_usedInfo)
-        m_usedInfo->setText(n == 0 ? tr("Bogen schon angebrochen?") : n == 1 ? tr("1 Platz schon benutzt") : tr("%1 Plätze schon benutzt").arg(n));
+    m_usedButton->setText(n == 0 ? tr("Benutzte Plätze markieren") : n == 1 ? tr("1 Platz schon benutzt") : tr("%1 Plätze schon benutzt").arg(n));
+    m_usedButton->setToolTip(n == 0 ? tr("Plätze markieren, die auf dem Bogen schon beklebt sind; die Etiketten rücken nach")
+                                    : tr("Benutzte Plätze ändern"));
+    fitButtons();
 }
 
 void SimpleLabelSheets::toggleSlot(int slot)

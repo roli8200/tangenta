@@ -5493,7 +5493,7 @@ private slots:
                     QVERIFY2(it.value() == 1, qPrintable(QStringLiteral("%1: «%2» steht %3 Mal da").arg(where, it.key()).arg(it.value())));
                 QVERIFY2(!dock->findChild<QLabel*>(QStringLiteral("simpleLabelPanelTitle")), qPrintable(where)); // keine Überschrift «Was steht drauf?»
                 QVERIFY2(texts.contains(QStringLiteral("Drucken")) && texts.contains(QStringLiteral("Probedruck")), qPrintable(where));
-                QVERIFY2(texts.contains(QStringLiteral("Benutzte Plätze markieren …")), qPrintable(where));
+                QVERIFY2(texts.contains(QStringLiteral("Benutzte Plätze markieren")), qPrintable(where));
                 if (perspective == Perspective::Advanced) {
                     for (const char* t : {"Bogen wechseln …", "Alle", "Nur dieses", "Daten", "Platzhalter", "Feld einfügen ▾"})
                         QVERIFY2(texts.contains(QString::fromUtf8(t)), qPrintable(where + QStringLiteral(": ") + QString::fromUtf8(t)));
@@ -5764,7 +5764,7 @@ private slots:
         QCOMPARE(labelmodel::labelCount(labelmodel::read(doc)), 4);
         doc.undo();
         window.goLabel(0);
-        // «Benutzte Plätze markieren …»: ein Klick markiert den Platz, ohne das Etikett zu wechseln; «Fertig» im Band beendet den Modus
+        // «Benutzte Plätze markieren»: ein Klick markiert den Platz, ohne das Etikett zu wechseln; «Fertig» beendet den Modus
         sheets->usedButton()->click();
         QVERIFY(sheets->usedMode() && sheets->usedDoneButton()->text() == QStringLiteral("Fertig"));
         QTest::mouseClick(sheets->sheetWidget(0), Qt::LeftButton, Qt::NoModifier, sheets->slotCenter(0, 1));
@@ -6576,10 +6576,10 @@ private slots:
         resetLabelOptions();
     }
 
-    // ROKA 22.12.2026: Abschnitt 4 «Drucken» nach dem Ablauf. Zuerst der angebrochene Bogen über der Vorschau («Bogen schon
-    // angebrochen?» und «Benutzte Plätze markieren …»), dann die Bögen, unten abgesetzt «Probedruck» und «Drucken» (im Andockfenster in
-    // einer Zeile, gleich gross, der blaue rechts; in der schmalen Spalte untereinander, «Drucken» zuletzt). Der Markiermodus ist
-    // nicht zu übersehen: blaues Band mit Anleitung und «Fertig» statt der Zeile, Drucken wartet; die Zahl steht danach in der Zeile.
+    // ROKA 22.12.2026: Abschnitt 4 «Drucken» als ruhige Karte. Der ganze jetzige Bogen steht als Papier mittig in der Karte (nichts
+    // abgeschnitten, keine Rollbalken); oben die Leiste «Bogen 1 von 2» ‹ › und der Schalter «Benutzte Plätze markieren»; unter der Karte
+    // rechts «Probedruck» und «Drucken» (blau). Im Markiermodus zeigt die Leiste die Anleitung und «Fertig», der erste Bogen steht da,
+    // Drucken wartet; danach sagt der Schalter «2 Plätze schon benutzt». Mit vielen Etiketten blättern ‹ › und das Mausrad.
     void labelPrintSectionFollowsTheWorkflow()
     {
         const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
@@ -6588,6 +6588,7 @@ private slots:
         for (const Perspective perspective : {Perspective::Advanced, Perspective::Simple}) {
             const bool simple = perspective == Perspective::Simple;
             const QString where = simple ? QStringLiteral("Einfach") : QStringLiteral("Fortgeschritten");
+            const QString tag = simple ? QStringLiteral("einfach") : QStringLiteral("fortgeschritten");
             std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, perspective);
             MainWindow& window = *w;
             QVERIFY(window.importLabelTable(rokaTable()));
@@ -6599,73 +6600,87 @@ private slots:
             SimpleLabelSheets* sh = window.labelSheets();
             auto top = [&](QWidget* x) { return x->mapTo(&window, QPoint(0, 0)).y(); };
             auto left = [&](QWidget* x) { return x->mapTo(&window, QPoint(0, 0)).x(); };
-            auto centerY = [&](QWidget* x) { return top(x) + x->height() / 2; };
-            QVERIFY2(sh->isOpenNow() && sh->usedRow()->isVisible() && !sh->usedBand()->isVisible(), qPrintable(where));
-            QCOMPARE(sh->usedButton()->text(), QStringLiteral("Benutzte Plätze markieren …"));
-            QCOMPARE(sh->usedInfoLabel()->text(), QStringLiteral("Bogen schon angebrochen?"));
+            auto inside = [&](QWidget* inner, QWidget* outer) {
+                const QRect o(outer->mapTo(&window, QPoint(0, 0)), outer->size());
+                const QRect i(inner->mapTo(&window, QPoint(0, 0)), inner->size());
+                return o.contains(i);
+            };
+            QVERIFY2(sh->isOpenNow() && sh->previewCard()->isVisible(), qPrintable(where));
+            QCOMPARE(sh->usedButton()->text(), QStringLiteral("Benutzte Plätze markieren"));
+            QCOMPARE(sh->pageLabel()->text(), QStringLiteral("Bogen 1"));
+            QVERIFY2(!sh->previousSheetButton()->isVisible() && !sh->nextSheetButton()->isVisible(), qPrintable(where)); // ein Bogen
+            QVERIFY(sh->previewBar()->isAncestorOf(sh->usedButton()) && sh->previewCard()->isAncestorOf(sh->sheetWidget(0)));
+            QVERIFY2(!sh->findChild<QScrollArea*>(), qPrintable(where)); // keine Rollbalken in der Vorschau
+            // der ganze Bogen, mittig im Papier, im Seitenverhältnis des Bogens
             QWidget* view = sh->sheetWidget(0);
-            QVERIFY2(view, qPrintable(where));
-            // Reihenfolge: angebrochener Bogen, Vorschau, Probedruck und Drucken
-            QVERIFY2(top(sh->usedButton()) + sh->usedButton()->height() <= top(view), qPrintable(where));
-            QVERIFY2(top(sh->proofButton()) > top(view) && top(sh->printButton()) > top(view), qPrintable(where));
+            QWidget* paper = view->parentWidget();
+            QVERIFY2(view->isVisible() && inside(view, paper), qPrintable(where));
+            QVERIFY2(qAbs((view->x() + view->width() / 2) - paper->width() / 2) <= 2, qPrintable(where));
+            QVERIFY2(qAbs(double(view->height()) / view->width() - 297.0 / 210.0) < 0.03,
+                     qPrintable(QStringLiteral("%1: %2 x %3").arg(where).arg(view->width()).arg(view->height())));
+            // Reihenfolge: Leiste, Papier, Knöpfe
+            QVERIFY2(top(sh->previewBar()) < top(view) && top(view) + view->height() < top(sh->printButton()), qPrintable(where));
             QCOMPARE(sh->proofButton()->height(), sh->printButton()->height());
-            QVERIFY(sh->printButton()->property("accent").toBool() && !sh->proofButton()->property("accent").toBool());
-            QVERIFY(!sh->usedButton()->property("accent").toBool());
             if (simple) {
-                QVERIFY2(top(sh->usedInfoLabel()) < top(sh->usedButton()), qPrintable(where));
                 QVERIFY2(top(sh->proofButton()) < top(sh->printButton()), qPrintable(where));
             } else {
-                QVERIFY2(qAbs(centerY(sh->usedInfoLabel()) - centerY(sh->usedButton())) <= 3, qPrintable(where));
-                QVERIFY2(left(sh->usedInfoLabel()) < left(sh->usedButton()), qPrintable(where));
                 QCOMPARE(top(sh->proofButton()), top(sh->printButton()));
                 QVERIFY(left(sh->proofButton()) < left(sh->printButton()));
-                QVERIFY2(qAbs(sh->proofButton()->width() - sh->printButton()->width()) <= 2,
-                         qPrintable(QStringLiteral("%1 / %2").arg(sh->proofButton()->width()).arg(sh->printButton()->width())));
+                // rechtsbündig: «Drucken» endet am rechten Rand der Karte
+                QVERIFY2(qAbs((left(sh->printButton()) + sh->printButton()->width()) - (left(sh->previewCard()) + sh->previewCard()->width())) <= 2, qPrintable(where));
+                QVERIFY2(qAbs(top(sh->usedButton()) + sh->usedButton()->height() / 2 - (top(sh->pageLabel()) + sh->pageLabel()->height() / 2)) <= 3, qPrintable(where));
             }
             if (!dir.isEmpty())
-                sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-normal.png").arg(simple ? "einfach" : "fortgeschritten"));
-            // Markiermodus: Band statt Zeile, «Fertig» blau im Band, Drucken wartet
+                sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-normal.png").arg(tag));
+            // Markiermodus
             QTest::mouseClick(sh->usedButton(), Qt::LeftButton);
             QVERIFY(sh->usedMode());
-            QTRY_VERIFY2(sh->usedBand()->isVisible(), qPrintable(where));
-            QVERIFY2(!sh->usedRow()->isVisible() && !sh->printButton()->isEnabled() && !sh->proofButton()->isEnabled(), qPrintable(where));
-            QVERIFY(sh->usedBand()->isAncestorOf(sh->usedDoneButton()) && sh->usedDoneButton()->property("accent").toBool());
-            QVERIFY2(top(sh->usedBand()) + sh->usedBand()->height() <= top(sh->sheetWidget(0)), qPrintable(where));
-            QVERIFY(sh->usedBandLabel()->text().contains(QStringLiteral("schon beklebten")));
-            if (!dir.isEmpty()) {
-                QTest::qWait(200);
-                sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-band.png").arg(simple ? "einfach" : "fortgeschritten"));
-            }
-            if (simple) // schmale Spalte: «Fertig» unter der Anleitung
-                QTRY_VERIFY2(top(sh->usedDoneButton()) >= top(sh->usedBandLabel()) + sh->usedBandLabel()->height(),
-                             qPrintable(QStringLiteral("%1: Fertig %2, Anleitung %3 + %4").arg(where).arg(top(sh->usedDoneButton())).arg(top(sh->usedBandLabel())).arg(sh->usedBandLabel()->height())));
-            else
-                QTRY_VERIFY2(left(sh->usedDoneButton()) >= left(sh->usedBandLabel()) + sh->usedBandLabel()->width(), qPrintable(where));
-            // die Anleitung ist ganz zu sehen: so hoch wie ihr Text bei dieser Breite (Zeilen × Zeilenhöhe)
-            {
-                QTextDocument text;
-                text.setDefaultFont(sh->usedBandLabel()->font());
-                text.setDocumentMargin(0);
-                text.setHtml(sh->usedBandLabel()->text());
-                text.setTextWidth(sh->usedBandLabel()->contentsRect().width());
-                QTRY_VERIFY2(sh->usedBandLabel()->contentsRect().height() + 2 >= int(text.size().height()),
-                             qPrintable(QStringLiteral("%1: %2 < %3").arg(where).arg(sh->usedBandLabel()->contentsRect().height()).arg(text.size().height())));
-            }
+            QTRY_VERIFY2(sh->markLabel()->isVisible() && sh->usedDoneButton()->isVisible(), qPrintable(where));
+            QVERIFY2(!sh->usedButton()->isVisible() && !sh->printButton()->isEnabled() && !sh->proofButton()->isEnabled(), qPrintable(where));
+            QVERIFY(sh->previewBar()->isAncestorOf(sh->usedDoneButton()) && sh->previewCard()->property("marking").toBool());
+            QVERIFY(sh->markLabel()->text().contains(QStringLiteral("schon beklebten")));
             QTest::mouseClick(sh->sheetWidget(0), Qt::LeftButton, Qt::NoModifier, sh->slotCenter(0, 0));
             sh->refresh(true);
             QTest::mouseClick(sh->sheetWidget(0), Qt::LeftButton, Qt::NoModifier, sh->slotCenter(0, 1));
             sh->refresh(true);
-            QVERIFY(sh->usedMode());
+            QVERIFY(sh->usedMode() && sh->markLabel()->isVisible());
             if (!dir.isEmpty()) {
                 QTest::qWait(150);
-                sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-markieren.png").arg(simple ? "einfach" : "fortgeschritten"));
+                sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-markieren.png").arg(tag));
             }
             QTest::mouseClick(sh->usedDoneButton(), Qt::LeftButton);
             QVERIFY(!sh->usedMode());
-            QTRY_VERIFY2(sh->usedRow()->isVisible(), qPrintable(where));
-            QVERIFY2(!sh->usedBand()->isVisible() && sh->printButton()->isEnabled() && sh->proofButton()->isEnabled(), qPrintable(where));
-            QCOMPARE(sh->usedInfoLabel()->text(), QStringLiteral("2 Plätze schon benutzt"));
+            QTRY_VERIFY2(sh->usedButton()->isVisible() && !sh->markLabel()->isVisible(), qPrintable(where));
+            QVERIFY2(sh->printButton()->isEnabled() && sh->proofButton()->isEnabled(), qPrintable(where));
+            QCOMPARE(sh->usedButton()->text(), QStringLiteral("2 Plätze schon benutzt"));
             QCOMPARE(Options::instance().text(QStringLiteral("doc/label/used")), QStringLiteral("1,2"));
+            // Viele Etiketten: zwei Bögen, blättern mit › und dem Mausrad
+            Options::instance().set(QStringLiteral("doc/label/used"), QStringLiteral("1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20"));
+            sh->refresh(true);
+            QTRY_VERIFY2(sh->sheetCount() == 2, qPrintable(QStringLiteral("%1: %2 Bögen").arg(where).arg(sh->sheetCount())));
+            QCOMPARE(sh->pageLabel()->text(), QStringLiteral("Bogen 1 von 2"));
+            QVERIFY(sh->nextSheetButton()->isVisible() && sh->nextSheetButton()->isEnabled() && !sh->previousSheetButton()->isEnabled());
+            QTest::mouseClick(sh->nextSheetButton(), Qt::LeftButton);
+            QCOMPARE(sh->currentSheet(), 1);
+            QVERIFY(sh->sheetWidget(1)->isVisible() && !sh->sheetWidget(0)->isVisible());
+            QCOMPARE(sh->pageLabel()->text(), QStringLiteral("Bogen 2 von 2"));
+            if (!dir.isEmpty()) {
+                QTest::qWait(150);
+                sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-bogen2.png").arg(tag));
+            }
+            {
+                QWidget* paperNow = sh->sheetWidget(1)->parentWidget();
+                const QPoint at = paperNow->rect().center();
+                QWheelEvent up(at, paperNow->mapToGlobal(at), QPoint(), QPoint(0, 120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+                QApplication::sendEvent(paperNow, &up);
+            }
+            QCOMPARE(sh->currentSheet(), 0);
+            // Markieren zeigt immer den ersten Bogen
+            sh->showSheet(1);
+            QTest::mouseClick(sh->usedButton(), Qt::LeftButton);
+            QCOMPARE(sh->currentSheet(), 0);
+            QVERIFY(!sh->nextSheetButton()->isVisible());
+            QTest::mouseClick(sh->usedDoneButton(), Qt::LeftButton);
             resetLabelOptions();
         }
     }

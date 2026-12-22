@@ -128,12 +128,12 @@ private:
 };
 
 // Der Seitenstreifen der Etiketten: die fertigen Bögen mit den echten Daten (Bogen 1, Bogen 2 …). Ein Klick auf ein Etikett führt zu
-// ihm, ein Klick auf einen freien Platz legt ein neues Etikett an. Abschnitt 4 «Drucken» folgt dem Ablauf (ROKA 22.12.2026): über der
-// Vorschau der angebrochene Bogen («Bogen schon angebrochen?» bzw. «9 Plätze schon benutzt» und «Benutzte Plätze markieren …»), dann
-// die Bögen, unten abgesetzt «Probedruck» und «Drucken». Im Markiermodus steht über der Vorschau ein blaues Band mit der Anleitung und
-// «Fertig», die Vorschau hat einen blauen Rahmen und ein Klick auf einen Platz des ersten Bogens schaltet «schon benutzt» um (ersetzt
-// «Beginnen bei Etikett Nr.»); Drucken und Probedruck warten bis «Fertig». Das jetzige Etikett hat einen Rahmen, Etiketten mit eigenen
-// Werten einen Punkt. Die Bögen werden erst gezeichnet, wenn sie sichtbar sind.
+// ihm, ein Klick auf einen freien Platz legt ein neues Etikett an. Abschnitt 4 «Drucken» (ROKA 22.12.2026): eine Karte mit dem ganzen
+// jetzigen Bogen als Papier (Schatten, mittig), oben eine schmale Leiste «Bogen 1 von 2» ‹ › und der Schalter «Benutzte Plätze
+// markieren» bzw. «9 Plätze schon benutzt»; darunter rechts «Probedruck» und «Drucken». Im Markiermodus zeigt die Leiste hellblau die
+// Anleitung und «Fertig», die Karte hat einen blauen Rand, und ein Klick auf einen Platz des ersten Bogens schaltet «schon benutzt» um
+// (ersetzt «Beginnen bei Etikett Nr.»); Drucken und Probedruck warten bis «Fertig». Das jetzige Etikett hat einen Rahmen, Etiketten mit
+// eigenen Werten einen Punkt. Die Bögen werden erst gezeichnet, wenn sie sichtbar sind.
 class SimpleLabelSheets : public QWidget {
     Q_OBJECT
 
@@ -167,13 +167,18 @@ public:
     QPushButton* printButton() const { return m_print; }
     QPushButton* proofButton() const { return m_proof; }
     QLabel* hintLabel() const { return m_hint; }
-    // «Benutzte Plätze markieren …» (startet den Markiermodus) und «Fertig» im blauen Band (beendet ihn)
+    // Vorschau: Karte mit Leiste und Papier; blättern mit ‹ › (ab zwei Bögen) oder dem Mausrad über dem Papier
+    QFrame* previewCard() const { return m_card; }
+    QWidget* previewBar() const { return m_bar; }
+    QLabel* pageLabel() const { return m_pageLabel; }
+    QToolButton* previousSheetButton() const { return m_prevSheet; }
+    QToolButton* nextSheetButton() const { return m_nextSheet; }
+    int currentSheet() const { return m_page; }
+    void showSheet(int sheet);
+    // Schalter «Benutzte Plätze markieren» (startet den Markiermodus) und «Fertig» in der Leiste (beendet ihn), dazu die Anleitung
     QPushButton* usedButton() const { return m_usedButton; }
     QPushButton* usedDoneButton() const { return m_usedDone; }
-    QWidget* usedRow() const { return m_usedRow; }
-    QWidget* usedBand() const { return m_usedBand; }
-    QLabel* usedInfoLabel() const { return m_usedInfo; }
-    QLabel* usedBandLabel() const { return m_usedBandText; }
+    QLabel* markLabel() const { return m_markText; }
     // Markiermodus: Klick schaltet «schon benutzt» um; sonst führt ein Klick zum Etikett
     bool usedMode() const { return m_usedMode; }
     void setUsedMode(bool on);
@@ -199,14 +204,23 @@ protected:
 
 private:
     friend class SheetView;
+    friend class SheetPaper;
     void rebuild();
     void applyOpen();
     void updateUsedTexts();
+    void layoutSheets();
 
     Canvas& m_canvas;
-    QScrollArea* m_scroll = nullptr;
-    QWidget* m_host = nullptr;
-    QVBoxLayout* m_hostLayout = nullptr;
+    QFrame* m_card = nullptr;
+    QWidget* m_bar = nullptr;
+    QGridLayout* m_barGrid = nullptr;
+    QLabel* m_pageLabel = nullptr;
+    QToolButton* m_prevSheet = nullptr;
+    QToolButton* m_nextSheet = nullptr;
+    QWidget* m_barSpring = nullptr;
+    QLabel* m_markText = nullptr;
+    QWidget* m_paper = nullptr;
+    int m_page = 0;
     QLabel* m_hint = nullptr;
     LabelSectionHeader* m_header = nullptr;
     QPointer<QWidget> m_sheetPart;
@@ -221,12 +235,6 @@ private:
     QLabel* m_printNote = nullptr;
     bool m_dock = false;
     QPushButton* m_usedButton = nullptr;
-    QWidget* m_usedRow = nullptr;
-    QGridLayout* m_usedGrid = nullptr;
-    QLabel* m_usedInfo = nullptr;
-    QFrame* m_usedBand = nullptr;
-    QGridLayout* m_usedBandGrid = nullptr;
-    QLabel* m_usedBandText = nullptr;
     QPushButton* m_usedDone = nullptr;
     QPushButton* m_print = nullptr;
     QPushButton* m_proof = nullptr;
@@ -237,7 +245,7 @@ private:
     int m_currentRow = -1;
     QSet<int> m_deviating;          // Zeilen mit eigenen Werten (Punkt)
     QList<QHash<int, int>> m_slotRows; // je Bogen: Platz -> Zeile
-    QList<QWidget*> m_views; // die Ansichten der Bögen (SheetView)
+    QList<QWidget*> m_views; // die Ansichten der Bögen (SheetView), auf m_paper
     int m_sheets = 0;
 };
 
