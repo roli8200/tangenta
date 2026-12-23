@@ -643,6 +643,33 @@ ICONS = {
     'nav-prev': f'<path d="M16 6v12l-9-6z" fill="{INK}"/>',
     'nav-next': f'<path d="M8 6v12l9-6z" fill="{INK}"/>',
     'nav-last': f'<path d="M18 6v12" stroke="{INK}" stroke-width="1.8"/><path d="M6 6v12l9-6z" fill="{INK}"/>',
+    # --- Etiketten (Andockfenster «Etiketten»): auf das 16er-Raster gezeichnet (Gruppe 1.5-fach), damit die Striche bei 16 px scharf auf
+    # ganzen Pixeln liegen; kräftig und klar unterscheidbar (Zeilen waagrecht, Spalten senkrecht, Plus/Kreuz)
+    'label-import': f'<g transform="scale(1.5)"><path d="M6.5 1.5h5l3 3v10h-8z" fill="url(#paper)" {S}/><path d="M11.5 1.5v3h3" fill="none" {S}/>'
+                    f'<path d="M9 7.5h3.5M9 9.5h3.5M9 11.5h2.5" stroke="#6a6a6a" stroke-width="1"/>'
+                    f'<path d="M1.2 8.5h6.3" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
+                    f'<path d="M5 6l2.6 2.5L5 11" fill="none" stroke="{INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>',
+    'label-row-add': f'<g transform="scale(1.5)"><rect x="1.5" y="2.5" width="13" height="3" fill="#ffffff" {S}/><rect x="1.5" y="5.5" width="13" height="3" fill="#ffffff" {S}/>'
+                     f'<path d="M8 10v5M5.5 12.5h5" stroke="{INK}" stroke-width="1.7" stroke-linecap="round"/></g>',
+    'label-row-delete': f'<g transform="scale(1.5)"><rect x="1.5" y="2.5" width="13" height="3" fill="#ffffff" {S}/><rect x="1.5" y="5.5" width="13" height="3" fill="#8c8c8c" {S}/>'
+                        f'<path d="M6 10.3l4 4M10 10.3l-4 4" stroke="{INK}" stroke-width="1.7" stroke-linecap="round"/></g>',
+    'label-columns': f'<g transform="scale(1.5)"><rect x="1.5" y="2.5" width="13" height="11" fill="#ffffff" {S}/><rect x="6" y="6" width="4" height="7" fill="#a6a6a6"/>'
+                     f'<path d="M5.5 2.5v11M10.5 2.5v11M1.5 5.5h13" stroke="{INK}" stroke-width="1"/></g>',
+    'label-field-insert': f'<g transform="scale(1.5)"><path d="M4.5 1.5C3.3 1.5 3 2 3 3v1.8c0 .8-.4 1.2-1.2 1.4.8.2 1.2.6 1.2 1.4V9.4c0 1 .3 1.6 1.5 1.6" fill="none" stroke="{INK}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
+                          f'<path d="M8.5 1.5c1.2 0 1.5.5 1.5 1.5v1.8c0 .8.4 1.2 1.2 1.4-.8.2-1.2.6-1.2 1.4v1.8c0 1-.3 1.6-1.5 1.6" fill="none" stroke="{INK}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
+                          f'<path d="M12.5 10v5M10 12.5h5" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/></g>',
+    'label-reset': f'<g transform="scale(1.5)"><path d="M4.5 5.5h5a3.5 3.5 0 0 1 0 7H5" fill="none" stroke="{INK}" stroke-width="1.5" stroke-linecap="round"/>'
+                   f'<path d="M7 3L4.5 5.5 7 8" fill="none" stroke="{INK}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>',
+    # Register «Etiketten» in der Leiste von «Einfach» (24er-Raster wie die anderen Register): zwei Adressetiketten übereinander
+    'label-sheet': f'<rect x="6.5" y="3.5" width="15" height="10" rx="2.5" fill="#ffffff" {S}/>'
+                   f'<rect x="2.5" y="9.5" width="15" height="10" rx="2.5" fill="url(#paper)" {S}/>'
+                   f'<path d="M5.5 12.8h8" stroke="#1f5fae" stroke-width="1.4" stroke-linecap="round"/>'
+                   f'<path d="M5.5 15h6M5.5 17.2h7" stroke="{INK}" stroke-width="1.2" stroke-linecap="round"/>',
+    # Benutzte Plätze markieren: Bleistift, schräg
+    'label-mark-used': f'<g transform="scale(1.5)"><path d="M2.6 13.4l.9-3.3 7.6-7.6a1.5 1.5 0 0 1 2.1 0l.3.3a1.5 1.5 0 0 1 0 2.1l-7.6 7.6z" fill="url(#gold)" {S}/>'
+                       f'<path d="M9.9 3.7l2.4 2.4M3.5 10.1l2.4 2.4" fill="none" {S}/><path d="M2.6 13.4l.5-1.9 1.4 1.4z" fill="{INK}"/></g>',
+    'chevron-left': f'<g transform="scale(1.5)"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="{INK}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>',
+    'chevron-right': f'<g transform="scale(1.5)"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="{INK}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>',
     # --- Farbe ------------------------------------------------------------------------------
     'eyedropper': f'<path d="M17.5 3.2a2.5 2.5 0 0 1 3.3 3.3l-2.6 2.6 1 1-1.7 1.7-1-1-7.4 7.4-3.3.8.8-3.3 7.4-7.4-1-1 1.7-1.7 1 1z" fill="url(#steel)" {S}/>'
                   f'<path d="M6.6 17.2l-.6 2.6 2.6-.6 5.6-5.6-2-2z" fill="#1f5fae"/>'

@@ -32,7 +32,7 @@ class SuperClipObject;
 // Seitenleiste von «Einfach» (ROKA 14.12.2026, Etappe B1): Andockfenster links (objectName simpleSidebar, nur in
 // «Einfach», ohne Schliessen und Abdocken) mit einer schmalen Leiste der Register (Symbol und Name je Register) und
 // einer Schublade mit dem aktiven Register. Ein Klick auf das aktive Register klappt die Schublade zu.
-// Register (Kennungen): vorlagen, layouts, elemente, text, fotos, bildersuche, marke, ki, ebenen (SimpleRegisters.h,
+// Register (Kennungen): vorlagen, layouts, elemente, text, fotos, bildersuche, marke, ki, etiketten, ebenen (SimpleRegisters.h,
 // SimpleLayouts.h). Reicht die Höhe nicht für alle Knöpfe, werden sie kompakter (kleinere Symbole und Schrift, zuletzt
 // nur Symbole); die Leiste lässt sich zudem rollen.
 // Dazu die Buchstaben T, R, C, L (Text, Rechteck, Kreis, Linie mitten auf der Seite) und das Ablegen auf der Seite: Formen
@@ -64,6 +64,9 @@ public:
     // Inhalt eines Registers ersetzen (Etappe C: setRegisterWidget("ki", SimpleKiPanel)); der alte wird gelöscht
     void setRegisterWidget(const QString& id, QWidget* content);
     QWidget* registerWidget(const QString& id) const;
+    // Breite der Schublade, solange dieses Register offen ist (0 = die übliche); «etiketten» ist breiter
+    void setRegisterWidth(const QString& id, int drawerWidth);
+    int drawerWidth() const;
     // Register zeigen (Schublade auf); leere Kennung = Schublade zu
     void setCurrent(const QString& id);
     QString current() const { return m_expanded ? m_current : QString(); }
@@ -132,6 +135,7 @@ private:
         QWidget* page = nullptr;    // Seite im Stapel (Rollbereich oder Halter)
         QPointer<QWidget> content;
         bool scroll = true;
+        int width = 0; // Breite der Schublade (0 = kDrawerWidth)
     };
     QHash<QString, Register> m_registers;
     QStringList m_order;

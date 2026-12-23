@@ -19,6 +19,7 @@
 #include "Page.h"
 #include "Perspective.h"
 #include "SimpleLabelPanel.h"
+#include "SimpleSidebar.h"
 #include "SimpleLabels.h"
 #include "SimpleTopBar.h"
 #include "SpreadsheetImport.h"
@@ -42,8 +43,8 @@
 #include <QRegularExpression>
 #include <QScrollArea>
 #include <QSpinBox>
+#include <QStackedWidget>
 #include <QStyle>
-#include <QSplitter>
 #include <QStatusBar>
 #include <QTableWidget>
 #include <QTimer>
@@ -1261,7 +1262,9 @@ void MainWindow::resetLabel()
 
 void MainWindow::showLabelBand()
 {
-    if (!m_labelBand || m_labelBandDone.contains(&m_editor.document()) || !m_labelDock || !m_labelDock->isVisible())
+    // in «Fortgeschritten» mit dem Andockfenster, in «Einfach» mit dem Register «Etiketten» (auch wenn es gerade zu ist)
+    const bool simple = m_perspectives && m_perspectives->current() == Perspective::Simple;
+    if (!m_labelBand || m_labelBandDone.contains(&m_editor.document()) || !m_labelDock || (!simple && !m_labelDock->isVisible()))
         return;
     m_labelBandBar->show();
 }
@@ -1300,51 +1303,42 @@ void MainWindow::printLabelSheets(bool proof)
 
 // --- Anzeige -----------------------------------------------------------------------------------------------------------------
 
-// Die Abschnitte des Andockfensters nach dem Arbeitsablauf setzen: 1 Bogen, 2 Liste (mit der Blätterzeile über der Tabelle), 3 Gestalten, 4 Drucken.
-// «Fortgeschritten»: untereinander im Rollbereich. «Einfach»: Liste links, rechts 1 und 4; «Gestalten» ist die Leiste über dem Etikett.
+// Mindestbreite der Spalte mit den Abschnitten: nach dem Inhalt (nichts abgeschnitten), mindestens so breit, dass die Liste drei Spalten
+// zeigt und die Eigenschaftszeilen nicht gedrängt stehen (das Andockfenster fiel sonst nach dem Wechsel der Perspektive schmal aus)
+static int labelColumnMinimum(QScrollArea* scroll)
+{
+    return std::max(376, scroll->widget()->minimumSizeHint().width() + scroll->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, scroll) + 2);
+}
+
+// Die Abschnitte nach dem Arbeitsablauf setzen: 1 Bogen, 2 Liste (mit der Blätterzeile in ihrer Werkzeugzeile), 3 Gestalten, 4 Drucken,
+// untereinander im Rollbereich. Der Rollbereich steht in «Fortgeschritten» im Andockfenster, in «Einfach» im Register «Etiketten» der
+// Seitenleiste (ROKA 23.12.2026).
 void MainWindow::placeLabelSections(bool simple)
 {
-    if (!m_labelPanel || !m_labelSheets || !m_labelSplit || !m_labelScroll || !m_labelScroll->widget() || !m_labelRightColumn)
+    if (!m_labelPanel || !m_labelSheets || !m_labelScroll || !m_labelScroll->widget() || !m_labelDock || !m_labelDock->widget())
         return;
-    auto empty = [](QLayout* l) {
-        while (QLayoutItem* item = l->takeAt(0))
-            delete item; // die Widgets bleiben, ihre Eltern wechseln beim Einsetzen
-    };
     auto* host = qobject_cast<QVBoxLayout*>(m_labelScroll->widget()->layout());
-    auto* right = qobject_cast<QVBoxLayout*>(m_labelRightColumn->layout());
-    if (!host || !right)
+    if (!host)
         return;
-    empty(host);
-    empty(right);
-    QWidget* sheetPart = m_labelSheets->sheetPart();
-    LabelStrip* strip = simple ? m_labelStrip : m_labelDockStrip;
-    if (simple) {
-        m_labelSplit->insertWidget(0, m_labelPanel);
-        right->addWidget(sheetPart);
-        right->addWidget(m_labelSheets, 1);
-        m_labelSheets->setMinimumWidth(m_labelSheets->minimumSizeHint().width());
-        m_labelSplit->setStretchFactor(0, 3);
-        m_labelSplit->setStretchFactor(1, 2);
-        m_labelSplit->setSizes({320, 220});
-        m_labelSplit->show();
-        m_labelScroll->hide();
-        m_labelDesignSection->hide();
-    } else {
-        m_labelDesignHeader->setCollapsible(true);
-        host->addWidget(sheetPart);
-        host->addWidget(m_labelPanel, 3);
-        host->addWidget(m_labelDesignSection);
-        host->addWidget(m_labelSheets, 2);
-        m_labelSheets->setMinimumWidth(0);
-        m_labelSplit->hide();
-        m_labelScroll->show();
-        m_labelDesignSection->show();
-    }
-    sheetPart->show();
+    while (QLayoutItem* item = host->takeAt(0))
+        delete item; // die Widgets bleiben
+    host->addWidget(m_labelSheets->sheetPart());
+    host->addWidget(m_labelPanel, 3);
+    host->addWidget(m_labelDesignSection);
+    host->addWidget(m_labelSheets, 2);
+    m_labelSheets->setMinimumWidth(0);
+    m_labelDesignHeader->setCollapsible(!simple);
+    if (m_labelStrip)
+        m_labelStrip->setVisible(simple || m_labelDesignHeader->isOpen()); // in «Einfach» immer offen
+    QWidget* target = simple && m_labelRegisterHost ? m_labelRegisterHost : m_labelDock->widget();
+    if (m_labelScroll->parentWidget() != target && target->layout())
+        target->layout()->addWidget(m_labelScroll);
+    m_labelScroll->show();
+    m_labelSheets->sheetPart()->show();
     m_labelPanel->show();
     m_labelSheets->show();
-    if (strip && strip->navigationWidget())
-        m_labelPanel->setNavigation(strip->navigationWidget());
+    if (m_labelStrip && m_labelStrip->navigationWidget())
+        m_labelPanel->setNavigation(m_labelStrip->navigationWidget());
 }
 
 void MainWindow::applyLabelDockMode(bool simple)
@@ -1366,8 +1360,7 @@ void MainWindow::applyLabelDockMode(bool simple)
             m_labelSheets->setDockMode(false);
         placeLabelSections(true);
         m_labelDock->toggleViewAction()->setVisible(false);
-        if (auto* scroll = m_labelScroll)
-            scroll->setMinimumWidth(0);
+        m_labelDock->hide(); // die Etiketten stehen im Register «Etiketten» der Seitenleiste
     } else {
         // «Fortgeschritten»: ein normales Andockfenster mit Etikettenkarte oben; Liste über den Bögen, damit es schmal bleibt
         m_labelDock->setFeatures(QDockWidget::DockWidgetClosable | QDockWidget::DockWidgetMovable | QDockWidget::DockWidgetFloatable);
@@ -1384,7 +1377,7 @@ void MainWindow::applyLabelDockMode(bool simple)
             m_dockerMenu->addAction(m_labelDock->toggleViewAction());
         // Mindestbreite nach dem Inhalt: Knöpfe und Texte werden nie abgeschnitten
         if (auto* scroll = m_labelScroll; scroll && scroll->widget())
-            scroll->setMinimumWidth(scroll->widget()->minimumSizeHint().width() + scroll->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, scroll) + 2);
+            scroll->setMinimumWidth(labelColumnMinimum(scroll));
     }
 }
 
@@ -1397,28 +1390,39 @@ void MainWindow::updateLabelMode()
     const bool labels = !m_documentless && !m_startOverlay && Options::instance().integer(QStringLiteral("doc/label/labels")) == 1;
     // In «Fortgeschritten» öffnet es sich mit dem Etikettendokument von selbst, ausser der Benutzer hat es dafür geschlossen
     const bool closedByUser = !simple && m_labelDockClosed.contains(&m_editor.document());
-    const bool show = labels && !closedByUser;
-    const bool simpleShow = simple && show;
-    const bool pagesToo = simpleShow && m_editor.document().pageCount() > 1; // ältere Dokumente mit mehreren Etiketten
-    if (m_labelDock->isVisible() != show) {
-        if (!show) {
-            m_labelDock->hide();
-        } else {
-            if (simple || !m_labelDockPlaced) {
-                addDockWidget(Qt::RightDockWidgetArea, m_labelDock, Qt::Horizontal);
-                m_labelDockPlaced = true;
-            }
-            m_labelDock->setVisible(true);
-            // «Einfach»: Liste und Bögen nehmen etwa 40 % des Fensters, bei breitem Fenster etwas mehr;
-            // «Fortgeschritten»: schmal, Liste über den Bögen
-            const int width = simple ? std::clamp(int(this->width() * 0.4), 480, 620) : std::clamp(int(this->width() * 0.25), 320, 380);
-            resizeDocks({m_labelDock}, {width}, Qt::Horizontal);
-            // Die Seite neu einpassen, wenn das Andockfenster Platz genommen hat
-            QTimer::singleShot(150, this, [this] {
-                if (m_labelDock && m_labelDock->isVisible() && !m_documentless)
-                    m_canvas->fitPage();
-            });
+    const bool show = labels && !closedByUser && !simple; // das Andockfenster gibt es nur in «Fortgeschritten»
+    const bool simpleShow = simple && labels;
+    // «Einfach»: das Register «Etiketten» zeigt die Abschnitte oder den leeren Zustand; ein Etikettendokument öffnet es einmal von selbst
+    if (m_labelRegister) {
+        m_labelRegister->setCurrentIndex(labels ? 1 : 0);
+        if (simple && labels && !m_labelRegisterOpened && m_simpleSidebar) {
+            m_labelRegisterOpened = true;
+            m_simpleSidebar->setCurrent(QStringLiteral("etiketten"));
         }
+    }
+    const bool pagesToo = simpleShow && m_editor.document().pageCount() > 1; // ältere Dokumente mit mehreren Etiketten
+    // Das Andockfenster (nur «Fortgeschritten»): beim ersten Zeigen nach einem Wechsel der Perspektive rechts einsetzen und auf seine Breite
+    // bringen (der Wechsel stellt sonst eine alte, schmale Breite her)
+    if (!show) {
+        if (m_labelDock->isVisible())
+            m_labelDock->hide();
+    } else if (!m_labelDock->isVisible() || !m_labelDockPlaced) {
+        if (!m_labelDockPlaced) {
+            addDockWidget(Qt::RightDockWidgetArea, m_labelDock, Qt::Horizontal);
+            m_labelDockPlaced = true;
+        }
+        m_labelDock->setVisible(true);
+        auto widen = [this] {
+            if (m_labelDock && m_labelDock->isVisible() && !m_labelDock->isFloating())
+                resizeDocks({m_labelDock}, {std::clamp(int(this->width() * 0.28), 384, 440)}, Qt::Horizontal);
+        };
+        widen();
+        // nach dem Wechsel der Perspektive nochmals (bis dahin belegt die Seitenleiste von «Einfach» noch Platz); dann die Seite neu einpassen
+        QTimer::singleShot(0, this, widen);
+        QTimer::singleShot(150, this, [this] {
+            if (m_labelDock && m_labelDock->isVisible() && !m_documentless)
+                m_canvas->fitPage();
+        });
     }
     // Der Seitenstreifen zeigt in einem Etikettendokument die Bögen (rechts): die Seiten bleiben nur bei mehreren
     if (m_simplePageDock) {
@@ -1431,21 +1435,16 @@ void MainWindow::updateLabelMode()
                 m_simplePageDock->show();
         }
     }
-    if (!show && m_labelBandBar)
+    if ((!labels || (!simple && !show)) && m_labelBandBar)
         m_labelBandBar->hide();
-    // Etikettenleiste: «Einfach» über dem Etikett, sonst oben im Andockfenster; jedes Etikettendokument mit einer Seite hat sie
+    // Abschnitt 3 «Gestalten»: jedes Etikettendokument mit einer Seite hat ihn (Andockfenster bzw. Register «Etiketten»)
     const bool stripOn = labels && m_editor.document().pageCount() == 1;
-    if (m_labelStripBar)
-        m_labelStripBar->setVisible(simple && stripOn);
     if (m_labelDesignSection)
-        m_labelDesignSection->setVisible(!simple && stripOn);
-    if (m_labelStrip)
-        m_labelStrip->setCompact(false);
-    // Mindestbreite des Andockfensters nach dem Inhalt, auch mit der Etikettenleiste: nichts wird abgeschnitten, auch nicht die Bogenspalte
-    // in «Einfach» (dort hielt sie zuvor 0, und die Bögen ragten bei offener Seitenleiste über den Fensterrand)
+        m_labelDesignSection->setVisible(stripOn);
+    // Mindestbreite der Spalte nach dem Inhalt: nichts wird abgeschnitten (Andockfenster und Register «Etiketten»)
     if (m_labelDock)
         if (auto* scroll = m_labelScroll; scroll && scroll->widget())
-            scroll->setMinimumWidth(scroll->widget()->minimumSizeHint().width() + scroll->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, scroll) + 2);
+            scroll->setMinimumWidth(labelColumnMinimum(scroll));
     updateLabelActions();
 }
 
@@ -1600,7 +1599,7 @@ void MainWindow::updateLabelTable()
         }
         m_labelPreviewSet = false;
     }
-    // Die Etikettenleisten (über dem Etikett und im Andockfenster) zeigen denselben Zustand
+    // Abschnitt 3 «Gestalten» zeigt den Zustand des jetzigen Etiketts
     {
         LabelStrip::State ss;
         ss.total = model.valid ? labelmodel::labelCount(model) : 1;
@@ -1644,9 +1643,8 @@ void MainWindow::updateLabelTable()
         ss.columns = list ? table.columns() : QStringList();
         ss.alsoThere = canAlso && m_labelNote.isEmpty();
         ss.hintUndo = m_labelNoteUndo && !m_labelNote.isEmpty() && m_labelNoteMark == m_editor.document().undoMark();
-        for (LabelStrip* bar : {m_labelStrip, m_labelDockStrip})
-            if (bar)
-                bar->setState(ss);
+        if (m_labelStrip)
+            m_labelStrip->setState(ss);
     }
     if (m_simpleTopBar) {
         m_simpleTopBar->refresh();

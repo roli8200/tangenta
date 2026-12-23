@@ -159,7 +159,7 @@ Sie wollen eine Visitenkarte, ein Namensschild oder ein Etikett mehrfach auf ein
 2. Gestalten Sie für jedes Etikett eine Seite. Sollen alle Etiketten gleich sein, stellen Sie unter **Beim Drucken** **Jede Seite:** auf **füllt den ganzen Bogen**; sonst gibt jede Seite ein Etikett.
 3. Ist der Bogen schon angebrochen, tragen Sie unter **Beginnen bei Etikett Nr.:** das erste freie Etikett ein.
 4. **Datei > Drucken …**: Jede Seite kommt auf ihr Etikett. Als Datei: **Datei > Exportieren …** als PDF, **Etikettenbögen (zum Drucken)**.
-Für Adressen aus einer Tabelle: [Seriendruck](12-dateien.md#dlg-print-merge); jeder Datensatz kommt auf das nächste Etikett. Am einfachsten über **Datei > Neue Etiketten …** (in «Einfach» und «Fortgeschritten»): Zweck **Adressen** wählen, danach **Importieren …** im Andockfenster **Etiketten** oder unter **Extras > Etiketten > Liste importieren …**; im Dialog prüfen Sie die Spaltenüberschriften, die Spalten stehen als Platzhalter im Etikett, siehe [Etiketten](21-einfach.md#simple-labels).
+Für Adressen aus einer Tabelle: [Seriendruck](12-dateien.md#dlg-print-merge); jeder Datensatz kommt auf das nächste Etikett. Am einfachsten über **Datei > Neue Etiketten …** (in «Einfach» und «Fortgeschritten»): Zweck **Adressen** wählen, danach **Importieren …** im Register bzw. Andockfenster **Etiketten** oder unter **Extras > Etiketten > Liste importieren …**; im Dialog prüfen Sie die Spaltenüberschriften, die Spalten stehen als Platzhalter im Etikett, siehe [Etiketten](21-einfach.md#simple-labels).
 
 > **Achtung:** Drucken Sie zuerst auf gewöhnliches Papier und legen Sie es gegen das Licht auf einen Etikettenbogen. Druckt der Drucker versetzt, korrigieren Sie **Rand links** und **Rand oben** unter **Etikett anpassen …**. Für den Probedruck schalten Sie **Etikettenränder mitdrucken** ein.
 
@@ -167,19 +167,19 @@ Mehr dazu: [Etiketten](12-dateien.md#labels), [Ausschiessen](12-dateien.md#dlg-i
 
 ## Ordnerrücken beschriften {#workflow-label-spines}
 
-Sie wollen zehn Ordnerrücken beschriften: Jeder hat einen anderen Titel, einer eine andere Farbe, alle dasselbe Jahr. Das geht in «Einfach» Etikett für Etikett; in den anderen Perspektiven gilt dasselbe im Andockfenster **Etiketten**.
+Sie wollen zehn Ordnerrücken beschriften: Jeder hat einen anderen Titel, einer eine andere Farbe, alle dasselbe Jahr. Das geht in «Einfach» Etikett für Etikett im Register **Etiketten**; in den anderen Perspektiven gilt dasselbe im Andockfenster **Etiketten**.
 
-1. **Etiketten anlegen:** Wählen Sie **Datei > Neue Etiketten …**, den Zweck **Ordnerrücken**, den Bogen (Nummer von der Packung ins Suchfeld) und **Erstellen**. Der Schalter über dem Etikett steht schon auf **Nur dieses Etikett**.
-2. **Etikett 1 schreiben:** Tippen Sie auf dem Etikett «Rechnungen» und «2027». Die Liste rechts füllt sich von selbst.
-3. **Etwas für alle ändern:** Schalten Sie für das Jahr auf **Alle Etiketten**, dann gilt es für alle Ordner. Schalten Sie danach zurück auf **Nur dieses Etikett**.
-4. **Weitere Etiketten:** Drücken Sie `Strg+Enter` (oder **+ Etikett** über der Tabelle) und tippen Sie «Belege» über den markierten Text. So weiter bis Etikett 10. Mehrere Titel auf einmal fügen Sie mit `Strg+V` in die Liste ein.
-5. **Ein Etikett anders machen:** Blättern Sie mit ◀ ▶ (oder einem Klick im Bogen) zu «Steuern», wählen Sie Rot und tippen Sie «2026». Das Etikett hat danach im Bogen einen Punkt; **Wie die anderen** nimmt das Eigene zurück.
-6. **Angebrochenen Bogen:** Klicken Sie unter **4 Drucken** oben in der Vorschau auf **Benutzte Plätze markieren**. Die Leiste wird hellblau: Klicken Sie die schon beklebten Plätze an und schliessen Sie mit **Fertig**. Danach steht auf dem Schalter, wie viele Plätze schon benutzt sind.
-7. **Drucken:** Zuerst **Probedruck** auf gewöhnliches Papier, dann **Drucken**. Bei zehn Etiketten und 7 je Bogen entstehen 2 Bogen (7 und 3 Etiketten); der Rest bleibt frei.
+1. **Etiketten anlegen:** Wählen Sie **Datei > Neue Etiketten …**, den Zweck **Ordnerrücken**, den Bogen (Nummer von der Packung ins Suchfeld) und **Erstellen**. Unter **3 Gestalten** steht **Gilt für** schon auf **Nur dieses**.
+2. **Etikett 1 schreiben:** Tippen Sie auf dem Etikett «Rechnungen» und «2027». Die Liste im Register **Etiketten** füllt sich von selbst.
+3. **Etwas für alle ändern:** Wählen Sie für das Jahr bei **Gilt für** die Option **Alle**, dann gilt es für alle Ordner. Wählen Sie danach wieder **Nur dieses**.
+4. **Weitere Etiketten:** Drücken Sie `Strg+Enter` (oder das Symbol **Neues Etikett** über der Tabelle) und tippen Sie «Belege» über den markierten Text. So weiter bis Etikett 10. Mehrere Titel auf einmal fügen Sie mit `Strg+V` in die Liste ein.
+5. **Ein Etikett anders machen:** Blättern Sie mit **‹ ›** über der Liste (oder einem Klick im Bogen) zu «Steuern», wählen Sie Rot und tippen Sie «2026». Das Etikett hat danach im Bogen einen Punkt; **Wie die anderen** nimmt das Eigene zurück.
+6. **Angebrochenen Bogen:** Klicken Sie unter **4 Drucken** auf den Bleistift neben **Benutzte Plätze**. Der Knopf bleibt blau gedrückt, und eine blaue Infoleiste erscheint: Klicken Sie die schon beklebten Plätze an und schliessen Sie mit **Fertig**. Danach steht dort, wie viele Plätze schon benutzt sind, zum Beispiel «Benutzte Plätze: 2».
+7. **Drucken:** Zuerst **Probedruck** auf gewöhnliches Papier, dann **Drucken …**. Bei zehn Etiketten und 7 je Bogen entstehen 2 Bogen (7 und 3 Etiketten); der Rest bleibt frei.
 
-> **Tipp:** Hat ein Etikett eine eigene Farbe und Sie ändern bei **Alle Etiketten** die Farbe, behält es seine eigene und TANGENTA nennt es unter der Leiste. **Auch dort ändern** übernimmt die neue Farbe auch dort.
+> **Tipp:** Hat ein Etikett eine eigene Farbe und Sie ändern bei **Alle** die Farbe, behält es seine eigene und TANGENTA nennt es unter dem Abschnitt **3 Gestalten**. **Auch dort ändern** übernimmt die neue Farbe auch dort.
 
-Mehr dazu: [Etiketten in «Einfach»](21-einfach.md#simple-labels), [Die Etikettenleiste](21-einfach.md#simple-labels-strip), [Etiketten](12-dateien.md#labels).
+Mehr dazu: [Etiketten in «Einfach»](21-einfach.md#simple-labels), [Abschnitt 3 «Gestalten»](21-einfach.md#simple-labels-strip), [Etiketten](12-dateien.md#labels).
 
 ## Mehrsprachige Dokumente {#workflow-languages}
 
