@@ -183,6 +183,7 @@ Os menus na perspectiva "Simples" mostram apenas os comandos mais importantes:
 |---|---|
 | **Arquivo** | Novo, Novo a partir de modelo, Abrir, Abertos recentemente, Salvar, Salvar como, Salvar como modelo, **Redimensionar …**, **Baixar …**, **Verificar antes de imprimir …**, Compartilhar como PDF, Exportar, Imprimir, Sair |
 | **Editar** | Desfazer, Repetir, Recortar, Copiar, Colar, Duplicar, Excluir, Selecionar tudo, **Link …** (`Ctrl+H`), **Texto alternativo …** |
+| **Inserir** | Imagem de arquivo, Imagem da pesquisa, Gerar imagem com IA, Criar nova tabela, Gráfico, Código QR, Código de barras, Fatura QR suíça, Etiquetas, Mockup |
 | **Exibir** | Ampliar, Reduzir, Ajustar à página, Visualização de livro, **Páginas à direita** ou **Páginas embaixo**, **Mostrar margem de segurança**, Linhas-guia, **Colunas e margens …**, Idioma |
 | **Organizar** | para a frente e para trás, Agrupar, Desagrupar |
 | **Janela** | Perspectiva |
@@ -312,6 +313,10 @@ A aba **Layouts** configura a página atual com um layout básico: campos de fot
 - A estrela em uma miniatura adiciona um layout aos **Favoritos**; **Usados recentemente** mostra os últimos layouts aplicados.
 
 Cada grupo mostra os layouts mais importantes; **Ver tudo ›** abre o grupo inteiro, **‹ Layouts** volta. "Sangrado" significa: a foto vai até a borda da folha (até a sangria); assim, depois do corte, não sobra margem branca.
+
+### Layouts em «Avançado» {#dlg-insert-layout}
+
+Em «Avançado» e nas perspectivas para quem muda de programa, **Inserir > Layout …** abre os mesmos layouts na caixa de diálogo **Inserir layout**: pesquisa, grupos, favoritos e «Usados recentemente» como na aba. Um clique coloca o layout na página atual e fecha a caixa de diálogo; se a página já contiver algo, o TANGENTA pergunta como descrito acima. **Fechar** termina sem alterações. Para preencher um campo de foto: selecione-o e escolha **Inserir > Imagem de arquivo …**.
 
 ### Colagem de fotos e grade {#simple-layouts-photos}
 
@@ -581,7 +586,7 @@ As fotos foram geradas para o TANGENTA com uma IA de imagens; elas não mostram 
 
 #### Inserir mockup (Avançado) {#dlg-mockup}
 
-Em "Avançado", **Editar > Mockup …** abre o mesmo catálogo como caixa de diálogo: em cima, o grupo e um campo de pesquisa; abaixo, as fotos. Em **O mockup mostra:**, escolha uma página ou os objetos selecionados; com **Em uma nova página após a atual (no tamanho da foto)**, você decide se o mockup recebe uma página própria ou vai para o centro da página atual. Um clique duplo em uma foto a insere imediatamente.
+Em "Avançado", **Inserir > Mockup …** abre o mesmo catálogo como caixa de diálogo: em cima, o grupo e um campo de pesquisa; abaixo, as fotos. Em **O mockup mostra:**, escolha uma página ou os objetos selecionados; com **Em uma nova página após a atual (no tamanho da foto)**, você decide se o mockup recebe uma página própria ou vai para o centro da página atual. Um clique duplo em uma foto a insere imediatamente.
 
 Na barra de propriedades de um mockup ficam as mesmas configurações da barra contextual de "Simples": qual página cada área mostra, **Preencher** ou **Mostrar inteiro**, **Trocar foto …** e **Converter em imagem**. Como qualquer objeto, um mockup pode ser movido, dimensionado, girado e receber transparência ou sombra.
 
@@ -657,7 +662,7 @@ Se uma das fontes previstas faltar no seu computador, o TANGENTA usa uma parecid
 
 A aba **Fotos** é para as suas próprias imagens:
 
-- **Inserir imagem …** escolhe um arquivo de imagem no seu computador.
+- **Inserir imagem …** escolhe um arquivo de imagem no seu computador. Se uma moldura de foto estiver selecionada, a imagem vai para essa moldura; se nada estiver selecionado e a página tiver exatamente uma moldura de foto vazia, ela vai para lá.
 - Arraste imagens do Explorador de Arquivos para o campo **Arraste suas imagens para cá ou diretamente para a página**, ou diretamente para a página ou para uma moldura de foto.
 - **Imagens no documento** mostra as imagens que já estão no documento (primeiro as da página atual). Um clique insere uma imagem mais uma vez; arrastar a coloca no lugar desejado ou em uma moldura de foto. Se uma moldura de foto estiver selecionada, a imagem vai para a moldura.
 - **Pesquisar imagens na internet ›** abre a aba [Pesquisa de imagens](#simple-bildersuche).

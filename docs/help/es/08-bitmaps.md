@@ -6,7 +6,7 @@ Este capítulo describe cómo incorporar fotos y otras imágenes de píxeles a T
 
 - **Archivo > Importar …** (`Ctrl+I`) coloca una o varias imágenes en el documento actual.
 - **Archivo > Abrir …** (`Ctrl+O`) abre una imagen como documento nuevo (tamaño de página A4).
-- **Archivo > Búsqueda de imágenes …** o **Mapas de bits > Búsqueda de imágenes …** busca en internet fotos e iconos gratuitos, consulte [Búsqueda de imágenes](10-bildersuche.md#dlg-image-search).
+- **Insertar > Imagen desde la búsqueda …** o **Mapas de bits > Búsqueda de imágenes …** busca en internet fotos e iconos gratuitos, consulte [Búsqueda de imágenes](10-bildersuche.md#dlg-image-search).
 - **Mapas de bits > Generar imagen con IA …** hace que una IA pinte una imagen según su descripción, consulte [Generar imagen con IA](#dlg-ai-generate).
 
 TANGENTA lee todos los formatos de imagen que admite Qt (PNG, JPEG, TIFF incluido de 16 bits, WebP, GIF, BMP …), además de PSD y PCX.

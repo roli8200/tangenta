@@ -4,7 +4,7 @@ With Image Search, you find free photos and icons in several online archives and
 
 ## Image Search {#dlg-image-search}
 
-Open the search with **File > Image Search …** or **Bitmaps > Image Search …**.
+Open the search with **Insert > Image from Search …** or **Bitmaps > Image Search …**.
 
 <!-- Image: Image Search with tiles, author and license below the images -->
 

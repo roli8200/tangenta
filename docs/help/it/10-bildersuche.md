@@ -4,7 +4,7 @@ Con la Ricerca immagini si trovano foto e icone gratuite in diversi archivi onli
 
 ## Ricerca immagini {#dlg-image-search}
 
-Aprire la ricerca con **File > Ricerca immagini …** oppure **Bitmap > Ricerca immagini …**.
+Aprire la ricerca con **Inserisci > Immagine dalla ricerca …** oppure **Bitmap > Ricerca immagini …**.
 
 <!-- Image: Image Search with tiles, author and license below the images -->
 

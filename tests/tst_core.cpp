@@ -10288,6 +10288,22 @@ private slots:
         QCOMPARE(d.categories, (QStringList{QStringLiteral("Bern"), QStringLiteral("Basel")}));
         QCOMPARE(d.seriesCount(), 1);
         QCOMPARE(d.value(0, 1), 5.0);
+        // Jahreszahlen in der ersten Spalte unter «Jahr» (aus Calc kopiert) sind Kategorien, keine Reihe
+        d = fromRows({{QStringLiteral("Jahr"), QStringLiteral("Mitglieder")},
+                      {QStringLiteral("2020"), QStringLiteral("112")},
+                      {QStringLiteral("2021"), QStringLiteral("118")},
+                      {QStringLiteral("2022"), QStringLiteral("131")}},
+                     de);
+        QCOMPARE(d.categories, (QStringList{QStringLiteral("2020"), QStringLiteral("2021"), QStringLiteral("2022")}));
+        QCOMPARE(d.seriesCount(), 1);
+        QCOMPARE(d.series[0].name, QStringLiteral("Mitglieder"));
+        QCOMPARE(d.value(0, 2), 131.0);
+        // auch mit leerer Ecke; Zahlen ausserhalb der Jahre bleiben eine Reihe
+        d = fromRows({{QString(), QStringLiteral("Mitglieder")}, {QStringLiteral("2025"), QStringLiteral("171")}, {QStringLiteral("2026"), QStringLiteral("186")}}, de);
+        QCOMPARE(d.categories, (QStringList{QStringLiteral("2025"), QStringLiteral("2026")}));
+        d = fromRows({{QStringLiteral("Nr"), QStringLiteral("Wert")}, {QStringLiteral("1"), QStringLiteral("5")}, {QStringLiteral("2"), QStringLiteral("6")}}, de);
+        QCOMPARE(d.seriesCount(), 2);
+        QCOMPARE(d.categories, (QStringList{QStringLiteral("1"), QStringLiteral("2")}));
         // Grenzen
         QList<QStringList> many{{QString(), QStringLiteral("A")}};
         for (int i = 0; i < 150; ++i)

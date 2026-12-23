@@ -1158,8 +1158,10 @@ void ChartDialog::rebuildColorButtons()
     if (!m_colorGrid)
         return;
     while (QLayoutItem* item = m_colorGrid->takeAt(0)) {
-        if (QWidget* w = item->widget())
+        if (QWidget* w = item->widget()) {
+            w->hide(); // bis deleteLater greift, läge der alte Knopf sonst sichtbar über den neuen
             w->deleteLater();
+        }
         delete item;
     }
     const int slotCount = std::min(m_chart->colorSlots(), 12);

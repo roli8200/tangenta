@@ -4,7 +4,7 @@
 
 ## 图片搜索 {#dlg-image-search}
 
-通过 **文件 > 图片搜索…** 或 **位图 > 图片搜索…** 打开搜索。
+通过 **插入 > 来自搜索的图片…** 或 **位图 > 图片搜索…** 打开搜索。
 
 <!-- Image: Image Search with tiles, author and license below the images -->
 

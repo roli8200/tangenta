@@ -358,7 +358,7 @@ Sie haben Zahlen in Microsoft Excel oder LibreOffice Calc, zum Beispiel den Umsa
 
 1. **Tabelle vorbereiten:** Schreiben Sie in die erste Zeile die Namen der Reihen (zum Beispiel «2025», «2026») und in die erste Spalte die Kategorien (zum Beispiel «Q1» bis «Q4»). In den Zellen stehen nur Zahlen, ohne Einheit wie «CHF».
 2. **Kopieren:** Markieren Sie in Excel oder Calc die ganze Tabelle samt erster Zeile und erster Spalte und kopieren Sie sie (`Strg+C`).
-3. **Dialog öffnen:** Wählen Sie in TANGENTA **Bearbeiten > Diagramm > Diagramm …**. In «Einfach» fügen Sie im Register **Elemente** unter **Diagramme** eine Art ein und klicken dann in der Kontextleiste **Daten bearbeiten …**.
+3. **Dialog öffnen:** Wählen Sie in TANGENTA **Einfügen > Diagramm > Diagramm …**. In «Einfach» fügen Sie im Register **Elemente** unter **Diagramme** eine Art ein und klicken dann in der Kontextleiste **Daten bearbeiten …**.
 4. **Art wählen:** Klicken Sie oben die Art an, zum Beispiel **Säulendiagramm**.
 5. **Einfügen:** Klicken Sie in die Tabelle des Dialogs und drücken Sie `Strg+V` (oder den Knopf **Tabelle aus der Zwischenablage übernehmen (Excel, LibreOffice Calc)**). Die Vorschau zeigt sofort das Diagramm. Unter der Tabelle steht, wie viele Kategorien und Reihen erkannt wurden. Rote Zellen enthalten keine Zahl.
 6. **Statt kopieren: Datei lesen:** **Tabelle importieren (CSV, Excel, Calc) …** liest eine `.xlsx`-, `.ods`- oder `.csv`-Datei direkt.

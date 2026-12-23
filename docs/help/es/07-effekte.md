@@ -658,7 +658,7 @@ La ventana acoplable **Administrador de símbolos** (**Edición > Símbolo > Adm
 
 ## Código QR {#dlg-qrcode}
 
-**Edición > Insertar código QR …** crea un código QR como objeto vectorial. Sigue siendo editable: cuando hay un código QR seleccionado, **Editar código QR …** en la barra de propiedades abre el mismo cuadro de diálogo.
+**Insertar > Código QR …** crea un código QR como objeto vectorial. Sigue siendo editable: cuando hay un código QR seleccionado, **Editar código QR …** en la barra de propiedades abre el mismo cuadro de diálogo.
 
 1. En **Contenido:**, elija el tipo: **Texto**, **Sitio web**, **Correo electrónico**, **Teléfono**, **SMS**, **Wi-Fi** o **Tarjeta de visita**.
 2. Rellene los campos, p. ej. la dirección web o, para Wi-Fi, **Nombre de la red:**, **Contraseña:** y **Cifrado:**.
@@ -681,7 +681,7 @@ Debajo de la vista previa, el cuadro de diálogo muestra la versión, el número
 
 ## Código de barras {#barcode}
 
-**Edición > Insertar código de barras** coloca un código de barras en el centro de la página. Sigue siendo un objeto editable: en la barra de propiedades, elija el tipo (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** o **ITF (2 de 5 intercalado)**), introduzca el contenido y active o desactive el texto legible bajo las barras.
+**Insertar > Código de barras** coloca un código de barras en el centro de la página. Sigue siendo un objeto editable: en la barra de propiedades, elija el tipo (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** o **ITF (2 de 5 intercalado)**), introduzca el contenido y active o desactive el texto legible bajo las barras.
 
 - Para EAN y UPC basta con el número sin el dígito de control; TANGENTA lo añade. Si el dígito de control es incorrecto, se indica, y el código se muestra entonces como un marco vacío.
 - Code 128 admite letras, cifras y signos de puntuación (sin diéresis); los contenidos formados solo por cifras con una longitud par se codifican de forma especialmente compacta.
@@ -689,7 +689,7 @@ Debajo de la vista previa, el cuadro de diálogo muestra la versión, el número
 
 ## Factura QR suiza {#dlg-qrbill}
 
-**Edición > Factura QR suiza …** coloca la parte de pago con el resguardo en el borde inferior de la página: 210 × 105 mm, resguardo de 62 mm, parte de pago de 148 mm, Swiss QR Code de 46 × 46 mm con la cruz suiza, tamaños de letra y títulos exactamente según las especificaciones de SIX (Implementation Guidelines 2.4, Style Guide 1.1). Todo es vectorial: el código QR se mantiene nítido al imprimir y en el PDF los textos son texto real que se puede buscar. Un doble clic en la factura QR o **Editar factura QR …** en la barra de propiedades vuelve a abrir el cuadro de diálogo.
+**Insertar > Factura QR suiza …** coloca la parte de pago con el resguardo en el borde inferior de la página: 210 × 105 mm, resguardo de 62 mm, parte de pago de 148 mm, Swiss QR Code de 46 × 46 mm con la cruz suiza, tamaños de letra y títulos exactamente según las especificaciones de SIX (Implementation Guidelines 2.4, Style Guide 1.1). Todo es vectorial: el código QR se mantiene nítido al imprimir y en el PDF los textos son texto real que se puede buscar. Un doble clic en la factura QR o **Editar factura QR …** en la barra de propiedades vuelve a abrir el cuadro de diálogo.
 
 | Pestaña | Contenido |
 |---|---|

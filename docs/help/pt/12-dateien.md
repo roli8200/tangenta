@@ -57,7 +57,7 @@ Ao exportar, escolha entre **CDR – desenho vetorial (versão 16, X6)** e **CDR
 
 ## Colocar página {#dlg-place-page}
 
-Com **Arquivo > Colocar página …** (também em **Editar**), você coloca uma página deste ou de outro documento do TANGENTA como **objeto vinculado** na página atual, de forma parecida com um arquivo colocado em um programa de diagramação. O objeto mostra a página com todos os objetos como vetores e a acompanha automaticamente: quando você altera a página de origem, o objeto muda junto.
+Com **Inserir > Colocar página …** (também em **Editar**), você coloca uma página deste ou de outro documento do TANGENTA como **objeto vinculado** na página atual, de forma parecida com um arquivo colocado em um programa de diagramação. O objeto mostra a página com todos os objetos como vetores e a acompanha automaticamente: quando você altera a página de origem, o objeto muda junto.
 
 1. Escolha **Este documento** ou **Outro arquivo:** e, com **Procurar …**, um documento (.vek).
 2. Escolha a página na lista com as imagens de visualização. Páginas que mostrariam a si mesmas (por exemplo a página atual) ficam bloqueadas.

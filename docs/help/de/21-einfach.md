@@ -183,6 +183,7 @@ Die Menüs in «Einfach» zeigen nur die wichtigsten Befehle:
 |---|---|
 | **Datei** | Neu, Neu aus Vorlage, Öffnen, Zuletzt geöffnete, Speichern, Speichern unter, Als Vorlage speichern, **Grösse ändern …**, **Herunterladen …**, **Vor dem Druck prüfen …**, Als PDF freigeben, Exportieren, Drucken, Beenden |
 | **Bearbeiten** | Rückgängig, Wiederholen, Ausschneiden, Kopieren, Einfügen, Duplizieren, Löschen, Alles auswählen, **Link …** (`Strg+H`), **Alternativtext …** |
+| **Einfügen** | Bild aus Datei, Bild aus Suche, Bild mit KI erzeugen, Neue Tabelle erstellen, Diagramm, QR-Code, Strichcode, Schweizer QR-Rechnung, Etiketten, Mockup |
 | **Ansicht** | Vergrössern, Verkleinern, Seite einpassen, Buchansicht, **Seiten rechts** oder **Seiten unten**, **Sicherheitsabstand anzeigen**, Hilfslinien, **Spalten und Ränder …**, Sprache |
 | **Anordnen** | nach vorn und nach hinten, Gruppieren, Gruppierung aufheben |
 | **Fenster** | Perspektive, **Optionen …** (`Strg+J`) |
@@ -316,6 +317,10 @@ Das Register **Layouts** richtet die aktuelle Seite mit einem Grundlayout ein: F
 - Der Stern auf einer Kachel nimmt ein Layout in die **Favoriten** auf; **Zuletzt verwendet** zeigt die zuletzt angewendeten Layouts.
 
 Jede Gruppe zeigt die wichtigsten Layouts; **Alle anzeigen ›** öffnet die ganze Gruppe, **‹ Layouts** führt zurück. «Randlos» heisst: das Foto reicht bis an den Rand des Blatts (in den Anschnitt), so entsteht nach dem Zuschneiden kein weisser Rand.
+
+### Layouts in «Fortgeschritten» {#dlg-insert-layout}
+
+In «Fortgeschritten» und in den Perspektiven für Umsteiger öffnet **Einfügen > Layout …** dieselben Layouts im Dialog **Layout einfügen**: Suche, Gruppen, Favoriten und «Zuletzt verwendet» wie im Register. Ein Klick legt das Layout auf die aktuelle Seite und schliesst den Dialog; liegt auf der Seite schon etwas, fragt TANGENTA wie oben. **Schliessen** beendet den Dialog ohne Änderung. Ein Fotofeld füllen Sie so: Feld wählen, dann **Einfügen > Bild aus Datei …**.
 
 ### Fotocollage und Raster {#simple-layouts-photos}
 
@@ -585,7 +590,7 @@ Die Fotos wurden für TANGENTA mit einer Bild-KI erzeugt; sie zeigen keine echte
 
 #### Mockup einfügen (Fortgeschritten) {#dlg-mockup}
 
-In «Fortgeschritten» öffnet **Bearbeiten > Mockup …** denselben Katalog als Dialog: oben die Gruppe und ein Suchfeld, darunter die Fotos. Unter **Das Mockup zeigt:** wählen Sie eine Seite oder die gewählten Objekte, mit **Auf eine neue Seite nach der aktuellen (in der Grösse des Fotos)** entscheiden Sie, ob das Mockup eine eigene Seite erhält oder in die Mitte der aktuellen Seite kommt. Ein Doppelklick auf ein Foto fügt es sofort ein.
+In «Fortgeschritten» öffnet **Einfügen > Mockup …** denselben Katalog als Dialog: oben die Gruppe und ein Suchfeld, darunter die Fotos. Unter **Das Mockup zeigt:** wählen Sie eine Seite oder die gewählten Objekte, mit **Auf eine neue Seite nach der aktuellen (in der Grösse des Fotos)** entscheiden Sie, ob das Mockup eine eigene Seite erhält oder in die Mitte der aktuellen Seite kommt. Ein Doppelklick auf ein Foto fügt es sofort ein.
 
 In der Eigenschaftsleiste eines Mockups stehen dieselben Einstellungen wie in der Kontextleiste von «Einfach»: welche Seite jede Fläche zeigt, **Füllen** oder **Ganz zeigen**, **Foto wechseln …** und **In Bild umwandeln**. Wie jedes Objekt lässt sich ein Mockup verschieben, skalieren, drehen und mit Transparenz oder Schatten versehen.
 
@@ -661,7 +666,7 @@ Fehlt eine der vorgesehenen Schriften auf Ihrem Rechner, nimmt TANGENTA eine äh
 
 Das Register **Fotos** ist für Ihre eigenen Bilder:
 
-- **Bild einfügen …** wählt eine Bilddatei auf Ihrem Computer.
+- **Bild einfügen …** wählt eine Bilddatei auf Ihrem Computer. Ist ein Fotorahmen ausgewählt, kommt das Bild in diesen Rahmen; ist nichts ausgewählt und hat die Seite genau einen leeren Fotorahmen, kommt es dorthin.
 - Ziehen Sie Bilder aus dem Datei-Explorer auf das Feld **Eigene Bilder hierher ziehen oder direkt auf die Seite**, oder gleich auf die Seite oder auf einen Fotorahmen.
 - **Bilder im Dokument** zeigt die Bilder, die schon im Dokument sind (die der aktuellen Seite zuerst). Ein Klick fügt ein Bild noch einmal ein, Ziehen legt es an die Stelle oder in einen Fotorahmen. Ist ein Fotorahmen ausgewählt, kommt das Bild in den Rahmen.
 - **Bilder im Internet suchen ›** öffnet das Register [Bildersuche](#simple-bildersuche).

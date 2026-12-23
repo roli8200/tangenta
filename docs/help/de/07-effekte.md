@@ -658,7 +658,7 @@ Das Andockfenster **Symbol-Manager** (**Bearbeiten > Symbol > Symbol-Manager**, 
 
 ## QR-Code {#dlg-qrcode}
 
-**Bearbeiten > QR-Code einfügen …** erzeugt einen QR-Code als Vektorobjekt. Er bleibt bearbeitbar: Ist ein QR-Code ausgewählt, öffnet **QR-Code bearbeiten …** in der Eigenschaftsleiste denselben Dialog.
+**Einfügen > QR-Code …** erzeugt einen QR-Code als Vektorobjekt. Er bleibt bearbeitbar: Ist ein QR-Code ausgewählt, öffnet **QR-Code bearbeiten …** in der Eigenschaftsleiste denselben Dialog.
 
 1. Wählen Sie unter **Inhalt:** die Art: **Text**, **Webseite**, **E-Mail**, **Telefon**, **SMS**, **WLAN** oder **Visitenkarte**.
 2. Füllen Sie die Felder aus, z. B. die Webadresse oder bei WLAN **Netzwerkname:**, **Passwort:** und **Verschlüsselung:**.
@@ -681,7 +681,7 @@ Unter der Vorschau zeigt der Dialog Version, Anzahl Module und Datenmenge. Werde
 
 ## Strichcode {#barcode}
 
-**Bearbeiten > Strichcode einfügen** setzt einen Strichcode in die Mitte der Seite. Er bleibt ein bearbeitbares Objekt: In der Eigenschaftsleiste wählen Sie die Art (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** oder **ITF (2 aus 5 verschachtelt)**), geben den Inhalt ein und schalten die Klarschrift unter den Strichen ein oder aus.
+**Einfügen > Strichcode** setzt einen Strichcode in die Mitte der Seite. Er bleibt ein bearbeitbares Objekt: In der Eigenschaftsleiste wählen Sie die Art (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** oder **ITF (2 aus 5 verschachtelt)**), geben den Inhalt ein und schalten die Klarschrift unter den Strichen ein oder aus.
 
 - Bei EAN und UPC genügt die Nummer ohne Prüfziffer; TANGENTA ergänzt sie. Eine falsche Prüfziffer wird gemeldet, der Code dann als leerer Rahmen gezeigt.
 - Code 128 nimmt Buchstaben, Ziffern und Satzzeichen (ohne Umlaute); reine Ziffernfolgen gerader Länge werden besonders kompakt kodiert.
@@ -689,7 +689,7 @@ Unter der Vorschau zeigt der Dialog Version, Anzahl Module und Datenmenge. Werde
 
 ## Schweizer QR-Rechnung {#dlg-qrbill}
 
-**Bearbeiten > Schweizer QR-Rechnung …** setzt den Zahlteil mit Empfangsschein an den unteren Rand der Seite: 210 × 105 mm, Empfangsschein 62 mm, Zahlteil 148 mm, Swiss QR Code 46 × 46 mm mit Schweizerkreuz, Schriftgrössen und Überschriften genau nach den Vorgaben der SIX (Implementation Guidelines 2.4, Style Guide 1.1). Alles ist Vektor: Der QR-Code bleibt beim Drucken scharf, die Beschriftung ist im PDF echte, durchsuchbare Schrift. Ein Doppelklick auf die QR-Rechnung oder **QR-Rechnung bearbeiten …** in der Eigenschaftsleiste öffnet den Dialog wieder.
+**Einfügen > Schweizer QR-Rechnung …** setzt den Zahlteil mit Empfangsschein an den unteren Rand der Seite: 210 × 105 mm, Empfangsschein 62 mm, Zahlteil 148 mm, Swiss QR Code 46 × 46 mm mit Schweizerkreuz, Schriftgrössen und Überschriften genau nach den Vorgaben der SIX (Implementation Guidelines 2.4, Style Guide 1.1). Alles ist Vektor: Der QR-Code bleibt beim Drucken scharf, die Beschriftung ist im PDF echte, durchsuchbare Schrift. Ein Doppelklick auf die QR-Rechnung oder **QR-Rechnung bearbeiten …** in der Eigenschaftsleiste öffnet den Dialog wieder.
 
 | Registerkarte | Inhalt |
 |---|---|

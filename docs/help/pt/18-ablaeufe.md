@@ -338,7 +338,7 @@ Você tem números no Microsoft Excel ou no LibreOffice Calc, por exemplo o fatu
 
 1. **Preparar a tabela:** escreva na primeira linha os nomes das séries (por exemplo "2025", "2026") e na primeira coluna as categorias (por exemplo "T1" a "T4"). As células contêm apenas números, sem unidade como "CHF".
 2. **Copiar:** no Excel ou no Calc, selecione a tabela inteira, incluindo a primeira linha e a primeira coluna, e copie-a (`Ctrl+C`).
-3. **Abrir a caixa de diálogo:** no TANGENTA, escolha **Editar > Gráfico > Gráfico …**. Na perspectiva "Simples", insira um tipo na aba **Elementos**, em **Gráficos**, e depois clique em **Editar dados …** na barra contextual.
+3. **Abrir a caixa de diálogo:** no TANGENTA, escolha **Inserir > Gráfico > Gráfico …**. Na perspectiva "Simples", insira um tipo na aba **Elementos**, em **Gráficos**, e depois clique em **Editar dados …** na barra contextual.
 4. **Escolher o tipo:** clique no tipo em cima, por exemplo **Gráfico de colunas**.
 5. **Colar:** clique na tabela da caixa de diálogo e pressione `Ctrl+V` (ou o botão **Usar a tabela da área de transferência (Excel, LibreOffice Calc)**). A visualização mostra o gráfico imediatamente. Abaixo da tabela aparece quantas categorias e séries foram reconhecidas. Células vermelhas não contêm número.
 6. **Em vez de copiar, ler o arquivo:** **Importar tabela (CSV, Excel, Calc) …** lê diretamente um arquivo `.xlsx`, `.ods` ou `.csv`.

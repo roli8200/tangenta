@@ -57,7 +57,7 @@ Durante l'esportazione, scegliere come tipo di file tra **CDR – disegno vettor
 
 ## Colloca pagina {#dlg-place-page}
 
-Con **File > Colloca pagina …** (anche sotto **Modifica**) si colloca una pagina di questo o di un altro documento TANGENTA come **oggetto collegato** sulla pagina corrente, in modo simile a un file collocato in un programma di impaginazione. L'oggetto mostra la pagina con tutti gli oggetti come vettori e la segue da sé: se si modifica la pagina della fonte, l'oggetto cambia con essa.
+Con **Inserisci > Colloca pagina …** (anche sotto **Modifica**) si colloca una pagina di questo o di un altro documento TANGENTA come **oggetto collegato** sulla pagina corrente, in modo simile a un file collocato in un programma di impaginazione. L'oggetto mostra la pagina con tutti gli oggetti come vettori e la segue da sé: se si modifica la pagina della fonte, l'oggetto cambia con essa.
 
 1. Scegliere **Questo documento** oppure **Altro file:** e, con **Sfoglia …**, un documento (.vek).
 2. Scegliere la pagina nell'elenco con le miniature. Le pagine che mostrerebbero sé stesse (ad esempio la pagina corrente) sono bloccate.

@@ -11,7 +11,7 @@ Qui è descritta la prospettiva «Avanzato» con tutti gli strumenti. La prospet
 | Area | Posizione | Funzione |
 |---|---|---|
 | Barra dei menu | in alto | tutti i comandi, ordinati per argomento |
-| Barra standard | sotto la barra dei menu | Nuovo, Apri, Salva, Appunti, Annulla, Livello di zoom, Aggancia a |
+| Barra standard | sotto la barra dei menu | Nuovo, Apri, Salva, Appunti, Annulla, Livello di zoom, Aggancia a, Assistente IA |
 | Barra delle proprietà | sotto di essa | campi per l'oggetto o lo strumento selezionato |
 | Casella degli strumenti | a sinistra | strumenti di disegno e di modifica |
 | Area di disegno | al centro | la pagina con i righelli, in basso le schede delle pagine |
@@ -27,8 +27,9 @@ Le barre visibili si scelgono in **Strumenti > Opzioni > Area di lavoro > Person
 
 | Menu | Contenuto |
 |---|---|
-| File | Nuovo, Apri, Chiudi, Salva, Importa, Ricerca immagini, Esporta, Condividi come PDF, Stampa, Anteprima di stampa, Imposizione, Esci |
-| Modifica | Annulla, Ripeti, Appunti, Simbolo, Inserisci codice QR, codice a barre, QR-fattura svizzera e grafico, Duplica, Clona, Duplicazione multipla, Seleziona tutto, Trova e sostituisci, Proprietà oggetto |
+| File | Nuovo, Apri, Chiudi, Salva, Importa, Esporta, Condividi come PDF, Stampa, Anteprima di stampa, Imposizione, Esci |
+| Modifica | Annulla, Ripeti, Appunti, Simbolo, Duplica, Clona, Duplicazione multipla, Seleziona tutto, Trova e sostituisci, Proprietà oggetto |
+| Inserisci | Immagine da file, Immagine dalla ricerca, Genera immagine con IA, Layout, Colloca pagina, Crea nuova tabella, Grafico, Codice QR, Codice a barre, QR-fattura svizzera, Etichette, Mockup |
 | Visualizza | modalità di visualizzazione, Vista multipagina, Anteprima a schermo intero, Zoom, Righelli, Linee guida, Griglia, Aggancia a, Dimensioni interfaccia, Lingua |
 | Layout | inserire, duplicare, rinominare, eliminare, spostare e scorrere le pagine, cambiare l'orientamento |
 | Disponi | Trasformazioni, Allinea e distribuisci, Ordine, Raggruppa, Converti in curve, Combina, Modellatura, Blocco, Specchia, Riempimento, Contorno |
@@ -51,6 +52,7 @@ Da sinistra a destra, la barra standard contiene:
 - **Annulla** e **Ripristina**
 - il campo **Livello di zoom**: «Zoom sulla pagina» oppure un livello fisso dal 10 % al 1600 %; si può anche digitare un numero e confermare con `Enter`
 - il pulsante **Aggancia a** con gli stessi interruttori di **Visualizza > Aggancia a** (Linee guida, Oggetti, Pagina, Griglia, Linee guida dinamiche, Linee guida di allineamento, Griglia delle linee di base)
+- il pulsante **Assistente IA** con i comandi IA in un unico posto: **Crea contenuti con IA …** apre la finestra mobile IA; **Genera immagine con IA …**, **Ottimizza immagine con IA …**, **Estendi l’immagine con l’IA …** e **Aumenta risoluzione con IA …** sono gli stessi comandi del menu **Bitmap**. Ciò che al momento non è possibile, ad esempio senza un’immagine selezionata, è in grigio.
 
 ## Barra delle proprietà
 

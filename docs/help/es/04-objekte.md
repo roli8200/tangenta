@@ -399,8 +399,8 @@ Todos los tipos salvo el indicador de progreso existen también **en 3D**: colum
 
 ### Insertar
 
-- **Edición > Gráfico > Gráfico …** abre el cuadro de diálogo [Datos del gráfico](#dlg-chart): elija el tipo, escriba o pegue los números y haga clic en **Insertar**.
-- **Edición > Gráfico > Gráfico de columnas** (y los demás tipos) inserta el gráfico directamente con datos de ejemplo en el centro de la página visible.
+- **Insertar > Gráfico > Gráfico …** abre el cuadro de diálogo [Datos del gráfico](#dlg-chart): elija el tipo, escriba o pegue los números y haga clic en **Insertar**.
+- **Insertar > Gráfico > Gráfico de columnas** (y los demás tipos) inserta el gráfico directamente con datos de ejemplo en el centro de la página visible.
 - En «Sencillo»: pestaña **Elementos**, sección **Gráficos**, con plantillas como «Columnas 100 %», «Medio anillo» e «Indicador» (véase [Gráficos en «Sencillo»](21-einfach.md#simple-elemente-charts)).
 
 Un gráfico nuevo toma los colores del documento: los colores corporativos si hay un paquete de CI vinculado; si no, los colores propios de la paleta del documento y, si tampoco los hay, los colores predeterminados. Insertar es un paso de deshacer.
@@ -453,6 +453,8 @@ Debajo de la tabla se indica cuántas categorías y series hay. Las celdas sin u
 | **Importar tabla (CSV, Excel, Calc) …** | lee un archivo: `.csv`, `.tsv`, `.txt`, `.xlsx` u `.ods` |
 
 **Pegar desde Excel o Calc:** en la hoja de cálculo, seleccione las celdas junto con los encabezados, cópielas (`Ctrl+C`), haga clic en la tabla del cuadro de diálogo y pulse `Ctrl+V`. TANGENTA reconoce por sí mismo si la primera fila contiene nombres y la primera columna categorías. Si al importar el archivo no contiene ninguna tabla o ningún número, el cuadro de diálogo lo indica.
+
+Si la primera columna solo contiene años como «2020» a «2026», bajo un encabezado como «Año» o una esquina vacía, también cuentan como categorías. `Ctrl+V` pega a partir de la celda elegida, como en una hoja de cálculo; **Tomar la tabla del portapapeles**, en cambio, sustituye todos los datos.
 
 ### Apariencia
 

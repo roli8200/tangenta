@@ -4,7 +4,7 @@ Avec la recherche d'images, vous trouvez des photos et des icônes libres dans p
 
 ## Recherche d'images {#dlg-image-search}
 
-Ouvrez la recherche avec **Fichier > Recherche d'images …** ou **Bitmaps > Recherche d'images …**.
+Ouvrez la recherche avec **Insertion > Image depuis la recherche …** ou **Bitmaps > Recherche d'images …**.
 
 <!-- Image: Image Search with tiles, author and license below the images -->
 

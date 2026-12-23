@@ -657,7 +657,7 @@ The **Symbol Manager** docker (**Edit > Symbol > Symbol Manager**, `Ctrl+F3`) li
 
 ## QR code {#dlg-qrcode}
 
-**Edit > Insert QR code …** creates a QR code as a vector object. It remains editable: when a QR code is selected, **Edit QR code …** in the property bar opens the same dialog.
+**Insert > QR Code …** creates a QR code as a vector object. It remains editable: when a QR code is selected, **Edit QR code …** in the property bar opens the same dialog.
 
 1. Under **Content:**, choose the type: **Text**, **Website**, **Email**, **Phone**, **SMS**, **Wi-Fi**, or **Business card**.
 2. Fill in the fields, e.g. the web address or, for Wi-Fi, **Network name:**, **Password:**, and **Encryption:**.
@@ -680,7 +680,7 @@ Below the preview, the dialog shows the version, number of modules, and amount o
 
 ## Barcode {#barcode}
 
-**Edit > Insert barcode** places a barcode in the centre of the page. It remains an editable object: in the property bar, choose the type (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** or **ITF (Interleaved 2 of 5)**), enter the content, and switch the human-readable text below the bars on or off.
+**Insert > Barcode** places a barcode in the centre of the page. It remains an editable object: in the property bar, choose the type (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** or **ITF (Interleaved 2 of 5)**), enter the content, and switch the human-readable text below the bars on or off.
 
 - For EAN and UPC, the number without the check digit is enough; TANGENTA adds it. A wrong check digit is reported, and the code is then shown as an empty frame.
 - Code 128 accepts letters, digits and punctuation (without umlauts); digit-only content of even length is encoded particularly compactly.
@@ -688,7 +688,7 @@ Below the preview, the dialog shows the version, number of modules, and amount o
 
 ## Swiss QR-bill {#dlg-qrbill}
 
-**Edit > Swiss QR-bill …** places the payment part with receipt at the bottom edge of the page: 210 × 105 mm, receipt 62 mm, payment part 148 mm, Swiss QR Code 46 × 46 mm with Swiss cross, font sizes and headings exactly according to the SIX specifications (Implementation Guidelines 2.4, Style Guide 1.1). Everything is vector: the QR code stays sharp when printed, and the text in the PDF is real, searchable text. Double-clicking the QR-bill or **Edit QR-bill …** in the property bar opens the dialog again.
+**Insert > Swiss QR-bill …** places the payment part with receipt at the bottom edge of the page: 210 × 105 mm, receipt 62 mm, payment part 148 mm, Swiss QR Code 46 × 46 mm with Swiss cross, font sizes and headings exactly according to the SIX specifications (Implementation Guidelines 2.4, Style Guide 1.1). Everything is vector: the QR code stays sharp when printed, and the text in the PDF is real, searchable text. Double-clicking the QR-bill or **Edit QR-bill …** in the property bar opens the dialog again.
 
 | Tab | Contents |
 |---|---|

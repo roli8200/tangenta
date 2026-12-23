@@ -435,6 +435,10 @@ AskPerspective=0
 <td>Deshacer, Rehacer, Cortar, Copiar, Pegar, Duplicar, Eliminar, Seleccionar todo, <strong>Enlace …</strong> (<code>Ctrl+H</code>), <strong>Texto alternativo …</strong></td>
 </tr>
 <tr>
+<td><strong>Insertar</strong></td>
+<td>Imagen desde archivo, Imagen desde la búsqueda, Generar imagen con IA, Crear tabla nueva, Gráfico, Código QR, Código de barras, Factura QR suiza, Etiquetas, Mockup</td>
+</tr>
+<tr>
 <td><strong>Ver</strong></td>
 <td>Acercar, Alejar, Ajustar a la página, Vista de libro, <strong>Páginas a la derecha</strong> o <strong>Páginas abajo</strong>, <strong>Mostrar margen de seguridad</strong>, Líneas guía, <strong>Columnas y márgenes …</strong>, Idioma</td>
 </tr>
@@ -667,6 +671,8 @@ AskPerspective=0
 <li>La estrella de una miniatura añade un diseño a <strong>Favoritos</strong>; <strong>Usados recientemente</strong> muestra los diseños aplicados últimamente.</li>
 </ul>
 <p>Cada grupo muestra los diseños más importantes; <strong>Ver todo ›</strong> abre el grupo completo y <strong>‹ Diseños</strong> vuelve atrás. «A sangre» significa que la foto llega hasta el borde de la hoja (hasta el sangrado), de modo que tras el corte no queda ningún borde blanco.</p>
+<h3 id="dlg-insert-layout"><a name="dlg-insert-layout"></a>Diseños en «Avanzado»</h3>
+<p>En «Avanzado» y en las perspectivas para quienes cambian de programa, <strong>Insertar &gt; Diseño …</strong> abre los mismos diseños en el cuadro de diálogo <strong>Insertar diseño</strong>: búsqueda, grupos, favoritos y «Usados recientemente» como en la pestaña. Un clic coloca el diseño en la página actual y cierra el cuadro de diálogo; si la página ya contiene algo, TANGENTA pregunta como se describe arriba. <strong>Cerrar</strong> termina sin cambios. Para rellenar un campo de foto: selecciónelo y elija <strong>Insertar &gt; Imagen desde archivo …</strong>.</p>
 <h3 id="simple-layouts-photos"><a name="simple-layouts-photos"></a>Collage de fotos y cuadrícula</h3>
 <p>De uno a dieciséis campos de foto: una foto grande, dos una junto a otra o una encima de otra, una grande a la izquierda o a la derecha con dos al lado, tres columnas, una foto grande con una franja o con fotos pequeñas alrededor, un mosaico, un molinillo de cinco campos, una escalera de tres fotos, dos formatos verticales desplazados, tres fotos redondas, cuadrículas de cuatro a dieciséis campos y tres o cuatro Polaroids inclinados. Muchos existen también a sangre. La separación entre los campos es la misma en todas partes.</p>
 <h3 id="simple-layouts-phototext"><a name="simple-layouts-phototext"></a>Foto y texto</h3>
@@ -1118,7 +1124,7 @@ AskPerspective=0
 </blockquote>
 <p>Las fotos se generaron para TANGENTA con una IA de imágenes; no muestran personas reales ni marcas. Están en el archivo «mockups.tgm», junto al programa. Si falta, la sección muestra un aviso; los mockups ya insertados se conservan, porque la foto y las zonas se guardan en el documento.</p>
 <h4 id="dlg-mockup"><a name="dlg-mockup"></a>Insertar mockup (Avanzado)</h4>
-<p>En «Avanzado», <strong>Edición &gt; Mockup …</strong> abre el mismo catálogo como cuadro de diálogo: arriba, el grupo y un campo de búsqueda; debajo, las fotos. En <strong>El mockup muestra:</strong> elija una página o los objetos seleccionados; con <strong>En una página nueva después de la actual (con el tamaño de la foto)</strong> decide si el mockup recibe una página propia o se coloca en el centro de la página actual. Un doble clic en una foto la inserta enseguida.</p>
+<p>En «Avanzado», <strong>Insertar &gt; Mockup …</strong> abre el mismo catálogo como cuadro de diálogo: arriba, el grupo y un campo de búsqueda; debajo, las fotos. En <strong>El mockup muestra:</strong> elija una página o los objetos seleccionados; con <strong>En una página nueva después de la actual (con el tamaño de la foto)</strong> decide si el mockup recibe una página propia o se coloca en el centro de la página actual. Un doble clic en una foto la inserta enseguida.</p>
 <p>En la barra de propiedades de un mockup están los mismos ajustes que en la barra contextual de «Sencillo»: qué página muestra cada zona, <strong>Rellenar</strong> o <strong>Mostrar entero</strong>, <strong>Cambiar foto …</strong> y <strong>Convertir en imagen</strong>. Como cualquier objeto, un mockup se puede mover, escalar, girar y dotar de transparencia o de sombra.</p>
 <h3 id="simple-elemente-more"><a name="simple-elemente-more"></a>Más</h3>
 <p>Los cuatro elementos aparecen como miniaturas con una vista previa real y su nombre debajo. Un clic actúa así:</p>
@@ -1253,7 +1259,7 @@ AskPerspective=0
 <h2 id="simple-fotos"><a name="simple-fotos"></a>Fotos</h2>
 <p>La pestaña <strong>Fotos</strong> es para sus propias imágenes:</p>
 <ul>
-<li><strong>Insertar imagen …</strong> elige un archivo de imagen de su equipo.</li>
+<li><strong>Insertar imagen …</strong> elige un archivo de imagen de su equipo. Si hay un marco de foto seleccionado, la imagen va a ese marco; si no hay nada seleccionado y la página tiene exactamente un marco de foto vacío, va allí.</li>
 <li>Arrastre imágenes desde el Explorador de archivos al campo <strong>Arrastre sus imágenes aquí o directamente a la página</strong>, o directamente a la página o a un marco de foto.</li>
 <li><strong>Imágenes del documento</strong> muestra las imágenes que ya están en el documento (primero las de la página actual). Un clic vuelve a insertar una imagen; si la arrastra, la coloca en ese lugar o en un marco de foto. Si hay un marco de foto seleccionado, la imagen entra en el marco.</li>
 <li><strong>Buscar imágenes en Internet ›</strong> abre la pestaña <a href="#simple-bildersuche">Búsqueda de imágenes</a>.</li>

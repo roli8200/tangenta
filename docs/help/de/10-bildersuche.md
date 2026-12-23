@@ -4,7 +4,7 @@ Mit der Bildersuche finden Sie freie Fotos und Symbole in mehreren Online-Archiv
 
 ## Bildersuche {#dlg-image-search}
 
-Öffnen Sie die Suche mit **Datei > Bildersuche …** oder **Bitmaps > Bildersuche …**.
+Öffnen Sie die Suche mit **Einfügen > Bild aus Suche …** oder **Bitmaps > Bildersuche …**.
 
 <!-- Bild: Bildersuche mit Kacheln, Urheber und Lizenz unter den Bildern -->
 

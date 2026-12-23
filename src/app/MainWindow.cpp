@@ -406,9 +406,11 @@ MainWindow::MainWindow(QWidget* parent)
         QToolBar QAbstractSpinBox::up-arrow { image: url(@arrowUp); width: 10px; height: 10px; }
         QToolBar QAbstractSpinBox::down-arrow { image: url(@arrowDown); width: 10px; height: 10px; }
         QToolBar QToolButton::menu-indicator { image: none; width: 0px; }
-        QToolBar QToolButton#snapButton { border: 1px solid @snapBorder; background: @field; padding: 2px 18px 2px 6px; }
-        QToolBar QToolButton#snapButton:hover { background: @hover; border-color: @hoverBorder; }
-        QToolBar QToolButton#snapButton::menu-indicator { image: url(@arrowDown); width: 12px; height: 12px;
+        QToolBar QToolButton#snapButton, QToolBar QToolButton#aiAssistantButton {
+            border: 1px solid @snapBorder; background: @field; padding: 2px 18px 2px 6px; }
+        QToolBar QToolButton#snapButton:hover, QToolBar QToolButton#aiAssistantButton:hover { background: @hover; border-color: @hoverBorder; }
+        QToolBar QToolButton#snapButton::menu-indicator, QToolBar QToolButton#aiAssistantButton::menu-indicator {
+            image: url(@arrowDown); width: 12px; height: 12px;
             subcontrol-origin: padding; subcontrol-position: right center; right: 3px; }
         QMenu { background: @menu; border: 1px solid @menuBorder; padding: 3px 0px; }
         QMenu::item { padding: 4px 26px 4px 8px; color: @menuText; border: 1px solid transparent; margin: 0px 3px; }
@@ -1187,7 +1189,7 @@ void MainWindow::createMenusAndToolbars()
     file->addAction(openUrl); // nach «Zuletzt geöffnete» (das bleibt direkt unter «Öffnen»)
     file->addActions({closeDoc, closeAll, saveDoc, saveDocAs, saveTemplate});
     file->addSeparator();
-    file->addActions({importDoc, placePageAction, imageSearch, exportDoc, html, pdf});
+    file->addActions({importDoc, exportDoc, html, pdf});
     file->addSeparator();
     file->addActions({printDoc, preview, mergeDoc, imposeDoc, collectDoc});
     file->addSeparator();
@@ -1224,35 +1226,6 @@ void MainWindow::createMenusAndToolbars()
         m_symbolDock->show();
         m_symbolDock->raise();
     })->setObjectName(QStringLiteral("symbolManager"));
-    edit->addAction(icon(QStringLiteral("qr-code")), tr("&QR-Code einfügen …"), this, [this] { insertQrCode(); });
-    edit->addAction(icon(QStringLiteral("barcode")), tr("&Strichcode einfügen"), this, [this] {
-        // EAN-13 mit Beispielnummer; Art, Inhalt und Klarschrift in der Eigenschaftsleiste
-        auto code = std::make_unique<BarcodeObject>();
-        code->setNaturalSize();
-        const QPointF c = QRectF(QPointF(0, 0), m_editor.currentPage().size()).center();
-        code->setTransform(QTransform::fromTranslate(c.x() - code->size().width() / 2.0, c.y() - code->size().height() / 2.0));
-        m_editor.addObject(std::move(code), tr("Strichcode einfügen"));
-    })->setObjectName(QStringLiteral("editInsertBarcode")); // auch «Einfach» › Elemente
-    edit->addAction(placePageAction); // wie die anderen Einfügen-Befehle; auch unter Datei neben Importieren
-    edit->addAction(icon(QStringLiteral("qr-bill")), tr("Schweizer QR-&Rechnung …"), this, [this] { insertQrBill(); });
-    {
-        // Diagramme: «Diagramm …» (Art wählen, Daten eingeben) und je Art direkt mit Beispieldaten (auch «Einfach» › Elemente)
-        QMenu* charts = edit->addMenu(icon(QStringLiteral("chart")), tr("Dia&gramm"));
-        charts->setObjectName(QStringLiteral("menu-edit-chart"));
-        QAction* dialog = charts->addAction(icon(QStringLiteral("chart-data")), tr("&Diagramm …"), this, [this] { insertChartDialog(); });
-        dialog->setObjectName(QStringLiteral("insertChart"));
-        dialog->setToolTip(tr("Diagramm einfügen: Art wählen und Daten eingeben oder einfügen"));
-        charts->addSeparator();
-        for (int k = 0; k < chart::kKindCount; ++k) {
-            const auto kind = chart::Kind(k);
-            QAction* a = charts->addAction(icon(chartui::kindIconName(kind)), chartui::kindCommandText(kind), this, [this, k] { insertChart(k); });
-            a->setObjectName(chartui::kindActionName(kind));
-            a->setToolTip(tr("%1 mit Beispieldaten in die Mitte der Seite einfügen").arg(chartui::kindCommandText(kind)));
-        }
-    }
-    // Mockups: Design auf Fotos (auch «Einfach» › Elemente › Mockups)
-    edit->addAction(icon(QStringLiteral("mockup")), tr("Mock&up …"), this, [this] { simple::mockups::showDialog(this, m_editor); })
-        ->setObjectName(QStringLiteral("insertMockup"));
     edit->addSeparator();
     edit->addAction(duplicate);
     edit->addAction(duplicateInPlace);
@@ -1306,6 +1279,68 @@ void MainWindow::createMenusAndToolbars()
         m_propertiesDock->raise();
     })->setObjectName(QStringLiteral("editObjectProperties"));
     createLinkActions(edit); // Link …, Alternativtext … (MainWindowLinks.cpp)
+
+    // Menü «Einfügen» (ROKA 23.12.2026): alles, was neu auf die Seite kommt, an einem Ort statt verstreut über Datei,
+    // Bearbeiten und Extras. Eigener Titel mit eigener Zugriffstaste: «Bearbeiten › Einfügen» bleibt Strg+V.
+    QMenu* insertMenu = menuBar()->addMenu(tr("E&infügen"));
+    insertMenu->setObjectName(QStringLiteral("menu-insert"));
+    m_insertMenu = insertMenu;
+    QAction* insertImageFile = insertMenu->addAction(icon(QStringLiteral("doc-import")), tr("&Bild aus Datei …"), this, [this] {
+        // in «Einfach» wie «Fotos › Bild einfügen …»: der gewählte bzw. einzige leere Fotorahmen bekommt das Bild; sonst
+        // nur ein gewählter leerer Rahmen (Felder eines Layouts aus Einfügen › Layout …), ersetzt wird dort nichts
+        const bool simple = m_perspectives && m_perspectives->current() == Perspective::Simple;
+        NodeId frame = InvalidNodeId;
+        if (m_simpleSidebar) {
+            frame = simple ? m_simpleSidebar->importTargetFrame() : m_simpleSidebar->selectedPhotoFrame();
+            if (!simple && frame != InvalidNodeId)
+                if (const auto* clip = m_editor.document().findAs<SuperClipObject>(frame); !clip || !clip->contents().isEmpty())
+                    frame = InvalidNodeId;
+        }
+        importFiles(frame);
+    });
+    insertImageFile->setObjectName(QStringLiteral("insertImageFile"));
+    QAction* insertImageSearch = insertMenu->addAction(icon(QStringLiteral("image-search")), tr("Bild aus &Suche …"), this, [this] { searchImages(); });
+    insertImageSearch->setObjectName(QStringLiteral("insertImageSearch"));
+    m_insertImagesEnd = insertMenu->addSeparator(); // davor kommt «Bild mit KI erzeugen …» (Menü Bitmaps)
+    QAction* insertLayout = insertMenu->addAction(icon(QStringLiteral("pages-grid")), tr("&Layout …"), this, [this] { insertLayoutDialog(); });
+    insertLayout->setObjectName(QStringLiteral("insertLayout"));
+    insertLayout->setToolTip(tr("Ein Layout aus «Einfach» auf die Seite legen: Felder für Fotos und Texte, fertig angeordnet"));
+    insertMenu->addAction(placePageAction);
+    insertMenu->addSeparator();
+    {
+        // Diagramme: «Diagramm …» (Art wählen, Daten eingeben) und je Art direkt mit Beispieldaten (auch «Einfach» › Elemente)
+        QMenu* charts = insertMenu->addMenu(icon(QStringLiteral("chart")), tr("Dia&gramm"));
+        charts->setObjectName(QStringLiteral("menu-insert-chart"));
+        QAction* dialog = charts->addAction(icon(QStringLiteral("chart-data")), tr("&Diagramm …"), this, [this] { insertChartDialog(); });
+        dialog->setObjectName(QStringLiteral("insertChart"));
+        dialog->setToolTip(tr("Diagramm einfügen: Art wählen und Daten eingeben oder einfügen"));
+        charts->addSeparator();
+        for (int k = 0; k < chart::kKindCount; ++k) {
+            const auto kind = chart::Kind(k);
+            QAction* a = charts->addAction(icon(chartui::kindIconName(kind)), chartui::kindCommandText(kind), this, [this, k] { insertChart(k); });
+            a->setObjectName(chartui::kindActionName(kind));
+            a->setToolTip(tr("%1 mit Beispieldaten in die Mitte der Seite einfügen").arg(chartui::kindCommandText(kind)));
+        }
+    }
+    insertMenu->addAction(icon(QStringLiteral("qr-code")), tr("&QR-Code …"), this, [this] { insertQrCode(); })
+        ->setObjectName(QStringLiteral("insertQrCode"));
+    insertMenu->addAction(icon(QStringLiteral("barcode")), tr("&Strichcode"), this, [this] {
+        // EAN-13 mit Beispielnummer; Art, Inhalt und Klarschrift in der Eigenschaftsleiste
+        auto code = std::make_unique<BarcodeObject>();
+        code->setNaturalSize();
+        const QPointF c = QRectF(QPointF(0, 0), m_editor.currentPage().size()).center();
+        code->setTransform(QTransform::fromTranslate(c.x() - code->size().width() / 2.0, c.y() - code->size().height() / 2.0));
+        m_editor.addObject(std::move(code), tr("Strichcode einfügen"));
+    })->setObjectName(QStringLiteral("editInsertBarcode")); // auch «Einfach» › Elemente
+    insertMenu->addAction(icon(QStringLiteral("qr-bill")), tr("Schweizer QR-&Rechnung …"), this, [this] { insertQrBill(); })
+        ->setObjectName(QStringLiteral("insertQrBill"));
+    insertMenu->addSeparator();
+    // Etiketten: wie Datei › Neue Etiketten … (ein eigenes Dokument mit dem Bogen)
+    insertMenu->addAction(icon(QStringLiteral("label-sheet")), tr("&Etiketten …"), this, [this] { m_labelNewAction->trigger(); })
+        ->setObjectName(QStringLiteral("insertLabels"));
+    // Mockups: Design auf Fotos (auch «Einfach» › Elemente › Mockups)
+    insertMenu->addAction(icon(QStringLiteral("mockup")), tr("Mock&up …"), this, [this] { simple::mockups::showDialog(this, m_editor); })
+        ->setObjectName(QStringLiteral("insertMockup"));
 
     QMenu* view = menuBar()->addMenu(tr("&Ansicht"));
     view->setObjectName(QStringLiteral("menu-view"));
@@ -2006,9 +2041,11 @@ void MainWindow::createMenusAndToolbars()
         generateImage->setProperty("description", QVariant());
         aigen::run(*this, description);
     });
+    if (m_insertMenu)
+        m_insertMenu->insertAction(m_insertImagesEnd, generateImage);
     bitmaps->addSeparator();
     addBitmapEffectAction(bitmaps, QStringLiteral("adjust.auto"));
-    m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-ai")), tr("Bild mit &KI optimieren …"), this, [this] {
+    QAction* aiOptimize = bitmaps->addAction(icon(QStringLiteral("bitmap-ai")), tr("Bild mit &KI optimieren …"), this, [this] {
         if (const ImageObject* image = m_editor.selectedImage()) {
             AiImageDialog dialog(image->image(), this);
             connect(&dialog, &AiImageDialog::accountSetupRequested, this, [this, &dialog] {
@@ -2021,14 +2058,18 @@ void MainWindow::createMenusAndToolbars()
             runImageDialog(tr("Bild mit KI optimieren"), dialog);
         }
     });
+    aiOptimize->setObjectName(QStringLiteral("bitmapAiOptimize"));
+    m_bitmapActions << aiOptimize;
     // Zu wenig Auflösung für den Druck (ROKA 14.12.2026): lokal mit Real-ESRGAN; «Einfach» löst den Befehl über seinen Namen aus
     QAction* upscaleAction = bitmaps->addAction(icon(QStringLiteral("bitmap-upscale")), tr("Auflösung mit KI &erhöhen …"), this,
                                                 [this] { upscaleImagesWithAi(); });
     upscaleAction->setObjectName(QStringLiteral("bitmapUpscale"));
     upscaleAction->setStatusTip(tr("Fotos mit zu wenig Auflösung für den Druck mit KI hochrechnen; die Grösse auf der Seite bleibt"));
     m_bitmapActions << upscaleAction;
-    m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-expand")), tr("Bild mit KI &erweitern …"), this,
-                                          [this] { expandImageWithAi(); });
+    QAction* aiExpand = bitmaps->addAction(icon(QStringLiteral("bitmap-expand")), tr("Bild mit KI &erweitern …"), this,
+                                           [this] { expandImageWithAi(); });
+    aiExpand->setObjectName(QStringLiteral("bitmapAiExpand"));
+    m_bitmapActions << aiExpand;
     m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-cutout-lab")), tr("Freistellungs-&Assistent …"), this,
                                           [this] { runCutoutAssistant(); });
     addBitmapEffectAction(bitmaps, QStringLiteral("adjust.lab"))->setIcon(icon(QStringLiteral("bitmap-edit")));
@@ -2050,9 +2091,9 @@ void MainWindow::createMenusAndToolbars()
     QMenu* textMenu = menuBar()->addMenu(tr("&Text"));
     textMenu->setObjectName(QStringLiteral("menu-text"));
     // Einfügen beim Schreiben (ROKA 02.12.: nicht unter Layout, dort sucht es niemand): Fussnote, Querverweis, Felder
-    QMenu* insertMenu = textMenu->addMenu(icon(QStringLiteral("docker-text")), tr("&Einfügen", "Text: Fussnote, Querverweis, Feld einfügen"));
-    insertMenu->setObjectName(QStringLiteral("menu-text-insert"));
-    connect(insertMenu, &QMenu::aboutToShow, this, [this, insertMenu] { fillTextInsertMenu(insertMenu); });
+    QMenu* textInsert = textMenu->addMenu(icon(QStringLiteral("docker-text")), tr("&Einfügen", "Text: Fussnote, Querverweis, Feld einfügen"));
+    textInsert->setObjectName(QStringLiteral("menu-text-insert"));
+    connect(textInsert, &QMenu::aboutToShow, this, [this, textInsert] { fillTextInsertMenu(textInsert); });
     // dasselbe im Kontextmenü des Textwerkzeugs (Rechtsklick beim Schreiben)
     m_canvas->textTool().setContextMenuExtension([this](QMenu& menu) {
         QMenu* sub = menu.addMenu(icon(QStringLiteral("docker-text")), tr("&Einfügen", "Text: Fussnote, Querverweis, Feld einfügen"));
@@ -2132,6 +2173,7 @@ void MainWindow::createMenusAndToolbars()
             input->setFocus();
     });
     assistant->setShortcut(QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_K));
+    assistant->setObjectName(QStringLiteral("toolsAiAssistant"));
     assistant->setStatusTip(tr("Mit der KI im Dokument arbeiten (Zugänge unter Optionen > Global > KI)"));
     // Mitgelieferte Schriften wählen und installieren (ROKA 06.12.2026): mit Schriften im Programmordner der Dialog,
     // unter Windows sonst der Hinweis auf «Ändern» im Setup (ab 0.95 installiert das Setup die Schriften, ROKA 14.12.)
@@ -2337,6 +2379,29 @@ void MainWindow::createMenusAndToolbars()
     snapButton->setPopupMode(QToolButton::InstantPopup);
     snapButton->setMenu(snapMenu);
     standard->addWidget(snapButton)->setObjectName(QStringLiteral("@snap"));
+    // «✦ KI-Assistent» (ROKA 23.12.2026): Dropdown wie «Ausrichten an» mit den KI-Befehlen an einem Ort. Die Bild-Befehle
+    // sind dieselben wie unter Bitmaps und Einfügen, darum grau, wo sie gerade nicht gehen (kein Bild gewählt …)
+    auto* aiMenu = new QMenu(tr("KI-Assistent"), standard);
+    aiMenu->setObjectName(QStringLiteral("menu-ai-assistant"));
+    QAction* aiContent = aiMenu->addAction(icon(QStringLiteral("ai-assistant")), tr("&Inhalt mit KI erstellen …"), this, [this] {
+        if (auto* a = findChild<QAction*>(QStringLiteral("toolsAiAssistant")))
+            a->trigger(); // Andockfenster KI, Eingabe bereit
+    });
+    aiContent->setObjectName(QStringLiteral("aiCreateContent"));
+    aiContent->setToolTip(tr("Texte und Inhalte mit der KI im Andockfenster KI erarbeiten"));
+    for (const char* name : {aigen::kActionName, "bitmapAiOptimize", "bitmapAiExpand", "bitmapUpscale"})
+        if (auto* a = findChild<QAction*>(QLatin1String(name)))
+            aiMenu->addAction(a);
+    auto* aiButton = new QToolButton(standard);
+    aiButton->setObjectName(QStringLiteral("aiAssistantButton"));
+    aiButton->setText(tr("KI-Assistent"));
+    aiButton->setIcon(icon(QStringLiteral("ai-sparkle")));
+    aiButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    aiButton->setIconSize(QSize(16, 16));
+    aiButton->setToolTip(tr("Inhalte und Bilder mit KI erstellen, optimieren, erweitern oder hochrechnen"));
+    aiButton->setPopupMode(QToolButton::InstantPopup);
+    aiButton->setMenu(aiMenu);
+    standard->addWidget(aiButton)->setObjectName(QStringLiteral("@ai"));
     standard->captureDefaults();
 
     // --- Eigenschaftsleiste in eigener Zeile ---
@@ -4644,7 +4709,7 @@ void MainWindow::searchImages()
     statusBar()->showMessage(imagesearch::attribution(dialog.hit()) + QStringLiteral(" – ") + dialog.hit().condition, 15000);
 }
 
-void MainWindow::importFiles()
+void MainWindow::importFiles(NodeId photoFrame)
 {
     QSettings settings;
     QStringList images, vectors;
@@ -4664,7 +4729,25 @@ void MainWindow::importFiles()
     if (paths.isEmpty())
         return;
     settings.setValue(QStringLiteral("files/importDir"), QFileInfo(paths.first()).absolutePath());
+    // Ein einzelnes Pixelbild in den Fotorahmen, wie beim Klick auf «Bilder im Dokument»
+    if (photoFrame != InvalidNodeId && paths.size() == 1 && importIntoPhotoFrame(paths.first(), photoFrame))
+        return;
     importPaths(paths);
+}
+
+bool MainWindow::importIntoPhotoFrame(const QString& path, NodeId frame)
+{
+    if (!m_simpleSidebar || frame == InvalidNodeId)
+        return false;
+    const QFileInfo info(path);
+    const QString suffix = info.suffix().toLower();
+    if (!imagepool::importSuffixes().contains(suffix) || vectorImportSuffixes().contains(suffix))
+        return false;
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return false;
+    const QByteArray data = file.readAll();
+    return !data.isEmpty() && m_simpleSidebar->insertImage(data, info.completeBaseName(), std::nullopt, frame) == frame;
 }
 
 // Tabellendatei: als Kopie importieren oder verknüpfen (Änderungen der Datei erscheinen in TANGENTA)
@@ -5304,7 +5387,7 @@ void MainWindow::createTableMenu()
     // Tabelle
     QMenu* menu = menuBar()->addMenu(tr("Ta&belle"));
     menu->setObjectName(QStringLiteral("menu-table"));
-    menu->addAction(icon(QStringLiteral("tool-table")), tr("&Neue Tabelle erstellen …"), this, [this] {
+    QAction* newTable = menu->addAction(icon(QStringLiteral("tool-table")), tr("&Neue Tabelle erstellen …"), this, [this] {
         QDialog dialog(this);
         dialog.setObjectName(QStringLiteral("newTableDialog"));
         dialog.setWindowTitle(tr("Neue Tabelle erstellen"));
@@ -5339,6 +5422,11 @@ void MainWindow::createTableMenu()
         table->setTransform(QTransform::fromTranslate(c.x() - width->value() / 2, c.y() - height->value() / 2));
         m_editor.addObject(std::move(table), tr("Tabelle erstellen"));
     });
+    newTable->setObjectName(QStringLiteral("tableNew"));
+    // auch unter Einfügen, vor dem Diagramm
+    if (m_insertMenu)
+        if (auto* charts = m_insertMenu->findChild<QMenu*>(QStringLiteral("menu-insert-chart")))
+            m_insertMenu->insertAction(charts->menuAction(), newTable);
     auto separatorChoice = [this](const QString& title) -> std::optional<QString> {
         QStringList items{tr("Kommas"), tr("Tabulatoren"), tr("Absätze (eine Spalte)"), tr("Benutzerdefiniert")};
         bool ok = false;
@@ -6517,6 +6605,7 @@ const QHash<QString, QString>& MainWindow::dialogHelpTopics()
         {QStringLiteral("mockupDialog"), QStringLiteral("dlg-mockup")},
         {QStringLiteral("resampleBitmapDialog"), QStringLiteral("dlg-resample")},
         {QStringLiteral("newTableDialog"), QStringLiteral("dlg-new-table")},
+        {QStringLiteral("insertLayoutDialog"), QStringLiteral("dlg-insert-layout")},
         {QStringLiteral("bevelDialog"), QStringLiteral("dlg-bevel")},
         {QStringLiteral("multiDuplicateDialog"), QStringLiteral("dlg-duplicate")},
         {QStringLiteral("copyPropertiesDialog"), QStringLiteral("dlg-copy-properties")},

@@ -541,6 +541,9 @@ ICONS = {
                  f'<path d="M4.5 15.5l3.5-4.5 2.5 3 2-2 3 3.5z" fill="#1f5fae"/><circle cx="8" cy="8.5" r="1.3" fill="#e2740c"/>'
                  f'<path d="M18.5 12.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#e2740c" stroke="#ffffff" stroke-width="0.6"/>'
                  f'<path d="M20.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="#e2740c"/>',
+    # KI-Assistent in der Standardleiste (ROKA 23.12.2026): grosser und kleiner Funkelstern
+    'ai-sparkle': f'<path d="M10 3.2l2.3 6.5 6.5 2.3-6.5 2.3-2.3 6.5-2.3-6.5-6.5-2.3 6.5-2.3z" fill="#e2740c"/>'
+                  f'<path d="M18.6 2.2l.95 2.65 2.65.95-2.65.95-.95 2.65-.95-2.65-2.65-.95 2.65-.95z" fill="#1f5fae"/>',
     'bitmap-expand': f'<rect x="2.5" y="4.5" width="19" height="15" fill="none" stroke="#1f5fae" stroke-width="1" stroke-dasharray="1.6 1.1"/>'
                      f'<rect x="7" y="8" width="10" height="8" fill="#ffffff" {S}/>'
                      f'<path d="M8 15.2l2.4-3 1.7 2 1.3-1.3 2.6 2.3z" fill="#1f5fae"/><circle cx="10" cy="10.3" r="0.9" fill="#e2740c"/>'

@@ -93,6 +93,8 @@ public:
     NodeId insertImage(const QByteArray& data, const QString& name, std::optional<QPointF> at = std::nullopt, NodeId frame = 0);
     // Gewählter Fotorahmen (SuperClip, leer oder mit einem Bild; auch der einzige in einer gewählten Gruppe), sonst 0
     NodeId selectedPhotoFrame() const;
+    // Ziel von «Bild einfügen …»: der gewählte Fotorahmen, ohne Auswahl der einzige leere Rahmen der Seite, sonst 0
+    NodeId importTargetFrame() const;
     // Fotorahmen unter einem Punkt der Seite (oberster), sonst 0
     NodeId photoFrameAt(const QPointF& doc) const;
     static bool isPhotoFrame(const SuperClipObject& clip);
@@ -106,6 +108,10 @@ public:
     bool applyLayout(const QString& id);
     // Dichte der Registerknöpfe: normal, compact (kleiner) oder tight (nur Symbole), nach der verfügbaren Höhe
     QString railDensity() const;
+
+signals:
+    // Ein Layout liegt auf der Seite (auch aus Einfügen › Layout … in «Fortgeschritten»)
+    void layoutApplied(const QString& id);
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;

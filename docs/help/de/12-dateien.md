@@ -58,7 +58,7 @@ Beim Export wählen Sie im Dateityp zwischen **CDR – Vektorzeichnung (Version 
 
 ## Seite platzieren {#dlg-place-page}
 
-Mit **Datei > Seite platzieren …** (auch unter **Bearbeiten**) setzen Sie eine Seite dieses oder eines anderen TANGENTA-Dokuments als **verknüpftes Objekt** auf die aktuelle Seite, ähnlich wie eine platzierte Datei in einem Satzprogramm. Das Objekt zeigt die Seite mit allen Objekten als Vektoren und folgt ihr von selbst: Ändern Sie die Quellseite, ändert sich das Objekt mit.
+Mit **Einfügen > Seite platzieren …** (auch unter **Bearbeiten**) setzen Sie eine Seite dieses oder eines anderen TANGENTA-Dokuments als **verknüpftes Objekt** auf die aktuelle Seite, ähnlich wie eine platzierte Datei in einem Satzprogramm. Das Objekt zeigt die Seite mit allen Objekten als Vektoren und folgt ihr von selbst: Ändern Sie die Quellseite, ändert sich das Objekt mit.
 
 1. Wählen Sie **Dieses Dokument** oder **Andere Datei:** und mit **Durchsuchen …** ein Dokument (.vek).
 2. Wählen Sie die Seite in der Liste mit den Vorschaubildern. Seiten, die sich selbst zeigen würden (zum Beispiel die aktuelle Seite), sind gesperrt.

@@ -11,7 +11,7 @@ Beschrieben ist die Perspektive «Fortgeschritten» mit allen Werkzeugen. Die Pe
 | Bereich | Lage | Aufgabe |
 |---|---|---|
 | Menüleiste | oben | alle Befehle, nach Themen geordnet |
-| Standardleiste | unter der Menüleiste | Neu, Öffnen, Speichern, Zwischenablage, Rückgängig, Zoomstufe, Ausrichten an |
+| Standardleiste | unter der Menüleiste | Neu, Öffnen, Speichern, Zwischenablage, Rückgängig, Zoomstufe, Ausrichten an, KI-Assistent |
 | Eigenschaftsleiste | darunter | Felder zum gewählten Objekt oder Werkzeug |
 | Hilfsmittelpalette | links | Zeichen- und Bearbeitungswerkzeuge |
 | Zeichenfläche | Mitte | die Seite mit Linealen, unten die Seitenreiter |
@@ -27,8 +27,9 @@ Welche Leisten sichtbar sind, stellen Sie unter **Extras > Optionen > Arbeitsber
 
 | Menü | Inhalt |
 |---|---|
-| Datei | Neu, Öffnen, Schliessen, Speichern, Importieren, Bildersuche, Exportieren, Als PDF freigeben, Drucken, Druckvorschau, Ausschiessen, Beenden |
-| Bearbeiten | Rückgängig, Wiederholen, Zwischenablage, Symbol, QR-Code, Strichcode, Schweizer QR-Rechnung und Diagramm einfügen, Duplizieren, Klonen, Vielfach duplizieren, Alles auswählen, Suchen und ersetzen, Objekteigenschaften |
+| Datei | Neu, Öffnen, Schliessen, Speichern, Importieren, Exportieren, Als PDF freigeben, Drucken, Druckvorschau, Ausschiessen, Beenden |
+| Bearbeiten | Rückgängig, Wiederholen, Zwischenablage, Symbol, Duplizieren, Klonen, Vielfach duplizieren, Alles auswählen, Suchen und ersetzen, Objekteigenschaften |
+| Einfügen | Bild aus Datei, Bild aus Suche, Bild mit KI erzeugen, Layout, Seite platzieren, Neue Tabelle erstellen, Diagramm, QR-Code, Strichcode, Schweizer QR-Rechnung, Etiketten, Mockup |
 | Ansicht | Ansichtsarten, Mehrseitenansicht, Ganzseitenvorschau, Zoom, Lineale, Hilfslinien, Gitter, Ausrichten an, Oberflächengrösse, Sprache |
 | Layout | Seiten einfügen, duplizieren, umbenennen, löschen, verschieben, blättern, Ausrichtung wechseln |
 | Anordnen | Änderungen, Ausrichten und verteilen, Anordnung, Gruppieren, In Kurven konvertieren, Kombinieren, Formen, Sperren, Spiegeln, Füllung, Kontur |
@@ -51,6 +52,7 @@ Die Standardleiste enthält von links nach rechts:
 - **Rückgängig** und **Wiederherstellen**
 - das Feld **Zoomstufe**: «Seite einpassen» oder eine feste Stufe von 10 % bis 1600 %; Sie können auch eine Zahl eintippen und mit `Eingabe` bestätigen
 - die Schaltfläche **Ausrichten an** mit denselben Schaltern wie **Ansicht > Ausrichten an** (Hilfslinien, Objekte, Seite, Gitter, Dynamische Hilfslinien, Ausrichtungshilfslinien, Grundlinienraster)
+- die Schaltfläche **KI-Assistent** mit den KI-Befehlen an einem Ort: **Inhalt mit KI erstellen …** öffnet das Andockfenster KI; **Bild mit KI erzeugen …**, **Bild mit KI optimieren …**, **Bild mit KI erweitern …** und **Auflösung mit KI erhöhen …** sind dieselben Befehle wie im Menü **Bitmaps**. Was gerade nicht geht, etwa ohne gewähltes Bild, ist grau.
 
 ## Eigenschaftsleiste
 

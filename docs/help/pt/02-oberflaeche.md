@@ -11,7 +11,7 @@ Aqui é descrita a perspectiva "Avançado", com todas as ferramentas. A perspect
 | Área | Localização | Finalidade |
 |---|---|---|
 | Barra de menus | em cima | todos os comandos, organizados por tema |
-| Barra padrão | abaixo da barra de menus | Novo, Abrir, Salvar, área de transferência, Desfazer, Nível de zoom, Ajustar a |
+| Barra padrão | abaixo da barra de menus | Novo, Abrir, Salvar, área de transferência, Desfazer, Nível de zoom, Ajustar a, Assistente de IA |
 | Barra de propriedades | logo abaixo | campos do objeto ou da ferramenta selecionada |
 | Caixa de ferramentas | à esquerda | ferramentas de desenho e de edição |
 | Área de desenho | no centro | a página com as réguas, as abas de página embaixo |
@@ -27,8 +27,9 @@ Para escolher quais barras ficam visíveis, use **Ferramentas > Opções > Área
 
 | Menu | Conteúdo |
 |---|---|
-| Arquivo | Novo, Abrir, Fechar, Salvar, Importar, Pesquisa de imagens, Exportar, Compartilhar como PDF, Imprimir, Visualizar impressão, Imposição, Sair |
-| Editar | Desfazer, Repetir, área de transferência, Símbolo, Inserir código QR, código de barras, fatura QR suíça e gráfico, Duplicar, Clonar, Etapa e repetição, Selecionar tudo, Pesquisar e substituir, Propriedades do objeto |
+| Arquivo | Novo, Abrir, Fechar, Salvar, Importar, Exportar, Compartilhar como PDF, Imprimir, Visualizar impressão, Imposição, Sair |
+| Editar | Desfazer, Repetir, área de transferência, Símbolo, Duplicar, Clonar, Etapa e repetição, Selecionar tudo, Pesquisar e substituir, Propriedades do objeto |
+| Inserir | Imagem de arquivo, Imagem da pesquisa, Gerar imagem com IA, Layout, Colocar página, Criar nova tabela, Gráfico, Código QR, Código de barras, Fatura QR suíça, Etiquetas, Mockup |
 | Exibir | modos de exibição, Exibição de várias páginas, Visualização em tela cheia, Zoom, Réguas, Linhas-guia, Grade, Ajustar a, Tamanho da interface, Idioma |
 | Layout | inserir, duplicar, renomear, excluir, mover e percorrer páginas, alternar a orientação |
 | Organizar | Transformações, Alinhar e distribuir, Ordem, Agrupar, Converter em curvas, Combinar, Modelagem, Bloquear, Espelhar, Preenchimento, Contorno |
@@ -51,6 +52,7 @@ Da esquerda para a direita, a barra padrão contém:
 - **Desfazer** e **Refazer**
 - o campo **Nível de zoom**: "Ajustar à página" ou um nível fixo de 10 % a 1600 %; você também pode digitar um número e confirmar com `Enter`
 - o botão **Ajustar a** com os mesmos interruptores de **Exibir > Ajustar a** (Linhas-guia, Objetos, Página, Grade, Guias dinâmicas, Guias de alinhamento, Grade de linha de base)
+- o botão **Assistente de IA** com os comandos de IA num só lugar: **Criar conteúdo com IA …** abre a janela encaixável IA; **Gerar imagem com IA …**, **Otimizar imagem com IA …**, **Expandir a imagem com IA …** e **Aumentar resolução com IA …** são os mesmos comandos do menu **Bitmaps**. O que não pode ser usado agora, por exemplo sem uma imagem selecionada, fica cinzento.
 
 ## Barra de propriedades
 

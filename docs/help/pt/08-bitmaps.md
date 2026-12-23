@@ -6,7 +6,7 @@ Este capítulo descreve como trazer fotos e outras imagens de pixels para o TANG
 
 - **Arquivo > Importar …** (`Ctrl+I`) coloca uma ou mais imagens no documento atual.
 - **Arquivo > Abrir …** (`Ctrl+O`) abre uma imagem como novo documento (tamanho de página A4).
-- **Arquivo > Pesquisa de imagens …** ou **Bitmaps > Pesquisa de imagens …** procura fotos e ícones gratuitos na internet, veja [Pesquisa de imagens](10-bildersuche.md#dlg-image-search).
+- **Inserir > Imagem da pesquisa …** ou **Bitmaps > Pesquisa de imagens …** procura fotos e ícones gratuitos na internet, veja [Pesquisa de imagens](10-bildersuche.md#dlg-image-search).
 - **Bitmaps > Gerar imagem com IA …** deixa uma IA criar uma imagem a partir da sua descrição, veja [Gerar imagem com IA](#dlg-ai-generate).
 
 O TANGENTA lê todos os formatos de imagem suportados pelo Qt (PNG, JPEG, TIFF inclusive 16 bits, WebP, GIF, BMP …), além de PSD e PCX.

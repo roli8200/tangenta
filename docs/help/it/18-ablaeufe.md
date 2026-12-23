@@ -338,7 +338,7 @@ Si hanno dei numeri in Microsoft Excel o LibreOffice Calc, ad esempio il fattura
 
 1. **Preparare la tabella:** nella prima riga scrivere i nomi delle serie (ad esempio «2025», «2026») e nella prima colonna le categorie (ad esempio da «Q1» a «Q4»). Nelle celle ci sono solo numeri, senza unità come «CHF».
 2. **Copiare:** in Excel o Calc selezionare l'intera tabella insieme alla prima riga e alla prima colonna e copiarla (`Ctrl+C`).
-3. **Aprire la finestra di dialogo:** in TANGENTA scegliere **Modifica > Grafico > Grafico …**. In «Semplice» inserire un tipo dalla scheda **Elementi**, sezione **Grafici**, e poi fare clic su **Modifica dati …** nella barra contestuale.
+3. **Aprire la finestra di dialogo:** in TANGENTA scegliere **Inserisci > Grafico > Grafico …**. In «Semplice» inserire un tipo dalla scheda **Elementi**, sezione **Grafici**, e poi fare clic su **Modifica dati …** nella barra contestuale.
 4. **Scegliere il tipo:** fare clic in alto sul tipo, ad esempio **Grafico a colonne**.
 5. **Incollare:** fare clic nella tabella della finestra di dialogo e premere `Ctrl+V` (oppure il pulsante **Prendi la tabella dagli appunti (Excel, LibreOffice Calc)**). L'anteprima mostra subito il grafico. Sotto la tabella è indicato quante categorie e serie sono state riconosciute. Le celle rosse non contengono un numero.
 6. **Invece di copiare, leggere un file:** **Importa tabella (CSV, Excel, Calc) …** legge direttamente un file `.xlsx`, `.ods` o `.csv`.

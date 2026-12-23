@@ -714,6 +714,16 @@ NodeId SimpleSidebar::selectedPhotoFrame() const
     return InvalidNodeId;
 }
 
+NodeId SimpleSidebar::importTargetFrame() const
+{
+    if (const NodeId selected = selectedPhotoFrame(); selected != InvalidNodeId)
+        return selected;
+    if (!m_editor.selectedObjects().isEmpty())
+        return InvalidNodeId; // etwas anderes gewählt: frei auf die Seite
+    const QList<NodeId> empty = placeholderFrames();
+    return empty.size() == 1 ? empty.first() : InvalidNodeId; // mehrere leere: unklar, welcher
+}
+
 NodeId SimpleSidebar::photoFrameAt(const QPointF& doc) const
 {
     const QList<const DrawObject*> objects = m_editor.pickableObjects();
@@ -802,6 +812,7 @@ bool SimpleSidebar::applyLayout(const QString& id)
     if (m_editor.applyPageLayout(std::move(objects), replace, tr("Layout «%1»").arg(name)).isEmpty())
         return false;
     simple::Usage::instance().noteUsed(QStringLiteral("layouts"), id); // «Zuletzt verwendet»
+    emit layoutApplied(id);
     if (m_hooks.message)
         m_hooks.message(basiclayout::photoCount(*layout) > 0
                             ? tr("Layout «%1»: Fotos auf die grauen Felder ziehen, Texte mit einem Doppelklick ändern.").arg(name)
