@@ -11,7 +11,7 @@ Aquí se describe la perspectiva «Avanzado», con todas las herramientas. La pe
 | Área | Posición | Función |
 |---|---|---|
 | Barra de menús | arriba | todos los comandos, ordenados por temas |
-| Barra estándar | debajo de la barra de menús | Nuevo, Abrir, Guardar, portapapeles, Deshacer, Nivel de zoom, Ajustar a |
+| Barra estándar | debajo de la barra de menús | Nuevo, Abrir, Guardar, portapapeles, Deshacer, Nivel de zoom, Ajustar a, Asistente de IA |
 | Barra de propiedades | debajo | campos para el objeto o la herramienta seleccionados |
 | Caja de herramientas | izquierda | herramientas de dibujo y edición |
 | Área de dibujo | centro | la página con las reglas y, abajo, las pestañas de página |
@@ -27,8 +27,9 @@ Qué barras se muestran se elige en **Herramientas > Opciones > Espacio de traba
 
 | Menú | Contenido |
 |---|---|
-| Archivo | Nuevo, Abrir, Cerrar, Guardar, Importar, Búsqueda de imágenes, Exportar, Compartir como PDF, Imprimir, Vista previa de impresión, Imposición, Salir |
-| Edición | Deshacer, Repetir, portapapeles, Símbolo, Insertar código QR, código de barras, factura QR suiza y gráfico, Duplicar, Clonar, Duplicar por pasos, Seleccionar todo, Buscar y reemplazar, Propiedades de objeto |
+| Archivo | Nuevo, Abrir, Cerrar, Guardar, Importar, Exportar, Compartir como PDF, Imprimir, Vista previa de impresión, Imposición, Salir |
+| Edición | Deshacer, Repetir, portapapeles, Símbolo, Duplicar, Clonar, Duplicar por pasos, Seleccionar todo, Buscar y reemplazar, Propiedades de objeto |
+| Insertar | Imagen desde archivo, Imagen desde la búsqueda, Generar imagen con IA, Diseño, Colocar página, Crear tabla nueva, Gráfico, Código QR, Código de barras, Factura QR suiza, Etiquetas, Mockup |
 | Ver | modos de vista, Vista de varias páginas, Vista previa a pantalla completa, Zoom, Reglas, Líneas guía, Cuadrícula, Ajustar a, Tamaño de la interfaz, Idioma |
 | Diseño | insertar, duplicar, cambiar el nombre, eliminar, mover y recorrer páginas, cambiar la orientación |
 | Organizar | Transformaciones, Alinear y distribuir, Orden, Agrupar, Convertir en curvas, Combinar, Dar forma, Bloquear, Reflejar, Relleno, Contorno |
@@ -51,6 +52,7 @@ De izquierda a derecha, la barra estándar contiene:
 - **Deshacer** y **Rehacer**
 - el campo **Nivel de zoom**: «Ajustar a la página» o un nivel fijo del 10 % al 1600 %; también puede escribir un número y confirmarlo con `Enter`
 - el botón **Ajustar a** con los mismos interruptores que **Ver > Ajustar a** (Líneas guía, Objetos, Página, Cuadrícula, Guías dinámicas, Guías de alineación, Cuadrícula de línea base)
+- el botón **Asistente de IA** con los comandos de IA en un solo lugar: **Crear contenido con IA …** abre la ventana acoplable IA; **Generar imagen con IA …**, **Optimizar imagen con IA …**, **Ampliar la imagen con IA …** y **Aumentar resolución con IA …** son los mismos comandos que en el menú **Mapas de bits**. Lo que no se puede usar ahora, por ejemplo sin una imagen seleccionada, aparece en gris.
 
 ## Barra de propiedades
 

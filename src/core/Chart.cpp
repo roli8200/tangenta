@@ -559,11 +559,29 @@ Data fromRows(const QList<QStringList>& rowsIn, const QLocale& locale)
         return d;
     auto cell = [&rows](int r, int c) { return c < rows[r].size() ? rows[r][c].trimmed() : QString(); };
     auto numeric = [&](int r, int c) { return parseNumber(cell(r, c), locale).has_value(); };
-    // Kopfspalte: Text (keine Zahl) in der ersten Spalte unterhalb der ersten Zeile
+    // Jahreszahl wie «2026»: ganze Zahl von 1800 bis 2200, ohne Tausender- oder Dezimalzeichen
+    auto year = [&](int r, int c) {
+        const QString s = cell(r, c);
+        const std::optional<double> v = parseNumber(s, locale);
+        return v && *v == std::floor(*v) && *v >= 1800.0 && *v <= 2200.0 && !s.contains(QLatin1Char('.')) && !s.contains(QLatin1Char(','));
+    };
+    // Kopfspalte: Text (keine Zahl) in der ersten Spalte unterhalb der ersten Zeile, oder dort nur Jahreszahlen unter
+    // einer Ecke ohne Zahl («Jahr» oder leer), wie aus Calc kopiert: «Jahr | Mitglieder», «2020 | 112», …
     bool labelColumn = false;
     if (columns > 1) {
         for (int r = rows.size() > 1 ? 1 : 0; r < rows.size() && !labelColumn; ++r)
             labelColumn = !cell(r, 0).isEmpty() && !numeric(r, 0);
+        if (!labelColumn && rows.size() > 2 && !numeric(0, 0)) {
+            int years = 0;
+            bool onlyYears = true;
+            for (int r = 1; r < rows.size() && onlyYears; ++r) {
+                if (cell(r, 0).isEmpty())
+                    continue;
+                onlyYears = year(r, 0);
+                ++years;
+            }
+            labelColumn = onlyYears && years >= 2;
+        }
     }
     const int firstSeries = labelColumn ? 1 : 0;
     // Kopfzeile: keine Zahl in den Wertespalten der ersten Zeile, oder (bei einer Kopfspalte) die Ecke ist leer wie in
@@ -575,10 +593,8 @@ Data fromRows(const QList<QStringList>& rowsIn, const QLocale& locale)
             if (cell(0, c).isEmpty())
                 continue;
             any = true;
-            const std::optional<double> v = parseNumber(cell(0, c), locale);
-            text = text && !v;
-            years = years && v && *v == std::floor(*v) && *v >= 1800.0 && *v <= 2200.0 && !cell(0, c).contains(QLatin1Char('.'))
-                    && !cell(0, c).contains(QLatin1Char(','));
+            text = text && !numeric(0, c);
+            years = years && year(0, c);
         }
         header = text || (labelColumn && any && (cell(0, 0).isEmpty() || years));
     }

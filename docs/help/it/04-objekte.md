@@ -399,8 +399,8 @@ Tutti i tipi tranne l'indicatore di avanzamento esistono anche **in 3D**: colonn
 
 ### Inserire
 
-- **Modifica > Grafico > Grafico …** apre la finestra di dialogo [Dati del grafico](#dlg-chart): scegliere il tipo, digitare o incollare i numeri, **Inserisci**.
-- **Modifica > Grafico > Grafico a colonne** (e gli altri tipi) inserisce subito il grafico con dati di esempio al centro della pagina visibile.
+- **Inserisci > Grafico > Grafico …** apre la finestra di dialogo [Dati del grafico](#dlg-chart): scegliere il tipo, digitare o incollare i numeri, **Inserisci**.
+- **Inserisci > Grafico > Grafico a colonne** (e gli altri tipi) inserisce subito il grafico con dati di esempio al centro della pagina visibile.
 - In «Semplice»: scheda **Elementi**, sezione **Grafici** con modelli come «Colonne in pila 100%», «Semianello» e «Tachimetro» (vedere [Grafici in «Semplice»](21-einfach.md#simple-elemente-charts)).
 
 Un nuovo grafico prende i colori del documento: i colori del marchio se è collegato un pacchetto CI, altrimenti i colori propri della tavolozza del documento, altrimenti i colori predefiniti. L'inserimento è un unico passaggio di annullamento.
@@ -453,6 +453,8 @@ Sotto la tabella è indicato quante categorie e serie ci sono. Le celle senza un
 | **Importa tabella (CSV, Excel, Calc) …** | legge un file: `.csv`, `.tsv`, `.txt`, `.xlsx` oppure `.ods` |
 
 **Incollare da Excel o Calc:** nel foglio di calcolo selezionare le celle insieme alle intestazioni, copiarle (`Ctrl+C`), fare clic nella tabella della finestra di dialogo e premere `Ctrl+V`. TANGENTA riconosce da sé se la prima riga contiene nomi e la prima colonna categorie. Se durante l'importazione il file non contiene una tabella o un numero, la finestra di dialogo lo segnala.
+
+Se la prima colonna contiene solo anni come «2020»–«2026», sotto un'intestazione come «Anno» o un angolo vuoto, valgono anch'essi come categorie. `Ctrl+V` incolla a partire dalla cella scelta, come in un foglio di calcolo; **Prendi la tabella dagli appunti** sostituisce invece tutti i dati.
 
 ### Aspetto
 

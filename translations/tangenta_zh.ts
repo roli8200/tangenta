@@ -6613,6 +6613,10 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
         <translation>向前翻页（Page Up）</translation>
     </message>
     <message>
+        <source>Feld: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Link: %1</source>
         <translation>链接：%1</translation>
     </message>
@@ -10921,6 +10925,129 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     </message>
 </context>
 <context>
+    <name>vek::LabelImportDialog</name>
+    <message>
+        <source>Anrede</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation type="unfinished">名字</translation>
+    </message>
+    <message>
+        <source>Nachname</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Firma</source>
+        <translation type="unfinished">公司</translation>
+    </message>
+    <message>
+        <source>Strasse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation type="unfinished">邮编</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Land</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>E-Mail</source>
+        <translation type="unfinished">电子邮件</translation>
+    </message>
+    <message>
+        <source>Telefon</source>
+        <translation type="unfinished">电话</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(nicht übernehmen)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spalte %1</source>
+        <translation type="unfinished">第 %1 列</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation type="unfinished">邮编 城市</translation>
+    </message>
+    <message>
+        <source>Liste importieren</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prüfen Sie, wie TANGENTA die Liste versteht. Der Name über einer Spalte wird zum Platzhalter im Etikett, z. B. {PLZ}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Erste Zeile enthält die Spaltenüberschriften</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Blatt: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Semikolon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Komma</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tabulator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trennzeichen: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zeichensatz: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Importieren</source>
+        <translation type="unfinished">导入</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation type="unfinished">取消</translation>
+    </message>
+    <message>
+        <source>Feld</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Überschrift</source>
+        <translation type="unfinished">标题</translation>
+    </message>
+    <message>
+        <source>Name des Felds; wählen oder selbst eintippen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>1 Adresse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Adressen</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>vek::LabelMyAddressDialog</name>
     <message>
         <source>Meine Adresse</source>
@@ -11027,6 +11154,17 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     </message>
     <message>
         <source> (angepasst)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>vek::LabelSectionHeader</name>
+    <message>
+        <source>Abschnitt zuklappen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abschnitt aufklappen</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11204,6 +11342,145 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     <message>
         <source>Benutzerdefiniert</source>
         <translation type="unfinished">自定义</translation>
+    </message>
+</context>
+<context>
+    <name>vek::LabelStrip</name>
+    <message>
+        <source>Voriges Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Voriges Etikett (Bild↑)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nächstes Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nächstes Etikett (Bild↓)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nummer des Etiketts eingeben, um dorthin zu springen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikettnummer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Daten</source>
+        <translation type="unfinished">数据</translation>
+    </message>
+    <message>
+        <source>Das Etikett zeigt die Werte der Liste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Platzhalter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Das Etikett zeigt die Felder als {Name}, z. B. {Vorname}: so baut man die Vorlage um und tippt neue Felder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alle</source>
+        <translation type="unfinished">全部</translation>
+    </message>
+    <message>
+        <source>Änderungen gelten für alle Etiketten</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nur dieses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Änderungen gelten nur für dieses Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wie die anderen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dieses Etikett wieder wie die anderen machen: seine eigenen Werte entfallen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mehrere Gestaltungen auf einem Bogen: wählen, neu anlegen, umbenennen, löschen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung</source>
+        <translation type="unfinished">设计</translation>
+    </message>
+    <message>
+        <source>+ Neue Gestaltung (Kopie der aktuellen)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>+ Neue Gestaltung (leer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung umbenennen …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung löschen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feld einfügen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Anzeige</source>
+        <translation type="unfinished">显示</translation>
+    </message>
+    <message>
+        <source>Gilt für</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> von %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 von %2</source>
+        <translation type="unfinished">%1 / %2</translation>
+    </message>
+    <message>
+        <source>Gestaltung 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung «%1»: wählen, neu anlegen, umbenennen, löschen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (%2 Etiketten)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Eine Gestaltung lässt sich nur löschen, wenn kein Etikett sie braucht</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auch dort ändern</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rückgängig</source>
+        <translation type="unfinished">撤销</translation>
     </message>
 </context>
 <context>
@@ -11938,14 +12215,6 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>符号管理器(&amp;M)</translation>
     </message>
     <message>
-        <source>&amp;QR-Code einfügen …</source>
-        <translation>插入二维码(&amp;Q) …</translation>
-    </message>
-    <message>
-        <source>&amp;Strichcode einfügen</source>
-        <translation>插入条形码(&amp;B)</translation>
-    </message>
-    <message>
         <source>Strichcode einfügen</source>
         <translation>插入条形码</translation>
     </message>
@@ -12128,6 +12397,38 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     <message>
         <source>&amp;Objekteigenschaften</source>
         <translation>对象属性(&amp;B)</translation>
+    </message>
+    <message>
+        <source>E&amp;infügen</source>
+        <translation>插入(&amp;I)</translation>
+    </message>
+    <message>
+        <source>&amp;Bild aus Datei …</source>
+        <translation>来自文件的图片(&amp;B)…</translation>
+    </message>
+    <message>
+        <source>Bild aus &amp;Suche …</source>
+        <translation>来自搜索的图片(&amp;S)…</translation>
+    </message>
+    <message>
+        <source>&amp;Layout …</source>
+        <translation>版式(&amp;L)…</translation>
+    </message>
+    <message>
+        <source>Ein Layout aus «Einfach» auf die Seite legen: Felder für Fotos und Texte, fertig angeordnet</source>
+        <translation>将“简单”中的版式放到页面上：照片和文字的区域已排好</translation>
+    </message>
+    <message>
+        <source>&amp;QR-Code …</source>
+        <translation>二维码(&amp;Q)…</translation>
+    </message>
+    <message>
+        <source>&amp;Strichcode</source>
+        <translation>条形码(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Etiketten …</source>
+        <translation>标签(&amp;E)…</translation>
     </message>
     <message>
         <source>&amp;Ansicht</source>
@@ -12372,6 +12673,22 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     <message>
         <source>&amp;Feedback senden …</source>
         <translation>发送反馈(&amp;F) …</translation>
+    </message>
+    <message>
+        <source>KI-Assistent</source>
+        <translation>AI 助手</translation>
+    </message>
+    <message>
+        <source>&amp;Inhalt mit KI erstellen …</source>
+        <translation>用 AI 创建内容(&amp;C)…</translation>
+    </message>
+    <message>
+        <source>Texte und Inhalte mit der KI im Andockfenster KI erarbeiten</source>
+        <translation>在 AI 泊坞窗中与 AI 一起编写文字和内容</translation>
+    </message>
+    <message>
+        <source>Inhalte und Bilder mit KI erstellen, optimieren, erweitern oder hochrechnen</source>
+        <translation>用 AI 创建、优化、扩展或放大内容和图像</translation>
     </message>
     <message>
         <source>Platzierte Seiten aktualisiert.</source>
@@ -13959,6 +14276,26 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation type="unfinished">标签</translation>
     </message>
     <message>
+        <source>3  Gestalten</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dieses Dokument hat keine Etiketten</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Adressetiketten, Namensschilder oder Ordnerrücken legen Sie als eigenes Dokument an: Zweck und Bogen wählen, dann die Liste holen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etiketten anlegen …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zweck und Bogen wählen, die Liste mit Adressen holen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Hinweis zu den Etiketten</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14061,6 +14398,14 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Format %1: der Inhalt ist eingepasst und mittig.</source>
         <translation>格式 %1：内容已适配并居中。</translation>
+    </message>
+    <message>
+        <source>Layout einfügen</source>
+        <translation>插入版式</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>关闭</translation>
     </message>
     <message>
         <source>Auswahl</source>
@@ -14227,6 +14572,10 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Sie können die Liste jederzeit mit «Importieren …» im Andockfenster Etiketten oder unter Extras › Etiketten › Liste importieren … holen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Importieren …</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14331,7 +14680,167 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation type="unfinished">地址</translation>
     </message>
     <message>
+        <source>Vom Etikett entfernt: %1 (nicht in der Liste).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nicht auf dem Etikett: %1. Mit «Feld einfügen» ergänzen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett wechseln</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Neue Spalte «%1» in der Liste: tragen Sie dort die Werte ein.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Die importierte Liste hat keine Spalte «%1». Vorhandene Spalten: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Leere Spalte «%1» wieder entfernt.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feld %1 vom Etikett entfernt (für alle). Die Daten in der Liste bleiben.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feld %1 vom Etikett entfernt (nur dieses). Die Daten in der Liste bleiben.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Die Spalte «%1» enthält Daten. Sie gehen mit der Spalte verloren (Rückgängig bringt sie zurück). Löschen?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Neue Gestaltung</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung umbenennen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name der Gestaltung:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Neues Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wie bei allen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Die eigenen Werte dieses Objekts auf diesem Etikett entfernen: es sieht wieder aus wie bei den anderen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Benutzte Plätze</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett Etiketten Aufkleber Adressetiketten Label Labels Sticker Avery Zweckform Herma Versand Adressen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Neue &amp;Etiketten …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikettenbogen anlegen: Zweck und Bogen wählen, die Liste mit Adressen holen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Liste &amp;importieren …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Adressen aus CSV oder Excel holen; Sie prüfen vorher die Spaltenüberschriften</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> CSV Excel Seriendruck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikettenbogen &amp;wechseln …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Anderen Etikettenbogen wählen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Andockfenster Etiketten</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Liste, Bögen und Ablauf der Etiketten rechts zeigen oder verbergen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> Liste Bogen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Probedruck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zuerst auf Normalpapier drucken: der Bogen mit den Umrissen der Etiketten</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> Test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etiketten &amp;drucken …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Die Bögen auf die Etiketten drucken</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Neues Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ein neues Etikett hinter dem jetzigen anlegen, als Kopie; schaltet auf «Nur dieses Etikett»</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> einzeln</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>E&amp;tiketten</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nur in einem Etikettendokument: legen Sie es mit Datei › Neue Etiketten … an.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In «Einfach» steht die Liste immer rechts; das Andockfenster gibt es in «Fortgeschritten».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett</source>
+        <translation type="unfinished">标签</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation type="unfinished">%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>%1 je Bogen</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
@@ -22831,16 +23340,16 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Graustufen und Schwarzweiss rechnet TANGENTA selbst um; die Seite wird dafür als Bild gedruckt (Auflösung unter «Als Bild drucken» im Reiter Allgemein).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Papier und Grösse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Papier:</source>
         <translation type="unfinished">纸张：</translation>
-    </message>
-    <message>
-        <source>Ausrichtung:</source>
-        <translation type="unfinished">方向：</translation>
-    </message>
-    <message>
-        <source>Anpassen (je Seite)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Hochformat</source>
@@ -22867,6 +23376,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation type="unfinished">自定义尺寸</translation>
     </message>
     <message>
+        <source>Zentriert</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beidseitig</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Beidseitig:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -22887,11 +23404,39 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Vorschau rechts ein- oder ausblenden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In PDF-Datei drucken</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PDF-Dateien (*.pdf)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Seite:</source>
+        <translation type="unfinished">页面：</translation>
+    </message>
+    <message>
+        <source>Ausrichtung anpassen (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ausrichtung anpassen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Position:</source>
         <translation type="unfinished">位置：</translation>
     </message>
     <message>
         <source>Kommentar:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In Datei drucken (PDF)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -22939,6 +23484,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation type="unfinished">排序</translation>
     </message>
     <message>
+        <source>Als Bild drucken:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>dpi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Farbausgabe</source>
         <translation type="unfinished"></translation>
     </message>
@@ -22951,28 +23504,8 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation type="unfinished">黑白</translation>
     </message>
     <message>
-        <source>Graustufen und Schwarzweiss rechnet TANGENTA selbst um; die Seite wird dafür als Bild gedruckt.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Schwierige Drucker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Als Bild drucken</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%1 dpi</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Jede Seite wird als Bild an den Drucker gesendet. Das hilft bei Druckern, die Linien, Verläufe oder Schriften falsch ausgeben.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Seiten auf dem Bogen</source>
-        <translation type="unfinished"></translation>
+        <source>Ausschiessen</source>
+        <translation type="unfinished">拼版</translation>
     </message>
     <message>
         <source>Ausschiessen …</source>
@@ -26180,11 +26713,31 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Schon benutzter Platz: mit «Benutzte Plätze» wieder frei machen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Schon benutzt: Klick macht den Platz wieder frei</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Klick: Platz als schon benutzt markieren</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett %1 (mit eigenen Werten): Klick bearbeitet es</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett %1: Klick bearbeitet es</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Schon benutzt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Freier Platz: Klick legt ein neues Etikett an</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -27029,43 +27582,7 @@ Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
 <context>
     <name>vek::SimpleLabelPanel</name>
     <message>
-        <source>Was steht drauf?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Importieren …</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Eine Liste aus einer Datei holen (CSV, Excel, Calc)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>+ Zeile</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Eine leere Zeile ans Ende setzen. Aus Excel kopierte Zellen lassen sich auch einfügen (Strg+V).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Zeilen löschen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Die gewählten Zeilen löschen (Entf)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Spalte</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27085,20 +27602,12 @@ Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Fortlaufende Nummern anlegen, z. B. INV-001 bis INV-120</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Klick: Feld ins Etikett einfügen. Doppelklick: Spalte umbenennen.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dasselbe Etikett auf allen Plätzen</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Anzahl:</source>
-        <translation type="unfinished">数量：</translation>
     </message>
     <message>
         <source>ganzer Bogen</source>
@@ -27129,6 +27638,50 @@ Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>2  Liste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Liste importieren: aus einer Datei holen (CSV, Excel, Calc)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Neues Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Neues Etikett: eine neue Zeile hinter der gewählten (%1). Aus Excel kopierte Zellen lassen sich auch einfügen (Strg+V).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zeile löschen</source>
+        <translation type="unfinished">删除行</translation>
+    </message>
+    <message>
+        <source>Zeile löschen: die gewählten Zeilen (Entf)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spalten</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spalten: hinzufügen, umbenennen oder löschen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nummern erzeugen: fortlaufend, z. B. INV-001 bis INV-120</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Noch keine Liste · Importieren … oder direkt Zeilen tippen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spalte «%1» löschen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Feld {%1}: Klick fügt es ins Etikett ein</source>
         <translation type="unfinished"></translation>
     </message>
@@ -27146,21 +27699,17 @@ Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
         <source>Im Etikett steht {%1}, aber die Liste hat keine Spalte «%1».</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>1 Zeile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Zeilen</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>vek::SimpleLabelSheets</name>
-    <message>
-        <source>Bögen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Klick auf ein Etikett: schon benutzt oder wieder frei</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Drucken</source>
-        <translation type="unfinished">打印</translation>
-    </message>
     <message>
         <source>Die Bögen auf Etikettenpapier drucken</source>
         <translation type="unfinished"></translation>
@@ -27170,11 +27719,83 @@ Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>1  Bogen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bogen wechseln …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Anderen Etikettenbogen wählen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>4  Drucken</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Benutzte Plätze</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Benutzte Plätze markieren</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vorheriger Bogen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nächster Bogen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Klicken Sie auf die schon beklebten Plätze.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fertig</source>
+        <translation type="unfinished">完成</translation>
+    </message>
+    <message>
+        <source>Markieren beenden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Auf Normalpapier drucken, mit den Rändern aller Etiketten, und gegen das Licht an den Bogen halten</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Bogen %1</source>
+        <source>Drucken …</source>
+        <translation type="unfinished">打印…</translation>
+    </message>
+    <message>
+        <source>Bogen %1 von %2</source>
+        <translation type="unfinished">第 %1 张，共 %2 张</translation>
+    </message>
+    <message>
+        <source>Bogen 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Klick: Etikett bearbeiten · freier Platz: neues Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Benutzte Plätze: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plätze, die auf dem Bogen schon beklebt sind; die Etiketten rücken nach</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>1 Platz ist schon benutzt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Plätze sind schon benutzt</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -28498,6 +29119,14 @@ name@example.com</translation>
     <message>
         <source>Bild einfügen …</source>
         <translation>插入图片…</translation>
+    </message>
+    <message>
+        <source>Vorherige Kategorien</source>
+        <translation>上一组类别</translation>
+    </message>
+    <message>
+        <source>Weitere Kategorien</source>
+        <translation>更多类别</translation>
     </message>
     <message>
         <source>%1 von %2</source>
@@ -41295,22 +41924,6 @@ probieren!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Platzhalter</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Das Etikett mit den Feldern der Liste, z. B. {Vorname}</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Daten</source>
-        <translation type="unfinished">数据</translation>
-    </message>
-    <message>
-        <source>Das Etikett mit den Werten der gewählten Zeile der Liste</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Feld einfügen</source>
         <translation type="unfinished"></translation>
     </message>
@@ -44208,6 +44821,163 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     <message>
         <source>&apos;%1&apos; darf nicht in &apos;%2&apos; liegen</source>
         <translation>&apos;%1&apos; 不能位于 &apos;%2&apos; 中</translation>
+    </message>
+</context>
+<context>
+    <name>vek::labelmodel</name>
+    <message>
+        <source>Alle oder nur dieses Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Daten oder Platzhalter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett wechseln</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Neues Etikett</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Neue Gestaltung</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung umbenennen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung löschen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wie die anderen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wie bei allen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auch dort ändern</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> und </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>seine eigene Farbe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ihre eigene Farbe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>seinen eigenen Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ihren eigenen Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>seine eigene Schrift</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ihre eigene Schrift</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>seine eigene Lage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ihre eigene Lage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>seine eigene Grösse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ihre eigene Grösse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>seine eigene Sichtbarkeit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ihre eigene Sichtbarkeit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sein eigenes Bild</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ihr eigenes Bild</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>seine eigene Einstellung</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ihre eigene Einstellung</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett %1 behält %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett %1 behalten %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett %1 hat eine eigene Gestaltung</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Etikett %1 haben eine eigene Gestaltung</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>vek::labelmodel::Extractor</name>
+    <message>
+        <source>Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>vek::labelui</name>
+    <message>
+        <source>Anzeige</source>
+        <translation type="unfinished">显示</translation>
+    </message>
+    <message>
+        <source>Gilt für</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gestaltung</source>
+        <translation type="unfinished">设计</translation>
+    </message>
+    <message>
+        <source>Anzahl</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

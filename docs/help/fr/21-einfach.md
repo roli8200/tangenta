@@ -183,6 +183,7 @@ En « Simple », les menus n'affichent que les commandes les plus importantes :
 |---|---|
 | **Fichier** | Nouveau, Nouveau à partir d'un modèle, Ouvrir, Fichiers récents, Enregistrer, Enregistrer sous, Enregistrer comme modèle, **Redimensionner …**, **Télécharger …**, **Vérifier avant l’impression …**, Partager en PDF, Exporter, Imprimer, Quitter |
 | **Édition** | Annuler, Rétablir, Couper, Copier, Coller, Dupliquer, Supprimer, Tout sélectionner, **Lien …** (`Ctrl+H`), **Texte de remplacement …** |
+| **Insertion** | Image depuis un fichier, Image depuis la recherche, Générer une image avec l’IA, Créer un nouveau tableau, Graphique, Code QR, Code-barres, QR-facture suisse, Étiquettes, Maquette |
 | **Affichage** | Zoom avant, Zoom arrière, Zoom sur la page, Vue livre, **Pages à droite** ou **Pages en bas**, **Afficher la marge de sécurité**, Repères, **Colonnes et marges …**, Langue |
 | **Disposition** | vers l'avant et vers l'arrière, Grouper, Dissocier |
 | **Fenêtre** | Perspective |
@@ -312,6 +313,10 @@ L'onglet **Mises en page** prépare la page actuelle avec une mise en page de ba
 - L'étoile sur une vignette ajoute une mise en page aux **Favoris** ; **Utilisés récemment** affiche les dernières mises en page appliquées.
 
 Chaque groupe affiche les mises en page les plus importantes ; **Tout afficher ›** ouvre le groupe entier, **‹ Mises en page** ramène en arrière. « Pleine page » signifie que la photo va jusqu'au bord de la feuille (dans le fond perdu) ; ainsi, il ne reste aucun bord blanc après la coupe.
+
+### Mises en page dans « Avancé » {#dlg-insert-layout}
+
+Dans « Avancé » et dans les perspectives pour ceux qui changent de logiciel, **Insertion > Mise en page …** ouvre les mêmes mises en page dans la boîte de dialogue **Insérer une mise en page** : recherche, groupes, favoris et « Utilisés récemment » comme dans l’onglet. Un clic pose la mise en page sur la page actuelle et ferme la boîte de dialogue ; si la page contient déjà quelque chose, TANGENTA pose la question décrite plus haut. **Fermer** quitte sans modification. Pour remplir un cadre photo : sélectionnez-le, puis **Insertion > Image depuis un fichier …**.
 
 ### Collage photo et grille {#simple-layouts-photos}
 
@@ -581,7 +586,7 @@ Les photos ont été créées pour TANGENTA avec une IA d'images ; elles ne mont
 
 #### Insérer une maquette (Avancé) {#dlg-mockup}
 
-En « Avancé », **Édition > Maquette …** ouvre le même catalogue sous forme de boîte de dialogue : en haut le groupe et un champ de recherche, en dessous les photos. Sous **La maquette affiche :**, choisissez une page ou les objets sélectionnés ; avec **Sur une nouvelle page après la page actuelle (au format de la photo)**, vous décidez si la maquette reçoit sa propre page ou se place au milieu de la page actuelle. Un double-clic sur une photo l'insère aussitôt.
+En « Avancé », **Insertion > Maquette …** ouvre le même catalogue sous forme de boîte de dialogue : en haut le groupe et un champ de recherche, en dessous les photos. Sous **La maquette affiche :**, choisissez une page ou les objets sélectionnés ; avec **Sur une nouvelle page après la page actuelle (au format de la photo)**, vous décidez si la maquette reçoit sa propre page ou se place au milieu de la page actuelle. Un double-clic sur une photo l'insère aussitôt.
 
 Dans la barre de propriétés d'une maquette figurent les mêmes réglages que dans la barre contextuelle de « Simple » : la page affichée par chaque surface, **Remplir** ou **Afficher en entier**, **Changer de photo …** et **Convertir en image**. Comme tout objet, une maquette peut être déplacée, mise à l'échelle, pivotée et dotée d'une transparence ou d'une ombre.
 
@@ -657,7 +662,7 @@ Si l'une des polices prévues manque sur votre ordinateur, TANGENTA en prend une
 
 L'onglet **Photos** est destiné à vos propres images :
 
-- **Insérer une image …** choisit un fichier image sur votre ordinateur.
+- **Insérer une image …** choisit un fichier image sur votre ordinateur. Si un cadre photo est sélectionné, l’image va dans ce cadre ; si rien n’est sélectionné et que la page a exactement un cadre photo vide, elle y va.
 - Faites glisser des images depuis l'Explorateur de fichiers sur le champ **Faites glisser vos images ici ou directement sur la page**, ou directement sur la page ou sur un cadre photo.
 - **Images du document** affiche les images qui se trouvent déjà dans le document (celles de la page actuelle d'abord). Un clic insère une image une nouvelle fois, un glisser la place à l'endroit voulu ou dans un cadre photo. Si un cadre photo est sélectionné, l'image se place dans le cadre.
 - **Rechercher des images sur Internet ›** ouvre l'onglet [Recherche d'images](#simple-bildersuche).

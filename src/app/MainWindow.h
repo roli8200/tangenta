@@ -123,6 +123,8 @@ public:
     // Kontextmenü einer Seite (Register, Seitenname in der Mehrseitenansicht)
     void showPageContextMenu(int index, const QPoint& globalPos);
     Canvas* canvas() const { return m_canvas; }
+    // Pixelbild aus einer Datei in einen Fotorahmen aus «Einfach» (Bild einfügen …); false: kein Bild oder kein Rahmen
+    bool importIntoPhotoFrame(const QString& path, NodeId frame);
     // Name des aktiven Dokuments ohne Endung für Titel, Speichern und Export: Dateiname, bei einem geöffneten
     // Fremdformat (PDF, SVG …) dessen Name, sonst «Unbenannt»
     QString documentBaseName() const;
@@ -317,7 +319,8 @@ private:
     QMenu* m_windowMenu = nullptr;
     QList<QAction*> m_windowCommands; // nullptr = Trennlinie
     bool m_switching = false;
-    void importFiles();
+    // photoFrame: Fotorahmen aus «Einfach», der ein einzelnes gewähltes Pixelbild bekommt
+    void importFiles(NodeId photoFrame = InvalidNodeId);
     // Bilder und Vektorgrafik aus Dateien in das aktive Dokument
     void importPaths(const QStringList& paths);
     // Tabellen (CSV, Excel, Calc): importieren oder verknüpfen; verknüpfte Dateien beobachten
@@ -359,6 +362,8 @@ public:
     // Rückgängig-Schritt), «Diagramm …» mit Auswahl der Art und den Daten, «Diagrammdaten bearbeiten …»
     NodeId insertChart(int kind);
     void insertChartDialog();
+    // Einfügen › Layout …: die Layouts aus «Einfach» in einem Dialog, auch in «Fortgeschritten» (MainWindowSimple.cpp)
+    void insertLayoutDialog();
     void editChart(NodeId id);
     // Mitte des sichtbaren Teils der aktuellen Seite
     QPointF visiblePageCenter() const;
@@ -618,6 +623,8 @@ private:
     QAction* m_linkText = nullptr;
     QAction* m_unlinkText = nullptr;
     QMenu* m_arrangeMenu = nullptr;
+    QMenu* m_insertMenu = nullptr;          // Einfügen (ROKA 23.12.2026)
+    QAction* m_insertImagesEnd = nullptr;   // Trennlinie nach den Bild-Befehlen im Menü Einfügen
     QHash<int, QAction*> m_arrangeActions; // Editor::Arrange
     QHash<int, QAction*> m_shapeActions;   // Objekt > Formen
     QDockWidget* m_shapingDock = nullptr;

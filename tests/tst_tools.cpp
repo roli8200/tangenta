@@ -26355,16 +26355,14 @@ private slots:
         window.canvas()->setTool(ToolId::Pick);
         QTest::mouseDClick(window.canvas(), Qt::LeftButton, {}, window.canvas()->toScreen(QPointF(100, 140)).toPoint(), 1000);
         QCOMPARE(ed.currentPageIndex(), 2);
-        // Menü: Datei und Bearbeiten
-        bool inFile = false, inEdit = false;
+        // Menü: nur unter Einfügen (ROKA 23.12.2026: Einfügebefehle an einem Ort)
+        QStringList homes;
         for (QAction* top : window.menuBar()->actions())
             if (QMenu* m = top->menu())
                 for (QAction* a : m->actions())
-                    if (a->objectName() == QLatin1String("placePage")) {
-                        inFile = inFile || top->text().remove(QLatin1Char('&')) == QStringLiteral("Datei");
-                        inEdit = inEdit || top->text().remove(QLatin1Char('&')) == QStringLiteral("Bearbeiten");
-                    }
-        QVERIFY(inFile && inEdit);
+                    if (a->objectName() == QLatin1String("placePage"))
+                        homes << m->objectName();
+        QCOMPARE(homes, QStringList{QStringLiteral("menu-insert")});
         ed.document().setClean();
     }
 
@@ -30363,7 +30361,8 @@ private slots:
         QTRY_COMPARE(perspectives->current(), Perspective::Simple);
 
         QCOMPARE(menuBarNames(window), (QStringList{QStringLiteral("simple-menu-file"), QStringLiteral("simple-menu-edit"),
-                                                    QStringLiteral("simple-menu-view"), QStringLiteral("simple-menu-arrange"),
+                                                    QStringLiteral("simple-menu-insert"), QStringLiteral("simple-menu-view"),
+                                                    QStringLiteral("simple-menu-arrange"),
                                                     QStringLiteral("simple-menu-window"), QStringLiteral("menu-help")}));
         // Titel wie in «Fortgeschritten»
         QCOMPARE(window.menuBar()->actions().first()->text(), window.findChild<QMenu*>(QStringLiteral("menu-file"))->title());
@@ -32996,6 +32995,201 @@ private slots:
         cleanDocuments(window);
     }
 
+    // Menü «Einfügen» gleich nach Bearbeiten (ROKA 23.12.2026): die Einfügebefehle an einem Ort, die Layouts aus «Einfach»
+    // als Dialog; «✦ KI-Assistent» in der Standardleiste gleich nach «Ausrichten an», die Bild-Befehle grau ohne Bild
+    void insertMenuAndAiAssistant()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        window.createDocument(QSizeF(210, 297), 1);
+        Editor& ed = window.canvas()->editor();
+        auto ids = [](QMenu* m) {
+            QStringList n;
+            for (QAction* a : m->actions())
+                n << (a->isSeparator() ? QStringLiteral("-") : a->menu() ? a->menu()->objectName() : a->objectName());
+            return n;
+        };
+        // Lage und Zugriffstaste: nach Bearbeiten, «I» kommt in der Menüleiste nur einmal vor
+        QStringList top;
+        QString keys;
+        for (QAction* a : window.menuBar()->actions())
+            if (QMenu* m = a->menu()) {
+                top << m->objectName();
+                const int amp = m->title().indexOf(QLatin1Char('&'));
+                keys += amp >= 0 ? m->title().at(amp + 1).toLower() : QChar();
+            }
+        QCOMPARE(top.value(top.indexOf(QStringLiteral("menu-edit")) + 1), QStringLiteral("menu-insert"));
+        QMenu* insert = window.findChild<QMenu*>(QStringLiteral("menu-insert"));
+        QCOMPARE(insert->title(), QStringLiteral("E&infügen"));
+        QCOMPARE(keys.count(QLatin1Char('i')), 1);
+        QCOMPARE(ids(insert), (QStringList{QStringLiteral("insertImageFile"), QStringLiteral("insertImageSearch"), QStringLiteral("bitmapAiGenerate"),
+                                           QStringLiteral("-"), QStringLiteral("insertLayout"), QStringLiteral("placePage"), QStringLiteral("-"),
+                                           QStringLiteral("tableNew"), QStringLiteral("menu-insert-chart"), QStringLiteral("insertQrCode"),
+                                           QStringLiteral("editInsertBarcode"), QStringLiteral("insertQrBill"), QStringLiteral("-"),
+                                           QStringLiteral("insertLabels"), QStringLiteral("insertMockup")}));
+        // Bearbeiten und Datei ohne die verschobenen Befehle
+        const QStringList edit = ids(window.findChild<QMenu*>(QStringLiteral("menu-edit")));
+        for (const char* gone : {"insertQrCode", "editInsertBarcode", "insertQrBill", "placePage", "menu-insert-chart", "insertMockup"})
+            QVERIFY2(!edit.contains(QLatin1String(gone)), gone);
+        QVERIFY(!ids(window.findChild<QMenu*>(QStringLiteral("menu-file"))).contains(QStringLiteral("placePage")));
+
+        // Einfügen › Layout …: der Dialog mit den Layouts aus «Einfach»; ein Klick legt es auf die Seite und schliesst ihn
+        bool dialogSeen = false, browserSeen = false, clicked = false;
+        QTimer pick;
+        pick.setInterval(60);
+        QObject::connect(&pick, &QTimer::timeout, qApp, [&] {
+            auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+            if (!dialog || dialog->objectName() != QLatin1String("insertLayoutDialog"))
+                return;
+            dialogSeen = true;
+            auto* browser = dialog->findChild<simple::LayoutsRegister*>(QStringLiteral("insertLayoutBrowser"));
+            simple::TileView* photos = browser ? browser->overviewView(basiclayout::Group::Photos) : nullptr;
+            if (!photos || !photos->isVisible())
+                return; // noch im Aufbau
+            browserSeen = true;
+            pick.stop();
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+                dialog->grab().save(dir + QStringLiteral("/einfuegen-layout-dialog.png"));
+            clicked = clickTile(photos, photos->idAt(0));
+            if (!clicked)
+                dialog->reject();
+        });
+        pick.start();
+        const int before = int(ed.pickableObjects().size());
+        window.findChild<QAction*>(QStringLiteral("insertLayout"))->trigger();
+        pick.stop();
+        QVERIFY(dialogSeen && browserSeen && clicked);
+        QVERIFY(!QApplication::activeModalWidget());
+        QVERIFY2(int(ed.pickableObjects().size()) > before, qPrintable(QString::number(ed.pickableObjects().size())));
+        // Ein Befehl aus dem Menü wirkt wie vorher: Strichcode
+        const int withLayout = int(ed.pickableObjects().size());
+        window.findChild<QAction*>(QStringLiteral("editInsertBarcode"))->trigger();
+        QCOMPARE(int(ed.pickableObjects().size()), withLayout + 1);
+
+        // KI-Assistent: gleich nach «Ausrichten an», fünf Einträge
+        auto* aiButton = window.findChild<QToolButton*>(QStringLiteral("aiAssistantButton"));
+        QVERIFY(aiButton && aiButton->isVisible() && aiButton->text() == QStringLiteral("KI-Assistent") && !aiButton->icon().isNull());
+        QToolBar* standard = window.findChild<QToolBar*>(QStringLiteral("standard"));
+        QStringList bar;
+        for (QAction* a : standard->actions())
+            bar << a->objectName();
+        QCOMPARE(bar.indexOf(QStringLiteral("@ai")), bar.indexOf(QStringLiteral("@snap")) + 1);
+        QCOMPARE(ids(aiButton->menu()), (QStringList{QStringLiteral("aiCreateContent"), QStringLiteral("bitmapAiGenerate"),
+                                                     QStringLiteral("bitmapAiOptimize"), QStringLiteral("bitmapAiExpand"),
+                                                     QStringLiteral("bitmapUpscale")}));
+        auto action = [&window](const char* name) { return window.findChild<QAction*>(QLatin1String(name)); };
+        ed.clearSelection();
+        QTRY_VERIFY(!action("bitmapAiOptimize")->isEnabled());
+        QVERIFY(!action("bitmapAiExpand")->isEnabled() && !action("bitmapUpscale")->isEnabled());
+        QVERIFY(action("aiCreateContent")->isEnabled() && action("bitmapAiGenerate")->isEnabled());
+        // mit einem gewählten Bild gehen auch die Bild-Befehle
+        QImage photo(60, 40, QImage::Format_RGB32);
+        photo.fill(QColor(90, 140, 60));
+        const NodeId image = ed.importImage(photo);
+        QVERIFY(image != InvalidNodeId);
+        ed.setSelection({image});
+        QTRY_VERIFY(action("bitmapAiOptimize")->isEnabled());
+        QVERIFY(action("bitmapAiExpand")->isEnabled() && action("bitmapUpscale")->isEnabled());
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            QTimer::singleShot(200, qApp, [dir, aiButton] {
+                if (QMenu* m = aiButton->menu(); m && m->isVisible()) {
+                    QPixmap shot = aiButton->window()->grab();
+                    QPainter p(&shot);
+                    p.drawPixmap(m->mapTo(m, QPoint()) + aiButton->mapTo(aiButton->window(), QPoint(0, aiButton->height())), m->grab());
+                    p.end();
+                    shot.save(dir + QStringLiteral("/einfuegen-ki-assistent.png"));
+                    m->close();
+                }
+            });
+            aiButton->showMenu();
+        }
+        // Inhalt mit KI erstellen öffnet das Andockfenster KI
+        action("aiCreateContent")->trigger();
+        auto* aiDock = window.findChild<QDockWidget*>(QStringLiteral("ai"));
+        QVERIFY(aiDock);
+        QTRY_VERIFY(aiDock->isVisible());
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            insert->popup(window.menuBar()->mapToGlobal(window.menuBar()->actionGeometry(insert->menuAction()).bottomLeft()));
+            QTest::qWait(150);
+            QPixmap shot = window.grab();
+            QPainter p(&shot);
+            p.drawPixmap(window.menuBar()->actionGeometry(insert->menuAction()).bottomLeft() + window.menuBar()->mapTo(&window, QPoint()), insert->grab());
+            p.end();
+            shot.save(dir + QStringLiteral("/einfuegen-menue.png"));
+            insert->close();
+        }
+        cleanDocuments(window);
+    }
+
+    // «Bild einfügen …» im Register «Fotos»: ohne Auswahl bekommt der einzige leere Fotorahmen der Seite das Bild, ein
+    // markierter Rahmen geht vor; mit zwei leeren Rahmen und ohne Auswahl liegt das Bild frei auf der Seite (Videos 75/76)
+    void simpleImportImageFillsFrame()
+    {
+        PerspectiveScope scope;
+        QTemporaryDir dir;
+        const QString png = writePng(dir.filePath(QStringLiteral("foto.png")), QSize(40, 30), QColor(60, 160, 90));
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Editor& ed = window.canvas()->editor();
+        auto filled = [&ed](NodeId id) {
+            const auto* clip = ed.document().findAs<SuperClipObject>(id);
+            return clip && clip->contents().size() == 1 && node_cast<ImageObject>(clip->contents().first());
+        };
+        // ein leerer Rahmen, nichts ausgewählt: er ist das Ziel und bekommt das Bild
+        const NodeId first = bar->insertElement(QStringLiteral("frame-rounded"));
+        ed.clearSelection();
+        QCOMPARE(bar->importTargetFrame(), first);
+        QVERIFY(window.importIntoPhotoFrame(png, bar->importTargetFrame()));
+        QVERIFY(filled(first));
+        // zwei leere Rahmen: der markierte geht vor
+        const NodeId second = bar->insertElement(QStringLiteral("frame-rounded"));
+        const NodeId third = bar->insertElement(QStringLiteral("frame-rounded"));
+        ed.setSelection({second});
+        QCOMPARE(bar->importTargetFrame(), second);
+        QVERIFY(window.importIntoPhotoFrame(png, bar->importTargetFrame()));
+        QVERIFY(filled(second) && !filled(third));
+        // wieder zwei leere Rahmen und nichts ausgewählt: unklar, das Bild kommt frei auf die Seite
+        bar->insertElement(QStringLiteral("frame-rounded"));
+        ed.clearSelection();
+        QCOMPARE(bar->importTargetFrame(), InvalidNodeId);
+        // etwas anderes ausgewählt: ebenfalls frei
+        ed.setSelection({first});
+        QCOMPARE(bar->importTargetFrame(), first); // ein gefüllter Rahmen nimmt ein neues Bild an (ersetzt es)
+        const NodeId rect = ed.addObject(std::make_unique<RectangleObject>(QSizeF(10, 10)), QStringLiteral("Kasten"));
+        ed.setSelection({rect});
+        QCOMPARE(bar->importTargetFrame(), InvalidNodeId);
+        // kein Pixelbild: der Rahmen bleibt leer, der gewohnte Import übernimmt
+        QFile svg(dir.filePath(QStringLiteral("form.svg")));
+        QVERIFY(svg.open(QIODevice::WriteOnly));
+        svg.write("<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><rect width='10' height='10'/></svg>");
+        svg.close();
+        QVERIFY(!window.importIntoPhotoFrame(svg.fileName(), third));
+        QVERIFY(!filled(third));
+        // der Knopf «Bild einfügen …» öffnet die Dateiwahl
+        bar->setCurrent(QStringLiteral("fotos"));
+        auto* import = bar->registerWidget(QStringLiteral("fotos"))->findChild<QPushButton*>(QStringLiteral("simpleImportImage"));
+        QVERIFY(import);
+        bool dialog = false;
+        QTimer closer;
+        closer.setInterval(40);
+        QObject::connect(&closer, &QTimer::timeout, qApp, [&] {
+            if (auto* f = qobject_cast<QFileDialog*>(QApplication::activeModalWidget())) {
+                dialog = true;
+                f->reject();
+            }
+        });
+        closer.start();
+        import->click();
+        closer.stop();
+        QVERIFY(dialog);
+        cleanDocuments(window);
+    }
+
     // Fotorahmen: Bild aus dem Dateimanager, aus «Fotos» (Klick bei gewähltem Rahmen, Ziehen) kommt als SuperClip-Inhalt hinein,
     // deckend und mittig; ein zweites ersetzt das erste; Doppelklick bearbeitet den Inhalt (SuperClip bearbeiten)
     void simplePhotoFrameAndPhotos()
@@ -33179,6 +33373,32 @@ private slots:
         reg->setCategory(QStringLiteral("Alle"));
         QTest::qWait(50);
         sidebarShot(window, QStringLiteral("vorlagen"));
+        // Kategorien ohne Rollbalken: runde Pfeile am Rand, nur wo noch Chips verborgen sind (ROKA 23.12.2026)
+        {
+            auto* chips = reg->findChild<QScrollArea*>(QStringLiteral("simpleChipScroller"));
+            QVERIFY(chips && chips->isVisible());
+            auto* left = chips->findChild<QAbstractButton*>(QStringLiteral("simpleChipsLeft"));
+            auto* right = chips->findChild<QAbstractButton*>(QStringLiteral("simpleChipsRight"));
+            QVERIFY(left && right);
+            QCOMPARE(chips->height(), 30); // eine Zeile, ohne Platz für einen Rollbalken
+            QVERIFY(!chips->horizontalScrollBar()->isVisible());
+            QVERIFY(!left->isVisible() && !right->isVisible()); // drei Kategorien passen
+            chips->widget()->setMinimumWidth(chips->width() * 3);
+            QTRY_VERIFY(chips->horizontalScrollBar()->maximum() > 0);
+            QVERIFY(!chips->horizontalScrollBar()->isVisible());
+            QTRY_VERIFY(right->isVisible());
+            QVERIFY(!left->isVisible());
+            sidebarShot(window, QStringLiteral("vorlagen-kategorien-rechts"));
+            QTest::mouseClick(right, Qt::LeftButton);
+            QTRY_VERIFY(chips->horizontalScrollBar()->value() > 0);
+            QTRY_VERIFY(left->isVisible());
+            QTest::qWait(300); // Ende des Gleitens
+            sidebarShot(window, QStringLiteral("vorlagen-kategorien-beide"));
+            chips->horizontalScrollBar()->setValue(chips->horizontalScrollBar()->maximum());
+            QVERIFY(!right->isVisible() && left->isVisible());
+            chips->widget()->setMinimumWidth(0);
+            QTRY_VERIFY(!left->isVisible() && !right->isVisible());
+        }
 
         // Auf diese Seite anwenden: Klick auf die Kachel, Eintrag im Menü
         const NodeId old = ed.addObject(std::make_unique<RectangleObject>(QSizeF(10, 10)), QStringLiteral("alt"));

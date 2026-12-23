@@ -4,7 +4,7 @@ Com a Pesquisa de imagens, você encontra fotos e ícones gratuitos em vários a
 
 ## Pesquisa de imagens {#dlg-image-search}
 
-Abra a pesquisa com **Arquivo > Pesquisa de imagens …** ou **Bitmaps > Pesquisa de imagens …**.
+Abra a pesquisa com **Inserir > Imagem da pesquisa …** ou **Bitmaps > Pesquisa de imagens …**.
 
 <!-- Image: Image Search with tiles, author and license below the images -->
 

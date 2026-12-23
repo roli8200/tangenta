@@ -11,7 +11,7 @@ This chapter describes the "Advanced" perspective with all tools. The "Simple" p
 | Area | Location | Purpose |
 |---|---|---|
 | Menu bar | top | all commands, sorted by topic |
-| Standard toolbar | below the menu bar | New, Open, Save, clipboard, Undo, Zoom Level, Snap To |
+| Standard toolbar | below the menu bar | New, Open, Save, clipboard, Undo, Zoom Level, Snap To, AI Assistant |
 | Property bar | below that | fields for the selected object or tool |
 | Toolbox | left | drawing and editing tools |
 | Drawing area | center | the page with rulers, the page tabs at the bottom |
@@ -27,8 +27,9 @@ To choose which bars are visible, use **Tools > Options > Workspace > Customizat
 
 | Menu | Contents |
 |---|---|
-| File | New, Open, Close, Save, Import, Image Search, Export, Share as PDF, Print, Print Preview, Imposition, Exit |
-| Edit | Undo, Repeat, clipboard, Symbol, Insert QR code, barcode, Swiss QR-bill and chart, Duplicate, Clone, Step and Repeat, Select All, Find and Replace, Object Properties |
+| File | New, Open, Close, Save, Import, Export, Share as PDF, Print, Print Preview, Imposition, Exit |
+| Edit | Undo, Repeat, clipboard, Symbol, Duplicate, Clone, Step and Repeat, Select All, Find and Replace, Object Properties |
+| Insert | Image from File, Image from Search, Generate Image with AI, Layout, Place Page, Create New Table, Chart, QR Code, Barcode, Swiss QR-bill, Labels, Mockup |
 | View | view modes, Multi-Page View, Full-Screen Preview, Zoom, Rulers, Guidelines, Grid, Snap To, Interface Size, Language |
 | Layout | insert, duplicate, rename, delete, move, and browse pages, switch orientation |
 | Arrange | Transformations, Align and Distribute, Order, Group, Convert to Curves, Combine, Shaping, Lock, Mirror, Fill, Outline |
@@ -51,6 +52,7 @@ From left to right, the standard toolbar contains:
 - **Undo** and **Redo**
 - the field **Zoom Level**: "Zoom to Page" or a fixed level from 10 % to 1600 %; you can also type a number and confirm with `Enter`
 - the button **Snap To** with the same switches as **View > Snap To** (Guidelines, Objects, Page, Grid, Dynamic Guides, Alignment Guides, Baseline grid)
+- the button **AI Assistant** with the AI commands in one place: **Create Content with AI …** opens the AI docker; **Generate Image with AI …**, **Optimize Image with AI …**, **Expand Image with AI …** and **Increase Resolution with AI …** are the same commands as in the **Bitmaps** menu. Commands that cannot be used right now, for example without a selected image, are greyed out.
 
 ## Property bar
 

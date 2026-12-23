@@ -338,7 +338,7 @@ Vous avez des chiffres dans Microsoft Excel ou LibreOffice Calc, par exemple le 
 
 1. **Préparer le tableau :** écrivez dans la première ligne les noms des séries (par exemple « 2025 », « 2026 ») et dans la première colonne les catégories (par exemple « T1 » à « T4 »). Les cellules ne contiennent que des nombres, sans unité comme « CHF ».
 2. **Copier :** dans Excel ou Calc, sélectionnez tout le tableau, première ligne et première colonne comprises, et copiez-le (`Ctrl+C`).
-3. **Ouvrir la boîte de dialogue :** dans TANGENTA, choisissez **Édition > Graphique > Graphique …**. En « Simple », insérez un type dans l'onglet **Éléments** sous **Graphiques**, puis cliquez dans la barre contextuelle sur **Modifier les données …**.
+3. **Ouvrir la boîte de dialogue :** dans TANGENTA, choisissez **Insertion > Graphique > Graphique …**. En « Simple », insérez un type dans l'onglet **Éléments** sous **Graphiques**, puis cliquez dans la barre contextuelle sur **Modifier les données …**.
 4. **Choisir le type :** cliquez en haut sur le type, par exemple **Histogramme**.
 5. **Coller :** cliquez dans le tableau de la boîte de dialogue et appuyez sur `Ctrl+V` (ou sur le bouton **Reprendre le tableau du presse-papiers (Excel, LibreOffice Calc)**). L'aperçu affiche aussitôt le graphique. Sous le tableau figure le nombre de catégories et de séries reconnues. Les cellules rouges ne contiennent pas de nombre.
 6. **Au lieu de copier : lire un fichier :** **Importer un tableau (CSV, Excel, Calc) …** lit directement un fichier `.xlsx`, `.ods` ou `.csv`.

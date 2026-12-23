@@ -399,8 +399,8 @@ Tous les types sauf l'indicateur de progression existent aussi **en 3D** : colon
 
 ### Insérer
 
-- **Édition > Graphique > Graphique …** ouvre la boîte de dialogue [Données du graphique](#dlg-chart) : choisir le type, saisir ou coller les nombres, **Insérer**.
-- **Édition > Graphique > Histogramme** (et les autres types) insère directement le graphique avec des données d'exemple au milieu de la page visible.
+- **Insertion > Graphique > Graphique …** ouvre la boîte de dialogue [Données du graphique](#dlg-chart) : choisir le type, saisir ou coller les nombres, **Insérer**.
+- **Insertion > Graphique > Histogramme** (et les autres types) insère directement le graphique avec des données d'exemple au milieu de la page visible.
 - En « Simple » : onglet **Éléments**, section **Graphiques** avec des modèles comme « Colonnes 100 % », « Demi-anneau » et « Jauge » (voir [Graphiques en « Simple »](21-einfach.md#simple-elemente-charts)).
 
 Un nouveau graphique reprend les couleurs du document : les couleurs de marque si un paquet CI est lié, sinon les couleurs propres de la palette du document, sinon les couleurs par défaut. L'insertion est une étape d'annulation.
@@ -453,6 +453,8 @@ Sous le tableau figure le nombre de catégories et de séries. Les cellules sans
 | **Importer un tableau (CSV, Excel, Calc) …** | lit un fichier : `.csv`, `.tsv`, `.txt`, `.xlsx` ou `.ods` |
 
 **Coller depuis Excel ou Calc :** dans le tableur, sélectionnez les cellules avec les en-têtes, copiez-les (`Ctrl+C`), cliquez dans le tableau de la boîte de dialogue et appuyez sur `Ctrl+V`. TANGENTA reconnaît lui-même si la première ligne contient des noms et la première colonne des catégories. Si le fichier importé ne contient aucun tableau ou aucun nombre, la boîte de dialogue le signale.
+
+Si la première colonne ne contient que des années comme « 2020 » à « 2026 », sous un titre comme « Année » ou un coin vide, elles comptent aussi comme catégories. `Ctrl+V` colle à partir de la cellule choisie, comme dans un tableur ; **Reprendre le tableau du presse-papiers** remplace au contraire toutes les données.
 
 ### Apparence
 

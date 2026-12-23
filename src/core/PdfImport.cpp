@@ -1824,6 +1824,7 @@ QByteArray postscriptToPdf(const QByteArray& ps, QString* error)
     f.close();
     if (!runGhostscript({QStringLiteral("-dNOPAUSE"), QStringLiteral("-dBATCH"), QStringLiteral("-dSAFER"), QStringLiteral("-dQUIET"),
                          QStringLiteral("-sDEVICE=pdfwrite"), QStringLiteral("-dEPSCrop"), QStringLiteral("-dCompressPages=false"),
+                         QStringLiteral("-dAutoRotatePages=/None"), // EPS nie nach der Textrichtung drehen
                          QStringLiteral("-sOutputFile=") + out, in},
                         error))
         return {};

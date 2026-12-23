@@ -657,7 +657,7 @@ La finestra mobile **Gestione simboli** (**Modifica > Simbolo > Gestione simboli
 
 ## Codice QR {#dlg-qrcode}
 
-**Modifica > Inserisci codice QR …** crea un codice QR come oggetto vettoriale. Resta modificabile: quando è selezionato un codice QR, **Modifica codice QR …** nella barra delle proprietà apre la stessa finestra di dialogo.
+**Inserisci > Codice QR …** crea un codice QR come oggetto vettoriale. Resta modificabile: quando è selezionato un codice QR, **Modifica codice QR …** nella barra delle proprietà apre la stessa finestra di dialogo.
 
 1. Sotto **Contenuto:** scegliere il tipo: **Testo**, **Sito web**, **E-mail**, **Telefono**, **SMS**, **Wi-Fi** oppure **Biglietto da visita**.
 2. Compilare i campi, ad es. l'indirizzo web oppure, per il Wi-Fi, **Nome della rete:**, **Password:** e **Crittografia:**.
@@ -680,7 +680,7 @@ Sotto l'anteprima, la finestra di dialogo mostra la versione, il numero di modul
 
 ## Codice a barre {#barcode}
 
-**Modifica > Inserisci codice a barre** colloca un codice a barre al centro della pagina. Resta un oggetto modificabile: nella barra delle proprietà scegliere il tipo (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** oppure **ITF (2 di 5 interlacciato)**), inserire il contenuto e attivare o disattivare il testo leggibile sotto le barre.
+**Inserisci > Codice a barre** colloca un codice a barre al centro della pagina. Resta un oggetto modificabile: nella barra delle proprietà scegliere il tipo (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** oppure **ITF (2 di 5 interlacciato)**), inserire il contenuto e attivare o disattivare il testo leggibile sotto le barre.
 
 - Per EAN e UPC basta il numero senza cifra di controllo; TANGENTA la aggiunge. Una cifra di controllo errata viene segnalata e il codice viene allora mostrato come cornice vuota.
 - Code 128 accetta lettere, cifre e segni di punteggiatura (senza dieresi); un contenuto di sole cifre con lunghezza pari viene codificato in modo particolarmente compatto.
@@ -688,7 +688,7 @@ Sotto l'anteprima, la finestra di dialogo mostra la versione, il numero di modul
 
 ## QR-fattura svizzera {#dlg-qrbill}
 
-**Modifica > QR-fattura svizzera …** colloca la sezione pagamento con la ricevuta sul bordo inferiore della pagina: 210 × 105 mm, ricevuta 62 mm, sezione pagamento 148 mm, Swiss QR Code 46 × 46 mm con croce svizzera, dimensioni dei caratteri e titoli esattamente secondo le direttive di SIX (Implementation Guidelines 2.4, Style Guide 1.1). Tutto è vettoriale: il codice QR resta nitido in stampa e nel PDF le diciture sono vero testo ricercabile. Un doppio clic sulla QR-fattura oppure **Modifica QR-fattura …** nella barra delle proprietà riapre la finestra di dialogo.
+**Inserisci > QR-fattura svizzera …** colloca la sezione pagamento con la ricevuta sul bordo inferiore della pagina: 210 × 105 mm, ricevuta 62 mm, sezione pagamento 148 mm, Swiss QR Code 46 × 46 mm con croce svizzera, dimensioni dei caratteri e titoli esattamente secondo le direttive di SIX (Implementation Guidelines 2.4, Style Guide 1.1). Tutto è vettoriale: il codice QR resta nitido in stampa e nel PDF le diciture sono vero testo ricercabile. Un doppio clic sulla QR-fattura oppure **Modifica QR-fattura …** nella barra delle proprietà riapre la finestra di dialogo.
 
 | Scheda | Contenuto |
 |---|---|

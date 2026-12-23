@@ -183,6 +183,7 @@ The menus in "Simple" show only the most important commands:
 |---|---|
 | **File** | New, New from Template, Open, Open Recent, Save, Save As, Save as Template, **Resize …**, **Download …**, **Check Before Printing …**, Share as PDF, Export, Print, Exit |
 | **Edit** | Undo, Redo, Cut, Copy, Paste, Duplicate, Delete, Select All, **Link …** (`Ctrl+H`), **Alt Text …** |
+| **Insert** | Image from File, Image from Search, Generate Image with AI, Create New Table, Chart, QR Code, Barcode, Swiss QR-bill, Labels, Mockup |
 | **View** | Zoom In, Zoom Out, Zoom to Page, Book View, **Pages right** or **Pages below**, **Show Safety Margin**, Guidelines, **Columns and Margins …**, Language |
 | **Arrange** | forward and backward, Group, Ungroup |
 | **Window** | Perspective |
@@ -312,6 +313,10 @@ The **Layouts** tab sets up the current page with a basic layout: photo fields, 
 - The star on a tile adds a layout to the **Favorites**; **Recently Used** shows the layouts you applied most recently.
 
 Each group shows the most important layouts; **Show all ›** opens the whole group, **‹ Layouts** takes you back. "Full-bleed" means that the photo extends to the edge of the sheet (into the bleed), so no white edge remains after trimming.
+
+### Layouts in “Advanced” {#dlg-insert-layout}
+
+In “Advanced” and in the perspectives for switchers, **Insert > Layout …** opens the same layouts in the **Insert Layout** dialog: search, groups, favourites and “Recently used” as in the tab. A click places the layout on the current page and closes the dialog; if the page already contains something, TANGENTA asks as described above. **Close** ends the dialog without changes. To fill a photo field, select it and choose **Insert > Image from File …**.
 
 ### Photo Collage and Grid {#simple-layouts-photos}
 
@@ -581,7 +586,7 @@ The photos were created for TANGENTA with an image AI; they show no real people 
 
 #### Insert Mockup (Advanced) {#dlg-mockup}
 
-In "Advanced", **Edit > Mockup …** opens the same catalog as a dialog: at the top the group and a search field, below them the photos. Under **The mockup shows:**, choose a page or the selected objects; with **On a new page after the current one (in the size of the photo)**, you decide whether the mockup gets its own page or goes in the middle of the current page. A double-click on a photo inserts it right away.
+In "Advanced", **Insert > Mockup …** opens the same catalog as a dialog: at the top the group and a search field, below them the photos. Under **The mockup shows:**, choose a page or the selected objects; with **On a new page after the current one (in the size of the photo)**, you decide whether the mockup gets its own page or goes in the middle of the current page. A double-click on a photo inserts it right away.
 
 In the property bar of a mockup, you find the same settings as in the context bar of "Simple": which page each area shows, **Fill** or **Show Whole**, **Change Photo …** and **Convert to Image**. Like any object, a mockup can be moved, scaled, rotated and given transparency or a shadow.
 
@@ -657,7 +662,7 @@ If one of the intended fonts is missing on your computer, TANGENTA uses a simila
 
 The **Photos** tab is for your own images:
 
-- **Insert Image …** chooses an image file on your computer.
+- **Insert Image …** chooses an image file on your computer. If a photo frame is selected, the image goes into that frame; if nothing is selected and the page has exactly one empty photo frame, it goes there.
 - Drag images from File Explorer onto the field **Drag your own images here or directly onto the page**, or straight onto the page or onto a photo frame.
 - **Images in the Document** shows the images that are already in the document (those of the current page first). A click inserts an image again; dragging places it at that spot or into a photo frame. If a photo frame is selected, the image goes into the frame.
 - **Search Images on the Internet ›** opens the [Image Search](#simple-bildersuche) tab.

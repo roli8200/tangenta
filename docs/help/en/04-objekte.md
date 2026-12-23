@@ -399,8 +399,8 @@ All types except the progress indicator are also available **in 3D**: columns an
 
 ### Inserting
 
-- **Edit > Chart > Chart …** opens the [Chart data](#dlg-chart) dialog: choose the type, enter or paste the numbers, **Insert**.
-- **Edit > Chart > Column Chart** (and the other types) inserts the chart right away with sample data in the middle of the visible page.
+- **Insert > Chart > Chart …** opens the [Chart data](#dlg-chart) dialog: choose the type, enter or paste the numbers, **Insert**.
+- **Insert > Chart > Column Chart** (and the other types) inserts the chart right away with sample data in the middle of the visible page.
 - In "Simple": **Elements** tab, **Charts** section with templates such as "100% Stacked Columns", "Half Donut" and "Gauge" (see [Charts in "Simple"](21-einfach.md#simple-elemente-charts)).
 
 A new chart takes the colors of the document: the brand colors if a CI package is linked, otherwise the document palette's own colors, otherwise the default colors. Inserting is one undo step.
@@ -453,6 +453,8 @@ Below the table you see how many categories and series there are. Cells without 
 | **Import Table (CSV, Excel, Calc) …** | reads a file: `.csv`, `.tsv`, `.txt`, `.xlsx` or `.ods` |
 
 **Pasting from Excel or Calc:** In the spreadsheet, select the cells including the headings, copy them (`Ctrl+C`), click into the table of the dialog and press `Ctrl+V`. TANGENTA detects by itself whether the first row contains names and the first column categories. If the imported file contains no table or no number, the dialog reports it.
+
+If the first column holds only years such as "2020" to "2026", under a heading such as "Year" or an empty corner, they count as categories too. `Ctrl+V` pastes from the selected cell onwards, as in a spreadsheet; **Take the table from the clipboard** replaces all data instead.
 
 ### Appearance
 

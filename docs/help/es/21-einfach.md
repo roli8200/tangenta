@@ -183,6 +183,7 @@ Los menús de «Sencillo» solo muestran los comandos más importantes:
 |---|---|
 | **Archivo** | Nuevo, Nuevo desde plantilla, Abrir, Abiertos recientemente, Guardar, Guardar como, Guardar como plantilla, **Cambiar tamaño …**, **Descargar …**, **Comprobar antes de imprimir …**, Compartir como PDF, Exportar, Imprimir, Salir |
 | **Edición** | Deshacer, Rehacer, Cortar, Copiar, Pegar, Duplicar, Eliminar, Seleccionar todo, **Enlace …** (`Ctrl+H`), **Texto alternativo …** |
+| **Insertar** | Imagen desde archivo, Imagen desde la búsqueda, Generar imagen con IA, Crear tabla nueva, Gráfico, Código QR, Código de barras, Factura QR suiza, Etiquetas, Mockup |
 | **Ver** | Acercar, Alejar, Ajustar a la página, Vista de libro, **Páginas a la derecha** o **Páginas abajo**, **Mostrar margen de seguridad**, Líneas guía, **Columnas y márgenes …**, Idioma |
 | **Organizar** | hacia delante y hacia atrás, Agrupar, Desagrupar |
 | **Ventana** | Perspectiva |
@@ -312,6 +313,10 @@ La pestaña **Diseños** prepara la página actual con un diseño básico: campo
 - La estrella de una miniatura añade un diseño a **Favoritos**; **Usados recientemente** muestra los diseños aplicados últimamente.
 
 Cada grupo muestra los diseños más importantes; **Ver todo ›** abre el grupo completo y **‹ Diseños** vuelve atrás. «A sangre» significa que la foto llega hasta el borde de la hoja (hasta el sangrado), de modo que tras el corte no queda ningún borde blanco.
+
+### Diseños en «Avanzado» {#dlg-insert-layout}
+
+En «Avanzado» y en las perspectivas para quienes cambian de programa, **Insertar > Diseño …** abre los mismos diseños en el cuadro de diálogo **Insertar diseño**: búsqueda, grupos, favoritos y «Usados recientemente» como en la pestaña. Un clic coloca el diseño en la página actual y cierra el cuadro de diálogo; si la página ya contiene algo, TANGENTA pregunta como se describe arriba. **Cerrar** termina sin cambios. Para rellenar un campo de foto: selecciónelo y elija **Insertar > Imagen desde archivo …**.
 
 ### Collage de fotos y cuadrícula {#simple-layouts-photos}
 
@@ -581,7 +586,7 @@ Las fotos se generaron para TANGENTA con una IA de imágenes; no muestran person
 
 #### Insertar mockup (Avanzado) {#dlg-mockup}
 
-En «Avanzado», **Edición > Mockup …** abre el mismo catálogo como cuadro de diálogo: arriba, el grupo y un campo de búsqueda; debajo, las fotos. En **El mockup muestra:** elija una página o los objetos seleccionados; con **En una página nueva después de la actual (con el tamaño de la foto)** decide si el mockup recibe una página propia o se coloca en el centro de la página actual. Un doble clic en una foto la inserta enseguida.
+En «Avanzado», **Insertar > Mockup …** abre el mismo catálogo como cuadro de diálogo: arriba, el grupo y un campo de búsqueda; debajo, las fotos. En **El mockup muestra:** elija una página o los objetos seleccionados; con **En una página nueva después de la actual (con el tamaño de la foto)** decide si el mockup recibe una página propia o se coloca en el centro de la página actual. Un doble clic en una foto la inserta enseguida.
 
 En la barra de propiedades de un mockup están los mismos ajustes que en la barra contextual de «Sencillo»: qué página muestra cada zona, **Rellenar** o **Mostrar entero**, **Cambiar foto …** y **Convertir en imagen**. Como cualquier objeto, un mockup se puede mover, escalar, girar y dotar de transparencia o de sombra.
 
@@ -657,7 +662,7 @@ Si en su equipo falta alguna de las fuentes previstas, TANGENTA usa una similar 
 
 La pestaña **Fotos** es para sus propias imágenes:
 
-- **Insertar imagen …** elige un archivo de imagen de su equipo.
+- **Insertar imagen …** elige un archivo de imagen de su equipo. Si hay un marco de foto seleccionado, la imagen va a ese marco; si no hay nada seleccionado y la página tiene exactamente un marco de foto vacío, va allí.
 - Arrastre imágenes desde el Explorador de archivos al campo **Arrastre sus imágenes aquí o directamente a la página**, o directamente a la página o a un marco de foto.
 - **Imágenes del documento** muestra las imágenes que ya están en el documento (primero las de la página actual). Un clic vuelve a insertar una imagen; si la arrastra, la coloca en ese lugar o en un marco de foto. Si hay un marco de foto seleccionado, la imagen entra en el marco.
 - **Buscar imágenes en Internet ›** abre la pestaña [Búsqueda de imágenes](#simple-bildersuche).

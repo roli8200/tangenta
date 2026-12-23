@@ -57,7 +57,7 @@ Al exportar, elija como tipo de archivo entre **CDR – dibujo vectorial (versi�
 
 ## Colocar página {#dlg-place-page}
 
-Con **Archivo > Colocar página …** (también en **Edición**) coloca una página de este u otro documento de TANGENTA como **objeto vinculado** en la página actual, de forma parecida a un archivo colocado en un programa de maquetación. El objeto muestra la página con todos sus objetos como vectores y la sigue por sí mismo: si cambia la página de origen, el objeto cambia con ella.
+Con **Insertar > Colocar página …** (también en **Edición**) coloca una página de este u otro documento de TANGENTA como **objeto vinculado** en la página actual, de forma parecida a un archivo colocado en un programa de maquetación. El objeto muestra la página con todos sus objetos como vectores y la sigue por sí mismo: si cambia la página de origen, el objeto cambia con ella.
 
 1. Elija **Este documento** u **Otro archivo:** y, con **Examinar …**, un documento (.vek).
 2. Elija la página en la lista con las miniaturas. Las páginas que se mostrarían a sí mismas (por ejemplo, la página actual) están bloqueadas.

@@ -435,6 +435,10 @@ AskPerspective=0
 <td>Annuler, Rétablir, Couper, Copier, Coller, Dupliquer, Supprimer, Tout sélectionner, <strong>Lien …</strong> (<code>Ctrl+H</code>), <strong>Texte de remplacement …</strong></td>
 </tr>
 <tr>
+<td><strong>Insertion</strong></td>
+<td>Image depuis un fichier, Image depuis la recherche, Générer une image avec l’IA, Créer un nouveau tableau, Graphique, Code QR, Code-barres, QR-facture suisse, Étiquettes, Maquette</td>
+</tr>
+<tr>
 <td><strong>Affichage</strong></td>
 <td>Zoom avant, Zoom arrière, Zoom sur la page, Vue livre, <strong>Pages à droite</strong> ou <strong>Pages en bas</strong>, <strong>Afficher la marge de sécurité</strong>, Repères, <strong>Colonnes et marges …</strong>, Langue</td>
 </tr>
@@ -667,6 +671,8 @@ AskPerspective=0
 <li>L'étoile sur une vignette ajoute une mise en page aux <strong>Favoris</strong> ; <strong>Utilisés récemment</strong> affiche les dernières mises en page appliquées.</li>
 </ul>
 <p>Chaque groupe affiche les mises en page les plus importantes ; <strong>Tout afficher ›</strong> ouvre le groupe entier, <strong>‹ Mises en page</strong> ramène en arrière. « Pleine page » signifie que la photo va jusqu'au bord de la feuille (dans le fond perdu) ; ainsi, il ne reste aucun bord blanc après la coupe.</p>
+<h3 id="dlg-insert-layout"><a name="dlg-insert-layout"></a>Mises en page dans « Avancé »</h3>
+<p>Dans « Avancé » et dans les perspectives pour ceux qui changent de logiciel, <strong>Insertion &gt; Mise en page …</strong> ouvre les mêmes mises en page dans la boîte de dialogue <strong>Insérer une mise en page</strong> : recherche, groupes, favoris et « Utilisés récemment » comme dans l’onglet. Un clic pose la mise en page sur la page actuelle et ferme la boîte de dialogue ; si la page contient déjà quelque chose, TANGENTA pose la question décrite plus haut. <strong>Fermer</strong> quitte sans modification. Pour remplir un cadre photo : sélectionnez-le, puis <strong>Insertion &gt; Image depuis un fichier …</strong>.</p>
 <h3 id="simple-layouts-photos"><a name="simple-layouts-photos"></a>Collage photo et grille</h3>
 <p>De un à seize champs photo : une grande photo, deux côte à côte ou l’une au-dessus de l’autre, une grande à gauche ou à droite avec deux à côté, trois colonnes, une grande photo avec une bande ou de petites photos autour, une mosaïque, un moulinet de cinq champs, un escalier de trois photos, deux portraits décalés, trois photos rondes, des grilles de quatre à seize champs et trois ou quatre Polaroids inclinés. Beaucoup existent aussi sans marge. L’espacement entre les champs est partout le même.</p>
 <h3 id="simple-layouts-phototext"><a name="simple-layouts-phototext"></a>Photo et texte</h3>
@@ -1118,7 +1124,7 @@ AskPerspective=0
 </blockquote>
 <p>Les photos ont été créées pour TANGENTA avec une IA d'images ; elles ne montrent aucune personne réelle ni aucune marque. Elles se trouvent dans le fichier « mockups.tgm » à côté du programme. S'il manque, la section affiche un avertissement ; les maquettes déjà insérées sont conservées, car la photo et les surfaces sont enregistrées dans le document.</p>
 <h4 id="dlg-mockup"><a name="dlg-mockup"></a>Insérer une maquette (Avancé)</h4>
-<p>En « Avancé », <strong>Édition &gt; Maquette …</strong> ouvre le même catalogue sous forme de boîte de dialogue : en haut le groupe et un champ de recherche, en dessous les photos. Sous <strong>La maquette affiche :</strong>, choisissez une page ou les objets sélectionnés ; avec <strong>Sur une nouvelle page après la page actuelle (au format de la photo)</strong>, vous décidez si la maquette reçoit sa propre page ou se place au milieu de la page actuelle. Un double-clic sur une photo l'insère aussitôt.</p>
+<p>En « Avancé », <strong>Insertion &gt; Maquette …</strong> ouvre le même catalogue sous forme de boîte de dialogue : en haut le groupe et un champ de recherche, en dessous les photos. Sous <strong>La maquette affiche :</strong>, choisissez une page ou les objets sélectionnés ; avec <strong>Sur une nouvelle page après la page actuelle (au format de la photo)</strong>, vous décidez si la maquette reçoit sa propre page ou se place au milieu de la page actuelle. Un double-clic sur une photo l'insère aussitôt.</p>
 <p>Dans la barre de propriétés d'une maquette figurent les mêmes réglages que dans la barre contextuelle de « Simple » : la page affichée par chaque surface, <strong>Remplir</strong> ou <strong>Afficher en entier</strong>, <strong>Changer de photo …</strong> et <strong>Convertir en image</strong>. Comme tout objet, une maquette peut être déplacée, mise à l'échelle, pivotée et dotée d'une transparence ou d'une ombre.</p>
 <h3 id="simple-elemente-more"><a name="simple-elemente-more"></a>Plus</h3>
 <p>Les quatre éléments apparaissent sous forme de vignettes avec un véritable aperçu et leur nom en dessous. Un clic agit comme suit :</p>
@@ -1253,7 +1259,7 @@ AskPerspective=0
 <h2 id="simple-fotos"><a name="simple-fotos"></a>Photos</h2>
 <p>L'onglet <strong>Photos</strong> est destiné à vos propres images :</p>
 <ul>
-<li><strong>Insérer une image …</strong> choisit un fichier image sur votre ordinateur.</li>
+<li><strong>Insérer une image …</strong> choisit un fichier image sur votre ordinateur. Si un cadre photo est sélectionné, l’image va dans ce cadre ; si rien n’est sélectionné et que la page a exactement un cadre photo vide, elle y va.</li>
 <li>Faites glisser des images depuis l'Explorateur de fichiers sur le champ <strong>Faites glisser vos images ici ou directement sur la page</strong>, ou directement sur la page ou sur un cadre photo.</li>
 <li><strong>Images du document</strong> affiche les images qui se trouvent déjà dans le document (celles de la page actuelle d'abord). Un clic insère une image une nouvelle fois, un glisser la place à l'endroit voulu ou dans un cadre photo. Si un cadre photo est sélectionné, l'image se place dans le cadre.</li>
 <li><strong>Rechercher des images sur Internet ›</strong> ouvre l'onglet <a href="#simple-bildersuche">Recherche d'images</a>.</li>

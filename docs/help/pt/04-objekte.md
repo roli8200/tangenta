@@ -399,8 +399,8 @@ Todos os tipos, exceto o indicador de progresso, existem também **em 3D**: colu
 
 ### Inserir
 
-- **Editar > Gráfico > Gráfico …** abre a caixa de diálogo [Dados do gráfico](#dlg-chart): escolha o tipo, digite ou cole os números, **Inserir**.
-- **Editar > Gráfico > Gráfico de colunas** (e os demais tipos) insere o gráfico diretamente, com dados de exemplo, no centro da página visível.
+- **Inserir > Gráfico > Gráfico …** abre a caixa de diálogo [Dados do gráfico](#dlg-chart): escolha o tipo, digite ou cole os números, **Inserir**.
+- **Inserir > Gráfico > Gráfico de colunas** (e os demais tipos) insere o gráfico diretamente, com dados de exemplo, no centro da página visível.
 - Na perspectiva "Simples": aba **Elementos**, seção **Gráficos**, com modelos como "Colunas 100%", "Meia rosca" e "Medidor" (veja [Gráficos na perspectiva "Simples"](21-einfach.md#simple-elemente-charts)).
 
 Um novo gráfico usa as cores do documento: as cores da marca, se houver um pacote de CI vinculado; caso contrário, as cores próprias da paleta do documento; caso contrário, as cores padrão. Inserir é uma etapa de desfazer.
@@ -453,6 +453,8 @@ Abaixo da tabela aparece quantas categorias e séries existem. Células sem núm
 | **Importar tabela (CSV, Excel, Calc) …** | lê um arquivo: `.csv`, `.tsv`, `.txt`, `.xlsx` ou `.ods` |
 
 **Colar do Excel ou do Calc:** selecione na planilha as células junto com os cabeçalhos, copie-as (`Ctrl+C`), clique na tabela da caixa de diálogo e pressione `Ctrl+V`. O TANGENTA reconhece sozinho se a primeira linha contém nomes e a primeira coluna, categorias. Se o arquivo importado não contiver nenhuma tabela ou nenhum número, a caixa de diálogo informa isso.
+
+Se a primeira coluna contiver apenas anos como "2020" a "2026", sob um cabeçalho como "Ano" ou um canto vazio, eles também contam como categorias. `Ctrl+V` cola a partir da célula escolhida, como numa planilha; já **Usar a tabela da área de transferência** substitui todos os dados.
 
 ### Aparência
 

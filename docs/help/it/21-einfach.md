@@ -183,6 +183,7 @@ I menu in «Semplice» mostrano solo i comandi principali:
 |---|---|
 | **File** | Nuovo, Nuovo da modello, Apri, File recenti, Salva, Salva con nome, Salva come modello, **Ridimensiona …**, **Scarica …**, **Controlla prima della stampa …**, Condividi come PDF, Esporta, Stampa, Esci |
 | **Modifica** | Annulla, Ripeti, Taglia, Copia, Incolla, Duplica, Elimina, Seleziona tutto, **Link …** (`Ctrl+H`), **Testo alternativo …** |
+| **Inserisci** | Immagine da file, Immagine dalla ricerca, Genera immagine con IA, Crea nuova tabella, Grafico, Codice QR, Codice a barre, QR-fattura svizzera, Etichette, Mockup |
 | **Visualizza** | Zoom avanti, Zoom indietro, Zoom sulla pagina, Vista libro, **Pagine a destra** o **Pagine in basso**, **Mostra margine di sicurezza**, Linee guida, **Colonne e margini …**, Lingua |
 | **Disponi** | spostare avanti e indietro, Raggruppa, Annulla raggruppamento |
 | **Finestra** | Prospettiva |
@@ -312,6 +313,10 @@ La scheda **Layout** imposta la pagina corrente con un layout di base: aree foto
 - La stella su una miniatura aggiunge un layout ai **Preferiti**; **Usati di recente** mostra i layout applicati di recente.
 
 Ogni gruppo mostra i layout principali; **Mostra tutto ›** apre l'intero gruppo, **‹ Layout** riporta indietro. «Al vivo» significa che la foto arriva fino al bordo del foglio (nell'abbondanza), così dopo il taglio non resta un bordo bianco.
+
+### Layout in «Avanzato» {#dlg-insert-layout}
+
+In «Avanzato» e nelle prospettive per chi cambia programma, **Inserisci > Layout …** apre gli stessi layout nella finestra **Inserisci layout**: ricerca, gruppi, preferiti e «Usati di recente» come nella scheda. Un clic mette il layout sulla pagina corrente e chiude la finestra; se sulla pagina c’è già qualcosa, TANGENTA chiede come descritto sopra. **Chiudi** chiude senza modifiche. Per riempire un campo foto: selezionarlo, poi **Inserisci > Immagine da file …**.
 
 ### Collage di foto e griglia {#simple-layouts-photos}
 
@@ -581,7 +586,7 @@ Le foto sono state generate per TANGENTA con un'IA per immagini; non mostrano pe
 
 #### Inserisci mockup (Avanzato) {#dlg-mockup}
 
-In «Avanzato» **Modifica > Mockup …** apre lo stesso catalogo come finestra di dialogo: in alto il gruppo e un campo di ricerca, sotto le foto. In **Il mockup mostra:** si sceglie una pagina o gli oggetti selezionati; con **Su una nuova pagina dopo quella corrente (nelle dimensioni della foto)** si decide se il mockup riceve una pagina propria o va al centro della pagina corrente. Un doppio clic su una foto la inserisce subito.
+In «Avanzato» **Inserisci > Mockup …** apre lo stesso catalogo come finestra di dialogo: in alto il gruppo e un campo di ricerca, sotto le foto. In **Il mockup mostra:** si sceglie una pagina o gli oggetti selezionati; con **Su una nuova pagina dopo quella corrente (nelle dimensioni della foto)** si decide se il mockup riceve una pagina propria o va al centro della pagina corrente. Un doppio clic su una foto la inserisce subito.
 
 Nella barra delle proprietà di un mockup ci sono le stesse impostazioni della barra contestuale di «Semplice»: quale pagina mostra ogni area, **Riempi** o **Mostra intero**, **Cambia foto …** e **Converti in immagine**. Come qualsiasi oggetto, un mockup si può spostare, ridimensionare, ruotare e dotare di trasparenza o di un'ombra.
 
@@ -657,7 +662,7 @@ Se sul computer manca uno dei caratteri previsti, TANGENTA ne usa uno simile ins
 
 La scheda **Foto** è dedicata alle proprie immagini:
 
-- **Inserisci immagine …** sceglie un file immagine sul computer.
+- **Inserisci immagine …** sceglie un file immagine sul computer. Se è selezionata una cornice foto, l’immagine va in quella cornice; se non è selezionato nulla e la pagina ha esattamente una cornice foto vuota, va lì.
 - Trascinare le immagini da Esplora file sul campo **Trascina qui le tue immagini o direttamente sulla pagina**, oppure direttamente sulla pagina o su una cornice foto.
 - **Immagini nel documento** mostra le immagini che sono già nel documento (prima quelle della pagina corrente). Un clic inserisce di nuovo un'immagine, trascinandola la si colloca nel punto voluto o in una cornice foto. Se è selezionata una cornice foto, l'immagine va nella cornice.
 - **Cerca immagini su Internet ›** apre la scheda [Ricerca immagini](#simple-bildersuche).

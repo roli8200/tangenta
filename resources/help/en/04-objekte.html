@@ -747,8 +747,8 @@ without a margin).</p>
 <p>All types except the progress indicator are also available <strong>in 3D</strong>: columns and bars stand as cuboids, cylinders, cones or pyramids in front of a floor and a back wall with the gridlines, pie and donut are tilted and have a side wall, lines and areas lie one behind the other as ribbons. The solids are shaded in graded tones of the series color (light from the top left); axes, values and legend stay flat. In 3D, too, everything remains vector graphics.</p>
 <h3 id="inserting"><a name="inserting"></a>Inserting</h3>
 <ul>
-<li><strong>Edit &gt; Chart &gt; Chart …</strong> opens the <a href="#dlg-chart">Chart data</a> dialog: choose the type, enter or paste the numbers, <strong>Insert</strong>.</li>
-<li><strong>Edit &gt; Chart &gt; Column Chart</strong> (and the other types) inserts the chart right away with sample data in the middle of the visible page.</li>
+<li><strong>Insert &gt; Chart &gt; Chart …</strong> opens the <a href="#dlg-chart">Chart data</a> dialog: choose the type, enter or paste the numbers, <strong>Insert</strong>.</li>
+<li><strong>Insert &gt; Chart &gt; Column Chart</strong> (and the other types) inserts the chart right away with sample data in the middle of the visible page.</li>
 <li>In "Simple": <strong>Elements</strong> tab, <strong>Charts</strong> section with templates such as "100% Stacked Columns", "Half Donut" and "Gauge" (see <a href="21-einfach.html#simple-elemente-charts">Charts in "Simple"</a>).</li>
 </ul>
 <p>A new chart takes the colors of the document: the brand colors if a CI package is linked, otherwise the document palette's own colors, otherwise the default colors. Inserting is one undo step.</p>
@@ -816,6 +816,7 @@ without a margin).</p>
 </tbody>
 </table>
 <p><strong>Pasting from Excel or Calc:</strong> In the spreadsheet, select the cells including the headings, copy them (<code>Ctrl+C</code>), click into the table of the dialog and press <code>Ctrl+V</code>. TANGENTA detects by itself whether the first row contains names and the first column categories. If the imported file contains no table or no number, the dialog reports it.</p>
+<p>If the first column holds only years such as "2020" to "2026", under a heading such as "Year" or an empty corner, they count as categories too. <code>Ctrl+V</code> pastes from the selected cell onwards, as in a spreadsheet; <strong>Take the table from the clipboard</strong> replaces all data instead.</p>
 <h3 id="appearance"><a name="appearance"></a>Appearance</h3>
 <table>
 <thead>

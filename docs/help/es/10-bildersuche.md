@@ -4,7 +4,7 @@ Con la búsqueda de imágenes encontrará fotos e iconos gratuitos en varios arc
 
 ## Búsqueda de imágenes {#dlg-image-search}
 
-Abra la búsqueda con **Archivo > Búsqueda de imágenes …** o **Mapas de bits > Búsqueda de imágenes …**.
+Abra la búsqueda con **Insertar > Imagen desde la búsqueda …** o **Mapas de bits > Búsqueda de imágenes …**.
 
 <!-- Imagen: búsqueda de imágenes con mosaicos, autor y licencia debajo de las imágenes -->
 

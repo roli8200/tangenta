@@ -59,6 +59,7 @@
 #include <QPointer>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPropertyAnimation>
 #include <QPushButton>
 #include <QResizeEvent>
 #include <QScrollArea>
@@ -221,29 +222,110 @@ void useParagraphStyle(SimpleSidebar& bar, const QString& name)
     bar.insertText(QStringLiteral("body"), std::nullopt, name);
 }
 
-// Eine Zeile Kategorien, seitlich rollbar (auch mit dem Mausrad): viele Kategorien in mehreren Zeilen liessen in der
-// schmalen Schublade kaum Platz für die Vorlagen selbst
+// Pfeil am Rand der Kategorien: weicher Übergang in die Fläche der Schublade, darauf ein runder Knopf mit Winkel
+class ChipArrow final : public QAbstractButton {
+public:
+    ChipArrow(int direction, QWidget* parent) : QAbstractButton(parent), m_direction(direction)
+    {
+        setObjectName(direction < 0 ? QStringLiteral("simpleChipsLeft") : QStringLiteral("simpleChipsRight"));
+        setToolTip(direction < 0 ? SimpleSidebar::tr("Vorherige Kategorien") : SimpleSidebar::tr("Weitere Kategorien"));
+        setAccessibleName(toolTip());
+        setCursor(Qt::PointingHandCursor);
+        setFocusPolicy(Qt::NoFocus);
+        setAttribute(Qt::WA_Hover);
+    }
+    static constexpr int kWidth = 44; // Übergang und Knopf
+    static constexpr int kButton = 24;
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QColor panel = theme::color(theme::Ui::Panel);
+        QColor clear = panel;
+        clear.setAlpha(0);
+        // Übergang: aussen deckend, zur Mitte der Zeile durchsichtig
+        QLinearGradient fade(m_direction < 0 ? QPointF(0, 0) : QPointF(width(), 0), m_direction < 0 ? QPointF(width(), 0) : QPointF(0, 0));
+        fade.setColorAt(0.0, panel);
+        fade.setColorAt(0.55, panel);
+        fade.setColorAt(1.0, clear);
+        p.fillRect(rect(), fade);
+        const double x = m_direction < 0 ? 1.0 : width() - kButton - 1.0;
+        const QRectF circle(x, (height() - kButton) / 2.0, kButton, kButton);
+        const bool hot = underMouse() || isDown();
+        p.setPen(QPen(theme::color(hot ? theme::Ui::HoverBorder : theme::Ui::FieldBorder), 1.0));
+        p.setBrush(theme::color(isDown() ? theme::Ui::Checked : hot ? theme::Ui::Hover : theme::Ui::Field));
+        p.drawEllipse(circle.adjusted(0.5, 0.5, -0.5, -0.5));
+        // Winkel ‹ bzw. ›
+        const QPointF c = circle.center();
+        const double s = 3.5 * m_direction;
+        QPainterPath chevron;
+        chevron.moveTo(c.x() - s * 0.6, c.y() - 4.5);
+        chevron.lineTo(c.x() + s * 0.6, c.y());
+        chevron.lineTo(c.x() - s * 0.6, c.y() + 4.5);
+        p.setPen(QPen(theme::color(theme::Ui::Text), 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        p.setBrush(Qt::NoBrush);
+        p.drawPath(chevron);
+    }
+
+private:
+    int m_direction;
+};
+
+// Eine Zeile Kategorien, seitlich rollbar: mit dem Mausrad oder den runden Pfeilen am Rand, ohne Rollbalken (ROKA
+// 23.12.2026: der Rollbalken unter den Chips sah unfertig aus). Viele Kategorien in mehreren Zeilen liessen in der
+// schmalen Schublade kaum Platz für die Vorlagen selbst.
 class ChipScroller final : public QScrollArea {
 public:
     explicit ChipScroller(QWidget* parent) : QScrollArea(parent)
     {
+        setObjectName(QStringLiteral("simpleChipScroller"));
         setFrameShape(QFrame::NoFrame);
         setWidgetResizable(true);
         setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-        setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         viewport()->setAutoFillBackground(false);
-        fitHeight();
+        setFixedHeight(kChipHeight + 4);
+        m_left = new ChipArrow(-1, this);
+        m_right = new ChipArrow(1, this);
+        m_slide = new QPropertyAnimation(horizontalScrollBar(), "value", this);
+        m_slide->setDuration(220);
+        m_slide->setEasingCurve(QEasingCurve::OutCubic);
+        connect(m_left, &QAbstractButton::clicked, this, [this] { step(-1); });
+        connect(m_right, &QAbstractButton::clicked, this, [this] { step(1); });
+        connect(horizontalScrollBar(), &QScrollBar::rangeChanged, this, [this] { placeArrows(); });
+        connect(horizontalScrollBar(), &QScrollBar::valueChanged, this, [this] { placeArrows(); });
+        placeArrows();
     }
     static constexpr int kChipHeight = 26;
-    // eine Zeile Chips, darunter Platz für den Rollbalken (die Zeile springt nicht, wenn er erscheint)
-    void fitHeight() { setFixedHeight(kChipHeight + 4 + style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, horizontalScrollBar())); }
+    QAbstractButton* leftArrow() const { return m_left; }
+    QAbstractButton* rightArrow() const { return m_right; }
+    // Um gut zwei Drittel der sichtbaren Breite weiter (Pfeile)
+    void step(int direction)
+    {
+        QScrollBar* bar = horizontalScrollBar();
+        const int from = m_slide->state() == QAbstractAnimation::Running ? m_slide->endValue().toInt() : bar->value();
+        const int to = std::clamp(from + direction * std::max(60, viewport()->width() * 2 / 3), bar->minimum(), bar->maximum());
+        m_slide->stop();
+        m_slide->setStartValue(bar->value());
+        m_slide->setEndValue(to);
+        m_slide->start();
+    }
 
 protected:
+    void resizeEvent(QResizeEvent* e) override
+    {
+        QScrollArea::resizeEvent(e);
+        placeArrows();
+    }
     void changeEvent(QEvent* e) override
     {
         QScrollArea::changeEvent(e);
-        if (e->type() == QEvent::StyleChange)
-            fitHeight(); // helles und dunkles Schema
+        if (e->type() == QEvent::StyleChange || e->type() == QEvent::PaletteChange) {
+            m_left->update(); // helles und dunkles Schema
+            m_right->update();
+        }
     }
     void wheelEvent(QWheelEvent* e) override
     {
@@ -253,9 +335,27 @@ protected:
             return;
         }
         const int delta = e->angleDelta().y() != 0 ? e->angleDelta().y() : e->angleDelta().x();
+        m_slide->stop();
         bar->setValue(bar->value() - delta);
         e->accept();
     }
+
+private:
+    // Pfeile nur auf der Seite, auf der noch Chips verborgen sind; sie liegen über dem Rand der Zeile
+    void placeArrows()
+    {
+        const QScrollBar* bar = horizontalScrollBar();
+        m_left->setGeometry(0, 0, ChipArrow::kWidth, height());
+        m_right->setGeometry(width() - ChipArrow::kWidth, 0, ChipArrow::kWidth, height());
+        m_left->setVisible(bar->value() > bar->minimum());
+        m_right->setVisible(bar->value() < bar->maximum());
+        m_left->raise();
+        m_right->raise();
+    }
+
+    ChipArrow* m_left = nullptr;
+    ChipArrow* m_right = nullptr;
+    QPropertyAnimation* m_slide = nullptr;
 };
 
 void clearLayout(QLayout* layout)
@@ -846,7 +946,10 @@ void TemplatesRegister::reload()
         chip->setChecked(c == m_category);
         chip->setCursor(Qt::PointingHandCursor);
         chip->setFixedHeight(ChipScroller::kChipHeight);
-        connect(chip, &QToolButton::clicked, this, [this, c] { setCategory(c); });
+        connect(chip, &QToolButton::clicked, this, [this, c, chip] {
+            setCategory(c);
+            m_chipScroll->ensureWidgetVisible(chip, ChipArrow::kWidth, 0); // halb verdeckt am Rand: ganz hervor
+        });
         m_chipLayout->addWidget(chip);
         chip->show();
     }

@@ -776,6 +776,9 @@ bool distill(const QString& stage1, const QString& path, const PdfSettings& s, c
     QStringList args{QStringLiteral("-dNOPAUSE"), QStringLiteral("-dBATCH"), QStringLiteral("-dQUIET"), QStringLiteral("-sDEVICE=pdfwrite"),
                      QStringLiteral("--permit-file-read=") + QDir::fromNativeSeparators(tmp.path()) + QLatin1Char('/'),
                      QStringLiteral("-dCompatibilityLevel=") + s.compatibilityLevel()};
+    // Ghostscript dreht Seiten sonst nach der vermuteten Textrichtung (AutoRotatePages=/PageByPage): Das PDF für die
+    // Druckerei stand mit Ghostscript 10.06 auf dem Kopf (/Rotate 180, Video 75 am 23.12.2026)
+    args << QStringLiteral("-dAutoRotatePages=/None");
     args << QStringLiteral("-dSAFER");
     if (!iccPath.startsWith(QLatin1Char('%')))
         args << QStringLiteral("--permit-file-read=") + iccPath;

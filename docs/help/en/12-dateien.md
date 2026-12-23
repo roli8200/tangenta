@@ -57,7 +57,7 @@ When exporting, choose between **CDR – vector drawing (version 16, X6)** and *
 
 ## Place Page {#dlg-place-page}
 
-With **File > Place Page …** (also under **Edit**) you put a page of this or another TANGENTA document on the current page as a **linked object**, similar to a placed file in a layout program. The object shows the page with all its objects as vectors and follows it automatically: if you change the source page, the object changes with it.
+With **Insert > Place Page …** (also under **Edit**) you put a page of this or another TANGENTA document on the current page as a **linked object**, similar to a placed file in a layout program. The object shows the page with all its objects as vectors and follows it automatically: if you change the source page, the object changes with it.
 
 1. Choose **This document** or **Other file:** and, with **Browse …**, a document (.vek).
 2. Choose the page in the list of thumbnails. Pages that would show themselves (for example the current page) are locked.

@@ -6,7 +6,7 @@ Questo capitolo descrive come portare foto e altre immagini a pixel in TANGENTA,
 
 - **File > Importa …** (`Ctrl+I`) colloca una o più immagini nel documento corrente.
 - **File > Apri …** (`Ctrl+O`) apre un'immagine come nuovo documento (formato pagina A4).
-- **File > Ricerca immagini …** oppure **Bitmap > Ricerca immagini …** cerca in Internet foto e icone gratuite, vedere [Ricerca immagini](10-bildersuche.md#dlg-image-search).
+- **Inserisci > Immagine dalla ricerca …** oppure **Bitmap > Ricerca immagini …** cerca in Internet foto e icone gratuite, vedere [Ricerca immagini](10-bildersuche.md#dlg-image-search).
 - **Bitmap > Genera immagine con IA …** fa dipingere a un'IA un'immagine secondo la propria descrizione, vedere [Genera immagine con IA](#dlg-ai-generate).
 
 TANGENTA legge tutti i formati di immagine supportati da Qt (PNG, JPEG, TIFF anche a 16 bit, WebP, GIF, BMP …), oltre a PSD e PCX.

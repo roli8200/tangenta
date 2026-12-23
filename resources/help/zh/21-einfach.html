@@ -435,6 +435,10 @@ AskPerspective=0
 <td>撤销、重做、剪切、复制、粘贴、再制、删除、全选、<strong>链接…</strong>（<code>Ctrl+H</code>）、<strong>替代文字…</strong></td>
 </tr>
 <tr>
+<td><strong>插入</strong></td>
+<td>来自文件的图片、来自搜索的图片、用 AI 生成图像、创建新表格、图表、二维码、条形码、瑞士 QR 账单、标签、样机</td>
+</tr>
+<tr>
 <td><strong>视图</strong></td>
 <td>放大、缩小、缩放到页面、书本视图、<strong>页面在右侧</strong>或<strong>页面在下方</strong>、<strong>显示安全边距</strong>、辅助线、<strong>分栏和边距…</strong>、语言</td>
 </tr>
@@ -667,6 +671,8 @@ AskPerspective=0
 <li>磁贴上的星标可将版式加入 <strong>收藏</strong>；<strong>最近使用</strong> 显示最近应用的版式。</li>
 </ul>
 <p>每个分组显示最重要的版式；<strong>显示全部 ›</strong> 打开整个分组，<strong>‹ 版式</strong> 返回。“满版”是指照片一直延伸到纸张边缘（进入出血），这样裁切后不会留下白边。</p>
+<h3 id="dlg-insert-layout"><a name="dlg-insert-layout"></a>“高级”中的版式</h3>
+<p>在“高级”以及面向转用者的界面模式中，<strong>插入 &gt; 版式…</strong> 会在 <strong>插入版式</strong> 对话框中打开相同的版式：与选项卡中一样有搜索、分组、收藏和“最近使用”。单击即可将版式放到当前页面并关闭对话框；如果页面上已有内容，TANGENTA 会像上文所述那样询问。<strong>关闭</strong> 不做更改即关闭对话框。要填充照片区域：先选中它，再选择 <strong>插入 &gt; 来自文件的图片…</strong>。</p>
 <h3 id="simple-layouts-photos"><a name="simple-layouts-photos"></a>照片拼贴和网格</h3>
 <p>一到十六个照片框：一张大照片、两张并排或上下排列、一张大图在左或右并带两张小图、三栏、一张大照片配一条照片带或周围环绕小照片、马赛克、五格风车式排列、三张照片的阶梯排列、两张错位的竖版照片、三张圆形照片、四到十六格的网格，以及三张或四张倾斜的拍立得。许多版式也提供无边距版本。各照片框之间的间距处处相同。</p>
 <h3 id="simple-layouts-phototext"><a name="simple-layouts-phototext"></a>照片和文字</h3>
@@ -1118,7 +1124,7 @@ AskPerspective=0
 </blockquote>
 <p>这些照片是使用图像 AI 为 TANGENTA 生成的；其中没有真实人物，也没有品牌。它们存放在程序旁边的文件“mockups.tgm”中。如果缺少该文件，该部分会显示提示；已插入的样机仍会保留，因为照片和区域都保存在文档中。</p>
 <h4 id="dlg-mockup"><a name="dlg-mockup"></a>插入样机（高级）</h4>
-<p>在“高级”中，<strong>编辑 &gt; 样机…</strong> 以对话框形式打开相同的目录：顶部是分组和搜索框，下方是照片。在 <strong>样机显示：</strong> 下选择一个页面或所选对象；用 <strong>放在当前页之后的新页面上（与照片大小相同）</strong> 决定样机是获得单独的页面，还是放在当前页面的中央。双击照片会立即插入它。</p>
+<p>在“高级”中，<strong>插入 &gt; 样机…</strong> 以对话框形式打开相同的目录：顶部是分组和搜索框，下方是照片。在 <strong>样机显示：</strong> 下选择一个页面或所选对象；用 <strong>放在当前页之后的新页面上（与照片大小相同）</strong> 决定样机是获得单独的页面，还是放在当前页面的中央。双击照片会立即插入它。</p>
 <p>样机的属性栏中有与“简单”上下文栏相同的设置：每个区域显示哪一页、<strong>填充</strong> 或 <strong>完整显示</strong>、<strong>更换照片…</strong> 和 <strong>转换为图像</strong>。与任何对象一样，样机可以移动、缩放、旋转，并可添加透明度或阴影。</p>
 <h3 id="simple-elemente-more"><a name="simple-elemente-more"></a>更多</h3>
 <p>这四个元素以磁贴形式显示，带有真实预览，名称位于下方。单击的效果如下：</p>
@@ -1253,7 +1259,7 @@ AskPerspective=0
 <h2 id="simple-fotos"><a name="simple-fotos"></a>照片</h2>
 <p><strong>照片</strong> 选项卡用于您自己的图片：</p>
 <ul>
-<li><strong>插入图片…</strong> 选择计算机上的图像文件。</li>
+<li><strong>插入图片…</strong> 选择计算机上的图像文件。如果选中了一个照片框，图片会放入该框；如果没有选中任何对象且页面上正好有一个空照片框，图片会放入那里。</li>
 <li>将图片从文件资源管理器拖到 <strong>将自己的图片拖到这里或直接拖到页面上</strong> 区域，或者直接拖到页面上或照片框上。</li>
 <li><strong>文档中的图像</strong> 显示文档中已有的图片（当前页面的图片在前）。单击会再次插入图片，拖动会将其放到该位置或照片框中。如果选中了照片框，图片会放入该框架。</li>
 <li><strong>在互联网上搜索图片 ›</strong> 打开<a href="#simple-bildersuche">图片搜索</a>选项卡。</li>

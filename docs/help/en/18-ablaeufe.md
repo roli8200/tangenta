@@ -338,7 +338,7 @@ You have numbers in Microsoft Excel or LibreOffice Calc, for example the revenue
 
 1. **Prepare the table:** Write the names of the series in the first row (for example "2025", "2026") and the categories in the first column (for example "Q1" to "Q4"). The cells contain only numbers, without a unit such as "CHF".
 2. **Copy:** In Excel or Calc, select the whole table including the first row and first column and copy it (`Ctrl+C`).
-3. **Open the dialog:** In TANGENTA, choose **Edit > Chart > Chart …**. In "Simple", insert a type in the **Elements** tab under **Charts** and then click **Edit Data …** in the context bar.
+3. **Open the dialog:** In TANGENTA, choose **Insert > Chart > Chart …**. In "Simple", insert a type in the **Elements** tab under **Charts** and then click **Edit Data …** in the context bar.
 4. **Choose the type:** Click the type at the top, for example **Column Chart**.
 5. **Paste:** Click into the table of the dialog and press `Ctrl+V` (or the button **Take the table from the clipboard (Excel, LibreOffice Calc)**). The preview shows the chart immediately. Below the table you see how many categories and series were detected. Red cells contain no number.
 6. **Instead of copying: read a file:** **Import Table (CSV, Excel, Calc) …** reads an `.xlsx`, `.ods` or `.csv` file directly.

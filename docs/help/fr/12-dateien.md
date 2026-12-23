@@ -57,7 +57,7 @@ TANGENTA ouvre directement les fichiers CDR et CMX, sans programme supplémentai
 
 ## Placer une page {#dlg-place-page}
 
-Avec **Fichier > Placer une page …** (aussi sous **Édition**), vous posez une page de ce document ou d'un autre document TANGENTA sur la page active comme **objet lié**, à la manière d'un fichier placé dans un programme de mise en page. L'objet montre la page avec tous ses objets sous forme vectorielle et la suit automatiquement : si vous modifiez la page source, l'objet change avec elle.
+Avec **Insertion > Placer une page …** (aussi sous **Édition**), vous posez une page de ce document ou d'un autre document TANGENTA sur la page active comme **objet lié**, à la manière d'un fichier placé dans un programme de mise en page. L'objet montre la page avec tous ses objets sous forme vectorielle et la suit automatiquement : si vous modifiez la page source, l'objet change avec elle.
 
 1. Choisissez **Ce document** ou **Autre fichier :** et, avec **Parcourir …**, un document (.vek).
 2. Choisissez la page dans la liste des vignettes. Les pages qui s'afficheraient elles-mêmes (par exemple la page active) sont verrouillées.

@@ -11,7 +11,7 @@ Ce chapitre décrit la perspective « Avancé » avec tous les outils. La perspe
 | Zone | Emplacement | Utilisation |
 |---|---|---|
 | Barre de menus | en haut | toutes les commandes, classées par thème |
-| Barre d'outils standard | sous la barre de menus | Nouveau, Ouvrir, Enregistrer, presse-papiers, Annuler, Niveau de zoom, Aligner sur |
+| Barre d'outils standard | sous la barre de menus | Nouveau, Ouvrir, Enregistrer, presse-papiers, Annuler, Niveau de zoom, Aligner sur, Assistant IA |
 | Barre de propriétés | en dessous | champs pour l'objet ou l'outil sélectionné |
 | Boîte à outils | à gauche | outils de dessin et de modification |
 | Zone de dessin | au centre | la page avec les règles, les onglets de page en bas |
@@ -27,8 +27,9 @@ Pour choisir les barres visibles, utilisez **Outils > Options > Espace de travai
 
 | Menu | Contenu |
 |---|---|
-| Fichier | Nouveau, Ouvrir, Fermer, Enregistrer, Importer, Recherche d'images, Exporter, Partager en PDF, Imprimer, Aperçu avant impression, Imposition, Quitter |
-| Édition | Annuler, Répéter, presse-papiers, Symbole, Insérer un code QR, un code-barres, une QR-facture suisse et un graphique, Dupliquer, Cloner, Duplication multiple, Tout sélectionner, Rechercher et remplacer, Propriétés de l'objet |
+| Fichier | Nouveau, Ouvrir, Fermer, Enregistrer, Importer, Exporter, Partager en PDF, Imprimer, Aperçu avant impression, Imposition, Quitter |
+| Édition | Annuler, Répéter, presse-papiers, Symbole, Dupliquer, Cloner, Duplication multiple, Tout sélectionner, Rechercher et remplacer, Propriétés de l'objet |
+| Insertion | Image depuis un fichier, Image depuis la recherche, Générer une image avec l’IA, Mise en page, Placer une page, Créer un nouveau tableau, Graphique, Code QR, Code-barres, QR-facture suisse, Étiquettes, Maquette |
 | Affichage | modes d'affichage, Affichage multipage, Aperçu plein écran, Zoom, Règles, Repères, Grille, Aligner sur, Taille de l'interface, Langue |
 | Mise en page | insérer, dupliquer, renommer, supprimer, déplacer et parcourir des pages, changer l'orientation |
 | Disposition | Transformations, Aligner et distribuer, Ordre, Grouper, Convertir en courbes, Fusionner, Mise en forme, Verrouiller, Miroir, Remplissage, Contour |
@@ -51,6 +52,7 @@ De gauche à droite, la barre d'outils standard contient :
 - **Annuler** et **Rétablir**
 - le champ **Niveau de zoom** : « Zoom sur la page » ou un niveau fixe de 10 % à 1600 % ; vous pouvez aussi saisir un nombre et confirmer avec `Enter`
 - le bouton **Aligner sur** avec les mêmes commutateurs que **Affichage > Aligner sur** (Repères, Objets, Page, Grille, Repères dynamiques, Repères d'alignement, Grille de ligne de base)
+- le bouton **Assistant IA** avec les commandes d’IA réunies : **Créer du contenu avec l’IA …** ouvre le menu fixe IA ; **Générer une image avec l’IA …**, **Optimiser l'image avec l'IA …**, **Agrandir l’image avec l’IA …** et **Augmenter la résolution avec l’IA …** sont les mêmes commandes que dans le menu **Bitmaps**. Ce qui n’est pas possible pour l’instant, par exemple sans image sélectionnée, est grisé.
 
 ## Barre de propriétés
 

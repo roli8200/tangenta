@@ -399,8 +399,8 @@ Alle Arten ausser der Fortschrittsanzeige gibt es auch **in 3D**: Säulen und Ba
 
 ### Einfügen
 
-- **Bearbeiten > Diagramm > Diagramm …** öffnet den Dialog [Diagrammdaten](#dlg-chart): Art wählen, Zahlen eingeben oder einfügen, **Einfügen**.
-- **Bearbeiten > Diagramm > Säulendiagramm** (und die übrigen Arten) fügt das Diagramm gleich mit Beispieldaten in die Mitte der sichtbaren Seite ein.
+- **Einfügen > Diagramm > Diagramm …** öffnet den Dialog [Diagrammdaten](#dlg-chart): Art wählen, Zahlen eingeben oder einfügen, **Einfügen**.
+- **Einfügen > Diagramm > Säulendiagramm** (und die übrigen Arten) fügt das Diagramm gleich mit Beispieldaten in die Mitte der sichtbaren Seite ein.
 - In «Einfach»: Register **Elemente**, Abschnitt **Diagramme** mit Vorlagen wie «Säulen 100 %», «Halbring» und «Tacho» (siehe [Diagramme in «Einfach»](21-einfach.md#simple-elemente-charts)).
 
 Ein neues Diagramm nimmt die Farben des Dokuments: die Hausfarben, wenn ein CI-Paket verknüpft ist, sonst die eigenen Farben der Dokumentpalette, sonst die Standardfarben. Einfügen ist ein Rückgängig-Schritt.
@@ -453,6 +453,8 @@ Unter der Tabelle steht, wie viele Kategorien und Reihen es sind. Zellen ohne g�
 | **Tabelle importieren (CSV, Excel, Calc) …** | liest eine Datei: `.csv`, `.tsv`, `.txt`, `.xlsx` oder `.ods` |
 
 **Aus Excel oder Calc einfügen:** Markieren Sie in der Tabellenkalkulation die Zellen samt Überschriften, kopieren Sie sie (`Strg+C`), klicken Sie in die Tabelle des Dialogs und drücken Sie `Strg+V`. TANGENTA erkennt selbst, ob die erste Zeile Namen und die erste Spalte Kategorien enthält. Steht beim Import keine Tabelle oder keine Zahl in der Datei, meldet der Dialog das.
+
+Stehen in der ersten Spalte nur Jahreszahlen wie «2020» bis «2026», unter einer Überschrift wie «Jahr» oder einer leeren Ecke, gelten sie ebenfalls als Kategorien. `Strg+V` fügt wie in einer Tabellenkalkulation ab der gewählten Zelle ein; **Tabelle aus der Zwischenablage übernehmen** ersetzt dagegen alle Daten.
 
 ### Darstellung
 

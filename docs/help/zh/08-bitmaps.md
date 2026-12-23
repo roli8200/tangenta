@@ -6,7 +6,7 @@
 
 - **文件 > 导入…**（`Ctrl+I`）将一个或多个图像放入当前文档。
 - **文件 > 打开…**（`Ctrl+O`）将图像作为新文档打开（页面大小 A4）。
-- **文件 > 图片搜索…** 或 **位图 > 图片搜索…** 在互联网上搜索免费的照片和图标，参见[图片搜索](10-bildersuche.md#dlg-image-search)。
+- **插入 > 来自搜索的图片…** 或 **位图 > 图片搜索…** 在互联网上搜索免费的照片和图标，参见[图片搜索](10-bildersuche.md#dlg-image-search)。
 - **位图 > 用 AI 生成图像…** 让 AI 按您的描述绘制图像，参见[用 AI 生成图像](#dlg-ai-generate)。
 
 TANGENTA 可读取 Qt 支持的所有图像格式（PNG、JPEG、TIFF（包括 16 位）、WebP、GIF、BMP …），此外还支持 PSD 和 PCX。

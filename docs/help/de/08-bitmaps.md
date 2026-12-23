@@ -6,7 +6,7 @@ Dieses Kapitel beschreibt, wie Sie Fotos und andere Pixelbilder in TANGENTA hole
 
 - **Datei > Importieren …** (`Strg+I`) setzt ein oder mehrere Bilder in das aktuelle Dokument.
 - **Datei > Öffnen …** (`Strg+O`) öffnet ein Bild als neues Dokument (Seitengrösse A4).
-- **Datei > Bildersuche …** oder **Bitmaps > Bildersuche …** sucht freie Fotos und Symbole im Internet, siehe [Bildersuche](10-bildersuche.md#dlg-image-search).
+- **Einfügen > Bild aus Suche …** oder **Bitmaps > Bildersuche …** sucht freie Fotos und Symbole im Internet, siehe [Bildersuche](10-bildersuche.md#dlg-image-search).
 - **Bitmaps > Bild mit KI erzeugen …** lässt ein Bild nach Ihrer Beschreibung von einer KI malen, siehe [Bild mit KI erzeugen](#dlg-ai-generate).
 
 TANGENTA liest alle Bildformate, die Qt kennt (PNG, JPEG, TIFF auch mit 16 Bit, WebP, GIF, BMP …), dazu PSD und PCX.

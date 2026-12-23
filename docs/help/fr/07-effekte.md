@@ -657,7 +657,7 @@ Le menu fixe **Gestionnaire de symboles** (**Édition > Symbole > Gestionnaire d
 
 ## Code QR {#dlg-qrcode}
 
-**Édition > Insérer un code QR …** crée un code QR sous forme d'objet vectoriel. Il reste modifiable : lorsqu'un code QR est sélectionné, **Modifier le code QR …** dans la barre de propriétés ouvre la même boîte de dialogue.
+**Insertion > Code QR …** crée un code QR sous forme d'objet vectoriel. Il reste modifiable : lorsqu'un code QR est sélectionné, **Modifier le code QR …** dans la barre de propriétés ouvre la même boîte de dialogue.
 
 1. Sous **Contenu :**, choisissez le type : **Texte**, **Site web**, **E-mail**, **Téléphone**, **SMS**, **Wi-Fi** ou **Carte de visite**.
 2. Remplissez les champs, par exemple l'adresse web ou, pour le Wi-Fi, **Nom du réseau :**, **Mot de passe :** et **Chiffrement :**.
@@ -680,7 +680,7 @@ Sous l'aperçu, la boîte de dialogue affiche la version, le nombre de modules e
 
 ## Code-barres {#barcode}
 
-**Édition > Insérer un code-barres** place un code-barres au centre de la page. Il reste un objet modifiable : dans la barre de propriétés, choisissez le type (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** ou **ITF (2 parmi 5 entrelacé)**), saisissez le contenu et activez ou désactivez le texte lisible sous les barres.
+**Insertion > Code-barres** place un code-barres au centre de la page. Il reste un objet modifiable : dans la barre de propriétés, choisissez le type (**EAN-13**, **EAN-8**, **UPC-A**, **Code 128** ou **ITF (2 parmi 5 entrelacé)**), saisissez le contenu et activez ou désactivez le texte lisible sous les barres.
 
 - Pour EAN et UPC, le numéro sans chiffre de contrôle suffit ; TANGENTA l'ajoute. Un chiffre de contrôle erroné est signalé, et le code est alors affiché sous forme de cadre vide.
 - Code 128 accepte les lettres, les chiffres et la ponctuation (sans trémas) ; un contenu uniquement numérique de longueur paire est codé de manière particulièrement compacte.
@@ -688,7 +688,7 @@ Sous l'aperçu, la boîte de dialogue affiche la version, le nombre de modules e
 
 ## QR-facture suisse {#dlg-qrbill}
 
-**Édition > QR-facture suisse …** place la section paiement avec le récépissé au bord inférieur de la page : 210 × 105 mm, récépissé 62 mm, section paiement 148 mm, Swiss QR Code 46 × 46 mm avec croix suisse, tailles de police et titres exactement selon les prescriptions de SIX (Implementation Guidelines 2.4, Style Guide 1.1). Tout est vectoriel : le code QR reste net à l'impression, et dans le PDF le texte est un vrai texte, que l'on peut rechercher. Un double-clic sur la QR-facture ou **Modifier la QR-facture …** dans la barre de propriétés rouvre la boîte de dialogue.
+**Insertion > QR-facture suisse …** place la section paiement avec le récépissé au bord inférieur de la page : 210 × 105 mm, récépissé 62 mm, section paiement 148 mm, Swiss QR Code 46 × 46 mm avec croix suisse, tailles de police et titres exactement selon les prescriptions de SIX (Implementation Guidelines 2.4, Style Guide 1.1). Tout est vectoriel : le code QR reste net à l'impression, et dans le PDF le texte est un vrai texte, que l'on peut rechercher. Un double-clic sur la QR-facture ou **Modifier la QR-facture …** dans la barre de propriétés rouvre la boîte de dialogue.
 
 | Onglet | Contenu |
 |---|---|

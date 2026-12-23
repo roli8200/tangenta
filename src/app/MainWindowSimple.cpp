@@ -26,6 +26,7 @@
 #include "SimpleElementsRegister.h"
 #include "SimpleHints.h"
 #include "SimpleImageWidgets.h"
+#include "SimpleLayouts.h"
 #include "SimplePageStrip.h"
 #include "SimpleRegisters.h"
 #include "SimpleSidebar.h"
@@ -35,6 +36,10 @@
 #include "TransformDocker.h"
 
 #include <QMenuBar>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QScreen>
+#include <QVBoxLayout>
 #include <QAction>
 #include <QApplication>
 #include <QDir>
@@ -66,7 +71,9 @@ void MainWindow::createSimpleSidebar()
 {
     SimpleSidebar::Hooks hooks;
     hooks.showHelp = [this](const QString& topic) { showHelp(topic); };
-    hooks.importImage = [this] { importFiles(); };
+    // «Bild einfügen …»: Der markierte Fotorahmen bekommt das Bild, ohne Auswahl der einzige leere Rahmen der Seite
+    // («Foto hierher ziehen»); sonst landet es frei auf der Seite (ROKA-Videos 75/76, 23.12.2026)
+    hooks.importImage = [this] { importFiles(m_simpleSidebar ? m_simpleSidebar->importTargetFrame() : InvalidNodeId); };
     hooks.insertQrCode = [this] { insertQrCode(); };
     hooks.insertBarcode = [this] {
         if (auto* a = findChild<QAction*>(QStringLiteral("editInsertBarcode")))
@@ -712,6 +719,40 @@ bool MainWindow::resizeDocumentTo(const QSizeF& size, bool copy, const QString& 
                                   : tr("Format %1: der Inhalt ist eingepasst und mittig.").arg(format),
                              8000);
     return true;
+}
+
+// Einfügen › Layout … (ROKA 23.12.2026): die Layouts aus «Einfach» auch in «Fortgeschritten» und den Umsteiger-Perspektiven.
+// Derselbe Inhalt wie das Register Layouts (Anlässe, Suche, Favoriten, zuletzt verwendet) in einem Dialog; ein Klick legt
+// das Layout auf die Seite (bei belegter Seite mit der Frage hinzufügen/ersetzen) und schliesst den Dialog.
+void MainWindow::insertLayoutDialog()
+{
+    if (!m_simpleSidebar)
+        return;
+    QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("insertLayoutDialog"));
+    dialog.setWindowTitle(tr("Layout einfügen"));
+    auto* box = new QVBoxLayout(&dialog);
+    box->setContentsMargins(4, 10, 4, 12);
+    box->setSpacing(8);
+    auto* layouts = new simple::LayoutsRegister(*m_simpleSidebar, &dialog);
+    layouts->setObjectName(QStringLiteral("insertLayoutBrowser"));
+    box->addWidget(layouts, 1);
+    auto* buttons = new QDialogButtonBox(&dialog);
+    buttons->setContentsMargins(12, 0, 12, 0);
+    buttons->addButton(tr("Schliessen"), QDialogButtonBox::RejectRole)->setObjectName(QStringLiteral("insertLayoutClose"));
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    box->addWidget(buttons);
+    connect(m_simpleSidebar, &SimpleSidebar::layoutApplied, &dialog, &QDialog::accept);
+    // Fläche wie die Schublade in «Einfach», die Rollbereiche der Layouts durchsichtig darauf
+    theme::bind(&dialog, [&dialog] {
+        dialog.setStyleSheet(theme::css(QStringLiteral(
+            "QDialog#insertLayoutDialog { background: @panel; }"
+            "QDialog#insertLayoutDialog QScrollArea, QDialog#insertLayoutDialog QScrollArea > QWidget > QWidget { background: transparent; border: none; }")));
+    });
+    // drei Spalten Vorschaubilder in handlicher Grösse (wie in der Schublade, etwas grösser); passt auf 1366 × 768
+    const QRect area = screen() ? screen()->availableGeometry() : QRect(0, 0, 1366, 768);
+    dialog.resize(std::min(540, area.width() - 80), std::min(660, area.height() - 70));
+    dialog.exec();
 }
 
 } // namespace vek
