@@ -259,9 +259,8 @@ public:
     void removeLabelColumnAsk(int column);
     // Hinweiszeile (statt der «Auch dort ändern»-Zeile) und ob «Rückgängig» daran steht; leer = keine
     QString labelNote() const { return m_labelNote; }
+    // Abschnitt 3 «Gestalten» (in beiden Perspektiven bei den anderen Abschnitten)
     class LabelStrip* labelStrip() const { return m_labelStrip; }
-    class LabelStrip* labelDockStrip() const { return m_labelDockStrip; }
-    QToolBar* labelStripBar() const { return m_labelStripBar; }
     QList<NodeId> labelTextObjects();
     int labelRecord() const { return m_labelRecord; }
     class SimpleLabelPanel* labelPanel() const;
@@ -630,9 +629,7 @@ private:
     // Perspektiven: Wechsel, Lage je Perspektive, verkürzte Menüs; gezählte neue/geöffnete Dokumente (Frage)
     PerspectiveManager* m_perspectives = nullptr;
     quint64 m_documentsShown = 0;
-    class LabelStrip* m_labelStrip = nullptr;     // über dem Etikett («Einfach»)
-    class LabelStrip* m_labelDockStrip = nullptr; // im Andockfenster (andere Perspektiven)
-    QToolBar* m_labelStripBar = nullptr;
+    class LabelStrip* m_labelStrip = nullptr; // Abschnitt 3 «Gestalten»
     QAction* m_labelNewShortcut = nullptr;
     std::size_t m_labelGoMark = 0;  // Marke vor dem ersten Etikettwechsel (mergeUndo)
     std::size_t m_labelGoLast = 0;  // Stand des Verlaufs nach dem letzten Wechsel
@@ -653,9 +650,10 @@ private:
     class SimpleLabelSheets* m_labelSheets = nullptr;
     class SimpleLabelBand* m_labelBand = nullptr;
     QDockWidget* m_labelDock = nullptr;
-    QScrollArea* m_labelScroll = nullptr; // Rollbereich unter der Etikettenleiste im Andockfenster
-    QSplitter* m_labelSplit = nullptr;
-    QWidget* m_labelRightColumn = nullptr;  // «Einfach»: Bogen und Drucken rechts neben der Liste
+    QScrollArea* m_labelScroll = nullptr; // Rollbereich mit den Abschnitten (Andockfenster bzw. Register «Etiketten»)
+    class QStackedWidget* m_labelRegister = nullptr; // Register «Etiketten» in «Einfach»: leerer Zustand | Abschnitte
+    QWidget* m_labelRegisterHost = nullptr;          // dort steht in «Einfach» der Rollbereich m_labelScroll
+    bool m_labelRegisterOpened = false;              // das Register hat sich für dieses Dokument schon von selbst geöffnet
     QWidget* m_labelDesignSection = nullptr; // Abschnitt «3 Gestalten» im Andockfenster (Kopfzeile und Leiste)
     class LabelSectionHeader* m_labelDesignHeader = nullptr;
     QAction* m_labelNewAction = nullptr;

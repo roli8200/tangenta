@@ -6,18 +6,22 @@
 #include <QStringList>
 
 class QBoxLayout;
+class QGridLayout;
 class QHBoxLayout;
 class QLabel;
 class QMenu;
 class QPushButton;
+class QRadioButton;
 class QSpinBox;
 class QToolButton;
 
 namespace vek {
 
-// Die Etikettenleiste = Abschnitt «Gestalten» (ROKA 21.12.2026): «Daten | Platzhalter», «Feld einfügen ▾», Schalter «Alle | Nur dieses», «Wie die anderen»,
-// Gestaltung und die Hinweiszeile. In «Einfach» steht sie über dem Etikett, in den anderen Perspektiven als Abschnitt 3 im Andockfenster «Etiketten».
-// Die Navigation ◀ «n von m» ▶ gehört zur Liste (navigationWidget). Sie kennt nur die Anzeige; Befehle meldet sie als Signale, das Hauptfenster führt sie am LabelModel aus.
+// Abschnitt 3 «Gestalten» der Etiketten (ROKA 21.12.2026, neu gezeichnet 23.12.2026), im Andockfenster «Etiketten» bzw. im Register
+// «Etiketten» von «Einfach»: eine Werkzeugzeile «Feld einfügen» (Menü) | «Wie die anderen», darunter die Eigenschaftszeilen Anzeige
+// (◉ Daten ○ Platzhalter), Gilt für (◉ Alle ○ Nur dieses) und Gestaltung (Auswahl wie ein Kombinationsfeld) auf einer Fluchtlinie, dazu die
+// Hinweiszeile. Die Navigation ‹ «n von m» › gehört zur Liste (navigationWidget). Sie kennt nur die Anzeige; Befehle meldet sie als Signale,
+// das Hauptfenster führt sie am LabelModel aus.
 class LabelStrip : public QFrame {
     Q_OBJECT
 
@@ -41,22 +45,19 @@ public:
         QStringList columns;      // Felder der Liste («Feld einfügen ▾» im Andockfenster)
     };
     void setState(const State& state);
-    // Schmal (Andockfenster): eine Karte aus vier Zeilen; sonst eine Zeile über dem Etikett
-    void setCompact(bool compact);
-    bool compact() const { return m_compact; }
 
     QToolButton* previousButton() const { return m_prev; }
     QToolButton* nextButton() const { return m_next; }
     QSpinBox* numberBox() const { return m_number; }
-    // ◀ «n von m» ▶: die Gruppe sitzt im Abschnitt «Liste» direkt über der Tabelle (das Hauptfenster setzt sie dort ein)
+    // ‹ «n von m» ›: die Gruppe sitzt in der Werkzeugzeile des Abschnitts «Liste» direkt über der Tabelle (das Hauptfenster setzt sie dort ein)
     QWidget* navigationWidget() const { return m_rowA.data(); }
-    QPushButton* allButton() const { return m_all; }
-    QPushButton* onlyButton() const { return m_only; }
-    QPushButton* resetButton() const { return m_reset; }
+    QRadioButton* allButton() const { return m_all; }
+    QRadioButton* onlyButton() const { return m_only; }
+    QToolButton* resetButton() const { return m_reset; }
     QToolButton* fieldButton() const { return m_field; }
     QMenu* fieldMenu() const { return m_fieldMenu; }
-    QPushButton* dataButton() const { return m_data; }
-    QPushButton* namesButton() const { return m_names; }
+    QRadioButton* dataButton() const { return m_data; }
+    QRadioButton* namesButton() const { return m_names; }
     QLabel* hintLabel() const { return m_hint; }
     QToolButton* designButton() const { return m_design; }
     QMenu* designMenu() const { return m_designMenu; }
@@ -82,31 +83,34 @@ signals:
     void deleteDesignRequested(int index);
 
 private:
+    // Eigenschaftszeilen: der Kreis des ersten Optionsfelds steht genau auf der Linie der Auswahl «Gestaltung» (der Stil rückt ihn ein)
+    void alignOptions();
+    void arrange();
     QBoxLayout* m_outer = nullptr;
     QToolButton* m_prev = nullptr;
     QToolButton* m_next = nullptr;
     QSpinBox* m_number = nullptr;
-    QPushButton* m_all = nullptr;
-    QPushButton* m_only = nullptr;
-    QPushButton* m_reset = nullptr;
-    QPushButton* m_data = nullptr;
-    QPushButton* m_names = nullptr;
+    QRadioButton* m_all = nullptr;
+    QRadioButton* m_only = nullptr;
+    QToolButton* m_reset = nullptr;
+    QRadioButton* m_data = nullptr;
+    QRadioButton* m_names = nullptr;
     QLabel* m_hint = nullptr;
-    QLabel* m_step = nullptr;
+    QLabel* m_viewLabel = nullptr;
+    QLabel* m_scopeLabel = nullptr;
+    QLabel* m_designLabel = nullptr;
+    QWidget* m_separator = nullptr;
     QToolButton* m_design = nullptr;
     QMenu* m_designMenu = nullptr;
     QMenu* m_designDelete = nullptr;
     QAction* m_designCopy = nullptr;
     QAction* m_designEmpty = nullptr;
     QAction* m_designRename = nullptr;
-    QWidget* m_viewRow = nullptr;
     QHBoxLayout* m_navLayout = nullptr;
     QToolButton* m_field = nullptr;
     QMenu* m_fieldMenu = nullptr;
     State m_state;
-    bool m_compact = false;
     QPointer<QWidget> m_rowA; // gehört dem Abschnitt «Liste», sobald er dort sitzt (dann kann er vor der Leiste verschwinden)
-    QWidget* m_rowB = nullptr;
     bool m_busy = false;
     int m_total = 1;
 };

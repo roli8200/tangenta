@@ -177,7 +177,7 @@ void SimpleTopBar::refresh()
     } else {
         m_format->setText(pageformat::describe(size));
     }
-    // «Bogen wechseln …» steht im Abschnitt «1 Bogen», «Feld einfügen ▾» in der Etikettenleiste (jeder Befehl einmal)
+    // «Bogen wechseln …» steht im Abschnitt «1 Bogen», «Feld einfügen» im Abschnitt «3 Gestalten» (jeder Befehl einmal)
     m_labelSheet->setVisible(false);
     Q_UNUSED(labels);
     if (!labels)

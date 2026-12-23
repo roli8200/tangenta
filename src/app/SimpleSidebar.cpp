@@ -70,7 +70,8 @@ class SidebarBody : public QWidget {
 public:
     using QWidget::QWidget;
     bool expanded = true;
-    QSize sizeHint() const override { return QSize(expanded ? kRailWidth + kDrawerWidth : kRailWidth, QWidget::sizeHint().height()); }
+    int drawer = kDrawerWidth; // Breite der Schublade des offenen Registers
+    QSize sizeHint() const override { return QSize(expanded ? kRailWidth + drawer : kRailWidth, QWidget::sizeHint().height()); }
 };
 
 // Lokale Bilddateien (ohne Vektorformate) bzw. Bilddaten in Ziehdaten
@@ -402,7 +403,7 @@ QString SimpleSidebar::helpTopic(const QString& id)
         {QStringLiteral("text"), QStringLiteral("tool-text")},      {QStringLiteral("fotos"), QStringLiteral("bilder-importieren")},
         {QStringLiteral("marke"), QStringLiteral("ci-overview")},   {QStringLiteral("ki"), QStringLiteral("docker-ai")},
         {QStringLiteral("ebenen"), QStringLiteral("layers")},       {QStringLiteral("layouts"), QStringLiteral("simple-layouts")},
-        {QStringLiteral("bildersuche"), QStringLiteral("simple-bildersuche")},
+        {QStringLiteral("bildersuche"), QStringLiteral("simple-bildersuche")}, {QStringLiteral("etiketten"), QStringLiteral("simple-labels")},
     };
     return fallback.value(id, QStringLiteral("first-start"));
 }
@@ -440,6 +441,11 @@ void SimpleSidebar::createRegisters()
     // Inhalt setzt das Hauptfenster: SimpleKiPanel (Bild und KI, SimpleImageWidgets.h) mit eigenem Rollbereich
     steps.next("Register ki");
     addRegister(QStringLiteral("ki"), tr("KI"), icon(QStringLiteral("ai-assistant")), new QWidget, false);
+    // Etiketten (ROKA 23.12.2026): Bogen, Liste, Gestalten und Drucken in einer breiteren Schublade; Inhalt setzt das Hauptfenster (die
+    // Abschnitte des Etikettendokuments, sonst ein leerer Zustand mit «Etiketten anlegen …»)
+    steps.next("Register etiketten");
+    addRegister(QStringLiteral("etiketten"), tr("Etiketten"), icon(QStringLiteral("label-sheet")), new QWidget, false);
+    setRegisterWidth(QStringLiteral("etiketten"), 404);
     steps.next("Register ebenen");
     addRegister(QStringLiteral("ebenen"), tr("Ebenen"), icon(QStringLiteral("docker-objects")), new simple::LayersRegister(*this), false);
 }
@@ -514,6 +520,22 @@ QWidget* SimpleSidebar::registerWidget(const QString& id) const
     return m_registers.value(id).content.data();
 }
 
+void SimpleSidebar::setRegisterWidth(const QString& id, int drawerWidth)
+{
+    auto it = m_registers.find(id);
+    if (it == m_registers.end())
+        return;
+    it->width = std::max(0, drawerWidth);
+    if (m_expanded && m_current == id)
+        updateWidth();
+}
+
+int SimpleSidebar::drawerWidth() const
+{
+    const int own = m_registers.value(m_current).width;
+    return own > 0 ? own : kDrawerWidth;
+}
+
 QToolButton* SimpleSidebar::registerButton(const QString& id) const
 {
     return m_registers.value(id).button;
@@ -538,9 +560,10 @@ void SimpleSidebar::setCurrent(const QString& id)
 
 void SimpleSidebar::updateWidth()
 {
-    // Zugeklappt nur die schmale Leiste; aufgeklappt mit Schublade
-    const int width = m_expanded ? kRailWidth + kDrawerWidth : kRailWidth;
+    // Zugeklappt nur die schmale Leiste; aufgeklappt mit Schublade (je Register eigene Breite möglich)
+    const int width = m_expanded ? kRailWidth + drawerWidth() : kRailWidth;
     static_cast<SidebarBody*>(widget())->expanded = m_expanded;
+    static_cast<SidebarBody*>(widget())->drawer = drawerWidth();
     widget()->setMaximumWidth(m_expanded ? QWIDGETSIZE_MAX : kRailWidth);
     widget()->updateGeometry();
     if (m_window && isVisible())

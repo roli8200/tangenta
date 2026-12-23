@@ -122,6 +122,8 @@
 #include <QStyleFactory>
 #include <QProxyStyle>
 #include <QToolTip>
+#include <QGridLayout>
+#include <QHBoxLayout>
 #include <QVBoxLayout>
 #include "CutoutAssistant.h"
 #include "Cutout.h"
@@ -3819,8 +3821,9 @@ private slots:
             all += ed.document().findAs<TextObject>(id)->plainText();
         QVERIFY2(all.contains(QStringLiteral("Muster AG")) && all.contains(QStringLiteral("Bahnhofstrasse 1")) && all.contains(QStringLiteral("8000 Zürich")),
                  qPrintable(all));
-        // Liste rechts: ohne Liste «Dasselbe Etikett …» mit Anzahl «ganzer Bogen» und «Liste anlegen»
-        QTRY_VERIFY(window.labelDock()->isVisible());
+        // Register «Etiketten»: ohne Liste «Dasselbe Etikett …» mit Anzahl «ganzer Bogen» und «Liste anlegen»
+        QTRY_VERIFY(window.simpleSidebar()->current() == QStringLiteral("etiketten") && window.labelPanel()->isVisible());
+        QVERIFY(!window.labelDock()->isVisible());
         SimpleLabelPanel* panel = window.labelPanel();
         QVERIFY(panel->createListButton()->isVisible() && panel->countBox()->isVisible());
         QCOMPARE(panel->countBox()->value(), 0);
@@ -3913,14 +3916,15 @@ private slots:
         QList<NodeId> texts = window.labelTextObjects();
         QCOMPARE(texts.size(), 1);
         QCOMPARE(ed.document().findAs<TextObject>(texts[0])->plainText(), QStringLiteral("{Vorname} {Nachname}\n{Strasse}\n{PLZ} {Ort}"));
-        QTRY_VERIFY(window.labelDock()->isVisible());
+        QTRY_VERIFY(window.simpleSidebar()->current() == QStringLiteral("etiketten") && window.labelPanel()->isVisible());
+        QVERIFY(!window.labelDock()->isVisible());
         SimpleLabelPanel* panel = window.labelPanel();
         QVERIFY(panel->importButton()->isVisible() && panel->table()->isVisible());
         QCOMPARE(panel->table()->columnCount(), 6); // fünf Spalten und «Anzahl»
         QCOMPARE(panel->table()->rowCount(), 1);
         QVERIFY(!window.labelBand()->isVisible());
         QVERIFY(!TextObject::highlightFields() && window.labelDataView()); // Etikett für Etikett: die Werte stehen auf dem Etikett
-        QVERIFY(window.labelStrip()->fieldButton()->isVisible() && !top->labelFieldButton()->isVisible()); // «Feld einfügen ▾» steht einmal: in der Leiste «Gestalten»
+        QVERIFY(window.labelStrip()->fieldButton()->isVisible() && !top->labelFieldButton()->isVisible()); // «Feld einfügen» steht einmal: unter «3 Gestalten»
         // Importieren: Spalten «Name» statt «Nachname»: der Platzhalter folgt nach der Rolle
         const labelfill::Table csv = addressTable();
         QVERIFY(window.importLabelTable(csv));
@@ -4471,10 +4475,10 @@ private slots:
         QVERIFY(!dock->titleBarWidget());
         QVERIFY(dock->features() & QDockWidget::DockWidgetClosable);
         QVERIFY(dock->features() & QDockWidget::DockWidgetMovable);
-        QVERIFY(window.labelDockStrip()->isVisible() && window.labelDockStrip()->compact());
+        QVERIFY(window.labelStrip()->isVisible() && dock->isAncestorOf(window.labelStrip()));
         QVERIFY(window.labelSheets()->sheetHeader()->info().contains(QStringLiteral("je Bogen")));
         QVERIFY(window.labelPanel()->isVisible() && window.labelSheets()->isVisible());
-        QVERIFY(window.labelDockStrip()->fieldButton()->isEnabled());
+        QVERIFY(window.labelStrip()->fieldButton()->isEnabled());
         QVERIFY(window.labelPanel()->importButton()->isVisible());
         // die Fenstergrösse bleibt (das Andockfenster macht das Fenster nicht breiter)
         QCOMPARE(window.size(), before);
@@ -4519,20 +4523,20 @@ private slots:
             window.newLabelDocument();
             driveP->deleteLater();
             QTRY_VERIFY(dock->isVisible());
-            QVERIFY(!dock->titleBarWidget() && window.labelDockStrip()->isVisible());
+            QVERIFY(!dock->titleBarWidget() && window.labelStrip()->isVisible());
             QVERIFY(window.findChild<QWidget*>(QStringLiteral("simpleLabelDesignSection")));
             QVERIFY(window.labelDockAction()->isEnabled());
             window.createDocument(QSizeF(210, 297), 1);
             QTRY_VERIFY(!dock->isVisible());
         }
-        // «Einfach»: wie bisher fest rechts, ohne Titelleiste und ohne Kopf
+        // «Einfach»: kein Andockfenster; die Abschnitte stehen im Register «Etiketten» der Seitenleiste (ROKA 23.12.2026)
         window.perspectives()->setCurrent(Perspective::Simple);
         QTimer* drive2 = driveLabelDialogs(LabelPurpose::Addresses);
         window.newLabelDocument();
         drive2->deleteLater();
-        QTRY_VERIFY(dock->isVisible());
-        QVERIFY(dock->titleBarWidget());
-        QVERIFY(!window.labelDockStrip()->isVisible());
+        QTRY_VERIFY(window.simpleSidebar()->current() == QStringLiteral("etiketten") && window.labelStrip()->isVisible());
+        QVERIFY(!dock->isVisible());
+        QVERIFY(window.simpleSidebar()->isAncestorOf(window.labelStrip()) && window.simpleSidebar()->isAncestorOf(window.labelSheets()));
         QVERIFY(!(dock->features() & QDockWidget::DockWidgetClosable));
     }
 
@@ -5409,7 +5413,7 @@ private slots:
                 QTest::qWait(500);
                 QApplication::processEvents();
                 // nichts breiter als das Fenster, kein Knopf abgeschnitten
-                LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelStrip();
                 QVERIFY(strip->isVisible());
                 QVERIFY2(strip->mapTo(&window, QPoint(strip->width(), 0)).x() <= window.width(),
                          qPrintable(QString::number(strip->mapTo(&window, QPoint(strip->width(), 0)).x())));
@@ -5460,7 +5464,14 @@ private slots:
         resetLabelOptions();
     }
 
-    // Andockfenster «Etiketten» (ROKA 21.12.2026): jeder Befehl steht genau einmal da (Fortgeschritten und Einfach, mit und ohne Liste)
+    // Wo die Etiketten stehen: «Fortgeschritten» im Andockfenster, «Einfach» im Register «Etiketten» der Seitenleiste (ROKA 23.12.2026)
+    static QWidget* labelContainer(MainWindow& window)
+    {
+        return window.perspectives()->current() == Perspective::Simple ? window.simpleSidebar()->registerWidget(QStringLiteral("etiketten"))
+                                                                        : static_cast<QWidget*>(window.labelDock());
+    }
+
+    // Etiketten (ROKA 21.12.2026): jeder Befehl steht genau einmal da (Fortgeschritten und Einfach, mit und ohne Liste)
     void labelDockEachCommandOnce()
     {
         PerspectiveScope scope;
@@ -5476,8 +5487,8 @@ private slots:
                 window.updateLabelTable();
                 window.resize(1366, 768);
                 QTest::qWait(300);
-                QDockWidget* dock = window.labelDock();
-                QVERIFY(dock->isVisible());
+                QWidget* dock = labelContainer(window);
+                QVERIFY(dock && dock->isVisible());
                 const QString where = QStringLiteral("%1, %2").arg(perspective == Perspective::Simple ? "Einfach" : "Fortgeschritten", withList ? "mit Liste" : "ohne Liste");
                 QMap<QString, int> texts;
                 for (QAbstractButton* b : dock->findChildren<QAbstractButton*>()) {
@@ -5492,25 +5503,193 @@ private slots:
                 for (auto it = texts.cbegin(); it != texts.cend(); ++it)
                     QVERIFY2(it.value() == 1, qPrintable(QStringLiteral("%1: «%2» steht %3 Mal da").arg(where, it.key()).arg(it.value())));
                 QVERIFY2(!dock->findChild<QLabel*>(QStringLiteral("simpleLabelPanelTitle")), qPrintable(where)); // keine Überschrift «Was steht drauf?»
-                QVERIFY2(texts.contains(QStringLiteral("Drucken")) && texts.contains(QStringLiteral("Probedruck")), qPrintable(where));
-                QVERIFY2(texts.contains(QStringLiteral("Benutzte Plätze markieren")), qPrintable(where));
-                if (perspective == Perspective::Advanced) {
-                    for (const char* t : {"Bogen wechseln …", "Alle", "Nur dieses", "Daten", "Platzhalter", "Feld einfügen ▾"})
-                        QVERIFY2(texts.contains(QString::fromUtf8(t)), qPrintable(where + QStringLiteral(": ") + QString::fromUtf8(t)));
-                    QVERIFY2(!texts.contains(QStringLiteral("Wechseln …")) && !texts.contains(QStringLiteral("Etiketten drucken …")), qPrintable(where));
-                } else {
-                    // «Einfach»: Bogen wechseln im Abschnitt 1 (rechte Spalte); «Feld einfügen ▾» steht in der Leiste über dem Etikett, nicht im Andockfenster
-                    QVERIFY2(texts.contains(QStringLiteral("Bogen wechseln …")) && !texts.contains(QStringLiteral("Feld einfügen ▾")), qPrintable(where));
-                }
-                if (withList) {
-                    for (const char* t : {"Importieren …", "+ Etikett", "Zeile löschen", "Spalte ▾"})
-                        QVERIFY2(texts.contains(QString::fromUtf8(t)), qPrintable(where + QStringLiteral(": ") + QString::fromUtf8(t)));
-                    // blau nur «Importieren …» bei leerer Liste, «Drucken» immer
-                    QVERIFY2(!window.labelPanel()->importButton()->property("accent").toBool(), qPrintable(where));
-                }
+                for (const char* t : {"Drucken …", "Probedruck", "Benutzte Plätze", "Bogen wechseln …", "Feld einfügen", "Wie die anderen", "Daten", "Platzhalter",
+                                      "Alle", "Nur dieses"})
+                    QVERIFY2(texts.contains(QString::fromUtf8(t)), qPrintable(where + QStringLiteral(": ") + QString::fromUtf8(t)));
+                QVERIFY2(!texts.contains(QStringLiteral("Wechseln …")) && !texts.contains(QStringLiteral("Etiketten drucken …")), qPrintable(where));
+                // die Abschnitte stehen in beiden Perspektiven nur an einem Ort
+                QVERIFY2((perspective == Perspective::Simple) != window.labelDock()->isVisible(), qPrintable(where));
+                for (const char* t : {"Importieren …", "Neues Etikett", "Zeile löschen", "Spalten"})
+                    QVERIFY2(texts.contains(QString::fromUtf8(t)), qPrintable(where + QStringLiteral(": ") + QString::fromUtf8(t)));
+                // blau und mit Text nur «Importieren …» bei leerer Liste, «Drucken …» immer
+                QToolButton* import = window.labelPanel()->importButton();
+                QVERIFY2(import->property("accent").toBool() != withList, qPrintable(where));
+                QVERIFY2((import->toolButtonStyle() == Qt::ToolButtonIconOnly) == withList, qPrintable(where));
                 QVERIFY2(window.labelSheets()->printButton()->property("accent").toBool(), qPrintable(where));
             }
         QSettings().remove(QStringLiteral("labelDock"));
+        resetLabelOptions();
+    }
+
+    // «Keine Knopfwüste» (ROKA 23.12.2026), in beiden Perspektiven: ausser «Probedruck» und «Drucken …» kein QPushButton; Werkzeugknöpfe flach
+    // (nur der Bleistift «Benutzte Plätze» hat bewusst einen Rahmen); die Steuerelemente einer Zeile gleich hoch und auf derselben Mittellinie;
+    // linke und rechte Kanten der Abschnitte fluchten; kein Text abgeschnitten
+    void labelDockNoButtonDesert()
+    {
+        PerspectiveScope scope;
+        QSettings().remove(QStringLiteral("labelDock"));
+        for (const Perspective perspective : {Perspective::Advanced, Perspective::Simple}) {
+            std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, perspective);
+            MainWindow& window = *w;
+            QVERIFY(window.importLabelTable(rokaTable()));
+            window.labelSheets()->refresh(true);
+            window.updateLabelMode();
+            window.updateLabelTable();
+            window.resize(1366, 768);
+            QTest::qWait(400);
+            QWidget* dock = labelContainer(window);
+            const QString where = perspective == Perspective::Simple ? QStringLiteral("Einfach") : QStringLiteral("Fortgeschritten");
+            QVERIFY2(dock && dock->isVisible(), qPrintable(where));
+            SimpleLabelPanel* panel = window.labelPanel();
+            SimpleLabelSheets* sheets = window.labelSheets();
+            LabelStrip* strip = window.labelStrip();
+            auto inTable = [&](QWidget* x) {
+                for (QWidget* up = x->parentWidget(); up && up != dock; up = up->parentWidget())
+                    if (qobject_cast<QAbstractScrollArea*>(up) && up->objectName() != QLatin1String("simpleLabelScroll"))
+                        return true;
+                return false;
+            };
+            // 1. gerahmte Knöpfe nur für die Druckbefehle
+            QStringList pushed;
+            for (QPushButton* b : dock->findChildren<QPushButton*>())
+                if (b->isVisibleTo(dock) && !inTable(b))
+                    pushed << b->text();
+            pushed.sort();
+            QCOMPARE(pushed, (QStringList{QStringLiteral("Drucken …"), QStringLiteral("Probedruck")}));
+            // 2. Werkzeugknöpfe flach (autoRaise), ausser dem Bleistift mit seinem schwachen Rahmen
+            int tools = 0;
+            for (QToolButton* b : dock->findChildren<QToolButton*>()) {
+                if (!b->isVisibleTo(dock) || inTable(b) || b->objectName().startsWith(QLatin1String("labelSectionArrow")) || b == strip->designButton())
+                    continue;
+                ++tools;
+                QVERIFY2(b->autoRaise() || b == sheets->usedButton(), qPrintable(where + QStringLiteral(": ") + b->objectName()));
+            }
+            QVERIFY2(tools >= 8, qPrintable(where));
+            QVERIFY2(sheets->usedButton()->isCheckable() && sheets->usedButton()->width() == sheets->usedButton()->height(), qPrintable(where));
+            // 3. gleiche Höhe und Mittellinie je Zeile
+            auto mid = [&](QWidget* x) { return x->mapTo(dock, QPoint(0, x->height() / 2)).y(); };
+            auto sameRow = [&](const QList<QWidget*>& row, const char* name) {
+                for (QWidget* x : row) {
+                    QVERIFY2(x->height() == row.first()->height(), qPrintable(QStringLiteral("%1, %2: %3 ist %4 hoch, %5 %6").arg(where, QLatin1String(name), x->objectName()).arg(x->height()).arg(row.first()->objectName()).arg(row.first()->height())));
+                    QVERIFY2(std::abs(mid(x) - mid(row.first())) <= 1, qPrintable(QStringLiteral("%1, %2: %3").arg(where, QLatin1String(name), x->objectName())));
+                }
+            };
+            sameRow({panel->importButton(), panel->addRowButton(), panel->deleteButton(), panel->columnButton(), strip->previousButton(), strip->numberBox(),
+                     strip->nextButton()}, "Werkzeugzeile Liste");
+            sameRow({strip->fieldButton(), strip->resetButton()}, "Werkzeugzeile Gestalten");
+            sameRow({strip->dataButton(), strip->namesButton()}, "Anzeige");
+            sameRow({strip->allButton(), strip->onlyButton()}, "Gilt für");
+            sameRow({sheets->usedButton(), sheets->pageLabel()}, "Werkzeugzeile Drucken");
+            sameRow({sheets->proofButton(), sheets->printButton()}, "Druckbefehle");
+            QCOMPARE(strip->dataButton()->height(), strip->designButton()->height());
+            QCOMPARE(sheets->proofButton()->width(), sheets->printButton()->width());
+            // 4. Kanten: links Tabelle, Werkzeugzeilen, Bezeichnungen, Vorschau und Köpfe auf einer Linie; rechts Tabelle, Auswahl, Vorschau, Drucken
+            auto left = [&](QWidget* x) { return x->mapTo(dock, QPoint(0, 0)).x(); };
+            auto right = [&](QWidget* x) { return x->mapTo(dock, QPoint(x->width(), 0)).x(); };
+            const int l = left(panel->table());
+            for (QWidget* x : {static_cast<QWidget*>(panel->importButton()), static_cast<QWidget*>(strip->fieldButton()), static_cast<QWidget*>(sheets->previewCard()),
+                               static_cast<QWidget*>(panel->header()), static_cast<QWidget*>(sheets->header()), static_cast<QWidget*>(sheets->sheetHeader()),
+                               static_cast<QWidget*>(sheets->changeButton()->parentWidget())})
+                QVERIFY2(left(x) == l, qPrintable(QStringLiteral("%1: %2 links bei %3, Tabelle %4").arg(where, x->objectName()).arg(left(x)).arg(l)));
+            const int r = right(panel->table());
+            for (QWidget* x : {static_cast<QWidget*>(strip->designButton()), static_cast<QWidget*>(sheets->previewCard()), static_cast<QWidget*>(sheets->printButton()),
+                               static_cast<QWidget*>(strip->nextButton()), static_cast<QWidget*>(sheets->changeButton()), static_cast<QWidget*>(panel->header())})
+                QVERIFY2(std::abs(right(x) - r) <= 1, qPrintable(QStringLiteral("%1: %2 rechts bei %3, Tabelle %4").arg(where, x->objectName()).arg(right(x)).arg(r)));
+            // die Optionsfelder beginnen auf der Linie der Auswahl «Gestaltung» (der Kreis, nicht das Widget)
+            {
+                QStyleOptionButton opt;
+                opt.initFrom(strip->dataButton());
+                const int inset = strip->dataButton()->style()->subElementRect(QStyle::SE_RadioButtonIndicator, &opt, strip->dataButton()).left();
+                QCOMPARE(left(strip->dataButton()) + inset, left(strip->designButton()));
+                QCOMPARE(left(strip->allButton()), left(strip->dataButton()));
+                QCOMPARE(left(strip->onlyButton()), left(strip->namesButton()));
+            }
+            // 5. kein Text abgeschnitten: Knöpfe mindestens so breit wie ihr Wunsch, Beschriftungen passen
+            for (QAbstractButton* b : dock->findChildren<QAbstractButton*>()) {
+                if (!b->isVisibleTo(dock) || inTable(b) || b->objectName().startsWith(QLatin1String("labelSectionArrow")))
+                    continue;
+                QVERIFY2(b->width() >= b->minimumSizeHint().width() - 1 && b->width() + 1 >= b->sizeHint().width(),
+                         qPrintable(QStringLiteral("%1: %2 «%3» %4 breit, braucht %5").arg(where, b->objectName(), b->text()).arg(b->width()).arg(b->sizeHint().width())));
+                if (!qobject_cast<QToolButton*>(b) || static_cast<QToolButton*>(b)->toolButtonStyle() != Qt::ToolButtonIconOnly)
+                    QVERIFY2(b->fontMetrics().horizontalAdvance(b->text()) <= b->width(), qPrintable(where + QStringLiteral(": ") + b->text()));
+            }
+            for (QLabel* label : dock->findChildren<QLabel*>()) {
+                if (!label->isVisibleTo(dock) || label->wordWrap() || label->text().isEmpty() || label->textFormat() == Qt::RichText || inTable(label)
+                    || label->objectName().startsWith(QLatin1String("labelSectionInfo")) || label->objectName() == QLatin1String("simpleLabelSheetNote"))
+                    continue; // umbrechend oder bewusst gekürzt (mit Kurzinfo)
+                QVERIFY2(label->fontMetrics().horizontalAdvance(label->text()) <= label->contentsRect().width() + 1,
+                         qPrintable(QStringLiteral("%1: «%2» braucht %3, hat %4").arg(where, label->text()).arg(label->fontMetrics().horizontalAdvance(label->text())).arg(label->contentsRect().width())));
+            }
+        }
+        QSettings().remove(QStringLiteral("labelDock"));
+        resetLabelOptions();
+    }
+
+    // Register «Etiketten» in «Einfach» (ROKA 23.12.2026): steht direkt nach «KI» und vor «Ebenen», ist immer da, zeigt bei einem gewöhnlichen
+    // Dokument den leeren Zustand mit dem bestehenden Befehl «Neue Etiketten …», ein Etikettendokument öffnet es von selbst
+    void labelRegisterInSimple()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        resetLabelOptions();
+        clearLabelGlobals();
+        PerspectiveScope scope;
+        MainWindow window;
+        window.resize(1366, 768);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        window.perspectives()->setCurrent(Perspective::Simple);
+        SimpleSidebar* bar = window.simpleSidebar();
+        QTRY_VERIFY(bar->isVisible());
+        window.showStartPage(false);
+        const QStringList ids = bar->registers();
+        const int ki = int(ids.indexOf(QStringLiteral("ki")));
+        QVERIFY(ki >= 0 && ids.value(ki + 1) == QStringLiteral("etiketten") && ids.value(ki + 2) == QStringLiteral("ebenen"));
+        QToolButton* button = bar->registerButton(QStringLiteral("etiketten"));
+        QVERIFY(button && button->isVisible() && !button->icon().isNull() && button->text() == QStringLiteral("Etiketten"));
+        // gewöhnliches Dokument: leerer Zustand; die Karte löst Datei › Neue Etiketten … aus
+        window.updateLabelMode();
+        QVERIFY(bar->current() != QStringLiteral("etiketten"));
+        const int normalWidth = bar->width();
+        button->click();
+        QTRY_COMPARE(bar->current(), QStringLiteral("etiketten"));
+        QTRY_VERIFY(bar->width() > normalWidth); // die Schublade ist für die Etiketten breiter
+        auto* create = window.findChild<QPushButton*>(QStringLiteral("simpleLabelRegisterCreate"));
+        QVERIFY(create && create->isVisible() && !window.labelPanel()->isVisible());
+        QAction* newLabels = window.findChild<QAction*>(QStringLiteral("fileNewLabels"));
+        QVERIFY(newLabels);
+        QObject::disconnect(newLabels, &QAction::triggered, nullptr, nullptr); // nur der Auslöser zählt hier, den Ablauf startet der Test selbst
+        QSignalSpy triggered(newLabels, &QAction::triggered);
+        QTest::mouseClick(create, Qt::LeftButton);
+        QCOMPARE(triggered.count(), 1);
+        QTimer* drive = driveLabelDialogs(LabelPurpose::Addresses, QStringLiteral("Später"));
+        window.newLabelDocument();
+        drive->deleteLater();
+        // das Etikettendokument zeigt die Abschnitte im Register, kein Andockfenster rechts, keine Leiste über dem Etikett
+        QTRY_VERIFY(window.labelPanel()->isVisible());
+        QCOMPARE(bar->current(), QStringLiteral("etiketten"));
+        QVERIFY(bar->isAncestorOf(window.labelPanel()) && bar->isAncestorOf(window.labelStrip()) && bar->isAncestorOf(window.labelSheets()));
+        QVERIFY(!window.labelDock()->isVisible());
+        // ein zweiter Klick schliesst das Register; ein neues Etikettendokument öffnet es wieder von selbst
+        button->click();
+        QTRY_VERIFY(!bar->isExpanded());
+        QTRY_VERIFY(bar->width() < normalWidth);
+        window.createDocument(QSizeF(210, 297), 1);
+        window.updateLabelMode();
+        QVERIFY(!bar->isExpanded());
+        QTimer* drive2 = driveLabelDialogs(LabelPurpose::Addresses, QStringLiteral("Später"));
+        window.newLabelDocument();
+        drive2->deleteLater();
+        QTRY_COMPARE(bar->current(), QStringLiteral("etiketten"));
+        QVERIFY(window.labelPanel()->isVisible());
+        // hin und zurück: «Fortgeschritten» zeigt dieselben Abschnitte im Andockfenster (breit genug), «Einfach» wieder im Register
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        window.updateLabelMode();
+        QTRY_VERIFY(window.labelDock()->isVisible() && window.labelDock()->isAncestorOf(window.labelPanel()));
+        QTRY_VERIFY(window.labelDock()->width() >= 370);
+        window.perspectives()->setCurrent(Perspective::Simple);
+        window.updateLabelMode();
+        QTRY_VERIFY(bar->isAncestorOf(window.labelPanel()) && window.labelPanel()->isVisible() && !window.labelDock()->isVisible());
+        QCOMPARE(bar->current(), QStringLiteral("etiketten"));
         resetLabelOptions();
     }
 
@@ -5568,24 +5747,31 @@ private slots:
     void labelDockNeverClipsContent()
     {
         PerspectiveScope scope;
-        for (const bool sidebarOpen : {true, false})
+        // «Einfach»: Register «Etiketten» der Seitenleiste; «Fortgeschritten»: Andockfenster, angedockt und schwebend schmal
+        for (const int mode : {0, 1, 2})
             for (const double labelWidth : {48.5, 120.0}) {
-                std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+                std::unique_ptr<MainWindow> w = captionsWindow(mode == 0 ? Perspective::Simple : Perspective::Advanced);
                 MainWindow& window = *w;
                 window.canvas()->editor().setPageSize(QSizeF(labelWidth, 25.4), true);
-                window.simpleSidebar()->setCurrent(sidebarOpen ? QStringLiteral("vorlagen") : QString());
+                if (mode == 0)
+                    window.simpleSidebar()->setCurrent(QStringLiteral("etiketten"));
+                if (mode == 2) {
+                    window.labelDock()->setFloating(true);
+                    window.labelDock()->resize(window.labelDock()->minimumSizeHint().width(), 600);
+                }
                 window.updateLabelMode();
                 window.updateLabelTable();
                 window.labelSheets()->refresh(true);
                 window.resize(1366, 768);
                 QTest::qWait(400);
                 QApplication::processEvents();
-                const QString where = QStringLiteral("Seitenleiste %1, Etikett %2 mm").arg(sidebarOpen ? "offen" : "zu").arg(labelWidth);
-                QDockWidget* dock = window.labelDock();
-                QVERIFY2(dock->isVisible(), qPrintable(where));
+                const QString where = QStringLiteral("%1, Etikett %2 mm").arg(mode == 0 ? "Einfach" : mode == 1 ? "Fortgeschritten" : "schwebend schmal").arg(labelWidth);
+                QWidget* dock = labelContainer(window);
+                QVERIFY2(dock && dock->isVisible(), qPrintable(where));
                 QCOMPARE(window.width(), 1366);
-                const int dockRight = dock->mapTo(&window, QPoint(dock->width() - 1, 0)).x();
-                QVERIFY2(dockRight <= window.width(), qPrintable(where));
+                QWidget* frame = mode == 2 ? dock : static_cast<QWidget*>(&window);
+                const int dockRight = dock->mapTo(frame, QPoint(dock->width() - 1, 0)).x();
+                QVERIFY2(dockRight <= frame->width(), qPrintable(where));
                 int checked = 0;
                 for (QWidget* child : dock->findChildren<QWidget*>()) {
                     if (!(qobject_cast<QPushButton*>(child) || qobject_cast<QLabel*>(child) || qobject_cast<QToolButton*>(child)) || !child->isVisibleTo(dock))
@@ -5597,8 +5783,8 @@ private slots:
                     if (inList)
                         continue;
                     ++checked;
-                    const int right = child->mapTo(&window, QPoint(child->width() - 1, 0)).x();
-                    QVERIFY2(right <= dockRight && right < window.width(),
+                    const int right = child->mapTo(frame, QPoint(child->width() - 1, 0)).x();
+                    QVERIFY2(right <= dockRight && right < frame->width(),
                              qPrintable(QStringLiteral("%1: %2 (%3) endet bei %4, Fenster %5, Andockfenster %6")
                                             .arg(where, child->metaObject()->className(), child->objectName() + QLatin1Char('/') + (qobject_cast<QLabel*>(child) ? qobject_cast<QLabel*>(child)->text() : QString()) + QLatin1Char('/') + child->parentWidget()->objectName()).arg(right).arg(window.width()).arg(dockRight)));
                     QVERIFY2(child->width() >= child->minimumSizeHint().width() - 1 || qobject_cast<QLabel*>(child),
@@ -5612,7 +5798,7 @@ private slots:
                 SimpleLabelSheets* sh = window.labelSheets();
                 for (QWidget* b : {static_cast<QWidget*>(sh->printButton()), static_cast<QWidget*>(sh->proofButton()),
                                    static_cast<QWidget*>(sh->usedButton()), static_cast<QWidget*>(sh->hintLabel())})
-                    QVERIFY2(b->mapTo(&window, QPoint(b->width() - 1, 0)).x() < window.width(), qPrintable(where));
+                    QVERIFY2(b->mapTo(frame, QPoint(b->width() - 1, 0)).x() < frame->width(), qPrintable(where));
             }
         resetLabelOptions();
     }
@@ -5623,15 +5809,17 @@ private slots:
         std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
         MainWindow& window = *w;
         Document& doc = window.canvas()->editor().document();
-        // Kein Menüpunkt zum Einschalten: jedes Etikettendokument mit einer Liste und einer Seite hat die Leiste; doc/label/v fehlt noch
-        QVERIFY(window.labelAvailable() && window.labelStripBar()->isVisible());
+        // Kein Menüpunkt zum Einschalten: jedes Etikettendokument mit einer Liste und einer Seite hat den Abschnitt «Gestalten» (in «Einfach»
+        // im Register «Etiketten», das sich von selbst öffnet); doc/label/v fehlt noch
+        QVERIFY(window.labelAvailable() && window.labelStrip()->isVisible());
+        QVERIFY(window.simpleSidebar()->current() == QStringLiteral("etiketten") && window.simpleSidebar()->isAncestorOf(window.labelStrip()));
         QVERIFY(!doc.masterPage().options().contains(QStringLiteral("doc/label/v")));
         doc.setClean();
         // Perspektive wechseln und zurück, Etikett anschauen: das Dokument gilt nicht als geändert
         window.perspectives()->setCurrent(Perspective::Advanced);
-        QTRY_VERIFY(window.labelDockStrip()->isVisible() && !window.labelStripBar()->isVisible());
+        QTRY_VERIFY(window.labelStrip()->isVisible() && window.labelDock()->isAncestorOf(window.labelStrip()));
         window.perspectives()->setCurrent(Perspective::Simple);
-        QTRY_VERIFY(window.labelStripBar()->isVisible());
+        QTRY_VERIFY(window.labelStrip()->isVisible() && window.simpleSidebar()->isAncestorOf(window.labelStrip()));
         window.updateLabelTable();
         QVERIFY(!doc.isModified());
         QVERIFY(!doc.masterPage().options().contains(QStringLiteral("doc/label/v")));
@@ -5639,7 +5827,7 @@ private slots:
         window.canvas()->editor().insertPage(1);
         window.updateLabelMode();
         QVERIFY(!window.labelAvailable());
-        QVERIFY(!window.labelStripBar()->isVisible());
+        QVERIFY(!window.labelStrip()->isVisible());
         resetLabelOptions();
     }
 
@@ -5650,8 +5838,9 @@ private slots:
         MainWindow& window = *w;
         Document& doc = window.canvas()->editor().document();
         LabelStrip* strip = window.labelStrip();
-        QVERIFY(window.labelStripBar()->isVisible() && strip->isVisible());
-        QVERIFY(!window.labelDockStrip()->isVisibleTo(&window)); // «Einfach»: die Leiste steht über dem Etikett, nicht im Andockfenster
+        QVERIFY(strip->isVisible());
+        // «Einfach»: der Abschnitt steht im Register «Etiketten» der Seitenleiste; das Andockfenster gibt es dort nicht
+        QVERIFY(window.simpleSidebar()->isAncestorOf(strip) && !window.labelDock()->isVisible());
         QVERIFY(strip->onlyButton()->isChecked());              // Beschriftungen: «Nur dieses Etikett»
         QCOMPARE(strip->numberBox()->maximum(), 3);             // die leere Schlusszeile zählt nicht
         QCOMPARE(strip->numberBox()->value(), 1);
@@ -5719,21 +5908,20 @@ private slots:
         MainWindow& window = *w;
         Document& doc = window.canvas()->editor().document();
         QTRY_VERIFY(window.labelDock()->isVisible());
-        LabelStrip* strip = window.labelDockStrip();
-        QVERIFY(strip->isVisible());
-        QVERIFY(!window.labelStripBar()->isVisible());
+        LabelStrip* strip = window.labelStrip();
+        QVERIFY(strip->isVisible() && window.labelDock()->isAncestorOf(strip));
         QCOMPARE(strip->numberBox()->maximum(), 3);
         QTRY_VERIFY(strip->width() <= window.labelDock()->width() + 2);
         QTRY_VERIFY2(strip->minimumSizeHint().width() <= window.labelDock()->width(),
                      qPrintable(QStringLiteral("%1 > %2").arg(strip->minimumSizeHint().width()).arg(window.labelDock()->width())));
         strip->nextButton()->click();
         QCOMPARE(labelmodel::read(doc).cur, 1);
-        QCOMPARE(window.labelStrip()->numberBox()->value(), 2); // dieselbe Anzeige in beiden Leisten
+        QCOMPARE(strip->numberBox()->value(), 2);
         // «Daten | Platzhalter» steht in der Leiste (nicht im Kopf des Andockfensters), die Wahl gilt je Dokument
         QVERIFY(strip->dataButton()->isEnabled() && strip->dataButton()->isChecked() && !strip->namesButton()->isChecked());
         strip->namesButton()->click();
         QVERIFY(!window.labelDataView() && TextObject::highlightFields());
-        QVERIFY(window.labelDockStrip()->namesButton()->isChecked() && labelmodel::namesView(doc));
+        QVERIFY(window.labelStrip()->namesButton()->isChecked() && labelmodel::namesView(doc));
         strip->dataButton()->click();
         QVERIFY(window.labelDataView() && !TextObject::highlightFields() && TextObject::markMergedValues());
         QVERIFY(!labelmodel::namesView(doc));
@@ -6164,7 +6352,7 @@ private slots:
             std::unique_ptr<MainWindow> w = captionsWindow(p);
             MainWindow& window = *w;
             Document& doc = window.canvas()->editor().document();
-            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
             QVERIFY(strip && strip->dataButton() && strip->namesButton());
             QVERIFY(strip->dataButton()->isChecked() && window.labelDataView());
             strip->namesButton()->click();
@@ -6247,7 +6435,7 @@ private slots:
             Document& doc = window.canvas()->editor().document();
             QVERIFY(window.importLabelTable(addressTable()));
             QVERIFY(!labelfill::tableFromOptions().source.isEmpty()); // eine importierte Liste
-            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
             const NodeId id = window.labelTextObjects().first();
             const QStringList columns = labelfill::tableFromOptions().columns();
             auto cellsOf = [&] {
@@ -6381,7 +6569,7 @@ private slots:
             window.labelSheets()->refresh(true);
             window.updateLabelTable();
             QTest::qWait(200);
-            LabelStrip* strip = c.p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            LabelStrip* strip = c.p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
             QVERIFY2(strip->isVisible(), qPrintable(tag));
             const QImage first = shotOf(window);
             // Platzhalter
@@ -6437,19 +6625,27 @@ private slots:
                 window.updateLabelMode();
                 window.updateLabelTable();
                 QTest::qWait(400);
-                QDockWidget* dock = window.labelDock();
                 const bool simple = perspective == Perspective::Simple;
                 const QString where = QStringLiteral("%1%2").arg(simple ? "Einfach" : "Fortgeschritten", floating ? " schwebend" : "");
-                QVERIFY2(dock->isVisible(), qPrintable(where));
+                // Fortgeschritten: das Andockfenster; Einfach: das Register «Etiketten» der Seitenleiste (ROKA 23.12.2026)
+                QWidget* dock = simple ? window.simpleSidebar()->registerWidget(QStringLiteral("etiketten")) : static_cast<QWidget*>(window.labelDock());
+                QVERIFY2(dock && dock->isVisible(), qPrintable(where));
+                QVERIFY2(simple != window.labelDock()->isVisible(), qPrintable(where));
                 auto header = [&](const char* key) { return dock->findChild<LabelSectionHeader*>(QStringLiteral("labelSectionHeader-") + QLatin1String(key)); };
                 LabelSectionHeader* h1 = header("sheetinfo");
                 LabelSectionHeader* h2 = header("list");
+                LabelSectionHeader* h3 = header("design");
                 LabelSectionHeader* h4 = header("sheets");
-                QVERIFY2(h1 && h2 && h4, qPrintable(where));
-                QVERIFY2(h1->titleLabel()->text().startsWith(QStringLiteral("1")) && h2->titleLabel()->text().startsWith(QStringLiteral("2")) && h4->titleLabel()->text().startsWith(QStringLiteral("4")), qPrintable(where));
+                QVERIFY2(h1 && h2 && h3 && h4, qPrintable(where));
+                QVERIFY2(h1->step() == 1 && h2->step() == 2 && h3->step() == 3 && h4->step() == 4, qPrintable(where));
+                QVERIFY2(h1->titleLabel()->text() == QStringLiteral("Bogen") && h2->titleLabel()->text() == QStringLiteral("Liste")
+                             && h3->titleLabel()->text() == QStringLiteral("Gestalten") && h4->titleLabel()->text() == QStringLiteral("Drucken"), qPrintable(where));
+                for (LabelSectionHeader* h : {h1, h2, h3, h4})
+                    QVERIFY2(h->collapsible() == !simple, qPrintable(where + QStringLiteral(" ") + h->title()));
                 SimpleLabelPanel* panel = window.labelPanel();
                 SimpleLabelSheets* sheets = window.labelSheets();
-                LabelStrip* strip = simple ? window.labelStrip() : window.labelDockStrip();
+                LabelStrip* strip = window.labelStrip();
+                QVERIFY2(dock->isAncestorOf(strip) && dock->isAncestorOf(panel) && dock->isAncestorOf(sheets), qPrintable(where));
                 auto top = [&](QWidget* x) { return x->mapTo(&window, QPoint(0, 0)).y(); };
                 auto left = [&](QWidget* x) { return x->mapTo(&window, QPoint(0, 0)).x(); };
                 // Bogen gehört zu 1, Liste zu 2, Drucken zu 4: jeder Befehl in seinem Abschnitt
@@ -6464,28 +6660,34 @@ private slots:
                                    static_cast<QWidget*>(strip->designButton())})
                     QVERIFY2(strip->isAncestorOf(b) && b->isVisible(), qPrintable(where + QStringLiteral(" ") + b->objectName()));
                 QVERIFY2(!panel->isAncestorOf(strip->dataButton()) && !sheets->isAncestorOf(strip->dataButton()), qPrintable(where));
-                // Blätterzeile direkt über der Tabelle
+                // Blätterzeile rechts in der Werkzeugzeile der Liste, direkt über der Tabelle und bündig mit ihrer rechten Kante
                 QWidget* nav = strip->navigationWidget();
                 QVERIFY2(nav->isVisible() && panel->isAncestorOf(nav), qPrintable(where));
                 const int gap = top(panel->table()) - (top(nav) + nav->height());
                 QVERIFY2(gap >= 0 && gap <= 16, qPrintable(QStringLiteral("%1: Abstand Blätterzeile - Tabelle %2").arg(where).arg(gap)));
-                QVERIFY2(std::abs(left(nav) - left(panel->table())) <= 12, qPrintable(QStringLiteral("%1: Blätterzeile x %2, Tabelle x %3, Blätterzeile %4 breit").arg(where).arg(left(nav)).arg(left(panel->table())).arg(nav->width())));
-                QVERIFY2(top(panel->importButton()) < top(nav), qPrintable(where)); // Werkzeugzeile der Liste darüber
+                QVERIFY2(std::abs((left(nav) + nav->width()) - (left(panel->table()) + panel->table()->width())) <= 2,
+                         qPrintable(QStringLiteral("%1: Blätterzeile endet bei %2, Tabelle bei %3").arg(where).arg(left(nav) + nav->width()).arg(left(panel->table()) + panel->table()->width())));
+                QVERIFY2(top(panel->importButton()) == top(nav) && panel->importButton()->height() == nav->height(), qPrintable(where)); // eine Werkzeugzeile
+                QVERIFY2(left(panel->importButton()) == left(panel->table()), qPrintable(where));
                 // Tabelle: mindestens fünf Zeilen sichtbar
                 const int rowHeight = panel->table()->verticalHeader()->defaultSectionSize();
                 QVERIFY2(panel->table()->viewport()->height() >= 5 * rowHeight - 2, qPrintable(QStringLiteral("%1: Tabelle zeigt %2 px").arg(where).arg(panel->table()->viewport()->height())));
-                if (!simple) {
-                    // Reihenfolge von oben nach unten: 1 Bogen, 2 Liste, 3 Gestalten, 4 Drucken
-                    LabelSectionHeader* h3 = header("design");
-                    QVERIFY2(h3 && h3->titleLabel()->text().startsWith(QStringLiteral("3")) && h3->isVisible(), qPrintable(where));
+                {
+                    // Reihenfolge von oben nach unten: 1 Bogen, 2 Liste, 3 Gestalten, 4 Drucken (beide Perspektiven), linke Kanten fluchten
                     QScrollArea* scroll = window.labelScroll();
+                    QVERIFY2(dock->isAncestorOf(scroll), qPrintable(where));
                     scroll->ensureWidgetVisible(h4);
                     const int y1 = h1->mapTo(scroll->widget(), QPoint(0, 0)).y();
                     const int y2 = h2->mapTo(scroll->widget(), QPoint(0, 0)).y();
                     const int y3 = h3->mapTo(scroll->widget(), QPoint(0, 0)).y();
                     const int y4 = h4->mapTo(scroll->widget(), QPoint(0, 0)).y();
                     QVERIFY2(y1 < y2 && y2 < y3 && y3 < y4, qPrintable(QStringLiteral("%1: %2 %3 %4 %5").arg(where).arg(y1).arg(y2).arg(y3).arg(y4)));
-                    QVERIFY2(!window.labelStripBar()->isVisible(), qPrintable(where));
+                    for (LabelSectionHeader* h : {h2, h3, h4})
+                        QVERIFY2(h->mapTo(scroll->widget(), QPoint(0, 0)).x() == h1->mapTo(scroll->widget(), QPoint(0, 0)).x(), qPrintable(where + QStringLiteral(" ") + h->title()));
+                    scroll->ensureWidgetVisible(h1);
+                }
+                if (!simple) {
+                    QScrollArea* scroll = window.labelScroll();
                     // zugeklappt gibt Platz frei, ohne dass die anderen Abschnitte verschwinden
                     const int before = scroll->widget()->minimumSizeHint().height();
                     h3->setOpen(false);
@@ -6495,10 +6697,9 @@ private slots:
                     QTest::qWait(100);
                     QVERIFY2(strip->isVisible(), qPrintable(where));
                 } else {
-                    // «Einfach»: Liste links, rechts 1 Bogen über 4 Drucken, die Leiste «Gestalten» steht über dem Etikett
-                    QVERIFY2(window.labelStripBar()->isVisible() && strip->isVisible(), qPrintable(where));
-                    QVERIFY2(left(h1) > left(h2) && std::abs(left(h1) - left(h4)) <= 12 && top(h1) < top(h4), qPrintable(where));
-                    QVERIFY2(!window.labelDockStrip()->isVisibleTo(&window), qPrintable(where));
+                    // «Einfach»: alles im Register «Etiketten» (keine Leiste über dem Etikett, kein Bereich rechts); der Hinweis zum Bogen steht da
+                    QVERIFY2(window.simpleSidebar()->current() == QStringLiteral("etiketten") && strip->isVisible(), qPrintable(where));
+                    QVERIFY2(window.labelSheets()->hintLabel()->isVisibleTo(window.labelSheets()), qPrintable(where));
                 }
                 // Anzahl steht nur als Spalte der Tabelle; das Feld in der Leiste entfällt
                 QVERIFY2(panel->table()->horizontalHeaderItem(panel->table()->columnCount() - 1)->text() == QStringLiteral("Anzahl"), qPrintable(where));
@@ -6576,6 +6777,40 @@ private slots:
         resetLabelOptions();
     }
 
+    // Bildschirmfoto zum Register «Etiketten» von «Einfach» (ROKA 23.12.2026, VEK_SCREENSHOT_DIR): leerer Zustand in einem gewöhnlichen Dokument
+    void labelRegisterScreenshots()
+    {
+        const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (dir.isEmpty())
+            QSKIP("VEK_SCREENSHOT_DIR nicht gesetzt");
+        PerspectiveScope scope;
+        {
+            QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+            resetLabelOptions();
+            MainWindow window;
+            window.resize(1366, 768);
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            window.perspectives()->setCurrent(Perspective::Simple);
+            QTRY_VERIFY(window.simpleSidebar()->isVisible());
+            window.showStartPage(false);
+            window.updateLabelMode();
+            window.simpleSidebar()->setCurrent(QStringLiteral("etiketten"));
+            QTest::qWait(200);
+            window.resize(1366, 768);
+            QTest::qWait(400);
+            QVERIFY(window.simpleSidebar()->current() == QStringLiteral("etiketten"));
+            QVERIFY(window.findChild<QPushButton*>(QStringLiteral("simpleLabelRegisterCreate"))->isVisible());
+            window.grab().save(dir + QStringLiteral("/fenster-einfach-leer-register-hell.png"));
+            theme::apply(theme::Scheme::Dark);
+            QTest::qWait(300);
+            window.grab().save(dir + QStringLiteral("/fenster-einfach-leer-register-dunkel.png"));
+            theme::apply(theme::Scheme::Light);
+            QTest::qWait(100);
+        }
+        resetLabelOptions();
+    }
+
     // ROKA 22.12.2026: Abschnitt 4 «Drucken» als ruhige Karte. Der ganze jetzige Bogen steht als Papier mittig in der Karte (nichts
     // abgeschnitten, keine Rollbalken); oben die Leiste «Bogen 1 von 2» ‹ › und der Schalter «Benutzte Plätze markieren»; unter der Karte
     // rechts «Probedruck» und «Drucken» (blau). Im Markiermodus zeigt die Leiste die Anleitung und «Fertig», der erste Bogen steht da,
@@ -6606,7 +6841,8 @@ private slots:
                 return o.contains(i);
             };
             QVERIFY2(sh->isOpenNow() && sh->previewCard()->isVisible(), qPrintable(where));
-            QCOMPARE(sh->usedButton()->text(), QStringLiteral("Benutzte Plätze markieren"));
+            QCOMPARE(sh->usedButton()->text(), QStringLiteral("Benutzte Plätze"));
+            QVERIFY2(sh->usedButton()->isCheckable() && !sh->usedButton()->isChecked(), qPrintable(where));
             QCOMPARE(sh->pageLabel()->text(), QStringLiteral("Bogen 1"));
             QVERIFY2(!sh->previousSheetButton()->isVisible() && !sh->nextSheetButton()->isVisible(), qPrintable(where)); // ein Bogen
             QVERIFY(sh->previewBar()->isAncestorOf(sh->usedButton()) && sh->previewCard()->isAncestorOf(sh->sheetWidget(0)));
@@ -6622,7 +6858,9 @@ private slots:
             QVERIFY2(top(sh->previewBar()) < top(view) && top(view) + view->height() < top(sh->printButton()), qPrintable(where));
             QCOMPARE(sh->proofButton()->height(), sh->printButton()->height());
             if (simple) {
-                QVERIFY2(top(sh->proofButton()) < top(sh->printButton()), qPrintable(where));
+                // schmale Spalte: nebeneinander, gleich breit, die Breite gemeinsam füllend
+                QVERIFY2(top(sh->proofButton()) == top(sh->printButton()) && left(sh->proofButton()) < left(sh->printButton())
+                             && qAbs(sh->proofButton()->width() - sh->printButton()->width()) <= 1, qPrintable(where));
             } else {
                 QCOMPARE(top(sh->proofButton()), top(sh->printButton()));
                 QVERIFY(left(sh->proofButton()) < left(sh->printButton()));
@@ -6632,11 +6870,13 @@ private slots:
             }
             if (!dir.isEmpty())
                 sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-normal.png").arg(tag));
+            if (!dir.isEmpty())
+                sh->grab(QRect(sh->usedButton()->mapTo(sh, QPoint(0, 0)), sh->usedButton()->size())).save(dir + QStringLiteral("/knopf-%1-aus.png").arg(tag));
             // Markiermodus
             QTest::mouseClick(sh->usedButton(), Qt::LeftButton);
             QVERIFY(sh->usedMode());
             QTRY_VERIFY2(sh->markLabel()->isVisible() && sh->usedDoneButton()->isVisible(), qPrintable(where));
-            QVERIFY2(!sh->usedButton()->isVisible() && !sh->printButton()->isEnabled() && !sh->proofButton()->isEnabled(), qPrintable(where));
+            QVERIFY2(sh->usedButton()->isChecked() && !sh->printButton()->isEnabled() && !sh->proofButton()->isEnabled(), qPrintable(where));
             QVERIFY(sh->previewBar()->isAncestorOf(sh->usedDoneButton()) && sh->previewCard()->property("marking").toBool());
             QVERIFY(sh->markLabel()->text().contains(QStringLiteral("schon beklebten")));
             QTest::mouseClick(sh->sheetWidget(0), Qt::LeftButton, Qt::NoModifier, sh->slotCenter(0, 0));
@@ -6647,12 +6887,17 @@ private slots:
             if (!dir.isEmpty()) {
                 QTest::qWait(150);
                 sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-markieren.png").arg(tag));
+                sh->grab(QRect(sh->usedButton()->mapTo(sh, QPoint(0, 0)), sh->usedButton()->size())).save(dir + QStringLiteral("/knopf-%1-ein.png").arg(tag));
             }
             QTest::mouseClick(sh->usedDoneButton(), Qt::LeftButton);
             QVERIFY(!sh->usedMode());
-            QTRY_VERIFY2(sh->usedButton()->isVisible() && !sh->markLabel()->isVisible(), qPrintable(where));
+            QTRY_VERIFY2(sh->usedButton()->isVisible() && !sh->usedButton()->isChecked() && !sh->markLabel()->isVisible(), qPrintable(where));
             QVERIFY2(sh->printButton()->isEnabled() && sh->proofButton()->isEnabled(), qPrintable(where));
-            QCOMPARE(sh->usedButton()->text(), QStringLiteral("2 Plätze schon benutzt"));
+            QCOMPARE(sh->usedButton()->text(), QStringLiteral("Benutzte Plätze: 2"));
+            if (!dir.isEmpty()) {
+                QTest::qWait(250);
+                sh->grab().save(dir + QStringLiteral("/abschnitt4-%1-benutzt.png").arg(tag));
+            }
             QCOMPARE(Options::instance().text(QStringLiteral("doc/label/used")), QStringLiteral("1,2"));
             // Viele Etiketten: zwei Bögen, blättern mit › und dem Mausrad
             Options::instance().set(QStringLiteral("doc/label/used"), QStringLiteral("1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20"));
@@ -6697,7 +6942,7 @@ private slots:
                 MainWindow& window = *w;
                 Document& doc = window.canvas()->editor().document();
                 QVERIFY(window.importLabelTable(rokaTable()));
-                LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
                 if (typeInNames)
                     QTest::mouseClick(strip->namesButton(), Qt::LeftButton);
                 const NodeId id = window.labelTextObjects().first();
@@ -6788,7 +7033,7 @@ private slots:
                 std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, p);
                 MainWindow& window = *w;
                 Document& doc = window.canvas()->editor().document();
-                LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
                 // Stand von Build 767 nach dem Import: {Vorname} {Name} / {Strasse} / {PLZ} {PLZOrt}
                 QVERIFY(window.importLabelTable(rokaCsvTable()));
                 const NodeId id = window.labelTextObjects().first();
@@ -6868,7 +7113,7 @@ private slots:
                     MainWindow& window = *w;
                     Document& doc = window.canvas()->editor().document();
                     QVERIFY(window.importLabelTable(rokaCsvTable()));
-                    LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                    LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
                     if (floating)
                         window.labelDock()->setFloating(true);
                     window.labelSheets()->refresh(true);
@@ -6954,7 +7199,7 @@ private slots:
                     window.labelSheets()->refresh(true);
                     window.updateLabelTable();
                     QTest::qWait(150);
-                    LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                    LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
                     QTest::mouseClick(strip->dataButton(), Qt::LeftButton);
                     const QString shown = lineText(doc, text->id(), 0);
                     QCOMPARE(shown, QString::fromUtf8(v.firstRow));
@@ -7016,7 +7261,7 @@ private slots:
                 else
                     QVERIFY2(!note.contains(QStringLiteral("Nicht auf dem Etikett")), qPrintable(tag + ": Hinweis «" + note + "»"));
                 // der Hinweis steht auch in der Etikettenleiste, und die Liste meldet keinen Platzhalter ohne Spalte
-                LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
                 QVERIFY2(strip->hintLabel()->text().contains(QStringLiteral("Vom Etikett entfernt")), qPrintable(tag + ": Leiste «" + strip->hintLabel()->text() + "»"));
                 QVERIFY2(window.labelPanel()->warningLabel() == nullptr || !window.labelPanel()->warningLabel()->isVisible(), qPrintable(tag));
                 // gezeigt: keine Klammern, eine Zeile weniger als vorher
@@ -7049,7 +7294,7 @@ private slots:
             window.updateLabelMode();
             window.updateLabelTable();
             QTest::qWait(500);
-            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            LabelStrip* strip = p == Perspective::Simple ? window.labelStrip() : window.labelStrip();
             QTest::mouseClick(strip->dataButton(), Qt::LeftButton);
             clickRow(window, 6); // «Lea      Dürr»: mehrere Leerzeichen
             QTest::qWait(300);
@@ -7519,7 +7764,7 @@ private slots:
         for (const Perspective perspective : {Perspective::Simple, Perspective::Advanced}) {
             std::unique_ptr<MainWindow> w = captionsWindow(perspective);
             MainWindow& window = *w;
-            LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+            LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelStrip();
             QVERIFY(strip->designButton());
             QVERIFY2(strip->designButton()->text().contains(QStringLiteral("Gestaltung")), qPrintable(strip->designButton()->text()));
             QVERIFY(!strip->designRenameAction()->text().isEmpty());
@@ -7670,7 +7915,7 @@ private slots:
                 window.resize(1366, 768);
                 QTest::qWait(500);
                 QApplication::processEvents();
-                LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelDockStrip();
+                LabelStrip* strip = perspective == Perspective::Simple ? window.labelStrip() : window.labelStrip();
                 QVERIFY(strip->isVisible());
                 QVERIFY2(strip->mapTo(&window, QPoint(strip->width(), 0)).x() <= window.width(), "Leiste breiter als das Fenster");
                 QVERIFY(window.width() == 1366);
@@ -32543,11 +32788,12 @@ private slots:
         QCOMPARE(window.dockWidgetArea(bar), Qt::LeftDockWidgetArea);
         QCOMPARE(bar->registers(), (QStringList{QStringLiteral("vorlagen"), QStringLiteral("marke"), QStringLiteral("layouts"),
                                                 QStringLiteral("elemente"), QStringLiteral("text"), QStringLiteral("fotos"), QStringLiteral("bildersuche"),
-                                                QStringLiteral("ki"), QStringLiteral("ebenen")}));
+                                                QStringLiteral("ki"), QStringLiteral("etiketten"), QStringLiteral("ebenen")}));
         // Trennlinie zwischen der Grundgestaltung (Vorlagen, Marke, Layouts) und den einfügenden Registern (ROKA 18.12.2026)
         auto* separator = bar->findChild<QFrame*>(QStringLiteral("simpleRailSeparator"));
         QVERIFY(separator && separator->isVisible());
-        QVERIFY(separator->geometry().top() > bar->registerButton(QStringLiteral("layouts"))->geometry().bottom());
+        QTRY_VERIFY2(separator->geometry().top() > bar->registerButton(QStringLiteral("layouts"))->geometry().bottom(),
+                     qPrintable(QStringLiteral("Linie %1, Layouts endet %2").arg(separator->geometry().top()).arg(bar->registerButton(QStringLiteral("layouts"))->geometry().bottom())));
         QVERIFY(separator->geometry().bottom() < bar->registerButton(QStringLiteral("elemente"))->geometry().top());
         if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
             bar->grab().save(dir + QStringLiteral("/einfach-leiste.png"));
@@ -32559,7 +32805,7 @@ private slots:
         }
         QCOMPARE(titles, (QStringList{QStringLiteral("Vorlagen"), QStringLiteral("Marke"), QStringLiteral("Layouts"), QStringLiteral("Elemente"),
                                       QStringLiteral("Text"), QStringLiteral("Fotos"), QStringLiteral("Bildersuche"), QStringLiteral("KI"),
-                                      QStringLiteral("Ebenen")}));
+                                      QStringLiteral("Etiketten"), QStringLiteral("Ebenen")}));
         QCOMPARE(bar->current(), QStringLiteral("vorlagen"));
         auto* drawer = bar->findChild<QWidget*>(QStringLiteral("simpleDrawer"));
         QVERIFY(drawer && drawer->isVisible());
