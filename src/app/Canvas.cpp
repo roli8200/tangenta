@@ -920,7 +920,7 @@ void Canvas::paintGuides(QPainter& p) const
         const QList<Guide>& guides = m_editor.guides();
         for (int i = 0; i < guides.size(); ++i)
             line(guides[i], i == m_editor.selectedGuide() ? kGuideSelected
-                            : Options::instance().color(guides[i].preset ? QStringLiteral("doc/guides/presetColor")
+                            : Options::instance().color(guides[i].preset || guides[i].layout ? QStringLiteral("doc/guides/presetColor")
                                                                          : QStringLiteral("doc/guides/color")));
     }
     if (m_guidePreview)

@@ -23,6 +23,7 @@ Ce chapitre décrit les formats de fichier que TANGENTA lit et écrit, et expliq
 ### Ouvrir et importer {#import}
 
 - **Fichier > Ouvrir …** (`Ctrl+O`) ouvre un fichier comme document distinct. Les fichiers vectoriels (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) reçoivent un nouveau document à leur format de page ; chaque page du fichier devient une page du document. Les images s'ouvrent dans un nouveau document A4.
+- Si TANGENTA est déjà lancé, un double-clic sur un fichier dans l'Explorateur l'ouvre dans le programme en cours et ramène sa fenêtre au premier plan ; aucun second programme ne démarre. Si une boîte de dialogue est ouverte, le fichier s'ouvre dès qu'elle est fermée. Avec `tangenta --new-instance`, vous lancez volontairement un second programme.
 - **Fichier > Importer …** (`Ctrl+I`) place un ou plusieurs fichiers dans le document actif. Un fichier vectoriel arrive sous forme de groupe sur la page active. S'il comporte plusieurs pages (par exemple un PDF), la boîte de dialogue **Importer des pages** demande lesquelles : **Toutes les pages**, **Une seule page :** ou **Pages de :** … **à** …. Une seule page arrive sur la page active, plusieurs pages arrivent comme nouvelles pages à la suite ; le contenu existant reste inchangé (voir [Importer des pages](#dlg-import-pages)).
 
 Si un fichier TANGENTA contient plusieurs fois le même numéro d'objet (par exemple à cause d'un script qui génère des fichiers), TANGENTA rend les numéros uniques à l'ouverture. Les références comme le texte sur un tracé, les clones et les connecteurs pointent alors vers l'objet de la même page. Un message indique combien de numéros et de références ont été ajustés ; vérifiez le document et enregistrez-le. Le texte sur un tracé ne suit qu'un tracé situé sur la même page ou sur la page maître.
@@ -269,12 +270,44 @@ Certains paramètres nécessitent Ghostscript : la sortie CMJN et en niveaux de 
 
 > **Procédure :** pas à pas dans [Imprimer sur votre propre imprimante](18-ablaeufe.md#workflow-print).
 
-- **Fichier > Imprimer …** (`Ctrl+P`) ouvre la boîte de dialogue d'impression du système. Vous pouvez imprimer toutes les pages, la page active ou une plage de pages.
-- **Fichier > Aperçu avant impression …** affiche les pages avant l'impression, voir ci-dessous.
+**Fichier > Imprimer …** (`Ctrl+P`) ouvre la boîte de dialogue d'impression. À gauche, quatre onglets définissent ce qui est imprimé et comment ; à droite, un **aperçu** montre la feuille : le papier au bon format et dans la bonne orientation, avec la page dessus et la marge non imprimable de l'imprimante hachurée. La ligne dessous indique le papier, l'orientation, l'échelle et la feuille, par exemple « A4 paysage · 100 % · Feuille 1 sur 8 ». Avec ◀ et ▶, vous feuilletez les feuilles. Si la page est réduite ou coupée, le cadre et la ligne deviennent rouges. L'aperçu suit chaque modification.
 
-Sous **Outils > Options > Global > Impression**, vous définissez si seule la page active est imprimée par défaut. Sous **Compatibilité des pilotes**, **L'imprimante peut adapter les formats de page du document** détermine comment la page est placée sur le papier : sans cette option, la feuille est centrée sur le papier et réduite si nécessaire. Le texte est toujours imprimé sous forme de courbes.
+**Le papier suit la page.** Avec **Page : Adapter l'orientation** (par défaut), le papier pivote d'une feuille à l'autre : les pages en paysage vont sur du papier en paysage, les pages en portrait sur du papier en portrait, même si elles alternent dans le même travail. Si un pilote d'imprimante n'accepte pas le changement en cours de travail, TANGENTA fait pivoter le contenu de 90° au lieu de le réduire. Il en va de même pour l'aperçu avant impression et le publipostage.
 
-Les étiquettes et les dispositions comme « Livre » des options du document sont réparties sur les feuilles à l'impression.
+### Général
+
+| Zone | Réglage |
+|---|---|
+| **Destination** | **Imprimante :** (l'imprimante par défaut est présélectionnée, la dernière utilisée est mémorisée) avec **Réglages de l'imprimante …** (ouvre la boîte de dialogue du système avec les réglages du pilote ; ce qu'elle renvoie s'applique). **Page :** **Adapter l'orientation** (l'orientation effective figure entre parenthèses), **Portrait** ou **Paysage**. S'y ajoutent **État**, **Position** et **Commentaire** de l'imprimante. **Imprimer dans un fichier (PDF)** demande un nom de fichier à l'impression. |
+| **Plage d'impression** | **Toutes les pages**, **Page actuelle**, **Sélection** (seulement les objets sélectionnés) ou **Pages :** avec une saisie comme `1-3, 5`. S'y ajoutent **Paires et impaires**, **Impaires seulement** ou **Paires seulement** (pour Toutes les pages et Pages, par exemple pour l'impression recto verso à la main). Une saisie non valide devient rouge. |
+| **Copies** | **Nombre de copies :** et **Assembler** (1-2-3, 1-2-3 au lieu de 1-1, 2-2, 3-3) ; le croquis montre les piles. |
+| **Imprimer comme image** | Envoie chaque page à l'imprimante comme image, avec la résolution choisie (**ppp**) ; cela aide avec les imprimantes qui rendent mal les lignes, les dégradés ou les polices. |
+
+Sous les onglets, vous réglez le **Style d'impression** : des réglages enregistrés pour le papier, l'orientation, la taille, le recto verso et la couleur. **Standard TANGENTA** est la valeur par défaut. Si vos réglages diffèrent de tous les styles, **Modifié (non enregistré)** s'affiche ; **Enregistrer sous …** crée un style personnel, **Supprimer** le retire. Les styles valent pour tous les documents.
+
+### Couleur
+
+**Couleur**, **Niveaux de gris** ou **Noir et blanc**. TANGENTA convertit lui-même les niveaux de gris et le noir et blanc (la page est pour cela imprimée comme image, l'aperçu l'affiche déjà ainsi ; vous réglez la résolution sous **Imprimer comme image** dans l'onglet Général).
+
+### Mise en page
+
+| Zone | Réglage |
+|---|---|
+| **Papier et taille** | **Papier :** **Comme le document** ou l'un des formats que l'imprimante connaît. Si l'imprimante n'a pas le papier de la page, une remarque figure dans l'onglet Problèmes et la page va sur le papier par défaut. **Taille :** **Taille réelle (100 %)** (par défaut), **Ajuster au papier** ou **Taille personnalisée** en pourcentage. La page est centrée sur le papier. |
+| **Recto verso** | **Désactivé**, **Bord long** ou **Bord court**, seulement si l'imprimante en est capable. |
+| **Imposition** | Montre comment les pages arrivent sur la feuille : la disposition (**Pleine page**, **Livre**, **Livret** …) ou la planche d'étiquettes, le format de feuille et le nombre de feuilles. **Imposition …** ouvre l'[imposition](#dlg-imposition) ; vous y réglez aussi les traits de coupe, le fond perdu et les repères de pliage. |
+
+### Problèmes
+
+L'onglet s'appelle **Aucun problème** ou **n problèmes**, avec un signe d'avertissement. Il vérifie la plage d'impression choisie comme le [contrôle avant l'impression](21-einfach.md#simple-print-check) (texte au bord, petite police, faible contraste, images à faible résolution, champs oubliés, CI) et, en plus, les réglages : page et papier d'orientation différente avec une orientation fixe, page plus grande que le papier à 100 % (elle serait coupée) et réduction. Un clic sur un constat affiche l'endroit dans le document.
+
+### Boutons
+
+**Aperçu avant impression** ouvre le grand aperçu avec les mêmes réglages, le bouton **»** à côté affiche ou masque l'aperçu à droite (TANGENTA s'en souvient), **Imprimer** imprime, **Annuler** ferme, **Appliquer** mémorise les réglages sans imprimer, **Aide** (`F1`) ouvre cette section. TANGENTA mémorise dans le document la plage, les copies, l'orientation et la taille (**Document** sous **Outils > Options**), et pour tous les documents la dernière imprimante utilisée.
+
+Sous **Outils > Options > Global > Impression**, vous définissez si seule la page active est imprimée par défaut, quel style d'impression s'applique et comment le papier s'oriente par défaut (**Orientation du papier à l'impression**, valable pour le publipostage et l'impression sans boîte de dialogue). Sous **Compatibilité des pilotes**, **L'imprimante peut adapter les formats de page du document** détermine si le papier prend le format de la feuille ; sans cette option, le papier de l'imprimante reste, la feuille est centrée dessus et réduite si nécessaire. Le texte est toujours imprimé sous forme de courbes.
+
+Les étiquettes et les dispositions comme « Livre » des options du document sont réparties sur les feuilles à l'impression (pour les étiquettes avec position de départ, remplissage et bords, voir [Étiquettes](#label-printing)).
 
 ### Aperçu avant impression {#dlg-print-preview}
 
@@ -282,29 +315,81 @@ Les étiquettes et les dispositions comme « Livre » des options du document so
 
 Pour l'impression et l'exportation, les objets 3D sont calculés dans la résolution de la sortie et découpés nettement selon leur contour en tracé vectoriel ; voir [La 3D à l'impression et à l'exportation](07-effekte.md#print-3d).
 
+## Configurer la planche d'étiquettes {#dlg-label-stock}
+
+La boîte de dialogue pour les étiquettes personnelles et les dimensions de planche : voir [Étiquettes](#labels).
+
 ## Étiquettes {#labels}
 
 > **Procédure :** pas à pas dans [Cartes de visite et étiquettes sur une feuille](18-ablaeufe.md#workflow-step-repeat).
 
-Pour les planches d'étiquettes (étiquettes d'adresse, badges nominatifs, autocollants), choisissez **Étiquettes** sous **Outils > Options … > Document > Étiquette** et sélectionnez la planche dans la liste **Types d'étiquettes** d'après le fabricant et la référence. À droite, un aperçu montre la planche avec toutes les étiquettes.
+Pour les planches d'étiquettes (étiquettes d'adresse, badges nominatifs, autocollants, étiquettes de CD), choisissez **Étiquettes** sous **Outils > Options … > Document > Étiquette** et sélectionnez la planche dans l'arborescence **Types d'étiquettes**. Le catalogue comprend environ 1500 planches de plus de 30 fabricants (Avery, Avery Zweckform, Herma, Endisch, Rayfilm, Online Labels, Dymo, Brother et d'autres), avec des étiquettes rectangulaires, rondes et ovales et des disques CD/DVD en A4, Letter et d'autres formats de planche. Les données des modèles proviennent de la base de modèles gLabels (licence MIT).
 
-- Avec **OK**, chaque page du document prend la taille d'une étiquette. Créez une page par étiquette. Le [publipostage](#dlg-print-merge) ne répartit pas ses enregistrements sur les étiquettes ; il sort chaque page sur une feuille distincte.
-- À l'impression, chaque page est placée sur l'étiquette suivante de la planche ; lorsque la planche est pleine, une nouvelle planche commence.
-- **Personnaliser l'étiquette …** vous permet de saisir les dimensions vous-même, voir ci-dessous. La planche s'appelle alors « Personnalisé ».
-- **Papier normal** revient en arrière : chaque page est de nouveau imprimée comme une feuille entière.
+- **Champ de recherche** au-dessus de l'arborescence : saisissez le fabricant, la référence ou la taille, par exemple « L7160 », « Zweckform », « 70 x 37 », « rond » ou « CD ». Tous les mots doivent correspondre. L'arborescence n'affiche que les résultats ; sous **Étiquettes personnalisées** figurent vos planches enregistrées.
+- Chaque entrée s'appelle « Référence – largeur × hauteur mm, n par planche ». À droite, l'aperçu montre la planche avec toutes les étiquettes dans leur forme (coins arrondis, cercles, trou de CD) ; dessous figure une ligne comme « 63,5 × 38,1 mm · 3 × 7 = 21 par planche · A4 ».
+- Avec **OK**, chaque page du document prend la taille d'une étiquette. Créez une page par étiquette.
+- **Personnaliser l'étiquette …** vous permet de saisir les dimensions vous-même, voir ci-dessous.
+- **Papier normal** revient en arrière : chaque page est de nouveau imprimée comme une feuille entière ; l'arborescence et les boutons sont alors grisés.
+- Pour les étiquettes rondes, ovales et arrondies, la zone de dessin montre la forme sous forme de ligne de repère en pointillés (seulement avec **Afficher la marge de page**). Ce qui se trouve à l'extérieur est assombri et omis à l'impression.
+
+### À l'impression {#label-printing}
+
+Sous **À l'impression** sur la page **Étiquette**, vous réglez comment les pages arrivent sur la planche :
+
+| Réglage | Effet |
+|---|---|
+| **Commencer à l'étiquette n° :** | pour les planches entamées : la première étiquette imprimée ; les emplacements précédents restent vides. L'aperçu les montre en gris. |
+| **Chaque page :** **occupe une étiquette** | chaque page va sur la prochaine étiquette libre ; lorsque la planche est pleine, une nouvelle commence |
+| **Chaque page :** **remplit toute la planche** | la même étiquette sur tous les emplacements ; chaque page donne une planche distincte (la première à partir de la position de départ) |
+| **Chaque page :** **est imprimée plusieurs fois** | chaque page est placée n fois de suite sur la planche |
+| **Imprimer aussi les bords des étiquettes** | dessine les bords de toutes les étiquettes ; pour un essai sur du papier ordinaire |
+
+**Fichier > Imprimer …** et l'aperçu avant impression répartissent ainsi les pages sur les planches. Cela vaut aussi pour l'**exportation** en PDF (**Fichier > Exporter …**, format PDF) : sous **Étiquettes**, choisissez **Planches d'étiquettes (pour l'impression)** (par défaut, une page PDF par planche) ou **Étiquettes individuelles** (une page PDF par étiquette).
+
+Dans « Simple », cela se fait avec l'onglet **Étiquettes** de la barre latérale : **Importer …** (l'importation adapte l'étiquette aux colonnes de la liste), les colonnes figurent comme {champs} dans l'étiquette, et chaque étiquette peut être modifiée séparément (voir [Étiquettes](21-einfach.md#simple-labels)) ; l'affectation est ensuite un publipostage ordinaire avec les noms de colonne comme {champs}.
+
+### Les étiquettes dans les menus et le menu fixe {#labels-dock}
+
+L'assistant **Pour quoi avez-vous besoin d'étiquettes ?** (usage, puis planche) se lance dans les deux perspectives avec **Fichier > Nouvelles étiquettes …** (sous **Nouveau à partir d'un modèle …**), même sans document ouvert, et avec la tuile **Étiquettes** de la page d'accueil. Le menu **Outils > Étiquettes** contient :
+
+- **Nouvelles étiquettes …** : comme dans le menu Fichier.
+- **Importer la liste …** : récupère la liste d'adresses (CSV, Excel, Calc). Avant la reprise, vous vérifiez dans la boîte de dialogue [Importer la liste](21-einfach.md#simple-labels-import) les en-têtes de colonnes et les noms des champs.
+- **Nouvelle étiquette** (`Ctrl+Entrée`) : crée une étiquette de plus.
+- **Changer de planche d'étiquettes …** : choisir une autre planche ; la taille de tous les modèles de la planche change en même temps.
+- **Menu fixe Étiquettes** : affiche ou masque le menu fixe.
+- **Essai d'impression** et **Imprimer les étiquettes …**.
+
+Ce qu'un document d'étiquettes requiert est grisé sans un tel document ; la barre d'état en indique la raison.
+
+Dans toutes les perspectives sauf « Simple » (aussi Illustrator et InDesign), le menu fixe **Étiquettes** s'ouvre à droite dès qu'un document d'étiquettes devient actif (aussi après l'ouverture d'un fichier) ; pour les autres documents, il est masqué. Dans « Simple », les mêmes sections figurent dans l'onglet **Étiquettes** de la barre latérale (voir [Étiquettes](21-einfach.md#simple-labels)). Il suit le déroulement du travail de haut en bas : **choisir la planche, récupérer la liste, concevoir l'étiquette, imprimer**. Quatre sections numérotées se suivent ; leur en-tête (flèche, numéro, titre, à droite un résumé discret) déplie et replie la section, TANGENTA s'en souvient, et tout le menu fixe défile si la place manque. Les commandes figurent comme symboles plats dans une barre d'outils chacune (le nom figure dans l'info-bulle), les choix comme lignes avec le libellé à gauche ; des boutons encadrés n'existent que pour **Essai d'impression** et **Imprimer …**. Chaque commande n'apparaît qu'une fois :
+
+1. **Planche :** le nom de la planche (« Avery 7160 ») et, à droite, le lien **Changer de planche …** ; la taille et le nombre par planche (« 64 × 38,1 mm · 21 par planche ») figurent dans l'en-tête.
+2. **Liste :** une barre d'outils avec les symboles **Importer …** (avec texte et en bleu si la liste est vide), **Nouvelle étiquette**, **Supprimer la ligne** et **Colonnes** (menu, qui contient aussi **Générer des numéros …**), avec à droite la navigation **‹ 4 sur 7 ›**. Dessous, le tableau ; la ligne choisie est l'étiquette actuelle dans la zone de dessin. Combien de fois une étiquette est imprimée figure dans la colonne **Quantité** du tableau. **Nouvelle étiquette** (aussi `Ctrl+Entrée`) crée une nouvelle étiquette après celle choisie ; les champs de la liste (adresses) restent vides, les textes fixes du modèle sont repris.
+3. **Conception :** en haut **Insérer un champ** (menu) et **Comme les autres** ; dessous les lignes **Affichage** (**Données** ou **Champs** : les valeurs de la liste ou les champs sous la forme {Nom} ; vous saisissez de nouveaux {champs} dans les deux vues), **S'applique à** (**Toutes** ou **Celle-ci seulement**) et **Modèle** (choix). S'il y a quelque chose à signaler (« L'étiquette 4 conserve sa propre couleur · **Modifier là aussi** »), la ligne de remarque figure dessous.
+4. **Imprimer :** en haut une barre d'outils avec **Emplacements utilisés** et le bouton crayon à côté, à droite « Planche 1 sur 2 » avec **‹ ›** pour feuilleter (aussi avec la molette de la souris sur le papier) ; dessous toute la planche en aperçu (un clic sur une étiquette y mène), en bas à droite **Essai d'impression** et **Imprimer …** (en bleu). Le crayon (ou un clic sur **Emplacements utilisés**) active le marquage : le bouton reste enfoncé en bleu, une fine barre d'information bleue montre le mode d'emploi et **Terminé**, la zone autour de la planche a un bord bleu, et **Essai d'impression** et **Imprimer …** attendent que vous cliquiez sur **Terminé**. Si des emplacements sont déjà marqués, on lit par exemple « Emplacements utilisés : 9 ».
+
+Dans la zone de dessin, vous modifiez l'étiquette actuelle avec tous les outils ; `Pg préc` et `Pg suiv` feuillettent. Ce que font **Affichage** et **S'applique à** est décrit sous [Section 3 « Conception »](21-einfach.md#simple-labels-strip). Si vous fermez le menu fixe, il reste fermé pour ce document ; **Outils > Étiquettes > Menu fixe Étiquettes** ou **Fenêtre > Menu fixe** le ramènent. Comme tout menu fixe, il peut être déplacé et détaché, et reste utilisable comme fenêtre flottante.
+
+Le [publipostage](#dlg-print-merge) place chaque enregistrement sur l'étiquette suivante : enregistrements fois pages du document donnent les étiquettes, avec position de départ et bords comme ci-dessus. **Remplit toute la planche** et **plusieurs fois** ne s'appliquent pas alors.
 
 ### Personnaliser l'étiquette {#dlg-label-custom}
 
-Si votre planche ne figure pas dans la liste ou si l'imprimante imprime de façon décalée, saisissez vous-même les dimensions sous **Outils > Options … > Document > Étiquette** avec **Personnaliser l'étiquette …** (prérempli avec la planche choisie) :
+Si votre planche ne figure pas dans le catalogue ou si l'imprimante imprime de façon décalée, saisissez vous-même les dimensions sous **Outils > Options … > Document > Étiquette** avec **Personnaliser l'étiquette …** (prérempli avec la planche choisie). L'aperçu de la boîte de dialogue suit chaque saisie.
 
 | Champ | Effet |
 |---|---|
-| **Largeur d'étiquette (mm) :**, **Hauteur d'étiquette (mm) :** | taille d'une étiquette ; chaque page prend cette taille |
-| **Colonnes :**, **Lignes :** | nombre d'étiquettes côte à côte et l'une sous l'autre sur une planche |
-| **Marge gauche (mm) :**, **Marge supérieure (mm) :** | distance de la première étiquette par rapport au bord gauche ou supérieur de la feuille ; vous compensez ainsi une imprimante qui imprime de façon décalée |
-| **Espacement des colonnes (mm) :**, **Espacement des lignes (mm) :** | espace entre les étiquettes |
+| **Planche :** | A4, Letter, Legal, A5, A6, A3 ou **Taille personnalisée …** avec **Largeur de la planche** et **Hauteur de la planche** |
+| **Forme :** | **Rectangle** (avec **Rayon des coins**), **Rond** (un **Diamètre**), **Ovale** ou **CD/DVD** (diamètre et **Diamètre du trou**) |
+| **Largeur de l'étiquette**, **Hauteur de l'étiquette** | taille d'une étiquette ; chaque page prend cette taille |
+| **Colonnes**, **Lignes** | nombre d'étiquettes côte à côte et l'une sous l'autre sur une planche |
+| **Marge gauche**, **Marge droite**, **Marge supérieure**, **Marge inférieure** | distance de la grille par rapport aux bords de la feuille ; vous compensez ainsi une imprimante qui imprime de façon décalée |
+| **Espacement horizontal**, **Espacement vertical** | espace entre les étiquettes |
 
-L'aperçu de la page des options montre la planche avec toutes les étiquettes.
+Trois modes vont ensemble : sans coche, vous saisissez **Marge gauche**, **Marge supérieure** et les espacements ; TANGENTA calcule les marges droite et inférieure. **Marges automatiques (grille centrée)** calcule toutes les marges à partir des espacements. **Espacement automatique** calcule les espacements à partir des marges ; avec **Marges égales**, la marge droite est la même que la gauche et l'inférieure la même que la supérieure.
+
+Si les étiquettes ne tiennent pas sur la planche, une remarque rouge figure dans la boîte de dialogue et **OK** est bloqué.
+
+**Enregistrer comme étiquette personnalisée …** range la planche sous un nom ; elle figure ensuite pour tous les documents sous **Étiquettes personnalisées**. **Supprimer** retire à nouveau une planche enregistrée.
 
 Si le même motif doit figurer plusieurs fois sur du papier normal ou du carton sans créer une page pour chaque exemplaire, utilisez lors de l'[imposition](#dlg-imposition) la disposition **Répéter la pose (p. ex. cartes de visite)**.
 
@@ -320,6 +405,8 @@ Le publipostage imprime un document plusieurs fois avec des données variables, 
 4. Avec **Aperçu de l’enregistrement :** ou un clic dans le tableau, la zone de dessin montre à quoi ressemble un enregistrement. **Afficher les champs** affiche de nouveau les champs.
 5. Si nécessaire, limitez la sortie sous **Enregistrements :**, par exemple « 1-3, 7 ». Vide signifie tous.
 6. **Enregistrer en PDF …** écrit tous les enregistrements dans un seul PDF (chaque enregistrement avec toutes les pages), **Imprimer …** les envoie à l'imprimante.
+
+Si une [planche d'étiquettes](#labels) est choisie sous **Document > Étiquette**, chaque enregistrement va sur l'étiquette suivante ; les planches sont remplies, avec la position de départ **Commencer à l'étiquette n°** pour les planches entamées.
 
 La boîte de dialogue indique quels champs le document contient et lesquels n'ont pas de colonne dans le tableau. Les champs sans colonne restent inchangés.
 

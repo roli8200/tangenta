@@ -33065,6 +33065,38 @@ private slots:
         QVERIFY(dialogSeen && browserSeen && clicked);
         QVERIFY(!QApplication::activeModalWidget());
         QVERIFY2(int(ed.pickableObjects().size()) > before, qPrintable(QString::number(ed.pickableObjects().size())));
+        // Hier ohne die Felder von «Einfach»: Hilfslinien an den Kanten der Felder (Layout-Linien), Rückgängig nimmt sie mit
+        auto layoutGuides = [&ed] {
+            int n = 0;
+            for (const Guide& g : ed.currentPage().guides())
+                n += g.layout ? 1 : 0;
+            return n;
+        };
+        const int lines = layoutGuides();
+        QVERIFY2(lines >= 2, qPrintable(QString::number(lines)));
+        QVERIFY(!window.findChild<SimpleSidebar*>()->layoutGuides()); // nur während des Dialogs
+        for (const Guide& g : ed.currentPage().guides())
+            if (g.layout) {
+                QVERIFY(g.isHorizontal() || g.isVertical());
+                const double at = g.isVertical() ? g.anchor.x() : g.anchor.y();
+                const double limit = g.isVertical() ? ed.currentPage().size().width() : ed.currentPage().size().height();
+                QVERIFY2(at > 0.4 && at < limit - 0.4, qPrintable(QString::number(at)));
+            }
+        {
+            // gespeichert und wieder geladen: bleiben Layout-Linien
+            const QJsonObject json = serial::toJson(ed.currentPage());
+            auto back = serial::fromJson(json, serial::Ids::Keep);
+            const auto* page = back ? node_cast<Page>(back.get()) : nullptr;
+            QVERIFY(page);
+            QCOMPARE(page->guides(), ed.currentPage().guides());
+        }
+        const int withGuides = int(ed.pickableObjects().size());
+        ed.document().undo();
+        QCOMPARE(layoutGuides(), 0);
+        QCOMPARE(int(ed.pickableObjects().size()), before);
+        ed.document().redo();
+        QCOMPARE(layoutGuides(), lines);
+        QCOMPARE(int(ed.pickableObjects().size()), withGuides);
         // Ein Befehl aus dem Menü wirkt wie vorher: Strichcode
         const int withLayout = int(ed.pickableObjects().size());
         window.findChild<QAction*>(QStringLiteral("editInsertBarcode"))->trigger();
@@ -33073,11 +33105,19 @@ private slots:
         // KI-Assistent: gleich nach «Ausrichten an», fünf Einträge
         auto* aiButton = window.findChild<QToolButton*>(QStringLiteral("aiAssistantButton"));
         QVERIFY(aiButton && aiButton->isVisible() && aiButton->text() == QStringLiteral("KI-Assistent") && !aiButton->icon().isNull());
+        // gleich hoch wie «Ausrichten an» daneben
+        auto* snapButton = window.findChild<QToolButton*>(QStringLiteral("snapButton"));
+        QVERIFY(snapButton);
+        QCOMPARE(aiButton->height(), snapButton->height());
+        QCOMPARE(aiButton->sizeHint().height(), snapButton->sizeHint().height());
         QToolBar* standard = window.findChild<QToolBar*>(QStringLiteral("standard"));
         QStringList bar;
         for (QAction* a : standard->actions())
             bar << a->objectName();
-        QCOMPARE(bar.indexOf(QStringLiteral("@ai")), bar.indexOf(QStringLiteral("@snap")) + 1);
+        // nach «Ausrichten an» ein Trennstrich, dann der KI-Assistent
+        const int snapAt = int(bar.indexOf(QStringLiteral("@snap")));
+        QCOMPARE(bar.indexOf(QStringLiteral("@ai")), snapAt + 2);
+        QVERIFY(standard->actions().at(snapAt + 1)->isSeparator());
         QCOMPARE(ids(aiButton->menu()), (QStringList{QStringLiteral("aiCreateContent"), QStringLiteral("bitmapAiGenerate"),
                                                      QStringLiteral("bitmapAiOptimize"), QStringLiteral("bitmapAiExpand"),
                                                      QStringLiteral("bitmapUpscale")}));
@@ -44867,6 +44907,78 @@ private slots:
         QCOMPARE(Color::fromHex(page.pixelColor(150, 340).name()), std::optional<Color>(b->palette.colors[std::size_t(ds::Role::Background)]));
         QCOMPARE(Color::fromHex(page.pixelColor(150, 10).name()), std::optional<Color>(b->palette.colors[std::size_t(ds::Role::Main)]));
         QCOMPARE(Color::fromHex(page.pixelColor(30, 180).name()), std::optional<Color>(b->palette.colors[std::size_t(ds::Role::Second)]));
+    }
+
+    // Markenstile halten die Schrift lesbar (ROKA 24.12.2026, «Wald» färbte den Titel hellgrün auf Weiss, dunkle
+    // Paletten liessen Mengentext dunkel auf dunklem Grund): jedes Branding auf Layouts mit Texten, danach meldet die
+    // Druckprüfung keinen schwachen Kontrast, den es vorher nicht gab. Jedes 25. Layout; VEK_BRANDING_SWEEP=n prüft jedes
+    // n-te (1 = alle 325, etwa eine Stunde)
+    void brandingKeepsTextReadable()
+    {
+        namespace ds = simple::docstyle;
+        printcheck::Settings s;
+        s.pages = {0};
+        s.ci = false;
+        s.preflight = false;
+        const int every = std::max(1, qEnvironmentVariableIsSet("VEK_BRANDING_SWEEP") ? qEnvironmentVariableIntValue("VEK_BRANDING_SWEEP") : 25);
+        Options::instance().attach(m_editor.get()); // Seitenhintergrund (doc/background) für die Zeichenfläche
+        auto weakIds = [this, &s] {
+            QHash<NodeId, double> out;
+            for (const printcheck::Finding& f : printcheck::run(*m_canvas, s))
+                if (f.kind == printcheck::Kind::WeakContrast)
+                    out.insert(f.object, f.value);
+            return out;
+        };
+        QStringList weak;
+        int runs = 0, layouts = 0;
+        QElapsedTimer timer;
+        timer.start();
+        const QList<basiclayout::Layout>& catalog = basiclayout::all();
+        for (int li = 0; li < catalog.size(); ++li) {
+            const basiclayout::Layout& l = catalog[li];
+            const bool named = l.id == QLatin1String("pt-top") || l.id == QLatin1String("pt-left") || l.id == QLatin1String("flyer-hero");
+            if (!named && li % every != 0)
+                continue;
+            ++layouts;
+            QSizeF size(148, 210);
+            for (const QSizeF& candidate : {QSizeF(148, 210), QSizeF(210, 148), QSizeF(210, 210), QSizeF(85, 55), QSizeF(210, 297)})
+                if (basiclayout::suits(l, candidate)) {
+                    size = candidate;
+                    break;
+                }
+            m_editor->setDocument(std::make_unique<Document>(size), QString());
+            Editor& ed = *m_editor;
+            QVERIFY(!ed.applyPageLayout(simple::makeLayout(l.id, ed), true, QStringLiteral("Layout")).isEmpty());
+            const QHash<NodeId, double> baseline = weakIds(); // schon im Layout (z. B. weisse Schrift auf leerem Fotorahmen)
+            const QJsonObject original = serial::toJson(ed.currentPage());
+            for (const ds::Branding& b : ds::brandings()) {
+                const int undo = ed.document().undoCount();
+                ds::applyBranding(ed, b);
+                QVERIFY(ed.document().undoCount() <= undo + 1); // ein Rückgängig-Schritt
+                ++runs;
+                const QHash<NodeId, double> now = weakIds();
+                for (auto it = now.cbegin(); it != now.cend(); ++it)
+                    if (!baseline.contains(it.key()) || it.value() < baseline.value(it.key()) - 0.05) {
+                        const auto* t = ed.document().findAs<TextObject>(it.key());
+                        weak << QStringLiteral("%1 / %2: %3 : 1 %4").arg(l.id, b.id, QString::number(it.value(), 'f', 1),
+                                                                          t ? t->plainText().left(24) : QString());
+                    }
+                while (ed.document().undoCount() > undo)
+                    ed.document().undo();
+                QVERIFY2(serial::toJson(ed.currentPage()) == original, qPrintable(l.id + QLatin1String(" / ") + b.id)); // ganz zurück
+            }
+        }
+        qInfo().noquote() << layouts << "Layouts," << runs << "Läufe," << timer.elapsed() << "ms," << weak.size() << "schwach";
+        for (const QString& w : weak.mid(0, 80))
+            qInfo().noquote() << w;
+        QVERIFY2(weak.isEmpty(), qPrintable(weak.mid(0, 5).join(QLatin1String("; "))));
+        // «Wald» auf «Foto oben, Angebot unten» (Video 75): der Titel bleibt grün, nur dunkler
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(148, 210)), QString());
+        Editor& ed = *m_editor;
+        const QList<NodeId> placed = ed.applyPageLayout(simple::makeLayout(QStringLiteral("flyer-hero"), ed), true, QStringLiteral("Layout"));
+        QVERIFY(!placed.isEmpty());
+        QVERIFY(ds::applyBranding(ed, *ds::findBranding(QStringLiteral("wald"))) > 0);
+        QVERIFY(weakIds().isEmpty());
     }
 
     // Hover-Vorschau: nach kurzer Verzögerung ein grosses Fenster mit der Beispielseite, ohne Fokus, im Bildschirm; beim

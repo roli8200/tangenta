@@ -96,6 +96,7 @@ a { color: #1f5fae; }
 <h3 id="import"><a name="import"></a>Abrir e importar</h3>
 <ul>
 <li><strong>Archivo &gt; Abrir …</strong> (<code>Ctrl+O</code>) abre un archivo como documento independiente. Los archivos vectoriales (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) reciben un documento nuevo con su tamaño de página; cada página del archivo se convierte en una página del documento. Las imágenes se abren en un documento A4 nuevo.</li>
+<li>Si TANGENTA ya está en marcha, un doble clic en un archivo del Explorador lo abre en el programa en ejecución y trae su ventana al frente; no se inicia un segundo programa. Si hay un cuadro de diálogo abierto, el archivo se abre en cuanto se cierre. Con <code>tangenta --new-instance</code> inicia a propósito un segundo programa.</li>
 <li><strong>Archivo &gt; Importar …</strong> (<code>Ctrl+I</code>) coloca uno o varios archivos en el documento actual. Un archivo vectorial llega como grupo a la página actual. Si tiene varias páginas (por ejemplo, un PDF), el cuadro de diálogo <strong>Importar páginas</strong> pregunta cuáles: <strong>Todas las páginas</strong>, <strong>Solo la página:</strong> o <strong>Páginas de:</strong> … <strong>a</strong> …. Una sola página llega a la página actual; varias, como páginas nuevas detrás de ella; lo existente no cambia (consulte <a href="#dlg-import-pages">Importar páginas</a>).</li>
 </ul>
 <p>Si un archivo de TANGENTA contiene el mismo número de objeto más de una vez (por ejemplo, procedente de un script que genera archivos), TANGENTA hace que los números sean únicos al abrirlo. Las referencias como el texto en trayecto, los clones y los conectores apuntan entonces al objeto de la misma página. Un mensaje indica cuántos números y referencias se han ajustado; revise el documento y guárdelo. El texto en trayecto solo sigue un trayecto situado en la misma página o en la página maestra.</p>
@@ -542,28 +543,141 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <blockquote>
 <p><strong>Procedimiento:</strong> paso a paso en <a href="18-ablaeufe.html#workflow-print">Imprimir en su propia impresora</a>.</p>
 </blockquote>
-<ul>
-<li><strong>Archivo &gt; Imprimir …</strong> (<code>Ctrl+P</code>) abre el cuadro de diálogo de impresión del sistema. Puede imprimir todas las páginas, la página actual o un rango de páginas.</li>
-<li><strong>Archivo &gt; Vista previa de impresión …</strong> muestra las páginas antes de imprimir; consulte más abajo.</li>
-</ul>
-<p>En <strong>Herramientas &gt; Opciones &gt; Global &gt; Imprimir</strong> se especifica si de forma predeterminada solo se imprime la página actual. En <strong>Compatibilidad del controlador</strong>, <strong>La impresora puede ajustar los tamaños de página del documento</strong> determina cómo se coloca la página en el papel: sin esta opción, la hoja se centra en el papel y se reduce si es necesario. El texto siempre se imprime como curvas.</p>
-<p>Las etiquetas y las disposiciones como «Libro» de las opciones del documento se distribuyen entre las hojas al imprimir.</p>
+<p><strong>Archivo &gt; Imprimir …</strong> (<code>Ctrl+P</code>) abre el cuadro de diálogo de impresión. A la izquierda se ajusta en cuatro pestañas qué se imprime y cómo; a la derecha, una <strong>Vista previa</strong> muestra la hoja: el papel con la proporción y la orientación correctas, encima la página y, rayado, el borde no imprimible de la impresora. La línea inferior indica papel, orientación, escala y hoja, por ejemplo «A4 horizontal · 100 % · Hoja 1 de 8». Con ◀ y ▶ se recorren las hojas. Si la página se reduce o se recorta, el marco y la línea se tiñen de rojo. La vista previa sigue cada cambio.</p>
+<p><strong>El papel se adapta a la página.</strong> Con <strong>Página: Ajustar orientación</strong> (opción predeterminada), el papel gira por hoja: las páginas en horizontal van a papel en horizontal y las páginas en vertical, a papel en vertical, aunque se alternen en el mismo trabajo. Si un controlador de impresora no admite el cambio en mitad del trabajo, TANGENTA gira el contenido 90° en lugar de reducirlo. Lo mismo vale para la vista previa de impresión y la combinación de correspondencia.</p>
+<h3 id="general"><a name="general"></a>General</h3>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Ajuste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Destino</strong></td>
+<td><strong>Impresora:</strong> (está preseleccionada la predeterminada y se recuerda la última usada) con <strong>Ajustes de la impresora …</strong> (abre el cuadro de diálogo del sistema con los ajustes del controlador; vale lo que devuelva). <strong>Página:</strong> <strong>Ajustar orientación</strong> (entre paréntesis figura la orientación efectiva), <strong>Vertical</strong> u <strong>Horizontal</strong>. Además <strong>Estado</strong>, <strong>Ubicación</strong> y <strong>Comentario</strong> de la impresora. <strong>Imprimir en archivo (PDF)</strong> pide un nombre de archivo al imprimir.</td>
+</tr>
+<tr>
+<td><strong>Intervalo de impresión</strong></td>
+<td><strong>Todas las páginas</strong>, <strong>Página actual</strong>, <strong>Selección</strong> (solo los objetos elegidos) o <strong>Páginas:</strong> con una entrada como <code>1-3, 5</code>. Además <strong>Pares e impares</strong>, <strong>Solo impares</strong> o <strong>Solo pares</strong> (para Todas las páginas y Páginas, por ejemplo para la impresión a doble cara a mano). Una entrada no válida se pone en rojo.</td>
+</tr>
+<tr>
+<td><strong>Copias</strong></td>
+<td><strong>Número de copias:</strong> e <strong>Intercalar</strong> (1-2-3, 1-2-3 en lugar de 1-1, 2-2, 3-3); el esquema muestra las pilas.</td>
+</tr>
+<tr>
+<td><strong>Imprimir como imagen</strong></td>
+<td>Envía cada página a la impresora como imagen con la resolución elegida (<strong>dpi</strong>); ayuda con impresoras que reproducen mal líneas, degradados o fuentes.</td>
+</tr>
+</tbody>
+</table>
+<p>Bajo las pestañas se ajusta el <strong>Estilo de impresión</strong>: ajustes guardados de papel, orientación, tamaño, doble cara y color. <strong>Estándar de TANGENTA</strong> es el predeterminado. Si sus ajustes difieren de todos los estilos, figura <strong>Modificado (sin guardar)</strong>; <strong>Guardar como …</strong> crea un estilo propio y <strong>Eliminar</strong> lo quita. Los estilos valen para todos los documentos.</p>
+<h3 id="color"><a name="color"></a>Color</h3>
+<p><strong>Color</strong>, <strong>Escala de grises</strong> o <strong>Blanco y negro</strong>. TANGENTA convierte por sí mismo la escala de grises y el blanco y negro (para ello la página se imprime como imagen y la vista previa ya la muestra así; la resolución se ajusta en <strong>Imprimir como imagen</strong> de la pestaña General).</p>
+<h3 id="dise-o"><a name="dise-o"></a>Diseño</h3>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Ajuste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Papel y tamaño</strong></td>
+<td><strong>Papel:</strong> <strong>Como el documento</strong> o uno de los tamaños que conoce la impresora. Si la impresora no tiene el papel de la página, la pestaña Problemas lo indica y la página va al papel predeterminado. <strong>Tamaño:</strong> <strong>Tamaño real (100 %)</strong> (predeterminado), <strong>Ajustar al papel</strong> o <strong>Tamaño personalizado</strong> en porcentaje. La página queda centrada en el papel.</td>
+</tr>
+<tr>
+<td><strong>Doble cara</strong></td>
+<td><strong>Desactivado</strong>, <strong>Borde largo</strong> o <strong>Borde corto</strong>, solo si la impresora puede.</td>
+</tr>
+<tr>
+<td><strong>Imposición</strong></td>
+<td>Muestra cómo van las páginas a los pliegos: la disposición (<strong>Página completa</strong>, <strong>Libro</strong>, <strong>Folleto</strong> …) o la hoja de etiquetas, el tamaño del pliego y el número de pliegos. <strong>Imposición …</strong> abre la <a href="#dlg-imposition">imposición</a>; allí también se ajustan marcas de corte, sangrado y marcas de plegado.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="problemas"><a name="problemas"></a>Problemas</h3>
+<p>La pestaña se llama <strong>Sin problemas</strong> o <strong>n problemas</strong>, con un signo de advertencia. Comprueba el intervalo de impresión elegido como la <a href="21-einfach.html#simple-print-check">comprobación previa a la impresión</a> (texto en el borde, letra pequeña, contraste débil, imágenes con poca resolución, marcadores olvidados, CI) y además los ajustes: página y papel con distinta orientación en orientación fija, página más grande que el papel al 100 % (se recorta) y reducción. Un clic en un resultado muestra el lugar en el documento.</p>
+<h3 id="botones"><a name="botones"></a>Botones</h3>
+<p><strong>Vista previa de impresión</strong> abre la vista previa grande con los mismos ajustes; el botón <strong>»</strong> a su lado muestra u oculta la vista previa de la derecha (TANGENTA lo recuerda); <strong>Imprimir</strong> imprime; <strong>Cancelar</strong> cierra; <strong>Aplicar</strong> recuerda los ajustes sin imprimir; <strong>Ayuda</strong> (<code>F1</code>) abre esta sección. TANGENTA recuerda en el documento el intervalo, las copias, la orientación y el tamaño (<strong>Documento</strong> en <strong>Herramientas &gt; Opciones</strong>) y, para todos los documentos, la última impresora usada.</p>
+<p>En <strong>Herramientas &gt; Opciones &gt; Global &gt; Imprimir</strong> se especifica si de forma predeterminada solo se imprime la página actual, qué estilo de impresión rige y cómo se orienta el papel de forma predeterminada (<strong>Orientación del papel al imprimir:</strong>, vale para la combinación de correspondencia y para imprimir sin cuadro de diálogo). En <strong>Compatibilidad del controlador</strong>, <strong>La impresora puede ajustar los tamaños de página del documento</strong> determina si el papel adopta el tamaño del pliego; sin esta opción queda el papel de la impresora, la hoja se centra encima y se reduce si es necesario. El texto siempre se imprime como curvas.</p>
+<p>Las etiquetas y las disposiciones como «Libro» de las opciones del documento se distribuyen entre las hojas al imprimir (en las etiquetas con posición inicial, llenado y bordes; consulte <a href="#label-printing">Etiquetas</a>).</p>
 <h3 id="dlg-print-preview"><a name="dlg-print-preview"></a>Vista previa de impresión</h3>
 <p><strong>Archivo &gt; Vista previa de impresión …</strong> muestra las páginas tal como se imprimirán (todas las páginas, o solo la actual si en <strong>Herramientas &gt; Opciones … &gt; Global &gt; Imprimir</strong> está activado <strong>Imprimir solo la página actual de forma predeterminada</strong>). La barra superior es la vista previa de impresión del sistema: ajustar a la página o ajustar al ancho, zoom, orientación vertical y horizontal, paso de una página a otra, configuración de página e impresión. Las etiquetas y las disposiciones como «Libro» aparecen en sus hojas como al imprimir.</p>
 <p>Para la impresión y la exportación, los objetos 3D se calculan con la resolución de la salida y se recortan con nitidez con su contorno como trazado vectorial; consulte <a href="07-effekte.html#print-3d">3D en impresión y exportación</a>.</p>
+<h2 id="dlg-label-stock"><a name="dlg-label-stock"></a>Configurar la hoja de etiquetas</h2>
+<p>El cuadro de diálogo para etiquetas propias y medidas de hoja: consulte <a href="#labels">Etiquetas</a>.</p>
 <h2 id="labels"><a name="labels"></a>Etiquetas</h2>
 <blockquote>
 <p><strong>Procedimiento:</strong> paso a paso en <a href="18-ablaeufe.html#workflow-step-repeat">Tarjetas de visita y etiquetas en una hoja</a>.</p>
 </blockquote>
-<p>Para hojas de etiquetas (etiquetas de dirección, identificadores con nombre, adhesivos), cambie a <strong>Etiquetas</strong> en <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Etiqueta</strong> y elija la hoja por fabricante y referencia en la lista <strong>Tipos de etiqueta</strong>. A la derecha, una vista previa muestra la hoja con todas las etiquetas.</p>
+<p>Para hojas de etiquetas (etiquetas de dirección, identificadores con nombre, adhesivos, etiquetas de CD), cambie a <strong>Etiquetas</strong> en <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Etiqueta</strong> y elija la hoja en el árbol <strong>Tipos de etiqueta</strong>. El catálogo comprende unas 1500 hojas de más de 30 fabricantes (Avery, Avery Zweckform, Herma, Endisch, Rayfilm, Online Labels, Dymo, Brother y otros) con etiquetas rectangulares, redondas y ovaladas y discos CD/DVD en A4, Letter y otros tamaños de hoja. Los datos de las plantillas proceden de la base de plantillas de gLabels (licencia MIT).</p>
 <ul>
-<li>Con <strong>OK</strong>, cada página del documento adquiere el tamaño de una etiqueta. Diseñe una página por etiqueta. La <a href="#dlg-print-merge">combinación de correspondencia</a> no reparte sus registros entre etiquetas; imprime cada página en una hoja propia.</li>
-<li>Al imprimir, cada página va a la siguiente etiqueta de la hoja; cuando la hoja está llena, empieza una nueva.</li>
-<li><strong>Personalizar etiqueta …</strong> permite introducir las medidas; consulte más abajo. La hoja se llama entonces «Personalizado».</li>
-<li><strong>Papel normal</strong> vuelve atrás: cada página se imprime de nuevo como hoja completa.</li>
+<li><strong>Campo de búsqueda</strong> sobre el árbol: escriba fabricante, referencia o tamaño, por ejemplo «L7160», «Zweckform», «70 x 37», «rund» o «CD». Si escribe varias palabras, deben coincidir todas. El árbol muestra solo los resultados; en <strong>Etiquetas propias</strong> están sus hojas guardadas.</li>
+<li>Cada entrada se llama «Número – ancho × alto mm, n por hoja». A la derecha, la vista previa muestra la hoja con todas las etiquetas en su forma (esquinas redondeadas, círculos, orificio de CD); debajo hay una línea como «63,5 × 38,1 mm · 3 × 7 = 21 por hoja · A4».</li>
+<li>Con <strong>OK</strong>, cada página del documento adquiere el tamaño de una etiqueta. Diseñe una página por etiqueta.</li>
+<li><strong>Personalizar etiqueta …</strong> permite introducir las medidas; consulte más abajo.</li>
+<li><strong>Papel normal</strong> vuelve atrás: cada página se imprime de nuevo como hoja completa; el árbol y los botones quedan atenuados.</li>
+<li>En etiquetas redondas, ovaladas y de esquinas redondeadas, el área de dibujo muestra la forma como línea guía discontinua (solo con <strong>Mostrar borde de página</strong>). Lo que queda fuera está oscurecido y se omite al imprimir.</li>
 </ul>
+<h3 id="label-printing"><a name="label-printing"></a>Al imprimir</h3>
+<p>En <strong>Al imprimir</strong>, en la página <strong>Etiqueta</strong>, se ajusta cómo van las páginas a la hoja:</p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Empezar en la etiqueta n.º:</strong></td>
+<td>para hojas ya empezadas: la primera etiqueta que se imprime; las posiciones anteriores quedan vacías. La vista previa las muestra en gris.</td>
+</tr>
+<tr>
+<td><strong>Cada página:</strong> <strong>ocupa una etiqueta</strong></td>
+<td>cada página va a la siguiente etiqueta libre; cuando la hoja está llena, empieza una nueva</td>
+</tr>
+<tr>
+<td><strong>Cada página:</strong> <strong>llena toda la hoja</strong></td>
+<td>la misma etiqueta en todas las posiciones; cada página da una hoja propia (la primera, desde la posición inicial)</td>
+</tr>
+<tr>
+<td><strong>Cada página:</strong> <strong>se imprime varias veces</strong></td>
+<td>cada página va n veces seguidas a la hoja</td>
+</tr>
+<tr>
+<td><strong>Imprimir también los bordes de las etiquetas</strong></td>
+<td>dibuja los bordes de todas las etiquetas; para una prueba en papel normal</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Archivo &gt; Imprimir …</strong> y la vista previa de impresión distribuyen así las páginas en las hojas. Lo mismo vale al <strong>exportar</strong> como PDF (<strong>Archivo &gt; Exportar …</strong>, formato PDF): en <strong>Etiquetas</strong> elija <strong>Hojas de etiquetas (para imprimir)</strong> (predeterminado, una página PDF por hoja) o <strong>Etiquetas individuales</strong> (una página PDF por etiqueta).</p>
+<p>En «Sencillo» se hace con la pestaña <strong>Etiquetas</strong> de la barra lateral: <strong>Importar …</strong> (la importación adapta la etiqueta a las columnas de la lista), las columnas aparecen como {marcadores} en la etiqueta y cada etiqueta se puede cambiar por separado (consulte <a href="21-einfach.html#simple-labels">Etiquetas</a>); la asignación es después una combinación de correspondencia normal con los nombres de columna como {marcadores}.</p>
+<h3 id="labels-dock"><a name="labels-dock"></a>Etiquetas desde los menús y la ventana acoplable</h3>
+<p>El asistente <strong>¿Para qué necesita etiquetas?</strong> (primero el fin, luego la hoja) se inicia en ambas perspectivas con <strong>Archivo &gt; Etiquetas nuevas …</strong> (bajo <strong>Nuevo desde plantilla …</strong>), también sin documento abierto, y con el mosaico <strong>Etiquetas</strong> de la página de inicio. El menú <strong>Herramientas &gt; Etiquetas</strong> contiene:</p>
+<ul>
+<li><strong>Etiquetas nuevas …</strong>: como en el menú Archivo.</li>
+<li><strong>Importar lista …</strong>: carga la lista de direcciones (CSV, Excel, Calc). Antes de aceptarla, en el cuadro de diálogo <a href="21-einfach.html#simple-labels-import">Importar lista</a> comprueba los encabezados de columna y los nombres de los campos.</li>
+<li><strong>Etiqueta nueva</strong> (<code>Ctrl+Intro</code>): crea otra etiqueta.</li>
+<li><strong>Cambiar hoja de etiquetas …</strong>: elegir otra hoja; el tamaño de todos los diseños de la hoja cambia a la vez.</li>
+<li><strong>Ventana acoplable Etiquetas</strong>: muestra u oculta la ventana acoplable.</li>
+<li><strong>Prueba de impresión</strong> e <strong>Imprimir etiquetas …</strong>.</li>
+</ul>
+<p>Lo que necesita un documento de etiquetas está atenuado sin él; la barra de estado indica el motivo.</p>
+<p>En todas las perspectivas excepto «Sencillo» (también Illustrator e InDesign), la ventana acoplable <strong>Etiquetas</strong> se abre a la derecha en cuanto se activa un documento de etiquetas (también tras abrir un archivo); con otros documentos está oculta. En «Sencillo», las mismas secciones están en la pestaña <strong>Etiquetas</strong> de la barra lateral (consulte <a href="21-einfach.html#simple-labels">Etiquetas</a>). Sigue el flujo de trabajo de arriba abajo: <strong>elegir hoja, cargar lista, diseñar etiqueta, imprimir</strong>. Cuatro secciones numeradas van una bajo otra; su encabezado (flecha, número, título y, a la derecha, un resumen discreto) pliega y despliega la sección, TANGENTA lo recuerda, y toda la ventana acoplable se desplaza si falta espacio. Los comandos están como iconos planos en una fila de herramientas cada uno (el nombre figura en la información sobre herramientas) y las opciones, como filas con el rótulo a la izquierda; solo <strong>Prueba de impresión</strong> e <strong>Imprimir …</strong> son botones con marco. Cada comando aparece exactamente una vez:</p>
+<ol>
+<li><strong>Hoja:</strong> el nombre de la hoja («Avery 7160») y, a la derecha, el enlace <strong>Cambiar hoja …</strong>; el tamaño y el número por hoja («64 × 38,1 mm · 21 por hoja») figuran en el encabezado.</li>
+<li><strong>Lista:</strong> una fila de herramientas con los iconos <strong>Importar …</strong> (con lista vacía, con texto y en azul), <strong>Etiqueta nueva</strong>, <strong>Eliminar fila</strong> y <strong>Columnas</strong> (menú; incluye <strong>Generar números …</strong>), y a la derecha el desplazamiento <strong>‹ 4 de 7 ›</strong>. Debajo, la tabla; la fila elegida es la etiqueta actual en el área de dibujo. Cuántas veces se imprime una etiqueta figura en la columna <strong>Cantidad</strong> de la tabla. <strong>Etiqueta nueva</strong> (también <code>Ctrl+Intro</code>) crea una etiqueta nueva tras la seleccionada; los campos de la lista (direcciones) quedan vacíos y los textos fijos del diseño se conservan.</li>
+<li><strong>Diseñar:</strong> arriba <strong>Insertar campo</strong> (menú) y <strong>Como las demás</strong>; debajo, las filas <strong>Vista</strong> (<strong>Datos</strong> o <strong>Marcadores</strong>: los valores de la lista o los campos como {Nombre}; los {campos} nuevos se escriben en ambas vistas), <strong>Se aplica a</strong> (<strong>Todas</strong> o <strong>Solo esta</strong>) y <strong>Diseño</strong> (selección). Si hay algo que decir («La etiqueta 4 conserva su propio color · <strong>Cambiar también allí</strong>»), la línea de aviso está debajo.</li>
+<li><strong>Imprimir:</strong> arriba, una fila de herramientas con <strong>Posiciones usadas</strong> y el botón del lápiz detrás; a la derecha, «Hoja 1 de 2» con <strong>‹ ›</strong> para desplazarse (también con la rueda del ratón sobre el papel); debajo, la hoja entera como vista previa (un clic en una etiqueta lleva a ella); abajo a la derecha, <strong>Prueba de impresión</strong> e <strong>Imprimir …</strong> (azul). El lápiz (o un clic en <strong>Posiciones usadas</strong>) activa el marcado: el botón queda pulsado en azul, una barra de información azul y estrecha muestra las instrucciones y <strong>Listo</strong>, el área alrededor de la hoja tiene un borde azul, y <strong>Prueba de impresión</strong> e <strong>Imprimir …</strong> esperan hasta que haga clic en <strong>Listo</strong>. Si ya hay posiciones marcadas, figura allí, por ejemplo, «Posiciones usadas: 9».</li>
+</ol>
+<p>En el área de dibujo se edita la etiqueta actual con todas las herramientas; <code>Re Pág</code> y <code>Av Pág</code> recorren las etiquetas. Lo que hacen <strong>Vista</strong> y <strong>Se aplica a</strong> está en <a href="21-einfach.html#simple-labels-strip">Sección 3 «Diseñar»</a>. Si cierra la ventana acoplable, queda cerrada para ese documento; con <strong>Herramientas &gt; Etiquetas &gt; Ventana acoplable Etiquetas</strong> o <strong>Ventana &gt; Ventanas acoplables</strong> la recupera. Como cualquier ventana acoplable, se puede mover y desacoplar; también como ventana flotante sigue siendo utilizable.</p>
+<p>La <a href="#dlg-print-merge">combinación de correspondencia</a> pone cada registro en la etiqueta siguiente: registros por páginas del documento dan las etiquetas, con posición inicial y bordes como arriba. <strong>Llena toda la hoja</strong> y <strong>varias veces</strong> no valen en este caso.</p>
 <h3 id="dlg-label-custom"><a name="dlg-label-custom"></a>Personalizar etiqueta</h3>
-<p>Si su hoja no está en la lista o la impresora imprime desplazado, introduzca usted mismo las medidas en <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Etiqueta</strong> con <strong>Personalizar etiqueta …</strong> (con los valores de la hoja elegida):</p>
+<p>Si su hoja no está en el catálogo o la impresora imprime desplazado, introduzca usted mismo las medidas en <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Etiqueta</strong> con <strong>Personalizar etiqueta …</strong> (con los valores de la hoja elegida). La vista previa del cuadro de diálogo sigue cada entrada.</p>
 <table>
 <thead>
 <tr>
@@ -573,24 +687,34 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </thead>
 <tbody>
 <tr>
-<td><strong>Anchura de etiqueta (mm):</strong>, <strong>Altura de etiqueta (mm):</strong></td>
+<td><strong>Hoja:</strong></td>
+<td>A4, Letter, Legal, A5, A6, A3 o <strong>Tamaño personalizado …</strong> con <strong>Ancho de la hoja</strong> y <strong>Alto de la hoja</strong></td>
+</tr>
+<tr>
+<td><strong>Forma:</strong></td>
+<td><strong>Rectángulo</strong> (con <strong>Radio de esquina</strong>), <strong>Redondo</strong> (un <strong>Diámetro</strong>), <strong>Óvalo</strong> o <strong>CD/DVD</strong> (diámetro y <strong>Diámetro del orificio</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ancho de la etiqueta</strong>, <strong>Alto de la etiqueta</strong></td>
 <td>tamaño de una etiqueta; cada página adquiere este tamaño</td>
 </tr>
 <tr>
-<td><strong>Columnas:</strong>, <strong>Filas:</strong></td>
+<td><strong>Columnas</strong>, <strong>Filas</strong></td>
 <td>cuántas etiquetas hay una al lado de otra y una debajo de otra en una hoja</td>
 </tr>
 <tr>
-<td><strong>Margen izquierdo (mm):</strong>, <strong>Margen superior (mm):</strong></td>
-<td>distancia de la primera etiqueta al borde izquierdo o superior de la hoja; así se compensa una impresora que imprime desplazado</td>
+<td><strong>Margen izquierdo</strong>, <strong>Margen derecho</strong>, <strong>Margen superior</strong>, <strong>Margen inferior</strong></td>
+<td>distancia de la cuadrícula a los bordes de la hoja; así se compensa una impresora que imprime desplazado</td>
 </tr>
 <tr>
-<td><strong>Separación entre columnas (mm):</strong>, <strong>Separación entre filas (mm):</strong></td>
+<td><strong>Separación horizontal</strong>, <strong>Separación vertical</strong></td>
 <td>hueco entre las etiquetas</td>
 </tr>
 </tbody>
 </table>
-<p>La vista previa de la página de opciones muestra la hoja con todas las etiquetas.</p>
+<p>Tres modos van juntos: sin marca, introduce <strong>Margen izquierdo</strong>, <strong>Margen superior</strong> y las separaciones; TANGENTA calcula los márgenes derecho e inferior. <strong>Márgenes automáticos (cuadrícula centrada)</strong> calcula todos los márgenes a partir de las separaciones. <strong>Separación automática</strong> calcula las separaciones a partir de los márgenes; con <strong>Márgenes iguales</strong>, el margen derecho es igual al izquierdo y el inferior, igual al superior.</p>
+<p>Si las etiquetas no caben en la hoja, aparece un aviso rojo en el cuadro de diálogo y <strong>OK</strong> queda bloqueado.</p>
+<p><strong>Guardar como etiqueta propia …</strong> guarda la hoja con un nombre; después está para todos los documentos en <strong>Etiquetas propias</strong>. <strong>Eliminar</strong> quita de nuevo una hoja guardada.</p>
 <p>Si quiere el mismo motivo varias veces en papel normal o en cartulina sin crear una página para cada ejemplar, use en la <a href="#dlg-imposition">imposición</a> la disposición <strong>Repetir el diseño (p. ej., tarjetas de visita)</strong>.</p>
 <h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>Combinar correspondencia</h2>
 <blockquote>
@@ -605,6 +729,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>Si es necesario, limite la salida en <strong>Registros:</strong>, por ejemplo «1-3, 7». Vacío significa todos.</li>
 <li><strong>Guardar como PDF …</strong> escribe todos los registros en un PDF (cada registro con todas las páginas); <strong>Imprimir …</strong> los envía a la impresora.</li>
 </ol>
+<p>Si en <strong>Documento &gt; Etiqueta</strong> hay elegida una <a href="#labels">hoja de etiquetas</a>, cada registro va a la etiqueta siguiente; las hojas se llenan, con la posición inicial <strong>Empezar en la etiqueta n.º</strong> para hojas ya empezadas.</p>
 <p>El cuadro de diálogo muestra qué marcadores contiene el documento y cuáles de ellos no tienen columna en la tabla. Los marcadores sin columna se quedan sin cambios.</p>
 <h2 id="collect-output"><a name="collect-output"></a>Recopilar para salida</h2>
 <blockquote>

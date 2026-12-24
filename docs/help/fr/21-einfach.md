@@ -168,9 +168,9 @@ Adobe, Illustrator et InDesign sont des marques d’Adobe Inc. TANGENTA n’a au
 | Zone | Emplacement | Utilisation |
 |---|---|---|
 | Barre de menus | en haut | menus courts avec les commandes les plus importantes, à droite le changement de perspective |
-| [Barre supérieure](#simple-topbar) | en dessous | accueil, annuler, nom et format du document, **Redimensionner …**, **Rechercher** |
+| [Barre supérieure](#simple-topbar) | en dessous | accueil, annuler, nom et format du document, **Redimensionner …**, **Rechercher**, **Options** (roue dentée) |
 | [Barre contextuelle](#simple-context) | en dessous | couleur, police, taille et plus pour ce qui est sélectionné ; en plus le [menu contextuel](#simple-contextmenu) court avec le bouton droit de la souris |
-| [Barre latérale](#simple-sidebar) | à gauche | modèles, marque, mises en page, éléments, texte, photos, recherche d'images, IA et calques |
+| [Barre latérale](#simple-sidebar) | à gauche | modèles, marque, mises en page, éléments, texte, photos, recherche d'images, IA, étiquettes et calques |
 | Zone de dessin | au centre | la page |
 | [Bande des pages](#simple-pages) | à droite (ou en bas) | toutes les pages en miniatures, nouvelles pages, zoom |
 | Barre d'état | tout en bas | position de la souris, informations sur la sélection, messages |
@@ -186,7 +186,7 @@ En « Simple », les menus n'affichent que les commandes les plus importantes :
 | **Insertion** | Image depuis un fichier, Image depuis la recherche, Générer une image avec l’IA, Créer un nouveau tableau, Graphique, Code QR, Code-barres, QR-facture suisse, Étiquettes, Maquette |
 | **Affichage** | Zoom avant, Zoom arrière, Zoom sur la page, Vue livre, **Pages à droite** ou **Pages en bas**, **Afficher la marge de sécurité**, Repères, **Colonnes et marges …**, Langue |
 | **Disposition** | vers l'avant et vers l'arrière, Grouper, Dissocier |
-| **Fenêtre** | Perspective |
+| **Fenêtre** | Perspective, **Options …** (`Ctrl+J`) |
 | **Aide** | comme dans « Avancé » (tout en haut, la **Recherche de commandes …**), plus **Afficher à nouveau les conseils** |
 
 Tous les raccourcis clavier s'appliquent dans les deux perspectives, y compris ceux des commandes absentes des menus courts : `Ctrl+Z` annule, `F6` choisit l'outil Rectangle, `Ctrl+Q` convertit en courbes. En « Simple » s'ajoutent les [lettres T, R, C et L](#simple-letters).
@@ -210,6 +210,7 @@ La page d'accueil vous aide à démarrer : elle demande « Que souhaitez-vous cr
 | Calendrier A3 paysage | 420 × 297 mm |
 | Publication Instagram | 1080 × 1350 px |
 | Présentation 16:9 | 1920 × 1080 px |
+| Étiquettes | planche d'étiquettes, voir [Étiquettes](#simple-labels) |
 
 **Page vide :** La rangée plus discrète en dessous crée un document vide dans un format de papier : **A3**, **A4**, **A5** et **A6** ; si Windows est réglé sur les États-Unis ou le Canada, aussi **Letter** et **Legal**. Le commutateur **Portrait | Paysage** fait pivoter l’aperçu des vignettes et la nouvelle page (A4 paysage = 297 × 210 mm) ; TANGENTA mémorise votre choix. **Taille personnalisée …** à la fin de la rangée ouvre la boîte de dialogue [Créer un nouveau document](01-erste-schritte.md#dlg-new-document). La recherche trouve aussi ces formats (« A4 », « vide »).
 
@@ -236,11 +237,13 @@ La barre supérieure n'existe qu'en « Simple ». De gauche à droite :
 | Annuler, Rétablir | comme `Ctrl+Z` et `Ctrl+Shift+Z` |
 | Nom et format | nom du document et format de la page actuelle, par exemple « A3 Portrait · 297 × 420 mm » |
 | **Redimensionner …** | le même document dans un autre format, voir [Redimensionner](#simple-resize) |
+| **Redimensionner …** | dans un [document d'étiquettes](#simple-labels), en même temps la taille de toutes les étiquettes ; vous changez de planche dans l'onglet **Étiquettes** sous **1  Planche** (**Changer de planche …**), **Insérer un champ** se trouve sous **3  Conception** |
 | **Rechercher** | ouvre la [Recherche de commandes](#simple-command-search) : trouver n'importe quelle commande et l'aide, aussi avec `/` |
+| **Options** (roue dentée, tout à droite) | ouvre les [Options](20-optionen.md) : réglages du programme et du document. **Fenêtre > Options …** (`Ctrl+J`) fait la même chose ; la Recherche de commandes trouve aussi « Options » |
 
 ## La barre latérale {#simple-sidebar}
 
-La barre latérale à gauche contient tout ce que vous placez sur la page. Elle se compose d'une rangée étroite de neuf onglets et de la zone voisine, qui affiche l'onglet choisi. Si la fenêtre est peu haute, les boutons de la rangée rapetissent et finissent par n'afficher que leur icône ; le nom figure alors dans l'info-bulle.
+La barre latérale à gauche contient tout ce que vous placez sur la page. Elle se compose d'une rangée étroite de dix onglets et de la zone voisine, qui affiche l'onglet choisi. Si la fenêtre est peu haute, les boutons de la rangée rapetissent et finissent par n'afficher que leur icône ; le nom figure alors dans l'info-bulle.
 
 | Onglet | Contenu |
 |---|---|
@@ -252,6 +255,7 @@ La barre latérale à gauche contient tout ce que vous placez sur la page. Elle 
 | [Photos](#simple-fotos) | vos propres images et les images qui se trouvent déjà dans le document |
 | [Recherche d'images](#simple-bildersuche) | photos et icônes libres d'Internet, avec auteur et licence |
 | [IA](#simple-ki) | dessiner, améliorer, agrandir et détourer des images avec l'IA, traduire des textes |
+| [Étiquettes](#simple-labels) | planche, liste, conception et impression d'un document d'étiquettes ; sinon **Créer des étiquettes …** |
 | [Calques](#simple-ebenen) | les objets de la page sous forme de liste : sélectionner, ordonner, masquer, verrouiller |
 
 Voici comment travailler avec la barre latérale :
@@ -316,7 +320,7 @@ Chaque groupe affiche les mises en page les plus importantes ; **Tout afficher �
 
 ### Mises en page dans « Avancé » {#dlg-insert-layout}
 
-Dans « Avancé » et dans les perspectives pour ceux qui changent de logiciel, **Insertion > Mise en page …** ouvre les mêmes mises en page dans la boîte de dialogue **Insérer une mise en page** : recherche, groupes, favoris et « Utilisés récemment » comme dans l’onglet. Un clic pose la mise en page sur la page actuelle et ferme la boîte de dialogue ; si la page contient déjà quelque chose, TANGENTA pose la question décrite plus haut. **Fermer** quitte sans modification. Pour remplir un cadre photo : sélectionnez-le, puis **Insertion > Image depuis un fichier …**.
+Dans « Avancé » et dans les perspectives pour ceux qui changent de logiciel, **Insertion > Mise en page …** ouvre les mêmes mises en page dans la boîte de dialogue **Insérer une mise en page** : recherche, groupes, favoris et « Utilisés récemment » comme dans l’onglet. Un clic pose la mise en page sur la page actuelle et ferme la boîte de dialogue ; si la page contient déjà quelque chose, TANGENTA pose la question décrite plus haut. **Fermer** quitte sans modification. Pour remplir un cadre photo : sélectionnez-le, puis **Insertion > Image depuis un fichier …**. La mise en page pose aussi des repères verts sur les bords de ses cadres : photos, textes et vos propres objets s’y alignent avec **Aligner sur > Repères**, même après avoir déplacé ou supprimé un cadre. Les repères font partie de la mise en page : si une nouvelle mise en page remplace la page, ils disparaissent avec elle, et **Annuler** retire la mise en page et ses repères ensemble. Vos propres repères restent.
 
 ### Collage photo et grille {#simple-layouts-photos}
 
@@ -692,15 +696,17 @@ L'onglet **Marque** affiche l'identité visuelle de votre entreprise ou de votre
 | **Logos** | un clic insère le logo |
 | **Styles de paragraphe** | les styles du CI, comme dans l'onglet Texte |
 
-Si le document n'est lié à aucun paquet CI, l'onglet l'indique et propose **Lier un paquet CI …** (voir [Lier un document à un CI](17-ci-projekte.md#dlg-ci-link)). En dessous figurent les **Couleurs du document** : un clic sur une couleur ouvre la sélection de couleurs, et la couleur choisie la remplace dans tout le document, sur toutes les pages, en une seule étape d'annulation (comme [Modifier la couleur partout](#simple-color-replace)).
+Sans paquet CI, l'onglet commence par la carte **Style actuel** (voir ci-dessous). En dessous figurent les couleurs **utilisées dans le document** : un clic sur une couleur ouvre la sélection de couleurs, et la couleur choisie la remplace dans tout le document, sur toutes les pages, en une seule étape d'annulation (comme [Modifier la couleur partout](#simple-color-replace)). Viennent ensuite les brandings, tout en bas la ligne **Lier un paquet CI …** (voir [Lier un document à un CI](17-ci-projekte.md#dlg-ci-link)). Avec un paquet CI, sa carte figure en haut, la carte **Style actuel** en dessous.
 
 ### Style du document {#simple-marke-styles}
 
-Sous **Style du document**, vous modifiez les couleurs et les polices de tout le document en une fois : toutes les pages, un clic, une seule étape d'annulation. Vous adaptez ainsi un modèle en quelques secondes aux couleurs de votre association ou de votre entreprise, même sans paquet CI.
+La carte **Style actuel** montre d'un coup d'œil ce qui s'applique dans le document : en haut le nom du branding (ou **Style personnel**, avec **(personnalisé)** si vous avez ensuite modifié une couleur ou une police), dessous les cinq rôles de couleur et la police de titre et de texte, tout en bas un petit aperçu. Avec la carte, vous modifiez les couleurs et les polices de tout le document en une fois : toutes les pages, un clic, une seule étape d'annulation. Vous adaptez ainsi un modèle en quelques secondes aux couleurs de votre association ou de votre entreprise, même sans paquet CI.
+
+Le style est un état du document et est enregistré avec lui, même si le document est encore vide : si vous choisissez un branding, une couleur ou une police, les nouveaux éléments, mises en page et textes prennent aussitôt ce style. Les anciens documents sans style enregistré affichent les couleurs et les polices que TANGENTA trouve dans leurs objets.
 
 #### Rôles des couleurs {#simple-marke-roles}
 
-TANGENTA attribue les couleurs du document à cinq rôles et les affiche sous forme de champs ronds :
+Le style comporte cinq rôles de couleur, sous forme de champs ronds avec le nom en dessous (la valeur de couleur figure dans l'info-bulle) :
 
 | Rôle | Sous le champ | Ce qui en fait partie |
 |---|---|---|
@@ -710,11 +716,11 @@ TANGENTA attribue les couleurs du document à cinq rôles et les affiche sous fo
 | **Arrière-plan** | Fond | la couleur d'arrière-plan des pages ou l'[arrière-plan](#simple-elemente-backgrounds) |
 | **Texte** | Texte | la couleur de la plupart des textes |
 
-Un clic sur un champ ouvre la sélection de couleurs (avec **Autres couleurs …**) ; la nouvelle couleur remplace le rôle dans tout le document. Les tons plus clairs et plus foncés de la même couleur suivent : une nuance légère de la couleur principale devient une nuance légère de la nouvelle. Un champ en pointillés signifie que le rôle manque encore dans le document ; un clic ouvre alors aussi la sélection de couleurs : pour l'arrière-plan, elle définit la couleur d'arrière-plan des pages ; pour les autres rôles, les nouveaux éléments, mises en page et textes prennent cette couleur.
+Un clic sur un champ ouvre la sélection de couleurs (avec **Autres couleurs …**) ; la nouvelle couleur remplace le rôle dans tout le document. Les tons plus clairs et plus foncés de la même couleur suivent : une nuance légère de la couleur principale devient une nuance légère de la nouvelle. Même si aucun objet du document n'a ce rôle, la couleur s'applique aussitôt : pour l'arrière-plan, elle définit la couleur d'arrière-plan des pages ; pour les autres rôles, les nouveaux éléments, mises en page et textes prennent cette couleur. Un document sans style affiche pour les rôles manquants une couleur de base discrète.
 
 #### Polices du document {#simple-marke-fonts}
 
-Sous les rôles de couleur figurent la **police de titre** (la plus grande police du document) et la **police de texte** (celle qui compte le plus de caractères), chacune écrite dans sa propre police. Un clic ouvre une liste avec un champ de recherche ; la police choisie s'applique à tous les titres ou à tout le reste du texte, les styles de paragraphe changent avec elle, en une seule étape d'annulation. Sont des titres les textes nettement plus grands que le corps de texte (au moins un quart), les paragraphes avec un style de titre et les textes « Titre » et « Sous-titre » de l'onglet Texte.
+Sous les rôles de couleur figurent la **police de titre** (la plus grande police du document) et la **police de texte** (celle qui compte le plus de caractères), chacune écrite dans sa propre police ; sans texte dans le document, la police enregistrée du style s'applique. Un clic ouvre une liste avec un champ de recherche ; la police choisie s'applique à tous les titres ou à tout le reste du texte, les styles de paragraphe changent avec elle, en une seule étape d'annulation. Sont des titres les textes nettement plus grands que le corps de texte (au moins un quart), les paragraphes avec un style de titre et les textes « Titre » et « Sous-titre » de l'onglet Texte.
 
 #### Brandings {#simple-marke-brandings}
 
@@ -724,7 +730,9 @@ Si vous laissez un instant la souris sur un branding, une grande page d'exemple 
 
 Un clic applique le branding à tout le document, en une seule étape d'annulation. Les couleurs recolorent le document : aplats, dégradés, motifs, contours, texte, ombres portées, tableaux et diagrammes, ainsi que les styles de paragraphe, la [palette du document](05-fuellung-kontur.md) et la couleur d'arrière-plan des pages. Si le document n'a pas encore d'arrière-plan et que le fond de la palette n'est pas blanc, les pages le reçoivent comme couleur d'arrière-plan, afin que, par exemple, le texte clair d'une palette sombre reste lisible. Si en revanche le fond est sombre ou d'une couleur vive (par exemple une affiche rouge avec du texte blanc) et que la palette est claire, le clair et le foncé restent tels quels : le fond prend la couleur principale de la palette (ou sa couleur de texte foncée), le texte son fond clair. Pour les polices : tous les titres prennent la police de titre, le reste du texte la police de texte.
 
-Le branding choisi vaut ensuite comme style du document et est enregistré avec lui : les nouvelles formes, autocollants, mises en page, textes et combinaisons de polices prennent ses couleurs et ses polices. Le branding choisi est encadré. Une vignette grisée nécessite une police absente de votre ordinateur ; son infobulle et l'indication au-dessus mènent à **Installer les polices …**.
+Le texte reste lisible : si un texte ne se détache presque plus de son fond après le changement de couleurs (par exemple un titre dans une couleur secondaire claire sur papier blanc), il garde sa teinte et devient plus foncé ou plus clair jusqu’à être bien lisible ; un texte neutre prend la couleur du texte ou du fond de la palette. Le texte sur des photos et les couleurs maison d’une CI restent tels quels. Ainsi, **Vérifier avant l’impression …** ne signale aucun contraste faible après un branding.
+
+Le branding choisi vaut ensuite comme style du document et est enregistré avec lui : les nouvelles formes, autocollants, mises en page, textes et combinaisons de polices prennent ses couleurs et ses polices. Le branding choisi est encadré tant que vous ne l'avez pas modifié. Une vignette grisée nécessite une police absente de votre ordinateur ; son infobulle et l'indication au-dessus mènent à **Installer les polices …**.
 
 #### Ce qui reste inchangé {#simple-marke-keep}
 
@@ -1093,6 +1101,111 @@ Dans une petite fenêtre, la bande devient plus compacte : les vignettes rétré
 Le contenu est mis à l'échelle de façon uniforme et centré, rien n'est déformé. Si les proportions ne correspondent pas, il reste de la place au bord. **Agrandir** (agrandir l'image avec l'IA) complète alors une photo jusqu'au bord. Si le format de page est verrouillé par le CI, TANGENTA le signale et ne modifie rien.
 
 > **Astuce :** TANGENTA convertit les formats en pixels en mm à 96 dpi. Lors du téléchargement en image, l'image est créée exactement avec ces pixels.
+
+## Étiquettes {#simple-labels}
+
+Pour les expéditeurs, adresses, légendes, bocaux, dos de classeur, badges nominatifs et étiquettes rondes, la [page d'accueil](#simple-start) propose la tuile **Étiquettes**. La recherche la trouve aussi avec « autocollant », « étiquette d'adresse » ou « label ». Vous lancez la même chose à tout moment avec **Fichier > Nouvelles étiquettes …**, dans « Simple » comme dans « Avancé » ; ce dernier a en plus le menu **Outils > Étiquettes** (voir [Étiquettes](12-dateien.md#labels)).
+
+**Deux étapes :** la boîte de dialogue demande d'abord **Pour quoi avez-vous besoin d'étiquettes ?** Chaque tuile montre un petit exemple : **Expéditeur**, **Adresses**, **Légendes** (petites boîtes, casiers, classement), **Bocaux et cadeaux**, **Dos de classeur**, **Badges nominatifs**, **Inventaire** (numéros), **Rond et CD/DVD** et **Personnel** (vide). Elle demande ensuite **Quelle planche ?** Saisissez la référence imprimée sur l'emballage dans le champ de recherche (par exemple « 3474 » ou « L7160 »), ou choisissez une des tuiles. En haut figurent les planches utilisées récemment, dessous celles qui conviennent à votre usage. **Tous les fabricants** déplie toute la liste d'environ 1500 planches. **Créer** crée le document : la page est une étiquette, déjà conçue, dans les couleurs et les polices du document.
+
+Dans un document d'étiquettes, la barre supérieure indique la taille sous la forme « Étiquette 70 × 37 mm (Avery Zweckform 3474) » et, à côté, **Redimensionner …**. Vous choisissez une autre planche dans l'onglet **Étiquettes** sous **1  Planche** avec le lien **Changer de planche …** (il n'ouvre que la deuxième étape). Les deux changent la taille de toutes les étiquettes de la planche en même temps.
+
+**L'onglet « Étiquettes » :** si vous ouvrez un document d'étiquettes, l'onglet **Étiquettes** s'ouvre à gauche dans la barre latérale (un second clic sur l'onglet le ferme, comme pour les autres). Il est plus large que les autres et suit le déroulement du travail de haut en bas : **1  Planche**, **2  Liste**, **3  Conception**, **4  Impression**. Pour un document ordinaire, il affiche « Ce document n'a pas d'étiquettes » et la carte **Créer des étiquettes …** (la même chose que **Fichier > Nouvelles étiquettes …**).
+
+**Chaque étiquette séparément :** avec la section **3  Conception**, vous modifiez chaque étiquette pour elle-même, sans perdre la conception commune. Elle apparaît pour tout document d'étiquettes d'une seule page, aussi les plus anciens ; vous n'avez rien à activer. Les anciens documents de plusieurs pages ne l'ont pas. Voir [Section 3 « Conception »](#simple-labels-strip).
+
+**2  Liste :** la liste est un tableau avec les colonnes de l'usage (par exemple Prénom, Nom, Rue, NPA, Localité) et la colonne **Quantité** (1 par défaut ; **toute la planche** remplit tous les emplacements libres). Vous modifiez les cellules directement ; sous la dernière ligne, la liste s'agrandit toute seule. La ligne choisie est l'étiquette actuelle. Au-dessus du tableau figure une barre d'outils avec des symboles (le nom figure dans l'info-bulle), avec à droite la navigation **‹ 4 sur 7 ›** :
+
+- **Importer …** (feuille avec flèche ; tant que la liste est vide, avec texte et en bleu) récupère une liste depuis Excel, Calc ou un fichier CSV (si le classeur a plusieurs feuilles, TANGENTA demande la feuille). Vous vérifiez ensuite dans la boîte de dialogue [Importer la liste](#simple-labels-import) si la première ligne contient les en-têtes de colonnes et comment les colonnes s'appellent. Si la liste contient déjà des lignes, il demande : remplacer ou ajouter à la suite.
+- **Nouvelle étiquette** (lignes avec un plus, `Ctrl+Entrée`) crée une nouvelle étiquette après celle choisie. Des cellules copiées depuis Excel ou une liste de lignes se collent avec `Ctrl+V` ; elles créent des lignes.
+- **Supprimer la ligne** (lignes avec une croix, ou `Suppr`) supprime les lignes choisies ; avec la souris, vous en choisissez plusieurs. **Annuler** les ramène.
+- **Colonnes** (menu) ajoute des colonnes, les renomme (aussi par double-clic sur l'en-tête de colonne) ou les supprime ; le même menu contient **Générer des numéros …**. Lors du renommage, les champs de l'étiquette suivent ; si vous supprimez une colonne dont l'étiquette a encore besoin, la liste le signale sous le tableau.
+- Les lignes dont le texte, même réduit, ne tient pas sur l'étiquette figurent en orange dans la liste.
+
+**Champs dans l'étiquette :** les colonnes figurent bien visibles comme **{Prénom}**, **{Nom}** et ainsi de suite dans l'étiquette, discrètement surlignées (seulement à l'écran, pas à l'impression). Vous écrivez simplement votre propre texte à côté, par exemple « Expéditeur : {Prénom} {Nom} ». Un bandeau d'information après l'importation l'explique une fois. Vous placez d'autres champs ainsi :
+
+- clic sur un **en-tête de colonne** de la liste, ou
+- **Insérer un champ** (sous **3  Conception**) : place le champ au point d'insertion, sans point d'insertion comme nouvelle ligne dans l'étiquette.
+
+Des champs vides ne donnent pas de ligne vide : une ligne qui ne se compose que de champs vides disparaît. L'étiquette affiche les valeurs de l'étiquette choisie ; une info-bulle indique le nom d'un champ lorsque la souris s'y arrête. Si vous voulez voir les noms plutôt que les valeurs pour remanier le modèle, choisissez sous **3  Conception** pour **Affichage** l'option **Champs** ; avec **Données**, vous voyez de nouveau les valeurs.
+
+**4  Impression :** la section montre toute la planche actuelle avec les vraies données comme papier (planche 1, planche 2 …). Un clic sur une étiquette dans la planche mène à cette étiquette : la grande étiquette saute à cet endroit. Le cadre dans la planche montre l'étiquette actuelle, un point orange une étiquette avec des valeurs propres. Un clic sur un emplacement libre crée une nouvelle étiquette ; la remarque « Clic : modifier l'étiquette · emplacement libre : nouvelle étiquette » l'indique. Au-dessus figure une barre d'outils : à gauche **Emplacements utilisés** avec le bouton crayon à côté, à droite « Planche 1 sur 2 » avec **‹ ›** pour feuilleter (aussi avec la molette de la souris sur le papier). Un clic sur le crayon (ou sur **Emplacements utilisés**) active le marquage : le bouton reste enfoncé en bleu, une fine barre d'information bleue affiche « Cliquez sur les emplacements déjà collés. », la zone autour de la planche reçoit un bord bleu, et un clic sur un emplacement de la première planche le marque comme **déjà utilisé** (un second clic le libère de nouveau). **Terminé** dans la barre d'information ou un second clic sur le crayon y met fin ; ensuite, on lit par exemple « Emplacements utilisés : 9 ». Vous continuez ainsi à imprimer une planche entamée. En bas à droite, **Essai d'impression** imprime sur du papier ordinaire avec les bords de toutes les étiquettes et **Imprimer …** (en bleu) imprime les planches ; pendant le marquage, les deux attendent.
+
+### Section 3 « Conception » {#simple-labels-strip}
+
+La section **3  Conception** figure dans l'onglet **Étiquettes**, dans les autres perspectives dans le menu fixe **Étiquettes** ([Étiquettes](12-dateien.md#labels-dock)). Elle ne contient que ce qui concerne l'aspect de l'étiquette : en haut une barre d'outils, dessous trois lignes avec le libellé à gauche et le choix à droite :
+
+- **Insérer un champ** (menu) : place un champ de la liste dans l'étiquette, par exemple {Prénom}.
+- **Comme les autres :** reprend toutes les valeurs propres de l'étiquette actuelle. Le bouton n'est actif que si l'étiquette a des valeurs propres.
+- **Affichage :** **Données** montre sur l'étiquette les valeurs de la liste (par défaut), **Champs** les champs sous la forme {Nom}, discrètement surlignés (seulement à l'écran). En **Champs**, l'outil Texte modifie directement le modèle. Le choix vaut pour le document et est conservé à l'enregistrement.
+- **S'applique à :** **Toutes** ou **Celle-ci seulement**, voir ci-dessous.
+- **Modèle :** le choix pour une planche mixte, voir ci-dessous.
+
+La navigation fait partie de la liste : **‹ 4 sur 12 ›** figure à droite dans la barre d'outils, juste au-dessus du tableau. Vous pouvez aussi saisir le numéro pour sauter directement à cet endroit. `Pg préc` et `Pg suiv` feuillettent aussi ; cliquer sur une ligne de la liste ou sur une étiquette dans la planche y mène également. Combien de fois une étiquette est imprimée figure dans la colonne **Quantité** du tableau (**toute la planche** remplit tous les emplacements libres). **Nouvelle étiquette** au-dessus du tableau (`Ctrl+Entrée`, aussi pendant la saisie) crée une nouvelle étiquette après l'actuelle et passe sur **Celle-ci seulement** : les champs de la liste (adresse, nom) restent vides, la première cellule est aussitôt ouverte pour l'écriture ; les textes fixes du modèle sont repris. Un clic sur un emplacement libre dans la planche fait de même. Un document sans liste (par exemple Expéditeur) affiche la ligne **Quantité** et obtient la liste avec le lien **Créer la liste**.
+
+**La liste se remplit toute seule :** si, avec **Celle-ci seulement**, vous écrivez un texte propre sur une étiquette, la liste obtient d'elle-même une colonne, nommée comme le champ de texte (par exemple « Titre »), et le texte dans la ligne de cette étiquette. Inversement, une cellule de la liste modifie l'étiquette de cette ligne. Dans la liste, une valeur propre de l'étiquette figure en **gras**, un texte qu'elle hérite du modèle (« comme toutes ») en **gris**. Plusieurs lignes provenant d'Excel, d'un e-mail ou de notes se collent dans la liste avec `Ctrl+V` : chaque ligne devient une étiquette et reprend, comme avec **Nouvelle étiquette**, les autres colonnes de la ligne du dessus (par exemple l'année des dos de classeur). Vous récupérez un fichier CSV comme avant avec **Importer …**.
+
+**Valeurs de champ sur l'étiquette :** l'étiquette affiche les valeurs au lieu des champs. Si vous écrivez dans une valeur, vous modifiez la valeur de cette étiquette, par exemple une faute de frappe dans une adresse ; le champ reste en place pour toutes les autres. Les lettres et chiffres à la fin d'une valeur font partie de la valeur. Un texte que vous insérez au début d'une valeur ou que vous terminez par une espace ou un signe de ponctuation devient du texte fixe et ne fait pas partie de la valeur. Si une sélection couvrant deux champs est remplacée, les deux champs restent et le nouveau texte est du texte fixe. Si vous supprimez entièrement une valeur (ou une sélection qui la couvre entièrement), vous retirez le champ de l'étiquette : avec **Toutes**, du modèle, avec **Celle-ci seulement**, du modèle de cette étiquette. Les données de la liste restent, dans toutes les lignes ; la ligne de remarque l'indique (« Champ {Rue} retiré de l'étiquette (pour toutes). Les données de la liste restent. »). Il en va de même pour un {champ} supprimé dans la vue **Champs**. Vider une cellule et supprimer une colonne se fait seulement dans la liste (**Colonnes › Supprimer la colonne**, aussi clic droit sur l'en-tête de colonne ; si la colonne contient des données, TANGENTA demande confirmation).
+
+**Saisir de nouveaux champs :** si, dans la vue **Données** ou **Champs**, vous écrivez simplement {Rue} dans un texte (texte de champ, texte lié ou texte fixe), cela devient un champ ; la casse n'a pas d'importance. Si la colonne existe, **Données** affiche aussitôt les valeurs. Si elle n'existe pas, TANGENTA crée la colonne vide dans la liste lorsque la liste est vide ou a été saisie à la main (« Nouvelle colonne « Rue » dans la liste : saisissez-y les valeurs. », avec le lien **Annuler**) ; si vous vous êtes trompé et corrigez le champ, TANGENTA retire de nouveau la colonne vide toute seule. Les colonnes avec des données ou issues d'une importation, TANGENTA ne les retire jamais toute seule. Pour une liste importée (CSV ou Excel), aucune nouvelle colonne n'est créée : le champ reste comme champ inconnu (couleur d'avertissement à l'écran) dans l'étiquette et s'imprime vide ; la ligne de remarque indique les colonnes existantes. Aucun champ ne se perd en silence.
+
+**S'applique à :** **Toutes** ou **Celle-ci seulement** indique à quoi s'applique une modification :
+
+| Vous modifiez | **Toutes** | **Celle-ci seulement** |
+|---|---|---|
+| Écrire du texte | vaut pour toutes celles qui n'ont pas de texte propre à cet endroit | vaut seulement ici |
+| Couleur, police, taille, position | toutes celles sans couleur ou police propre, etc. | seulement ici ; l'étiquette reçoit un point dans la planche |
+| Remplacer une image ou un symbole, ajouter, déplacer, supprimer, afficher et masquer un objet | toutes | seulement ici (par exemple une étoile seulement sur « Important ») |
+| Champ de la liste ({Prénom}) | le champ vaut pour toutes | corriger la valeur de cette ligne |
+
+Si, avec **Toutes**, certaines étiquettes ont une valeur propre, elles la gardent, et sous la section figure par exemple « Les étiquettes 4 et 7 conservent leur propre couleur · **Modifier là aussi** ». Le lien reprend la modification là aussi (une étape d'annulation). La remarque disparaît après quelques secondes ou au prochain changement. **Comme les autres** reprend tout ce qui est propre à une étiquette ; un clic droit sur un objet avec des valeurs propres propose **Comme toutes** pour ce seul objet.
+
+**Valeur par défaut de « S'applique à » :** elle dépend de l'usage. Pour **Légendes**, **Dos de classeur**, **Bocaux et cadeaux**, **Rond et CD/DVD** et **Personnel**, c'est **Celle-ci seulement**, car chaque étiquette y est différente. Pour **Expéditeur**, **Adresses**, **Badges nominatifs** et **Inventaire**, c'est **Toutes**, car la différence y vient de la liste. Votre choix reste enregistré dans le document.
+
+**Annuler :** un changement d'étiquette et la modification qui suit forment ensemble une étape d'annulation ; un changement seul est l'étape **Changer d'étiquette**.
+
+**Modèles (planche mixte) :** toutes les étiquettes d'une planche ont la même taille, mais pas toujours le même modèle : par exemple un expéditeur et plusieurs petites boîtes sur la même planche. Le choix **Modèle** ouvre le menu : vous choisissez un modèle (le menu saute à sa première étiquette), vous en créez un nouveau avec **+ Nouveau modèle (copie de l'actuel)** ou **+ Nouveau modèle (vide)** (avec une première étiquette derrière), vous le renommez avec **Renommer le modèle …** ou le supprimez avec **Supprimer le modèle**. La suppression n'est possible que si plus aucune étiquette n'utilise le modèle. **Toutes** vaut alors pour les étiquettes du modèle de l'étiquette actuelle. L'impression, le PDF et l'aperçu de planche mélangent les modèles dans l'ordre de la liste. Si vous modifiez la taille de l'étiquette (**Redimensionner …** ou **Changer de planche …**), elle vaut pour tous les modèles en même temps, en une étape d'annulation.
+
+### La liste et les planches {#simple-labels-list}
+
+L'onglet **Étiquettes** suit le déroulement **1  Planche, 2  Liste, 3  Conception, 4  Impression** ; les sections se suivent, et l'onglet défile si la place manque. Chaque en-tête indique à droite discrètement un résumé (taille et nombre par planche, lignes et fichier, étiquettes et planches). Les commandes figurent comme symboles plats dans une barre d'outils chacune, les choix comme lignes avec libellé ; des boutons encadrés n'existent que pour **Essai d'impression** et **Imprimer …**. Chaque commande n'apparaît qu'une fois. Dans « Avancé », la même colonne figure dans le menu fixe **Étiquettes** avec barre de titre (fermable, déplaçable, aussi flottant) ; les sections peuvent y être dépliées et repliées ; voir [Étiquettes](12-dateien.md#labels-dock).
+
+### Importer la liste {#simple-labels-import}
+
+Après le choix du fichier, la boîte de dialogue **Importer la liste** montre les premières lignes du tableau avant que rien ne soit repris :
+
+- **La première ligne contient les en-têtes de colonnes :** TANGENTA propose la coche ; vous pouvez la changer. L'aperçu montre aussitôt si la première ligne est un en-tête ou déjà une adresse.
+- **Champ :** au-dessus de chaque colonne figure le nom du champ. Il vient de l'en-tête ; sans en-tête, TANGENTA le devine d'après le contenu (quatre ou cinq chiffres donnent **NPA**, le texte qui suit **Localité**, un texte avec numéro de maison **Rue**, avec @ **E-mail**), sinon la colonne s'appelle « Colonne A », « Colonne B » et ainsi de suite. Vous choisissez un nom connu (Prénom, Nom, Société, Rue, NPA, Localité, Pays …) ou en saisissez un personnel. **(ne pas reprendre)** omet la colonne.
+- Les noms deviennent les colonnes de la liste et donc les champs de l'étiquette, par exemple {NPA}.
+- Sous l'aperçu figurent le fichier, pour un CSV le séparateur reconnu et le jeu de caractères, ainsi que le nombre d'adresses.
+
+**Importer** reprend la liste et adapte l'étiquette à ses colonnes : un bloc d'adresse inchangé est reconstruit à partir des colonnes de la liste (une ligne par colonne ; prénom et nom ou NPA et localité sur une ligne) ; pour un texte modifié à la main, les champs sont adaptés aux colonnes et les champs sans colonne sont retirés de l'étiquette ; une remarque au-dessus de l'étiquette indique ce qui a été retiré ou manque encore. Le tout s'annule en une étape. **Annuler** laisse tout comme avant. Si, lors de la création des étiquettes, vous avez cliqué sur **Plus tard**, vous récupérez la liste avec **Importer …** dans l'onglet **Étiquettes** (dans « Avancé » dans le menu fixe) ou sous **Outils > Étiquettes > Importer la liste …**.
+
+### Mon adresse pour les étiquettes d'expéditeur {#simple-labels-address}
+
+Pour la première étiquette d'expéditeur, TANGENTA demande une fois le nom, la rue, le NPA et la localité. Avec **Mémoriser**, ils valent pour toutes les étiquettes suivantes ; vous pouvez les modifier sous **Options > Global > Mon adresse**.
+
+### Générer des numéros {#simple-labels-numbers}
+
+**Générer des numéros …** crée des numéros consécutifs dans la liste : préfixe (par exemple « INV- »), de, à et nombre de chiffres.
+
+### Les trois cas fréquents {#simple-labels-cases}
+
+**Une planche d'étiquettes d'expéditeur :** usage **Expéditeur**, choisissez la planche, **Créer**. Votre adresse figure déjà sur l'étiquette : issue de **Options > Global > Mon adresse**, sinon du créancier de la QR-facture ; si rien n'est enregistré, TANGENTA la demande une fois. La même étiquette figure sur tous les emplacements de la planche ; la **Quantité** détermine combien de fois elle est imprimée. **Imprimer** sort la planche.
+
+**Étiquettes de destinataires à partir d'une liste d'adresses :** usage **Adresses**, choisissez la planche, **Créer**, puis **Importer …** et choisissez le fichier CSV ou Excel. L'étiquette contient les colonnes comme champs et affiche les valeurs de l'étiquette actuelle ; si l'étiquette porte déjà un exemple d'adresse issu de votre liste, TANGENTA en fait des champs. Avec **‹ ›** au-dessus de la liste, vous feuilletez les étiquettes. Vous supprimez les lignes dont vous n'avez pas besoin. Si la planche est entamée, vous activez le marquage avec le crayon à côté de **Emplacements utilisés** et cliquez sur les emplacements utilisés dans la planche. **Imprimer …** sort toutes les planches.
+
+**Noms pour des petites boîtes de classement à partir d'une liste saisie :** usage **Légendes**, choisissez la planche, **Créer**. Saisissez les noms dans la colonne **Texte** de la liste, un par ligne. Le texte de l'étiquette rapetisse pour les noms longs et reste grand pour les courts. Pour des numéros consécutifs (par exemple INV-001 à INV-120), l'usage **Inventaire** offre le bouton **Générer des numéros …** : préfixe, de, à et nombre de chiffres.
+
+**Dix dos de classeur, chacun différent :** usage **Dos de classeur**, choisissez la planche, **Créer**. **S'applique à** est déjà sur **Celle-ci seulement**. Sur l'étiquette 1, saisissez « Factures » et « 2027 » ; pour l'année, choisissez **Toutes**, alors elle vaut pour tous les classeurs. Avec `Ctrl+Entrée`, vous créez l'étiquette suivante et saisissez « Justificatifs » par-dessus. Et ainsi de suite jusqu'à l'étiquette 10. Sur « Impôts », choisissez le rouge et saisissez « 2026 » (seulement cette étiquette). **Imprimer …** sort 2 planches (7 et 3 étiquettes) ; le reste demeure libre.
+
+**Bocaux de confiture :** usage **Bocaux et cadeaux**, choisissez la planche. Étiquette 1 : « Fraise » et l'image d'une fraise. `Ctrl+Entrée`, « Abricot », remplacez l'image, couleur de bandeau orange (seulement celle-ci). Avec **Toutes**, vous placez « Juillet 2027 » dans la date ; elle vaut pour toutes les sortes. Réglez la **Quantité** à 6 par sorte et imprimez.
+
+**Petites boîtes de classement :** usage **Légendes**, choisissez la planche. Copiez les noms depuis vos notes et collez-les dans la liste : chaque ligne devient une étiquette. Ajoutez sur « Piles » le symbole éclair (seulement cette étiquette). Si la planche est entamée, cliquez sous **4  Impression** sur le crayon à côté de **Emplacements utilisés**, cliquez sur les emplacements utilisés et terminez avec **Terminé**. Puis imprimez.
+
+**Télécharger :** pour un document d'étiquettes, **PDF pour l'imprimerie** et **PDF pour l'envoi** donnent les planches d'étiquettes à imprimer, avec toutes les lignes multipliées par la quantité et sans les emplacements utilisés. Les images (PNG, JPG) et SVG restent un fichier par étiquette.
+
+> **Astuce :** imprimez d'abord avec **Essai d'impression** sur du papier ordinaire et tenez-le à contre-jour contre la planche d'étiquettes. Plus à ce sujet dans « Avancé » : [Étiquettes](12-dateien.md#labels).
 
 ## Télécharger {#simple-download}
 

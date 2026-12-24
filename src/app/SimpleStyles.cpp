@@ -21,6 +21,7 @@
 #include "SuperClipObject.h"
 #include "TableObject.h"
 #include "TextObject.h"
+#include "Theme.h"
 #include "Transaction.h"
 #include "Vectorizer.h"
 
@@ -28,6 +29,7 @@
 #include <QHash>
 #include <QIcon>
 #include <QJsonArray>
+#include <QPainterPath>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSet>
@@ -1115,8 +1117,273 @@ CurrentStyle currentStyle(const Editor& editor)
     return style;
 }
 
+namespace {
+
+// --- Lesbare Schrift nach dem Umfärben ---------------------------------------------------------------------------------
+// ROKA 24.12.2026: «Wald» färbte den Titel hellgrün auf Weiss (2,4 : 1), dunkle Paletten liessen Mengentext dunkel auf
+// dunklem Grund. Nach dem Umfärben bekommt eine Schrift, die sich schlechter abhebt als vorher und zu wenig Kontrast hat,
+// eine lesbare Farbe: bunte Schrift behält ihren Farbton und wird dunkler bzw. heller, neutrale nimmt die Text- oder
+// Hintergrundfarbe der Palette. Der Grund ist die oberste deckende Fläche unter der Schrift (Masterseite, Seite, Gruppen),
+// sonst der Seitenhintergrund. Schrift auf Fotos, Fotorahmen, Mustern oder über mehreren Flächen bleibt, wie sie ist.
+
+constexpr double kTitleContrast = 3.0; // grosse Schrift (ab 18 pt, fett ab 14 pt; WCAG, wie die Druckprüfung)
+constexpr double kTextContrast = 4.5;  // Mengentext
+
+double contrastOf(const Color& a, const Color& b)
+{
+    return theme::contrast(opaque(a).toQColor(), opaque(b).toQColor());
+}
+
+// Eine Fläche unter der Schrift; color leer = unklar (Foto, Fotorahmen, Tabelle, Muster, durchsichtig)
+struct Patch {
+    QPainterPath area;
+    std::optional<Color> color;
+};
+
+std::optional<Patch> patchOf(const DrawObject& o)
+{
+    const bool unclear = node_cast<ImageObject>(&o) || node_cast<MockupObject>(&o) || node_cast<SuperClipObject>(&o) ||
+                         node_cast<TableObject>(&o) || node_cast<ChartObject>(&o) || o.transparency().isActive() ||
+                         o.blendMode() != BlendMode::Normal;
+    const Fill& f = o.style().fill;
+    if (!unclear && f.type == Fill::Type::None)
+        return std::nullopt;
+    Patch patch;
+    patch.area = o.path();
+    if (patch.area.isEmpty())
+        return std::nullopt;
+    if (unclear)
+        return patch;
+    if (f.type == Fill::Type::Solid) {
+        if (f.color.a >= 240)
+            patch.color = f.color;
+    } else if ((f.type == Fill::Type::Linear || f.type == Fill::Type::Radial || f.type == Fill::Type::Conical) && !f.stops.isEmpty()) {
+        // Verlauf: nur ein ruhiger zählt (Mittel der Stufen), ein Verlauf von hell nach dunkel ist unklar
+        double r = 0, g = 0, b = 0, lo = 100, hi = 0;
+        bool solid = true;
+        for (const GradientStop& st : f.stops) {
+            r += st.color.r;
+            g += st.color.g;
+            b += st.color.b;
+            lo = std::min(lo, lightness(st.color));
+            hi = std::max(hi, lightness(st.color));
+            solid = solid && st.color.a >= 240;
+        }
+        const double n = double(f.stops.size());
+        if (solid && hi - lo <= 25.0)
+            patch.color = Color(std::uint8_t(std::lround(r / n)), std::uint8_t(std::lround(g / n)), std::uint8_t(std::lround(b / n)));
+    }
+    return patch;
+}
+
+double textTarget(const TextObject& t)
+{
+    const double scale = std::sqrt(std::abs(t.transform().determinant()));
+    for (const TextParagraph& p : t.paragraphs())
+        for (const TextRun& run : p.runs)
+            if (!run.text.trimmed().isEmpty() && run.format.sizePt * scale < (run.format.bold ? 14.0 : 18.0))
+                return kTextContrast;
+    return kTitleContrast;
+}
+
+// Grund unter der Schrift: fünf Stellen der Schriftfläche; leer = unklar
+std::optional<Color> groundOf(const TextObject& t, const QList<Patch>& below, const Color& page)
+{
+    QRectF r = t.path().boundingRect();
+    if (r.isEmpty())
+        r = t.boundingRect();
+    if (r.isEmpty())
+        return std::nullopt;
+    std::optional<Color> first;
+    for (const QPointF& f : {QPointF(0.5, 0.5), QPointF(0.2, 0.3), QPointF(0.8, 0.3), QPointF(0.2, 0.7), QPointF(0.8, 0.7)}) {
+        const QPointF at(r.left() + f.x() * r.width(), r.top() + f.y() * r.height());
+        std::optional<Color> here = page;
+        for (qsizetype i = below.size() - 1; i >= 0; --i)
+            if (below[i].area.contains(at)) {
+                if (!below[i].color)
+                    return std::nullopt;
+                here = below[i].color;
+                break;
+            }
+        if (!first)
+            first = here;
+        else if (deltaE(*first, *here) > 12.0)
+            return std::nullopt; // über mehreren Flächen
+    }
+    return first;
+}
+
+// Schwächste Stelle der Schrift auf ground (Läufe ohne eigene Farbe: Füllung des Textobjekts)
+std::optional<double> weakestContrast(const TextObject& t, const Color& ground)
+{
+    std::optional<double> weakest;
+    for (const TextParagraph& p : t.paragraphs())
+        for (const TextRun& run : p.runs) {
+            if (run.text.trimmed().isEmpty())
+                continue;
+            std::optional<Color> ink = run.format.color;
+            if (!ink && t.style().fill.type == Fill::Type::Solid)
+                ink = t.style().fill.color;
+            if (ink)
+                weakest = std::min(weakest.value_or(99.0), contrastOf(*ink, ground));
+        }
+    return weakest;
+}
+
+struct TextGround {
+    NodeId id = InvalidNodeId;
+    Color ground;
+    double target = kTextContrast;
+};
+
+void collectTexts(const Editor& editor, const DrawObject& o, QList<Patch>& below, const Color& page, QList<TextGround>& out)
+{
+    if (o.hidden())
+        return;
+    if (const auto* t = node_cast<TextObject>(&o)) {
+        if (!t->isFollower() && recolorable(editor, *t) && !t->plainText().trimmed().isEmpty())
+            if (const std::optional<Color> ground = groundOf(*t, below, page))
+                out << TextGround{t->id(), *ground, textTarget(*t)};
+        return;
+    }
+    if (node_cast<GroupObject>(&o) && !node_cast<SuperClipObject>(&o)) {
+        for (int i = 0; i < o.childCount(); ++i)
+            if (const auto* child = node_cast<DrawObject>(o.child(i)))
+                collectTexts(editor, *child, below, page, out);
+        return;
+    }
+    if (std::optional<Patch> p = patchOf(o))
+        below << *p;
+}
+
+// Alle Schriften mit klarem Grund, Seite für Seite (die Masterseite liegt unter jeder Seite)
+QList<TextGround> textGrounds(const Editor& editor)
+{
+    const Document& doc = editor.document();
+    const QJsonObject options = doc.masterPage().options();
+    Color page(255, 255, 255);
+    if (options.value(QStringLiteral("doc/background/type")).toInt() == 1)
+        if (const std::optional<Color> c = Color::fromHex(options.value(QStringLiteral("doc/background/color")).toString()))
+            page = *c;
+    auto walk = [&](const Page& p, QList<Patch>& below, QList<TextGround>& out) {
+        for (int l = 0; l < p.childCount(); ++l) {
+            const auto* layer = node_cast<Layer>(p.child(l));
+            if (!layer || !layer->visible() || !layer->printable())
+                continue;
+            for (int i = 0; i < layer->childCount(); ++i)
+                if (const auto* o = node_cast<DrawObject>(layer->child(i)))
+                    collectTexts(editor, *o, below, page, out);
+        }
+    };
+    QList<TextGround> out;
+    QList<Patch> master;
+    walk(doc.masterPage(), master, out);
+    for (int i = 0; i < doc.pageCount(); ++i) {
+        QList<Patch> below = master;
+        walk(doc.page(i), below, out);
+    }
+    return out;
+}
+
+// Kontrast jeder Schrift (schwächste Stelle) vor dem Umfärben
+QHash<NodeId, double> textContrasts(const Editor& editor)
+{
+    QHash<NodeId, double> out;
+    for (const TextGround& g : textGrounds(editor))
+        if (const auto* t = editor.document().findAs<TextObject>(g.id))
+            if (const std::optional<double> c = weakestContrast(*t, g.ground))
+                out.insert(g.id, *c);
+    return out;
+}
+
+// Lesbare Farbe für ink auf ground (mindestens need)
+Color readableInk(const Color& ink, const Color& ground, double need, const Palette& palette)
+{
+    if (chroma(ink) < kColorful) {
+        const Color text = palette.colors[std::size_t(Role::Text)], back = palette.colors[std::size_t(Role::Background)];
+        const Color best = contrastOf(text, ground) >= contrastOf(back, ground) ? text : back;
+        if (contrastOf(best, ground) >= need)
+            return Color(best.r, best.g, best.b, ink.a);
+    }
+    const bool darker = contrastOf(Color(0, 0, 0), ground) >= contrastOf(Color(255, 255, 255), ground);
+    const graphics::LabColor lab = labOf(ink);
+    for (int step = 1; step <= 100; ++step) {
+        const double L = darker ? lab.L - step : lab.L + step;
+        if (L < 0.0 || L > 100.0)
+            break;
+        const Color c = graphics::colorOfLab({L, lab.a, lab.b}, ink.a);
+        if (contrastOf(c, ground) >= need)
+            return c;
+    }
+    return darker ? Color(0, 0, 0, ink.a) : Color(255, 255, 255, ink.a);
+}
+
+// Nach dem Umfärben (before: textContrasts davor): Schrift, die schwächer geworden ist, als sie sein muss (die Lesbarkeit
+// von vorher, höchstens 4,5 : 1 bzw. 3 : 1 für grosse Schrift, mindestens 3 : 1), wird gut lesbar (4,5 : 1). Hausfarben
+// des CI bleiben
+int keepTextReadable(Editor& editor, const QHash<NodeId, double>& before, const Palette& palette, const QString& label)
+{
+    Document& doc = editor.document();
+    const StyleSheet sheet = doc.styles();
+    Transaction tx(doc, label);
+    int changed = 0;
+    for (const TextGround& g : textGrounds(editor)) {
+        const auto* t = doc.findAs<TextObject>(g.id);
+        const auto old = before.constFind(g.id);
+        if (!t || old == before.constEnd())
+            continue;
+        const std::optional<double> now = weakestContrast(*t, g.ground);
+        const double need = std::max(kTitleContrast, std::min(g.target, *old));
+        // knapp an der Grenze zählt schon (die Druckprüfung misst den gezeichneten Grund, das weicht um Hundertstel ab)
+        if (!now || *now >= need + 0.1 || *now >= *old - 0.005)
+            continue;
+        // Ziel: gut lesbar wie Mengentext (4,5 : 1), mit etwas Luft über der Grenze
+        const double aim = std::max(need, kTextContrast) + 0.05;
+        QList<TextParagraph> paragraphs = t->paragraphs();
+        bool runsChanged = false, usesFill = false;
+        for (TextParagraph& p : paragraphs)
+            for (TextRun& run : p.runs) {
+                if (run.text.trimmed().isEmpty())
+                    continue;
+                if (!run.format.color) {
+                    usesFill = true;
+                    continue;
+                }
+                if (linkedColor(sheet, run.format.colorStyle) || contrastOf(*run.format.color, g.ground) >= need + 0.1)
+                    continue;
+                run.format.color = readableInk(*run.format.color, g.ground, aim, palette);
+                runsChanged = true;
+            }
+        std::optional<Style> style;
+        if (usesFill && t->style().fill.type == Fill::Type::Solid && !linkedColor(sheet, t->fillColorStyle()) &&
+            contrastOf(t->style().fill.color, g.ground) < need + 0.1) {
+            Style s = t->style();
+            s.fill.color = readableInk(s.fill.color, g.ground, aim, palette);
+            style = s;
+        }
+        if (!runsChanged && !style)
+            continue;
+        tx.modify<TextObject>(g.id, [&](TextObject& o) {
+            if (runsChanged)
+                o.setParagraphs(paragraphs);
+            if (style)
+                o.setStyle(*style);
+        });
+        ++changed;
+    }
+    if (tx.isEmpty())
+        return 0;
+    tx.commit();
+    return changed;
+}
+
+} // namespace
+
 int applyPalette(Editor& editor, const Palette& palette)
 {
+    Document& doc = editor.document();
+    const std::size_t mark = doc.undoMark();
+    const QHash<NodeId, double> readable = textContrasts(editor);
     const Analysis analysis = analyze(editor);
     // Dunkler oder bunter Grund (Plakat in Rot mit weisser Schrift) und eine helle Palette: hell und dunkel bleiben, wie
     // sie sind, sonst stünde die helle Schrift auf hellem Grund. Der Grund nimmt dann die Hauptfarbe (bunt) bzw. die
@@ -1138,7 +1405,8 @@ int applyPalette(Editor& editor, const Palette& palette)
     const ColorFn fn = roleMapping(analysis, roleTarget);
     const Color background = palette.colors[std::size_t(Role::Background)];
     const bool hasBackground = analysis.roles.at(Role::Background).has_value();
-    int changed = applyMapping(editor, fn, SimpleSidebar::tr("Farbpalette «%1»").arg(palette.name), [&](Transaction&, QJsonObject& options) {
+    const QString label = SimpleSidebar::tr("Farbpalette «%1»").arg(palette.name);
+    int changed = applyMapping(editor, fn, label, [&](Transaction&, QJsonObject& options) {
         // Ohne Seitenhintergrund im Dokument: ein nicht weisser Grund der Palette wird die Hintergrundfarbe der Seiten
         // (sonst stünde z. B. helle Schrift einer dunklen Palette auf weissem Papier)
         if (!hasBackground && !nearWhite(background)) {
@@ -1153,6 +1421,9 @@ int applyPalette(Editor& editor, const Palette& palette)
         stored.remove(QStringLiteral("modified"));
         options[kStoredKey] = stored;
     });
+    // Schrift, die sich nach dem Umfärben kaum noch abhebt, wird lesbar (derselbe Rückgängig-Schritt)
+    if (keepTextReadable(editor, readable, palette, label) > 0)
+        doc.mergeUndo(mark, label);
     return changed;
 }
 

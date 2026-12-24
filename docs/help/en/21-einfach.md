@@ -168,9 +168,9 @@ Adobe, Illustrator and InDesign are trademarks of Adobe Inc. TANGENTA is not aff
 | Area | Position | Purpose |
 |---|---|---|
 | Menu bar | top | short menus with the most important commands; on the right, switching the perspective |
-| [Top bar](#simple-topbar) | below it | start page, undo, name and format of the document, **Resize …**, **Search** |
+| [Top bar](#simple-topbar) | below it | start page, undo, name and format of the document, **Resize …**, **Search**, **Options** (gear) |
 | [Context bar](#simple-context) | below it | color, font, size and more for whatever is selected; plus the short [context menu](#simple-contextmenu) with the right mouse button |
-| [Sidebar](#simple-sidebar) | left | templates, brand, layouts, elements, text, photos, image search, AI and layers |
+| [Sidebar](#simple-sidebar) | left | templates, brand, layouts, elements, text, photos, image search, AI, labels and layers |
 | Drawing area | center | the page |
 | [Page strip](#simple-pages) | right (or bottom) | all pages as thumbnails, new pages, zoom |
 | Status bar | very bottom | mouse position, information about the selection, messages |
@@ -186,7 +186,7 @@ The menus in "Simple" show only the most important commands:
 | **Insert** | Image from File, Image from Search, Generate Image with AI, Create New Table, Chart, QR Code, Barcode, Swiss QR-bill, Labels, Mockup |
 | **View** | Zoom In, Zoom Out, Zoom to Page, Book View, **Pages right** or **Pages below**, **Show Safety Margin**, Guidelines, **Columns and Margins …**, Language |
 | **Arrange** | forward and backward, Group, Ungroup |
-| **Window** | Perspective |
+| **Window** | Perspective, **Options …** (`Ctrl+J`) |
 | **Help** | as in "Advanced" (at the top, **Command Search …**), plus **Show Hints Again** |
 
 All shortcuts work in both perspectives, including those of commands that are missing from the short menus: `Ctrl+Z` undoes, `F6` selects the Rectangle tool, `Ctrl+Q` converts to curves. In "Simple" there are also the [letters T, R, C and L](#simple-letters).
@@ -210,6 +210,7 @@ The start page helps you get started: it asks "What would you like to design?" a
 | Calendar A3 landscape | 420 × 297 mm |
 | Instagram post | 1080 × 1350 px |
 | Presentation 16:9 | 1920 × 1080 px |
+| Labels | sheet with labels, see [Labels](#simple-labels) |
 
 **Empty page:** The calmer row below creates an empty document in a paper size: **A3**, **A4**, **A5** and **A6**; if Windows is set to the USA or Canada, also **Letter** and **Legal**. The **Portrait | Landscape** switch turns the preview of the tiles and the new page (A4 landscape = 297 × 210 mm); TANGENTA remembers your choice. **Custom Size …** at the end of the row opens the dialog [Create a New Document](01-erste-schritte.md#dlg-new-document). The search also finds these formats ("A4", "empty").
 
@@ -236,11 +237,13 @@ The top bar exists only in "Simple". From left to right:
 | Undo, Redo | like `Ctrl+Z` and `Ctrl+Shift+Z` |
 | Name and format | name of the document and format of the current page, for example "A3 Portrait · 297 × 420 mm" |
 | **Resize …** | the same document in a different format, see [Resize](#simple-resize) |
+| **Resize …** | in a [label document](#simple-labels) also the size of all labels; you change the sheet in the **Labels** tab under **1  Sheet** (**Change Sheet …**), **Insert Field** is under **3  Design** |
 | **Search** | opens the [Command Search](#simple-command-search): find every command and the help, also with `/` |
+| **Options** (gear, far right) | opens the [Options](20-optionen.md): settings for the program and document. **Window > Options …** (`Ctrl+J`) does the same; the Command Search also finds "Options" |
 
 ## The sidebar {#simple-sidebar}
 
-The sidebar on the left contains everything you put on the page. It consists of a narrow column with nine tabs and the panel next to it, which shows the chosen tab. If the window is low, the buttons of the column become smaller and in the end show only their icon; the name is then in the tooltip.
+The sidebar on the left contains everything you put on the page. It consists of a narrow column with ten tabs and the panel next to it, which shows the chosen tab. If the window is low, the buttons of the column become smaller and in the end show only their icon; the name is then in the tooltip.
 
 | Tab | Contents |
 |---|---|
@@ -252,6 +255,7 @@ The sidebar on the left contains everything you put on the page. It consists of 
 | [Photos](#simple-fotos) | your own images and the images that are already in the document |
 | [Image Search](#simple-bildersuche) | free photos and icons from the internet, with author and license |
 | [AI](#simple-ki) | draw images with AI, enhance, expand, cut out, translate texts |
+| [Labels](#simple-labels) | sheet, list, design and printing of a label document; otherwise **Create Labels …** |
 | [Layers](#simple-ebenen) | the objects on the page as a list: select, order, hide, lock |
 
 How to work with the sidebar:
@@ -316,7 +320,7 @@ Each group shows the most important layouts; **Show all ›** opens the whole gr
 
 ### Layouts in “Advanced” {#dlg-insert-layout}
 
-In “Advanced” and in the perspectives for switchers, **Insert > Layout …** opens the same layouts in the **Insert Layout** dialog: search, groups, favourites and “Recently used” as in the tab. A click places the layout on the current page and closes the dialog; if the page already contains something, TANGENTA asks as described above. **Close** ends the dialog without changes. To fill a photo field, select it and choose **Insert > Image from File …**.
+In “Advanced” and in the perspectives for switchers, **Insert > Layout …** opens the same layouts in the **Insert Layout** dialog: search, groups, favourites and “Recently used” as in the tab. A click places the layout on the current page and closes the dialog; if the page already contains something, TANGENTA asks as described above. **Close** ends the dialog without changes. To fill a photo field, select it and choose **Insert > Image from File …**. The layout also places green guidelines on the edges of its fields: photos, texts and your own objects snap to them with **Snap To > Guidelines**, even after you have moved or deleted a field. The lines belong to the layout: when a new layout replaces the page, they go with it, and **Undo** takes back the layout and its lines together. Your own guidelines stay.
 
 ### Photo Collage and Grid {#simple-layouts-photos}
 
@@ -692,15 +696,17 @@ The **Brand** tab shows the corporate design of your company or club from the [C
 | **Logos** | one click inserts the logo |
 | **Paragraph styles** | the styles of the CI, as in the Text tab |
 
-If the document is not linked to a CI package, the tab says so and offers **Link CI Package …** (see [Linking a document to a CI](17-ci-projekte.md#dlg-ci-link)). Below it are the **Document colors**: a click on a color opens the color selection, and the chosen color replaces it in the whole document, on all pages, in one undo step (like [Change Color Everywhere](#simple-color-replace)).
+Without a CI package, the tab begins with the **Current Style** card (see below). Below it are the colors **used in the document**: a click on a color opens the color selection, and the chosen color replaces it in the whole document, on all pages, in one undo step (like [Change Color Everywhere](#simple-color-replace)). Then come the brandings, and at the very bottom the line **Link CI Package …** (see [Linking a document to a CI](17-ci-projekte.md#dlg-ci-link)). With a CI package, its card is at the top and the **Current Style** card below it.
 
 ### Document Style {#simple-marke-styles}
 
-Under **Document Style**, you change colors and fonts for the whole document at once: all pages, one click, one undo step. This way you bring a template into the colors of your club or company in seconds, even without a CI package.
+The **Current Style** card shows at a glance what applies in the document: at the top the name of the branding (or **Custom Style**, with **(customized)** if you have changed a color or font afterwards), below it the five color roles and the title and text fonts, and at the bottom a small preview. With the card you change colors and fonts for the whole document at once: all pages, one click, one undo step. This way you bring a template into the colors of your club or company in seconds, even without a CI package.
+
+The style is a state of the document and is saved with it, even if the document is still empty: if you choose a branding, a color or a font, new elements, layouts and texts come in this style right away. Older documents without a saved style show the colors and fonts that TANGENTA finds in their objects.
 
 #### Color Roles {#simple-marke-roles}
 
-TANGENTA assigns the colors of the document to five roles and shows them as round swatches:
+The style has five color roles, shown as round swatches with the name below (the color value is in the tooltip):
 
 | Role | Below the swatch | What belongs to it |
 |---|---|---|
@@ -710,11 +716,11 @@ TANGENTA assigns the colors of the document to five roles and shows them as roun
 | **Background** | Back | the background color of the pages or the [background](#simple-elemente-backgrounds) |
 | **Text** | Text | the color of most of the text |
 
-A click on a swatch opens the color selection (with **More Colors …**); the new color replaces the role in the whole document. Lighter and darker shades of the same color change along with it: a soft tint of the main color becomes a soft tint of the new one. A dashed swatch means that the role is still missing in the document; a click opens the color selection then too: for the background it sets the background color of the pages, for the other roles new elements, layouts and texts come in this color.
+A click on a swatch opens the color selection (with **More Colors …**); the new color replaces the role in the whole document. Lighter and darker shades of the same color change along with it: a soft tint of the main color becomes a soft tint of the new one. Even if no objects in the document have this role, the color applies immediately: for the background it sets the background color of the pages, for the other roles new elements, layouts and texts come in this color. A document without a style shows a calm basic color for missing roles.
 
 #### Document Fonts {#simple-marke-fonts}
 
-Below the color roles are the **Title font** (the largest font in the document) and the **Text font** (the font with the most characters), each written in its own font. A click opens a list with a search field; the chosen font applies to all titles or to all the remaining text, the paragraph styles change along with it, in one undo step. Titles are texts that are clearly larger than the body text (at least a quarter), paragraphs with a title style and the texts "Heading" and "Subtitle" from the Text tab.
+Below the color roles are the **Title font** (the largest font in the document) and the **Text font** (the font with the most characters), each written in its own font; without text in the document, the style's saved font applies. A click opens a list with a search field; the chosen font applies to all titles or to all the remaining text, the paragraph styles change along with it, in one undo step. Titles are texts that are clearly larger than the body text (at least a quarter), paragraphs with a title style and the texts "Heading" and "Subtitle" from the Text tab.
 
 #### Brandings {#simple-marke-brandings}
 
@@ -724,7 +730,9 @@ If you hold the mouse over a branding for a moment, a large sample page appears 
 
 A click applies the branding to the whole document, in one undo step. The colors recolor the document: fills, gradients, patterns, outlines, text, block shadows, tables and charts, plus the paragraph styles, the [document palette](05-fuellung-kontur.md) and the background color of the pages. If the document does not have a background yet and the background color of the palette is not white, the pages get it as their background color, so that, for example, the light text of a dark palette stays legible. If, on the other hand, the background is dark or strongly colored (such as a red poster with white text) and the palette is light, light and dark stay as they are: the background takes the main color of the palette (or its dark text color), the text takes its light background color. The fonts: all titles come in the title font, the remaining text in the text font.
 
-The chosen branding then counts as the style of the document and is saved with it: new shapes, stickers, layouts, texts and font combinations come in its colors and fonts. The chosen branding is outlined. A tile shown in gray needs a font that is missing on your computer; its tooltip and the note above lead to **Install fonts …**.
+The text stays readable: if a text hardly stands out from its background after recoloring (say, a title in a light second color on white paper), it keeps its hue and becomes darker or lighter until it reads well; neutral text takes the text or background color of the palette. Text on photos and the house colors of a CI stay as they are. So **Check Before Printing …** reports no weak contrast after a branding.
+
+The chosen branding then counts as the style of the document and is saved with it: new shapes, stickers, layouts, texts and font combinations come in its colors and fonts. The chosen branding is outlined as long as you have not customized it. A tile shown in gray needs a font that is missing on your computer; its tooltip and the note above lead to **Install fonts …**.
 
 #### What stays {#simple-marke-keep}
 
@@ -1093,6 +1101,111 @@ In a small window the strip becomes more compact: the thumbnails get smaller and
 The content is scaled proportionally and centered; nothing is distorted. If the aspect ratio does not match, space remains at the edge. For a photo, **Expand** (Expand Image with AI) fills it in up to the edge. If the page format is locked by the CI, TANGENTA reports this and changes nothing.
 
 > **Tip:** TANGENTA converts pixel formats to mm at 96 dpi. When you download as an image, the image is created with exactly these pixels.
+
+## Labels {#simple-labels}
+
+For senders, addresses, captions, jars, folder spines, name badges and round labels, the [start page](#simple-start) has the **Labels** tile. The search also finds it with "sticker", "address label" or "label". You can start the same thing at any time with **File > New Labels …**, in "Simple" as in "Advanced"; there you also have the **Tools > Labels** menu (see [Labels](12-dateien.md#labels)).
+
+**Two steps:** First the dialog asks **What do you need labels for?** Each tile shows a small example: **Sender**, **Addresses**, **Labeling** (boxes, compartments, filing), **Jars and Gifts**, **Folder Spines**, **Name Badges**, **Inventory** (numbers), **Round and CD/DVD** and **Custom** (empty). Then it asks **Which sheet?** Type the number from the package into the search field (for example "3474" or "L7160"), or choose one of the tiles. At the top are the sheets you used last, below them those that suit your purpose. **All manufacturers** opens the whole list of about 1500 sheets. **Create** creates the document: the page is one label, already designed, in the colors and fonts of the document.
+
+In a label document, the top bar shows the size as "Label 70 × 37 mm (Avery Zweckform 3474)" and next to it **Resize …**. You choose a different sheet in the **Labels** tab under **1  Sheet** with the link **Change Sheet …** (it opens only the second step). Both change the size of all labels on the sheet at the same time.
+
+**The "Labels" tab:** When you open a label document, the **Labels** tab opens on the left in the sidebar (a second click on the tab closes it, as with the others). It is wider than the others and follows the workflow from top to bottom: **1  Sheet**, **2  List**, **3  Design**, **4  Print**. For an ordinary document it shows "This document has no labels" and the **Create Labels …** card (the same as **File > New Labels …**).
+
+**Each label individually:** With the section **3  Design**, you edit each label on its own without losing the shared design. It appears for every label document with one page, including older ones; you do not have to switch anything on. Old multi-page documents do not have it. See [Section 3 "Design"](#simple-labels-strip).
+
+**2  List:** The list is a table with the columns of the purpose (for example First Name, Last Name, Street, ZIP, City) and the **Quantity** column (default 1; **whole sheet** fills all free positions). You edit cells directly; below the last row, the list grows by itself. The selected row is the current label. Above the table is a toolbar row with icons (the name is in the tooltip), and on the right the paging **‹ 4 of 7 ›**:
+
+- **Import …** (sheet with arrow; with text and blue as long as the list is empty) gets a list from Excel, Calc or a CSV file (with several sheets, TANGENTA asks for the sheet). Then you check in the [Import List](#simple-labels-import) dialog whether the first row holds column headings and what the columns are called. If the list already contains rows, it asks: replace or append.
+- **New Label** (rows with a plus, `Ctrl+Enter`) creates a new label after the selected one. You paste cells copied from Excel or a list of lines with `Ctrl+V`; they create rows.
+- **Delete Row** (rows with a cross, or `Del`) deletes the selected rows; you select several with the mouse. **Undo** brings them back.
+- **Columns** (menu) adds columns, renames them (also by double-clicking the column heading) or deletes them; the same menu contains **Generate Numbers …**. When you rename, the placeholders in the label move along; if you delete a column that the label still needs, the list reports it below the table.
+- Rows whose text does not fit on the label even when reduced appear in orange in the list.
+
+**Placeholders in the label:** The columns appear visibly as **{First Name}**, **{Last Name}** and so on in the label, with a subtle background (only on screen, not in the printout). You simply write your own text next to them, for example "Sender: {First Name} {Last Name}". A note band after importing explains this once. You set more fields like this:
+
+- Click a **column heading** of the list, or
+- **Insert Field** (under **3  Design**): puts the field at the text cursor, or as a new line in the label if there is no cursor.
+
+Empty fields do not produce an empty line: a line that consists only of empty fields is dropped. The label shows the values of the selected label; a tooltip shows what a field is called when you hover over it. If you want to see the names instead of the values to rebuild the template, choose **Placeholders** under **Display** in **3  Design**; with **Data** you see the values again.
+
+**4  Print:** The section shows the whole current sheet with the real data as paper (Sheet 1, Sheet 2 …). A click on a label in the sheet takes you to that label: the large label jumps there. The frame in the sheet shows the current label, an orange dot a label with its own values. A click on a free position creates a new label; the note "Click: edit label · free position: new label" says so. Above it is a toolbar row: on the left **Used Positions** with the pencil button behind it, on the right "Sheet 1 of 2" with **‹ ›** for paging (also with the mouse wheel over the paper). A click on the pencil (or on **Used Positions**) switches marking on: the button stays pressed in blue, a narrow blue info bar shows "Click the positions that already have labels stuck on.", the area around the sheet gets a blue border, and a click on a position in the first sheet marks it as **already used** (a second click frees it again). **Done** in the info bar or a second click on the pencil ends it; afterwards it shows for example "Used positions: 9". This is how you continue printing on a partly used sheet. At the bottom right, **Test Print** prints on ordinary paper with the borders of all labels, and **Print …** (blue) prints the sheets; both wait while you are marking.
+
+### Section 3 "Design" {#simple-labels-strip}
+
+The section **3  Design** is in the **Labels** tab, and in the other perspectives in the **Labels** docker ([Labels](12-dateien.md#labels-dock)). It contains only what concerns the look of the label: a toolbar row at the top, below it three rows with the label on the left and the choice on the right:
+
+- **Insert Field** (menu): puts a field of the list into the label, for example {First Name}.
+- **Like the Others:** takes back all own values of the current label. The button is active only if the label has own values.
+- **Display:** **Data** shows the values of the list on the label (the default), **Placeholders** the fields as {Name} with a subtle background (only on screen). In **Placeholders**, the Text tool edits the template directly. The choice applies to the document and is kept when saving.
+- **Applies to:** **All** or **Only This One**, see below.
+- **Design:** the choice for a mixed sheet, see below.
+
+Paging belongs to the list: **‹ 4 of 12 ›** is on the right of the toolbar row directly above the table. You can also type the number to jump there. `Page Up` and `Page Down` page through as well; clicking a row in the list or a label in the sheet also takes you there. How often a label is printed is in the **Quantity** column of the table (**whole sheet** fills all free positions). **New Label** above the table (`Ctrl+Enter`, also while writing) creates a new label after the current one and switches to **Only This One**: the fields of the list (address, name) stay empty, the first cell is open for writing right away; fixed texts of the design are kept. A click on a free position in the sheet does the same. A document without a list (for example a sender) shows the **Quantity** row and gets the list with the link **Create List**.
+
+**The list fills itself:** If you write your own text on a label with **Only This One**, the list automatically gets a column for it, named like the text field (for example "Title"), and the text in the row of this label. Conversely, a cell of the list changes the label of this row. In the list, an own value of the label is shown in **bold**, a text it inherits from the design ("like all") in **gray**. You paste several lines from Excel, an email or notes into the list with `Ctrl+V`: each line becomes a label and, as with **New Label**, takes over the other columns of the row above (for example the year of the folder spines). You get a CSV file as before with **Import …**.
+
+**Field values on the label:** The label shows the values instead of the placeholders. If you write into a value, you change the value of this label, for example a typo in an address; the placeholder stays for all the others. Letters and digits at the end of a value belong to the value. Text that you insert at the beginning of a value or finish with a space or punctuation becomes fixed text and not part of the value. If a selection spanning two fields is replaced, both fields are kept and the new text is fixed text. If you delete a value completely (or a selection that covers it completely), you remove the field from the label: with **All** from the design, with **Only This One** from the template of this label. The data in the list stays, in all rows; the note line says so ("Field {Street} removed from the label (for all). The data in the list is kept."). The same applies to a deleted {placeholder} in the **Placeholders** view. You empty a cell and delete a column only in the list (**Columns › Delete Column**, also right-click on the column heading; if the column has data, TANGENTA asks).
+
+**Typing new placeholders:** If you simply write {Street} into a text (field text, bound text or fixed text) in the **Data** or **Placeholders** view, it becomes a placeholder; upper and lower case do not matter. If the column exists, **Data** shows the values right away. If it does not, TANGENTA creates the empty column in the list if the list is empty or was typed by hand ("New column “Street” in the list: enter the values there.", with the link **Undo**); if you made a typo and correct the placeholder, TANGENTA removes the empty column again by itself. TANGENTA never removes columns with data or from an import by itself. With an imported list (CSV or Excel), no new column is created: the placeholder stays in the label as an unknown field (warning color on screen) and prints empty; the note line names the existing columns. No placeholder is lost silently.
+
+**Applies to:** **All** or **Only This One** says what a change applies to:
+
+| You change | **All** | **Only This One** |
+|---|---|---|
+| Write text | applies to all that have no own text at this place | applies only here |
+| Color, font, size, position | all without own color, font etc. | only here; the label gets a dot in the sheet |
+| Replace image or icon, add, move, delete, show and hide an object | all | only here (for example a star only on "Important") |
+| Field from the list ({First Name}) | the placeholder applies to all | correct the value of this row |
+
+If individual labels have an own value with **All**, they keep it, and below the section you see for example "Labels 4 and 7 keep their own color · **Change there too**". The link applies the change there too (one undo step). The note disappears after a few seconds or at the next switch. **Like the Others** takes back everything own of a label; a right-click on an object with own values offers **Like All** for this object only.
+
+**Default of "Applies to":** It depends on the purpose. For **Labeling**, **Folder Spines**, **Jars and Gifts**, **Round and CD/DVD** and **Custom**, it is **Only This One**, because there every label is different. For **Sender**, **Addresses**, **Name Badges** and **Inventory**, it is **All**, because there the difference comes from the list. Your choice is saved in the document.
+
+**Undo:** Switching the label and the change afterwards are together one undo step; a switch alone is the step **Switch Label**.
+
+**Designs (mixed sheet):** All labels on a sheet have the same size, but not always the same design: for example a sender and several boxes on the same sheet. The **Design** choice opens the menu: you choose a design (the menu jumps to its first label), create a new one with **+ New Design (copy of the current one)** or **+ New Design (empty)** (with a first label after it), rename it with **Rename Design …** or delete it with **Delete Design**. You can delete only if no label needs the design any more. **All** then applies to the labels of the design of the current label. Printing, PDF and the sheet preview mix the designs in the order of the list. If you change the size of the label (**Resize …** or **Change Sheet …**), it applies to all designs at once, in one undo step.
+
+### The List and the Sheets {#simple-labels-list}
+
+The **Labels** tab follows the workflow **1  Sheet, 2  List, 3  Design, 4  Print**; the sections are stacked, and the tab scrolls when there is not enough room. Each header names a quiet summary on the right (size and number per sheet, rows and file, labels and sheets). Commands are flat icons in a toolbar row each, choices are rows with a label; framed buttons exist only for **Test Print** and **Print …**. Each command appears exactly once. In "Advanced", the same column is in the **Labels** docker with a title bar (closable, movable, also floating), where the sections can be opened and closed; see [Labels](12-dateien.md#labels-dock).
+
+### Import List {#simple-labels-import}
+
+After you choose the file, the **Import List** dialog shows the first rows of the table before anything is accepted:
+
+- **First row contains the column headings:** TANGENTA suggests the check mark; you can switch it. The preview shows right away whether the first row is a heading or already an address.
+- **Field:** Above each column is the name of the field. It comes from the heading; without a heading, TANGENTA guesses it from the content (four or five digits give **ZIP**, the text after it **City**, text with a house number **Street**, with @ **Email**), otherwise the column is called "Column A", "Column B" and so on. You choose a known name (First Name, Last Name, Company, Street, ZIP, City, Country …) or type your own. **(do not import)** leaves the column out.
+- The names become the columns of the list and with that the placeholders in the label, for example {ZIP}.
+- Below the preview are the file, for CSV the detected delimiter and the character set, and the number of addresses.
+
+**Import** accepts the list and adapts the label to its columns: an unchanged address block is rebuilt from the columns of the list (one line per column; first name and last name or ZIP and city in one line); in a text you edited yourself, the placeholders are switched to the columns and placeholders without a column are removed from the label; a note above the label says what was removed or is still missing. The whole thing can be undone in one step. **Cancel** leaves everything as it was. If you clicked **Later** when creating the labels, you get the list with **Import …** in the **Labels** tab (in "Advanced" in the docker) or under **Tools > Labels > Import List …**.
+
+### My Address for Sender Labels {#simple-labels-address}
+
+With the first sender label, TANGENTA asks once for name, street, ZIP and city. With **Remember**, they apply to all further labels; you can change them under **Options > Global > My Address**.
+
+### Generate Numbers {#simple-labels-numbers}
+
+**Generate Numbers …** creates consecutive numbers in the list: prefix (for example "INV-"), from, to and digits.
+
+### The Three Common Cases {#simple-labels-cases}
+
+**A sheet of sender labels:** Purpose **Sender**, choose the sheet, **Create**. Your address is already on the label: from **Options > Global > My Address**, otherwise from the creditor of the QR-bill; if nothing is stored, TANGENTA asks once. The same label is on all positions of the sheet; the **Quantity** determines how often it is printed. **Print** outputs the sheet.
+
+**Recipient labels from an address list:** Purpose **Addresses**, choose the sheet, **Create**, then **Import …** and choose the CSV or Excel file. The label contains the columns as placeholders and shows the values of the current label; if the label already contains a sample address from your list, TANGENTA turns it into placeholders. With **‹ ›** above the list, you page through the labels. You delete rows you do not need. If the sheet has been started, switch on marking with the pencil next to **Used Positions** and click the used positions in the sheet. **Print …** outputs all sheets.
+
+**Names for storage boxes from a typed list:** Purpose **Labeling**, choose the sheet, **Create**. Type the names into the **Text** column of the list, one per line. The text on the label gets smaller for long names and stays large for short ones. For consecutive numbers (for example INV-001 to INV-120), the purpose **Inventory** has the **Generate Numbers …** button: prefix, from, to and digits.
+
+**Ten folder spines, each different:** Purpose **Folder Spines**, choose the sheet, **Create**. **Applies to** is already set to **Only This One**. Type "Invoices" and "2027" on label 1; choose **All** for the year, then it applies to all folders. With `Ctrl+Enter` you create the next label and type "Receipts" over it. Continue like this up to label 10. On "Taxes" you choose red and type "2026" (only this label). **Print …** outputs 2 sheets (7 and 3 labels); the rest stays free.
+
+**Jam jars:** Purpose **Jars and Gifts**, choose the sheet. Label 1: "Strawberry" and the picture of a strawberry. `Ctrl+Enter`, "Apricot", replace the picture, the band color orange (only this one). With **All**, you put "July 2027" into the date; it applies to all varieties. Set the **Quantity** per variety to 6 and print.
+
+**Storage boxes:** Purpose **Labeling**, choose the sheet. Copy the names from your notes and paste them into the list: each line becomes a label. Add the lightning icon to "Batteries" (only this label). If the sheet has been started, click the pencil next to **Used Positions** under **4  Print**, click the used positions and finish with **Done**. Then you print.
+
+**Download:** For a label document, **PDF for the Print Shop** and **PDF for Sending** produce the label sheets for printing, with all rows times quantity and without the used positions. Images (PNG, JPG) and SVG remain one file per label.
+
+> **Tip:** First print with **Test Print** on ordinary paper and hold it against the light on top of the label sheet. More in "Advanced": [Labels](12-dateien.md#labels).
 
 ## Download {#simple-download}
 

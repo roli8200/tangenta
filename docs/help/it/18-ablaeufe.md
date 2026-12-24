@@ -12,6 +12,7 @@ Alcuni compiti richiedono più comandi nell'ordine giusto: stampare un opuscolo,
 | stampare un fascicolo cucito o un opuscolo | [Opuscolo con punto metallico](#workflow-booklet) |
 | portare otto pagine su un foglio e piegarlo | [Segnatura da 8 pagine](#workflow-signature) |
 | stampare biglietti da visita o etichette | [Biglietti da visita ed etichette su un foglio](#workflow-step-repeat) |
+| etichettare cartelle o scatoline, ogni etichetta diversa | [Etichettare i dorsi dei raccoglitori](#workflow-label-spines) |
 | pubblicare un documento in più lingue | [Documenti multilingue](#workflow-languages) |
 | stampare lettere, biglietti o cartellini con nomi diversi | [Stampa unione](#workflow-print-merge) |
 | creare un modello per sé o per la ditta | [Creare e condividere un modello](#workflow-template) |
@@ -28,15 +29,16 @@ Alcuni compiti richiedono più comandi nell'ordine giusto: stampare un opuscolo,
 
 Si vuole stampare un documento con la stampante dell'ufficio o di casa, per intero o solo alcune pagine, su un lato o fronte/retro.
 
-1. Controllare le pagine con **File > Anteprima di stampa …**. L'anteprima mostra ogni pagina così come finirà sulla carta.
-2. Scegliere **File > Stampa …** (`Ctrl+P`). Si apre la finestra di dialogo di stampa del sistema.
-3. Scegliere la stampante e, nell'intervallo di pagine, **tutte le pagine**, la **pagina corrente** oppure un intervallo da … a ….
-4. **Fronte/retro:** attivare la stampa fronte/retro nelle impostazioni della stampante (nella finestra di dialogo di stampa di solito sotto «Proprietà» o «Preferenze»). Per le pagine verticali capovolgere sul lato lungo, per quelle orizzontali sul lato corto.
-5. Fare clic su **Stampa**.
+1. Scegliere **File > Stampa …** (`Ctrl+P`). Si apre la finestra di dialogo di stampa; a destra l'anteprima mostra il foglio così come finirà sulla carta.
+2. Sotto **Generale** scegliere la **Stampante**. La **Carta** si orienta secondo la pagina: con **Pagina: Adatta orientamento** (predefinito) le pagine orizzontali vanno su carta orizzontale, anche se nello stesso lavoro si alternano formato verticale e orizzontale.
+3. Scegliere l'**Intervallo di stampa**: **Tutte le pagine**, la **Pagina corrente**, la **Selezione** oppure **Pagine:** con una voce come `1-3, 5`. Con **Solo dispari** e **Solo pari** si stampa fronte/retro a mano.
+4. Impostare le **Copie** e, se la stampante lo permette, **Fronte/retro:** nella scheda **Layout** (**Lato lungo** per le pagine verticali, **Lato corto** per quelle orizzontali).
+5. Nella scheda **Colore** scegliere **Colore**, **Scala di grigi** o **Bianco e nero**. La scheda **Problemi** avvisa quando, ad esempio, una pagina è più grande della carta e verrebbe tagliata; un clic mostra il punto nel documento.
+6. Fare clic su **Stampa**. **Anteprima di stampa** mostra prima l'anteprima grande, **Applica** ricorda le impostazioni senza stampare.
 
-**Carta e dimensioni della pagina:** senza altre impostazioni, TANGENTA colloca ogni pagina al centro della carta e la riduce se non ci sta; non la ingrandisce mai. Se la carta deve seguire le dimensioni della pagina (ad esempio pagine A3 su una stampante A3), attivare sotto **Strumenti > Opzioni … > Globale > Stampa > Compatibilità driver** l'opzione **La stampante può adattare le dimensioni delle pagine del documento**. Se di solito si stampa solo la pagina corrente, attivare sotto **Globale > Stampa** l'opzione **Stampa per impostazione predefinita solo la pagina corrente**.
+**Carta e dimensioni della pagina:** per impostazione predefinita TANGENTA stampa nella dimensione reale (100 %), al centro della carta. Se la pagina è più grande della carta, scegliere **Adatta alla carta** (riduce) o una carta più grande sotto **Carta:** (scheda **Layout**). Se di solito si stampa solo la pagina corrente, attivare sotto **Strumenti > Opzioni … > Globale > Stampa** l'opzione **Stampa per impostazione predefinita solo la pagina corrente**. Le impostazioni ricorrenti si salvano in basso come **Stile di stampa**.
 
-**Colori:** TANGENTA passa al driver della stampante i colori del documento (RGB); le regolazioni del colore come la modalità risparmio o la scala di grigi si impostano nel driver. I colori brillanti dello schermo appaiono spesso più opachi sulla carta.
+**Colori:** TANGENTA passa al driver della stampante i colori del documento (RGB); le regolazioni del colore come la modalità risparmio si impostano sotto **Impostazioni stampante …**. Scala di grigi e bianco e nero li converte TANGENTA stesso. I colori brillanti dello schermo appaiono spesso più opachi sulla carta.
 
 **Etichette e biglietti piegati:** se sotto **Strumenti > Opzioni … > Documento > Etichetta** è scelto un foglio di etichette, ogni pagina va sull'etichetta successiva. Un layout sotto **Documento > Layout** (**Libro**, **Opuscolo**, **Biglietto a tenda**, **Piega laterale**, **Piega superiore**, **Piega parallela**) distribuisce più pagine su un foglio. Vedere [Etichette](12-dateien.md#labels).
 
@@ -153,13 +155,31 @@ Si vuole stampare più volte su un foglio un biglietto da visita, un cartellino 
 
 **Su un foglio di etichette**
 
-1. Sotto **Strumenti > Opzioni … > Documento > Etichetta** scegliere **Etichette** e nell'elenco **Tipi di etichette** il proprio foglio; se manca, inserire le misure con **Personalizza etichetta …**. Con **OK** le pagine diventano grandi come un'etichetta.
-2. Impaginare una pagina per ogni etichetta. Se tutte le etichette devono essere uguali, duplicare la pagina finita (**Layout > Duplica pagina …**) finché il foglio è pieno.
-3. **File > Stampa …**: ogni pagina va sull'etichetta successiva del foglio.
+1. Sotto **Strumenti > Opzioni … > Documento > Etichetta** scegliere **Etichette** e cercare il proprio foglio nell'albero **Tipi di etichette**, ad esempio con il numero stampato sulla confezione («L7160») o con la dimensione («70 x 37»). Se manca, inserire le misure con **Personalizza etichetta …** e salvarle come etichetta personalizzata. Con **OK** le pagine diventano grandi come un'etichetta.
+2. Impaginare una pagina per ogni etichetta. Se tutte le etichette devono essere uguali, impostare sotto **Durante la stampa** **Ogni pagina:** su **riempie tutto il foglio**; altrimenti ogni pagina dà un'etichetta.
+3. Se il foglio è già iniziato, indicare sotto **Inizia dall'etichetta n.:** la prima etichetta libera.
+4. **File > Stampa …**: ogni pagina va sulla propria etichetta. Come file: **File > Esporta …** come PDF, **Fogli di etichette (per la stampa)**.
+Per gli indirizzi di una tabella: [Stampa unione](12-dateien.md#dlg-print-merge); ogni record va sull'etichetta successiva. Il modo più semplice è **File > Nuove etichette …** (in «Semplice» e «Avanzato»): scegliere lo scopo **Indirizzi**, poi **Importa …** nella scheda o nella finestra mobile **Etichette** oppure sotto **Strumenti > Etichette > Importa elenco …**; nella finestra di dialogo si controllano le intestazioni delle colonne, le colonne compaiono come segnaposto nell'etichetta, vedere [Etichette](21-einfach.md#simple-labels).
 
-> **Attenzione:** Stampare prima su carta normale e appoggiarla in controluce su un foglio di etichette. Se la stampante stampa spostato, correggere **Margine sinistro (mm):** e **Margine superiore (mm):** sotto **Personalizza etichetta …**.
+> **Attenzione:** Stampare prima su carta normale e appoggiarla in controluce su un foglio di etichette. Se la stampante stampa spostato, correggere **Margine sinistro** e **Margine superiore** sotto **Personalizza etichetta …**. Per la stampa di prova attivare **Stampa anche i bordi delle etichette**.
 
 Per saperne di più: [Etichette](12-dateien.md#labels), [Imposizione](12-dateien.md#dlg-imposition).
+
+## Etichettare i dorsi dei raccoglitori {#workflow-label-spines}
+
+Si vogliono etichettare dieci dorsi di raccoglitori: ognuno ha un titolo diverso, uno un colore diverso, tutti lo stesso anno. In «Semplice» si procede etichetta per etichetta nella scheda **Etichette**; nelle altre prospettive vale lo stesso nella finestra mobile **Etichette**.
+
+1. **Creare le etichette:** scegliere **File > Nuove etichette …**, lo scopo **Dorsi di raccoglitori**, il foglio (numero della confezione nel campo di ricerca) e **Crea**. Sotto **3 Progettazione** **Vale per** è già su **Solo questa**.
+2. **Scrivere l'etichetta 1:** digitare sull'etichetta «Fatture» e «2027». L'elenco nella scheda **Etichette** si riempie da solo.
+3. **Cambiare qualcosa per tutte:** per l'anno scegliere in **Vale per** l'opzione **Tutte**, così vale per tutti i raccoglitori. Poi scegliere di nuovo **Solo questa**.
+4. **Altre etichette:** premere `Ctrl+Invio` (o l'icona **Nuova etichetta** sopra la tabella) e digitare «Ricevute» sopra il testo evidenziato. Così via fino all'etichetta 10. Più titoli in una volta si incollano nell'elenco con `Ctrl+V`.
+5. **Rendere diversa un'etichetta:** scorrere con **‹ ›** sopra l'elenco (o con un clic nel foglio) fino a «Imposte», scegliere il rosso e digitare «2026». L'etichetta ha poi un punto nel foglio; **Come le altre** annulla le impostazioni proprie.
+6. **Foglio già iniziato:** sotto **4 Stampa** fare clic sulla matita accanto a **Posizioni usate**. Il pulsante resta blu e premuto, e compare una barra info blu: cliccare le posizioni già occupate da etichette e chiudere con **Fatto**. Poi compare quante posizioni sono già usate, ad esempio «Posizioni usate: 2».
+7. **Stampare:** prima **Stampa di prova** su carta normale, poi **Stampa …**. Con dieci etichette e 7 per foglio si ottengono 2 fogli (7 e 3 etichette); il resto resta libero.
+
+> **Suggerimento:** Se un'etichetta ha un colore proprio e con **Tutte** si cambia il colore, mantiene il proprio e TANGENTA la indica sotto la sezione **3 Progettazione**. **Modifica anche lì** applica il nuovo colore anche a quella.
+
+Per saperne di più: [Etichette in «Semplice»](21-einfach.md#simple-labels), [Sezione 3 «Progettazione»](21-einfach.md#simple-labels-strip), [Etichette](12-dateien.md#labels).
 
 ## Documenti multilingue {#workflow-languages}
 
@@ -189,7 +209,7 @@ Si vuole stampare più volte lo stesso documento con dati variabili, ad esempio 
 5. **Selezione:** sotto **Record:** si può limitare l'output, ad esempio «1-3, 7»; vuoto significa tutti.
 6. **Output:** **Salva come PDF …** scrive tutti i record in un PDF (ogni record con tutte le pagine), **Stampa …** li invia alla stampante.
 
-> **Attenzione:** La stampa unione emette ogni pagina su un foglio a sé. Per più cartellini con il nome su un foglio, salvare i record come PDF e stamparlo con più pagine per foglio da un programma PDF, oppure impaginare i cartellini con le [Etichette](12-dateien.md#labels).
+> **Attenzione:** La stampa unione emette ogni pagina su un foglio a sé. Per più cartellini con il nome o indirizzi su un foglio scegliere prima sotto **Documento > Etichetta** il [foglio di etichette](12-dateien.md#labels): allora ogni record va sull'etichetta successiva.
 
 Per saperne di più: [Stampa unione](12-dateien.md#dlg-print-merge).
 

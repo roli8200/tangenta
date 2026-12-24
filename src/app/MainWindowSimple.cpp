@@ -752,7 +752,10 @@ void MainWindow::insertLayoutDialog()
     // drei Spalten Vorschaubilder in handlicher Grösse (wie in der Schublade, etwas grösser); passt auf 1366 × 768
     const QRect area = screen() ? screen()->availableGeometry() : QRect(0, 0, 1366, 768);
     dialog.resize(std::min(540, area.width() - 80), std::min(660, area.height() - 70));
+    // Hier ohne die Felder von «Einfach»: Hilfslinien an den Kanten der Felder, zum Einpassen von Fotos und Texten
+    m_simpleSidebar->setLayoutGuides(true);
     dialog.exec();
+    m_simpleSidebar->setLayoutGuides(false);
 }
 
 } // namespace vek

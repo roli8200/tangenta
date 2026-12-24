@@ -12,6 +12,7 @@ Certaines tâches nécessitent plusieurs commandes dans le bon ordre : imprimer 
 | imprimer une brochure agrafée | [Brochure en piqûre à cheval](#workflow-booklet) |
 | placer huit pages sur une feuille et la plier | [Cahier de 8 pages](#workflow-signature) |
 | imprimer des cartes de visite ou des étiquettes | [Cartes de visite et étiquettes sur une feuille](#workflow-step-repeat) |
+| étiqueter des classeurs ou des petites boîtes, chaque étiquette différente | [Étiqueter des dos de classeur](#workflow-label-spines) |
 | publier un document en plusieurs langues | [Documents multilingues](#workflow-languages) |
 | imprimer des lettres, des cartes ou des badges avec des noms variables | [Publipostage](#workflow-print-merge) |
 | créer un modèle pour vous-même ou pour l'entreprise | [Créer et partager un modèle](#workflow-template) |
@@ -28,15 +29,16 @@ Certaines tâches nécessitent plusieurs commandes dans le bon ordre : imprimer 
 
 Vous voulez imprimer un document sur votre imprimante de bureau ou personnelle, en entier ou seulement certaines pages, en recto seul ou en recto verso.
 
-1. Vérifiez les pages avec **Fichier > Aperçu avant impression …**. L'aperçu montre chaque page telle qu'elle sera imprimée sur le papier.
-2. Choisissez **Fichier > Imprimer …** (`Ctrl+P`). La boîte de dialogue d'impression de votre système s'ouvre.
-3. Choisissez l'imprimante et, dans la plage d'impression, **toutes les pages**, la **page active** ou une plage de … à ….
-4. **Recto verso :** activez l'impression recto verso dans les paramètres de l'imprimante (dans la boîte de dialogue d'impression, généralement sous « Propriétés » ou « Préférences »). Pour les pages au format portrait, retournez sur le bord long, pour le format paysage sur le bord court.
-5. Cliquez sur **Imprimer**.
+1. Choisissez **Fichier > Imprimer …** (`Ctrl+P`). La boîte de dialogue d'impression s'ouvre ; à droite, l'aperçu montre la feuille telle qu'elle sera imprimée sur le papier.
+2. Sous **Général**, choisissez l'**Imprimante**. Le **Papier** suit la page : avec **Page : Adapter l'orientation** (par défaut), les pages en paysage vont sur du papier en paysage, même si le portrait et le paysage alternent dans le même travail.
+3. Choisissez la **Plage d'impression** : **Toutes les pages**, la **Page actuelle**, la **Sélection** ou **Pages :** avec une saisie comme `1-3, 5`. Avec **Impaires seulement** et **Paires seulement**, vous imprimez en recto verso à la main.
+4. Réglez les **Copies** et, si l'imprimante en est capable, **Recto verso :** dans l'onglet **Mise en page** (**Bord long** pour les pages en portrait, **Bord court** pour le paysage).
+5. Dans l'onglet **Couleur**, choisissez **Couleur**, **Niveaux de gris** ou **Noir et blanc**. L'onglet **Problèmes** avertit par exemple si une page est plus grande que le papier et serait coupée ; un clic montre l'endroit dans le document.
+6. Cliquez sur **Imprimer**. **Aperçu avant impression** montre d'abord le grand aperçu, **Appliquer** mémorise les réglages sans imprimer.
 
-**Papier et format de page :** sans autre réglage, TANGENTA place chaque page au centre du papier et la réduit si elle ne tient pas ; elle n'est jamais agrandie. Si le papier doit suivre le format de la page (par exemple des pages A3 sur une imprimante A3), activez **L'imprimante peut adapter les formats de page du document** sous **Outils > Options … > Global > Impression > Compatibilité des pilotes**. Si vous n'imprimez le plus souvent que la page active, cochez **Imprimer par défaut uniquement la page actuelle** sous **Global > Impression**.
+**Papier et format de page :** par défaut, TANGENTA imprime à la taille réelle (100 %), au centre du papier. Si la page est plus grande que le papier, choisissez **Ajuster au papier** (réduit) ou un papier plus grand sous **Papier :** (onglet **Mise en page**). Si vous n'imprimez le plus souvent que la page active, cochez **Imprimer par défaut uniquement la page actuelle** sous **Outils > Options … > Global > Impression**. Vous enregistrez les réglages récurrents en bas comme **Style d'impression**.
 
-**Couleurs :** TANGENTA transmet les couleurs du document (RVB) au pilote d'imprimante ; les ajustements de couleur comme le mode économique ou les niveaux de gris se règlent dans le pilote. Les couleurs lumineuses de l'écran paraissent souvent plus ternes sur le papier.
+**Couleurs :** TANGENTA transmet les couleurs du document (RVB) au pilote d'imprimante ; les ajustements de couleur comme le mode économique se règlent sous **Réglages de l'imprimante …**. TANGENTA convertit lui-même les niveaux de gris et le noir et blanc. Les couleurs lumineuses de l'écran paraissent souvent plus ternes sur le papier.
 
 **Étiquettes et cartes pliées :** si une planche d'étiquettes est choisie sous **Outils > Options … > Document > Étiquette**, chaque page est placée sur l'étiquette suivante. Une disposition sous **Document > Mise en page** (**Livre**, **Livret**, **Carte chevalet**, **Pli latéral**, **Pli supérieur**, **Pli parallèle**) répartit plusieurs pages sur une feuille. Voir [Étiquettes](12-dateien.md#labels).
 
@@ -153,13 +155,31 @@ Vous voulez imprimer plusieurs fois sur une feuille une carte de visite, un badg
 
 **Sur une planche d'étiquettes**
 
-1. Sous **Outils > Options … > Document > Étiquette**, choisissez **Étiquettes** et, dans la liste **Types d'étiquettes**, votre planche ; si elle n'y figure pas, saisissez les dimensions avec **Personnaliser l'étiquette …**. Avec **OK**, les pages prennent la taille d'une étiquette.
-2. Créez une page pour chaque étiquette. Si toutes les étiquettes doivent être identiques, dupliquez la page terminée (**Mise en page > Dupliquer la page …**) jusqu'à ce que la planche soit pleine.
-3. **Fichier > Imprimer …** : chaque page est placée sur l'étiquette suivante de la planche.
+1. Sous **Outils > Options … > Document > Étiquette**, choisissez **Étiquettes** et, dans l'arborescence **Types d'étiquettes**, votre planche, par exemple avec la référence imprimée sur l'emballage (« L7160 ») ou la taille (« 70 x 37 ») ; si elle n'y figure pas, saisissez les dimensions avec **Personnaliser l'étiquette …** et enregistrez-les comme étiquette personnalisée. Avec **OK**, les pages prennent la taille d'une étiquette.
+2. Créez une page pour chaque étiquette. Si toutes les étiquettes doivent être identiques, réglez sous **À l'impression** **Chaque page :** sur **remplit toute la planche** ; sinon, chaque page donne une étiquette.
+3. Si la planche est déjà entamée, saisissez sous **Commencer à l'étiquette n° :** la première étiquette libre.
+4. **Fichier > Imprimer …** : chaque page est placée sur son étiquette. Sous forme de fichier : **Fichier > Exporter …** en PDF, **Planches d'étiquettes (pour l'impression)**.
+Pour des adresses issues d'un tableau : [Publipostage](12-dateien.md#dlg-print-merge) ; chaque enregistrement va sur l'étiquette suivante. Le plus simple passe par **Fichier > Nouvelles étiquettes …** (dans « Simple » et « Avancé ») : choisissez l'usage **Adresses**, puis **Importer …** dans l'onglet ou le menu fixe **Étiquettes**, ou sous **Outils > Étiquettes > Importer la liste …** ; dans la boîte de dialogue, vous vérifiez les en-têtes de colonnes, les colonnes figurent comme champs dans l'étiquette, voir [Étiquettes](21-einfach.md#simple-labels).
 
-> **Attention :** Imprimez d'abord sur du papier ordinaire et posez-le à contre-jour sur une planche d'étiquettes. Si l'imprimante imprime avec un décalage, corrigez **Marge gauche (mm) :** et **Marge supérieure (mm) :** sous **Personnaliser l'étiquette …**.
+> **Attention :** Imprimez d'abord sur du papier ordinaire et posez-le à contre-jour sur une planche d'étiquettes. Si l'imprimante imprime avec un décalage, corrigez **Marge gauche** et **Marge supérieure** sous **Personnaliser l'étiquette …**. Pour l'essai d'impression, activez **Imprimer aussi les bords des étiquettes**.
 
 Pour en savoir plus : [Étiquettes](12-dateien.md#labels), [Imposition](12-dateien.md#dlg-imposition).
+
+## Étiqueter des dos de classeur {#workflow-label-spines}
+
+Vous voulez étiqueter dix dos de classeur : chacun a un titre différent, l'un une autre couleur, tous la même année. Dans « Simple », cela se fait étiquette par étiquette dans l'onglet **Étiquettes** ; dans les autres perspectives, la même chose vaut dans le menu fixe **Étiquettes**.
+
+1. **Créer les étiquettes :** choisissez **Fichier > Nouvelles étiquettes …**, l'usage **Dos de classeur**, la planche (saisissez la référence de l'emballage dans le champ de recherche) et **Créer**. Sous **3  Conception**, **S'applique à** est déjà sur **Celle-ci seulement**.
+2. **Écrire l'étiquette 1 :** saisissez sur l'étiquette « Factures » et « 2027 ». La liste de l'onglet **Étiquettes** se remplit toute seule.
+3. **Modifier quelque chose pour toutes :** pour l'année, choisissez **Toutes** sous **S'applique à**, puis cela vaut pour tous les classeurs. Choisissez ensuite de nouveau **Celle-ci seulement**.
+4. **Autres étiquettes :** appuyez sur `Ctrl+Entrée` (ou sur le symbole **Nouvelle étiquette** au-dessus du tableau) et saisissez « Justificatifs » par-dessus le texte sélectionné. Et ainsi de suite jusqu'à l'étiquette 10. Plusieurs titres à la fois se collent dans la liste avec `Ctrl+V`.
+5. **Rendre une étiquette différente :** feuilletez avec **‹ ›** au-dessus de la liste (ou d'un clic dans la planche) jusqu'à « Impôts », choisissez le rouge et saisissez « 2026 ». L'étiquette porte ensuite un point dans la planche ; **Comme les autres** reprend ce qui lui est propre.
+6. **Planche entamée :** sous **4  Impression**, cliquez sur le crayon à côté de **Emplacements utilisés**. Le bouton reste enfoncé en bleu et une barre d'information bleue apparaît : cliquez sur les emplacements déjà collés et terminez avec **Terminé**. Ensuite, on lit combien d'emplacements sont déjà utilisés, par exemple « Emplacements utilisés : 2 ».
+7. **Imprimer :** d'abord **Essai d'impression** sur du papier ordinaire, puis **Imprimer …**. Avec dix étiquettes et 7 par planche, on obtient 2 planches (7 et 3 étiquettes) ; le reste demeure libre.
+
+> **Astuce :** si une étiquette a sa propre couleur et que vous changez la couleur avec **Toutes**, elle garde la sienne et TANGENTA la signale sous la section **3  Conception**. **Modifier là aussi** reprend la nouvelle couleur également là.
+
+Pour en savoir plus : [Étiquettes dans « Simple »](21-einfach.md#simple-labels), [Section 3 « Conception »](21-einfach.md#simple-labels-strip), [Étiquettes](12-dateien.md#labels).
 
 ## Documents multilingues {#workflow-languages}
 
@@ -189,7 +209,7 @@ Vous voulez imprimer plusieurs fois le même document avec des données variable
 5. **Sélection :** sous **Enregistrements :**, limitez si nécessaire la sortie, par exemple « 1-3, 7 » ; vide signifie tous.
 6. **Sortie :** **Enregistrer en PDF …** écrit tous les enregistrements dans un PDF (chaque enregistrement avec toutes les pages), **Imprimer …** les envoie à l'imprimante.
 
-> **Attention :** Le publipostage sort chaque page sur une feuille distincte. Pour plusieurs badges nominatifs sur une feuille, enregistrez les enregistrements en PDF et imprimez celui-ci avec plusieurs pages par feuille depuis un lecteur PDF, ou créez les badges avec les [étiquettes](12-dateien.md#labels).
+> **Attention :** Le publipostage sort chaque page sur une feuille distincte. Pour plusieurs badges nominatifs ou adresses sur une feuille, choisissez d'abord sous **Document > Étiquette** la [planche d'étiquettes](12-dateien.md#labels) : chaque enregistrement va alors sur l'étiquette suivante.
 
 Pour en savoir plus : [Publipostage](12-dateien.md#dlg-print-merge).
 

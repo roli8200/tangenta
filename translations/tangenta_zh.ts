@@ -3913,43 +3913,43 @@
     </message>
     <message>
         <source>Druckeinstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>打印设置</translation>
     </message>
     <message>
         <source>Seite %1 und Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>第 %1 页与纸张方向不同</translation>
     </message>
     <message>
         <source>%1 Seiten und das Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 页与纸张方向不同</translation>
     </message>
     <message>
-        <source>Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Anpassen (je Seite)», damit sich das Papier nach der Seite richtet.</source>
-        <translation type="unfinished"></translation>
+        <source>Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Ausrichtung anpassen», damit sich das Papier nach der Seite richtet.</source>
+        <translation>纸张方向已固定（第 %1 页）。选择“调整方向”可让纸张随页面方向变化。</translation>
     </message>
     <message>
         <source>Seite %1 ist grösser als das Papier</source>
-        <translation type="unfinished"></translation>
+        <translation>第 %1 页比纸张大</translation>
     </message>
     <message>
         <source>%1 Seiten sind grösser als das Papier</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 页比纸张大</translation>
     </message>
     <message>
         <source>Bei dieser Grösse wird der Rand abgeschnitten (Seite %1). Wählen Sie «An Papier anpassen» oder ein grösseres Papier.</source>
-        <translation type="unfinished"></translation>
+        <translation>按此尺寸，边缘会被裁掉（第 %1 页）。请选择“适应纸张”或更大的纸张。</translation>
     </message>
     <message>
         <source>Verkleinert auf %1 %</source>
-        <translation type="unfinished"></translation>
+        <translation>已缩小到 %1 %</translation>
     </message>
     <message>
         <source>Seite %1 wird kleiner als das Original gedruckt.</source>
-        <translation type="unfinished"></translation>
+        <translation>第 %1 页将以小于原稿的尺寸打印。</translation>
     </message>
     <message>
         <source>TANGENTA-Standard</source>
-        <translation type="unfinished">TANGENTA 默认</translation>
+        <translation>TANGENTA 默认</translation>
     </message>
 </context>
 <context>
@@ -4117,11 +4117,11 @@
     </message>
     <message>
         <source>Eigenes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>自建标签</translation>
     </message>
     <message>
         <source>Eigene Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>自建标签</translation>
     </message>
 </context>
 <context>
@@ -6614,7 +6614,7 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
     </message>
     <message>
         <source>Feld: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>字段：%1</translation>
     </message>
     <message>
         <source>Link: %1</source>
@@ -9482,15 +9482,15 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">标签</translation>
+        <translation>标签</translation>
     </message>
     <message>
         <source>Etikettenbögen (zum Drucken)</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸（用于打印）</translation>
     </message>
     <message>
         <source>Einzelne Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>单个标签</translation>
     </message>
     <message>
         <source> dpi</source>
@@ -10917,570 +10917,570 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     <name>vek::LabelCatalogWidget</name>
     <message>
         <source>Suchen: Hersteller, Nummer oder Grösse (L7160, 70 x 37, rund)</source>
-        <translation type="unfinished"></translation>
+        <translation>搜索：厂商、编号或尺寸（L7160、70 x 37、圆形）</translation>
     </message>
     <message>
         <source>Etikettenarten</source>
-        <translation type="unfinished">标签类型</translation>
+        <translation>标签类型</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelImportDialog</name>
     <message>
         <source>Anrede</source>
-        <translation type="unfinished"></translation>
+        <translation>称谓</translation>
     </message>
     <message>
         <source>Vorname</source>
-        <translation type="unfinished">名字</translation>
+        <translation>名字</translation>
     </message>
     <message>
         <source>Nachname</source>
-        <translation type="unfinished"></translation>
+        <translation>姓氏</translation>
     </message>
     <message>
         <source>Firma</source>
-        <translation type="unfinished">公司</translation>
+        <translation>公司</translation>
     </message>
     <message>
         <source>Strasse</source>
-        <translation type="unfinished"></translation>
+        <translation>街道</translation>
     </message>
     <message>
         <source>PLZ</source>
-        <translation type="unfinished">邮编</translation>
+        <translation>邮编</translation>
     </message>
     <message>
         <source>Ort</source>
-        <translation type="unfinished"></translation>
+        <translation>城市</translation>
     </message>
     <message>
         <source>Land</source>
-        <translation type="unfinished"></translation>
+        <translation>国家</translation>
     </message>
     <message>
         <source>E-Mail</source>
-        <translation type="unfinished">电子邮件</translation>
+        <translation>电子邮件</translation>
     </message>
     <message>
         <source>Telefon</source>
-        <translation type="unfinished">电话</translation>
+        <translation>电话</translation>
     </message>
     <message>
         <source>Text</source>
-        <translation type="unfinished"></translation>
+        <translation>文本</translation>
     </message>
     <message>
         <source>(nicht übernehmen)</source>
-        <translation type="unfinished"></translation>
+        <translation>（不导入）</translation>
     </message>
     <message>
         <source>Spalte %1</source>
-        <translation type="unfinished">第 %1 列</translation>
+        <translation>列 %1</translation>
     </message>
     <message>
         <source>PLZ Ort</source>
-        <translation type="unfinished">邮编 城市</translation>
+        <translation>邮编 城市</translation>
     </message>
     <message>
         <source>Liste importieren</source>
-        <translation type="unfinished"></translation>
+        <translation>导入列表</translation>
     </message>
     <message>
         <source>Prüfen Sie, wie TANGENTA die Liste versteht. Der Name über einer Spalte wird zum Platzhalter im Etikett, z. B. {PLZ}.</source>
-        <translation type="unfinished"></translation>
+        <translation>请检查 TANGENTA 如何识别该列表。列上方的名称会成为标签中的占位符，例如 {邮编}。</translation>
     </message>
     <message>
         <source>Erste Zeile enthält die Spaltenüberschriften</source>
-        <translation type="unfinished"></translation>
+        <translation>第一行为列标题</translation>
     </message>
     <message>
         <source>Blatt: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>工作表：%1</translation>
     </message>
     <message>
         <source>Semikolon</source>
-        <translation type="unfinished"></translation>
+        <translation>分号</translation>
     </message>
     <message>
         <source>Komma</source>
-        <translation type="unfinished"></translation>
+        <translation>逗号</translation>
     </message>
     <message>
         <source>Tabulator</source>
-        <translation type="unfinished"></translation>
+        <translation>制表符</translation>
     </message>
     <message>
         <source>Trennzeichen: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>分隔符：%1</translation>
     </message>
     <message>
         <source>Zeichensatz: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>字符集：%1</translation>
     </message>
     <message>
         <source>Importieren</source>
-        <translation type="unfinished">导入</translation>
+        <translation>导入</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Feld</source>
-        <translation type="unfinished"></translation>
+        <translation>字段</translation>
     </message>
     <message>
         <source>Überschrift</source>
-        <translation type="unfinished">标题</translation>
+        <translation>标题</translation>
     </message>
     <message>
         <source>Name des Felds; wählen oder selbst eintippen</source>
-        <translation type="unfinished"></translation>
+        <translation>字段名称；可选择或自行输入</translation>
     </message>
     <message>
         <source>1 Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>1 个地址</translation>
     </message>
     <message>
         <source>%1 Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 个地址</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelMyAddressDialog</name>
     <message>
         <source>Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>我的地址</translation>
     </message>
     <message>
         <source>Wie lautet Ihre Absenderadresse? Sie steht dann auf allen Absenderetiketten.</source>
-        <translation type="unfinished"></translation>
+        <translation>您的寄件人地址是什么？它会出现在所有寄件人标签上。</translation>
     </message>
     <message>
         <source>Name oder Firma</source>
-        <translation type="unfinished"></translation>
+        <translation>姓名或公司</translation>
     </message>
     <message>
         <source>Strasse und Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>街道和门牌号</translation>
     </message>
     <message>
         <source>PLZ</source>
-        <translation type="unfinished">邮编</translation>
+        <translation>邮编</translation>
     </message>
     <message>
         <source>Ort</source>
-        <translation type="unfinished"></translation>
+        <translation>城市</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">名称：</translation>
+        <translation>姓名：</translation>
     </message>
     <message>
         <source>Strasse:</source>
-        <translation type="unfinished">街道：</translation>
+        <translation>街道：</translation>
     </message>
     <message>
         <source>PLZ und Ort:</source>
-        <translation type="unfinished">邮编和城市：</translation>
+        <translation>邮编和城市：</translation>
     </message>
     <message>
         <source>Merken (zu ändern unter Optionen › Global › Meine Adresse)</source>
-        <translation type="unfinished"></translation>
+        <translation>记住（可在 选项 › 全局 › 我的地址 中更改）</translation>
     </message>
     <message>
         <source>Weiter</source>
-        <translation type="unfinished"></translation>
+        <translation>下一步</translation>
     </message>
     <message>
         <source>Später</source>
-        <translation type="unfinished">稍后</translation>
+        <translation>稍后</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelOptionsPanel</name>
     <message>
         <source>Etikett anpassen …</source>
-        <translation type="unfinished">自定义标签…</translation>
+        <translation>自定义标签…</translation>
     </message>
     <message>
         <source>Beim Drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>打印时</translation>
     </message>
     <message>
         <source>Für angebrochene Bögen: das erste Etikett, das bedruckt wird. Frühere Plätze bleiben leer.</source>
-        <translation type="unfinished"></translation>
+        <translation>用于已用过一部分的标签纸：从这张标签开始打印，之前的位置保持空白。</translation>
     </message>
     <message>
         <source>Beginnen bei Etikett Nr.:</source>
-        <translation type="unfinished"></translation>
+        <translation>起始标签编号：</translation>
     </message>
     <message>
         <source>belegt ein Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>占用一个标签</translation>
     </message>
     <message>
         <source>füllt den ganzen Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>铺满整张标签纸</translation>
     </message>
     <message>
         <source>wird mehrfach gedruckt</source>
-        <translation type="unfinished"></translation>
+        <translation>重复打印</translation>
     </message>
     <message>
         <source> mal</source>
-        <translation type="unfinished"></translation>
+        <translation> 次</translation>
     </message>
     <message>
         <source>Jede Seite:</source>
-        <translation type="unfinished"></translation>
+        <translation>每一页：</translation>
     </message>
     <message>
         <source>Etikettenränder mitdrucken (Probedruck auf Papier)</source>
-        <translation type="unfinished"></translation>
+        <translation>同时打印标签边框（在普通纸上试打）</translation>
     </message>
     <message>
         <source>Etikettendaten: gLabels-Vorlagendatenbank (MIT-Lizenz)</source>
-        <translation type="unfinished"></translation>
+        <translation>标签数据：gLabels 模板数据库（MIT 许可证）</translation>
     </message>
     <message>
         <source>Benutzerdefiniert</source>
-        <translation type="unfinished">自定义</translation>
+        <translation>自定义</translation>
     </message>
     <message>
         <source>Kein Etikett gewählt.</source>
-        <translation type="unfinished"></translation>
+        <translation>未选择标签。</translation>
     </message>
     <message>
         <source> (angepasst)</source>
-        <translation type="unfinished"></translation>
+        <translation> (已调整)</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelSectionHeader</name>
     <message>
         <source>Abschnitt zuklappen</source>
-        <translation type="unfinished"></translation>
+        <translation>折叠此部分</translation>
     </message>
     <message>
         <source>Abschnitt aufklappen</source>
-        <translation type="unfinished"></translation>
+        <translation>展开此部分</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStock</name>
     <message>
         <source>Durchmesser %1 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>直径 %1 mm</translation>
     </message>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>每张 %1 个</translation>
     </message>
     <message>
         <source> mm, %1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation> mm，每张 %1 个</translation>
     </message>
     <message>
         <source>Das Etikett braucht eine Breite und eine Höhe.</source>
-        <translation type="unfinished"></translation>
+        <translation>标签需要宽度和高度。</translation>
     </message>
     <message>
         <source>Die Etiketten passen nicht auf den Bogen: Etikett %1 ragt über den Rand.</source>
-        <translation type="unfinished"></translation>
+        <translation>标签放不进标签纸：第 %1 个标签超出了边缘。</translation>
     </message>
     <message>
         <source>Die Abstände dürfen nicht negativ sein.</source>
-        <translation type="unfinished"></translation>
+        <translation>间距不能为负数。</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStockDialog</name>
     <message>
         <source>Etikett anpassen</source>
-        <translation type="unfinished">自定义标签</translation>
+        <translation>自定义标签</translation>
     </message>
     <message>
         <source>Eigene Grösse …</source>
-        <translation type="unfinished">自定义尺寸…</translation>
+        <translation>自定义尺寸…</translation>
     </message>
     <message>
         <source>Bogen:</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸：</translation>
     </message>
     <message>
         <source>Bogenbreite:</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸宽度：</translation>
     </message>
     <message>
         <source>Bogenhöhe:</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸高度：</translation>
     </message>
     <message>
         <source>Rechteck</source>
-        <translation type="unfinished">矩形</translation>
+        <translation>矩形</translation>
     </message>
     <message>
         <source>Rund</source>
-        <translation type="unfinished"></translation>
+        <translation>圆形</translation>
     </message>
     <message>
         <source>Oval</source>
-        <translation type="unfinished">椭圆</translation>
+        <translation>椭圆</translation>
     </message>
     <message>
         <source>CD/DVD</source>
-        <translation type="unfinished"></translation>
+        <translation>CD/DVD</translation>
     </message>
     <message>
         <source>Form:</source>
-        <translation type="unfinished">形状：</translation>
+        <translation>形状：</translation>
     </message>
     <message>
         <source>Etikettbreite:</source>
-        <translation type="unfinished"></translation>
+        <translation>标签宽度：</translation>
     </message>
     <message>
         <source>Etiketthöhe:</source>
-        <translation type="unfinished"></translation>
+        <translation>标签高度：</translation>
     </message>
     <message>
         <source>Durchmesser:</source>
-        <translation type="unfinished">直径：</translation>
+        <translation>直径：</translation>
     </message>
     <message>
         <source>Lochdurchmesser:</source>
-        <translation type="unfinished"></translation>
+        <translation>孔径：</translation>
     </message>
     <message>
         <source>Eckenradius:</source>
-        <translation type="unfinished"></translation>
+        <translation>圆角半径：</translation>
     </message>
     <message>
         <source>Spalten:</source>
-        <translation type="unfinished"></translation>
+        <translation>列数：</translation>
     </message>
     <message>
         <source>Zeilen:</source>
-        <translation type="unfinished"></translation>
+        <translation>行数：</translation>
     </message>
     <message>
         <source>Automatische Ränder (Raster zentriert)</source>
-        <translation type="unfinished"></translation>
+        <translation>自动边距（网格居中）</translation>
     </message>
     <message>
         <source>Automatischer Abstand</source>
-        <translation type="unfinished"></translation>
+        <translation>自动间距</translation>
     </message>
     <message>
         <source>Gleiche Ränder</source>
-        <translation type="unfinished"></translation>
+        <translation>边距相等</translation>
     </message>
     <message>
         <source>Rand links:</source>
-        <translation type="unfinished"></translation>
+        <translation>左边距：</translation>
     </message>
     <message>
         <source>Rand rechts:</source>
-        <translation type="unfinished"></translation>
+        <translation>右边距：</translation>
     </message>
     <message>
         <source>Rand oben:</source>
-        <translation type="unfinished">上边距：</translation>
+        <translation>上边距：</translation>
     </message>
     <message>
         <source>Rand unten:</source>
-        <translation type="unfinished">下边距：</translation>
+        <translation>下边距：</translation>
     </message>
     <message>
         <source>Abstand waagrecht:</source>
-        <translation type="unfinished">水平间距：</translation>
+        <translation>水平间距：</translation>
     </message>
     <message>
         <source>Abstand senkrecht:</source>
-        <translation type="unfinished">垂直间距：</translation>
+        <translation>垂直间距：</translation>
     </message>
     <message numerus="yes">
         <source>Dieses Etikett hat %n weitere(n) Platz/Plätze ausserhalb des Rasters; sie bleiben erhalten.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>此标签在网格之外还有 %n 个位置，它们会保留。</numerusform>
         </translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Als eigenes Etikett speichern …</source>
-        <translation type="unfinished"></translation>
+        <translation>另存为自建标签…</translation>
     </message>
     <message>
         <source>Löschen</source>
-        <translation type="unfinished">删除</translation>
+        <translation>删除</translation>
     </message>
     <message>
         <source>Der Bogen braucht mindestens ein Etikett.</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸上至少需要一个标签。</translation>
     </message>
     <message>
         <source>Mein Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>我的标签</translation>
     </message>
     <message>
         <source>Als eigenes Etikett speichern</source>
-        <translation type="unfinished"></translation>
+        <translation>另存为自建标签</translation>
     </message>
     <message>
         <source>Name des Etiketts:</source>
-        <translation type="unfinished"></translation>
+        <translation>标签名称：</translation>
     </message>
     <message>
         <source>Eigenes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>自建标签</translation>
     </message>
     <message>
         <source>Benutzerdefiniert</source>
-        <translation type="unfinished">自定义</translation>
+        <translation>自定义</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStrip</name>
     <message>
         <source>Voriges Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>上一个标签</translation>
     </message>
     <message>
         <source>Voriges Etikett (Bild↑)</source>
-        <translation type="unfinished"></translation>
+        <translation>上一个标签（Page Up）</translation>
     </message>
     <message>
         <source>Nächstes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>下一个标签</translation>
     </message>
     <message>
         <source>Nächstes Etikett (Bild↓)</source>
-        <translation type="unfinished"></translation>
+        <translation>下一个标签（Page Down）</translation>
     </message>
     <message>
         <source>Nummer des Etiketts eingeben, um dorthin zu springen</source>
-        <translation type="unfinished"></translation>
+        <translation>输入标签编号即可跳转到该标签</translation>
     </message>
     <message>
         <source>Etikettnummer</source>
-        <translation type="unfinished"></translation>
+        <translation>标签编号</translation>
     </message>
     <message>
         <source>Daten</source>
-        <translation type="unfinished">数据</translation>
+        <translation>数据</translation>
     </message>
     <message>
         <source>Das Etikett zeigt die Werte der Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>标签显示列表中的值</translation>
     </message>
     <message>
         <source>Platzhalter</source>
-        <translation type="unfinished"></translation>
+        <translation>占位符</translation>
     </message>
     <message>
         <source>Das Etikett zeigt die Felder als {Name}, z. B. {Vorname}: so baut man die Vorlage um und tippt neue Felder</source>
-        <translation type="unfinished"></translation>
+        <translation>标签以 {字段} 的形式显示字段，例如 {名字}：可借此修改模板并输入新字段</translation>
     </message>
     <message>
         <source>Alle</source>
-        <translation type="unfinished">全部</translation>
+        <translation>全部</translation>
     </message>
     <message>
         <source>Änderungen gelten für alle Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>更改适用于所有标签</translation>
     </message>
     <message>
         <source>Nur dieses</source>
-        <translation type="unfinished"></translation>
+        <translation>仅此标签</translation>
     </message>
     <message>
         <source>Änderungen gelten nur für dieses Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>更改仅适用于此标签</translation>
     </message>
     <message>
         <source>Wie die anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>与其他相同</translation>
     </message>
     <message>
         <source>Dieses Etikett wieder wie die anderen machen: seine eigenen Werte entfallen</source>
-        <translation type="unfinished"></translation>
+        <translation>让此标签恢复成与其他标签一致：其自有的值将被清除</translation>
     </message>
     <message>
         <source>Mehrere Gestaltungen auf einem Bogen: wählen, neu anlegen, umbenennen, löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>一张标签纸上可有多种设计：选择、新建、重命名、删除</translation>
     </message>
     <message>
         <source>Gestaltung</source>
-        <translation type="unfinished">设计</translation>
+        <translation>设计</translation>
     </message>
     <message>
         <source>+ Neue Gestaltung (Kopie der aktuellen)</source>
-        <translation type="unfinished"></translation>
+        <translation>+ 新建设计（复制当前设计）</translation>
     </message>
     <message>
         <source>+ Neue Gestaltung (leer)</source>
-        <translation type="unfinished"></translation>
+        <translation>+ 新建设计（空白）</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen …</source>
-        <translation type="unfinished"></translation>
+        <translation>重命名设计…</translation>
     </message>
     <message>
         <source>Gestaltung löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>删除设计</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>插入字段</translation>
     </message>
     <message>
         <source>Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}</source>
-        <translation type="unfinished"></translation>
+        <translation>将列表中的字段放入标签，例如 {名字}</translation>
     </message>
     <message>
         <source>Anzeige</source>
-        <translation type="unfinished">显示</translation>
+        <translation>显示</translation>
     </message>
     <message>
         <source>Gilt für</source>
-        <translation type="unfinished"></translation>
+        <translation>适用于</translation>
     </message>
     <message>
         <source> von %1</source>
-        <translation type="unfinished"></translation>
+        <translation> / %1</translation>
     </message>
     <message>
         <source>%1 von %2</source>
-        <translation type="unfinished">%1 / %2</translation>
+        <translation>%1 / %2</translation>
     </message>
     <message>
         <source>Gestaltung 1</source>
-        <translation type="unfinished"></translation>
+        <translation>设计 1</translation>
     </message>
     <message>
         <source>Gestaltung «%1»: wählen, neu anlegen, umbenennen, löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>设计“%1”：选择、新建、重命名、删除</translation>
     </message>
     <message>
         <source>%1 (%2 Etiketten)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1（%2 个标签）</translation>
     </message>
     <message>
         <source>Eine Gestaltung lässt sich nur löschen, wenn kein Etikett sie braucht</source>
-        <translation type="unfinished"></translation>
+        <translation>只有没有标签使用某个设计时，才能删除它</translation>
     </message>
     <message>
         <source>Auch dort ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>也在那里更改</translation>
     </message>
     <message>
         <source>Rückgängig</source>
-        <translation type="unfinished">撤销</translation>
+        <translation>撤销</translation>
     </message>
 </context>
 <context>
@@ -12660,7 +12660,7 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
     </message>
     <message>
         <source>Einstellungen Voreinstellungen Preferences Settings Zahnrad</source>
-        <translation type="unfinished"></translation>
+        <translation>设置 偏好设置 首选项 Preferences Settings 齿轮</translation>
     </message>
     <message>
         <source>Schriften &amp;installieren …</source>
@@ -14273,39 +14273,39 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">标签</translation>
+        <translation>标签</translation>
     </message>
     <message>
         <source>3  Gestalten</source>
-        <translation type="unfinished"></translation>
+        <translation>3  设计</translation>
     </message>
     <message>
         <source>Dieses Dokument hat keine Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>此文档没有标签</translation>
     </message>
     <message>
         <source>Adressetiketten, Namensschilder oder Ordnerrücken legen Sie als eigenes Dokument an: Zweck und Bogen wählen, dann die Liste holen.</source>
-        <translation type="unfinished"></translation>
+        <translation>地址标签、姓名牌或文件夹书脊标签需作为单独的文档创建：先选择用途和标签纸，再导入列表。</translation>
     </message>
     <message>
         <source>Etiketten anlegen …</source>
-        <translation type="unfinished"></translation>
+        <translation>创建标签…</translation>
     </message>
     <message>
         <source>Zweck und Bogen wählen, die Liste mit Adressen holen</source>
-        <translation type="unfinished"></translation>
+        <translation>选择用途和标签纸，导入地址列表</translation>
     </message>
     <message>
         <source>Hinweis zu den Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>标签提示</translation>
     </message>
     <message>
         <source>Name der Spalte:</source>
-        <translation type="unfinished"></translation>
+        <translation>列名称：</translation>
     </message>
     <message>
         <source>Neuer Name der Spalte:</source>
-        <translation type="unfinished"></translation>
+        <translation>列的新名称：</translation>
     </message>
     <message>
         <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
@@ -14565,43 +14565,43 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>地址</translation>
     </message>
     <message>
         <source>Möchten Sie jetzt eine Liste mit Adressen holen?</source>
-        <translation type="unfinished"></translation>
+        <translation>现在要导入地址列表吗？</translation>
     </message>
     <message>
         <source>Sie können die Liste jederzeit mit «Importieren …» im Andockfenster Etiketten oder unter Extras › Etiketten › Liste importieren … holen.</source>
-        <translation type="unfinished"></translation>
+        <translation>您随时可以通过泊坞窗“标签”中的“导入…”，或通过 工具 › 标签 › 导入列表… 导入列表。</translation>
     </message>
     <message>
         <source>Importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>导入…</translation>
     </message>
     <message>
         <source>Später</source>
-        <translation type="unfinished">稍后</translation>
+        <translation>稍后</translation>
     </message>
     <message>
         <source>Etikettenbogen</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸</translation>
     </message>
     <message>
         <source>Zeile hinzufügen</source>
-        <translation type="unfinished"></translation>
+        <translation>添加行</translation>
     </message>
     <message>
         <source>Zeilen löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>删除行</translation>
     </message>
     <message>
         <source>Liste bearbeiten</source>
-        <translation type="unfinished"></translation>
+        <translation>编辑列表</translation>
     </message>
     <message>
         <source>Anzahl ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>更改数量</translation>
     </message>
     <message>
         <source>Text</source>
@@ -14609,244 +14609,244 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>Liste anlegen</source>
-        <translation type="unfinished"></translation>
+        <translation>创建列表</translation>
     </message>
     <message>
         <source>Neue Spalte</source>
-        <translation type="unfinished"></translation>
+        <translation>新列</translation>
     </message>
     <message>
         <source>Spalte hinzufügen</source>
-        <translation type="unfinished"></translation>
+        <translation>添加列</translation>
     </message>
     <message>
         <source>Spalte umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>重命名列</translation>
     </message>
     <message>
         <source>Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>编号</translation>
     </message>
     <message>
         <source>Nummern erzeugen</source>
-        <translation type="unfinished"></translation>
+        <translation>生成编号</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>插入字段</translation>
     </message>
     <message>
         <source>Liste importieren</source>
-        <translation type="unfinished"></translation>
+        <translation>导入列表</translation>
     </message>
     <message>
         <source>Tabellen (%1);;Alle Dateien (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>表格 (%1);;所有文件 (*)</translation>
     </message>
     <message>
         <source>Tabellenblatt wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>选择工作表</translation>
     </message>
     <message>
         <source>Blatt mit der Liste:</source>
-        <translation type="unfinished"></translation>
+        <translation>含有列表的工作表：</translation>
     </message>
     <message>
         <source>In der Tabelle stehen keine Daten.</source>
-        <translation type="unfinished"></translation>
+        <translation>表格中没有数据。</translation>
     </message>
     <message>
         <source>Die Liste enthält schon Zeilen. Sollen sie ersetzt werden?</source>
-        <translation type="unfinished"></translation>
+        <translation>列表中已有数据行。要替换它们吗？</translation>
     </message>
     <message>
         <source>Ersetzen</source>
-        <translation type="unfinished"></translation>
+        <translation>替换</translation>
     </message>
     <message>
         <source>Anhängen</source>
-        <translation type="unfinished"></translation>
+        <translation>追加</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>In der Tabelle stehen keine Zeilen.</source>
-        <translation type="unfinished"></translation>
+        <translation>表格中没有行。</translation>
     </message>
     <message>
         <source>Adresse</source>
-        <translation type="unfinished">地址</translation>
+        <translation>地址</translation>
     </message>
     <message>
         <source>Vom Etikett entfernt: %1 (nicht in der Liste).</source>
-        <translation type="unfinished"></translation>
+        <translation>已从标签中移除：%1（不在列表中）。</translation>
     </message>
     <message>
         <source>Nicht auf dem Etikett: %1. Mit «Feld einfügen» ergänzen.</source>
-        <translation type="unfinished"></translation>
+        <translation>标签上没有：%1。可用“插入字段”添加。</translation>
     </message>
     <message>
         <source>Etikett wechseln</source>
-        <translation type="unfinished"></translation>
+        <translation>切换标签</translation>
     </message>
     <message>
         <source>Neue Spalte «%1» in der Liste: tragen Sie dort die Werte ein.</source>
-        <translation type="unfinished"></translation>
+        <translation>列表中新增了列“%1”：请在那里填写数值。</translation>
     </message>
     <message>
         <source>Die importierte Liste hat keine Spalte «%1». Vorhandene Spalten: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>导入的列表没有列“%1”。现有的列：%2</translation>
     </message>
     <message>
         <source>Leere Spalte «%1» wieder entfernt.</source>
-        <translation type="unfinished"></translation>
+        <translation>已再次移除空列“%1”。</translation>
     </message>
     <message>
         <source>Feld %1 vom Etikett entfernt (für alle). Die Daten in der Liste bleiben.</source>
-        <translation type="unfinished"></translation>
+        <translation>已从标签中移除字段 %1（对所有标签）。列表中的数据保留。</translation>
     </message>
     <message>
         <source>Feld %1 vom Etikett entfernt (nur dieses). Die Daten in der Liste bleiben.</source>
-        <translation type="unfinished"></translation>
+        <translation>已从标签中移除字段 %1（仅此标签）。列表中的数据保留。</translation>
     </message>
     <message>
         <source>Die Spalte «%1» enthält Daten. Sie gehen mit der Spalte verloren (Rückgängig bringt sie zurück). Löschen?</source>
-        <translation type="unfinished"></translation>
+        <translation>列“%1”中有数据。数据会随该列一起丢失（“撤销”可恢复）。要删除吗？</translation>
     </message>
     <message>
         <source>Neue Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>新建设计</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>重命名设计</translation>
     </message>
     <message>
         <source>Name der Gestaltung:</source>
-        <translation type="unfinished"></translation>
+        <translation>设计名称：</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>新建标签</translation>
     </message>
     <message>
         <source>Wie bei allen</source>
-        <translation type="unfinished"></translation>
+        <translation>与全部相同</translation>
     </message>
     <message>
         <source>Die eigenen Werte dieses Objekts auf diesem Etikett entfernen: es sieht wieder aus wie bei den anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>清除此对象在这张标签上的自有设置：它会恢复成与其他标签相同的样子</translation>
     </message>
     <message>
         <source>Benutzte Plätze</source>
-        <translation type="unfinished"></translation>
+        <translation>已用位置</translation>
     </message>
     <message>
         <source>Etikett Etiketten Aufkleber Adressetiketten Label Labels Sticker Avery Zweckform Herma Versand Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 不干胶 贴纸 地址标签 Label Labels Sticker Avery Zweckform Herma 邮寄 地址</translation>
     </message>
     <message>
         <source>Neue &amp;Etiketten …</source>
-        <translation type="unfinished"></translation>
+        <translation>新建标签(&amp;E)…</translation>
     </message>
     <message>
         <source>Etikettenbogen anlegen: Zweck und Bogen wählen, die Liste mit Adressen holen</source>
-        <translation type="unfinished"></translation>
+        <translation>创建标签纸文档：选择用途和标签纸，导入地址列表</translation>
     </message>
     <message>
         <source>Liste &amp;importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>导入列表(&amp;I)…</translation>
     </message>
     <message>
         <source>Adressen aus CSV oder Excel holen; Sie prüfen vorher die Spaltenüberschriften</source>
-        <translation type="unfinished"></translation>
+        <translation>从 CSV 或 Excel 导入地址；导入前可检查列标题</translation>
     </message>
     <message>
         <source> CSV Excel Seriendruck</source>
-        <translation type="unfinished"></translation>
+        <translation> CSV Excel 套打 邮件合并</translation>
     </message>
     <message>
         <source>Etikettenbogen &amp;wechseln …</source>
-        <translation type="unfinished"></translation>
+        <translation>更换标签纸(&amp;W)…</translation>
     </message>
     <message>
         <source>Anderen Etikettenbogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>选择其他标签纸</translation>
     </message>
     <message>
         <source>&amp;Andockfenster Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>标签泊坞窗(&amp;A)</translation>
     </message>
     <message>
         <source>Liste, Bögen und Ablauf der Etiketten rechts zeigen oder verbergen</source>
-        <translation type="unfinished"></translation>
+        <translation>在右侧显示或隐藏标签的列表、标签纸和操作流程</translation>
     </message>
     <message>
         <source> Liste Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation> 列表 标签纸</translation>
     </message>
     <message>
         <source>&amp;Probedruck</source>
-        <translation type="unfinished"></translation>
+        <translation>试打印(&amp;P)</translation>
     </message>
     <message>
         <source>Zuerst auf Normalpapier drucken: der Bogen mit den Umrissen der Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>先在普通纸上打印：带有各标签轮廓的整张标签纸</translation>
     </message>
     <message>
         <source> Test</source>
-        <translation type="unfinished"></translation>
+        <translation> 测试</translation>
     </message>
     <message>
         <source>Etiketten &amp;drucken …</source>
-        <translation type="unfinished"></translation>
+        <translation>打印标签(&amp;D)…</translation>
     </message>
     <message>
         <source>Die Bögen auf die Etiketten drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>打印标签纸</translation>
     </message>
     <message>
         <source>&amp;Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>新建标签(&amp;N)</translation>
     </message>
     <message>
         <source>Ein neues Etikett hinter dem jetzigen anlegen, als Kopie; schaltet auf «Nur dieses Etikett»</source>
-        <translation type="unfinished"></translation>
+        <translation>在当前标签之后创建新标签（副本）；同时切换为“仅此标签”</translation>
     </message>
     <message>
         <source> einzeln</source>
-        <translation type="unfinished"></translation>
+        <translation> 单个</translation>
     </message>
     <message>
         <source>E&amp;tiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>标签(&amp;T)</translation>
     </message>
     <message>
         <source>Nur in einem Etikettendokument: legen Sie es mit Datei › Neue Etiketten … an.</source>
-        <translation type="unfinished"></translation>
+        <translation>仅限标签文档：请通过 文件 › 新建标签… 创建。</translation>
     </message>
     <message>
         <source>In «Einfach» steht die Liste immer rechts; das Andockfenster gibt es in «Fortgeschritten».</source>
-        <translation type="unfinished"></translation>
+        <translation>在“简单”中列表始终位于右侧；泊坞窗仅在“高级”中提供。</translation>
     </message>
     <message>
         <source>Etikett</source>
-        <translation type="unfinished">标签</translation>
+        <translation>标签</translation>
     </message>
     <message>
         <source>%1 × %2 mm</source>
-        <translation type="unfinished">%1 × %2 mm</translation>
+        <translation>%1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>每张 %1 个</translation>
     </message>
     <message numerus="yes">
         <source>%n Etikett(en) auf %1 Bogen</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 张标签纸上共 %n 个标签</numerusform>
         </translation>
     </message>
     <message>
@@ -15167,7 +15167,7 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>Gedruckt.</source>
-        <translation type="unfinished"></translation>
+        <translation>已打印。</translation>
     </message>
     <message>
         <source>Neues Dokument aus der Vorlage «%1». Die Vorlage selbst bleibt unverändert.</source>
@@ -18314,11 +18314,11 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>Optionen suchen</source>
-        <translation type="unfinished"></translation>
+        <translation>搜索选项</translation>
     </message>
     <message>
         <source>Seiten und Einstellungen suchen (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>搜索页面和设置 (%1)</translation>
     </message>
     <message>
         <source>Abbrechen</source>
@@ -20145,15 +20145,15 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>Keine Treffer</source>
-        <translation type="unfinished"></translation>
+        <translation>无结果</translation>
     </message>
     <message>
         <source>1 Seite</source>
-        <translation type="unfinished">1 页</translation>
+        <translation>1 个页面</translation>
     </message>
     <message>
         <source>%1 Seiten</source>
-        <translation type="unfinished">%1 页</translation>
+        <translation>%1 个页面</translation>
     </message>
     <message>
         <source>/Hintergrund</source>
@@ -20577,19 +20577,19 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>Papierausrichtung beim Drucken:</source>
-        <translation type="unfinished"></translation>
+        <translation>打印时的纸张方向：</translation>
     </message>
     <message>
         <source>Nach der Seite anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>跟随页面方向</translation>
     </message>
     <message>
         <source>Immer Hochformat</source>
-        <translation type="unfinished"></translation>
+        <translation>始终纵向</translation>
     </message>
     <message>
         <source>Immer Querformat</source>
-        <translation type="unfinished"></translation>
+        <translation>始终横向</translation>
     </message>
     <message>
         <source>Etiketten (Dokument &gt; Etikett) und Layouts wie &apos;Buch&apos; werden beim Drucken auf die Bögen verteilt.</source>
@@ -20761,35 +20761,35 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>/Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>/我的地址</translation>
     </message>
     <message>
         <source>Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>我的地址</translation>
     </message>
     <message>
         <source>Ihre Absenderadresse steht auf den Absenderetiketten (Startseite › Etiketten › Absender). Ohne Angaben hier gilt der Zahlungsempfänger der QR-Rechnung.</source>
-        <translation type="unfinished"></translation>
+        <translation>您的寄件人地址会出现在寄件人标签上（首页 › 标签 › 寄件人）。此处未填写时，使用 QR 账单的收款人。</translation>
     </message>
     <message>
         <source>Absender</source>
-        <translation type="unfinished">寄件人</translation>
+        <translation>寄件人</translation>
     </message>
     <message>
         <source>Name oder Firma:</source>
-        <translation type="unfinished"></translation>
+        <translation>姓名或公司：</translation>
     </message>
     <message>
         <source>Name oder Firma</source>
-        <translation type="unfinished"></translation>
+        <translation>姓名或公司</translation>
     </message>
     <message>
         <source>Strasse und Nummer:</source>
-        <translation type="unfinished"></translation>
+        <translation>街道和门牌号：</translation>
     </message>
     <message>
         <source>Strasse und Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>街道和门牌号</translation>
     </message>
     <message>
         <source>/QR-Rechnung</source>
@@ -23265,447 +23265,447 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <name>vek::PrintDialog</name>
     <message>
         <source>Drucken</source>
-        <translation type="unfinished">打印</translation>
+        <translation>打印</translation>
     </message>
     <message>
         <source>Allgemein</source>
-        <translation type="unfinished">常规</translation>
+        <translation>常规</translation>
     </message>
     <message>
         <source>Farbe</source>
-        <translation type="unfinished">颜色</translation>
+        <translation>颜色</translation>
     </message>
     <message>
         <source>Layout</source>
-        <translation type="unfinished">布局</translation>
+        <translation>布局</translation>
     </message>
     <message>
         <source>Keine Probleme</source>
-        <translation type="unfinished">无问题</translation>
+        <translation>无问题</translation>
     </message>
     <message>
         <source>Druckstil:</source>
-        <translation type="unfinished"></translation>
+        <translation>打印样式：</translation>
     </message>
     <message>
         <source>Speichern unter …</source>
-        <translation type="unfinished">另存为…</translation>
+        <translation>另存为…</translation>
     </message>
     <message>
         <source>Löschen</source>
-        <translation type="unfinished">删除</translation>
+        <translation>删除</translation>
     </message>
     <message>
         <source>Vorheriges Blatt</source>
-        <translation type="unfinished"></translation>
+        <translation>上一张</translation>
     </message>
     <message>
         <source>Nächstes Blatt</source>
-        <translation type="unfinished"></translation>
+        <translation>下一张</translation>
     </message>
     <message>
         <source>Druckvorschau</source>
-        <translation type="unfinished">打印预览</translation>
+        <translation>打印预览</translation>
     </message>
     <message>
         <source>Die grosse Vorschau mit diesen Einstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>使用这些设置的大预览</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Übernehmen</source>
-        <translation type="unfinished">应用</translation>
+        <translation>应用</translation>
     </message>
     <message>
         <source>Einstellungen merken, ohne zu drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>保存设置但不打印</translation>
     </message>
     <message>
         <source>Hilfe</source>
-        <translation type="unfinished">帮助</translation>
+        <translation>帮助</translation>
     </message>
     <message>
         <source>Ziel</source>
-        <translation type="unfinished">目标</translation>
+        <translation>目标</translation>
     </message>
     <message>
         <source>Drucker:</source>
-        <translation type="unfinished"></translation>
+        <translation>打印机：</translation>
     </message>
     <message>
         <source>Druckereinstellungen …</source>
-        <translation type="unfinished"></translation>
+        <translation>打印机设置…</translation>
     </message>
     <message>
         <source>Graustufen und Schwarzweiss rechnet TANGENTA selbst um; die Seite wird dafür als Bild gedruckt (Auflösung unter «Als Bild drucken» im Reiter Allgemein).</source>
-        <translation type="unfinished"></translation>
+        <translation>灰度和黑白由 TANGENTA 自行转换；为此页面会以图像方式打印（分辨率在“常规”选项卡的“以图像方式打印”中设置）。</translation>
     </message>
     <message>
         <source>Papier und Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>纸张和大小</translation>
     </message>
     <message>
         <source>Papier:</source>
-        <translation type="unfinished">纸张：</translation>
+        <translation>纸张：</translation>
     </message>
     <message>
         <source>Hochformat</source>
-        <translation type="unfinished"></translation>
+        <translation>纵向</translation>
     </message>
     <message>
         <source>Querformat</source>
-        <translation type="unfinished"></translation>
+        <translation>横向</translation>
     </message>
     <message>
         <source>Grösse:</source>
-        <translation type="unfinished"></translation>
+        <translation>大小：</translation>
     </message>
     <message>
         <source>Tatsächliche Grösse (100 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>实际大小 (100 %)</translation>
     </message>
     <message>
         <source>An Papier anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>适应纸张</translation>
     </message>
     <message>
         <source>Eigene Grösse</source>
-        <translation type="unfinished">自定义尺寸</translation>
+        <translation>自定义大小</translation>
     </message>
     <message>
         <source>Zentriert</source>
-        <translation type="unfinished"></translation>
+        <translation>居中</translation>
     </message>
     <message>
         <source>Beidseitig</source>
-        <translation type="unfinished"></translation>
+        <translation>双面</translation>
     </message>
     <message>
         <source>Beidseitig:</source>
-        <translation type="unfinished"></translation>
+        <translation>双面：</translation>
     </message>
     <message>
         <source>Aus</source>
-        <translation type="unfinished"></translation>
+        <translation>关</translation>
     </message>
     <message>
         <source>Lange Kante</source>
-        <translation type="unfinished"></translation>
+        <translation>长边</translation>
     </message>
     <message>
         <source>Kurze Kante</source>
-        <translation type="unfinished"></translation>
+        <translation>短边</translation>
     </message>
     <message>
         <source>Status:</source>
-        <translation type="unfinished"></translation>
+        <translation>状态：</translation>
     </message>
     <message>
         <source>Vorschau rechts ein- oder ausblenden</source>
-        <translation type="unfinished"></translation>
+        <translation>显示或隐藏右侧的预览</translation>
     </message>
     <message>
         <source>In PDF-Datei drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>打印到 PDF 文件</translation>
     </message>
     <message>
         <source>PDF-Dateien (*.pdf)</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF 文件 (*.pdf)</translation>
     </message>
     <message>
         <source>Seite:</source>
-        <translation type="unfinished">页面：</translation>
+        <translation>页面：</translation>
     </message>
     <message>
         <source>Ausrichtung anpassen (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>调整方向 (%1)</translation>
     </message>
     <message>
         <source>Ausrichtung anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>调整方向</translation>
     </message>
     <message>
         <source>Position:</source>
-        <translation type="unfinished">位置：</translation>
+        <translation>位置：</translation>
     </message>
     <message>
         <source>Kommentar:</source>
-        <translation type="unfinished"></translation>
+        <translation>备注：</translation>
     </message>
     <message>
         <source>In Datei drucken (PDF)</source>
-        <translation type="unfinished"></translation>
+        <translation>打印到文件 (PDF)</translation>
     </message>
     <message>
         <source>Druckbereich</source>
-        <translation type="unfinished"></translation>
+        <translation>打印范围</translation>
     </message>
     <message>
         <source>Alle Seiten</source>
-        <translation type="unfinished">所有页面</translation>
+        <translation>所有页面</translation>
     </message>
     <message>
         <source>Aktuelle Seite</source>
-        <translation type="unfinished">当前页面</translation>
+        <translation>当前页面</translation>
     </message>
     <message>
         <source>Auswahl</source>
-        <translation type="unfinished"></translation>
+        <translation>选定内容</translation>
     </message>
     <message>
         <source>Seiten:</source>
-        <translation type="unfinished">页面：</translation>
+        <translation>页面：</translation>
     </message>
     <message>
         <source>Gerade und ungerade</source>
-        <translation type="unfinished"></translation>
+        <translation>偶数页和奇数页</translation>
     </message>
     <message>
         <source>Nur ungerade</source>
-        <translation type="unfinished"></translation>
+        <translation>仅奇数页</translation>
     </message>
     <message>
         <source>Nur gerade</source>
-        <translation type="unfinished"></translation>
+        <translation>仅偶数页</translation>
     </message>
     <message>
         <source>Kopien</source>
-        <translation type="unfinished"></translation>
+        <translation>副本</translation>
     </message>
     <message>
         <source>Anzahl der Kopien:</source>
-        <translation type="unfinished"></translation>
+        <translation>副本数：</translation>
     </message>
     <message>
         <source>Sortieren</source>
-        <translation type="unfinished">排序</translation>
+        <translation>逐份打印</translation>
     </message>
     <message>
         <source>Als Bild drucken:</source>
-        <translation type="unfinished"></translation>
+        <translation>以图像方式打印：</translation>
     </message>
     <message>
         <source>dpi</source>
-        <translation type="unfinished"></translation>
+        <translation>dpi</translation>
     </message>
     <message>
         <source>Farbausgabe</source>
-        <translation type="unfinished"></translation>
+        <translation>颜色输出</translation>
     </message>
     <message>
         <source>Graustufen</source>
-        <translation type="unfinished">灰度</translation>
+        <translation>灰度</translation>
     </message>
     <message>
         <source>Schwarzweiss</source>
-        <translation type="unfinished">黑白</translation>
+        <translation>黑白</translation>
     </message>
     <message>
         <source>Ausschiessen</source>
-        <translation type="unfinished">拼版</translation>
+        <translation>拼版</translation>
     </message>
     <message>
         <source>Ausschiessen …</source>
-        <translation type="unfinished"></translation>
+        <translation>拼版…</translation>
     </message>
     <message>
         <source>Seiten auf Bogen verteilen, mit Schnittmarken, Anschnitt und Falzmarken drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>将页面分配到印张上，并带裁切标记、出血和折叠标记打印</translation>
     </message>
     <message>
         <source>Ein Klick auf einen Befund zeigt die Stelle im Dokument.</source>
-        <translation type="unfinished"></translation>
+        <translation>单击某个检查结果即可在文档中定位。</translation>
     </message>
     <message>
         <source>PDF-Datei</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF 文件</translation>
     </message>
     <message>
         <source>(Kein Drucker eingerichtet)</source>
-        <translation type="unfinished"></translation>
+        <translation>（未设置打印机）</translation>
     </message>
     <message>
         <source>Kein Drucker</source>
-        <translation type="unfinished"></translation>
+        <translation>无打印机</translation>
     </message>
     <message>
         <source>Bereit</source>
-        <translation type="unfinished"></translation>
+        <translation>就绪</translation>
     </message>
     <message>
         <source>Druckt</source>
-        <translation type="unfinished"></translation>
+        <translation>正在打印</translation>
     </message>
     <message>
         <source>Abgebrochen</source>
-        <translation type="unfinished"></translation>
+        <translation>已取消</translation>
     </message>
     <message>
         <source>Fehler</source>
-        <translation type="unfinished">错误</translation>
+        <translation>错误</translation>
     </message>
     <message>
         <source>Standarddrucker; %1</source>
-        <translation type="unfinished"></translation>
+        <translation>默认打印机；%1</translation>
     </message>
     <message>
         <source>Wie Dokument</source>
-        <translation type="unfinished"></translation>
+        <translation>与文档相同</translation>
     </message>
     <message>
         <source>Ganze Seite</source>
-        <translation type="unfinished">全页面</translation>
+        <translation>全页面</translation>
     </message>
     <message>
         <source>Buch</source>
-        <translation type="unfinished">书籍</translation>
+        <translation>书籍</translation>
     </message>
     <message>
         <source>Heft</source>
-        <translation type="unfinished">小册子</translation>
+        <translation>小册子</translation>
     </message>
     <message>
         <source>Klappkarte</source>
-        <translation type="unfinished">帐篷卡</translation>
+        <translation>帐篷卡</translation>
     </message>
     <message>
         <source>Faltkarte horizontal</source>
-        <translation type="unfinished">侧折</translation>
+        <translation>侧折</translation>
     </message>
     <message>
         <source>Faltkarte vertikal</source>
-        <translation type="unfinished">顶折</translation>
+        <translation>顶折</translation>
     </message>
     <message>
         <source>Parallelfalz</source>
-        <translation type="unfinished">平行折</translation>
+        <translation>平行折</translation>
     </message>
     <message>
         <source>Etikettenbogen: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸：%1</translation>
     </message>
     <message>
         <source>eigener Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>自定义标签纸</translation>
     </message>
     <message>
         <source>Layout: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>布局：%1</translation>
     </message>
     <message>
         <source>Bogen: %1 × %2 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>印张：%1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 Seiten auf %2 Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 页分布在 %2 个印张上</translation>
     </message>
     <message>
         <source>Der Drucker hat kein Papier in der Grösse der Seite</source>
-        <translation type="unfinished"></translation>
+        <translation>打印机没有与页面大小相符的纸张</translation>
     </message>
     <message>
         <source>Die Seite wird auf das Standardpapier des Druckers gesetzt. Wählen Sie unter «Papier» eine Grösse, die der Drucker kennt.</source>
-        <translation type="unfinished"></translation>
+        <translation>页面将放到打印机的默认纸张上。请在“纸张”中选择打印机支持的大小。</translation>
     </message>
     <message>
         <source>Seite %1: %2</source>
-        <translation type="unfinished">第 %1 页：%2</translation>
+        <translation>第 %1 页：%2</translation>
     </message>
     <message>
         <source>Die Prüfung hat nichts gefunden.</source>
-        <translation type="unfinished"></translation>
+        <translation>检查未发现任何问题。</translation>
     </message>
     <message>
         <source>Nur Hinweise, nichts Störendes.</source>
-        <translation type="unfinished"></translation>
+        <translation>只有提示，没有影响打印的问题。</translation>
     </message>
     <message>
         <source>1 Problem</source>
-        <translation type="unfinished"></translation>
+        <translation>1 个问题</translation>
     </message>
     <message>
         <source>%1 Probleme</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 个问题</translation>
     </message>
     <message>
         <source>Ein Problem für den gewählten Druckbereich:</source>
-        <translation type="unfinished"></translation>
+        <translation>所选打印范围内有 1 个问题：</translation>
     </message>
     <message>
         <source>%1 Probleme für den gewählten Druckbereich:</source>
-        <translation type="unfinished"></translation>
+        <translation>所选打印范围内有 %1 个问题：</translation>
     </message>
     <message>
         <source>Keine Seiten zum Drucken.</source>
-        <translation type="unfinished">没有可打印的页面。</translation>
+        <translation>没有可打印的页面。</translation>
     </message>
     <message>
         <source>%1 × %2 mm</source>
-        <translation type="unfinished">%1 × %2 mm</translation>
+        <translation>%1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 %2 · %3 % · Blatt %4 von %5</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2 · %3 % · 第 %4 张，共 %5 张</translation>
     </message>
     <message>
         <source>quer</source>
-        <translation type="unfinished">横向</translation>
+        <translation>横向</translation>
     </message>
     <message>
         <source>hoch</source>
-        <translation type="unfinished">纵向</translation>
+        <translation>纵向</translation>
     </message>
     <message>
         <source>Die Seite wird abgeschnitten</source>
-        <translation type="unfinished"></translation>
+        <translation>页面会被裁掉</translation>
     </message>
     <message>
         <source>Seite und Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>页面与纸张方向不同</translation>
     </message>
     <message>
         <source>Die Seite wird verkleinert</source>
-        <translation type="unfinished"></translation>
+        <translation>页面会被缩小</translation>
     </message>
     <message>
         <source>Angepasst (nicht gespeichert)</source>
-        <translation type="unfinished"></translation>
+        <translation>已修改（未保存）</translation>
     </message>
     <message>
         <source>Druckstil speichern</source>
-        <translation type="unfinished"></translation>
+        <translation>保存打印样式</translation>
     </message>
     <message>
         <source>Name des Druckstils:</source>
-        <translation type="unfinished"></translation>
+        <translation>打印样式名称：</translation>
     </message>
     <message>
         <source>Dieser Name ist vergeben. Wählen Sie einen anderen.</source>
-        <translation type="unfinished"></translation>
+        <translation>此名称已被使用，请选择其他名称。</translation>
     </message>
     <message>
         <source>Druckstil löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>删除打印样式</translation>
     </message>
     <message>
         <source>Druckstil «%1» löschen?</source>
-        <translation type="unfinished"></translation>
+        <translation>要删除打印样式“%1”吗？</translation>
     </message>
     <message>
         <source>Druckereinstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>打印机设置</translation>
     </message>
     <message>
         <source>Der Druckbereich enthält keine Seite.</source>
-        <translation type="unfinished"></translation>
+        <translation>打印范围内没有页面。</translation>
     </message>
     <message>
         <source>Wird gedruckt …</source>
-        <translation type="unfinished">正在打印…</translation>
+        <translation>正在打印…</translation>
     </message>
 </context>
 <context>
@@ -23720,7 +23720,7 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
     <message>
         <source>Das Dokument ist ein Etikettenbogen: Jeder Datensatz kommt auf das nächste Etikett, ab dem Startplatz der Etiketten-Optionen.</source>
-        <translation type="unfinished"></translation>
+        <translation>此文档是标签纸：每条记录依次放到下一个标签上，从标签选项中的起始位置开始。</translation>
     </message>
     <message>
         <source>Datentabelle öffnen …</source>
@@ -26710,35 +26710,35 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <name>vek::SheetView</name>
     <message>
         <source>Nur im ersten Bogen können Plätze schon benutzt sein.</source>
-        <translation type="unfinished"></translation>
+        <translation>只有第一张标签纸上的位置可以标记为已用。</translation>
     </message>
     <message>
         <source>Schon benutzter Platz: mit «Benutzte Plätze» wieder frei machen</source>
-        <translation type="unfinished"></translation>
+        <translation>已用位置：可通过“已用位置”重新释放</translation>
     </message>
     <message>
         <source>Schon benutzt: Klick macht den Platz wieder frei</source>
-        <translation type="unfinished"></translation>
+        <translation>已使用：单击可重新释放该位置</translation>
     </message>
     <message>
         <source>Klick: Platz als schon benutzt markieren</source>
-        <translation type="unfinished"></translation>
+        <translation>单击：将该位置标记为已使用</translation>
     </message>
     <message>
         <source>Etikett %1 (mit eigenen Werten): Klick bearbeitet es</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 %1（有自有设置）：单击可编辑</translation>
     </message>
     <message>
         <source>Etikett %1: Klick bearbeitet es</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 %1：单击可编辑</translation>
     </message>
     <message>
         <source>Schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>已使用</translation>
     </message>
     <message>
         <source>Freier Platz: Klick legt ein neues Etikett an</source>
-        <translation type="unfinished"></translation>
+        <translation>空闲位置：单击可新建标签</translation>
     </message>
 </context>
 <context>
@@ -27505,298 +27505,299 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Die Spalten stehen als Platzhalter im Etikett, z. B. {Vorname}. Eigenen Text schreiben Sie einfach dazu.
 Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
-        <translation type="unfinished"></translation>
+        <translation>各列会作为占位符显示在标签中，例如 {名字}。直接在旁边输入您自己的文字即可。
+更多字段：单击列标题或使用“插入字段”。</translation>
     </message>
     <message>
         <source>Verstanden</source>
-        <translation type="unfinished"></translation>
+        <translation>知道了</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelDialog</name>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>每张 %1 个</translation>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">标签</translation>
+        <translation>标签</translation>
     </message>
     <message>
         <source>Etikettenbogen</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸</translation>
     </message>
     <message>
         <source>Wofür brauchen Sie Etiketten?</source>
-        <translation type="unfinished"></translation>
+        <translation>您需要标签做什么？</translation>
     </message>
     <message>
         <source>Nummer auf der Packung, z. B. 3474 oder L7160</source>
-        <translation type="unfinished"></translation>
+        <translation>包装上的编号，例如 3474 或 L7160</translation>
     </message>
     <message>
         <source>Alle Hersteller (%1 Bögen)</source>
-        <translation type="unfinished"></translation>
+        <translation>所有厂商（%1 种标签纸）</translation>
     </message>
     <message>
         <source>‹ Zurück</source>
-        <translation type="unfinished"></translation>
+        <translation>‹ 返回</translation>
     </message>
     <message>
         <source>Erstellen</source>
-        <translation type="unfinished"></translation>
+        <translation>创建</translation>
     </message>
     <message>
         <source>Übernehmen</source>
-        <translation type="unfinished">应用</translation>
+        <translation>应用</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Welcher Bogen?</source>
-        <translation type="unfinished"></translation>
+        <translation>哪种标签纸？</translation>
     </message>
     <message>
         <source>Welcher Bogen? (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>哪种标签纸？(%1)</translation>
     </message>
     <message>
         <source>Zuletzt benutzt</source>
-        <translation type="unfinished">上次使用</translation>
+        <translation>最近使用</translation>
     </message>
     <message>
         <source>Häufige Bögen</source>
-        <translation type="unfinished"></translation>
+        <translation>常用标签纸</translation>
     </message>
     <message>
         <source>Passend für «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>适合“%1”</translation>
     </message>
     <message>
         <source>Wählen Sie einen Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>请选择一种标签纸</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelPanel</name>
     <message>
         <source>Importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>导入…</translation>
     </message>
     <message>
         <source>Spalte hinzufügen …</source>
-        <translation type="unfinished"></translation>
+        <translation>添加列…</translation>
     </message>
     <message>
         <source>Spalte umbenennen …</source>
-        <translation type="unfinished"></translation>
+        <translation>重命名列…</translation>
     </message>
     <message>
         <source>Spalte löschen</source>
-        <translation type="unfinished">删除列</translation>
+        <translation>删除列</translation>
     </message>
     <message>
         <source>Nummern erzeugen …</source>
-        <translation type="unfinished"></translation>
+        <translation>生成编号…</translation>
     </message>
     <message>
         <source>Klick: Feld ins Etikett einfügen. Doppelklick: Spalte umbenennen.</source>
-        <translation type="unfinished"></translation>
+        <translation>单击：将字段插入标签。双击：重命名列。</translation>
     </message>
     <message>
         <source>Dasselbe Etikett auf allen Plätzen</source>
-        <translation type="unfinished"></translation>
+        <translation>所有位置使用同一个标签</translation>
     </message>
     <message>
         <source>ganzer Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>整张</translation>
     </message>
     <message>
         <source>Das Etikett wird so oft gedruckt, wie Sie hier angeben, oder auf alle freien Plätze des Bogens.</source>
-        <translation type="unfinished"></translation>
+        <translation>标签会按此处填写的次数打印，或打印到标签纸上的所有空闲位置。</translation>
     </message>
     <message>
         <source>Liste anlegen</source>
-        <translation type="unfinished"></translation>
+        <translation>创建列表</translation>
     </message>
     <message>
         <source>Für jedes Etikett eine Zeile: Namen, Adressen oder Nummern aus einer Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>每个标签一行：来自列表的姓名、地址或编号</translation>
     </message>
     <message>
         <source>Feld {%1} einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>插入字段 {%1}</translation>
     </message>
     <message>
         <source>Passt auch verkleinert nicht auf das Etikett: kürzen oder ein grösseres Etikett wählen.</source>
-        <translation type="unfinished"></translation>
+        <translation>即使缩小也放不进标签：请缩短文字或选择更大的标签。</translation>
     </message>
     <message>
         <source>Anzahl</source>
-        <translation type="unfinished"></translation>
+        <translation>数量</translation>
     </message>
     <message>
         <source>2  Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>2  列表</translation>
     </message>
     <message>
         <source>Liste importieren: aus einer Datei holen (CSV, Excel, Calc)</source>
-        <translation type="unfinished"></translation>
+        <translation>导入列表：从文件导入（CSV、Excel、Calc）</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>新建标签</translation>
     </message>
     <message>
         <source>Neues Etikett: eine neue Zeile hinter der gewählten (%1). Aus Excel kopierte Zellen lassen sich auch einfügen (Strg+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>新建标签：在所选行（%1）之后添加一行。也可以粘贴从 Excel 复制的单元格（Ctrl+V）。</translation>
     </message>
     <message>
         <source>Zeile löschen</source>
-        <translation type="unfinished">删除行</translation>
+        <translation>删除行</translation>
     </message>
     <message>
         <source>Zeile löschen: die gewählten Zeilen (Entf)</source>
-        <translation type="unfinished"></translation>
+        <translation>删除行：所选的行（Delete）</translation>
     </message>
     <message>
         <source>Spalten</source>
-        <translation type="unfinished"></translation>
+        <translation>列</translation>
     </message>
     <message>
         <source>Spalten: hinzufügen, umbenennen oder löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>列：添加、重命名或删除</translation>
     </message>
     <message>
         <source>Nummern erzeugen: fortlaufend, z. B. INV-001 bis INV-120</source>
-        <translation type="unfinished"></translation>
+        <translation>生成编号：连续编号，例如 INV-001 至 INV-120</translation>
     </message>
     <message>
         <source>Noch keine Liste · Importieren … oder direkt Zeilen tippen</source>
-        <translation type="unfinished"></translation>
+        <translation>还没有列表 · 导入… 或直接输入行</translation>
     </message>
     <message>
         <source>Spalte «%1» löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>删除列“%1”</translation>
     </message>
     <message>
         <source>Feld {%1}: Klick fügt es ins Etikett ein</source>
-        <translation type="unfinished"></translation>
+        <translation>字段 {%1}：单击可插入标签</translation>
     </message>
     <message>
         <source>Wie oft das Etikett gedruckt wird (ganzer Bogen = alle freien Plätze)</source>
-        <translation type="unfinished"></translation>
+        <translation>标签的打印次数（整张 = 所有空闲位置）</translation>
     </message>
     <message numerus="yes">
         <source>%n Zeile(n) passen auch verkleinert nicht auf das Etikett (orange)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>有 %n 行即使缩小也放不进标签（橙色）</numerusform>
         </translation>
     </message>
     <message>
         <source>Im Etikett steht {%1}, aber die Liste hat keine Spalte «%1».</source>
-        <translation type="unfinished"></translation>
+        <translation>标签中有 {%1}，但列表中没有列“%1”。</translation>
     </message>
     <message>
         <source>1 Zeile</source>
-        <translation type="unfinished"></translation>
+        <translation>1 行</translation>
     </message>
     <message>
         <source>%1 Zeilen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 行</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelSheets</name>
     <message>
         <source>Die Bögen auf Etikettenpapier drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>打印到标签纸上</translation>
     </message>
     <message>
         <source>Probedruck</source>
-        <translation type="unfinished"></translation>
+        <translation>试打印</translation>
     </message>
     <message>
         <source>1  Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>1  标签纸</translation>
     </message>
     <message>
         <source>Bogen wechseln …</source>
-        <translation type="unfinished"></translation>
+        <translation>更换标签纸…</translation>
     </message>
     <message>
         <source>Anderen Etikettenbogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>选择其他标签纸</translation>
     </message>
     <message>
         <source>4  Drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>4  打印</translation>
     </message>
     <message>
         <source>Benutzte Plätze</source>
-        <translation type="unfinished"></translation>
+        <translation>已用位置</translation>
     </message>
     <message>
         <source>Benutzte Plätze markieren</source>
-        <translation type="unfinished"></translation>
+        <translation>标记已用位置</translation>
     </message>
     <message>
         <source>Vorheriger Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>上一张标签纸</translation>
     </message>
     <message>
         <source>Nächster Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>下一张标签纸</translation>
     </message>
     <message>
         <source>Klicken Sie auf die schon beklebten Plätze.</source>
-        <translation type="unfinished"></translation>
+        <translation>请单击已经贴过标签的位置。</translation>
     </message>
     <message>
         <source>Fertig</source>
-        <translation type="unfinished">完成</translation>
+        <translation>完成</translation>
     </message>
     <message>
         <source>Markieren beenden</source>
-        <translation type="unfinished"></translation>
+        <translation>结束标记</translation>
     </message>
     <message>
         <source>Auf Normalpapier drucken, mit den Rändern aller Etiketten, und gegen das Licht an den Bogen halten</source>
-        <translation type="unfinished"></translation>
+        <translation>先在普通纸上打印（带所有标签的边框），再对着光与标签纸比对</translation>
     </message>
     <message>
         <source>Drucken …</source>
-        <translation type="unfinished">打印…</translation>
+        <translation>打印…</translation>
     </message>
     <message>
         <source>Bogen %1 von %2</source>
-        <translation type="unfinished">第 %1 张，共 %2 张</translation>
+        <translation>第 %1 张，共 %2 张</translation>
     </message>
     <message>
         <source>Bogen 1</source>
-        <translation type="unfinished"></translation>
+        <translation>第 1 张</translation>
     </message>
     <message>
         <source>Klick: Etikett bearbeiten · freier Platz: neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>单击：编辑标签 · 空闲位置：新建标签</translation>
     </message>
     <message>
         <source>Benutzte Plätze: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>已用位置：%1</translation>
     </message>
     <message>
         <source>Plätze, die auf dem Bogen schon beklebt sind; die Etiketten rücken nach</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸上已经贴过标签的位置；标签会顺延</translation>
     </message>
     <message>
         <source>1 Platz ist schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>已有 1 个位置被使用</translation>
     </message>
     <message>
         <source>%1 Plätze sind schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>已有 %1 个位置被使用</translation>
     </message>
 </context>
 <context>
@@ -40097,7 +40098,7 @@ name@example.com
     </message>
     <message>
         <source>Eigener Stil</source>
-        <translation type="unfinished"></translation>
+        <translation>自定义样式</translation>
     </message>
     <message>
         <source>Schriftpaar «%1»</source>
@@ -40163,11 +40164,11 @@ name@example.com
     </message>
     <message>
         <source>Vorschau</source>
-        <translation type="unfinished">预览</translation>
+        <translation>预览</translation>
     </message>
     <message>
         <source>Ein kurzer Beispieltext.</source>
-        <translation type="unfinished"></translation>
+        <translation>一段简短的示例文字。</translation>
     </message>
     <message numerus="yes">
         <source>Branding «%1»: %n Objekt(e) geändert.</source>
@@ -40213,7 +40214,7 @@ name@example.com
     </message>
     <message>
         <source>Im Dokument verwendet</source>
-        <translation type="unfinished"></translation>
+        <translation>文档中使用</translation>
     </message>
     <message>
         <source>Brandings</source>
@@ -40301,11 +40302,11 @@ name@example.com
     </message>
     <message>
         <source>Aktueller Stil</source>
-        <translation type="unfinished"></translation>
+        <translation>当前样式</translation>
     </message>
     <message>
         <source>(angepasst)</source>
-        <translation type="unfinished"></translation>
+        <translation>（已修改）</translation>
     </message>
     <message>
         <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
@@ -41917,19 +41918,19 @@ probieren!</source>
     </message>
     <message>
         <source>Etikettenbogen …</source>
-        <translation type="unfinished"></translation>
+        <translation>标签纸…</translation>
     </message>
     <message>
         <source>Anderen Bogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>选择其他标签纸</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>插入字段</translation>
     </message>
     <message>
         <source>Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}</source>
-        <translation type="unfinished"></translation>
+        <translation>将列表中的字段放入标签，例如 {名字}</translation>
     </message>
     <message>
         <source>Suchen</source>
@@ -41941,11 +41942,11 @@ probieren!</source>
     </message>
     <message>
         <source>Optionen: Einstellungen für Programm und Dokument</source>
-        <translation type="unfinished"></translation>
+        <translation>选项：程序和文档的设置</translation>
     </message>
     <message>
         <source>Etikett %1 × %2 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 %1 × %2 mm</translation>
     </message>
     <message>
         <source>Format der aktuellen Seite: %1</source>
@@ -42098,15 +42099,15 @@ probieren!</source>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">标签</translation>
+        <translation>标签</translation>
     </message>
     <message>
         <source>Adressen, Aufkleber, CD</source>
-        <translation type="unfinished"></translation>
+        <translation>地址、贴纸、CD</translation>
     </message>
     <message>
         <source>Etikett Etiketten Aufkleber Adressetikett Adressetiketten Label Labels Sticker Namensschild Versand Avery Zweckform Herma</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 不干胶 贴纸 地址标签 Label Labels Sticker 姓名牌 邮寄 Avery Zweckform Herma</translation>
     </message>
     <message>
         <source>Leere Seite Blatt Papier Hochformat Querformat</source>
@@ -44827,157 +44828,157 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     <name>vek::labelmodel</name>
     <message>
         <source>Alle oder nur dieses Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>所有标签或仅此标签</translation>
     </message>
     <message>
         <source>Daten oder Platzhalter</source>
-        <translation type="unfinished"></translation>
+        <translation>数据或占位符</translation>
     </message>
     <message>
         <source>Etikett wechseln</source>
-        <translation type="unfinished"></translation>
+        <translation>切换标签</translation>
     </message>
     <message>
         <source>Gestaltung %1</source>
-        <translation type="unfinished"></translation>
+        <translation>设计 %1</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>新建标签</translation>
     </message>
     <message>
         <source>Neue Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>新建设计</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>重命名设计</translation>
     </message>
     <message>
         <source>Gestaltung löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>删除设计</translation>
     </message>
     <message>
         <source>Wie die anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>与其他相同</translation>
     </message>
     <message>
         <source>Wie bei allen</source>
-        <translation type="unfinished"></translation>
+        <translation>与全部相同</translation>
     </message>
     <message>
         <source>Auch dort ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>也在那里更改</translation>
     </message>
     <message>
         <source> und </source>
-        <translation type="unfinished"></translation>
+        <translation>和</translation>
     </message>
     <message>
         <source>seine eigene Farbe</source>
-        <translation type="unfinished"></translation>
+        <translation>自有颜色</translation>
     </message>
     <message>
         <source>ihre eigene Farbe</source>
-        <translation type="unfinished"></translation>
+        <translation>自有颜色</translation>
     </message>
     <message>
         <source>seinen eigenen Text</source>
-        <translation type="unfinished"></translation>
+        <translation>自有文字</translation>
     </message>
     <message>
         <source>ihren eigenen Text</source>
-        <translation type="unfinished"></translation>
+        <translation>自有文字</translation>
     </message>
     <message>
         <source>seine eigene Schrift</source>
-        <translation type="unfinished"></translation>
+        <translation>自有字体</translation>
     </message>
     <message>
         <source>ihre eigene Schrift</source>
-        <translation type="unfinished"></translation>
+        <translation>自有字体</translation>
     </message>
     <message>
         <source>seine eigene Lage</source>
-        <translation type="unfinished"></translation>
+        <translation>自有位置</translation>
     </message>
     <message>
         <source>ihre eigene Lage</source>
-        <translation type="unfinished"></translation>
+        <translation>自有位置</translation>
     </message>
     <message>
         <source>seine eigene Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>自有大小</translation>
     </message>
     <message>
         <source>ihre eigene Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>自有大小</translation>
     </message>
     <message>
         <source>seine eigene Sichtbarkeit</source>
-        <translation type="unfinished"></translation>
+        <translation>自有可见性</translation>
     </message>
     <message>
         <source>ihre eigene Sichtbarkeit</source>
-        <translation type="unfinished"></translation>
+        <translation>自有可见性</translation>
     </message>
     <message>
         <source>sein eigenes Bild</source>
-        <translation type="unfinished"></translation>
+        <translation>自有图像</translation>
     </message>
     <message>
         <source>ihr eigenes Bild</source>
-        <translation type="unfinished"></translation>
+        <translation>自有图像</translation>
     </message>
     <message>
         <source>seine eigene Einstellung</source>
-        <translation type="unfinished"></translation>
+        <translation>自有设置</translation>
     </message>
     <message>
         <source>ihre eigene Einstellung</source>
-        <translation type="unfinished"></translation>
+        <translation>自有设置</translation>
     </message>
     <message>
         <source>Etikett %1 behält %2</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 %1 保留%2</translation>
     </message>
     <message>
         <source>Etikett %1 behalten %2</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 %1 保留%2</translation>
     </message>
     <message>
         <source>Etikett %1 hat eine eigene Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 %1 有自己的设计</translation>
     </message>
     <message>
         <source>Etikett %1 haben eine eigene Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>标签 %1 有自己的设计</translation>
     </message>
 </context>
 <context>
     <name>vek::labelmodel::Extractor</name>
     <message>
         <source>Text</source>
-        <translation type="unfinished"></translation>
+        <translation>文本</translation>
     </message>
 </context>
 <context>
     <name>vek::labelui</name>
     <message>
         <source>Anzeige</source>
-        <translation type="unfinished">显示</translation>
+        <translation>显示</translation>
     </message>
     <message>
         <source>Gilt für</source>
-        <translation type="unfinished"></translation>
+        <translation>适用于</translation>
     </message>
     <message>
         <source>Gestaltung</source>
-        <translation type="unfinished">设计</translation>
+        <translation>设计</translation>
     </message>
     <message>
         <source>Anzahl</source>
-        <translation type="unfinished"></translation>
+        <translation>数量</translation>
     </message>
 </context>
 <context>

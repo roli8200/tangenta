@@ -188,6 +188,7 @@
 #include <QStatusBar>
 #include <QTabBar>
 #include <QToolBar>
+#include <QPointer>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -198,6 +199,31 @@
 #endif
 
 namespace vek {
+
+namespace {
+
+// Ein Knopf so hoch wie ein anderer: «KI-Assistent» neben «Ausrichten an» (mit Symbol wäre er sonst höher, ROKA 24.12.2026)
+class SameHeightToolButton final : public QToolButton {
+public:
+    SameHeightToolButton(QToolButton* match, QWidget* parent)
+        : QToolButton(parent), m_match(match)
+    {
+    }
+    QSize sizeHint() const override { return matched(QToolButton::sizeHint()); }
+    QSize minimumSizeHint() const override { return matched(QToolButton::minimumSizeHint()); }
+
+private:
+    QSize matched(QSize size) const
+    {
+        if (m_match)
+            size.setHeight(m_match->sizeHint().height());
+        return size;
+    }
+    QPointer<QToolButton> m_match;
+};
+
+} // namespace
+
 
 // Füllung und Kontur der Auswahl in der Statusleiste, wie unten rechts
 class StyleIndicator : public QWidget {
@@ -2392,15 +2418,18 @@ void MainWindow::createMenusAndToolbars()
     for (const char* name : {aigen::kActionName, "bitmapAiOptimize", "bitmapAiExpand", "bitmapUpscale"})
         if (auto* a = findChild<QAction*>(QLatin1String(name)))
             aiMenu->addAction(a);
-    auto* aiButton = new QToolButton(standard);
+    auto* aiButton = new SameHeightToolButton(snapButton, standard);
     aiButton->setObjectName(QStringLiteral("aiAssistantButton"));
     aiButton->setText(tr("KI-Assistent"));
     aiButton->setIcon(icon(QStringLiteral("ai-sparkle")));
     aiButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-    aiButton->setIconSize(QSize(16, 16));
+    // Symbol so hoch wie die Schrift: der Knopf ist dann gleich hoch wie «Ausrichten an» daneben (ROKA 24.12.2026)
+    const int aiIcon = std::min(16, aiButton->fontMetrics().height());
+    aiButton->setIconSize(QSize(aiIcon, aiIcon));
     aiButton->setToolTip(tr("Inhalte und Bilder mit KI erstellen, optimieren, erweitern oder hochrechnen"));
     aiButton->setPopupMode(QToolButton::InstantPopup);
     aiButton->setMenu(aiMenu);
+    standard->addSeparator(); // Trennstrich: «Ausrichten an» und «KI-Assistent» heben sich voneinander ab (ROKA 24.12.2026)
     standard->addWidget(aiButton)->setObjectName(QStringLiteral("@ai"));
     standard->captureDefaults();
 

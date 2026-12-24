@@ -752,6 +752,47 @@ LayoutPage layoutPage(const Editor& editor)
     return page;
 }
 
+QList<Guide> layoutGuides(const std::vector<std::unique_ptr<DrawObject>>& objects, const QSizeF& page)
+{
+    constexpr double kEdge = 0.5;   // so nah am Seitenrand: keine eigene Linie
+    constexpr double kSame = 0.3;   // gleiche Kante
+    constexpr double kThin = 3.0;   // dünner: nur die Querkanten
+    QList<double> xs, ys;
+    auto add = [](QList<double>& list, double v, double limit) {
+        if (v < kEdge || v > limit - kEdge)
+            return;
+        for (double o : std::as_const(list))
+            if (std::abs(o - v) < kSame)
+                return;
+        list << v;
+    };
+    for (const std::unique_ptr<DrawObject>& o : objects) {
+        if (!o)
+            continue;
+        const QRectF r = o->boundingRect();
+        if (r.isEmpty() && r.width() <= 0 && r.height() <= 0)
+            continue;
+        if (r.height() >= kThin) {
+            add(xs, r.left(), page.width());
+            add(xs, r.right(), page.width());
+        }
+        if (r.width() >= kThin) {
+            add(ys, r.top(), page.height());
+            add(ys, r.bottom(), page.height());
+        }
+    }
+    std::sort(xs.begin(), xs.end());
+    std::sort(ys.begin(), ys.end());
+    QList<Guide> guides;
+    for (double x : std::as_const(xs))
+        guides << Guide::vertical(x, 0.0);
+    for (double y : std::as_const(ys))
+        guides << Guide::horizontal(y, 0.0);
+    for (Guide& g : guides)
+        g.layout = true;
+    return guides;
+}
+
 std::vector<std::unique_ptr<DrawObject>> makeLayout(const QString& id, const Editor& editor)
 {
     std::vector<std::unique_ptr<DrawObject>> out;

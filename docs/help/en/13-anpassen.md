@@ -73,6 +73,10 @@ Settings for the entire program.
 | AI | AI access, default for "may edit", path to Claude Code (see [AI Assistant](09-ki.md#dlg-ai-accounts)) |
 | Web Search | the AI's search service: SearXNG or Brave Search |
 
+### My Address {#opt-global-me}
+
+The **Global > My Address** page contains your sender address (name or company, street and number, ZIP and city). It appears on the sender labels in "Simple" (see [Labels](21-einfach.md#simple-labels)). Without entries here, the creditor of the QR-bill is used.
+
 ### QR-bill {#dlg-options-qrbill}
 
 The **Global > QR-bill** page contains the details about you as the creditor that a Swiss QR-bill needs. They apply to every QR-bill with **Creditor from the options** – newly inserted ones and those from templates such as **Invoice and quotation (Swiss QR bill)**. How the QR-bill itself works is described under [Swiss QR-bill](07-effekte.md#dlg-qrbill).

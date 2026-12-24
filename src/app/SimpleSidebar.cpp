@@ -809,7 +809,8 @@ bool SimpleSidebar::applyLayout(const QString& id)
         replace = mode == simple::LayoutMode::Replace;
     }
     std::vector<std::unique_ptr<DrawObject>> objects = simple::makeLayout(id, m_editor);
-    if (m_editor.applyPageLayout(std::move(objects), replace, tr("Layout «%1»").arg(name)).isEmpty())
+    const QList<Guide> guides = m_layoutGuides ? simple::layoutGuides(objects, m_editor.currentPage().size()) : QList<Guide>();
+    if (m_editor.applyPageLayout(std::move(objects), replace, tr("Layout «%1»").arg(name), guides).isEmpty())
         return false;
     simple::Usage::instance().noteUsed(QStringLiteral("layouts"), id); // «Zuletzt verwendet»
     emit layoutApplied(id);

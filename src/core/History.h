@@ -29,6 +29,7 @@ struct Change {
 struct ChangeSet {
     QString label;
     std::vector<Change> changes;
+    std::size_t seq = 0; // laufende Nummer beim Ablegen (History::push); merge() fasst die nach einer Marke zusammen
 };
 
 // Undo-/Redo-Verlauf. Reine Datenhaltung; das Anwenden übernimmt das Dokument.
@@ -55,7 +56,9 @@ public:
     // Zähler aller je abgelegten Schritte (wächst nur): Marke für merge()
     std::size_t pushed() const { return m_pushed; }
     // Alle seit der Marke abgelegten Schritte zu einem zusammenfassen (z.B. eine KI-Antwort);
-    // nur, wenn sie zuoberst liegen (nichts rückgängig gemacht). true, wenn zusammengefasst.
+    // nur, wenn sie zuoberst liegen (nichts rückgängig gemacht). true, wenn zusammengefasst. Gezählt werden die Schritte,
+    // die nach der Marke abgelegt wurden und noch da sind: auch verschachtelt (erst innen, dann aussen zusammengefasst)
+    // oder nach einem verworfenen Redo-Zweig kommt kein älterer Schritt dazu
     bool merge(std::size_t mark, const QString& label);
 
 private:

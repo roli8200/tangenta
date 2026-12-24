@@ -771,8 +771,10 @@ public:
     NodeId detachPageBackground(const QString& label);
     // Layout («Einfach» › Layouts, ROKA 15.12.2026): objects (Seitenkoordinaten) auf die aktuelle Seite, mit replace werden
     // vorher die Objekte der Seite entfernt (bearbeitbare Ebenen; der gesperrte Hintergrund bleibt). Ein Rückgängig-Schritt,
-    // nichts gewählt; liefert die neuen Objekte (leer = nichts eingefügt)
-    QList<NodeId> applyPageLayout(std::vector<std::unique_ptr<DrawObject>> objects, bool replace, const QString& label);
+    // nichts gewählt; liefert die neuen Objekte (leer = nichts eingefügt). guides: Hilfslinien des Layouts auf die Seite
+    // (Guide::layout, «Fortgeschritten», ROKA 24.12.2026); replace entfernt auch die Layout-Linien der Seite
+    QList<NodeId> applyPageLayout(std::vector<std::unique_ptr<DrawObject>> objects, bool replace, const QString& label,
+                                  const QList<Guide>& guides = {});
     // Liegen auf der aktuellen Seite Objekte, die ein Layout ersetzen würde (sichtbare, nicht gesperrte Ebenen)?
     bool pageHasEditableObjects() const;
 

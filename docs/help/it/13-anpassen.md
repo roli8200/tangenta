@@ -73,6 +73,10 @@ Impostazioni per l'intero programma.
 | IA | accessi IA, impostazione predefinita per "può modificare", percorso di Claude Code (vedere [Assistente IA](09-ki.md#dlg-ai-accounts)) |
 | Ricerca web | il servizio di ricerca dell'IA: SearXNG o Brave Search |
 
+### Il mio indirizzo {#opt-global-me}
+
+La pagina **Globale > Il mio indirizzo** contiene il vostro indirizzo del mittente (nome o azienda, via e numero, NPA e località). Compare sulle etichette del mittente in «Semplice» (vedere [Etichette](21-einfach.md#simple-labels)). Senza indicazioni vale il creditore della QR-fattura.
+
 ### QR-fattura {#dlg-options-qrbill}
 
 La pagina **Globale > QR-fattura** contiene i dati di cui una QR-fattura svizzera ha bisogno su di sé in qualità di creditore. Valgono per ogni QR-fattura con **Creditore dalle opzioni** – quelle appena inserite e quelle da modelli come **Fattura e offerta (con sezione di pagamento QR)**. Come funziona la QR-fattura stessa è descritto in [QR-fattura svizzera](07-effekte.md#dlg-qrbill).

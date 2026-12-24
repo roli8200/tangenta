@@ -3,6 +3,8 @@
 This chapter describes every page of the Options dialog: all fields, what they do, and which values are preset. For a short overview of the dialog, see [The Options dialog](13-anpassen.md#dlg-options).
 
 - Open **Tools > Options …** (`Ctrl+J`). Some places open the options directly on the matching page, for example **View > Snap To > Settings …**.
+- In "Simple", open the options with the gear at the far right of the top bar or with **Window > Options …** (see [The top bar](21-einfach.md#simple-topbar)).
+- At the top left is the **Search Options** field (`Ctrl+F` puts the cursor in it). Type one or more words, for example "grid" or "resize": the tree then shows only the pages on which all the words appear (in titles, labels, selection lists and tooltips). Upper and lower case do not matter, and neither do umlauts ("groesse", "grosse" and "Grösse" find the same thing). Below the field is the number of pages or "No results". The matching fields on the page are highlighted in color. `Enter` jumps to the next page with a match, `Esc` first clears the field and only closes the window when the field is empty.
 - On the left is the tree with the areas **Workspace**, **Document**, and **Global**; on the right, the selected page. An entry without its own page (for example **Text** or **Toolbox**) shows its first subpage.
 - `F1`, the "?" button at the top right, and **Help** at the bottom open the help at the section of the page currently shown.
 - Changes only take effect with **OK**; **Cancel** discards them. Exceptions are buttons that perform an action themselves, such as **Add Page Frame** or the buttons for custom toolbars.

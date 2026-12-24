@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BasicLayouts.h"
+#include "Page.h"
 #include "SimpleElements.h"
 #include "SimpleElementsRegister.h"
 
@@ -56,6 +57,10 @@ LayoutPage layoutPage(const Editor& editor);
 // Objekte eines Layouts für die aktuelle Seite (Zeichenreihenfolge): Fotorahmen (leere SuperClips mit «Foto n»),
 // Mengentexte mit Mustertext und Farbflächen. Leer = unbekannte Kennung
 std::vector<std::unique_ptr<DrawObject>> makeLayout(const QString& id, const Editor& editor);
+// Hilfslinien an den Kanten der Felder eines Layouts («Einfügen › Layout …» in «Fortgeschritten», ROKA 24.12.2026):
+// je Kante eine waagrechte bzw. senkrechte Linie, gleiche Kanten nur einmal; Kanten am oder ausserhalb des Seitenrands
+// (Anschnitt) fallen weg, ebenso die Längskanten dünner Linien und Bänder (unter 3 mm)
+QList<Guide> layoutGuides(const std::vector<std::unique_ptr<DrawObject>>& objects, const QSizeF& page);
 // Vorschaubild in den Proportionen der Seite (px Gerätepixel): Seite mit Verlaufsfeldern für Fotos, Titel in der
 // Titelschrift, Text als Zeilen
 QImage layoutThumbnail(const basiclayout::Layout& layout, const LayoutPage& page, const LayoutLook& look, const QSize& px);

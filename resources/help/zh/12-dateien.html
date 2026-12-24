@@ -96,6 +96,7 @@ a { color: #1f5fae; }
 <h3 id="import"><a name="import"></a>打开和导入</h3>
 <ul>
 <li><strong>文件 &gt; 打开…</strong>（<code>Ctrl+O</code>）将文件作为单独的文档打开。矢量文件（CDR、CMX、PDF、AI、SVG、EPS、PS、DXF）会获得一个与其页面大小相同的新文档；文件的每一页都成为文档的一个页面。图像在新的 A4 文档中打开。</li>
+<li>如果 TANGENTA 已在运行，在资源管理器中双击文件会在正在运行的程序中打开它，并将其窗口置于最前；不会再启动第二个程序。如果此时有对话框打开，文件会在对话框关闭后打开。使用 <code>tangenta --new-instance</code> 可有意启动第二个程序。</li>
 <li><strong>文件 &gt; 导入…</strong>（<code>Ctrl+I</code>）将一个或多个文件放入当前文档。矢量文件作为一个组合放到当前页面上。如果它有多个页面（例如 PDF），<strong>导入页面</strong> 对话框会询问导入哪些页面：<strong>所有页面</strong>、<strong>仅页面：</strong> 或 <strong>页面从：</strong> … <strong>到</strong> …。单个页面放到当前页面上，多个页面则作为新页面插入到当前页面之后；现有内容保持不变（参见<a href="#dlg-import-pages">导入页面</a>）。</li>
 </ul>
 <p>如果 TANGENTA 文件多次包含同一个对象编号（例如来自生成文件的脚本），TANGENTA 在打开时会使编号唯一。沿路径文本、克隆和连接器等引用随后会指向同一页面上的对象。一条消息会说明调整了多少个编号和引用；请检查文档并保存。沿路径文本只跟随同一页面或主页面上的路径。</p>
@@ -542,28 +543,141 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <blockquote>
 <p><strong>操作流程：</strong> 分步说明请参见<a href="18-ablaeufe.html#workflow-print">在自己的打印机上打印</a>。</p>
 </blockquote>
-<ul>
-<li><strong>文件 &gt; 打印…</strong>（<code>Ctrl+P</code>）打开系统打印对话框。您可以打印所有页面、当前页面或某个页面范围。</li>
-<li><strong>文件 &gt; 打印预览…</strong> 在打印前显示页面，见下文。</li>
-</ul>
-<p>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 打印</strong> 下，您可以指定是否默认只打印当前页面。在 <strong>驱动程序兼容性</strong> 下，<strong>打印机可以调整文档页面大小</strong> 决定页面如何放在纸张上：不选此选项时，页面在纸张上居中，必要时会缩小。文本始终作为曲线打印。</p>
-<p>文档选项中的标签和版式（如“书籍”）在打印时会分布到各个纸张上。</p>
+<p><strong>文件 &gt; 打印…</strong>（<code>Ctrl+P</code>）打开打印对话框。在左侧的四个选项卡中设置打印什么以及如何打印，右侧的 <strong>预览</strong> 显示纸张：比例和方向与实际纸张一致，页面位于其上，打印机无法打印的边缘以斜线标出。下方一行给出纸张、方向、缩放比例和张数，例如“A4 横向 · 100 % · 第 1 张，共 8 张”。用 ◀ 和 ▶ 翻阅各张。如果页面被缩小或被裁掉，边框和该行会变红。预览会随每次更改而更新。</p>
+<p><strong>纸张随页面而变。</strong> 使用 <strong>页面：调整方向</strong>（默认）时，纸张按每一张分别旋转：横向页面打印在横向纸张上，纵向页面打印在纵向纸张上，即使它们在同一个打印任务中交替出现。如果打印机驱动程序不接受任务中途的切换，TANGENTA 会将内容旋转 90°，而不是缩小。打印预览和套打也是如此。</p>
+<h3 id="_7"><a name="_7"></a>常规</h3>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>目标</strong></td>
+<td><strong>打印机：</strong>（默认选中系统默认打印机，并记住上次使用的打印机），<strong>打印机设置 …</strong>（打开系统对话框以设置驱动程序；以其返回的结果为准）。<strong>页面：</strong> <strong>调整方向</strong>（括号中显示实际生效的方向）、<strong>纵向</strong> 或 <strong>横向</strong>。另有打印机的 <strong>状态</strong>、<strong>位置</strong> 和 <strong>备注</strong>。<strong>打印到文件 (PDF)</strong> 在打印时询问文件名。</td>
+</tr>
+<tr>
+<td><strong>打印范围</strong></td>
+<td><strong>所有页面</strong>、<strong>当前页面</strong>、<strong>选定内容</strong>（仅所选对象）或 <strong>页面：</strong>，输入如 <code>1-3, 5</code>。另有 <strong>偶数页和奇数页</strong>、<strong>仅奇数页</strong> 或 <strong>仅偶数页</strong>（用于所有页面和页面范围，例如手动双面打印）。无效的输入会变红。</td>
+</tr>
+<tr>
+<td><strong>副本</strong></td>
+<td><strong>副本数：</strong> 和 <strong>逐份打印</strong>（1-2-3、1-2-3，而不是 1-1、2-2、3-3）；示意图显示各叠的情形。</td>
+</tr>
+<tr>
+<td><strong>以图像方式打印</strong></td>
+<td>将每个页面按所选分辨率（<strong>dpi</strong>）作为图像发送给打印机；这对线条、渐变或字体输出不正确的打印机有帮助。</td>
+</tr>
+</tbody>
+</table>
+<p>在选项卡下方设置 <strong>打印样式</strong>：保存的纸张、方向、大小、双面和颜色设置。<strong>TANGENTA 默认</strong> 是默认样式。如果您的设置与所有样式都不同，会显示 <strong>已修改（未保存）</strong>；<strong>另存为 …</strong> 创建自己的样式，<strong>删除</strong> 将其移除。打印样式对所有文档有效。</p>
+<h3 id="_8"><a name="_8"></a>颜色</h3>
+<p><strong>颜色</strong>、<strong>灰度</strong> 或 <strong>黑白</strong>。灰度和黑白由 TANGENTA 自行转换（为此页面会以图像方式打印，预览已按此显示；分辨率在“常规”选项卡的 <strong>以图像方式打印</strong> 下设置）。</p>
+<h3 id="_9"><a name="_9"></a>布局</h3>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>纸张和大小</strong></td>
+<td><strong>纸张：</strong> <strong>与文档相同</strong> 或打印机支持的某种大小。如果打印机没有该页面所需的纸张，“问题”选项卡会给出提示，页面会放到默认纸张上。<strong>大小：</strong> <strong>实际大小 (100 %)</strong>（默认）、<strong>适应纸张</strong> 或以百分比表示的 <strong>自定义大小</strong>。页面在纸张上居中。</td>
+</tr>
+<tr>
+<td><strong>双面</strong></td>
+<td><strong>关</strong>、<strong>长边</strong> 或 <strong>短边</strong>，仅在打印机支持时可用。</td>
+</tr>
+<tr>
+<td><strong>拼版</strong></td>
+<td>显示页面如何排到纸张上：版式（<strong>全页面</strong>、<strong>书籍</strong>、<strong>小册子</strong> …）或标签纸、纸张大小以及纸张数量。<strong>拼版 …</strong> 打开<a href="#dlg-imposition">拼版</a>；裁切标记、出血和折叠标记也在那里设置。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_10"><a name="_10"></a>问题</h3>
+<p>该选项卡显示为 <strong>无问题</strong> 或带警告符号的 <strong>n 个问题</strong>。它会像<a href="21-einfach.html#simple-print-check">打印前检查</a>一样检查所选的打印范围（边缘处的文字、过小的字体、对比度过低、低分辨率图像、遗留的占位符、CI），并检查各项设置：固定方向时页面与纸张方向不同、100 % 时页面大于纸张（会被裁掉）以及缩小。单击某个检查结果会在文档中显示其位置。</p>
+<h3 id="_11"><a name="_11"></a>按钮</h3>
+<p><strong>打印预览</strong> 用相同的设置打开大预览，旁边的按钮 <strong>»</strong> 显示或隐藏右侧的预览（TANGENTA 会记住），<strong>打印</strong> 开始打印，<strong>取消</strong> 关闭，<strong>应用</strong> 保存设置但不打印，<strong>帮助</strong>（<code>F1</code>）打开本节。打印范围、副本、方向和大小保存在文档中（<strong>工具 &gt; 选项</strong> 下的 <strong>文档</strong>），上次使用的打印机则对所有文档有效。</p>
+<p>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 打印</strong> 下，您可以指定是否默认只打印当前页面、使用哪个打印样式，以及纸张默认如何确定方向（<strong>打印时的纸张方向</strong>，对套打和不带对话框的打印有效）。在 <strong>驱动程序兼容性</strong> 下，<strong>打印机可以调整文档页面大小</strong> 决定纸张是否采用页面的大小；不选此选项时，保留打印机的纸张，页面在纸上居中，必要时会缩小。文本始终作为曲线打印。</p>
+<p>文档选项中的标签和版式（如“书籍”）在打印时会分布到各个纸张上（标签带有起始位置、填充和边框，参见<a href="#label-printing">标签</a>）。</p>
 <h3 id="dlg-print-preview"><a name="dlg-print-preview"></a>打印预览</h3>
 <p><strong>文件 &gt; 打印预览…</strong> 按打印时的样子显示页面（显示所有页面；如果在 <strong>工具 &gt; 选项… &gt; 全局 &gt; 打印</strong> 下开启了 <strong>默认只打印当前页</strong>，则只显示当前页面）。顶部的工具栏是系统的打印预览：适合页面或适合宽度、缩放、纵向和横向、翻阅页面、页面设置和打印。标签和版式（如“书籍”）与打印时一样显示在各自的纸张上。</p>
 <p>打印和导出时，3D 对象会按输出分辨率渲染，并以其轮廓作为矢量路径进行清晰裁剪；参见<a href="07-effekte.html#print-3d">打印和导出中的 3D</a>。</p>
+<h2 id="dlg-label-stock"><a name="dlg-label-stock"></a>设置标签纸</h2>
+<p>用于自定义标签和标签纸尺寸的对话框：参见<a href="#labels">标签</a>。</p>
 <h2 id="labels"><a name="labels"></a>标签</h2>
 <blockquote>
 <p><strong>操作流程：</strong> 分步说明请参见<a href="18-ablaeufe.html#workflow-step-repeat">在一张纸上排列名片和标签</a>。</p>
 </blockquote>
-<p>对于标签纸（地址标签、名牌、贴纸），请在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 标签</strong> 下切换到 <strong>标签</strong>，并在 <strong>标签类型</strong> 列表中按制造商和型号选择标签纸。右侧的预览显示带有所有标签的整张纸。</p>
+<p>对于标签纸（地址标签、名牌、贴纸、CD 标签），请在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 标签</strong> 下切换到 <strong>标签</strong>，并在 <strong>标签类型</strong> 树中选择标签纸。目录包含 30 多家制造商（Avery、Avery Zweckform、Herma、Endisch、Rayfilm、Online Labels、Dymo、Brother 等）的约 1500 种标签纸，有矩形、圆形和椭圆形标签以及 CD/DVD 光盘，纸张大小有 A4、Letter 等。模板数据来自 gLabels 模板数据库（MIT 许可证）。</p>
 <ul>
-<li>单击 <strong>确定</strong> 后，文档的每个页面都会变得与一个标签一样大。每个标签设计一个页面。<a href="#dlg-print-merge">套打</a>不会将其记录分布到各个标签上；它会将每个页面输出到单独的一张纸上。</li>
-<li>打印时，每个页面依次放到纸上的下一个标签上；一张纸排满后，就开始新的一张。</li>
-<li><strong>自定义标签…</strong> 用于自行输入尺寸，见下文。此时标签纸名为“自定义”。</li>
-<li><strong>普通纸张</strong> 切换回来：每个页面重新作为整张纸打印。</li>
+<li>树上方的 <strong>搜索框</strong>：输入制造商、货号或尺寸，例如“L7160”、“Zweckform”、“70 x 37”、“rund”或“CD”。多个词必须全部匹配。树中只显示匹配项；<strong>自建标签</strong> 下是您保存的标签纸。</li>
+<li>每个条目的名称为“编号 – 宽 × 高 mm，每张 n 个”。右侧的预览按各自的形状（圆角、圆形、CD 孔）显示带有所有标签的整张纸；其下一行形如“63,5 × 38,1 mm · 3 × 7 = 每张 21 个 · A4”。</li>
+<li>单击 <strong>确定</strong> 后，文档的每个页面都会变得与一个标签一样大。每个标签设计一个页面。</li>
+<li><strong>自定义标签 …</strong> 用于自行输入尺寸，见下文。</li>
+<li><strong>普通纸张</strong> 切换回来：每个页面重新作为整张纸打印；此时树和按钮显示为灰色。</li>
+<li>对于圆形、椭圆形和圆角标签，绘图区会以虚线辅助线显示其形状（仅在 <strong>显示页边框</strong> 时）。外面的部分会变暗，打印时被省略。</li>
 </ul>
+<h3 id="label-printing"><a name="label-printing"></a>打印时</h3>
+<p>在 <strong>标签</strong> 页面的 <strong>打印时</strong> 下设置页面如何排到标签纸上：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>起始标签编号：</strong></td>
+<td>用于已用过一部分的标签纸：从这张标签开始打印；之前的位置保持空白。预览中以灰色显示。</td>
+</tr>
+<tr>
+<td><strong>每一页：</strong> <strong>占用一个标签</strong></td>
+<td>每个页面放到下一个空闲标签上；一张纸排满后，就开始新的一张</td>
+</tr>
+<tr>
+<td><strong>每一页：</strong> <strong>铺满整张标签纸</strong></td>
+<td>所有位置使用同一个标签；每个页面生成一张单独的标签纸（第一张从起始位置开始）</td>
+</tr>
+<tr>
+<td><strong>每一页：</strong> <strong>重复打印</strong></td>
+<td>每个页面在标签纸上连续打印 n 次</td>
+</tr>
+<tr>
+<td><strong>同时打印标签边框</strong></td>
+<td>绘制所有标签的边框；用于在普通纸上试打</td>
+</tr>
+</tbody>
+</table>
+<p><strong>文件 &gt; 打印…</strong> 和打印预览会按此方式将页面分配到标签纸上。以 PDF 格式 <strong>导出</strong>（<strong>文件 &gt; 导出…</strong>，格式 PDF）时同样如此：在 <strong>标签</strong> 下选择 <strong>标签纸（用于打印）</strong>（默认，每张标签纸一个 PDF 页面）或 <strong>单个标签</strong>（每个标签一个 PDF 页面）。</p>
+<p>在“简单”中，使用侧边栏中的 <strong>标签</strong> 选项卡：<strong>导入 …</strong>（导入会使标签适应列表的列），各列作为 {占位符} 出现在标签中，每个标签都可以单独更改（参见<a href="21-einfach.html#simple-labels">标签</a>）；其后的分配就是以列名为 {占位符} 的普通套打。</p>
+<h3 id="labels-dock"><a name="labels-dock"></a>菜单中的标签和泊坞窗</h3>
+<p>向导 <strong>您需要标签做什么？</strong>（先选用途，再选标签纸）在两种界面模式下都可用 <strong>文件 &gt; 新建标签 …</strong>（位于 <strong>从模板新建 …</strong> 下方）启动，没有打开文档时也可以，也可使用首页上的 <strong>标签</strong> 卡片。菜单 <strong>工具 &gt; 标签</strong> 包含：</p>
+<ul>
+<li><strong>新建标签 …</strong>：与“文件”菜单中的相同。</li>
+<li><strong>导入列表 …</strong>：导入地址列表（CSV、Excel、Calc）。导入前，请在<a href="21-einfach.html#simple-labels-import">导入列表</a>对话框中检查列标题和字段名称。</li>
+<li><strong>新建标签</strong>（<code>Ctrl+Enter</code>）：再创建一个标签。</li>
+<li><strong>更换标签纸 …</strong>：选择另一种标签纸；标签纸上所有设计的大小会随之改变。</li>
+<li><strong>标签泊坞窗</strong>：显示或隐藏泊坞窗。</li>
+<li><strong>试打印</strong> 和 <strong>打印标签 …</strong>。</li>
+</ul>
+<p>没有标签文档时，需要标签文档的命令显示为灰色；状态栏会说明原因。</p>
+<p>在除“简单”以外的所有界面模式中（包括 Illustrator 和 InDesign），一旦某个标签文档处于活动状态（包括打开文件后），右侧就会打开 <strong>标签</strong> 泊坞窗；其他文档中则隐藏。在“简单”中，相同的部分位于侧边栏的 <strong>标签</strong> 选项卡中（参见<a href="21-einfach.html#simple-labels">标签</a>）。它遵循从上到下的工作流程：<strong>选择标签纸、导入列表、设计标签、打印</strong>。四个带编号的部分上下排列；其标题行（箭头、编号、名称，右侧是低调的摘要）用于展开和折叠该部分，TANGENTA 会记住这一点；空间不够时整个泊坞窗可以滚动。命令以扁平图标放在各自的工具行中（名称在工具提示中），选项则是左侧带名称的行；带边框的按钮只有 <strong>试打印</strong> 和 <strong>打印 …</strong>。每个命令只出现一次：</p>
+<ol>
+<li><strong>标签纸：</strong> 标签纸的名称（“Avery 7160”），右侧是链接 <strong>更换标签纸 …</strong>；大小和每张的数量（“64 × 38,1 mm · 每张 21 个”）显示在标题行中。</li>
+<li><strong>列表：</strong> 一行工具，含图标 <strong>导入 …</strong>（列表为空时带文字且为蓝色）、<strong>新建标签</strong>、<strong>删除行</strong> 和 <strong>列</strong>（菜单，其中也有 <strong>生成编号 …</strong>），右侧是翻页 <strong>‹ 4 / 7 ›</strong>。其下是表格；所选行就是绘图区上的当前标签。标签的打印次数在表格的 <strong>数量</strong> 列中。<strong>新建标签</strong>（也可用 <code>Ctrl+Enter</code>）在所选标签之后创建新标签；列表中的字段（地址）保持为空，设计中的固定文字会保留。</li>
+<li><strong>设计：</strong> 上方是 <strong>插入字段</strong>（菜单）和 <strong>与其他相同</strong>；其下是 <strong>显示</strong>（<strong>数据</strong> 或 <strong>占位符</strong>：列表中的值，或以 {名称} 显示的字段；新的 {字段} 在两种视图中都可输入）、<strong>适用于</strong>（<strong>全部</strong> 或 <strong>仅此标签</strong>）和 <strong>设计</strong>（选择）所在的行。如果有需要说明的情况（“标签 4 保留自有颜色 · <strong>也在那里更改</strong>”），提示行显示在其下方。</li>
+<li><strong>打印：</strong> 上方是一行工具，含 <strong>已用位置</strong> 和其后的铅笔按钮，右侧是“第 1 张，共 2 张”和用于翻页的 <strong>‹ ›</strong>（也可在纸张上滚动鼠标滚轮）；其下是整张标签纸的预览（单击某个标签会跳到该标签），右下角是 <strong>试打印</strong> 和 <strong>打印 …</strong>（蓝色）。铅笔（或单击 <strong>已用位置</strong>）开启标记模式：按钮保持蓝色按下状态，一条窄的蓝色信息栏显示说明和 <strong>完成</strong>，标签纸周围的区域有蓝色边框，<strong>试打印</strong> 和 <strong>打印 …</strong> 会等到您单击 <strong>完成</strong>。如果已标记了位置，这里会显示例如“已用位置：9”。</li>
+</ol>
+<p>在绘图区上，您可以用所有工具编辑当前标签；<code>Page Up</code> 和 <code>Page Down</code> 翻页。<strong>显示</strong> 和 <strong>适用于</strong> 的作用见<a href="21-einfach.html#simple-labels-strip">第 3 部分“设计”</a>。关闭泊坞窗后，它对此文档保持关闭；可通过 <strong>工具 &gt; 标签 &gt; 标签泊坞窗</strong> 或 <strong>窗口 &gt; 泊坞窗</strong> 重新打开。与所有泊坞窗一样，它可以移动和分离，作为浮动窗口时仍可操作。</p>
+<p><a href="#dlg-print-merge">套打</a>会将每条记录放到下一个标签上：记录数乘以文档页数即为标签数，起始位置和边框同上。<strong>铺满整张标签纸</strong> 和 <strong>重复打印</strong> 在此不适用。</p>
 <h3 id="dlg-label-custom"><a name="dlg-label-custom"></a>自定义标签</h3>
-<p>如果列表中没有您的标签纸，或打印机打印时有偏移，请在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 标签</strong> 下使用 <strong>自定义标签…</strong> 自行输入尺寸（预先填入所选标签纸的值）：</p>
+<p>如果目录中没有您的标签纸，或打印机打印时有偏移，请在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 标签</strong> 下使用 <strong>自定义标签 …</strong> 自行输入尺寸（预先填入所选标签纸的值）。对话框中的预览会随每次输入而更新。</p>
 <table>
 <thead>
 <tr>
@@ -573,24 +687,34 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </thead>
 <tbody>
 <tr>
-<td><strong>标签宽度 (mm)：</strong>、<strong>标签高度 (mm)：</strong></td>
+<td><strong>标签纸：</strong></td>
+<td>A4、Letter、Legal、A5、A6、A3 或 <strong>自定义尺寸 …</strong>，含 <strong>标签纸宽度</strong> 和 <strong>标签纸高度</strong></td>
+</tr>
+<tr>
+<td><strong>形状：</strong></td>
+<td><strong>矩形</strong>（含 <strong>圆角半径</strong>）、<strong>圆形</strong>（一个 <strong>直径</strong>）、<strong>椭圆</strong> 或 <strong>CD/DVD</strong>（直径和 <strong>孔径</strong>）</td>
+</tr>
+<tr>
+<td><strong>标签宽度</strong>、<strong>标签高度</strong></td>
 <td>一个标签的大小；每个页面都会变成这么大</td>
 </tr>
 <tr>
-<td><strong>列：</strong>、<strong>行：</strong></td>
+<td><strong>列数</strong>、<strong>行数</strong></td>
 <td>一张纸上横向和纵向各排多少个标签</td>
 </tr>
 <tr>
-<td><strong>左边距 (mm)：</strong>、<strong>上边距 (mm)：</strong></td>
-<td>第一个标签与纸张左边缘或上边缘的距离；可用来补偿打印有偏移的打印机</td>
+<td><strong>左边距</strong>、<strong>右边距</strong>、<strong>上边距</strong>、<strong>下边距</strong></td>
+<td>网格与纸张边缘的距离；可用来补偿打印有偏移的打印机</td>
 </tr>
 <tr>
-<td><strong>列间距 (mm)：</strong>、<strong>行间距 (mm)：</strong></td>
+<td><strong>水平间距</strong>、<strong>垂直间距</strong></td>
 <td>标签之间的间隙</td>
 </tr>
 </tbody>
 </table>
-<p>选项页面上的预览显示带有所有标签的整张纸。</p>
+<p>三种工作方式相互配合：不勾选时，您输入 <strong>左边距</strong>、<strong>上边距</strong> 和间距；右边距和下边距由 TANGENTA 计算。<strong>自动边距（网格居中）</strong> 根据间距计算所有边距。<strong>自动间距</strong> 根据边距计算间距；使用 <strong>边距相等</strong> 时，右边距与左边距相同，下边距与上边距相同。</p>
+<p>如果标签放不进标签纸，对话框中会出现红色提示，<strong>确定</strong> 被禁用。</p>
+<p><strong>另存为自建标签 …</strong> 将标签纸以一个名称保存；之后它会出现在所有文档的 <strong>自建标签</strong> 下。<strong>删除</strong> 可再次移除已保存的标签纸。</p>
 <p>如果要将同一图案多次打印到普通纸张或卡纸上，而不想为每一份都创建一个页面，请在<a href="#dlg-imposition">拼版</a>时使用 <strong>重复版面（如名片）</strong> 版式。</p>
 <h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>套打</h2>
 <blockquote>
@@ -605,6 +729,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>如有需要，在 <strong>记录：</strong> 下限制输出，例如“1-3, 7”。留空表示全部。</li>
 <li><strong>另存为 PDF…</strong> 将所有记录写入一个 PDF（每条记录包含所有页面），<strong>打印…</strong> 将它们发送到打印机。</li>
 </ol>
+<p>如果在 <strong>文档 &gt; 标签</strong> 下选择了<a href="#labels">标签纸</a>，每条记录会放到下一个标签上；标签纸会被排满，对已用过一部分的标签纸可用起始位置 <strong>起始标签编号</strong>。</p>
 <p>对话框显示文档包含哪些占位符，以及其中哪些在表格中没有对应的列。没有对应列的占位符保持不变。</p>
 <h2 id="collect-output"><a name="collect-output"></a>收集输出</h2>
 <blockquote>

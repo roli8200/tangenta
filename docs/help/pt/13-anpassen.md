@@ -73,6 +73,10 @@ Configurações para o programa inteiro.
 | IA | acessos à IA, padrão para "pode alterar", caminho para o Claude Code (veja [Assistente de IA](09-ki.md#dlg-ai-accounts)) |
 | Pesquisa na web | o serviço de pesquisa da IA: SearXNG ou Brave Search |
 
+### Meu endereço {#opt-global-me}
+
+A página **Global > Meu endereço** contém o seu endereço de remetente (nome ou empresa, rua e número, CEP e cidade). Ele aparece nas etiquetas de remetente em "Simples" (veja [Etiquetas](21-einfach.md#simple-labels)). Sem dados aqui, vale o beneficiário da fatura QR.
+
 ### Fatura QR {#dlg-options-qrbill}
 
 A página **Global > Fatura QR** contém os dados de que uma fatura QR suíça precisa sobre você como beneficiário. Eles valem para toda fatura QR com **Beneficiário das opções** – as recém-inseridas e as de modelos como **Invoice and quotation (Swiss QR bill)**. Como a própria fatura QR funciona está descrito em [Fatura QR suíça](07-effekte.md#dlg-qrbill).
