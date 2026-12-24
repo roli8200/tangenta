@@ -1364,6 +1364,10 @@ int keepTextReadable(Editor& editor, const QHash<NodeId, TextBefore>& before, co
         // knapp an der Grenze zählt schon (die Druckprüfung misst den gezeichneten Grund, das weicht um Hundertstel ab)
         if (!now || *now >= need + 0.1 || (*now >= old->contrast - 0.005 && inksOf(*t) == old->inks))
             continue;
+        // Verlauf von dunkel nach hell, auf dem keine einzelne Farbe lesbar wird, nicht einmal Schwarz oder Weiss: die Schrift
+        // bleibt, wie sie ist (sonst wird helle Schrift auf einem grünen Band schwarz, Video 76)
+        if (std::max(contrastOf(Color(0, 0, 0), g.ground), contrastOf(Color(255, 255, 255), g.ground)) < need)
+            continue;
         // Ziel: gut lesbar wie Mengentext (4,5 : 1), mit etwas Luft über der Grenze
         const double aim = std::max(need, kTextContrast) + 0.05;
         QList<TextParagraph> paragraphs = t->paragraphs();
@@ -1508,14 +1512,16 @@ int applyFontPair(Editor& editor, const FontPair& pair)
     bundledfonts::loadForDocument({pair.heading, pair.body});
     Document& doc = editor.document();
     const ci::Link link = editor.ciLink();
-    // Grösse des Fliesstexts: die mit den meisten Zeichen; alle gleich gross (eine Klasse) = nur grosse Titel
-    QHash<int, double> chars;
-    double smallest = 1e9, largest = 0;
-    QList<const TextObject*> texts;
-    for (const DrawObject* o : doc.allObjects())
-        if (const auto* t = node_cast<TextObject>(o); t && !t->isFollower() && recolorable(editor, *t)) {
-            texts << t;
-            for (const TextParagraph& p : t->paragraphs())
+    // Grösse des Fliesstexts: die mit den meisten Zeichen; alle gleich gross (eine Klasse) = nur grosse Titel. Je Seite:
+    // eine Karte mit langen Preislisten in 8 pt macht den Fliesstext des Flyers daneben (10 pt) nicht zum Titel (Video 76)
+    struct Sizes {
+        QHash<int, double> chars;
+        double smallest = 1e9, largest = 0;
+        double body = 0;
+        bool oneClass = true;
+        void add(const TextObject& t)
+        {
+            for (const TextParagraph& p : t.paragraphs())
                 for (const TextRun& r : p.runs) {
                     chars[int(std::lround(r.format.sizePt * 10))] += r.text.size();
                     if (!r.text.isEmpty()) {
@@ -1524,19 +1530,39 @@ int applyFontPair(Editor& editor, const FontPair& pair)
                     }
                 }
         }
-    double body = 0, most = -1;
-    for (auto it = chars.cbegin(); it != chars.cend(); ++it)
-        if (it.value() > most) {
-            most = it.value();
-            body = it.key() / 10.0;
+        void finish()
+        {
+            double most = -1;
+            for (auto it = chars.cbegin(); it != chars.cend(); ++it)
+                if (it.value() > most) {
+                    most = it.value();
+                    body = it.key() / 10.0;
+                }
+            oneClass = largest <= smallest * 1.1;
         }
-    const bool oneClass = largest <= smallest * 1.1;
+        bool heading(double size) const { return oneClass ? size >= 24.0 : size >= body * 1.25 - 1e-6; }
+    };
+    QHash<const Page*, Sizes> pages;
+    Sizes all;
+    QList<const TextObject*> texts;
+    for (const DrawObject* o : doc.allObjects())
+        if (const auto* t = node_cast<TextObject>(o); t && !t->isFollower() && recolorable(editor, *t)) {
+            texts << t;
+            pages[doc.pageOf(t->id())].add(*t);
+            all.add(*t);
+        }
+    for (Sizes& s : pages)
+        s.finish();
+    all.finish();
+    // Absatzstile gelten im ganzen Dokument: Fliesstext ist die grösste Fliesstext-Grösse der Seiten
+    for (const Sizes& s : std::as_const(pages))
+        if (!s.oneClass)
+            all.body = std::max(all.body, s.body);
     const QStringList titleNames{SimpleSidebar::tr("Überschrift"), SimpleSidebar::tr("Untertitel")};
     auto isHeading = [&](const TextParagraph& p, const TextObject& t) {
-        const double size = paragraphSize(p);
         if (headingName(p.style) || titleNames.contains(t.name()))
             return true;
-        return oneClass ? size >= 24.0 : size >= body * 1.25 - 1e-6;
+        return pages.value(doc.pageOf(t.id()), all).heading(paragraphSize(p));
     };
     Transaction tx(doc, SimpleSidebar::tr("Schriftpaar «%1»").arg(pair.name));
     int changed = 0;
@@ -1568,7 +1594,7 @@ int applyFontPair(Editor& editor, const FontPair& pair)
     for (ParagraphStyle& p : sheet.paragraphs) {
         if (link.isLocked(ci::Kind::Paragraph, p.name))
             continue;
-        const bool heading = headingName(p.name) || (oneClass ? p.chars.sizePt >= 24.0 : p.chars.sizePt >= body * 1.25 - 1e-6);
+        const bool heading = headingName(p.name) || all.heading(p.chars.sizePt);
         const QString family = heading ? pair.heading : pair.body;
         if (p.chars.family != family) {
             p.chars.family = family;
