@@ -1,4 +1,5 @@
 #include "SimpleDownload.h"
+#include "TrFallback.h"
 
 #include "SimpleWidgets.h"
 
@@ -42,7 +43,7 @@ PathProvider& pathProvider()
 
 QString tr(const char* text)
 {
-    return QCoreApplication::translate("vek::DownloadPanel", text);
+    return translateIn({"vek::DownloadPanel", "vek::download"}, text);
 }
 
 } // namespace

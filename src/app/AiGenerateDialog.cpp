@@ -160,9 +160,10 @@ AiGenerateDialog::AiGenerateDialog(const aigen::Target& target, const QSizeF& pa
     countRow->setSpacing(6);
     m_countGroup = new QButtonGroup(this);
     m_countGroup->setExclusive(true);
-    for (int n = 2; n <= 4; ++n) {
+    // Ab einer Variante (ROKA 24.12.2026: Bilder kosten; wer genau weiss, was er will, zahlt nur eines)
+    for (int n = 1; n <= 4; ++n) {
         QToolButton* b = chip(QString::number(n), QStringLiteral("aiGenerateCount%1").arg(n), counts);
-        b->setToolTip(tr("%1 Varianten: die KI malt %1 Bilder, abgerechnet wird jedes").arg(n));
+        b->setToolTip(n == 1 ? tr("1 Variante: die KI malt ein Bild") : tr("%1 Varianten: die KI malt %1 Bilder, abgerechnet wird jedes").arg(n));
         b->setMinimumWidth(40);
         m_countGroup->addButton(b, n);
         countRow->addWidget(b);
@@ -416,12 +417,12 @@ double AiGenerateDialog::ratio() const
 
 int AiGenerateDialog::count() const
 {
-    return std::clamp(m_countGroup->checkedId(), 2, 4);
+    return std::clamp(m_countGroup->checkedId(), 1, 4);
 }
 
 void AiGenerateDialog::setCount(int n)
 {
-    if (QAbstractButton* b = m_countGroup->button(std::clamp(n, 2, 4)))
+    if (QAbstractButton* b = m_countGroup->button(std::clamp(n, 1, 4)))
         b->setChecked(true);
     updatePlaceholder();
     updateNotice();
@@ -466,7 +467,7 @@ AiImageJob::Request AiGenerateDialog::request() const
     r.count = count();
     r.size = aigen::openAiSize(ratio());
     r.aspect = aigen::geminiAspect(ratio());
-    r.title = tr("Die KI malt %1 Varianten").arg(r.count);
+    r.title = r.count == 1 ? tr("Die KI malt ein Bild") : tr("Die KI malt %1 Varianten").arg(r.count);
     return r;
 }
 
@@ -608,10 +609,15 @@ void AiGenerateDialog::updateNotice()
         const ai::Kind* kind = ai::kind(account->kind);
         const QString provider = (kind ? kind->name : account->displayName()).toHtmlEscaped();
         const QString model = m_imageModel->currentText().trimmed().toHtmlEscaped();
-        m_notice->setText(tr("Ihre Beschreibung wird an <b>%1</b> geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes "
-                             "Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.")
-                              .arg(provider, model.isEmpty() ? tr("Vorgabe") : model)
-                              .arg(count()));
+        const QString name = model.isEmpty() ? tr("Vorgabe") : model;
+        m_notice->setText(count() == 1
+                              ? tr("Ihre Beschreibung wird an <b>%1</b> geschickt (Modell %2) und dort verarbeitet. Abgerechnet wird "
+                                   "beim Anbieter nach Verbrauch, hier für ein Bild.")
+                                    .arg(provider, name)
+                              : tr("Ihre Beschreibung wird an <b>%1</b> geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes "
+                                   "Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.")
+                                    .arg(provider, name)
+                                    .arg(count()));
     }
     m_quality->setVisible(account && account->kind == QLatin1String("openai"));
     // Hinweis zur Auflösung
@@ -671,7 +677,8 @@ void AiGenerateDialog::updatePlaceholder()
     }
     p.setFont(font());
     p.setPen(text);
-    const QString what = busy() ? tr("Die KI malt %1 Varianten …").arg(n) : tr("Hier erscheinen die Varianten (%1).").arg(aigen::ratioText(r));
+    const QString what = busy() ? (n == 1 ? tr("Die KI malt ein Bild …") : tr("Die KI malt %1 Varianten …").arg(n))
+                                : tr("Hier erscheinen die Varianten (%1).").arg(aigen::ratioText(r));
     p.drawText(QRectF(0, area.height() - textSpace, area.width(), textSpace - 6), Qt::AlignCenter, what);
     p.end();
     m_placeholder->setPixmap(QPixmap::fromImage(img));

@@ -251,7 +251,7 @@ The preview shows the image faded with the lines found in red. The result is pla
 
 1. Under **What should the image show?**, describe the subject in your own words, for example "sunflower field in evening light, mountains in the background". `Enter` generates the images, `Shift+Enter` starts a new line.
 2. Choose the **Style**: **Photo**, **Illustration**, **Watercolor**, **Flat** (simple shapes in clear colors, without gradients), **3D**, **Drawing**, **Oil Painting** or **Comic**.
-3. Check the **Aspect ratio:** (see below) and, under **Variants:**, choose how many images the AI paints: 2, 3 or 4.
+3. Check the **Aspect ratio:** (see below) and, under **Variants:**, choose how many images the AI paints: 1, 2, 3 or 4.
 4. Click **Generate Images**. The [progress window](09-ki.md#ai-progress) shows what is happening; you can cancel the request there. The AI usually needs half a minute to two minutes.
 5. Under **Variants**, click the best image. **Generate More Variants** asks the AI again; the previous variants stay.
 6. Insert the variant with one of the buttons at the bottom. A double-click on a variant works like the button shown in bold.

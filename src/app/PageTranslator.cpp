@@ -7,6 +7,7 @@
 #include "TableObject.h"
 #include "TextObject.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -248,7 +249,7 @@ void PageTranslator::translate(const Page& source, const QString& fromCode, cons
     std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(source, serial::Ids::Keep), serial::Ids::Keep);
     m_snapshot.reset(dynamic_cast<Page*>(copy.release()));
     if (!m_snapshot) {
-        emit failed(tr("Die Seite lässt sich nicht lesen."));
+        emit failed(QCoreApplication::translate("vek::PageTranslator", "Die Seite lässt sich nicht lesen."));
         return;
     }
     const QList<Item> items = collect(*m_snapshot, only);
@@ -273,7 +274,7 @@ void PageTranslator::translate(const Page& source, const QString& fromCode, cons
     }
     m_provider = ai::Provider::create(account, this);
     if (!m_provider) {
-        emit failed(tr("Kein KI-Zugang eingerichtet. Unter Extras > Optionen > Global > KI einen Zugang anlegen."));
+        emit failed(QCoreApplication::translate("vek::PageTranslator", "Kein KI-Zugang eingerichtet. Unter Extras > Optionen > Global > KI einen Zugang anlegen."));
         return;
     }
     connect(m_provider, &ai::Provider::done, this, [this](const ai::Reply& reply) { done(reply.text); });

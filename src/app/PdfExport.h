@@ -39,6 +39,10 @@ int problemCount(const QList<Issue>& issues); // Warnungen und Fehler
 // notes: was ohne Ghostscript nicht umgesetzt werden konnte
 bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& settings, QString* error = nullptr,
                QStringList* notes = nullptr);
+// «Als PDF freigeben» für das Dokument: im Etikettendokument die Bögen wie «PDF für die Druckerei» (eine Seite ist dort
+// ein Etikett; ROKA 24.12.2026, aus Short 95-4), sonst exportPdf
+bool exportDocumentPdf(const Canvas& canvas, const QString& path, const PdfSettings& settings, QString* error = nullptr,
+                       QStringList* notes = nullptr);
 
 // Ausgeschossene Bogen (Ausschiessen › Als PDF speichern) mit denselben Einstellungen: Text als Schrift oder Kurven,
 // Farben, PDF/X/A, Komprimierung, Kennwörter … Exportbereich, Anschnitt und Marken legt das Ausschiessen fest.

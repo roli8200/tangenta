@@ -251,7 +251,7 @@ L'anteprima mostra l'immagine attenuata con le linee trovate in rosso. Il risult
 
 1. Sotto **Cosa deve mostrare l’immagine?** descrivere il soggetto con parole proprie, ad esempio «Campo di girasoli nella luce della sera, sullo sfondo le montagne». Basta l'italiano. `Enter` genera le immagini, `Shift+Enter` inizia una nuova riga.
 2. Scegliere lo **Stile**: **Foto**, **Illustrazione**, **Acquerello**, **Piatto** (forme semplici in colori netti, senza sfumature), **3D**, **Disegno**, **Pittura a olio** o **Fumetto**.
-3. Controllare le **Proporzioni:** (vedere sotto) e scegliere in **Varianti:** quante immagini dipinge l'IA: 2, 3 o 4.
+3. Controllare le **Proporzioni:** (vedere sotto) e scegliere in **Varianti:** quante immagini dipinge l'IA: 1, 2, 3 o 4.
 4. Fare clic su **Genera immagini**. La [finestra di avanzamento](09-ki.md#ai-progress) mostra che cosa succede; lì si può annullare la richiesta. L'IA impiega di solito da mezzo minuto a due minuti.
 5. In **Varianti** fare clic sull'immagine migliore. **Genera altre varianti** interroga di nuovo l'IA; le varianti precedenti restano.
 6. Inserire la variante con uno dei pulsanti in basso. Un doppio clic su una variante ha lo stesso effetto del pulsante in grassetto.

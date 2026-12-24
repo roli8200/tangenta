@@ -100,6 +100,7 @@
 #include "SimpleStyles.h"
 #include "SimpleTextEffects.h"
 #include "SimpleDownload.h"
+#include "TrFallback.h"
 #include "SimplePageStrip.h"
 #include "SimpleTopBar.h"
 #include <QStackedWidget>
@@ -3007,6 +3008,44 @@ private slots:
             return -1;
         const QByteArray bytes = f.readAll();
         return int(bytes.count("/Type /Page\n") + bytes.count("/Type /Page\r") + bytes.count("/Type /Page ") + bytes.count("/Type /Page>"));
+    }
+
+    // «Als PDF freigeben» im Etikettendokument: die Bögen wie «PDF für die Druckerei», nicht das einzelne Etikett
+    // (ROKA 24.12.2026, aus Short 95-4)
+    void labelSharePdfWritesSheets()
+    {
+        resetLabelOptions();
+        auto restore = qScopeGuard([] { resetLabelOptions(); });
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(90, 50)), QString());
+        Options& o = Options::instance();
+        o.attach(m_editor.get());
+        o.set(QStringLiteral("doc/label/labels"), 1);
+        o.set(QStringLiteral("doc/label/w"), 90.0);
+        o.set(QStringLiteral("doc/label/h"), 50.0);
+        o.set(QStringLiteral("doc/label/cols"), 2);
+        o.set(QStringLiteral("doc/label/rows"), 3);
+        o.set(QStringLiteral("doc/label/left"), 10.0);
+        o.set(QStringLiteral("doc/label/top"), 20.0);
+        o.set(QStringLiteral("doc/label/hgap"), 5.0);
+        o.set(QStringLiteral("doc/label/vgap"), 2.0);
+        QVERIFY(output::labelModeActive());
+        const QString path = QDir(QDir::tempPath()).filePath(QStringLiteral("tg-share-labels.pdf"));
+        QFile::remove(path);
+        QString error;
+        QVERIFY2(pdfexport::exportDocumentPdf(*m_canvas, path, PdfSettings{}, &error), qPrintable(error));
+        QCOMPARE(pdfPageCount(path), int(output::impose(*m_canvas, {0}).sheets.size()));
+        // Seitengrösse im PDF: der Bogen, nicht das Etikett (90 × 50 mm wären 255 × 142 pt)
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QRegularExpressionMatch box = QRegularExpression(QStringLiteral(R"(/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+))"))
+                                                .match(QString::fromLatin1(f.readAll()));
+        QVERIFY(box.hasMatch());
+        const QSizeF sheet = output::impose(*m_canvas, {0}).sheetSize;
+        QVERIFY2(std::abs(box.captured(1).toDouble() - sheet.width() * 72 / 25.4) < 2 && std::abs(box.captured(2).toDouble() - sheet.height() * 72 / 25.4) < 2,
+                 qPrintable(box.captured(0)));
+        QVERIFY(sheet.width() > 150);
+        f.close();
+        QFile::remove(path);
     }
 
     void labelCatalogIsComplete()
@@ -7306,6 +7345,39 @@ private slots:
             }
             resetLabelOptions();
         }
+    }
+
+    // Strg+Enter beim Tippen in einer Zelle der Liste: der getippte Wert bleibt, dann kommt das neue Etikett
+    // (ROKA 24.12.2026, aus Short 95-4: der Wert der letzten Zelle ging verloren)
+    void labelCtrlEnterKeepsTypedCell()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, Perspective::Simple);
+        MainWindow& window = *w;
+        window.activateWindow();
+        QTRY_VERIFY(window.labelPanel() && window.labelPanel()->table()->isVisible());
+        QTableWidget* table = window.labelPanel()->table();
+        const int rows = labelfill::tableFromOptions().rowCount();
+        table->setCurrentCell(0, 0);
+        QTableWidgetItem* item = table->item(0, 0);
+        if (!item) {
+            table->setItem(0, 0, new QTableWidgetItem);
+            item = table->item(0, 0);
+        }
+        table->editItem(item);
+        QLineEdit* editor = nullptr;
+        QTRY_VERIFY((editor = table->viewport()->findChild<QLineEdit*>()) != nullptr);
+        editor->setFocus();
+        QTRY_COMPARE(QApplication::focusWidget(), static_cast<QWidget*>(editor));
+        editor->setText(QStringLiteral("Lena"));
+        QAction* neu = window.findChild<QAction*>(QStringLiteral("labelsNewLabel"));
+        QVERIFY(neu);
+        neu->trigger(); // wie Strg+Enter
+        const labelfill::Table t = labelfill::tableFromOptions();
+        QCOMPARE(t.cell(0, 0), QStringLiteral("Lena"));
+        QVERIFY2(t.rowCount() > rows || labelmodel::labelCount(labelmodel::read(window.canvas()->editor().document())) > 1,
+                 qPrintable(QString::number(t.rowCount())));
+        resetLabelOptions();
     }
 
     // Ordnerrücken: mit Strg+V eingefügte Titel bekommen das Jahr der Zeile darüber, wie mit «+ Etikett»
@@ -39456,6 +39528,56 @@ private slots:
 
     // PDF und Bild: das Mockup kommt in voller Auflösung mit; Bildschirmfotos aller Fotos mit einem Flyer (Prüfung von
     // Lage, Licht und Fingern) und des Registers hell und dunkel
+    // Foto wechseln (ROKA 24.12.2026, ein hohes Foto statt eines breiten liess einen weissen Rand): auf seiner eigenen
+    // Seite bekommt die Seite die Proportionen des neuen Fotos, im Entwurf passt es in die Fläche des alten; ein Schritt
+    void simpleMockupsSwitchPhoto()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        mockupFlyer(ed, Color(0x2F, 0x6F, 0x73), true);
+        ed.setSelection({});
+        const NodeId placed = simple::mockups::insert(ed, QStringLiteral("mockup-print-cards-slate"), simple::mockups::defaultSource(ed), true, std::nullopt);
+        QVERIFY(placed != InvalidNodeId);
+        Document& doc = ed.document();
+        const int page = doc.pageIndex(doc.pageOf(placed)->id());
+        const QSizeF before = doc.page(page).size();
+        const double oldAspect = before.width() / before.height();
+        const int undo = doc.undoCount();
+        QVERIFY(simple::mockups::replacePhoto(ed, placed, QStringLiteral("mockup-print-flyer-hands")));
+        QCOMPARE(doc.undoCount(), undo + 1);
+        const auto* m = doc.findAs<MockupObject>(placed);
+        QVERIFY(m);
+        const double aspect = double(m->pixelSize().width()) / m->pixelSize().height();
+        QVERIFY2(std::abs(aspect - oldAspect) > 0.05, "zwei Fotos mit verschiedenen Proportionen");
+        const QSizeF size = doc.page(page).size();
+        QVERIFY2(std::abs(size.width() / size.height() - aspect) < 0.01, qPrintable(QStringLiteral("%1 x %2").arg(size.width()).arg(size.height())));
+        QVERIFY(std::abs(std::max(size.width(), size.height()) - std::max(before.width(), before.height())) < 0.01);
+        const QRectF r = m->transform().mapRect(QRectF(QPointF(0, 0), m->size()));
+        QVERIFY2(std::abs(r.width() - size.width()) < 0.5 && std::abs(r.height() - size.height()) < 0.5 && r.left() > -0.5 && r.top() > -0.5,
+                 qPrintable(QStringLiteral("%1 %2 %3 %4").arg(r.left()).arg(r.top()).arg(r.width()).arg(r.height())));
+        doc.undo();
+        QCOMPARE(doc.page(page).size(), before);
+        QCOMPARE(doc.findAs<MockupObject>(placed)->libraryId(), QStringLiteral("print-cards-slate"));
+        // Im Entwurf (nicht allein auf der Seite): das neue Foto passt in die Fläche des alten, gleiche Mitte, Seite bleibt
+        ed.setCurrentPageIndex(0);
+        ed.setSelection({});
+        const QSizeF first = doc.page(0).size();
+        const NodeId inside = simple::mockups::insert(ed, QStringLiteral("mockup-print-cards-slate"), simple::mockups::defaultSource(ed), false, std::nullopt);
+        QVERIFY(inside != InvalidNodeId);
+        const auto* in = doc.findAs<MockupObject>(inside);
+        const QSizeF box = in->size();
+        const QPointF center = in->transform().map(QRectF(QPointF(0, 0), box).center());
+        QVERIFY(simple::mockups::replacePhoto(ed, inside, QStringLiteral("mockup-print-flyer-hands")));
+        in = doc.findAs<MockupObject>(inside);
+        QVERIFY(in->size().width() <= box.width() + 0.01 && in->size().height() <= box.height() + 0.01);
+        QVERIFY(std::abs(in->size().width() - box.width()) < 0.01 || std::abs(in->size().height() - box.height()) < 0.01);
+        const QPointF now = in->transform().map(QRectF(QPointF(0, 0), in->size()).center());
+        QVERIFY(std::hypot(now.x() - center.x(), now.y() - center.y()) < 0.01);
+        QCOMPARE(doc.page(0).size(), first);
+        cleanDocuments(window);
+    }
+
     void simpleMockupsLook()
     {
         PerspectiveScope scope;
@@ -43334,7 +43456,9 @@ private slots:
                 for (QToolButton* b : dialog->styleChips())
                     if (b->objectName() == QLatin1String("aiGenerateStyle-watercolor"))
                         QTest::mouseClick(b, Qt::LeftButton);
-                QTest::mouseClick(dialog->countChips().value(1), Qt::LeftButton);
+                for (QToolButton* b : dialog->countChips()) // 1, 2, 3, 4: die Drei
+                    if (b->objectName() == QLatin1String("aiGenerateCount3"))
+                        QTest::mouseClick(b, Qt::LeftButton);
                 if (dialog->styleKey() != QLatin1String("watercolor") || dialog->count() != 3)
                     problems << QStringLiteral("Stil oder Anzahl");
                 if (!dialog->notice()->text().contains(QStringLiteral("3 Bilder")))
@@ -43417,6 +43541,13 @@ private slots:
             if (dialog->ratioKey() != QLatin1String("frame") || !dialog->placeButton()
                 || dialog->placeButton()->text() != QStringLiteral("In den Rahmen setzen") || dialog->insertButton()->text() != QStringLiteral("Als neues Bild einfügen"))
                 problems << QStringLiteral("Knöpfe Rahmen");
+            // Eine Variante geht auch (ein Bild, ein Bild bezahlt); der Hinweis sagt es in der Einzahl
+            dialog->setCount(1);
+            const auto* notice = dialog->findChild<QLabel*>(QStringLiteral("aiGenerateNoticeText"));
+            if (dialog->count() != 1 || !dialog->findChild<QToolButton*>(QStringLiteral("aiGenerateCount1"))
+                || (notice && !notice->text().isEmpty() && !notice->text().contains(QStringLiteral("für ein Bild"))))
+                problems << QStringLiteral("eine Variante");
+            dialog->setCount(2);
             dialog->setDescription(QStringLiteral("Bergsee"));
             dialog->upscaleBox()->setChecked(false);
             dialog->addResults({blue}, QStringLiteral("OpenAI"), QStringLiteral("gpt-image-2"));
@@ -44872,6 +45003,50 @@ private slots:
     }
 
     // Branding anwenden: Farben und Schriften in einem Rückgängig-Schritt; die Seite für die Vorschau zeigt die Farben
+    // Englische Oberfläche (ROKA 24.12.2026, aus den Shorts): Texte aus eigenen Übersetzungshilfen und aus Klassen ohne
+    // Q_OBJECT kamen deutsch, weil lupdate sie unter einem anderen Kontext ablegt (Druckprüfung, Herunterladen, CI-Seite,
+    // Etikettenbogen) oder gar nicht fand (Etiketten-Zwecke)
+    void englishTextsFromHelpers()
+    {
+        QTranslator translator;
+        QVERIFY(translator.load(QStringLiteral(":/i18n/tangenta_en")));
+        QCoreApplication::installTranslator(&translator);
+        auto cleanup = qScopeGuard([&translator] { QCoreApplication::removeTranslator(&translator); });
+        QStringList german;
+        auto english = [&german](const QString& text, const QString& de) {
+            if (text == de || text.isEmpty())
+                german << de;
+        };
+        english(download::title(download::Purpose::PrintPdf), QStringLiteral("PDF für die Druckerei"));
+        english(download::title(download::Purpose::Png), QStringLiteral("Bild PNG"));
+        english(download::description(download::Purpose::SendPdf), QStringLiteral("Klein, Schriften eingebettet, Text durchsuchbar"));
+        for (const char* text : {"Absender", "Adressen", "Gläser und Geschenke", "Ordnerrücken", "Leeres Etikett, frei gestalten"})
+            english(QCoreApplication::translate("vek::LabelPurposes", text), QString::fromUtf8(text));
+        english(QCoreApplication::translate("vek::CiElementPage", "Wert"), QStringLiteral("Wert"));
+        english(QCoreApplication::translate("vek::SheetView", "Schon benutzt"), QStringLiteral("Schon benutzt"));
+        english(QCoreApplication::translate("vek::PageTranslator", "Die Seite lässt sich nicht lesen."), QStringLiteral("Die Seite lässt sich nicht lesen."));
+        english(translateIn({"vek::LabelStock", "vek"}, "Eigene Etiketten"), QStringLiteral("Eigene Etiketten"));
+        // Druckprüfung: Mustertext meldet sich auf Englisch (Kontext vek::printcheck::Checker)
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(148, 210)), QString());
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        text->setPlainText(QStringLiteral("Lorem ipsum dolor"), CharFormat(simpleTestFamily(), 24));
+        text->applyTransform(xform::translation(QPointF(30, 60)));
+        m_editor->addObject(std::move(text), QStringLiteral("T"));
+        printcheck::Settings s;
+        s.pages = {0};
+        s.ci = false;
+        s.preflight = false;
+        bool sample = false;
+        for (const printcheck::Finding& f : printcheck::run(*m_canvas, s))
+            if (f.kind == printcheck::Kind::SampleText) {
+                sample = true;
+                english(f.title.left(10), QStringLiteral("Mustertext"));
+                english(f.detail.left(10), QStringLiteral("Dieser Tex"));
+            }
+        QVERIFY(sample);
+        QVERIFY2(german.isEmpty(), qPrintable(german.join(QLatin1String(" | "))));
+    }
+
     void canvaBrandingApply()
     {
         namespace ds = simple::docstyle;
@@ -44979,6 +45154,32 @@ private slots:
         QVERIFY(!placed.isEmpty());
         QVERIFY(ds::applyBranding(ed, *ds::findBranding(QStringLiteral("wald"))) > 0);
         QVERIFY(weakIds().isEmpty());
+        // Überschrift auf einem gelben Verlauf, schon vorher schwach (Video 76, Seite 2): ändert das Branding ihre Farbe,
+        // ist sie danach lesbar, gegen jede Stufe des Verlaufs
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(148, 210)), QString());
+        auto band = std::make_unique<RectangleObject>(QSizeF(148, 210));
+        Style bs;
+        bs.fill = Fill::gradient(Fill::Type::Linear, Color(0xFF, 0xF3, 0xC4), Color(0xF2, 0xC9, 0x4C));
+        bs.stroke.reset();
+        band->setStyle(bs);
+        m_editor->addObject(std::move(band), QStringLiteral("Verlauf"));
+        auto head = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        head->setPlainText(QStringLiteral("Kaffee und Tee"), CharFormat(simpleTestFamily(), 28, true));
+        Style hs = head->style();
+        hs.fill = Fill::solid(Color(0x8F, 0xB0, 0x7A)); // hellgrün: schwach auf Gelb
+        head->setStyle(hs);
+        head->applyTransform(xform::translation(QPointF(20, 60)));
+        const NodeId heading = m_editor->addObject(std::move(head), QStringLiteral("Titel"));
+        QVERIFY(weakIds().contains(heading)); // vorher schwach
+        auto inkOf = [this, heading] {
+            const auto* t = m_editor->document().findAs<TextObject>(heading);
+            const std::optional<Color> run = t->paragraphs().first().runs.first().format.color;
+            return run ? *run : t->style().fill.color;
+        };
+        const Color was = inkOf();
+        QVERIFY(ds::applyBranding(*m_editor, *ds::findBranding(QStringLiteral("terrakotta"))) > 0);
+        QVERIFY2(inkOf() != was, "das Branding färbt die Überschrift um");
+        QVERIFY2(!weakIds().contains(heading), qPrintable(inkOf().toHex()));
     }
 
     // Hover-Vorschau: nach kurzer Verzögerung ein grosses Fenster mit der Beispielseite, ohne Fokus, im Bildschirm; beim

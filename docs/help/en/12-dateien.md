@@ -344,7 +344,7 @@ Under **When Printing** on the **Label** page, you set how the pages go onto the
 | **Each page:** **is printed several times** | each page goes onto the sheet n times in a row |
 | **Print label borders too** | draws the borders of all labels; for a test print on ordinary paper |
 
-**File > Print …** and the print preview distribute the pages onto the sheets this way. The same applies when **exporting** as PDF (**File > Export …**, format PDF): under **Labels**, choose **Label Sheets (for Printing)** (the default, one PDF page per sheet) or **Single Labels** (one PDF page per label).
+**File > Print …** and the print preview distribute the pages onto the sheets this way. The same applies when **exporting** as PDF (**File > Export …**, format PDF): under **Labels**, choose **Label Sheets (for Printing)** (the default, one PDF page per sheet) or **Single Labels** (one PDF page per label). In a label document, **File > Share as PDF …** also writes the sheets, one PDF page per sheet.
 
 In "Simple", use the **Labels** tab in the sidebar: **Import …** (the import adapts the label to the columns of the list), the columns appear as {placeholders} in the label, and each label can be changed individually (see [Labels](21-einfach.md#simple-labels)); the assignment is then an ordinary print merge with the column names as {placeholders}.
 

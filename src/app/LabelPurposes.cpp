@@ -30,16 +30,16 @@ QString lp(const char* text) { return QCoreApplication::translate("vek::LabelPur
 QList<LabelPurposeInfo> makePurposes()
 {
     return {
-        {LabelPurpose::Sender, QStringLiteral("sender"), lp("Absender"), lp("Ihre Adresse, auf dem ganzen Bogen"), {}},
-        {LabelPurpose::Addresses, QStringLiteral("addresses"), lp("Adressen"), lp("Empfänger aus einer Liste"),
-         {lp("Vorname"), lp("Nachname"), lp("Strasse"), lp("PLZ"), lp("Ort")}},
-        {LabelPurpose::Captions, QStringLiteral("captions"), lp("Beschriftungen"), lp("Kästchen, Fächer, Ablage"), {lp("Text")}},
-        {LabelPurpose::Jars, QStringLiteral("jars"), lp("Gläser und Geschenke"), lp("Sorte und Datum"), {lp("Sorte"), lp("Datum")}},
-        {LabelPurpose::Spines, QStringLiteral("spines"), lp("Ordnerrücken"), lp("Titel und Jahr"), {lp("Titel"), lp("Jahr")}},
-        {LabelPurpose::Badges, QStringLiteral("badges"), lp("Namensschilder"), lp("Name und Funktion"), {lp("Name"), lp("Funktion")}},
-        {LabelPurpose::Inventory, QStringLiteral("inventory"), lp("Inventar"), lp("Nummern, fortlaufend"), {lp("Nummer")}},
-        {LabelPurpose::Round, QStringLiteral("round"), lp("Rund und CD/DVD"), lp("Runde Gestaltung"), {lp("Text")}},
-        {LabelPurpose::Custom, QStringLiteral("custom"), lp("Eigene"), lp("Leeres Etikett, frei gestalten"), {}},
+        {LabelPurpose::Sender, QStringLiteral("sender"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Absender")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Ihre Adresse, auf dem ganzen Bogen")), {}},
+        {LabelPurpose::Addresses, QStringLiteral("addresses"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Adressen")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Empfänger aus einer Liste")),
+         {lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Vorname")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Nachname")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Strasse")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "PLZ")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Ort"))}},
+        {LabelPurpose::Captions, QStringLiteral("captions"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Beschriftungen")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Kästchen, Fächer, Ablage")), {lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Text"))}},
+        {LabelPurpose::Jars, QStringLiteral("jars"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Gläser und Geschenke")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Sorte und Datum")), {lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Sorte")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Datum"))}},
+        {LabelPurpose::Spines, QStringLiteral("spines"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Ordnerrücken")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Titel und Jahr")), {lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Titel")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Jahr"))}},
+        {LabelPurpose::Badges, QStringLiteral("badges"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Namensschilder")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Name und Funktion")), {lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Name")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Funktion"))}},
+        {LabelPurpose::Inventory, QStringLiteral("inventory"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Inventar")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Nummern, fortlaufend")), {lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Nummer"))}},
+        {LabelPurpose::Round, QStringLiteral("round"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Rund und CD/DVD")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Runde Gestaltung")), {lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Text"))}},
+        {LabelPurpose::Custom, QStringLiteral("custom"), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Eigene")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Leeres Etikett, frei gestalten")), {}},
     };
 }
 
@@ -390,15 +390,15 @@ void buildLabelDesign(Editor& editor, LabelPurpose purpose, const LabelStock& st
     case LabelPurpose::Sender: {
         QStringList lines = myAddress;
         if (lines.isEmpty())
-            lines = {lp("Name"), lp("Strasse Nr."), lp("PLZ Ort")};
+            lines = {lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Name")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Strasse Nr.")), lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "PLZ Ort"))};
         const double margin = m.circle ? w * 0.18 : 5.0;
         const double pitch = (h - 2 * std::min(4.0, margin)) / std::max<qsizetype>(3, lines.size()) / 1.0;
         const double pt = std::clamp(pitch / 1.3 / 0.3528, 5.0, 11.0);
         if (!m.circle)
-            m.rect(0, 0, 2.2, h, m.main, lp("Randstreifen"));
+            m.rect(0, 0, 2.2, h, m.main, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Randstreifen")));
         const double total = lines.size() * Maker::lineHeightMm(pt);
         const double y = std::max(2.0, (h - total) / 2);
-        m.textBox(lines, margin, y, w - margin - 3, h - y - 1, pt, false, m.text, TextParagraph::Align::Left, m.body, lp("Absender"), m.main);
+        m.textBox(lines, margin, y, w - margin - 3, h - y - 1, pt, false, m.text, TextParagraph::Align::Left, m.body, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Absender")), m.main);
         break;
     }
     case LabelPurpose::Addresses: {
@@ -410,27 +410,27 @@ void buildLabelDesign(Editor& editor, LabelPurpose purpose, const LabelStock& st
             lines << p.runs.value(0).text;
         const double total = lines.size() * Maker::lineHeightMm(pt);
         const double y = std::max(3.0, (h - total) / 2);
-        m.rect(0, 0, 2.2, h, m.main, lp("Randstreifen"));
-        m.textBox(lines, 6, y, w - 9, h - y - 1, pt, false, m.text, TextParagraph::Align::Left, m.body, lp("Adresse"));
+        m.rect(0, 0, 2.2, h, m.main, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Randstreifen")));
+        m.textBox(lines, 6, y, w - 9, h - y - 1, pt, false, m.text, TextParagraph::Align::Left, m.body, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Adresse")));
         break;
     }
     case LabelPurpose::Captions: {
         const double pt = std::clamp(h * 0.5 / 0.3528 / 1.3, 10.0, 40.0);
         const double lh = Maker::lineHeightMm(pt);
         const double y = std::max(1.0, (h - lh) / 2 - 1);
-        m.rect(0, h - 2.2, w, 2.2, m.main, lp("Randstreifen"));
-        m.textBox({ph(cols.value(0))}, 3, y, w - 6, h - y - 3, pt, true, m.text, TextParagraph::Align::Center, m.head, lp("Beschriftung"));
+        m.rect(0, h - 2.2, w, 2.2, m.main, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Randstreifen")));
+        m.textBox({ph(cols.value(0))}, 3, y, w - 6, h - y - 3, pt, true, m.text, TextParagraph::Align::Center, m.head, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Beschriftung")));
         break;
     }
     case LabelPurpose::Jars: {
         const double bandY = h * 0.3, bandH = h * 0.3;
         const double pt = std::clamp(bandH * 0.62 / 0.3528 / 1.3 * 1.15, 8.0, 26.0);
         const double pt2 = std::clamp(pt * 0.55, 6.0, 14.0);
-        m.rect(0, bandY, w, bandH, m.main, lp("Band"));
+        m.rect(0, bandY, w, bandH, m.main, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Band")));
         m.textBox({ph(cols.value(0))}, 2, bandY + (bandH - Maker::lineHeightMm(pt)) / 2, w - 4, Maker::lineHeightMm(pt) + 1, pt, true,
-                  Color(255, 255, 255), TextParagraph::Align::Center, m.head, lp("Sorte"));
+                  Color(255, 255, 255), TextParagraph::Align::Center, m.head, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Sorte")));
         m.textBox({ph(cols.value(1))}, 2, bandY + bandH + h * 0.06, w - 4, Maker::lineHeightMm(pt2) + 1, pt2, false, m.text,
-                  TextParagraph::Align::Center, m.body, lp("Datum"));
+                  TextParagraph::Align::Center, m.body, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Datum")));
         break;
     }
     case LabelPurpose::Spines: {
@@ -439,51 +439,51 @@ void buildLabelDesign(Editor& editor, LabelPurpose purpose, const LabelStock& st
         const double lh = Maker::lineHeightMm(pt);
         const double y = std::max(1.0, (h - lh) / 2);
         const double yearW = std::min(34.0, w * 0.2);
-        m.rect(0, 0, bar, h, m.main, lp("Randstreifen"));
+        m.rect(0, 0, bar, h, m.main, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Randstreifen")));
         m.textBox({ph(cols.value(0))}, bar + 5, y, w - bar - 5 - yearW - 8, h - y - 1, pt, true, m.text, TextParagraph::Align::Left, m.head,
-                  lp("Titel"));
+                  lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Titel")));
         m.textBox({ph(cols.value(1))}, w - yearW - 5, y, yearW, h - y - 1, pt * 0.8, false, m.accent, TextParagraph::Align::Right, m.body,
-                  lp("Jahr"));
+                  lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Jahr")));
         break;
     }
     case LabelPurpose::Badges: {
         const double band = h * 0.46;
         const double pt = std::clamp(band * 0.46 / 0.3528 / 1.3 * 1.3, 10.0, 30.0);
         const double pt2 = std::clamp(pt * 0.55, 7.0, 16.0);
-        m.rect(0, 0, w, band, m.main, lp("Band"));
-        m.rect(w * 0.32, band - 0.6, w * 0.36, 1.2, m.accent, lp("Linie"));
+        m.rect(0, 0, w, band, m.main, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Band")));
+        m.rect(w * 0.32, band - 0.6, w * 0.36, 1.2, m.accent, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Linie")));
         m.textBox({ph(cols.value(0))}, 3, (band - Maker::lineHeightMm(pt)) / 2, w - 6, Maker::lineHeightMm(pt) + 1, pt, true,
-                  Color(255, 255, 255), TextParagraph::Align::Center, m.head, lp("Name"));
+                  Color(255, 255, 255), TextParagraph::Align::Center, m.head, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Name")));
         m.textBox({ph(cols.value(1))}, 3, band + (h - band - Maker::lineHeightMm(pt2)) / 2, w - 6, Maker::lineHeightMm(pt2) + 1, pt2, false,
-                  m.text, TextParagraph::Align::Center, m.body, lp("Funktion"));
+                  m.text, TextParagraph::Align::Center, m.body, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Funktion")));
         break;
     }
     case LabelPurpose::Inventory: {
         const double band = std::clamp(h * 0.28, 5.0, 12.0);
         const double pt = std::clamp((h - band) * 0.5 / 0.3528 / 1.3, 9.0, 32.0);
         const double pt2 = std::clamp(band * 0.55 / 0.3528 / 1.3, 5.0, 11.0);
-        m.rect(0, 0, w, band, m.main, lp("Band"));
-        m.textBox({lp("INVENTAR")}, 3, (band - Maker::lineHeightMm(pt2)) / 2, w - 6, Maker::lineHeightMm(pt2) + 1, pt2, true, Color(255, 255, 255),
-                  TextParagraph::Align::Center, m.head, lp("Titel"));
+        m.rect(0, 0, w, band, m.main, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Band")));
+        m.textBox({lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "INVENTAR"))}, 3, (band - Maker::lineHeightMm(pt2)) / 2, w - 6, Maker::lineHeightMm(pt2) + 1, pt2, true, Color(255, 255, 255),
+                  TextParagraph::Align::Center, m.head, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Titel")));
         m.textBox({ph(cols.value(0))}, 3, band + (h - band - Maker::lineHeightMm(pt)) / 2, w - 6, Maker::lineHeightMm(pt) + 1, pt, true, m.text,
-                  TextParagraph::Align::Center, m.head, lp("Nummer"));
+                  TextParagraph::Align::Center, m.head, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Nummer")));
         break;
     }
     case LabelPurpose::Round: {
         const double d = std::min(w, h);
-        m.ring(d * 0.05, std::clamp(d * 0.025, 0.5, 1.4), m.main, lp("Ring"));
+        m.ring(d * 0.05, std::clamp(d * 0.025, 0.5, 1.4), m.main, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Ring")));
         const double pt = std::clamp(d * 0.2 / 0.3528 / 1.3, 8.0, 30.0);
         const double lh = Maker::lineHeightMm(pt);
         // CD/DVD: das Mittelloch freihalten, der Text steht im unteren Teil
         const double y = disc ? h * 0.74 : (h - lh) / 2;
         m.textBox({ph(cols.value(0))}, d * 0.12, y, w - d * 0.24, h - y - d * 0.08, pt, true, m.text, TextParagraph::Align::Center, m.head,
-                  lp("Beschriftung"));
+                  lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Beschriftung")));
         break;
     }
     case LabelPurpose::Custom:
         break;
     }
-    editor.document().mergeUndo(mark, lp("Etikett gestalten"));
+    editor.document().mergeUndo(mark, lp(QT_TRANSLATE_NOOP("vek::LabelPurposes", "Etikett gestalten")));
 }
 
 } // namespace vek

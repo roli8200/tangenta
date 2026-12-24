@@ -6102,7 +6102,7 @@ bool MainWindow::writePdf(const QString& path, const PdfSettings& settings)
     bool ok = false;
     {
         busy::Scope busy(tr("PDF wird geschrieben: %1 …").arg(QFileInfo(path).fileName()));
-        ok = pdfexport::exportPdf(*m_canvas, path, settings, &error, &notes);
+        ok = pdfexport::exportDocumentPdf(*m_canvas, path, settings, &error, &notes);
     }
     if (!ok) {
         QMessageBox::warning(this, tr("Als PDF freigeben"), tr("%1 konnte nicht geschrieben werden.\n\n%2").arg(QDir::toNativeSeparators(path), error));

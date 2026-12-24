@@ -427,7 +427,7 @@ So öffnen Sie den Dialog **Bild mit KI erzeugen**:
 
 1. Beschreiben Sie, was das Bild zeigen soll, zum Beispiel «Bergsee mit Alpenpanorama im Herbst». Deutsch genügt.
 2. Klicken Sie einen **Stil** an: **Foto**, **Illustration**, **Aquarell**, **Flach**, **3D**, **Zeichnung**, **Ölgemälde** oder **Comic**.
-3. Das **Seitenverhältnis** ist schon passend gewählt: wie der ausgewählte Fotorahmen, wie das ausgewählte Bild, sonst wie die Seite. Unter **Varianten** wählen Sie 2, 3 oder 4 Bilder.
+3. Das **Seitenverhältnis** ist schon passend gewählt: wie der ausgewählte Fotorahmen, wie das ausgewählte Bild, sonst wie die Seite. Unter **Varianten** wählen Sie 1, 2, 3 oder 4 Bilder.
 4. Klicken Sie **Bilder erzeugen** und dann die beste Variante.
 5. **Einfügen** setzt sie mitten auf die Seite (im Seitenverhältnis der Seite seitenfüllend), **In den Rahmen setzen** in den ausgewählten Fotorahmen, **Bild ersetzen** anstelle des ausgewählten Bildes. Das ist ein Rückgängig-Schritt.
 
@@ -571,7 +571,7 @@ Die Fotos sind nach Gruppen geordnet:
 
 - Sind beim Klicken Objekte ausgewählt, zeigt das Mockup nur diese Objekte, zum Beispiel ein Logo.
 - Ziehen Sie ein Foto auf die Seite, kommt es an diese Stelle der aktuellen Seite statt auf eine neue.
-- Ist ein Mockup ausgewählt, wechselt ein Klick auf ein anderes Foto nur das Foto; was es zeigt, bleibt.
+- Ist ein Mockup ausgewählt, wechselt ein Klick auf ein anderes Foto nur das Foto; was es zeigt, bleibt. Liegt das Mockup allein auf seiner Seite, nimmt die Seite die Proportionen des neuen Fotos an (gleich lange Seite); sonst passt das neue Foto in die Fläche des alten.
 
 **Es lebt mit:** Ändern Sie Ihre Seite, ändert sich das Mockup sofort mit. Ein Mockup wird mit dem Dokument gespeichert und kommt beim Herunterladen als PDF oder Bild in voller Auflösung mit. Am schnellsten erhalten Sie ein Bild des Mockups, wenn Sie die Seite «Mockup» als PNG oder JPG herunterladen.
 
@@ -764,7 +764,7 @@ Das Register **KI** fasst die KI-Funktionen in grossen Knöpfen zusammen. Ein Kn
 
 | Knopf | Wirkung | Braucht |
 |---|---|---|
-| **Bild mit KI erzeugen** | ein neues Bild nach Ihrer Beschreibung, 2 bis 4 Varianten (siehe [Bild mit KI erzeugen](#simple-elemente-ai)) | KI-Zugang mit Bildmodell |
+| **Bild mit KI erzeugen** | ein neues Bild nach Ihrer Beschreibung, 1 bis 4 Varianten (siehe [Bild mit KI erzeugen](#simple-elemente-ai)) | KI-Zugang mit Bildmodell |
 | **Mit KI zeichnen lassen** | ein Bildmodell zeichnet das Foto als Bleistift-, Kohle- oder Aquarellbild | KI-Zugang mit Bildmodell |
 | **Bild verbessern** | Farben und Licht mit KI optimieren | KI-Zugang mit Bildmodell |
 | **Bild erweitern** | ergänzt fehlendes Bild bis an den Seitenrand mit Anschnitt | KI-Zugang mit Bildmodell |

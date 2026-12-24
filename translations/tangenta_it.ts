@@ -4122,14 +4122,6 @@
 <context>
     <name>vek</name>
     <message>
-        <source>Die Seite lässt sich nicht lesen.</source>
-        <translation>Impossibile leggere la pagina.</translation>
-    </message>
-    <message>
-        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
-        <translation>Nessun accesso IA configurato. Aggiungerne uno in Strumenti &gt; Opzioni &gt; Globale &gt; IA.</translation>
-    </message>
-    <message>
         <source>Eigenes Etikett</source>
         <translation>Etichetta personalizzata</translation>
     </message>
@@ -5114,6 +5106,10 @@
         <translation>%1 varianti: l’IA dipinge %1 immagini e ognuna viene fatturata</translation>
     </message>
     <message>
+        <source>1 Variante: die KI malt ein Bild</source>
+        <translation>1 variante: l’IA dipinge un’immagine</translation>
+    </message>
+    <message>
         <source>Varianten:</source>
         <translation>Varianti:</translation>
     </message>
@@ -5210,6 +5206,10 @@
         <translation>L’IA dipinge %1 varianti</translation>
     </message>
     <message>
+        <source>Die KI malt ein Bild</source>
+        <translation>L’IA sta dipingendo un’immagine</translation>
+    </message>
+    <message>
         <source>Neue Varianten von %1 (%2 s). Klicken Sie die gewünschte an.</source>
         <translation>Nuove varianti da %1 (%2 s). Fai clic su quella che preferisci.</translation>
     </message>
@@ -5246,6 +5246,10 @@
         <translation>Invia la descrizione al fornitore IA scelto</translation>
     </message>
     <message>
+        <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Abgerechnet wird beim Anbieter nach Verbrauch, hier für ein Bild.</source>
+        <translation>La descrizione viene inviata a &lt;b&gt;%1&lt;/b&gt; (modello %2) ed elaborata lì. Il fornitore fattura in base al consumo, qui per un’immagine.</translation>
+    </message>
+    <message>
         <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.</source>
         <translation>La tua descrizione viene inviata a &lt;b&gt;%1&lt;/b&gt; (modello %2) ed elaborata lì. Ogni variante è un’immagine a sé; il fornitore fattura in base al consumo, qui per %3 immagini.</translation>
     </message>
@@ -5264,6 +5268,10 @@
     <message>
         <source>Die KI malt %1 Varianten …</source>
         <translation>L’IA dipinge %1 varianti …</translation>
+    </message>
+    <message>
+        <source>Die KI malt ein Bild …</source>
+        <translation>L’IA sta dipingendo un’immagine …</translation>
     </message>
     <message>
         <source>Hier erscheinen die Varianten (%1).</source>
@@ -11190,6 +11198,173 @@ il doppio clic ne aggiunge uno, Canc lo elimina</translation>
     </message>
 </context>
 <context>
+    <name>vek::LabelPurposes</name>
+    <message>
+        <source>Absender</source>
+        <translation>Mittente</translation>
+    </message>
+    <message>
+        <source>Ihre Adresse, auf dem ganzen Bogen</source>
+        <translation>Il tuo indirizzo, su tutto il foglio</translation>
+    </message>
+    <message>
+        <source>Adressen</source>
+        <translation>Indirizzi</translation>
+    </message>
+    <message>
+        <source>Empfänger aus einer Liste</source>
+        <translation>Destinatari da un elenco</translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Nachname</source>
+        <translation>Cognome</translation>
+    </message>
+    <message>
+        <source>Strasse</source>
+        <translation>Via</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>NPA</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Posizione</translation>
+    </message>
+    <message>
+        <source>Beschriftungen</source>
+        <translation>Scritte</translation>
+    </message>
+    <message>
+        <source>Kästchen, Fächer, Ablage</source>
+        <translation>Scatoline, scomparti, archivio</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Testo</translation>
+    </message>
+    <message>
+        <source>Gläser und Geschenke</source>
+        <translation>Vasetti e regali</translation>
+    </message>
+    <message>
+        <source>Sorte und Datum</source>
+        <translation>Varietà e data</translation>
+    </message>
+    <message>
+        <source>Sorte</source>
+        <translation>Varietà</translation>
+    </message>
+    <message>
+        <source>Datum</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Ordnerrücken</source>
+        <translation>Dorsi di raccoglitori</translation>
+    </message>
+    <message>
+        <source>Titel und Jahr</source>
+        <translation>Titolo e anno</translation>
+    </message>
+    <message>
+        <source>Titel</source>
+        <translation>Titolo</translation>
+    </message>
+    <message>
+        <source>Jahr</source>
+        <translation>Anno</translation>
+    </message>
+    <message>
+        <source>Namensschilder</source>
+        <translation>Cartellini con il nome</translation>
+    </message>
+    <message>
+        <source>Name und Funktion</source>
+        <translation>Nome e ruolo</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Funktion</source>
+        <translation>Funzione</translation>
+    </message>
+    <message>
+        <source>Inventar</source>
+        <translation>Inventario</translation>
+    </message>
+    <message>
+        <source>Nummern, fortlaufend</source>
+        <translation>Numeri progressivi</translation>
+    </message>
+    <message>
+        <source>Nummer</source>
+        <translation>Numero</translation>
+    </message>
+    <message>
+        <source>Rund und CD/DVD</source>
+        <translation>Rotondo e CD/DVD</translation>
+    </message>
+    <message>
+        <source>Runde Gestaltung</source>
+        <translation>Grafica rotonda</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>Personalizzato</translation>
+    </message>
+    <message>
+        <source>Leeres Etikett, frei gestalten</source>
+        <translation>Etichetta vuota, da progettare liberamente</translation>
+    </message>
+    <message>
+        <source>Strasse Nr.</source>
+        <translation>Via n.</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation>NPA Località</translation>
+    </message>
+    <message>
+        <source>Randstreifen</source>
+        <translation>Striscia laterale</translation>
+    </message>
+    <message>
+        <source>Adresse</source>
+        <translation>Indirizzo</translation>
+    </message>
+    <message>
+        <source>Beschriftung</source>
+        <translation>Scritta</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Nastro</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <translation>Linee</translation>
+    </message>
+    <message>
+        <source>INVENTAR</source>
+        <translation>INVENTARIO</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>Anello</translation>
+    </message>
+    <message>
+        <source>Etikett gestalten</source>
+        <translation>Progetta etichetta</translation>
+    </message>
+</context>
+<context>
     <name>vek::LabelSectionHeader</name>
     <message>
         <source>Abschnitt zuklappen</source>
@@ -13863,6 +14038,22 @@ Le modifiche sono ancora presenti: salvare di nuovo o conservarle con «Salva co
     <message>
         <source>Nummern erzeugen</source>
         <translation>Genera numeri</translation>
+    </message>
+    <message>
+        <source>Vorsatz:</source>
+        <translation>Prefisso:</translation>
+    </message>
+    <message>
+        <source>Von:</source>
+        <translation>Da:</translation>
+    </message>
+    <message>
+        <source>Bis:</source>
+        <translation>A:</translation>
+    </message>
+    <message>
+        <source>Stellen:</source>
+        <translation>Cifre:</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
@@ -21555,6 +21746,14 @@ Modificare la scelta rapida: a destra in &apos;Scelte rapide da tastiera&apos;</
     <message>
         <source>Die Antwort der KI passt nicht zu den Texten der Seite.</source>
         <translation>La risposta dell’IA non corrisponde ai testi della pagina.</translation>
+    </message>
+    <message>
+        <source>Die Seite lässt sich nicht lesen.</source>
+        <translation>Impossibile leggere la pagina.</translation>
+    </message>
+    <message>
+        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
+        <translation>Nessun accesso IA configurato. Crearne uno in Strumenti &gt; Opzioni &gt; Globale &gt; IA.</translation>
     </message>
 </context>
 <context>

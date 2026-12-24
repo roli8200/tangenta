@@ -4122,14 +4122,6 @@
 <context>
     <name>vek</name>
     <message>
-        <source>Die Seite lässt sich nicht lesen.</source>
-        <translation>No se puede leer la página.</translation>
-    </message>
-    <message>
-        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
-        <translation>No hay ningún acceso de IA configurado. Añade uno en Herramientas &gt; Opciones &gt; Global &gt; IA.</translation>
-    </message>
-    <message>
         <source>Eigenes Etikett</source>
         <translation>Etiqueta propia</translation>
     </message>
@@ -5114,6 +5106,10 @@
         <translation>%1 variantes: la IA pinta %1 imágenes y se factura cada una</translation>
     </message>
     <message>
+        <source>1 Variante: die KI malt ein Bild</source>
+        <translation>1 variante: la IA pinta una imagen</translation>
+    </message>
+    <message>
         <source>Varianten:</source>
         <translation>Variantes:</translation>
     </message>
@@ -5210,6 +5206,10 @@
         <translation>La IA pinta %1 variantes</translation>
     </message>
     <message>
+        <source>Die KI malt ein Bild</source>
+        <translation>La IA está pintando una imagen</translation>
+    </message>
+    <message>
         <source>Neue Varianten von %1 (%2 s). Klicken Sie die gewünschte an.</source>
         <translation>Variantes nuevas de %1 (%2 s). Haga clic en la que prefiera.</translation>
     </message>
@@ -5246,6 +5246,10 @@
         <translation>Envía la descripción al proveedor de IA elegido</translation>
     </message>
     <message>
+        <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Abgerechnet wird beim Anbieter nach Verbrauch, hier für ein Bild.</source>
+        <translation>Su descripción se envía a &lt;b&gt;%1&lt;/b&gt; (modelo %2) y se procesa allí. El proveedor factura según el uso, aquí por una imagen.</translation>
+    </message>
+    <message>
         <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.</source>
         <translation>Su descripción se envía a &lt;b&gt;%1&lt;/b&gt; (modelo %2) y se procesa allí. Cada variante es una imagen propia; el proveedor factura según el consumo, aquí %3 imágenes.</translation>
     </message>
@@ -5264,6 +5268,10 @@
     <message>
         <source>Die KI malt %1 Varianten …</source>
         <translation>La IA pinta %1 variantes …</translation>
+    </message>
+    <message>
+        <source>Die KI malt ein Bild …</source>
+        <translation>La IA está pintando una imagen …</translation>
     </message>
     <message>
         <source>Hier erscheinen die Varianten (%1).</source>
@@ -11190,6 +11198,173 @@ doble clic añade uno, Supr lo elimina</translation>
     </message>
 </context>
 <context>
+    <name>vek::LabelPurposes</name>
+    <message>
+        <source>Absender</source>
+        <translation>Remitente</translation>
+    </message>
+    <message>
+        <source>Ihre Adresse, auf dem ganzen Bogen</source>
+        <translation>Su dirección, en toda la hoja</translation>
+    </message>
+    <message>
+        <source>Adressen</source>
+        <translation>Direcciones</translation>
+    </message>
+    <message>
+        <source>Empfänger aus einer Liste</source>
+        <translation>Destinatarios de una lista</translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation>Nombre</translation>
+    </message>
+    <message>
+        <source>Nachname</source>
+        <translation>Apellido</translation>
+    </message>
+    <message>
+        <source>Strasse</source>
+        <translation>Calle</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>CP</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Ubicación</translation>
+    </message>
+    <message>
+        <source>Beschriftungen</source>
+        <translation>Rótulos</translation>
+    </message>
+    <message>
+        <source>Kästchen, Fächer, Ablage</source>
+        <translation>Cajitas, compartimentos, archivo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>Gläser und Geschenke</source>
+        <translation>Frascos y regalos</translation>
+    </message>
+    <message>
+        <source>Sorte und Datum</source>
+        <translation>Variedad y fecha</translation>
+    </message>
+    <message>
+        <source>Sorte</source>
+        <translation>Variedad</translation>
+    </message>
+    <message>
+        <source>Datum</source>
+        <translation>Fecha</translation>
+    </message>
+    <message>
+        <source>Ordnerrücken</source>
+        <translation>Lomos de carpeta</translation>
+    </message>
+    <message>
+        <source>Titel und Jahr</source>
+        <translation>Título y año</translation>
+    </message>
+    <message>
+        <source>Titel</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <source>Jahr</source>
+        <translation>Año</translation>
+    </message>
+    <message>
+        <source>Namensschilder</source>
+        <translation>Identificadores</translation>
+    </message>
+    <message>
+        <source>Name und Funktion</source>
+        <translation>Nombre y cargo</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nombre</translation>
+    </message>
+    <message>
+        <source>Funktion</source>
+        <translation>Cargo</translation>
+    </message>
+    <message>
+        <source>Inventar</source>
+        <translation>Inventario</translation>
+    </message>
+    <message>
+        <source>Nummern, fortlaufend</source>
+        <translation>Números consecutivos</translation>
+    </message>
+    <message>
+        <source>Nummer</source>
+        <translation>Número</translation>
+    </message>
+    <message>
+        <source>Rund und CD/DVD</source>
+        <translation>Redondas y CD/DVD</translation>
+    </message>
+    <message>
+        <source>Runde Gestaltung</source>
+        <translation>Diseño redondo</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <source>Leeres Etikett, frei gestalten</source>
+        <translation>Etiqueta vacía, para diseñar libremente</translation>
+    </message>
+    <message>
+        <source>Strasse Nr.</source>
+        <translation>Calle n.º</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation>CP Localidad</translation>
+    </message>
+    <message>
+        <source>Randstreifen</source>
+        <translation>Franja lateral</translation>
+    </message>
+    <message>
+        <source>Adresse</source>
+        <translation>Dirección</translation>
+    </message>
+    <message>
+        <source>Beschriftung</source>
+        <translation>Rótulo</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Cinta</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <translation>Líneas</translation>
+    </message>
+    <message>
+        <source>INVENTAR</source>
+        <translation>INVENTARIO</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>Anillo</translation>
+    </message>
+    <message>
+        <source>Etikett gestalten</source>
+        <translation>Diseñar etiqueta</translation>
+    </message>
+</context>
+<context>
     <name>vek::LabelSectionHeader</name>
     <message>
         <source>Abschnitt zuklappen</source>
@@ -14668,6 +14843,22 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     <message>
         <source>Nummern erzeugen</source>
         <translation>Generar números</translation>
+    </message>
+    <message>
+        <source>Vorsatz:</source>
+        <translation>Prefijo:</translation>
+    </message>
+    <message>
+        <source>Von:</source>
+        <translation>De:</translation>
+    </message>
+    <message>
+        <source>Bis:</source>
+        <translation>A:</translation>
+    </message>
+    <message>
+        <source>Stellen:</source>
+        <translation>Dígitos:</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
@@ -21555,6 +21746,14 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     <message>
         <source>Die Antwort der KI passt nicht zu den Texten der Seite.</source>
         <translation>La respuesta de la IA no coincide con los textos de la página.</translation>
+    </message>
+    <message>
+        <source>Die Seite lässt sich nicht lesen.</source>
+        <translation>No se puede leer la página.</translation>
+    </message>
+    <message>
+        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
+        <translation>No hay ningún acceso de IA configurado. Cree uno en Herramientas &gt; Opciones &gt; Global &gt; IA.</translation>
     </message>
 </context>
 <context>

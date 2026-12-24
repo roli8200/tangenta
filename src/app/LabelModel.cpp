@@ -1,4 +1,5 @@
 #include "LabelModel.h"
+#include "TrFallback.h"
 
 #include "Document.h"
 #include "DrawObject.h"
@@ -38,7 +39,7 @@ QList<Kept> g_kept;
 
 QString tr(const char* text)
 {
-    return QCoreApplication::translate("vek::labelmodel", text);
+    return translateIn({"vek::labelmodel", "vek::labelmodel::Extractor"}, text);
 }
 
 // --- Seitenbäume als JSON ---------------------------------------------------------------------------------------------

@@ -441,6 +441,17 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
     return issues;
 }
 
+bool exportDocumentPdf(const Canvas& canvas, const QString& path, const PdfSettings& settings, QString* error, QStringList* notes)
+{
+    if (output::labelModeActive()) {
+        QList<int> pages;
+        for (int i = 0; i < canvas.editor().document().pageCount(); ++i)
+            pages << i;
+        return output::writeSheetsPdf(canvas, output::impose(canvas, pages), path, error);
+    }
+    return exportPdf(canvas, path, settings, error, notes);
+}
+
 bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, QString* error, QStringList* notes)
 {
     auto fail = [&](const QString& text) {

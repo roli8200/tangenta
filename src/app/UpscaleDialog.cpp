@@ -699,6 +699,7 @@ QHash<NodeId, QString> runUpscaleJobs(QWidget* parent, const QList<UpscaleJob>& 
     QProgressDialog progress(text(0), QCoreApplication::translate("vek::UpscaleDialog", "Abbrechen"), 0, 1000, parent);
     progress.setObjectName(QStringLiteral("upscaleProgress"));
     progress.setWindowTitle(QCoreApplication::translate("vek::UpscaleDialog", "Auflösung mit KI erhöhen"));
+    progress.setMinimumWidth(380); // der Titel passt ganz in die Titelleiste
     progress.setWindowModality(Qt::WindowModal);
     progress.setMinimumDuration(400);
     progress.setAutoClose(false);

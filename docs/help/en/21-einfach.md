@@ -427,7 +427,7 @@ How to open the **Generate Image with AI** dialog:
 
 1. Describe what the image should show, for example "mountain lake with an Alpine panorama in autumn".
 2. Click a **Style**: **Photo**, **Illustration**, **Watercolor**, **Flat**, **3D**, **Drawing**, **Oil Painting** or **Comic**.
-3. The **Aspect ratio** is already chosen to fit: like the selected photo frame, like the selected image, otherwise like the page. Under **Variants**, choose 2, 3 or 4 images.
+3. The **Aspect ratio** is already chosen to fit: like the selected photo frame, like the selected image, otherwise like the page. Under **Variants**, choose 1, 2, 3 or 4 images.
 4. Click **Generate Images** and then the best variant.
 5. **Insert** places it in the middle of the page (filling the page in the aspect ratio of the page), **Place in Frame** puts it into the selected photo frame, **Replace Image** puts it in place of the selected image. This is one undo step.
 
@@ -571,7 +571,7 @@ The photos are sorted into groups:
 
 - If objects are selected when you click, the mockup shows only these objects, for example a logo.
 - If you drag a photo onto the page, it goes to that spot on the current page instead of onto a new page.
-- If a mockup is selected, a click on another photo only changes the photo; what it shows stays.
+- If a mockup is selected, a click on another photo only changes the photo; what it shows stays. If the mockup is alone on its page, the page takes the proportions of the new photo (same long side); otherwise the new photo fits into the area of the old one.
 
 **It stays live:** If you change your page, the mockup changes along with it right away. A mockup is saved with the document and is included in full resolution when you download as PDF or image. The quickest way to get an image of the mockup is to download the "Mockup" page as PNG or JPG.
 
@@ -764,7 +764,7 @@ The **AI** tab brings the AI functions together in large buttons. A button is gr
 
 | Button | Effect | Needs |
 |---|---|---|
-| **Generate Image with AI** | a new image from your description, 2 to 4 variants (see [Generate Image with AI](#simple-elemente-ai)) | AI access with an image model |
+| **Generate Image with AI** | a new image from your description, 1 to 4 variants (see [Generate Image with AI](#simple-elemente-ai)) | AI access with an image model |
 | **Draw with AI** | an image model draws the photo as a pencil, charcoal or watercolor picture | AI access with an image model |
 | **Enhance Image** | optimize colors and light with AI | AI access with an image model |
 | **Expand Image** | fills in the missing image up to the page edge with bleed | AI access with an image model |

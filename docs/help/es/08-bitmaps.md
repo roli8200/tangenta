@@ -251,7 +251,7 @@ La vista previa muestra la imagen atenuada con las líneas encontradas en rojo. 
 
 1. En **¿Qué debe mostrar la imagen?**, describa el motivo con sus propias palabras, por ejemplo «campo de girasoles con luz de atardecer, montañas al fondo». Puede escribir en español. `Enter` genera las imágenes y `Shift+Enter` empieza una línea nueva.
 2. Elija el **Estilo**: **Foto**, **Ilustración**, **Acuarela**, **Plano** (formas sencillas en colores nítidos, sin degradados), **3D**, **Dibujo**, **Óleo** o **Cómic**.
-3. Compruebe la **Relación de aspecto:** (consulte más abajo) y elija en **Variantes:** cuántas imágenes pinta la IA: 2, 3 o 4.
+3. Compruebe la **Relación de aspecto:** (consulte más abajo) y elija en **Variantes:** cuántas imágenes pinta la IA: 1, 2, 3 o 4.
 4. Haga clic en **Generar imágenes**. El [indicador de progreso](09-ki.md#ai-progress) muestra lo que ocurre; allí puede cancelar la solicitud. La IA suele tardar entre medio minuto y dos minutos.
 5. En **Variantes**, haga clic en la mejor imagen. **Generar más variantes** vuelve a preguntar a la IA; las variantes anteriores se conservan.
 6. Inserte la variante con uno de los botones de abajo. Un doble clic en una variante equivale al botón en negrita.

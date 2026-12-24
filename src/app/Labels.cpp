@@ -1,4 +1,5 @@
 #include "Labels.h"
+#include "TrFallback.h"
 
 #include "Options.h"
 
@@ -18,7 +19,7 @@ namespace vek {
 
 namespace {
 
-QString tr(const char* text) { return QCoreApplication::translate("vek::LabelStock", text); }
+QString tr(const char* text) { return translateIn({"vek::LabelStock", "vek"}, text); }
 
 // Bogengrössen mit Namen (mm); Reihenfolge wie in den Daten («s»)
 QSizeF namedSheet(const QString& key)

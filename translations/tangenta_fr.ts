@@ -3939,7 +3939,7 @@
     </message>
     <message>
         <source>Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Ausrichtung anpassen», damit sich das Papier nach der Seite richtet.</source>
-        <translation>L’orientation du papier est fixe (page %1). Choisissez « Adapter l’orientation » pour que le papier suive la page.</translation>
+        <translation>L’orientation du papier est fixe (page %1). Choisissez «&#xa0;Adapter l’orientation&#xa0;» pour que le papier suive la page.</translation>
     </message>
     <message>
         <source>Seite %1 ist grösser als das Papier</source>
@@ -3951,11 +3951,11 @@
     </message>
     <message>
         <source>Bei dieser Grösse wird der Rand abgeschnitten (Seite %1). Wählen Sie «An Papier anpassen» oder ein grösseres Papier.</source>
-        <translation>À cette taille, le bord est coupé (page %1). Choisissez « Ajuster au papier » ou un papier plus grand.</translation>
+        <translation>À cette taille, le bord est coupé (page %1). Choisissez «&#xa0;Ajuster au papier&#xa0;» ou un papier plus grand.</translation>
     </message>
     <message>
         <source>Verkleinert auf %1 %</source>
-        <translation>Réduit à %1 %</translation>
+        <translation>Réduit à %1&#xa0;%</translation>
     </message>
     <message>
         <source>Seite %1 wird kleiner als das Original gedruckt.</source>
@@ -4121,14 +4121,6 @@
 </context>
 <context>
     <name>vek</name>
-    <message>
-        <source>Die Seite lässt sich nicht lesen.</source>
-        <translation>La page est illisible.</translation>
-    </message>
-    <message>
-        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
-        <translation>Aucun accès IA configuré. Ajoutez-en un sous Outils &gt; Options &gt; Global &gt; IA.</translation>
-    </message>
     <message>
         <source>Eigenes Etikett</source>
         <translation>Étiquette personnalisée</translation>
@@ -5114,6 +5106,10 @@
         <translation>%1 variantes : l’IA peint %1 images, chacune est facturée</translation>
     </message>
     <message>
+        <source>1 Variante: die KI malt ein Bild</source>
+        <translation>1 variante&#xa0;: l’IA peint une image</translation>
+    </message>
+    <message>
         <source>Varianten:</source>
         <translation>Variantes :</translation>
     </message>
@@ -5210,6 +5206,10 @@
         <translation>L’IA peint %1 variantes</translation>
     </message>
     <message>
+        <source>Die KI malt ein Bild</source>
+        <translation>L’IA peint une image</translation>
+    </message>
+    <message>
         <source>Neue Varianten von %1 (%2 s). Klicken Sie die gewünschte an.</source>
         <translation>Nouvelles variantes de %1 (%2 s). Cliquez sur celle que vous souhaitez.</translation>
     </message>
@@ -5246,6 +5246,10 @@
         <translation>Envoie la description au fournisseur d’IA choisi</translation>
     </message>
     <message>
+        <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Abgerechnet wird beim Anbieter nach Verbrauch, hier für ein Bild.</source>
+        <translation>Votre description est envoyée à &lt;b&gt;%1&lt;/b&gt; (modèle %2) et traitée là-bas. Le fournisseur facture à l’usage, ici pour une image.</translation>
+    </message>
+    <message>
         <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.</source>
         <translation>Votre description est envoyée à &lt;b&gt;%1&lt;/b&gt; (modèle %2) et y est traitée. Chaque variante est une image distincte ; le fournisseur facture selon l’utilisation, ici pour %3 images.</translation>
     </message>
@@ -5264,6 +5268,10 @@
     <message>
         <source>Die KI malt %1 Varianten …</source>
         <translation>L’IA peint %1 variantes …</translation>
+    </message>
+    <message>
+        <source>Die KI malt ein Bild …</source>
+        <translation>L’IA peint une image …</translation>
     </message>
     <message>
         <source>Hier erscheinen die Varianten (%1).</source>
@@ -6636,7 +6644,7 @@ La valeur de la dernière expression est renvoyée (pour des données, utiliser 
     </message>
     <message>
         <source>Feld: %1</source>
-        <translation>Champ : %1</translation>
+        <translation>Champ&#xa0;: %1</translation>
     </message>
     <message>
         <source>Link: %1</source>
@@ -10949,7 +10957,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     <name>vek::LabelCatalogWidget</name>
     <message>
         <source>Suchen: Hersteller, Nummer oder Grösse (L7160, 70 x 37, rund)</source>
-        <translation>Rechercher : fabricant, numéro ou taille (L7160, 70 x 37, rond)</translation>
+        <translation>Rechercher&#xa0;: fabricant, numéro ou taille (L7160, 70 x 37, rond)</translation>
     </message>
     <message>
         <source>Etikettenarten</source>
@@ -11028,7 +11036,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Blatt: %1</source>
-        <translation>Feuille : %1</translation>
+        <translation>Feuille&#xa0;: %1</translation>
     </message>
     <message>
         <source>Semikolon</source>
@@ -11044,11 +11052,11 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Trennzeichen: %1</source>
-        <translation>Séparateur : %1</translation>
+        <translation>Séparateur&#xa0;: %1</translation>
     </message>
     <message>
         <source>Zeichensatz: %1</source>
-        <translation>Jeu de caractères : %1</translation>
+        <translation>Jeu de caractères&#xa0;: %1</translation>
     </message>
     <message>
         <source>Importieren</source>
@@ -11068,7 +11076,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Name des Felds; wählen oder selbst eintippen</source>
-        <translation>Nom du champ ; choisir ou saisir soi-même</translation>
+        <translation>Nom du champ&#xa0;; choisir ou saisir soi-même</translation>
     </message>
     <message>
         <source>1 Adresse</source>
@@ -11087,7 +11095,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Wie lautet Ihre Absenderadresse? Sie steht dann auf allen Absenderetiketten.</source>
-        <translation>Quelle est votre adresse d’expéditeur ? Elle figurera sur toutes les étiquettes d’expéditeur.</translation>
+        <translation>Quelle est votre adresse d’expéditeur&#xa0;? Elle figurera sur toutes les étiquettes d’expéditeur.</translation>
     </message>
     <message>
         <source>Name oder Firma</source>
@@ -11107,15 +11115,15 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation>Nom :</translation>
+        <translation>Nom&#xa0;:</translation>
     </message>
     <message>
         <source>Strasse:</source>
-        <translation>Rue :</translation>
+        <translation>Rue&#xa0;:</translation>
     </message>
     <message>
         <source>PLZ und Ort:</source>
-        <translation>NPA et localité :</translation>
+        <translation>NPA et localité&#xa0;:</translation>
     </message>
     <message>
         <source>Merken (zu ändern unter Optionen › Global › Meine Adresse)</source>
@@ -11142,11 +11150,11 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Für angebrochene Bögen: das erste Etikett, das bedruckt wird. Frühere Plätze bleiben leer.</source>
-        <translation>Pour les planches entamées : la première étiquette imprimée. Les emplacements précédents restent vides.</translation>
+        <translation>Pour les planches entamées&#xa0;: la première étiquette imprimée. Les emplacements précédents restent vides.</translation>
     </message>
     <message>
         <source>Beginnen bei Etikett Nr.:</source>
-        <translation>Commencer à l’étiquette n° :</translation>
+        <translation>Commencer à l’étiquette n°&#xa0;:</translation>
     </message>
     <message>
         <source>belegt ein Etikett</source>
@@ -11166,7 +11174,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Jede Seite:</source>
-        <translation>Chaque page :</translation>
+        <translation>Chaque page&#xa0;:</translation>
     </message>
     <message>
         <source>Etikettenränder mitdrucken (Probedruck auf Papier)</source>
@@ -11174,7 +11182,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Etikettendaten: gLabels-Vorlagendatenbank (MIT-Lizenz)</source>
-        <translation>Données des étiquettes : base de modèles gLabels (licence MIT)</translation>
+        <translation>Données des étiquettes&#xa0;: base de modèles gLabels (licence MIT)</translation>
     </message>
     <message>
         <source>Benutzerdefiniert</source>
@@ -11187,6 +11195,173 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     <message>
         <source> (angepasst)</source>
         <translation> (personnalisée)</translation>
+    </message>
+</context>
+<context>
+    <name>vek::LabelPurposes</name>
+    <message>
+        <source>Absender</source>
+        <translation>Expéditeur</translation>
+    </message>
+    <message>
+        <source>Ihre Adresse, auf dem ganzen Bogen</source>
+        <translation>Votre adresse, sur toute la planche</translation>
+    </message>
+    <message>
+        <source>Adressen</source>
+        <translation>Adresses</translation>
+    </message>
+    <message>
+        <source>Empfänger aus einer Liste</source>
+        <translation>Destinataires depuis une liste</translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation>Prénom</translation>
+    </message>
+    <message>
+        <source>Nachname</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Strasse</source>
+        <translation>Rue</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>NPA</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Emplacement</translation>
+    </message>
+    <message>
+        <source>Beschriftungen</source>
+        <translation>Légendes</translation>
+    </message>
+    <message>
+        <source>Kästchen, Fächer, Ablage</source>
+        <translation>Petites boîtes, casiers, classement</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texte</translation>
+    </message>
+    <message>
+        <source>Gläser und Geschenke</source>
+        <translation>Bocaux et cadeaux</translation>
+    </message>
+    <message>
+        <source>Sorte und Datum</source>
+        <translation>Variété et date</translation>
+    </message>
+    <message>
+        <source>Sorte</source>
+        <translation>Variété</translation>
+    </message>
+    <message>
+        <source>Datum</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>Ordnerrücken</source>
+        <translation>Dos de classeur</translation>
+    </message>
+    <message>
+        <source>Titel und Jahr</source>
+        <translation>Titre et année</translation>
+    </message>
+    <message>
+        <source>Titel</source>
+        <translation>Titre</translation>
+    </message>
+    <message>
+        <source>Jahr</source>
+        <translation>Année</translation>
+    </message>
+    <message>
+        <source>Namensschilder</source>
+        <translation>Badges nominatifs</translation>
+    </message>
+    <message>
+        <source>Name und Funktion</source>
+        <translation>Nom et fonction</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Funktion</source>
+        <translation>Fonction</translation>
+    </message>
+    <message>
+        <source>Inventar</source>
+        <translation>Inventaire</translation>
+    </message>
+    <message>
+        <source>Nummern, fortlaufend</source>
+        <translation>Numéros consécutifs</translation>
+    </message>
+    <message>
+        <source>Nummer</source>
+        <translation>Numéro</translation>
+    </message>
+    <message>
+        <source>Rund und CD/DVD</source>
+        <translation>Rond et CD/DVD</translation>
+    </message>
+    <message>
+        <source>Runde Gestaltung</source>
+        <translation>Conception ronde</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>Personnalisé</translation>
+    </message>
+    <message>
+        <source>Leeres Etikett, frei gestalten</source>
+        <translation>Étiquette vide, à concevoir librement</translation>
+    </message>
+    <message>
+        <source>Strasse Nr.</source>
+        <translation>Rue n°</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation>NPA Localité</translation>
+    </message>
+    <message>
+        <source>Randstreifen</source>
+        <translation>Bande latérale</translation>
+    </message>
+    <message>
+        <source>Adresse</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>Beschriftung</source>
+        <translation>Légende</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Ruban</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <translation>Courbes</translation>
+    </message>
+    <message>
+        <source>INVENTAR</source>
+        <translation>INVENTAIRE</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>Anneau</translation>
+    </message>
+    <message>
+        <source>Etikett gestalten</source>
+        <translation>Concevoir l’étiquette</translation>
     </message>
 </context>
 <context>
@@ -11220,7 +11395,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Die Etiketten passen nicht auf den Bogen: Etikett %1 ragt über den Rand.</source>
-        <translation>Les étiquettes ne tiennent pas sur la planche : l’étiquette %1 dépasse du bord.</translation>
+        <translation>Les étiquettes ne tiennent pas sur la planche&#xa0;: l’étiquette %1 dépasse du bord.</translation>
     </message>
     <message>
         <source>Die Abstände dürfen nicht negativ sein.</source>
@@ -11239,15 +11414,15 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Bogen:</source>
-        <translation>Planche :</translation>
+        <translation>Planche&#xa0;:</translation>
     </message>
     <message>
         <source>Bogenbreite:</source>
-        <translation>Largeur de la planche :</translation>
+        <translation>Largeur de la planche&#xa0;:</translation>
     </message>
     <message>
         <source>Bogenhöhe:</source>
-        <translation>Hauteur de la planche :</translation>
+        <translation>Hauteur de la planche&#xa0;:</translation>
     </message>
     <message>
         <source>Rechteck</source>
@@ -11267,35 +11442,35 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Form:</source>
-        <translation>Forme :</translation>
+        <translation>Forme&#xa0;:</translation>
     </message>
     <message>
         <source>Etikettbreite:</source>
-        <translation>Largeur de l’étiquette :</translation>
+        <translation>Largeur de l’étiquette&#xa0;:</translation>
     </message>
     <message>
         <source>Etiketthöhe:</source>
-        <translation>Hauteur de l’étiquette :</translation>
+        <translation>Hauteur de l’étiquette&#xa0;:</translation>
     </message>
     <message>
         <source>Durchmesser:</source>
-        <translation>Diamètre :</translation>
+        <translation>Diamètre&#xa0;:</translation>
     </message>
     <message>
         <source>Lochdurchmesser:</source>
-        <translation>Diamètre du trou :</translation>
+        <translation>Diamètre du trou&#xa0;:</translation>
     </message>
     <message>
         <source>Eckenradius:</source>
-        <translation>Rayon des coins :</translation>
+        <translation>Rayon des coins&#xa0;:</translation>
     </message>
     <message>
         <source>Spalten:</source>
-        <translation>Colonnes :</translation>
+        <translation>Colonnes&#xa0;:</translation>
     </message>
     <message>
         <source>Zeilen:</source>
-        <translation>Lignes :</translation>
+        <translation>Lignes&#xa0;:</translation>
     </message>
     <message>
         <source>Automatische Ränder (Raster zentriert)</source>
@@ -11311,33 +11486,33 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Rand links:</source>
-        <translation>Marge gauche :</translation>
+        <translation>Marge gauche&#xa0;:</translation>
     </message>
     <message>
         <source>Rand rechts:</source>
-        <translation>Marge droite :</translation>
+        <translation>Marge droite&#xa0;:</translation>
     </message>
     <message>
         <source>Rand oben:</source>
-        <translation>Marge supérieure :</translation>
+        <translation>Marge supérieure&#xa0;:</translation>
     </message>
     <message>
         <source>Rand unten:</source>
-        <translation>Marge inférieure :</translation>
+        <translation>Marge inférieure&#xa0;:</translation>
     </message>
     <message>
         <source>Abstand waagrecht:</source>
-        <translation>Espacement horizontal :</translation>
+        <translation>Espacement horizontal&#xa0;:</translation>
     </message>
     <message>
         <source>Abstand senkrecht:</source>
-        <translation>Espacement vertical :</translation>
+        <translation>Espacement vertical&#xa0;:</translation>
     </message>
     <message numerus="yes">
         <source>Dieses Etikett hat %n weitere(n) Platz/Plätze ausserhalb des Rasters; sie bleiben erhalten.</source>
         <translation>
-            <numerusform>Cette étiquette a %n autre emplacement en dehors de la grille ; il est conservé.</numerusform>
-            <numerusform>Cette étiquette a %n autres emplacements en dehors de la grille ; ils sont conservés.</numerusform>
+            <numerusform>Cette étiquette a %n autre emplacement en dehors de la grille&#xa0;; il est conservé.</numerusform>
+            <numerusform>Cette étiquette a %n autres emplacements en dehors de la grille&#xa0;; ils sont conservés.</numerusform>
         </translation>
     </message>
     <message>
@@ -11366,7 +11541,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Name des Etiketts:</source>
-        <translation>Nom de l’étiquette :</translation>
+        <translation>Nom de l’étiquette&#xa0;:</translation>
     </message>
     <message>
         <source>Eigenes Etikett</source>
@@ -11417,7 +11592,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Das Etikett zeigt die Felder als {Name}, z. B. {Vorname}: so baut man die Vorlage um und tippt neue Felder</source>
-        <translation>L’étiquette affiche les champs sous la forme {Nom}, p. ex. {Prénom} : c’est ainsi qu’on modifie le modèle et qu’on saisit de nouveaux champs</translation>
+        <translation>L’étiquette affiche les champs sous la forme {Nom}, p. ex. {Prénom}&#xa0;: c’est ainsi qu’on modifie le modèle et qu’on saisit de nouveaux champs</translation>
     </message>
     <message>
         <source>Alle</source>
@@ -11441,11 +11616,11 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Dieses Etikett wieder wie die anderen machen: seine eigenen Werte entfallen</source>
-        <translation>Remettre cette étiquette comme les autres : ses valeurs propres sont supprimées</translation>
+        <translation>Remettre cette étiquette comme les autres&#xa0;: ses valeurs propres sont supprimées</translation>
     </message>
     <message>
         <source>Mehrere Gestaltungen auf einem Bogen: wählen, neu anlegen, umbenennen, löschen</source>
-        <translation>Plusieurs modèles sur une planche : choisir, créer, renommer, supprimer</translation>
+        <translation>Plusieurs modèles sur une planche&#xa0;: choisir, créer, renommer, supprimer</translation>
     </message>
     <message>
         <source>Gestaltung</source>
@@ -11497,7 +11672,7 @@ un double-clic en ajoute un, Suppr le supprime</translation>
     </message>
     <message>
         <source>Gestaltung «%1»: wählen, neu anlegen, umbenennen, löschen</source>
-        <translation>Modèle « %1 » : choisir, créer, renommer, supprimer</translation>
+        <translation>Modèle «&#xa0;%1&#xa0;»&#xa0;: choisir, créer, renommer, supprimer</translation>
     </message>
     <message>
         <source>%1 (%2 Etiketten)</source>
@@ -13558,7 +13733,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Adressetiketten, Namensschilder oder Ordnerrücken legen Sie als eigenes Dokument an: Zweck und Bogen wählen, dann die Liste holen.</source>
-        <translation>Créez les étiquettes d’adresse, badges ou dos de classeur comme document à part : choisissez l’usage et la planche, puis récupérez la liste.</translation>
+        <translation>Créez les étiquettes d’adresse, badges ou dos de classeur comme document à part&#xa0;: choisissez l’usage et la planche, puis récupérez la liste.</translation>
     </message>
     <message>
         <source>Etiketten anlegen …</source>
@@ -13574,11 +13749,11 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Name der Spalte:</source>
-        <translation>Nom de la colonne :</translation>
+        <translation>Nom de la colonne&#xa0;:</translation>
     </message>
     <message>
         <source>Neuer Name der Spalte:</source>
-        <translation>Nouveau nom de la colonne :</translation>
+        <translation>Nouveau nom de la colonne&#xa0;:</translation>
     </message>
     <message>
         <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
@@ -13802,11 +13977,11 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Möchten Sie jetzt eine Liste mit Adressen holen?</source>
-        <translation>Voulez-vous récupérer une liste d’adresses maintenant ?</translation>
+        <translation>Voulez-vous récupérer une liste d’adresses maintenant&#xa0;?</translation>
     </message>
     <message>
         <source>Sie können die Liste jederzeit mit «Importieren …» im Andockfenster Etiketten oder unter Extras › Etiketten › Liste importieren … holen.</source>
-        <translation>Vous pouvez récupérer la liste à tout moment avec « Importer … » dans le menu fixe Étiquettes ou sous Outils › Étiquettes › Importer la liste ….</translation>
+        <translation>Vous pouvez récupérer la liste à tout moment avec «&#xa0;Importer …&#xa0;» dans le menu fixe Étiquettes ou sous Outils › Étiquettes › Importer la liste ….</translation>
     </message>
     <message>
         <source>Importieren …</source>
@@ -13865,6 +14040,22 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
         <translation>Générer des numéros</translation>
     </message>
     <message>
+        <source>Vorsatz:</source>
+        <translation>Préfixe :</translation>
+    </message>
+    <message>
+        <source>Von:</source>
+        <translation>De :</translation>
+    </message>
+    <message>
+        <source>Bis:</source>
+        <translation>À :</translation>
+    </message>
+    <message>
+        <source>Stellen:</source>
+        <translation>Chiffres :</translation>
+    </message>
+    <message>
         <source>Feld einfügen</source>
         <translation>Insérer un champ</translation>
     </message>
@@ -13882,7 +14073,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Blatt mit der Liste:</source>
-        <translation>Feuille contenant la liste :</translation>
+        <translation>Feuille contenant la liste&#xa0;:</translation>
     </message>
     <message>
         <source>In der Tabelle stehen keine Daten.</source>
@@ -13890,7 +14081,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Die Liste enthält schon Zeilen. Sollen sie ersetzt werden?</source>
-        <translation>La liste contient déjà des lignes. Faut-il les remplacer ?</translation>
+        <translation>La liste contient déjà des lignes. Faut-il les remplacer&#xa0;?</translation>
     </message>
     <message>
         <source>Ersetzen</source>
@@ -13914,11 +14105,11 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Vom Etikett entfernt: %1 (nicht in der Liste).</source>
-        <translation>Retiré de l’étiquette : %1 (absent de la liste).</translation>
+        <translation>Retiré de l’étiquette&#xa0;: %1 (absent de la liste).</translation>
     </message>
     <message>
         <source>Nicht auf dem Etikett: %1. Mit «Feld einfügen» ergänzen.</source>
-        <translation>Absent de l’étiquette : %1. Ajoutez-le avec « Insérer un champ ».</translation>
+        <translation>Absent de l’étiquette&#xa0;: %1. Ajoutez-le avec «&#xa0;Insérer un champ&#xa0;».</translation>
     </message>
     <message>
         <source>Etikett wechseln</source>
@@ -13926,15 +14117,15 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Neue Spalte «%1» in der Liste: tragen Sie dort die Werte ein.</source>
-        <translation>Nouvelle colonne « %1 » dans la liste : saisissez-y les valeurs.</translation>
+        <translation>Nouvelle colonne «&#xa0;%1&#xa0;» dans la liste&#xa0;: saisissez-y les valeurs.</translation>
     </message>
     <message>
         <source>Die importierte Liste hat keine Spalte «%1». Vorhandene Spalten: %2</source>
-        <translation>La liste importée n’a pas de colonne « %1 ». Colonnes disponibles : %2</translation>
+        <translation>La liste importée n’a pas de colonne «&#xa0;%1&#xa0;». Colonnes disponibles&#xa0;: %2</translation>
     </message>
     <message>
         <source>Leere Spalte «%1» wieder entfernt.</source>
-        <translation>Colonne vide « %1 » à nouveau supprimée.</translation>
+        <translation>Colonne vide «&#xa0;%1&#xa0;» à nouveau supprimée.</translation>
     </message>
     <message>
         <source>Feld %1 vom Etikett entfernt (für alle). Die Daten in der Liste bleiben.</source>
@@ -13946,7 +14137,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Die Spalte «%1» enthält Daten. Sie gehen mit der Spalte verloren (Rückgängig bringt sie zurück). Löschen?</source>
-        <translation>La colonne « %1 » contient des données. Elles seront perdues avec la colonne (Annuler les rétablit). Supprimer ?</translation>
+        <translation>La colonne «&#xa0;%1&#xa0;» contient des données. Elles seront perdues avec la colonne (Annuler les rétablit). Supprimer&#xa0;?</translation>
     </message>
     <message>
         <source>Neue Gestaltung</source>
@@ -13958,7 +14149,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Name der Gestaltung:</source>
-        <translation>Nom du modèle :</translation>
+        <translation>Nom du modèle&#xa0;:</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
@@ -13970,7 +14161,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Die eigenen Werte dieses Objekts auf diesem Etikett entfernen: es sieht wieder aus wie bei den anderen</source>
-        <translation>Supprimer les valeurs propres de cet objet sur cette étiquette : il redevient comme sur les autres</translation>
+        <translation>Supprimer les valeurs propres de cet objet sur cette étiquette&#xa0;: il redevient comme sur les autres</translation>
     </message>
     <message>
         <source>Benutzte Plätze</source>
@@ -13986,7 +14177,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Etikettenbogen anlegen: Zweck und Bogen wählen, die Liste mit Adressen holen</source>
-        <translation>Créer une planche d’étiquettes : choisir l’usage et la planche, récupérer la liste d’adresses</translation>
+        <translation>Créer une planche d’étiquettes&#xa0;: choisir l’usage et la planche, récupérer la liste d’adresses</translation>
     </message>
     <message>
         <source>Liste &amp;importieren …</source>
@@ -13994,7 +14185,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Adressen aus CSV oder Excel holen; Sie prüfen vorher die Spaltenüberschriften</source>
-        <translation>Récupérer des adresses depuis CSV ou Excel ; vous vérifiez d’abord les en-têtes de colonnes</translation>
+        <translation>Récupérer des adresses depuis CSV ou Excel&#xa0;; vous vérifiez d’abord les en-têtes de colonnes</translation>
     </message>
     <message>
         <source> CSV Excel Seriendruck</source>
@@ -14026,7 +14217,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Zuerst auf Normalpapier drucken: der Bogen mit den Umrissen der Etiketten</source>
-        <translation>Imprimer d’abord sur du papier ordinaire : la planche avec les contours des étiquettes</translation>
+        <translation>Imprimer d’abord sur du papier ordinaire&#xa0;: la planche avec les contours des étiquettes</translation>
     </message>
     <message>
         <source> Test</source>
@@ -14046,7 +14237,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Ein neues Etikett hinter dem jetzigen anlegen, als Kopie; schaltet auf «Nur dieses Etikett»</source>
-        <translation>Créer une nouvelle étiquette après l’actuelle, en copie ; passe à « Cette étiquette seulement »</translation>
+        <translation>Créer une nouvelle étiquette après l’actuelle, en copie&#xa0;; passe à «&#xa0;Cette étiquette seulement&#xa0;»</translation>
     </message>
     <message>
         <source> einzeln</source>
@@ -14058,11 +14249,11 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Nur in einem Etikettendokument: legen Sie es mit Datei › Neue Etiketten … an.</source>
-        <translation>Seulement dans un document d’étiquettes : créez-en un avec Fichier › Nouvelles étiquettes ….</translation>
+        <translation>Seulement dans un document d’étiquettes&#xa0;: créez-en un avec Fichier › Nouvelles étiquettes ….</translation>
     </message>
     <message>
         <source>In «Einfach» steht die Liste immer rechts; das Andockfenster gibt es in «Fortgeschritten».</source>
-        <translation>Dans « Simple », la liste est toujours à droite ; le menu fixe existe dans « Avancé ».</translation>
+        <translation>Dans «&#xa0;Simple&#xa0;», la liste est toujours à droite&#xa0;; le menu fixe existe dans «&#xa0;Avancé&#xa0;».</translation>
     </message>
     <message>
         <source>Etikett</source>
@@ -20621,7 +20812,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Papierausrichtung beim Drucken:</source>
-        <translation>Orientation du papier à l’impression :</translation>
+        <translation>Orientation du papier à l’impression&#xa0;:</translation>
     </message>
     <message>
         <source>Nach der Seite anpassen</source>
@@ -20821,7 +21012,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Name oder Firma:</source>
-        <translation>Nom ou société :</translation>
+        <translation>Nom ou société&#xa0;:</translation>
     </message>
     <message>
         <source>Name oder Firma</source>
@@ -20829,7 +21020,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Strasse und Nummer:</source>
-        <translation>Rue et numéro :</translation>
+        <translation>Rue et numéro&#xa0;:</translation>
     </message>
     <message>
         <source>Strasse und Nummer</source>
@@ -21555,6 +21746,14 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     <message>
         <source>Die Antwort der KI passt nicht zu den Texten der Seite.</source>
         <translation>La réponse de l’IA ne correspond pas aux textes de la page.</translation>
+    </message>
+    <message>
+        <source>Die Seite lässt sich nicht lesen.</source>
+        <translation>Impossible de lire la page.</translation>
+    </message>
+    <message>
+        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
+        <translation>Aucun accès IA configuré. Créez-en un sous Outils &gt; Options &gt; Global &gt; IA.</translation>
     </message>
 </context>
 <context>
@@ -23333,7 +23532,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Druckstil:</source>
-        <translation>Style d’impression :</translation>
+        <translation>Style d’impression&#xa0;:</translation>
     </message>
     <message>
         <source>Speichern unter …</source>
@@ -23381,7 +23580,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Drucker:</source>
-        <translation>Imprimante :</translation>
+        <translation>Imprimante&#xa0;:</translation>
     </message>
     <message>
         <source>Druckereinstellungen …</source>
@@ -23389,7 +23588,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Graustufen und Schwarzweiss rechnet TANGENTA selbst um; die Seite wird dafür als Bild gedruckt (Auflösung unter «Als Bild drucken» im Reiter Allgemein).</source>
-        <translation>TANGENTA convertit lui-même en niveaux de gris et en noir et blanc ; la page est imprimée comme image à cet effet (résolution sous « Imprimer comme image » dans l’onglet Général).</translation>
+        <translation>TANGENTA convertit lui-même en niveaux de gris et en noir et blanc&#xa0;; la page est imprimée comme image à cet effet (résolution sous «&#xa0;Imprimer comme image&#xa0;» dans l’onglet Général).</translation>
     </message>
     <message>
         <source>Papier und Grösse</source>
@@ -23397,7 +23596,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Papier:</source>
-        <translation>Papier :</translation>
+        <translation>Papier&#xa0;:</translation>
     </message>
     <message>
         <source>Hochformat</source>
@@ -23409,11 +23608,11 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Grösse:</source>
-        <translation>Taille :</translation>
+        <translation>Taille&#xa0;:</translation>
     </message>
     <message>
         <source>Tatsächliche Grösse (100 %)</source>
-        <translation>Taille réelle (100 %)</translation>
+        <translation>Taille réelle (100&#xa0;%)</translation>
     </message>
     <message>
         <source>An Papier anpassen</source>
@@ -23433,7 +23632,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Beidseitig:</source>
-        <translation>Recto verso :</translation>
+        <translation>Recto verso&#xa0;:</translation>
     </message>
     <message>
         <source>Aus</source>
@@ -23449,7 +23648,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Status:</source>
-        <translation>État :</translation>
+        <translation>État&#xa0;:</translation>
     </message>
     <message>
         <source>Vorschau rechts ein- oder ausblenden</source>
@@ -23465,7 +23664,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Seite:</source>
-        <translation>Page :</translation>
+        <translation>Page&#xa0;:</translation>
     </message>
     <message>
         <source>Ausrichtung anpassen (%1)</source>
@@ -23477,11 +23676,11 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Position:</source>
-        <translation>Position :</translation>
+        <translation>Position&#xa0;:</translation>
     </message>
     <message>
         <source>Kommentar:</source>
-        <translation>Commentaire :</translation>
+        <translation>Commentaire&#xa0;:</translation>
     </message>
     <message>
         <source>In Datei drucken (PDF)</source>
@@ -23505,7 +23704,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Seiten:</source>
-        <translation>Pages :</translation>
+        <translation>Pages&#xa0;:</translation>
     </message>
     <message>
         <source>Gerade und ungerade</source>
@@ -23525,7 +23724,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Anzahl der Kopien:</source>
-        <translation>Nombre de copies :</translation>
+        <translation>Nombre de copies&#xa0;:</translation>
     </message>
     <message>
         <source>Sortieren</source>
@@ -23533,7 +23732,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Als Bild drucken:</source>
-        <translation>Imprimer comme image :</translation>
+        <translation>Imprimer comme image&#xa0;:</translation>
     </message>
     <message>
         <source>dpi</source>
@@ -23597,7 +23796,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Standarddrucker; %1</source>
-        <translation>Imprimante par défaut ; %1</translation>
+        <translation>Imprimante par défaut&#xa0;; %1</translation>
     </message>
     <message>
         <source>Wie Dokument</source>
@@ -23633,7 +23832,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Etikettenbogen: %1</source>
-        <translation>Planche d’étiquettes : %1</translation>
+        <translation>Planche d’étiquettes&#xa0;: %1</translation>
     </message>
     <message>
         <source>eigener Bogen</source>
@@ -23641,11 +23840,11 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Layout: %1</source>
-        <translation>Mise en page : %1</translation>
+        <translation>Mise en page&#xa0;: %1</translation>
     </message>
     <message>
         <source>Bogen: %1 × %2 mm</source>
-        <translation>Feuille : %1 × %2 mm</translation>
+        <translation>Feuille&#xa0;: %1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 Seiten auf %2 Bogen</source>
@@ -23657,11 +23856,11 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Die Seite wird auf das Standardpapier des Druckers gesetzt. Wählen Sie unter «Papier» eine Grösse, die der Drucker kennt.</source>
-        <translation>La page sera placée sur le papier par défaut de l’imprimante. Choisissez sous « Papier » un format que l’imprimante connaît.</translation>
+        <translation>La page sera placée sur le papier par défaut de l’imprimante. Choisissez sous «&#xa0;Papier&#xa0;» un format que l’imprimante connaît.</translation>
     </message>
     <message>
         <source>Seite %1: %2</source>
-        <translation>Page %1 : %2</translation>
+        <translation>Page %1&#xa0;: %2</translation>
     </message>
     <message>
         <source>Die Prüfung hat nichts gefunden.</source>
@@ -23681,11 +23880,11 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Ein Problem für den gewählten Druckbereich:</source>
-        <translation>Un problème pour la plage d’impression choisie :</translation>
+        <translation>Un problème pour la plage d’impression choisie&#xa0;:</translation>
     </message>
     <message>
         <source>%1 Probleme für den gewählten Druckbereich:</source>
-        <translation>%1 problèmes pour la plage d’impression choisie :</translation>
+        <translation>%1 problèmes pour la plage d’impression choisie&#xa0;:</translation>
     </message>
     <message>
         <source>Keine Seiten zum Drucken.</source>
@@ -23697,7 +23896,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>%1 %2 · %3 % · Blatt %4 von %5</source>
-        <translation>%1 %2 · %3 % · Feuille %4 sur %5</translation>
+        <translation>%1 %2 · %3&#xa0;% · Feuille %4 sur %5</translation>
     </message>
     <message>
         <source>quer</source>
@@ -23729,7 +23928,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Name des Druckstils:</source>
-        <translation>Nom du style d’impression :</translation>
+        <translation>Nom du style d’impression&#xa0;:</translation>
     </message>
     <message>
         <source>Dieser Name ist vergeben. Wählen Sie einen anderen.</source>
@@ -23741,7 +23940,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Druckstil «%1» löschen?</source>
-        <translation>Supprimer le style d’impression « %1 » ?</translation>
+        <translation>Supprimer le style d’impression «&#xa0;%1&#xa0;»&#xa0;?</translation>
     </message>
     <message>
         <source>Druckereinstellungen</source>
@@ -23768,7 +23967,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Das Dokument ist ein Etikettenbogen: Jeder Datensatz kommt auf das nächste Etikett, ab dem Startplatz der Etiketten-Optionen.</source>
-        <translation>Le document est une planche d’étiquettes : chaque enregistrement va sur l’étiquette suivante, à partir de la position de départ indiquée dans les options des étiquettes.</translation>
+        <translation>Le document est une planche d’étiquettes&#xa0;: chaque enregistrement va sur l’étiquette suivante, à partir de la position de départ indiquée dans les options des étiquettes.</translation>
     </message>
     <message>
         <source>Datentabelle öffnen …</source>
@@ -26762,23 +26961,23 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Schon benutzter Platz: mit «Benutzte Plätze» wieder frei machen</source>
-        <translation>Emplacement déjà utilisé : le libérer à nouveau avec « Emplacements utilisés »</translation>
+        <translation>Emplacement déjà utilisé&#xa0;: le libérer à nouveau avec «&#xa0;Emplacements utilisés&#xa0;»</translation>
     </message>
     <message>
         <source>Schon benutzt: Klick macht den Platz wieder frei</source>
-        <translation>Déjà utilisé : un clic libère à nouveau l’emplacement</translation>
+        <translation>Déjà utilisé&#xa0;: un clic libère à nouveau l’emplacement</translation>
     </message>
     <message>
         <source>Klick: Platz als schon benutzt markieren</source>
-        <translation>Clic : marquer l’emplacement comme déjà utilisé</translation>
+        <translation>Clic&#xa0;: marquer l’emplacement comme déjà utilisé</translation>
     </message>
     <message>
         <source>Etikett %1 (mit eigenen Werten): Klick bearbeitet es</source>
-        <translation>Étiquette %1 (avec ses propres valeurs) : un clic la modifie</translation>
+        <translation>Étiquette %1 (avec ses propres valeurs)&#xa0;: un clic la modifie</translation>
     </message>
     <message>
         <source>Etikett %1: Klick bearbeitet es</source>
-        <translation>Étiquette %1 : un clic la modifie</translation>
+        <translation>Étiquette %1&#xa0;: un clic la modifie</translation>
     </message>
     <message>
         <source>Schon benutzt</source>
@@ -26786,7 +26985,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
     </message>
     <message>
         <source>Freier Platz: Klick legt ein neues Etikett an</source>
-        <translation>Emplacement libre : un clic crée une nouvelle étiquette</translation>
+        <translation>Emplacement libre&#xa0;: un clic crée une nouvelle étiquette</translation>
     </message>
 </context>
 <context>
@@ -27554,7 +27753,7 @@ Modifier le raccourci clavier : à droite sous &apos;Raccourcis clavier&apos;</t
         <source>Die Spalten stehen als Platzhalter im Etikett, z. B. {Vorname}. Eigenen Text schreiben Sie einfach dazu.
 Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
         <translation>Les colonnes figurent comme champs dans l’étiquette, p. ex. {Prénom}. Il suffit d’écrire votre propre texte à côté.
-Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un champ ».</translation>
+Autres champs&#xa0;: cliquez sur l’en-tête d’une colonne ou sur «&#xa0;Insérer un champ&#xa0;».</translation>
     </message>
     <message>
         <source>Verstanden</source>
@@ -27577,7 +27776,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Wofür brauchen Sie Etiketten?</source>
-        <translation>Pour quoi avez-vous besoin d’étiquettes ?</translation>
+        <translation>Pour quoi avez-vous besoin d’étiquettes&#xa0;?</translation>
     </message>
     <message>
         <source>Nummer auf der Packung, z. B. 3474 oder L7160</source>
@@ -27605,11 +27804,11 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Welcher Bogen?</source>
-        <translation>Quelle planche ?</translation>
+        <translation>Quelle planche&#xa0;?</translation>
     </message>
     <message>
         <source>Welcher Bogen? (%1)</source>
-        <translation>Quelle planche ? (%1)</translation>
+        <translation>Quelle planche&#xa0;? (%1)</translation>
     </message>
     <message>
         <source>Zuletzt benutzt</source>
@@ -27621,7 +27820,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Passend für «%1»</source>
-        <translation>Correspondant à « %1 »</translation>
+        <translation>Correspondant à «&#xa0;%1&#xa0;»</translation>
     </message>
     <message>
         <source>Wählen Sie einen Bogen</source>
@@ -27652,7 +27851,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Klick: Feld ins Etikett einfügen. Doppelklick: Spalte umbenennen.</source>
-        <translation>Clic : insérer le champ dans l’étiquette. Double-clic : renommer la colonne.</translation>
+        <translation>Clic&#xa0;: insérer le champ dans l’étiquette. Double-clic&#xa0;: renommer la colonne.</translation>
     </message>
     <message>
         <source>Dasselbe Etikett auf allen Plätzen</source>
@@ -27672,7 +27871,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Für jedes Etikett eine Zeile: Namen, Adressen oder Nummern aus einer Liste</source>
-        <translation>Une ligne par étiquette : noms, adresses ou numéros issus d’une liste</translation>
+        <translation>Une ligne par étiquette&#xa0;: noms, adresses ou numéros issus d’une liste</translation>
     </message>
     <message>
         <source>Feld {%1} einfügen</source>
@@ -27680,7 +27879,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Passt auch verkleinert nicht auf das Etikett: kürzen oder ein grösseres Etikett wählen.</source>
-        <translation>Ne tient pas sur l’étiquette, même réduit : raccourcissez-le ou choisissez une étiquette plus grande.</translation>
+        <translation>Ne tient pas sur l’étiquette, même réduit&#xa0;: raccourcissez-le ou choisissez une étiquette plus grande.</translation>
     </message>
     <message>
         <source>Anzahl</source>
@@ -27692,7 +27891,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Liste importieren: aus einer Datei holen (CSV, Excel, Calc)</source>
-        <translation>Importer la liste : la récupérer depuis un fichier (CSV, Excel, Calc)</translation>
+        <translation>Importer la liste&#xa0;: la récupérer depuis un fichier (CSV, Excel, Calc)</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
@@ -27700,7 +27899,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Neues Etikett: eine neue Zeile hinter der gewählten (%1). Aus Excel kopierte Zellen lassen sich auch einfügen (Strg+V).</source>
-        <translation>Nouvelle étiquette : une nouvelle ligne après celle sélectionnée (%1). Les cellules copiées depuis Excel peuvent aussi être collées (Ctrl+V).</translation>
+        <translation>Nouvelle étiquette&#xa0;: une nouvelle ligne après celle sélectionnée (%1). Les cellules copiées depuis Excel peuvent aussi être collées (Ctrl+V).</translation>
     </message>
     <message>
         <source>Zeile löschen</source>
@@ -27708,7 +27907,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Zeile löschen: die gewählten Zeilen (Entf)</source>
-        <translation>Supprimer la ligne : les lignes sélectionnées (Suppr)</translation>
+        <translation>Supprimer la ligne&#xa0;: les lignes sélectionnées (Suppr)</translation>
     </message>
     <message>
         <source>Spalten</source>
@@ -27716,11 +27915,11 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Spalten: hinzufügen, umbenennen oder löschen</source>
-        <translation>Colonnes : ajouter, renommer ou supprimer</translation>
+        <translation>Colonnes&#xa0;: ajouter, renommer ou supprimer</translation>
     </message>
     <message>
         <source>Nummern erzeugen: fortlaufend, z. B. INV-001 bis INV-120</source>
-        <translation>Générer des numéros : consécutifs, p. ex. INV-001 à INV-120</translation>
+        <translation>Générer des numéros&#xa0;: consécutifs, p. ex. INV-001 à INV-120</translation>
     </message>
     <message>
         <source>Noch keine Liste · Importieren … oder direkt Zeilen tippen</source>
@@ -27728,11 +27927,11 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Spalte «%1» löschen</source>
-        <translation>Supprimer la colonne « %1 »</translation>
+        <translation>Supprimer la colonne «&#xa0;%1&#xa0;»</translation>
     </message>
     <message>
         <source>Feld {%1}: Klick fügt es ins Etikett ein</source>
-        <translation>Champ {%1} : un clic l’insère dans l’étiquette</translation>
+        <translation>Champ {%1}&#xa0;: un clic l’insère dans l’étiquette</translation>
     </message>
     <message>
         <source>Wie oft das Etikett gedruckt wird (ganzer Bogen = alle freien Plätze)</source>
@@ -27747,7 +27946,7 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Im Etikett steht {%1}, aber die Liste hat keine Spalte «%1».</source>
-        <translation>L’étiquette contient {%1}, mais la liste n’a pas de colonne « %1 ».</translation>
+        <translation>L’étiquette contient {%1}, mais la liste n’a pas de colonne «&#xa0;%1&#xa0;».</translation>
     </message>
     <message>
         <source>1 Zeile</source>
@@ -27830,15 +28029,15 @@ Autres champs : cliquez sur l’en-tête d’une colonne ou sur « Insérer un
     </message>
     <message>
         <source>Klick: Etikett bearbeiten · freier Platz: neues Etikett</source>
-        <translation>Clic : modifier l’étiquette · emplacement libre : nouvelle étiquette</translation>
+        <translation>Clic&#xa0;: modifier l’étiquette · emplacement libre&#xa0;: nouvelle étiquette</translation>
     </message>
     <message>
         <source>Benutzte Plätze: %1</source>
-        <translation>Emplacements utilisés : %1</translation>
+        <translation>Emplacements utilisés&#xa0;: %1</translation>
     </message>
     <message>
         <source>Plätze, die auf dem Bogen schon beklebt sind; die Etiketten rücken nach</source>
-        <translation>Emplacements de la planche déjà collés ; les étiquettes avancent</translation>
+        <translation>Emplacements de la planche déjà collés&#xa0;; les étiquettes avancent</translation>
     </message>
     <message>
         <source>1 Platz ist schon benutzt</source>
@@ -42003,7 +42202,7 @@ vite !</translation>
     </message>
     <message>
         <source>Optionen: Einstellungen für Programm und Dokument</source>
-        <translation>Options : réglages du programme et du document</translation>
+        <translation>Options&#xa0;: réglages du programme et du document</translation>
     </message>
     <message>
         <source>Etikett %1 × %2 mm</source>

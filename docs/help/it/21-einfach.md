@@ -427,7 +427,7 @@ Come aprire la finestra di dialogo **Genera immagine con IA**:
 
 1. Descrivere che cosa deve mostrare l'immagine, ad esempio «Lago di montagna con panorama alpino in autunno». Basta l'italiano.
 2. Fare clic su uno **Stile**: **Foto**, **Illustrazione**, **Acquerello**, **Piatto**, **3D**, **Disegno**, **Pittura a olio** o **Fumetto**.
-3. Le **Proporzioni** sono già scelte in modo adatto: come la cornice foto selezionata, come l'immagine selezionata, altrimenti come la pagina. In **Varianti** si scelgono 2, 3 o 4 immagini.
+3. Le **Proporzioni** sono già scelte in modo adatto: come la cornice foto selezionata, come l'immagine selezionata, altrimenti come la pagina. In **Varianti** si scelgono 1, 2, 3 o 4 immagini.
 4. Fare clic su **Genera immagini** e poi sulla variante migliore.
 5. **Inserisci** la mette al centro della pagina (con le proporzioni della pagina a tutta pagina), **Metti nella cornice** nella cornice foto selezionata, **Sostituisci immagine** al posto dell'immagine selezionata. È un passaggio di annullamento.
 
@@ -571,7 +571,7 @@ Le foto sono ordinate per gruppi:
 
 - Se al momento del clic sono selezionati degli oggetti, il mockup mostra solo questi oggetti, ad esempio un logo.
 - Se si trascina una foto sulla pagina, essa va in quel punto della pagina corrente invece che su una nuova pagina.
-- Se è selezionato un mockup, un clic su un'altra foto cambia solo la foto; ciò che mostra resta.
+- Se è selezionato un mockup, un clic su un'altra foto cambia solo la foto; ciò che mostra resta. Se il mockup è da solo sulla sua pagina, la pagina assume le proporzioni della nuova foto (stesso lato lungo); altrimenti la nuova foto entra nell’area di quella vecchia.
 
 **Si aggiorna da solo:** se si cambia la propria pagina, il mockup cambia subito con essa. Un mockup viene salvato con il documento e viene incluso alla massima risoluzione quando si scarica come PDF o immagine. Il modo più rapido per ottenere un'immagine del mockup è scaricare la pagina «Mockup» come PNG o JPG.
 
@@ -764,7 +764,7 @@ La scheda **IA** riunisce le funzioni IA in grandi pulsanti. Un pulsante è grig
 
 | Pulsante | Effetto | Richiede |
 |---|---|---|
-| **Genera immagine con IA** | una nuova immagine secondo la propria descrizione, da 2 a 4 varianti (vedere [Genera immagine con IA](#simple-elemente-ai)) | accesso IA con modello di immagini |
+| **Genera immagine con IA** | una nuova immagine secondo la propria descrizione, da 1 a 4 varianti (vedere [Genera immagine con IA](#simple-elemente-ai)) | accesso IA con modello di immagini |
 | **Disegna con l’IA** | un modello di immagini disegna la foto a matita, a carboncino o ad acquerello | accesso IA con modello di immagini |
 | **Migliora immagine** | ottimizzare colori e luce con l'IA | accesso IA con modello di immagini |
 | **Estendi immagine** | completa l'immagine mancante fino al bordo pagina con abbondanza | accesso IA con modello di immagini |

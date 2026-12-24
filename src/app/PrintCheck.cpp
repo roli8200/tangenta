@@ -1,4 +1,5 @@
 #include "PrintCheck.h"
+#include "TrFallback.h"
 
 #include "BarcodeObject.h"
 #include "Canvas.h"
@@ -42,7 +43,7 @@ namespace {
 
 QString tr(const char* text, const char* comment = nullptr, int n = -1)
 {
-    return QCoreApplication::translate("vek::PrintCheck", text, comment, n);
+    return translateIn({"vek::PrintCheck", "vek::printcheck::Checker", "vek::printcheck"}, text, comment, n);
 }
 
 QString mm(double value)

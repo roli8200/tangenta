@@ -427,7 +427,7 @@ Assim você abre a caixa de diálogo **Gerar imagem com IA**:
 
 1. Descreva o que a imagem deve mostrar, por exemplo "lago de montanha com panorama dos Alpes no outono". Pode escrever em português.
 2. Clique em um **Estilo**: **Foto**, **Ilustração**, **Aquarela**, **Plano**, **3D**, **Desenho**, **Pintura a óleo** ou **Quadrinhos**.
-3. A **Proporção** já vem escolhida de forma adequada: como a moldura de foto selecionada, como a imagem selecionada ou, caso contrário, como a página. Em **Variantes**, escolha 2, 3 ou 4 imagens.
+3. A **Proporção** já vem escolhida de forma adequada: como a moldura de foto selecionada, como a imagem selecionada ou, caso contrário, como a página. Em **Variantes**, escolha 1, 2, 3 ou 4 imagens.
 4. Clique em **Gerar imagens** e depois na melhor variante.
 5. **Inserir** a coloca no centro da página (na proporção da página, ocupando a página inteira), **Colocar na moldura**, na moldura de foto selecionada, e **Substituir imagem**, no lugar da imagem selecionada. Isso é uma etapa de desfazer.
 
@@ -571,7 +571,7 @@ As fotos estão organizadas em grupos:
 
 - Se houver objetos selecionados ao clicar, o mockup mostra somente esses objetos, por exemplo um logotipo.
 - Se você arrastar uma foto para a página, ela vai para esse lugar da página atual, em vez de para uma nova página.
-- Se um mockup estiver selecionado, um clique em outra foto troca somente a foto; o que ela mostra permanece.
+- Se um mockup estiver selecionado, um clique em outra foto troca somente a foto; o que ela mostra permanece. Se o mockup estiver sozinho na página, a página assume as proporções da nova foto (mesmo lado maior); caso contrário, a nova foto cabe na área da anterior.
 
 **Ele acompanha as mudanças:** se você alterar a sua página, o mockup muda junto na hora. Um mockup é salvo com o documento e vai junto, em resolução total, ao baixar como PDF ou imagem. A forma mais rápida de obter uma imagem do mockup é baixar a página "Mockup" como PNG ou JPG.
 
@@ -764,7 +764,7 @@ A aba **IA** reúne as funções de IA em botões grandes. Um botão fica acinze
 
 | Botão | Efeito | Requer |
 |---|---|---|
-| **Gerar imagem com IA** | uma nova imagem a partir da sua descrição, de 2 a 4 variantes (veja [Gerar imagem com IA](#simple-elemente-ai)) | acesso de IA com modelo de imagem |
+| **Gerar imagem com IA** | uma nova imagem a partir da sua descrição, de 1 a 4 variantes (veja [Gerar imagem com IA](#simple-elemente-ai)) | acesso de IA com modelo de imagem |
 | **Desenhar com IA** | um modelo de imagem desenha a foto a lápis, a carvão ou em aquarela | acesso de IA com modelo de imagem |
 | **Melhorar imagem** | otimizar cores e luz com IA | acesso de IA com modelo de imagem |
 | **Expandir imagem** | completa a imagem que falta até a borda da página com sangria | acesso de IA com modelo de imagem |

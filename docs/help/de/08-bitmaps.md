@@ -251,7 +251,7 @@ Die Vorschau zeigt das Bild blass mit den gefundenen Linien in Rot. Das Ergebnis
 
 1. Beschreiben Sie unter **Was soll das Bild zeigen?** das Motiv in eigenen Worten, zum Beispiel «Sonnenblumenfeld im Abendlicht, im Hintergrund Berge». Deutsch genügt. `Eingabe` erzeugt die Bilder, `Umschalt+Eingabe` beginnt eine neue Zeile.
 2. Wählen Sie den **Stil**: **Foto**, **Illustration**, **Aquarell**, **Flach** (einfache Formen in klaren Farben, ohne Verläufe), **3D**, **Zeichnung**, **Ölgemälde** oder **Comic**.
-3. Prüfen Sie das **Seitenverhältnis:** (siehe unten) und wählen Sie unter **Varianten:**, wie viele Bilder die KI malt: 2, 3 oder 4.
+3. Prüfen Sie das **Seitenverhältnis:** (siehe unten) und wählen Sie unter **Varianten:**, wie viele Bilder die KI malt: 1, 2, 3 oder 4.
 4. Klicken Sie **Bilder erzeugen**. Das [Fortschrittsfenster](09-ki.md#ai-progress) zeigt, was geschieht; dort lässt sich die Anfrage abbrechen. Die KI braucht meist eine halbe bis zwei Minuten.
 5. Klicken Sie unter **Varianten** das beste Bild an. **Weitere Varianten erzeugen** fragt die KI noch einmal; die bisherigen Varianten bleiben stehen.
 6. Setzen Sie die Variante mit einem der Knöpfe unten ein. Ein Doppelklick auf eine Variante wirkt wie der fett gedruckte Knopf.

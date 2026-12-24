@@ -344,7 +344,7 @@ Sous **À l'impression** sur la page **Étiquette**, vous réglez comment les pa
 | **Chaque page :** **est imprimée plusieurs fois** | chaque page est placée n fois de suite sur la planche |
 | **Imprimer aussi les bords des étiquettes** | dessine les bords de toutes les étiquettes ; pour un essai sur du papier ordinaire |
 
-**Fichier > Imprimer …** et l'aperçu avant impression répartissent ainsi les pages sur les planches. Cela vaut aussi pour l'**exportation** en PDF (**Fichier > Exporter …**, format PDF) : sous **Étiquettes**, choisissez **Planches d'étiquettes (pour l'impression)** (par défaut, une page PDF par planche) ou **Étiquettes individuelles** (une page PDF par étiquette).
+**Fichier > Imprimer …** et l'aperçu avant impression répartissent ainsi les pages sur les planches. Cela vaut aussi pour l'**exportation** en PDF (**Fichier > Exporter …**, format PDF) : sous **Étiquettes**, choisissez **Planches d'étiquettes (pour l'impression)** (par défaut, une page PDF par planche) ou **Étiquettes individuelles** (une page PDF par étiquette). Dans un document d’étiquettes, **Fichier > Partager en PDF …** écrit aussi les planches, une page PDF par planche.
 
 Dans « Simple », cela se fait avec l'onglet **Étiquettes** de la barre latérale : **Importer …** (l'importation adapte l'étiquette aux colonnes de la liste), les colonnes figurent comme {champs} dans l'étiquette, et chaque étiquette peut être modifiée séparément (voir [Étiquettes](21-einfach.md#simple-labels)) ; l'affectation est ensuite un publipostage ordinaire avec les noms de colonne comme {champs}.
 

@@ -251,7 +251,7 @@ L'aperçu montre l'image estompée avec les lignes trouvées en rouge. Le résul
 
 1. Sous **Que doit montrer l’image ?**, décrivez le sujet avec vos propres mots, par exemple « Champ de tournesols dans la lumière du soir, montagnes en arrière-plan ». Le français suffit. `Enter` génère les images, `Shift+Enter` commence une nouvelle ligne.
 2. Choisissez le **Style** : **Photo**, **Illustration**, **Aquarelle**, **Flat design** (formes simples aux couleurs franches, sans dégradés), **3D**, **Dessin**, **Peinture à l’huile** ou **BD**.
-3. Vérifiez les **Proportions :** (voir ci-dessous) et choisissez sous **Variantes :** combien d'images l'IA peint : 2, 3 ou 4.
+3. Vérifiez les **Proportions :** (voir ci-dessous) et choisissez sous **Variantes :** combien d'images l'IA peint : 1, 2, 3 ou 4.
 4. Cliquez sur **Générer les images**. La [fenêtre de progression](09-ki.md#ai-progress) montre ce qui se passe ; vous pouvez y annuler la requête. L'IA a généralement besoin d'une demi-minute à deux minutes.
 5. Sous **Variantes**, cliquez sur la meilleure image. **Générer d’autres variantes** interroge à nouveau l'IA ; les variantes précédentes restent affichées.
 6. Insérez la variante avec l'un des boutons du bas. Un double-clic sur une variante a le même effet que le bouton en gras.

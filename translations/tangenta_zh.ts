@@ -4108,14 +4108,6 @@
 <context>
     <name>vek</name>
     <message>
-        <source>Die Seite lässt sich nicht lesen.</source>
-        <translation>无法读取该页面。</translation>
-    </message>
-    <message>
-        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
-        <translation>尚未设置 AI 访问。请在“工具 &gt; 选项 &gt; 全局 &gt; AI”中添加。</translation>
-    </message>
-    <message>
         <source>Eigenes Etikett</source>
         <translation>自建标签</translation>
     </message>
@@ -5099,6 +5091,10 @@
         <translation>%1 个变体：AI 绘制 %1 张图像，每张单独计费</translation>
     </message>
     <message>
+        <source>1 Variante: die KI malt ein Bild</source>
+        <translation>1 个变体：AI 绘制一张图像</translation>
+    </message>
+    <message>
         <source>Varianten:</source>
         <translation>变体：</translation>
     </message>
@@ -5195,6 +5191,10 @@
         <translation>AI 正在绘制 %1 个变体</translation>
     </message>
     <message>
+        <source>Die KI malt ein Bild</source>
+        <translation>AI 正在绘制一张图像</translation>
+    </message>
+    <message>
         <source>Neue Varianten von %1 (%2 s). Klicken Sie die gewünschte an.</source>
         <translation>来自 %1 的新变体（%2 秒）。请单击所需的变体。</translation>
     </message>
@@ -5231,6 +5231,10 @@
         <translation>将描述发送给所选的 AI 提供商</translation>
     </message>
     <message>
+        <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Abgerechnet wird beim Anbieter nach Verbrauch, hier für ein Bild.</source>
+        <translation>您的描述会发送到 &lt;b&gt;%1&lt;/b&gt;（模型 %2）并在那里处理。服务商按用量计费，此处为一张图像。</translation>
+    </message>
+    <message>
         <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.</source>
         <translation>您的描述将发送到 &lt;b&gt;%1&lt;/b&gt;（模型 %2）并在那里处理。每个变体都是一张单独的图像；提供商按用量计费，此处为 %3 张图像。</translation>
     </message>
@@ -5249,6 +5253,10 @@
     <message>
         <source>Die KI malt %1 Varianten …</source>
         <translation>AI 正在绘制 %1 个变体…</translation>
+    </message>
+    <message>
+        <source>Die KI malt ein Bild …</source>
+        <translation>AI 正在绘制一张图像…</translation>
     </message>
     <message>
         <source>Hier erscheinen die Varianten (%1).</source>
@@ -11158,6 +11166,173 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     </message>
 </context>
 <context>
+    <name>vek::LabelPurposes</name>
+    <message>
+        <source>Absender</source>
+        <translation>寄件人</translation>
+    </message>
+    <message>
+        <source>Ihre Adresse, auf dem ganzen Bogen</source>
+        <translation>您的地址，印满整张标签纸</translation>
+    </message>
+    <message>
+        <source>Adressen</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>Empfänger aus einer Liste</source>
+        <translation>列表中的收件人</translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation>名字</translation>
+    </message>
+    <message>
+        <source>Nachname</source>
+        <translation>姓氏</translation>
+    </message>
+    <message>
+        <source>Strasse</source>
+        <translation>街道</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>邮编</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Beschriftungen</source>
+        <translation>说明标签</translation>
+    </message>
+    <message>
+        <source>Kästchen, Fächer, Ablage</source>
+        <translation>小盒子、格子、收纳</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>Gläser und Geschenke</source>
+        <translation>玻璃罐和礼物</translation>
+    </message>
+    <message>
+        <source>Sorte und Datum</source>
+        <translation>品种和日期</translation>
+    </message>
+    <message>
+        <source>Sorte</source>
+        <translation>品种</translation>
+    </message>
+    <message>
+        <source>Datum</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Ordnerrücken</source>
+        <translation>文件夹书脊</translation>
+    </message>
+    <message>
+        <source>Titel und Jahr</source>
+        <translation>标题和年份</translation>
+    </message>
+    <message>
+        <source>Titel</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Jahr</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>Namensschilder</source>
+        <translation>姓名牌</translation>
+    </message>
+    <message>
+        <source>Name und Funktion</source>
+        <translation>姓名和职务</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Funktion</source>
+        <translation>职务</translation>
+    </message>
+    <message>
+        <source>Inventar</source>
+        <translation>库存</translation>
+    </message>
+    <message>
+        <source>Nummern, fortlaufend</source>
+        <translation>连续编号</translation>
+    </message>
+    <message>
+        <source>Nummer</source>
+        <translation>编号</translation>
+    </message>
+    <message>
+        <source>Rund und CD/DVD</source>
+        <translation>圆形和 CD/DVD</translation>
+    </message>
+    <message>
+        <source>Runde Gestaltung</source>
+        <translation>圆形设计</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Leeres Etikett, frei gestalten</source>
+        <translation>空白标签，自由设计</translation>
+    </message>
+    <message>
+        <source>Strasse Nr.</source>
+        <translation>街道门牌号</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation>邮编 城市</translation>
+    </message>
+    <message>
+        <source>Randstreifen</source>
+        <translation>边条</translation>
+    </message>
+    <message>
+        <source>Adresse</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>Beschriftung</source>
+        <translation>说明文字</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>条带</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <translation>折线</translation>
+    </message>
+    <message>
+        <source>INVENTAR</source>
+        <translation>库存</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>圆环</translation>
+    </message>
+    <message>
+        <source>Etikett gestalten</source>
+        <translation>设计标签</translation>
+    </message>
+</context>
+<context>
     <name>vek::LabelSectionHeader</name>
     <message>
         <source>Abschnitt zuklappen</source>
@@ -14630,6 +14805,22 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Nummern erzeugen</source>
         <translation>生成编号</translation>
+    </message>
+    <message>
+        <source>Vorsatz:</source>
+        <translation>前缀：</translation>
+    </message>
+    <message>
+        <source>Von:</source>
+        <translation>从：</translation>
+    </message>
+    <message>
+        <source>Bis:</source>
+        <translation>到：</translation>
+    </message>
+    <message>
+        <source>Stellen:</source>
+        <translation>位数：</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
@@ -21510,6 +21701,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Die Antwort der KI passt nicht zu den Texten der Seite.</source>
         <translation>AI 的回复与页面上的文字不匹配。</translation>
+    </message>
+    <message>
+        <source>Die Seite lässt sich nicht lesen.</source>
+        <translation>无法读取该页面。</translation>
+    </message>
+    <message>
+        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
+        <translation>尚未设置 AI 访问。请在 工具 &gt; 选项 &gt; 全局 &gt; AI 中创建一个。</translation>
     </message>
 </context>
 <context>
