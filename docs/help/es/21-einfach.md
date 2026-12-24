@@ -427,7 +427,7 @@ Así se abre el cuadro de diálogo **Generar imagen con IA**:
 
 1. Describa lo que debe mostrar la imagen, por ejemplo «lago de montaña con panorama alpino en otoño». Puede escribir en español.
 2. Haga clic en un **Estilo**: **Foto**, **Ilustración**, **Acuarela**, **Plano**, **3D**, **Dibujo**, **Óleo** o **Cómic**.
-3. La **Relación de aspecto** ya viene elegida de forma adecuada: como el marco de foto seleccionado, como la imagen seleccionada o, si no, como la página. En **Variantes** elija 2, 3 o 4 imágenes.
+3. La **Relación de aspecto** ya viene elegida de forma adecuada: como el marco de foto seleccionado, como la imagen seleccionada o, si no, como la página. En **Variantes** elija 1, 2, 3 o 4 imágenes.
 4. Haga clic en **Generar imágenes** y después en la mejor variante.
 5. **Insertar** la coloca en el centro de la página (con la relación de aspecto de la página, a página completa), **Colocar en el marco** en el marco de foto seleccionado y **Sustituir imagen** en lugar de la imagen seleccionada. Es un paso de deshacer.
 
@@ -571,7 +571,7 @@ Las fotos están ordenadas por grupos:
 
 - Si al hacer clic hay objetos seleccionados, el mockup muestra solo esos objetos, por ejemplo un logotipo.
 - Si arrastra una foto a la página, se coloca en ese lugar de la página actual en lugar de en una página nueva.
-- Si hay un mockup seleccionado, un clic en otra foto solo cambia la foto; lo que muestra se mantiene.
+- Si hay un mockup seleccionado, un clic en otra foto solo cambia la foto; lo que muestra se mantiene. Si el mockup está solo en su página, la página adopta las proporciones de la nueva foto (mismo lado largo); si no, la nueva foto cabe en el área de la anterior.
 
 **Se actualiza solo:** si cambia su página, el mockup cambia con ella al instante. Un mockup se guarda con el documento y se incluye en resolución completa al descargar como PDF o imagen. La forma más rápida de obtener una imagen del mockup es descargar la página «Mockup» como PNG o JPG.
 
@@ -764,7 +764,7 @@ La pestaña **IA** reúne las funciones de IA en botones grandes. Un botón apar
 
 | Botón | Efecto | Requiere |
 |---|---|---|
-| **Generar imagen con IA** | una imagen nueva según su descripción, de 2 a 4 variantes (véase [Generar imagen con IA](#simple-elemente-ai)) | cuenta de IA con modelo de imagen |
+| **Generar imagen con IA** | una imagen nueva según su descripción, de 1 a 4 variantes (véase [Generar imagen con IA](#simple-elemente-ai)) | cuenta de IA con modelo de imagen |
 | **Dibujar con IA** | un modelo de imagen dibuja la foto como dibujo a lápiz, al carboncillo o a la acuarela | cuenta de IA con modelo de imagen |
 | **Mejorar imagen** | optimizar colores y luz con IA | cuenta de IA con modelo de imagen |
 | **Ampliar imagen** | completa la imagen que falta hasta el borde de la página con sangrado | cuenta de IA con modelo de imagen |

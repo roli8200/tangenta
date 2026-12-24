@@ -344,7 +344,7 @@ En **Al imprimir**, en la página **Etiqueta**, se ajusta cómo van las páginas
 | **Cada página:** **se imprime varias veces** | cada página va n veces seguidas a la hoja |
 | **Imprimir también los bordes de las etiquetas** | dibuja los bordes de todas las etiquetas; para una prueba en papel normal |
 
-**Archivo > Imprimir …** y la vista previa de impresión distribuyen así las páginas en las hojas. Lo mismo vale al **exportar** como PDF (**Archivo > Exportar …**, formato PDF): en **Etiquetas** elija **Hojas de etiquetas (para imprimir)** (predeterminado, una página PDF por hoja) o **Etiquetas individuales** (una página PDF por etiqueta).
+**Archivo > Imprimir …** y la vista previa de impresión distribuyen así las páginas en las hojas. Lo mismo vale al **exportar** como PDF (**Archivo > Exportar …**, formato PDF): en **Etiquetas** elija **Hojas de etiquetas (para imprimir)** (predeterminado, una página PDF por hoja) o **Etiquetas individuales** (una página PDF por etiqueta). En un documento de etiquetas, **Archivo > Compartir como PDF …** también escribe las hojas, una página PDF por hoja.
 
 En «Sencillo» se hace con la pestaña **Etiquetas** de la barra lateral: **Importar …** (la importación adapta la etiqueta a las columnas de la lista), las columnas aparecen como {marcadores} en la etiqueta y cada etiqueta se puede cambiar por separado (consulte [Etiquetas](21-einfach.md#simple-labels)); la asignación es después una combinación de correspondencia normal con los nombres de columna como {marcadores}.
 

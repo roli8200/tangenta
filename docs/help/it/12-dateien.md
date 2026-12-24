@@ -344,7 +344,7 @@ Sotto **Durante la stampa** nella pagina **Etichetta** si imposta come le pagine
 | **Ogni pagina:** **viene stampata più volte** | ogni pagina va n volte di seguito sul foglio |
 | **Stampa anche i bordi delle etichette** | disegna i bordi di tutte le etichette; per una stampa di prova su carta normale |
 
-**File > Stampa …** e l'anteprima di stampa distribuiscono così le pagine sui fogli. Lo stesso vale per l'**esportazione** come PDF (**File > Esporta …**, formato PDF): sotto **Etichette** si sceglie **Fogli di etichette (per la stampa)** (predefinito, una pagina PDF per foglio) oppure **Etichette singole** (una pagina PDF per etichetta).
+**File > Stampa …** e l'anteprima di stampa distribuiscono così le pagine sui fogli. Lo stesso vale per l'**esportazione** come PDF (**File > Esporta …**, formato PDF): sotto **Etichette** si sceglie **Fogli di etichette (per la stampa)** (predefinito, una pagina PDF per foglio) oppure **Etichette singole** (una pagina PDF per etichetta). In un documento di etichette anche **File > Condividi come PDF …** scrive i fogli, una pagina PDF per foglio.
 
 In «Semplice» si usa la scheda **Etichette** nella barra laterale: **Importa …** (l'importazione adatta l'etichetta alle colonne dell'elenco), le colonne compaiono come {segnaposto} nell'etichetta e ogni etichetta si può modificare singolarmente (vedere [Etichette](21-einfach.md#simple-labels)); l'assegnazione è poi una normale stampa unione con i nomi delle colonne come {segnaposto}.
 

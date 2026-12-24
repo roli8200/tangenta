@@ -427,7 +427,7 @@ Voici comment ouvrir la boîte de dialogue **Générer une image avec l’IA** :
 
 1. Décrivez ce que l'image doit montrer, par exemple « Lac de montagne avec panorama alpin en automne ». Le français suffit.
 2. Cliquez sur un **Style** : **Photo**, **Illustration**, **Aquarelle**, **Flat design**, **3D**, **Dessin**, **Peinture à l’huile** ou **BD**.
-3. Les **Proportions** sont déjà choisies de façon adaptée : comme le cadre photo sélectionné, comme l'image sélectionnée, sinon comme la page. Sous **Variantes**, choisissez 2, 3 ou 4 images.
+3. Les **Proportions** sont déjà choisies de façon adaptée : comme le cadre photo sélectionné, comme l'image sélectionnée, sinon comme la page. Sous **Variantes**, choisissez 1, 2, 3 ou 4 images.
 4. Cliquez sur **Générer les images**, puis sur la meilleure variante.
 5. **Insérer** la place au milieu de la page (sur toute la page si elle en a les proportions), **Placer dans le cadre** dans le cadre photo sélectionné, **Remplacer l’image** à la place de l'image sélectionnée. C'est une seule étape d'annulation.
 
@@ -571,7 +571,7 @@ Les photos sont classées par groupes :
 
 - Si des objets sont sélectionnés au moment du clic, la maquette n'affiche que ces objets, par exemple un logo.
 - Si vous faites glisser une photo sur la page, elle se place à cet endroit de la page actuelle au lieu d'une nouvelle page.
-- Si une maquette est sélectionnée, un clic sur une autre photo ne change que la photo ; ce qu'elle affiche reste.
+- Si une maquette est sélectionnée, un clic sur une autre photo ne change que la photo ; ce qu'elle affiche reste. Si la maquette est seule sur sa page, la page prend les proportions de la nouvelle photo (même grand côté) ; sinon, la nouvelle photo tient dans la surface de l’ancienne.
 
 **Elle évolue avec le design :** si vous modifiez votre page, la maquette change aussitôt. Une maquette est enregistrée avec le document et est incluse en pleine résolution lors du téléchargement en PDF ou en image. Le moyen le plus rapide d'obtenir une image de la maquette est de télécharger la page « Maquette » en PNG ou JPG.
 
@@ -764,7 +764,7 @@ L'onglet **IA** réunit les fonctions d'IA sous forme de grands boutons. Un bout
 
 | Bouton | Effet | Nécessite |
 |---|---|---|
-| **Générer une image avec l’IA** | une nouvelle image d'après votre description, 2 à 4 variantes (voir [Générer une image avec l’IA](#simple-elemente-ai)) | accès IA avec modèle d'image |
+| **Générer une image avec l’IA** | une nouvelle image d'après votre description, 1 à 4 variantes (voir [Générer une image avec l’IA](#simple-elemente-ai)) | accès IA avec modèle d'image |
 | **Dessiner avec l’IA** | un modèle d'image dessine la photo au crayon, au fusain ou à l'aquarelle | accès IA avec modèle d'image |
 | **Améliorer l’image** | optimiser les couleurs et la lumière avec l'IA | accès IA avec modèle d'image |
 | **Agrandir l’image** | complète l'image manquante jusqu'au bord de la page avec fond perdu | accès IA avec modèle d'image |

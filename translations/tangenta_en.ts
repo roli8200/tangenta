@@ -4122,14 +4122,6 @@
 <context>
     <name>vek</name>
     <message>
-        <source>Die Seite lässt sich nicht lesen.</source>
-        <translation>The page cannot be read.</translation>
-    </message>
-    <message>
-        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
-        <translation>No AI account set up. Add one under Tools &gt; Options &gt; Global &gt; AI.</translation>
-    </message>
-    <message>
         <source>Eigenes Etikett</source>
         <translation>Custom Label</translation>
     </message>
@@ -5114,6 +5106,10 @@
         <translation>%1 variants: the AI paints %1 images, and each one is billed</translation>
     </message>
     <message>
+        <source>1 Variante: die KI malt ein Bild</source>
+        <translation>1 variant: the AI paints one image</translation>
+    </message>
+    <message>
         <source>Varianten:</source>
         <translation>Variants:</translation>
     </message>
@@ -5210,6 +5206,10 @@
         <translation>The AI is painting %1 variants</translation>
     </message>
     <message>
+        <source>Die KI malt ein Bild</source>
+        <translation>The AI is painting one image</translation>
+    </message>
+    <message>
         <source>Neue Varianten von %1 (%2 s). Klicken Sie die gewünschte an.</source>
         <translation>New variants from %1 (%2 s). Click the one you want.</translation>
     </message>
@@ -5246,6 +5246,10 @@
         <translation>Sends the description to the selected AI provider</translation>
     </message>
     <message>
+        <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Abgerechnet wird beim Anbieter nach Verbrauch, hier für ein Bild.</source>
+        <translation>Your description is sent to &lt;b&gt;%1&lt;/b&gt; (model %2) and processed there. The provider bills by usage, here for one image.</translation>
+    </message>
+    <message>
         <source>Ihre Beschreibung wird an &lt;b&gt;%1&lt;/b&gt; geschickt (Modell %2) und dort verarbeitet. Jede Variante ist ein eigenes Bild; abgerechnet wird beim Anbieter nach Verbrauch, hier für %3 Bilder.</source>
         <translation>Your description is sent to &lt;b&gt;%1&lt;/b&gt; (model %2) and processed there. Each variant is a separate image; the provider bills by usage, here for %3 images.</translation>
     </message>
@@ -5264,6 +5268,10 @@
     <message>
         <source>Die KI malt %1 Varianten …</source>
         <translation>The AI is painting %1 variants …</translation>
+    </message>
+    <message>
+        <source>Die KI malt ein Bild …</source>
+        <translation>The AI is painting one image …</translation>
     </message>
     <message>
         <source>Hier erscheinen die Varianten (%1).</source>
@@ -11190,6 +11198,173 @@ double-click adds one, Del deletes it</translation>
     </message>
 </context>
 <context>
+    <name>vek::LabelPurposes</name>
+    <message>
+        <source>Absender</source>
+        <translation>Sender</translation>
+    </message>
+    <message>
+        <source>Ihre Adresse, auf dem ganzen Bogen</source>
+        <translation>Your address, on the whole sheet</translation>
+    </message>
+    <message>
+        <source>Adressen</source>
+        <translation>Addresses</translation>
+    </message>
+    <message>
+        <source>Empfänger aus einer Liste</source>
+        <translation>Recipients from a list</translation>
+    </message>
+    <message>
+        <source>Vorname</source>
+        <translation>First Name</translation>
+    </message>
+    <message>
+        <source>Nachname</source>
+        <translation>Last Name</translation>
+    </message>
+    <message>
+        <source>Strasse</source>
+        <translation>Street</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>ZIP</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Location</translation>
+    </message>
+    <message>
+        <source>Beschriftungen</source>
+        <translation>Labeling</translation>
+    </message>
+    <message>
+        <source>Kästchen, Fächer, Ablage</source>
+        <translation>Boxes, compartments, filing</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Gläser und Geschenke</source>
+        <translation>Jars and Gifts</translation>
+    </message>
+    <message>
+        <source>Sorte und Datum</source>
+        <translation>Variety and date</translation>
+    </message>
+    <message>
+        <source>Sorte</source>
+        <translation>Variety</translation>
+    </message>
+    <message>
+        <source>Datum</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>Ordnerrücken</source>
+        <translation>Folder Spines</translation>
+    </message>
+    <message>
+        <source>Titel und Jahr</source>
+        <translation>Title and year</translation>
+    </message>
+    <message>
+        <source>Titel</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Jahr</source>
+        <translation>Year</translation>
+    </message>
+    <message>
+        <source>Namensschilder</source>
+        <translation>Name Badges</translation>
+    </message>
+    <message>
+        <source>Name und Funktion</source>
+        <translation>Name and role</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Funktion</source>
+        <translation>Role</translation>
+    </message>
+    <message>
+        <source>Inventar</source>
+        <translation>Inventory</translation>
+    </message>
+    <message>
+        <source>Nummern, fortlaufend</source>
+        <translation>Consecutive numbers</translation>
+    </message>
+    <message>
+        <source>Nummer</source>
+        <translation>Number</translation>
+    </message>
+    <message>
+        <source>Rund und CD/DVD</source>
+        <translation>Round and CD/DVD</translation>
+    </message>
+    <message>
+        <source>Runde Gestaltung</source>
+        <translation>Round design</translation>
+    </message>
+    <message>
+        <source>Eigene</source>
+        <translation>Custom</translation>
+    </message>
+    <message>
+        <source>Leeres Etikett, frei gestalten</source>
+        <translation>Blank label, design it freely</translation>
+    </message>
+    <message>
+        <source>Strasse Nr.</source>
+        <translation>Street No.</translation>
+    </message>
+    <message>
+        <source>PLZ Ort</source>
+        <translation>ZIP City</translation>
+    </message>
+    <message>
+        <source>Randstreifen</source>
+        <translation>Edge strip</translation>
+    </message>
+    <message>
+        <source>Adresse</source>
+        <translation>Address</translation>
+    </message>
+    <message>
+        <source>Beschriftung</source>
+        <translation>Caption</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Ribbon</translation>
+    </message>
+    <message>
+        <source>Linie</source>
+        <translation>Line</translation>
+    </message>
+    <message>
+        <source>INVENTAR</source>
+        <translation>INVENTORY</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>Ring</translation>
+    </message>
+    <message>
+        <source>Etikett gestalten</source>
+        <translation>Design Label</translation>
+    </message>
+</context>
+<context>
     <name>vek::LabelSectionHeader</name>
     <message>
         <source>Abschnitt zuklappen</source>
@@ -13863,6 +14038,22 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Nummern erzeugen</source>
         <translation>Generate Numbers</translation>
+    </message>
+    <message>
+        <source>Vorsatz:</source>
+        <translation>Prefix:</translation>
+    </message>
+    <message>
+        <source>Von:</source>
+        <translation>From:</translation>
+    </message>
+    <message>
+        <source>Bis:</source>
+        <translation>To:</translation>
+    </message>
+    <message>
+        <source>Stellen:</source>
+        <translation>Digits:</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
@@ -21555,6 +21746,14 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Die Antwort der KI passt nicht zu den Texten der Seite.</source>
         <translation>The AI’s reply does not match the texts on the page.</translation>
+    </message>
+    <message>
+        <source>Die Seite lässt sich nicht lesen.</source>
+        <translation>The page cannot be read.</translation>
+    </message>
+    <message>
+        <source>Kein KI-Zugang eingerichtet. Unter Extras &gt; Optionen &gt; Global &gt; KI einen Zugang anlegen.</source>
+        <translation>No AI account set up. Create one under Tools &gt; Options &gt; Global &gt; AI.</translation>
     </message>
 </context>
 <context>

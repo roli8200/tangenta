@@ -849,7 +849,7 @@ AiImageDialog::AiImageDialog(const QImage& image, QWidget* parent)
     m_quality->addItem(tr("Mittel"), QStringLiteral("medium"));
     m_quality->addItem(tr("Niedrig"), QStringLiteral("low"));
     m_quality->setToolTip(tr("Qualität bei OpenAI: höher ist genauer, dauert länger und kostet mehr"));
-    m_quality->setCurrentIndex(std::clamp(settings.value(QStringLiteral("aiOptimize/quality"), 0).toInt(), 0, 2));
+    m_quality->setCurrentIndex(std::clamp(settings.value(QStringLiteral("aiOptimize/quality"), 1).toInt(), 0, 2));
     auto* modelRow = new QHBoxLayout;
     modelRow->addWidget(m_imageModel, 1);
     modelRow->addWidget(m_quality);

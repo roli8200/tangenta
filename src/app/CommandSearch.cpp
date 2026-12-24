@@ -1,4 +1,5 @@
 #include "CommandSearch.h"
+#include "TrFallback.h"
 
 #include "HelpWindow.h"
 #include "Icons.h"
@@ -399,7 +400,7 @@ public:
     }
 
 private:
-    static QString tr(const char* text) { return QCoreApplication::translate("vek::CommandSearchPopup", text); }
+    static QString tr(const char* text) { return translateIn({"vek::EntryDelegate", "vek::CommandSearchPopup"}, text); }
 };
 
 } // namespace

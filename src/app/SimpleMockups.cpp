@@ -486,24 +486,56 @@ NodeId insertFromRegister(Editor& editor, const QString& id, std::optional<QPoin
     return insert(editor, id, defaultSource(editor), true, at, message);
 }
 
+// Liegt das Mockup allein auf seiner Seite (eingefügt auf eine neue Seite «Mockup»)? Index der Seite, sonst -1
+static int ownPageIndex(const Document& doc, NodeId target)
+{
+    const Page* page = doc.pageOf(target);
+    if (!page || page->master())
+        return -1;
+    int objects = 0;
+    for (int l = 0; l < page->childCount(); ++l)
+        if (const auto* layer = node_cast<Layer>(page->child(l)))
+            objects += layer->childCount();
+    return objects == 1 ? doc.pageIndex(page->id()) : -1;
+}
+
+// Foto wechseln (ROKA 24.12.2026: hoch statt quer liess einen weissen Rand): das neue Foto passt in die Fläche des alten;
+// auf seiner eigenen Seite bekommt die Seite die Proportionen des neuen Fotos (gleich lange Seite). Ein Rückgängig-Schritt
 bool replacePhoto(Editor& editor, NodeId target, const QString& id)
 {
     const auto* old = editor.document().findAs<MockupObject>(target);
     const QString lib = libraryId(id);
-    if (!old || !mockup::find(lib) || editor.isLocked(target))
+    const mockup::Entry* entry = mockup::find(lib);
+    if (!old || !entry || editor.isLocked(target))
         return false;
-    std::unique_ptr<MockupObject> fresh = make(id, old->size().width());
+    Document& doc = editor.document();
+    const QString label = SimpleSidebar::tr("Foto des Mockups wechseln");
+    const std::size_t mark = doc.undoMark();
+    const double aspect = double(entry->size.width()) / std::max(1, entry->size.height());
+    QPointF center = localCenter(*old);
+    QSizeF box = old->size();
+    if (const int index = ownPageIndex(doc, target); index >= 0 && std::abs(old->size().width() / old->size().height() - aspect) > 0.01) {
+        const QSizeF page = doc.page(index).size();
+        const double longSide = std::max(page.width(), page.height());
+        const QSizeF size = aspect >= 1.0 ? QSizeF(longSide, longSide / aspect) : QSizeF(longSide * aspect, longSide);
+        const bool allPages = editor.pageSizeForAllPages();
+        editor.setPageSizeForAllPages(false);
+        editor.resizePage(index, QRectF(QPointF(0, 0), size));
+        editor.setPageSizeForAllPages(allPages);
+        box = doc.page(index).size(); // ein CI kann das Format sperren
+        center = QRectF(QPointF(0, 0), box).center();
+    }
+    old = doc.findAs<MockupObject>(target);
+    std::unique_ptr<MockupObject> fresh = old ? make(id, std::min(box.width(), box.height() * aspect)) : nullptr;
     if (!fresh)
         return false;
     // Quelle bleibt; weitere Flächen zeigen die folgenden Seiten
     QList<NodeId> pages = old->pages();
-    const Document& doc = editor.document();
     const int first = pages.isEmpty() ? 0 : std::max(0, doc.pageIndex(pages.first()));
     const QList<NodeId> more = pagesFor(doc, first, int(fresh->surfaces().size()));
     while (pages.size() < fresh->surfaces().size())
         pages << more.value(pages.size());
     pages = pages.mid(0, fresh->surfaces().size());
-    const QPointF center = localCenter(*old);
     editor.modifyObject(target, [&](DrawObject& d) {
         auto& m = static_cast<MockupObject&>(d);
         m.setLibraryId(fresh->libraryId());
@@ -516,7 +548,8 @@ bool replacePhoto(Editor& editor, NodeId target, const QString& id)
             m.setPages(pages);
         const QPointF moved = center - localCenter(m);
         m.applyTransform(QTransform::fromTranslate(moved.x(), moved.y()));
-    }, SimpleSidebar::tr("Foto des Mockups wechseln"));
+    }, label);
+    doc.mergeUndo(mark, label);
     return true;
 }
 

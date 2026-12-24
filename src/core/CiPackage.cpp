@@ -1,4 +1,5 @@
 #include "CiPackage.h"
+#include "TrFallback.h"
 
 #include "Ed25519.h"
 #include "ImagePool.h"
@@ -22,7 +23,7 @@ namespace {
 
 QString tr(const char* text)
 {
-    return QCoreApplication::translate("vek::ci", text);
+    return translateIn({"vek::ci", "vek::ci::Change", "vek::ci::ChainChange", "vek::ci::Violation", "vek::ci::ResolvedElement", "vek::ci::Element"}, text);
 }
 
 const char* const kMimetypeEntry = "mimetype";

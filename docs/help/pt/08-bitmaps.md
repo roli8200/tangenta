@@ -251,7 +251,7 @@ A visualização mostra a imagem esmaecida com as linhas encontradas em vermelho
 
 1. Em **O que a imagem deve mostrar?**, descreva o motivo com suas próprias palavras, por exemplo "campo de girassóis ao entardecer, com montanhas ao fundo". Pode escrever em português. `Enter` gera as imagens, `Shift+Enter` inicia uma nova linha.
 2. Escolha o **Estilo**: **Foto**, **Ilustração**, **Aquarela**, **Plano** (formas simples em cores nítidas, sem gradientes), **3D**, **Desenho**, **Pintura a óleo** ou **Quadrinhos**.
-3. Verifique a **Proporção:** (veja abaixo) e escolha em **Variantes:** quantas imagens a IA cria: 2, 3 ou 4.
+3. Verifique a **Proporção:** (veja abaixo) e escolha em **Variantes:** quantas imagens a IA cria: 1, 2, 3 ou 4.
 4. Clique em **Gerar imagens**. O [indicador de progresso](09-ki.md#ai-progress) mostra o que está acontecendo; nele é possível cancelar a solicitação. A IA costuma levar de meio minuto a dois minutos.
 5. Em **Variantes**, clique na melhor imagem. **Gerar mais variantes** pede novas imagens à IA; as variantes anteriores continuam lá.
 6. Insira a variante com um dos botões embaixo. Um clique duplo em uma variante equivale ao botão em negrito.

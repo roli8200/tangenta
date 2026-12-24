@@ -234,7 +234,7 @@ AiArtDialog::AiArtDialog(const QImage& image, QWidget* parent) : QDialog(parent)
     m_quality->addItem(tr("Hoch"), QStringLiteral("high"));
     m_quality->addItem(tr("Mittel"), QStringLiteral("medium"));
     m_quality->addItem(tr("Niedrig"), QStringLiteral("low"));
-    m_quality->setCurrentIndex(std::clamp(settings.value(QStringLiteral("aiOptimize/quality"), 0).toInt(), 0, 2));
+    m_quality->setCurrentIndex(std::clamp(settings.value(QStringLiteral("aiOptimize/quality"), 1).toInt(), 0, 2));
     modelRow->addWidget(m_imageModel, 1);
     modelRow->addWidget(m_quality);
     form->addRow(tr("Bildmodell:"), modelRow);

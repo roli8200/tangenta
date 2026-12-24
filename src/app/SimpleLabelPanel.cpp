@@ -8,6 +8,7 @@
 #include "Options.h"
 #include "Theme.h"
 
+#include <QCoreApplication>
 #include <QAbstractButton>
 #include <QApplication>
 #include <QClipboard>
@@ -600,6 +601,8 @@ bool SimpleLabelPanel::eventFilter(QObject* watched, QEvent* event)
 // --- Bögen --------------------------------------------------------------------------------------------------------------------
 
 class SheetView : public QWidget {
+    Q_DECLARE_TR_FUNCTIONS(vek::SheetView) // ohne Q_OBJECT sonst unter «QWidget» übersetzt (blieb deutsch)
+
 public:
     SheetView(SimpleLabelSheets& owner, int index) : QWidget(&owner), m_owner(owner), m_index(index)
     {

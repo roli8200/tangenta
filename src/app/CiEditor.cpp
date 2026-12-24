@@ -16,6 +16,7 @@
 #include "TemplateLibrary.h"
 #include "Theme.h"
 
+#include <QCoreApplication>
 #include <QAction>
 #include <QApplication>
 #include <QCheckBox>
@@ -124,6 +125,8 @@ QImage textPreview(const CharFormat& f, const QString& sample, int width)
 // --- Register mit Elementen --------------------------------------------------------------------------------------
 
 class CiElementPage : public QWidget {
+    Q_DECLARE_TR_FUNCTIONS(vek::CiElementPage) // ohne Q_OBJECT sonst unter «QWidget» übersetzt (blieb deutsch)
+
 public:
     CiElementPage(CiEditorDialog* owner, QList<ci::Kind> kinds, const QString& hint)
         : QWidget(owner), m_owner(owner), m_kinds(std::move(kinds))

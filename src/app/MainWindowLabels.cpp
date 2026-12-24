@@ -27,6 +27,8 @@
 #include "TextTool.h"
 #include "Transaction.h"
 
+#include <QAbstractItemDelegate>
+#include <QAbstractItemView>
 #include <QApplication>
 #include <QCoreApplication>
 #include <QDialogButtonBox>
@@ -153,12 +155,28 @@ QStringList placeholdersIn(const QList<TextParagraph>& paras)
 // Zahlen von bis mit Vorsatz und Stellen: «INV-001» … «INV-120»
 QString nt(const char* text) { return QCoreApplication::translate("vek::MainWindow", text); }
 
+// Eine offene Zelle der Liste (Andockfenster, Register in «Einfach») übernehmen, bevor ein Kurzbefehl die Liste neu
+// aufbaut: Strg+Enter beim Tippen in der letzten Zelle verlor sonst ihren Wert (ROKA 24.12.2026, aus Short 95-4)
+void commitOpenCell()
+{
+    QWidget* editor = QApplication::focusWidget();
+    for (QWidget* w = editor; w; w = w->parentWidget())
+        if (auto* view = qobject_cast<QAbstractItemView*>(w)) {
+            if (editor != view && view->viewport()->isAncestorOf(editor)) // ein Zellen-Editor liegt im Anzeigebereich
+                if (QAbstractItemDelegate* delegate = view->itemDelegateForIndex(view->currentIndex())) {
+                    emit delegate->commitData(editor);
+                    emit delegate->closeEditor(editor, QAbstractItemDelegate::NoHint);
+                }
+            return;
+        }
+}
+
 class NumbersDialog : public QDialog {
 public:
     explicit NumbersDialog(QWidget* parent) : QDialog(parent)
     {
         setObjectName(QStringLiteral("labelNumbersDialog"));
-        setWindowTitle(nt("Nummern erzeugen"));
+        setWindowTitle(nt(QT_TRANSLATE_NOOP("vek::MainWindow", "Nummern erzeugen")));
         auto* form = new QFormLayout(this);
         m_prefix = new QLineEdit(QStringLiteral("INV-"), this);
         m_prefix->setObjectName(QStringLiteral("labelNumbersPrefix"));
@@ -174,10 +192,10 @@ public:
         m_digits->setObjectName(QStringLiteral("labelNumbersDigits"));
         m_digits->setRange(1, 8);
         m_digits->setValue(3);
-        form->addRow(nt("Vorsatz:"), m_prefix);
-        form->addRow(nt("Von:"), m_from);
-        form->addRow(nt("Bis:"), m_to);
-        form->addRow(nt("Stellen:"), m_digits);
+        form->addRow(nt(QT_TRANSLATE_NOOP("vek::MainWindow", "Vorsatz:")), m_prefix);
+        form->addRow(nt(QT_TRANSLATE_NOOP("vek::MainWindow", "Von:")), m_from);
+        form->addRow(nt(QT_TRANSLATE_NOOP("vek::MainWindow", "Bis:")), m_to);
+        form->addRow(nt(QT_TRANSLATE_NOOP("vek::MainWindow", "Stellen:")), m_digits);
         auto* box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
         form->addRow(box);
         connect(box, &QDialogButtonBox::accepted, this, &QDialog::accept);
@@ -1177,6 +1195,7 @@ void MainWindow::deleteDesign(int index)
 
 void MainWindow::newLabel()
 {
+    commitOpenCell();
     if (m_documentless || m_startOverlay || Options::instance().integer(QStringLiteral("doc/label/labels")) != 1
         || m_editor.document().pageCount() != 1)
         return;
