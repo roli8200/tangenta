@@ -1124,8 +1124,8 @@ namespace {
 // dunklem Grund, Überschriften blieben hellgrün auf einem gelben Verlauf. Nach dem Umfärben bekommt eine Schrift mit zu
 // wenig Kontrast eine lesbare Farbe, wenn das Umfärben sie schwächer gemacht oder ihre Farbe geändert hat: bunte Schrift
 // behält ihren Farbton und wird dunkler bzw. heller, neutrale nimmt die Text- oder Hintergrundfarbe der Palette. Der Grund
-// ist die oberste deckende Fläche unter der Schrift (Masterseite, Seite, Gruppen; bei Verläufen jede Stufe), sonst der
-// Seitenhintergrund. Schrift auf Fotos, Fotorahmen, Mustern, über hellen und dunklen Flächen zugleich und durchsichtige
+// ist die oberste deckende Fläche unter der Schrift (Masterseite, Seite, Gruppen; bei linearen Verläufen die Farbe an der
+// Stelle, bei anderen jede Stufe), sonst der Seitenhintergrund. Schrift auf Fotos, Fotorahmen, Mustern, über hellen und dunklen Flächen zugleich und durchsichtige
 // Schrift (Wasserzeichen) bleiben, wie sie sind.
 
 constexpr double kTitleContrast = 3.0; // grosse Schrift (ab 18 pt, fett ab 14 pt; WCAG, wie die Druckprüfung)
@@ -1150,6 +1150,36 @@ double contrastOf(const Color& ink, const QList<Color>& ground)
 struct Patch {
     QPainterPath area;
     QList<Color> colors;
+    // Linearer Verlauf: die Farbe an der Stelle selbst (Video 76: Untertitel oben links auf dem dunklen Teil eines Bands,
+    // das nach rechts unten hell wird). Sonst gelten alle Farben
+    std::optional<Fill> linear;
+    QTransform toLocal; // Dokument -> lokal
+    QRectF bounds;      // lokales Begrenzungsrechteck der Grundform (Bezug der Verlaufsachse)
+
+    QList<Color> colorsAt(const QPointF& at) const
+    {
+        if (!linear || colors.isEmpty())
+            return colors;
+        const QPointF local = toLocal.map(at);
+        auto inBounds = [this](const QPointF& u) { return QPointF(bounds.left() + u.x() * bounds.width(), bounds.top() + u.y() * bounds.height()); };
+        const QPointF s = inBounds(linear->start), d = inBounds(linear->end) - s;
+        const double len2 = QPointF::dotProduct(d, d);
+        if (len2 < 1e-12)
+            return colors;
+        const double t = std::clamp(QPointF::dotProduct(local - s, d) / len2, 0.0, 1.0);
+        const QList<GradientStop>& stops = linear->stops;
+        if (t <= stops.first().position)
+            return {stops.first().color};
+        for (qsizetype i = 0; i + 1 < stops.size(); ++i) {
+            const GradientStop &a = stops[i], &b = stops[i + 1];
+            if (t > b.position)
+                continue;
+            const double span = b.position - a.position, f = span > 1e-9 ? (t - a.position) / span : 1.0;
+            auto mix = [f](int x, int y) { return int(std::lround(x + (y - x) * f)); };
+            return {Color(mix(a.color.r, b.color.r), mix(a.color.g, b.color.g), mix(a.color.b, b.color.b), mix(a.color.a, b.color.a))};
+        }
+        return {stops.last().color};
+    }
 };
 
 std::optional<Patch> patchOf(const DrawObject& o)
@@ -1177,6 +1207,14 @@ std::optional<Patch> patchOf(const DrawObject& o)
         }
         if (!solid)
             patch.colors.clear();
+        bool invertible = false;
+        const QTransform inverse = o.transform().inverted(&invertible);
+        if (f.type == Fill::Type::Linear && !patch.colors.isEmpty() && invertible && o.envelopes().isEmpty()) {
+            patch.linear = f;
+            patch.linear->sortStops();
+            patch.toLocal = inverse;
+            patch.bounds = o.localPath().boundingRect();
+        }
     }
     return patch;
 }
@@ -1208,7 +1246,7 @@ QList<Color> groundOf(const TextObject& t, const QList<Patch>& below, const Colo
             if (below[i].area.contains(at)) {
                 if (below[i].colors.isEmpty())
                     return {};
-                here = below[i].colors;
+                here = below[i].colorsAt(at);
                 break;
             }
         for (const Color& c : std::as_const(here))
@@ -1323,26 +1361,47 @@ QHash<NodeId, TextBefore> textContrasts(const Editor& editor)
     return out;
 }
 
-// Lesbare Farbe für ink auf dem Grund (mindestens need zu jeder seiner Farben)
-Color readableInk(const Color& ink, const QList<Color>& ground, double need, const Palette& palette)
+// Lesbare Farbe für ink auf dem Grund (mindestens need zu jeder seiner Farben), heller (lighter) bzw. dunkler
+Color readableInk(const Color& ink, const QList<Color>& ground, double need, const Palette& palette, bool lighter)
 {
+    const Color black(0, 0, 0), white(255, 255, 255);
     if (chroma(ink) < kColorful) {
         const Color text = palette.colors[std::size_t(Role::Text)], back = palette.colors[std::size_t(Role::Background)];
-        const Color best = contrastOf(text, ground) >= contrastOf(back, ground) ? text : back;
-        if (contrastOf(best, ground) >= need)
-            return Color(best.r, best.g, best.b, ink.a);
+        const bool textIsLighter = contrastOf(text, black) > contrastOf(back, black);
+        const Color pick = lighter == textIsLighter ? text : back;
+        if (contrastOf(pick, ground) >= need)
+            return Color(pick.r, pick.g, pick.b, ink.a);
     }
-    const bool darker = contrastOf(Color(0, 0, 0), ground) >= contrastOf(Color(255, 255, 255), ground);
     const graphics::LabColor lab = labOf(ink);
     for (int step = 1; step <= 100; ++step) {
-        const double L = darker ? lab.L - step : lab.L + step;
+        const double L = lighter ? lab.L + step : lab.L - step;
         if (L < 0.0 || L > 100.0)
             break;
         const Color c = graphics::colorOfLab({L, lab.a, lab.b}, ink.a);
         if (contrastOf(c, ground) >= need)
             return c;
     }
-    return darker ? Color(0, 0, 0, ink.a) : Color(255, 255, 255, ink.a);
+    return lighter ? Color(255, 255, 255, ink.a) : Color(0, 0, 0, ink.a);
+}
+
+// Richtung für eine schwache Schrift: helle Schrift wird heller, dunkle dunkler. Die Seite wechselt sie nur, wenn es auf
+// ihrer Seite nicht reicht (nicht einmal Weiss bzw. Schwarz) und die andere deutlich besser ist (dunkler Untertitel auf
+// dunklem Grün). Sonst leer: Die Schrift bleibt, wie sie ist (heller Titel auf einem Band von Dunkel- nach Hellgrün, auf dem
+// Schwarz und Weiss gleich schwach wären, Video 76)
+std::optional<bool> readableSide(const Color& ink, const QList<Color>& ground, double need)
+{
+    const Color black(0, 0, 0), white(255, 255, 255);
+    double mean = 0.0;
+    for (const Color& c : ground)
+        mean += contrastOf(c, black);
+    mean /= std::max<qsizetype>(1, ground.size());
+    const bool lighter = contrastOf(ink, black) > mean;
+    const double own = contrastOf(lighter ? white : black, ground), other = contrastOf(lighter ? black : white, ground);
+    if (own >= need)
+        return lighter;
+    if (other >= need && other >= own + 1.0)
+        return !lighter;
+    return std::nullopt;
 }
 
 // Nach dem Umfärben (before: textContrasts davor). Nötig ist die Lesbarkeit von vorher, höchstens 4,5 : 1 (3 : 1 für
@@ -1364,10 +1423,6 @@ int keepTextReadable(Editor& editor, const QHash<NodeId, TextBefore>& before, co
         // knapp an der Grenze zählt schon (die Druckprüfung misst den gezeichneten Grund, das weicht um Hundertstel ab)
         if (!now || *now >= need + 0.1 || (*now >= old->contrast - 0.005 && inksOf(*t) == old->inks))
             continue;
-        // Verlauf von dunkel nach hell, auf dem keine einzelne Farbe lesbar wird, nicht einmal Schwarz oder Weiss: die Schrift
-        // bleibt, wie sie ist (sonst wird helle Schrift auf einem grünen Band schwarz, Video 76)
-        if (std::max(contrastOf(Color(0, 0, 0), g.ground), contrastOf(Color(255, 255, 255), g.ground)) < need)
-            continue;
         // Ziel: gut lesbar wie Mengentext (4,5 : 1), mit etwas Luft über der Grenze
         const double aim = std::max(need, kTextContrast) + 0.05;
         QList<TextParagraph> paragraphs = t->paragraphs();
@@ -1382,16 +1437,19 @@ int keepTextReadable(Editor& editor, const QHash<NodeId, TextBefore>& before, co
                 }
                 if (linkedColor(sheet, run.format.colorStyle) || contrastOf(*run.format.color, g.ground) >= need + 0.1)
                     continue;
-                run.format.color = readableInk(*run.format.color, g.ground, aim, palette);
-                runsChanged = true;
+                if (const std::optional<bool> lighter = readableSide(*run.format.color, g.ground, need)) {
+                    run.format.color = readableInk(*run.format.color, g.ground, aim, palette, *lighter);
+                    runsChanged = true;
+                }
             }
         std::optional<Style> style;
         if (usesFill && t->style().fill.type == Fill::Type::Solid && !linkedColor(sheet, t->fillColorStyle()) &&
-            contrastOf(t->style().fill.color, g.ground) < need + 0.1) {
-            Style s = t->style();
-            s.fill.color = readableInk(s.fill.color, g.ground, aim, palette);
-            style = s;
-        }
+            contrastOf(t->style().fill.color, g.ground) < need + 0.1)
+            if (const std::optional<bool> lighter = readableSide(t->style().fill.color, g.ground, need)) {
+                Style s = t->style();
+                s.fill.color = readableInk(s.fill.color, g.ground, aim, palette, *lighter);
+                style = s;
+            }
         if (!runsChanged && !style)
             continue;
         tx.modify<TextObject>(g.id, [&](TextObject& o) {

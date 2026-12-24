@@ -45210,6 +45210,8 @@ private slots:
         band->setStyle(bs);
         const NodeId bandId = ed.addObject(std::move(band), QStringLiteral("Band"));
         const NodeId title = addText(QStringLiteral("Café Lindengarten"), 28, true, QPointF(12, 25), Color(0xF6, 0xF0, 0xE2), QStringLiteral("Titel"));
+        // dunkler Untertitel links, wo das Band nach «Wald» dunkelgrün wird: zählt die Farbe des Verlaufs an seiner Stelle
+        const NodeId subtitle = addText(QStringLiteral("Neu in Erlenmoos"), 12, true, QPointF(6, 8), Color(0x2A, 0x22, 0x1C), QStringLiteral("Text"));
         const NodeId intro = addText(QStringLiteral("Kaffee, Kuchen und frische Crêpes unter alten Linden. Alles hausgemacht, mit Zutaten aus der "
                                                     "Region. Wir freuen uns auf Ihren Besuch."),
                                      10, false, QPointF(12, 120), Color(0x2A, 0x22, 0x1C), QStringLiteral("Text"));
@@ -45238,6 +45240,9 @@ private slots:
         const auto* t = ed.document().findAs<TextObject>(title);
         const Color ink = runOf(title).color.value_or(t->style().fill.color);
         QVERIFY2(QColor(ink.r, ink.g, ink.b).lightness() > 150, qPrintable(ink.toHex()));
+        const auto* sub = ed.document().findAs<TextObject>(subtitle);
+        const Color subInk = runOf(subtitle).color.value_or(sub->style().fill.color);
+        QVERIFY2(QColor(subInk.r, subInk.g, subInk.b).lightness() > 150, qPrintable(subInk.toHex()));
     }
 
     // Hover-Vorschau: nach kurzer Verzögerung ein grosses Fenster mit der Beispielseite, ohne Fokus, im Bildschirm; beim
