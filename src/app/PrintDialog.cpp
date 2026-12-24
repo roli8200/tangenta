@@ -263,7 +263,7 @@ QList<printcheck::Finding> paperFindings(const output::Imposition& imp, const QL
         add(printcheck::Severity::Warning,
             mismatch.size() == 1 ? QObject::tr("Seite %1 und Papier sind verschieden ausgerichtet").arg(mismatch.first() + 1)
                                  : QObject::tr("%1 Seiten und das Papier sind verschieden ausgerichtet").arg(mismatch.size()),
-            QObject::tr("Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Anpassen (je Seite)», damit sich das Papier nach der Seite richtet.")
+            QObject::tr("Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Ausrichtung anpassen», damit sich das Papier nach der Seite richtet.")
                 .arg(pagesText(mismatch)),
             mismatch.first());
     if (!clipped.isEmpty())

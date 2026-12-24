@@ -21,6 +21,7 @@ struct Guide {
     QPointF anchor;
     double angle = 0.0;
     bool preset = false; // aus Optionen > Hilfslinien > Voreinstellungen (eigene Farbe)
+    bool layout = false; // Kante eines eingefügten Layouts (Einfügen › Layout; Farbe der Voreinstellungen, geht mit dem Layout)
 
     static Guide horizontal(double y, double anchorX, bool preset = false) { return {QPointF(anchorX, y), 0.0, preset}; }
     static Guide vertical(double x, double anchorY, bool preset = false) { return {QPointF(x, anchorY), 90.0, preset}; }

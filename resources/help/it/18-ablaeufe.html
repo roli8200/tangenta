@@ -50,6 +50,10 @@ a { color: #1f5fae; }
 <td><a href="#workflow-step-repeat">Biglietti da visita ed etichette su un foglio</a></td>
 </tr>
 <tr>
+<td>etichettare cartelle o scatoline, ogni etichetta diversa</td>
+<td><a href="#workflow-label-spines">Etichettare i dorsi dei raccoglitori</a></td>
+</tr>
+<tr>
 <td>pubblicare un documento in più lingue</td>
 <td><a href="#workflow-languages">Documenti multilingue</a></td>
 </tr>
@@ -98,14 +102,15 @@ a { color: #1f5fae; }
 <h2 id="workflow-print"><a name="workflow-print"></a>Stampare con la propria stampante</h2>
 <p>Si vuole stampare un documento con la stampante dell'ufficio o di casa, per intero o solo alcune pagine, su un lato o fronte/retro.</p>
 <ol>
-<li>Controllare le pagine con <strong>File &gt; Anteprima di stampa …</strong>. L'anteprima mostra ogni pagina così come finirà sulla carta.</li>
-<li>Scegliere <strong>File &gt; Stampa …</strong> (<code>Ctrl+P</code>). Si apre la finestra di dialogo di stampa del sistema.</li>
-<li>Scegliere la stampante e, nell'intervallo di pagine, <strong>tutte le pagine</strong>, la <strong>pagina corrente</strong> oppure un intervallo da … a ….</li>
-<li><strong>Fronte/retro:</strong> attivare la stampa fronte/retro nelle impostazioni della stampante (nella finestra di dialogo di stampa di solito sotto «Proprietà» o «Preferenze»). Per le pagine verticali capovolgere sul lato lungo, per quelle orizzontali sul lato corto.</li>
-<li>Fare clic su <strong>Stampa</strong>.</li>
+<li>Scegliere <strong>File &gt; Stampa …</strong> (<code>Ctrl+P</code>). Si apre la finestra di dialogo di stampa; a destra l'anteprima mostra il foglio così come finirà sulla carta.</li>
+<li>Sotto <strong>Generale</strong> scegliere la <strong>Stampante</strong>. La <strong>Carta</strong> si orienta secondo la pagina: con <strong>Pagina: Adatta orientamento</strong> (predefinito) le pagine orizzontali vanno su carta orizzontale, anche se nello stesso lavoro si alternano formato verticale e orizzontale.</li>
+<li>Scegliere l'<strong>Intervallo di stampa</strong>: <strong>Tutte le pagine</strong>, la <strong>Pagina corrente</strong>, la <strong>Selezione</strong> oppure <strong>Pagine:</strong> con una voce come <code>1-3, 5</code>. Con <strong>Solo dispari</strong> e <strong>Solo pari</strong> si stampa fronte/retro a mano.</li>
+<li>Impostare le <strong>Copie</strong> e, se la stampante lo permette, <strong>Fronte/retro:</strong> nella scheda <strong>Layout</strong> (<strong>Lato lungo</strong> per le pagine verticali, <strong>Lato corto</strong> per quelle orizzontali).</li>
+<li>Nella scheda <strong>Colore</strong> scegliere <strong>Colore</strong>, <strong>Scala di grigi</strong> o <strong>Bianco e nero</strong>. La scheda <strong>Problemi</strong> avvisa quando, ad esempio, una pagina è più grande della carta e verrebbe tagliata; un clic mostra il punto nel documento.</li>
+<li>Fare clic su <strong>Stampa</strong>. <strong>Anteprima di stampa</strong> mostra prima l'anteprima grande, <strong>Applica</strong> ricorda le impostazioni senza stampare.</li>
 </ol>
-<p><strong>Carta e dimensioni della pagina:</strong> senza altre impostazioni, TANGENTA colloca ogni pagina al centro della carta e la riduce se non ci sta; non la ingrandisce mai. Se la carta deve seguire le dimensioni della pagina (ad esempio pagine A3 su una stampante A3), attivare sotto <strong>Strumenti &gt; Opzioni … &gt; Globale &gt; Stampa &gt; Compatibilità driver</strong> l'opzione <strong>La stampante può adattare le dimensioni delle pagine del documento</strong>. Se di solito si stampa solo la pagina corrente, attivare sotto <strong>Globale &gt; Stampa</strong> l'opzione <strong>Stampa per impostazione predefinita solo la pagina corrente</strong>.</p>
-<p><strong>Colori:</strong> TANGENTA passa al driver della stampante i colori del documento (RGB); le regolazioni del colore come la modalità risparmio o la scala di grigi si impostano nel driver. I colori brillanti dello schermo appaiono spesso più opachi sulla carta.</p>
+<p><strong>Carta e dimensioni della pagina:</strong> per impostazione predefinita TANGENTA stampa nella dimensione reale (100 %), al centro della carta. Se la pagina è più grande della carta, scegliere <strong>Adatta alla carta</strong> (riduce) o una carta più grande sotto <strong>Carta:</strong> (scheda <strong>Layout</strong>). Se di solito si stampa solo la pagina corrente, attivare sotto <strong>Strumenti &gt; Opzioni … &gt; Globale &gt; Stampa</strong> l'opzione <strong>Stampa per impostazione predefinita solo la pagina corrente</strong>. Le impostazioni ricorrenti si salvano in basso come <strong>Stile di stampa</strong>.</p>
+<p><strong>Colori:</strong> TANGENTA passa al driver della stampante i colori del documento (RGB); le regolazioni del colore come la modalità risparmio si impostano sotto <strong>Impostazioni stampante …</strong>. Scala di grigi e bianco e nero li converte TANGENTA stesso. I colori brillanti dello schermo appaiono spesso più opachi sulla carta.</p>
 <p><strong>Etichette e biglietti piegati:</strong> se sotto <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> è scelto un foglio di etichette, ogni pagina va sull'etichetta successiva. Un layout sotto <strong>Documento &gt; Layout</strong> (<strong>Libro</strong>, <strong>Opuscolo</strong>, <strong>Biglietto a tenda</strong>, <strong>Piega laterale</strong>, <strong>Piega superiore</strong>, <strong>Piega parallela</strong>) distribuisce più pagine su un foglio. Vedere <a href="12-dateien.html#labels">Etichette</a>.</p>
 <p>Per saperne di più: <a href="12-dateien.html#dlg-print">Stampa</a>.</p>
 <h2 id="workflow-print-pdf"><a name="workflow-print-pdf"></a>PDF pronto per la stampa per la tipografia</h2>
@@ -247,14 +252,31 @@ a { color: #1f5fae; }
 </ol>
 <p><strong>Su un foglio di etichette</strong></p>
 <ol>
-<li>Sotto <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> scegliere <strong>Etichette</strong> e nell'elenco <strong>Tipi di etichette</strong> il proprio foglio; se manca, inserire le misure con <strong>Personalizza etichetta …</strong>. Con <strong>OK</strong> le pagine diventano grandi come un'etichetta.</li>
-<li>Impaginare una pagina per ogni etichetta. Se tutte le etichette devono essere uguali, duplicare la pagina finita (<strong>Layout &gt; Duplica pagina …</strong>) finché il foglio è pieno.</li>
-<li><strong>File &gt; Stampa …</strong>: ogni pagina va sull'etichetta successiva del foglio.</li>
+<li>Sotto <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> scegliere <strong>Etichette</strong> e cercare il proprio foglio nell'albero <strong>Tipi di etichette</strong>, ad esempio con il numero stampato sulla confezione («L7160») o con la dimensione («70 x 37»). Se manca, inserire le misure con <strong>Personalizza etichetta …</strong> e salvarle come etichetta personalizzata. Con <strong>OK</strong> le pagine diventano grandi come un'etichetta.</li>
+<li>Impaginare una pagina per ogni etichetta. Se tutte le etichette devono essere uguali, impostare sotto <strong>Durante la stampa</strong> <strong>Ogni pagina:</strong> su <strong>riempie tutto il foglio</strong>; altrimenti ogni pagina dà un'etichetta.</li>
+<li>Se il foglio è già iniziato, indicare sotto <strong>Inizia dall'etichetta n.:</strong> la prima etichetta libera.</li>
+<li><strong>File &gt; Stampa …</strong>: ogni pagina va sulla propria etichetta. Come file: <strong>File &gt; Esporta …</strong> come PDF, <strong>Fogli di etichette (per la stampa)</strong>.
+Per gli indirizzi di una tabella: <a href="12-dateien.html#dlg-print-merge">Stampa unione</a>; ogni record va sull'etichetta successiva. Il modo più semplice è <strong>File &gt; Nuove etichette …</strong> (in «Semplice» e «Avanzato»): scegliere lo scopo <strong>Indirizzi</strong>, poi <strong>Importa …</strong> nella scheda o nella finestra mobile <strong>Etichette</strong> oppure sotto <strong>Strumenti &gt; Etichette &gt; Importa elenco …</strong>; nella finestra di dialogo si controllano le intestazioni delle colonne, le colonne compaiono come segnaposto nell'etichetta, vedere <a href="21-einfach.html#simple-labels">Etichette</a>.</li>
 </ol>
 <blockquote>
-<p><strong>Attenzione:</strong> Stampare prima su carta normale e appoggiarla in controluce su un foglio di etichette. Se la stampante stampa spostato, correggere <strong>Margine sinistro (mm):</strong> e <strong>Margine superiore (mm):</strong> sotto <strong>Personalizza etichetta …</strong>.</p>
+<p><strong>Attenzione:</strong> Stampare prima su carta normale e appoggiarla in controluce su un foglio di etichette. Se la stampante stampa spostato, correggere <strong>Margine sinistro</strong> e <strong>Margine superiore</strong> sotto <strong>Personalizza etichetta …</strong>. Per la stampa di prova attivare <strong>Stampa anche i bordi delle etichette</strong>.</p>
 </blockquote>
 <p>Per saperne di più: <a href="12-dateien.html#labels">Etichette</a>, <a href="12-dateien.html#dlg-imposition">Imposizione</a>.</p>
+<h2 id="workflow-label-spines"><a name="workflow-label-spines"></a>Etichettare i dorsi dei raccoglitori</h2>
+<p>Si vogliono etichettare dieci dorsi di raccoglitori: ognuno ha un titolo diverso, uno un colore diverso, tutti lo stesso anno. In «Semplice» si procede etichetta per etichetta nella scheda <strong>Etichette</strong>; nelle altre prospettive vale lo stesso nella finestra mobile <strong>Etichette</strong>.</p>
+<ol>
+<li><strong>Creare le etichette:</strong> scegliere <strong>File &gt; Nuove etichette …</strong>, lo scopo <strong>Dorsi di raccoglitori</strong>, il foglio (numero della confezione nel campo di ricerca) e <strong>Crea</strong>. Sotto <strong>3 Progettazione</strong> <strong>Vale per</strong> è già su <strong>Solo questa</strong>.</li>
+<li><strong>Scrivere l'etichetta 1:</strong> digitare sull'etichetta «Fatture» e «2027». L'elenco nella scheda <strong>Etichette</strong> si riempie da solo.</li>
+<li><strong>Cambiare qualcosa per tutte:</strong> per l'anno scegliere in <strong>Vale per</strong> l'opzione <strong>Tutte</strong>, così vale per tutti i raccoglitori. Poi scegliere di nuovo <strong>Solo questa</strong>.</li>
+<li><strong>Altre etichette:</strong> premere <code>Ctrl+Invio</code> (o l'icona <strong>Nuova etichetta</strong> sopra la tabella) e digitare «Ricevute» sopra il testo evidenziato. Così via fino all'etichetta 10. Più titoli in una volta si incollano nell'elenco con <code>Ctrl+V</code>.</li>
+<li><strong>Rendere diversa un'etichetta:</strong> scorrere con <strong>‹ ›</strong> sopra l'elenco (o con un clic nel foglio) fino a «Imposte», scegliere il rosso e digitare «2026». L'etichetta ha poi un punto nel foglio; <strong>Come le altre</strong> annulla le impostazioni proprie.</li>
+<li><strong>Foglio già iniziato:</strong> sotto <strong>4 Stampa</strong> fare clic sulla matita accanto a <strong>Posizioni usate</strong>. Il pulsante resta blu e premuto, e compare una barra info blu: cliccare le posizioni già occupate da etichette e chiudere con <strong>Fatto</strong>. Poi compare quante posizioni sono già usate, ad esempio «Posizioni usate: 2».</li>
+<li><strong>Stampare:</strong> prima <strong>Stampa di prova</strong> su carta normale, poi <strong>Stampa …</strong>. Con dieci etichette e 7 per foglio si ottengono 2 fogli (7 e 3 etichette); il resto resta libero.</li>
+</ol>
+<blockquote>
+<p><strong>Suggerimento:</strong> Se un'etichetta ha un colore proprio e con <strong>Tutte</strong> si cambia il colore, mantiene il proprio e TANGENTA la indica sotto la sezione <strong>3 Progettazione</strong>. <strong>Modifica anche lì</strong> applica il nuovo colore anche a quella.</p>
+</blockquote>
+<p>Per saperne di più: <a href="21-einfach.html#simple-labels">Etichette in «Semplice»</a>, <a href="21-einfach.html#simple-labels-strip">Sezione 3 «Progettazione»</a>, <a href="12-dateien.html#labels">Etichette</a>.</p>
 <h2 id="workflow-languages"><a name="workflow-languages"></a>Documenti multilingue</h2>
 <p>Si vuole pubblicare un opuscolo, un menu o un manuale in più lingue, con un layout comune e un PDF per ogni lingua.</p>
 <ol>
@@ -281,7 +303,7 @@ a { color: #1f5fae; }
 <li><strong>Output:</strong> <strong>Salva come PDF …</strong> scrive tutti i record in un PDF (ogni record con tutte le pagine), <strong>Stampa …</strong> li invia alla stampante.</li>
 </ol>
 <blockquote>
-<p><strong>Attenzione:</strong> La stampa unione emette ogni pagina su un foglio a sé. Per più cartellini con il nome su un foglio, salvare i record come PDF e stamparlo con più pagine per foglio da un programma PDF, oppure impaginare i cartellini con le <a href="12-dateien.html#labels">Etichette</a>.</p>
+<p><strong>Attenzione:</strong> La stampa unione emette ogni pagina su un foglio a sé. Per più cartellini con il nome o indirizzi su un foglio scegliere prima sotto <strong>Documento &gt; Etichetta</strong> il <a href="12-dateien.html#labels">foglio di etichette</a>: allora ogni record va sull'etichetta successiva.</p>
 </blockquote>
 <p>Per saperne di più: <a href="12-dateien.html#dlg-print-merge">Stampa unione</a>.</p>
 <h2 id="workflow-template"><a name="workflow-template"></a>Creare e condividere un modello</h2>

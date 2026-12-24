@@ -73,6 +73,10 @@ Paramètres de l'ensemble du programme.
 | IA | accès IA, valeur par défaut pour « peut modifier », chemin vers Claude Code (voir [Assistant IA](09-ki.md#dlg-ai-accounts)) |
 | Recherche web | le service de recherche de l'IA : SearXNG ou Brave Search |
 
+### Mon adresse {#opt-global-me}
+
+La page **Global > Mon adresse** contient votre adresse d'expéditeur (nom ou société, rue et numéro, NPA et localité). Elle figure sur les étiquettes d'expéditeur dans « Simple » (voir [Étiquettes](21-einfach.md#simple-labels)). Sans indications, c'est le créancier de la QR-facture qui est utilisé.
+
 ### QR-facture {#dlg-options-qrbill}
 
 La page **Global > QR-facture** contient les données qu'une QR-facture suisse requiert à votre sujet en tant que créancier. Elles s'appliquent à toute QR-facture avec **Créancier depuis les options** – celles nouvellement insérées et celles issues de modèles comme **Facture et offre (avec section paiement QR)**. Le fonctionnement de la QR-facture elle-même est décrit sous [QR-facture suisse](07-effekte.md#dlg-qrbill).

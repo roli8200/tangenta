@@ -32,6 +32,8 @@ void Page::writeProperties(QJsonObject& out) const
                           {QStringLiteral("angle"), g.angle}};
             if (g.preset)
                 o[QStringLiteral("preset")] = true;
+            if (g.layout)
+                o[QStringLiteral("layout")] = true;
             guides.append(o);
         }
         out[QStringLiteral("guides")] = guides;
@@ -73,7 +75,8 @@ void Page::readProperties(const QJsonObject& in)
     for (const QJsonValue& v : in.value(QStringLiteral("guides")).toArray()) {
         const QJsonObject o = v.toObject();
         m_guides.append(Guide{QPointF(o.value(QStringLiteral("x")).toDouble(), o.value(QStringLiteral("y")).toDouble()),
-                              o.value(QStringLiteral("angle")).toDouble(), o.value(QStringLiteral("preset")).toBool()});
+                              o.value(QStringLiteral("angle")).toDouble(), o.value(QStringLiteral("preset")).toBool(),
+                              o.value(QStringLiteral("layout")).toBool()});
     }
 }
 

@@ -9,9 +9,9 @@ void History::push(ChangeSet set)
     if (m_cleanIndex > static_cast<std::ptrdiff_t>(m_cursor))
         m_cleanIndex = -1; // der gespeicherte Stand lag im verworfenen Redo-Zweig
     m_sets.erase(m_sets.begin() + static_cast<std::ptrdiff_t>(m_cursor), m_sets.end());
+    set.seq = ++m_pushed;
     m_sets.push_back(std::move(set));
     m_cursor = m_sets.size();
-    ++m_pushed;
     trim();
 }
 
@@ -19,7 +19,9 @@ bool History::merge(std::size_t mark, const QString& label)
 {
     if (mark >= m_pushed || m_cursor != m_sets.size())
         return false;
-    const std::size_t count = std::min(m_pushed - mark, m_cursor);
+    std::size_t count = 0;
+    while (count < m_cursor && m_sets[m_cursor - 1 - count].seq > mark)
+        ++count;
     if (count < 2) {
         if (count == 1 && !label.isEmpty())
             m_sets.back().label = label;
@@ -28,6 +30,7 @@ bool History::merge(std::size_t mark, const QString& label)
     const std::size_t from = m_cursor - count;
     ChangeSet merged;
     merged.label = label.isEmpty() ? m_sets[from].label : label;
+    merged.seq = m_sets[m_cursor - 1].seq; // die Nummer des letzten: eine Marke danach (undoMark() - 1) schliesst ihn ein
     for (std::size_t i = from; i < m_cursor; ++i)
         for (Change& c : m_sets[i].changes)
             merged.changes.push_back(std::move(c));

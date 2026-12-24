@@ -433,6 +433,58 @@ private slots:
         QVERIFY(doc.masterPage().guides().isEmpty());
     }
 
+    // Hilfslinien eines Layouts (Guide::layout) bleiben beim Speichern Layout-Linien
+    void layoutGuidesAreSaved()
+    {
+        Document doc;
+        Guide g = Guide::horizontal(70.0, 0.0);
+        g.layout = true;
+        {
+            Transaction tx(doc, QStringLiteral("Layout"));
+            tx.modify<Page>(doc.page(0).id(), [&g](Page& p) { p.guides().append(g); });
+            tx.commit();
+        }
+        auto loaded = io::loadFromBytes(io::saveToBytes(doc));
+        QCOMPARE(loaded->page(0).guides().value(0), g);
+        QVERIFY(loaded->page(0).guides().value(0).layout);
+    }
+
+    // Rückgängig-Schritte zusammenfassen, auch verschachtelt (Palette innen, Branding aussen; ROKA 24.12.2026): der
+    // Schritt vor der äusseren Marke bleibt eigener Schritt, ebenso nach einem verworfenen Redo-Zweig
+    void undoMergeNested()
+    {
+        Document doc;
+        auto step = [&doc](double x) {
+            Transaction tx(doc, QStringLiteral("Rechteck"));
+            tx.insert(firstLayer(doc, 0), -1, makeRect(x, 0, 10, 10));
+            tx.commit();
+        };
+        step(0); // davor: bleibt eigener Schritt
+        const int before = doc.undoCount();
+        const std::size_t outer = doc.undoMark();
+        const std::size_t inner = doc.undoMark();
+        step(20);
+        step(40);
+        QVERIFY(doc.mergeUndo(inner, QStringLiteral("Palette")));
+        QCOMPARE(doc.undoCount(), before + 1);
+        step(60);
+        step(80);
+        QVERIFY(doc.mergeUndo(outer, QStringLiteral("Branding")));
+        QCOMPARE(doc.undoCount(), before + 1);
+        doc.undo();
+        QCOMPARE(doc.undoCount(), before);
+        QCOMPARE(firstLayer(doc, 0) != InvalidNodeId ? doc.findAs<Layer>(firstLayer(doc, 0))->childCount() : -1, 1);
+        // Redo-Zweig verworfen: nur der neue Schritt nach der Marke zählt
+        const std::size_t mark = doc.undoMark();
+        step(100);
+        doc.undo();
+        step(120);
+        QVERIFY(doc.mergeUndo(mark, QStringLiteral("Neu")));
+        QCOMPARE(doc.undoCount(), before + 1);
+        doc.undo();
+        QCOMPARE(doc.findAs<Layer>(firstLayer(doc, 0))->childCount(), 1);
+    }
+
     void resizeToTarget()
     {
         RectangleObject r(QSizeF(20, 10));

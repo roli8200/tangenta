@@ -168,9 +168,9 @@ Adobe, Illustrator e InDesign son marcas de Adobe Inc. TANGENTA no tiene ninguna
 | Área | Posición | Para qué |
 |---|---|---|
 | Barra de menús | arriba | menús cortos con los comandos más importantes; a la derecha, el cambio de perspectiva |
-| [Barra superior](#simple-topbar) | debajo | Inicio, Deshacer, nombre y formato del documento, **Cambiar tamaño …**, **Buscar** |
+| [Barra superior](#simple-topbar) | debajo | Inicio, Deshacer, nombre y formato del documento, **Cambiar tamaño …**, **Buscar**, **Opciones** (engranaje) |
 | [Barra contextual](#simple-context) | debajo | color, fuente, tamaño y más para lo que está seleccionado; además, el [menú contextual](#simple-contextmenu) breve con el botón derecho del ratón |
-| [Barra lateral](#simple-sidebar) | izquierda | plantillas, marca, diseños, elementos, texto, fotos, búsqueda de imágenes, IA y capas |
+| [Barra lateral](#simple-sidebar) | izquierda | plantillas, marca, diseños, elementos, texto, fotos, búsqueda de imágenes, IA, etiquetas y capas |
 | Área de dibujo | centro | la página |
 | [Tira de páginas](#simple-pages) | a la derecha (o abajo) | todas las páginas en miniatura, páginas nuevas, zoom |
 | Barra de estado | en el extremo inferior | posición del ratón, información sobre la selección, mensajes |
@@ -186,7 +186,7 @@ Los menús de «Sencillo» solo muestran los comandos más importantes:
 | **Insertar** | Imagen desde archivo, Imagen desde la búsqueda, Generar imagen con IA, Crear tabla nueva, Gráfico, Código QR, Código de barras, Factura QR suiza, Etiquetas, Mockup |
 | **Ver** | Acercar, Alejar, Ajustar a la página, Vista de libro, **Páginas a la derecha** o **Páginas abajo**, **Mostrar margen de seguridad**, Líneas guía, **Columnas y márgenes …**, Idioma |
 | **Organizar** | hacia delante y hacia atrás, Agrupar, Desagrupar |
-| **Ventana** | Perspectiva |
+| **Ventana** | Perspectiva, **Opciones …** (`Ctrl+J`) |
 | **Ayuda** | como en «Avanzado» (arriba del todo, la **Búsqueda de comandos …**), además de **Volver a mostrar las sugerencias** |
 
 Todos los atajos de teclado funcionan en ambas perspectivas, también los de los comandos que faltan en los menús cortos: `Ctrl+Z` deshace, `F6` elige la herramienta Rectángulo, `Ctrl+Q` convierte en curvas. Además, en «Sencillo» están las [letras T, R, C y L](#simple-letters).
@@ -210,6 +210,7 @@ La página de inicio le ayuda a empezar: pregunta «¿Qué desea diseñar?» y m
 | Calendario A3 horizontal | 420 × 297 mm |
 | Publicación de Instagram | 1080 × 1350 px |
 | Presentación 16:9 | 1920 × 1080 px |
+| Etiquetas | Hoja con etiquetas, consulte [Etiquetas](#simple-labels) |
 
 **Página vacía:** La fila más discreta de debajo crea un documento vacío en un tamaño de papel: **A3**, **A4**, **A5** y **A6**; si Windows está configurado para EE. UU. o Canadá, también **Letter** y **Legal**. El conmutador **Vertical | Horizontal** gira la vista previa de las tarjetas y la página nueva (A4 horizontal = 297 × 210 mm); TANGENTA recuerda su elección. **Tamaño personalizado …** al final de la fila abre el cuadro de diálogo [Crear un documento nuevo](01-erste-schritte.md#dlg-new-document). La búsqueda también encuentra estos formatos («A4», «vacía»).
 
@@ -236,11 +237,13 @@ La barra superior solo existe en «Sencillo». De izquierda a derecha:
 | Deshacer, Rehacer | como `Ctrl+Z` y `Ctrl+Shift+Z` |
 | Nombre y formato | nombre del documento y formato de la página actual, por ejemplo «A3 vertical · 297 × 420 mm» |
 | **Cambiar tamaño …** | el mismo documento en otro formato; véase [Cambiar tamaño](#simple-resize) |
+| **Cambiar tamaño …** | en un [documento de etiquetas](#simple-labels), a la vez el tamaño de todas las etiquetas; la hoja se cambia en la pestaña **Etiquetas**, en **1 Hoja** (**Cambiar hoja …**), y **Insertar campo** está en **3 Diseñar** |
 | **Buscar** | abre la [Búsqueda de comandos](#simple-command-search): encontrar cualquier comando y la ayuda, también con `/` |
+| **Opciones** (engranaje, en el extremo derecho) | abre las [Opciones](20-optionen.md): ajustes del programa y del documento. Lo mismo hace **Ventana > Opciones …** (`Ctrl+J`); también la búsqueda de comandos encuentra «Opciones» |
 
 ## La barra lateral {#simple-sidebar}
 
-La barra lateral de la izquierda contiene todo lo que puede llevar a la página. Consta de una columna estrecha con nueve pestañas y, a su lado, el área que muestra la pestaña elegida. Si la ventana es baja, los botones de la columna se hacen más pequeños y, al final, solo muestran su icono; el nombre aparece entonces en la información sobre herramientas.
+La barra lateral de la izquierda contiene todo lo que puede llevar a la página. Consta de una columna estrecha con diez pestañas y, a su lado, el área que muestra la pestaña elegida. Si la ventana es baja, los botones de la columna se hacen más pequeños y, al final, solo muestran su icono; el nombre aparece entonces en la información sobre herramientas.
 
 | Pestaña | Contenido |
 |---|---|
@@ -252,6 +255,7 @@ La barra lateral de la izquierda contiene todo lo que puede llevar a la página.
 | [Fotos](#simple-fotos) | imágenes propias y las imágenes que ya están en el documento |
 | [Búsqueda de imágenes](#simple-bildersuche) | fotos e iconos libres de Internet, con autor y licencia |
 | [IA](#simple-ki) | dibujar, mejorar y ampliar imágenes con IA, quitarles el fondo, traducir textos |
+| [Etiquetas](#simple-labels) | hoja, lista, diseño e impresión de un documento de etiquetas; si no, **Crear etiquetas …** |
 | [Capas](#simple-ebenen) | los objetos de la página como lista: seleccionar, ordenar, ocultar, bloquear |
 
 Así se trabaja con la barra lateral:
@@ -316,7 +320,7 @@ Cada grupo muestra los diseños más importantes; **Ver todo ›** abre el grupo
 
 ### Diseños en «Avanzado» {#dlg-insert-layout}
 
-En «Avanzado» y en las perspectivas para quienes cambian de programa, **Insertar > Diseño …** abre los mismos diseños en el cuadro de diálogo **Insertar diseño**: búsqueda, grupos, favoritos y «Usados recientemente» como en la pestaña. Un clic coloca el diseño en la página actual y cierra el cuadro de diálogo; si la página ya contiene algo, TANGENTA pregunta como se describe arriba. **Cerrar** termina sin cambios. Para rellenar un campo de foto: selecciónelo y elija **Insertar > Imagen desde archivo …**.
+En «Avanzado» y en las perspectivas para quienes cambian de programa, **Insertar > Diseño …** abre los mismos diseños en el cuadro de diálogo **Insertar diseño**: búsqueda, grupos, favoritos y «Usados recientemente» como en la pestaña. Un clic coloca el diseño en la página actual y cierra el cuadro de diálogo; si la página ya contiene algo, TANGENTA pregunta como se describe arriba. **Cerrar** termina sin cambios. Para rellenar un campo de foto: selecciónelo y elija **Insertar > Imagen desde archivo …**. El diseño coloca además líneas guía verdes en los bordes de sus campos: fotos, textos y objetos propios se ajustan a ellas con **Ajustar a > Líneas guía**, incluso después de mover o eliminar un campo. Las líneas pertenecen al diseño: si un diseño nuevo sustituye la página, desaparecen con él, y **Deshacer** retira juntos el diseño y sus líneas. Las líneas guía propias se mantienen.
 
 ### Collage de fotos y cuadrícula {#simple-layouts-photos}
 
@@ -692,15 +696,17 @@ La pestaña **Marca** muestra la imagen corporativa de su empresa o asociación 
 | **Logotipos** | un clic inserta el logotipo |
 | **Estilos de párrafo** | los estilos del CI, como en la pestaña Texto |
 
-Si el documento no está vinculado a ningún paquete de CI, la pestaña lo indica y ofrece **Vincular paquete de CI …** (véase [Vincular un documento a un CI](17-ci-projekte.md#dlg-ci-link)). Debajo aparecen los **Colores del documento**: un clic en un color abre la selección de color, y el color elegido lo sustituye en todo el documento, en todas las páginas, en un solo paso de deshacer (como [Cambiar el color en todas partes](#simple-color-replace)).
+Sin paquete de CI, la pestaña empieza con la tarjeta **Estilo actual** (véase abajo). Debajo figuran los colores **usados en el documento**: un clic en un color abre la selección de color, y el color elegido lo sustituye en todo el documento, en todas las páginas, en un solo paso de deshacer (como [Cambiar el color en todas partes](#simple-color-replace)). Siguen los brandings y, abajo del todo, la fila **Vincular paquete de CI …** (véase [Vincular un documento a un CI](17-ci-projekte.md#dlg-ci-link)). Con paquete de CI, su tarjeta está arriba y la tarjeta **Estilo actual**, debajo.
 
 ### Estilo del documento {#simple-marke-styles}
 
-En **Estilo del documento** cambia los colores y las fuentes de todo el documento de una vez: todas las páginas, un clic, un paso de deshacer. Así adapta una plantilla en segundos a los colores de su asociación o de su empresa, también sin paquete de CI.
+La tarjeta **Estilo actual** muestra de un vistazo lo que rige en el documento: arriba el nombre del branding (o **Estilo propio**, con **(modificado)** si después ha cambiado un color o una fuente), debajo las cinco funciones de color y la fuente de títulos y de texto, y abajo una pequeña vista previa. Con la tarjeta cambia los colores y las fuentes de todo el documento de una vez: todas las páginas, un clic, un paso de deshacer. Así adapta una plantilla en segundos a los colores de su asociación o de su empresa, también sin paquete de CI.
+
+El estilo es un estado del documento y se guarda con él, aunque el documento aún esté vacío: si elige un branding, un color o una fuente, los elementos, diseños y textos nuevos salen enseguida con ese estilo. Los documentos antiguos sin estilo guardado muestran los colores y las fuentes que TANGENTA encuentra en sus objetos.
 
 #### Funciones de color {#simple-marke-roles}
 
-TANGENTA asigna los colores del documento a cinco funciones y las muestra como campos redondos:
+El estilo tiene cinco funciones de color, como campos redondos con el nombre debajo (el valor del color figura en la información sobre herramientas):
 
 | Función | Debajo del campo | Qué incluye |
 |---|---|---|
@@ -710,11 +716,11 @@ TANGENTA asigna los colores del documento a cinco funciones y las muestra como c
 | **Fondo** | Fondo | el color de fondo de las páginas o el [fondo](#simple-elemente-backgrounds) |
 | **Texto** | Texto | el color de la mayor parte del texto |
 
-Un clic en un campo abre la selección de color (con **Más colores …**); el color nuevo sustituye esa función en todo el documento. Los tonos más claros y más oscuros del mismo color cambian con él: un tono suave del color principal se convierte en un tono suave del nuevo. Un campo discontinuo significa que esa función aún falta en el documento; también entonces un clic abre la selección de color: en el fondo establece el color de fondo de las páginas, en las demás funciones los elementos, diseños y textos nuevos llevan ese color.
+Un clic en un campo abre la selección de color (con **Más colores …**); el color nuevo sustituye esa función en todo el documento. Los tonos más claros y más oscuros del mismo color cambian con él: un tono suave del color principal se convierte en un tono suave del nuevo. Aunque en el documento no haya objetos con esa función, el color rige de inmediato: en el fondo establece el color de fondo de las páginas, en las demás funciones los elementos, diseños y textos nuevos llevan ese color. Un documento sin estilo muestra para las funciones que faltan un color base discreto.
 
 #### Fuentes del documento {#simple-marke-fonts}
 
-Debajo de las funciones de color están la **fuente de títulos** (la fuente más grande del documento) y la **fuente de texto** (la que tiene más caracteres), cada una escrita con su propia fuente. Un clic abre una lista con un campo de búsqueda; la fuente elegida se aplica a todos los títulos o a todo el resto del texto, los estilos de párrafo cambian con ella, en un solo paso de deshacer. Cuentan como títulos los textos claramente más grandes que el texto corrido (al menos una cuarta parte), los párrafos con un estilo de título y los textos «Título» y «Subtítulo» de la pestaña Texto.
+Debajo de las funciones de color están la **fuente de títulos** (la fuente más grande del documento) y la **fuente de texto** (la que tiene más caracteres), cada una escrita con su propia fuente; sin texto en el documento rige la fuente guardada del estilo. Un clic abre una lista con un campo de búsqueda; la fuente elegida se aplica a todos los títulos o a todo el resto del texto, los estilos de párrafo cambian con ella, en un solo paso de deshacer. Cuentan como títulos los textos claramente más grandes que el texto corrido (al menos una cuarta parte), los párrafos con un estilo de título y los textos «Título» y «Subtítulo» de la pestaña Texto.
 
 #### Brandings {#simple-marke-brandings}
 
@@ -724,7 +730,9 @@ Si deja el ratón un momento sobre un branding, junto a la tira de páginas apar
 
 Un clic aplica el branding a todo el documento, en un solo paso de deshacer. Los colores recolorean el documento: superficies, degradados, motivos, contornos, texto, sombras de bloque, tablas y gráficos, además de los estilos de párrafo, la [paleta del documento](05-fuellung-kontur.md) y el color de fondo de las páginas. Si el documento aún no tiene fondo y el fondo de la paleta no es blanco, las páginas lo reciben como color de fondo, para que, por ejemplo, el texto claro de una paleta oscura siga siendo legible. Si, en cambio, el fondo es oscuro o de un color intenso (por ejemplo, un cartel rojo con texto blanco) y la paleta es clara, lo claro y lo oscuro se quedan como están: el fondo toma el color principal de la paleta (o su color de texto oscuro), el texto su fondo claro. Las fuentes: todos los títulos llevan la fuente de títulos, el resto del texto la fuente de texto.
 
-El branding elegido cuenta después como estilo del documento y se guarda con él: las formas, pegatinas, diseños, textos y combinaciones de fuentes nuevos llevan sus colores y fuentes. El branding elegido aparece enmarcado. Una miniatura en gris necesita una fuente que falta en su equipo; su información emergente y el aviso de arriba llevan a **Instalar fuentes …**.
+El texto sigue siendo legible: si tras el cambio de colores un texto apenas se distingue de su fondo (por ejemplo, un título en un color secundario claro sobre papel blanco), conserva su tono y se vuelve más oscuro o más claro hasta leerse bien; el texto neutro toma el color de texto o de fondo de la paleta. El texto sobre fotos y los colores corporativos de una CI se mantienen. Así, **Comprobar antes de imprimir …** no avisa de contraste débil después de un branding.
+
+El branding elegido cuenta después como estilo del documento y se guarda con él: las formas, pegatinas, diseños, textos y combinaciones de fuentes nuevos llevan sus colores y fuentes. El branding elegido aparece enmarcado mientras no lo haya modificado. Una miniatura en gris necesita una fuente que falta en su equipo; su información emergente y el aviso de arriba llevan a **Instalar fuentes …**.
 
 #### Qué se mantiene {#simple-marke-keep}
 
@@ -1093,6 +1101,111 @@ En una ventana pequeña la tira se vuelve más compacta: las miniaturas se hacen
 El contenido se escala de forma proporcional y se centra; nada se deforma. Si la relación de aspecto no coincide, queda espacio en el borde. En una foto, **Ampliar** (Ampliar la imagen con IA) completa ese espacio hasta el borde. Si el formato de página está bloqueado por el CI, TANGENTA lo indica y no cambia nada.
 
 > **Consejo:** TANGENTA convierte los formatos en píxeles a mm con 96 ppp. Al descargar como imagen, la imagen se genera exactamente con esos píxeles.
+
+## Etiquetas {#simple-labels}
+
+Para remitentes, direcciones, rótulos, frascos, lomos de carpeta, identificadores y etiquetas redondas hay en la [página de inicio](#simple-start) el mosaico **Etiquetas**. La búsqueda también lo encuentra con «adhesivo», «etiqueta de dirección» o «label». Lo mismo se inicia en cualquier momento con **Archivo > Etiquetas nuevas …**, en «Sencillo» y en «Avanzado»; allí hay además el menú **Herramientas > Etiquetas** (consulte [Etiquetas](12-dateien.md#labels)).
+
+**Dos pasos:** primero el cuadro de diálogo pregunta **¿Para qué necesita etiquetas?** Cada mosaico muestra un pequeño ejemplo: **Remitente**, **Direcciones**, **Rótulos** (cajitas, compartimentos, archivo), **Frascos y regalos**, **Lomos de carpeta**, **Identificadores**, **Inventario** (números), **Redondas y CD/DVD** y **Propias** (vacío). Después pregunta **¿Qué hoja?** Escriba en el campo de búsqueda el número del envase (por ejemplo «3474» o «L7160») o elija uno de los mosaicos. Arriba están las hojas usadas recientemente y debajo las adecuadas para su fin. **Todos los fabricantes** despliega la lista completa de unas 1500 hojas. **Crear** crea el documento: la página es una etiqueta, ya diseñada, con los colores y las fuentes del documento.
+
+En un documento de etiquetas, la barra superior muestra el tamaño como «Etiqueta 70 × 37 mm (Avery Zweckform 3474)» y, al lado, **Cambiar tamaño …**. Otra hoja se elige en la pestaña **Etiquetas**, en **1 Hoja**, con el enlace **Cambiar hoja …** (abre solo el segundo paso). Ambas cosas cambian a la vez el tamaño de todas las etiquetas de la hoja.
+
+**La pestaña «Etiquetas»:** al abrir un documento de etiquetas, a la izquierda de la barra lateral se abre la pestaña **Etiquetas** (un segundo clic en la pestaña la cierra, como las demás). Es más ancha que las otras y sigue el flujo de trabajo de arriba abajo: **1 Hoja**, **2 Lista**, **3 Diseñar**, **4 Imprimir**. En un documento normal muestra «Este documento no tiene etiquetas» y la tarjeta **Crear etiquetas …** (lo mismo que **Archivo > Etiquetas nuevas …**).
+
+**Cada etiqueta por separado:** con la sección **3 Diseñar** edita cada etiqueta por sí sola sin perder el diseño común. Aparece en todo documento de etiquetas con una página, también en los antiguos; no hay que activar nada. Los documentos antiguos de varias páginas no la tienen. Consulte [Sección 3 «Diseñar»](#simple-labels-strip).
+
+**2 Lista:** la lista es una tabla con las columnas del fin (por ejemplo Nombre, Apellido, Calle, CP, Localidad) y la columna **Cantidad** (predeterminado 1; **hoja completa** llena todas las posiciones libres). Las celdas se editan directamente; bajo la última fila, la lista crece sola. La fila elegida es la etiqueta actual. Sobre la tabla hay una fila de herramientas con iconos (el nombre figura en la información sobre herramientas) y, a la derecha, el desplazamiento **‹ 4 de 7 ›**:
+
+- **Importar …** (hoja con flecha; mientras la lista está vacía, con texto y en azul) carga una lista de Excel, Calc o un archivo CSV (con varias hojas, TANGENTA pregunta por la hoja). Después comprueba en el cuadro de diálogo [Importar lista](#simple-labels-import) si la primera fila son encabezados de columna y cómo se llaman las columnas. Si la lista ya tiene filas, pregunta: reemplazar o añadir.
+- **Etiqueta nueva** (filas con un más, `Ctrl+Intro`) crea una etiqueta nueva tras la seleccionada. Las celdas copiadas de Excel o una lista de líneas se pegan con `Ctrl+V`; crean filas.
+- **Eliminar fila** (filas con una cruz, o `Supr`) elimina las filas elegidas; con el ratón se eligen varias. **Deshacer** las recupera.
+- **Columnas** (menú) añade columnas, les cambia el nombre (también con doble clic en el encabezado de columna) o las elimina; en el mismo menú está **Generar números …**. Al cambiar el nombre, los marcadores de la etiqueta se mueven con él; si elimina una columna que la etiqueta aún necesita, la lista lo indica bajo la tabla.
+- Las filas cuyo texto no cabe en la etiqueta ni reducido figuran en naranja en la lista.
+
+**Marcadores en la etiqueta:** las columnas aparecen visibles en la etiqueta como **{Nombre}**, **{Apellido}** y así sucesivamente, con un fondo discreto (solo en pantalla, no en la impresión). Su propio texto se escribe simplemente al lado, por ejemplo «Remitente: {Nombre} {Apellido}». Una banda de aviso tras la importación lo explica una vez. Más campos se colocan así:
+
+- clic en el **encabezado de columna** de la lista, o
+- **Insertar campo** (en **3 Diseñar**): coloca el campo en el cursor de texto; sin cursor, como línea nueva en la etiqueta.
+
+Los campos vacíos no dejan una línea en blanco: una línea que solo consta de campos vacíos se omite. La etiqueta muestra los valores de la etiqueta elegida; cómo se llama un campo lo indica un aviso al situar el ratón sobre él. Si en lugar de los valores quiere ver los nombres, para rehacer la plantilla, elija en **3 Diseñar**, en **Vista**, la opción **Marcadores**; con **Datos** vuelve a ver los valores.
+
+**4 Imprimir:** la sección muestra la hoja actual entera con los datos reales como papel (Hoja 1, Hoja 2 …). Un clic en una etiqueta de la hoja lleva a esa etiqueta: la etiqueta grande salta allí. El marco de la hoja muestra la etiqueta actual y un punto naranja, una etiqueta con valores propios. Un clic en una posición libre crea una etiqueta nueva; el aviso «Clic: editar etiqueta · posición libre: etiqueta nueva» lo dice. Encima hay una fila de herramientas: a la izquierda **Posiciones usadas** con el botón del lápiz detrás y a la derecha «Hoja 1 de 2» con **‹ ›** para desplazarse (también con la rueda del ratón sobre el papel). Un clic en el lápiz (o en **Posiciones usadas**) activa el marcado: el botón queda pulsado en azul, una barra de información azul y estrecha muestra «Haga clic en las posiciones que ya tienen etiqueta pegada.», el área alrededor de la hoja recibe un borde azul y un clic en una posición de la primera hoja la marca como **ya usada** (un segundo clic la libera de nuevo). **Listo** en la barra de información o un segundo clic en el lápiz lo termina; después figura allí, por ejemplo, «Posiciones usadas: 9». Así sigue imprimiendo una hoja empezada. Abajo a la derecha, **Prueba de impresión** imprime en papel normal con los bordes de todas las etiquetas e **Imprimir …** (azul) imprime las hojas; durante el marcado, ambos esperan.
+
+### Sección 3 «Diseñar» {#simple-labels-strip}
+
+La sección **3 Diseñar** está en la pestaña **Etiquetas** y, en las demás perspectivas, en la ventana acoplable **Etiquetas** ([Etiquetas](12-dateien.md#labels-dock)). Solo contiene lo que afecta al aspecto de la etiqueta: arriba una fila de herramientas y debajo tres filas con el rótulo a la izquierda y la opción a la derecha:
+
+- **Insertar campo** (menú): coloca un campo de la lista en la etiqueta, por ejemplo {Nombre}.
+- **Como las demás:** deshace todos los valores propios de la etiqueta actual. El botón solo está activo si la etiqueta tiene valores propios.
+- **Vista:** **Datos** muestra en la etiqueta los valores de la lista (predeterminado), **Marcadores** los campos como {Nombre}, con fondo discreto (solo en pantalla). En **Marcadores**, la herramienta de texto edita directamente la plantilla. La elección vale para el documento y se conserva al guardar.
+- **Se aplica a:** **Todas** o **Solo esta**, véase abajo.
+- **Diseño:** la selección para una hoja mixta, véase abajo.
+
+El desplazamiento forma parte de la lista: **‹ 4 de 12 ›** está a la derecha, en la fila de herramientas justo sobre la tabla. También puede escribir el número para saltar directamente allí. `Re Pág` y `Av Pág` también recorren las etiquetas; hacer clic en una fila de la lista o en una etiqueta de la hoja lleva igualmente allí. Cuántas veces se imprime una etiqueta figura en la columna **Cantidad** de la tabla (**hoja completa** llena todas las posiciones libres). **Etiqueta nueva** sobre la tabla (`Ctrl+Intro`, también al escribir) crea una etiqueta nueva tras la actual y cambia a **Solo esta**: los campos de la lista (dirección, nombre) quedan vacíos, la primera celda queda abierta para escribir; los textos fijos del diseño se conservan. Lo mismo hace un clic en una posición libre de la hoja. Un documento sin lista (por ejemplo, Remitente) muestra la fila **Cantidad** y obtiene la lista con el enlace **Crear lista**.
+
+**La lista se rellena sola:** si con **Solo esta** escribe un texto propio en una etiqueta, la lista obtiene por sí sola una columna con el nombre del campo de texto (por ejemplo «Título») y el texto en la fila de esa etiqueta. A la inversa, una celda de la lista cambia la etiqueta de esa fila. En la lista, un valor propio de la etiqueta figura en **negrita** y un texto que hereda del diseño («como todas»), en **gris**. Varias filas de Excel, de un correo o de unas notas se pegan con `Ctrl+V` en la lista: cada línea se convierte en una etiqueta y, como con **Etiqueta nueva**, toma las demás columnas de la fila superior (por ejemplo el año de los lomos de carpeta). Un archivo CSV se carga como hasta ahora con **Importar …**.
+
+**Valores de campo en la etiqueta:** la etiqueta muestra los valores en lugar de los marcadores. Si escribe en un valor, cambia el valor de esa etiqueta, por ejemplo una errata en una dirección; el marcador se conserva para todas las demás. Las letras y cifras al final de un valor pertenecen al valor. El texto que inserta al principio de un valor o que cierra con un espacio o un signo de puntuación pasa a ser texto fijo y no parte del valor. Si se sustituye una selección que abarca dos campos, ambos campos se conservan y el texto nuevo es texto fijo. Si borra un valor por completo (o una selección que lo abarca entero), quita el campo de la etiqueta: con **Todas**, del diseño; con **Solo esta**, de la plantilla de esa etiqueta. Los datos de la lista se conservan, en todas las filas; la línea de aviso lo dice («Campo {Calle} quitado de la etiqueta (para todas). Los datos de la lista se conservan.»). Lo mismo vale para un {marcador} borrado en la vista **Marcadores**. Vaciar una celda y eliminar una columna solo se hace en la lista (**Columnas › Eliminar columna**, también clic derecho en el encabezado de columna; si la columna tiene datos, TANGENTA pregunta).
+
+**Escribir marcadores nuevos:** si en la vista **Datos** o **Marcadores** escribe simplemente {Calle} en un texto (texto de campo, texto vinculado o texto fijo), se convierte en un marcador; no importa si escribe en mayúsculas o minúsculas. Si la columna existe, **Datos** muestra enseguida los valores. Si no existe, TANGENTA crea la columna vacía en la lista cuando esta está vacía o se escribió a mano («Columna nueva «Calle» en la lista: introduzca allí los valores.», con el enlace **Deshacer**); si se ha equivocado y corrige el marcador, TANGENTA vuelve a quitar sola la columna vacía. Las columnas con datos o procedentes de una importación, TANGENTA nunca las quita sola. En una lista importada (CSV o Excel) no se crea ninguna columna nueva: el marcador queda como campo desconocido (color de advertencia en pantalla) en la etiqueta y se imprime vacío; la línea de aviso indica las columnas existentes. Ningún marcador se pierde en silencio.
+
+**Se aplica a:** **Todas** o **Solo esta** indica a qué afecta un cambio:
+
+| Usted cambia | **Todas** | **Solo esta** |
+|---|---|---|
+| Escribir texto | vale para todas las que no tienen texto propio en ese lugar | vale solo aquí |
+| Color, fuente, tamaño, posición | todas las que no tienen color o fuente propios, etc. | solo aquí; la etiqueta recibe un punto en la hoja |
+| Cambiar una imagen o un símbolo, añadir, mover o eliminar un objeto, mostrar y ocultar | todas | solo aquí (por ejemplo, una estrella solo en «Importante») |
+| Campo de la lista ({Nombre}) | el marcador vale para todas | corregir el valor de esa fila |
+
+Si con **Todas** algunas etiquetas tienen un valor propio, lo conservan y bajo la sección figura, por ejemplo, «Las etiquetas 4 y 7 conservan su propio color · **Cambiar también allí**». El enlace aplica el cambio también allí (un paso de deshacer). El aviso desaparece tras unos segundos o en el siguiente cambio. **Como las demás** deshace todo lo propio de una etiqueta; un clic derecho en un objeto con valores propios ofrece **Como en todas** solo para ese objeto.
+
+**Valor predeterminado de «Se aplica a»:** depende del fin. Con **Rótulos**, **Lomos de carpeta**, **Frascos y regalos**, **Redondas y CD/DVD** y **Propias** está en **Solo esta**, porque allí cada etiqueta es distinta. Con **Remitente**, **Direcciones**, **Identificadores** e **Inventario** está en **Todas**, porque allí la diferencia viene de la lista. Su elección queda guardada en el documento.
+
+**Deshacer:** un cambio de etiqueta y la modificación posterior son juntos un paso de deshacer; un cambio solo es el paso **Cambiar de etiqueta**.
+
+**Diseños (hoja mixta):** todas las etiquetas de una hoja tienen el mismo tamaño, pero no siempre el mismo diseño: por ejemplo, un remitente y varias cajitas en la misma hoja. La selección **Diseño** abre el menú: elija un diseño (el menú salta a su primera etiqueta), cree uno nuevo con **+ Nuevo diseño (copia del actual)** o **+ Nuevo diseño (vacío)** (con una primera etiqueta detrás), cámbiele el nombre con **Cambiar nombre del diseño …** o elimínelo con **Eliminar diseño**. Solo se puede eliminar si ninguna etiqueta usa ya el diseño. **Todas** vale entonces para las etiquetas del diseño de la etiqueta actual. Imprimir, PDF y la vista previa de la hoja mezclan los diseños en el orden de la lista. Si cambia el tamaño de la etiqueta (**Cambiar tamaño …** o **Cambiar hoja …**), vale para todos los diseños a la vez, en un solo paso de deshacer.
+
+### La lista y las hojas {#simple-labels-list}
+
+La pestaña **Etiquetas** sigue el flujo de trabajo **1 Hoja, 2 Lista, 3 Diseñar, 4 Imprimir**; las secciones van una bajo otra y la pestaña se desplaza si falta espacio. Cada encabezado indica a la derecha un resumen discreto (tamaño y número por hoja, filas y archivo, etiquetas y hojas). Los comandos están como iconos planos en una fila de herramientas cada uno y las opciones, como filas con rótulo; solo **Prueba de impresión** e **Imprimir …** son botones con marco. Cada comando aparece exactamente una vez. En «Avanzado», la misma columna está en la ventana acoplable **Etiquetas** con barra de título (se puede cerrar y mover, también flotante) y allí las secciones se pliegan y despliegan; consulte [Etiquetas](12-dateien.md#labels-dock).
+
+### Importar lista {#simple-labels-import}
+
+Tras elegir el archivo, el cuadro de diálogo **Importar lista** muestra las primeras filas de la tabla antes de aceptar nada:
+
+- **La primera fila contiene los encabezados de columna:** TANGENTA propone la marca; puede cambiarla. La vista previa muestra enseguida si la primera fila es un encabezado o ya una dirección.
+- **Campo:** sobre cada columna figura el nombre del campo. Procede del encabezado; sin encabezado, TANGENTA lo deduce del contenido (cuatro o cinco cifras dan **CP**, el texto siguiente **Localidad**, el texto con número de casa **Calle**, con @ **Correo electrónico**); si no, la columna se llama «Columna A», «Columna B» y así sucesivamente. Elija un nombre conocido (Nombre, Apellido, Empresa, Calle, CP, Localidad, País …) o escriba uno propio. **(no importar)** omite la columna.
+- Los nombres pasan a ser las columnas de la lista y, con ello, los marcadores de la etiqueta, por ejemplo {CP}.
+- Bajo la vista previa figuran el archivo, en CSV el separador detectado y la codificación, y el número de direcciones.
+
+**Importar** acepta la lista y adapta la etiqueta a sus columnas: un bloque de dirección sin modificar se reconstruye a partir de las columnas de la lista (una línea por columna; Nombre y Apellido o CP y Localidad en una línea); en un texto editado por usted, los marcadores se ajustan a las columnas y los marcadores sin columna se quitan de la etiqueta; un aviso sobre la etiqueta indica qué se quitó o aún falta. Todo ello se puede deshacer en un solo paso. **Cancelar** lo deja todo como estaba. Quien al crear las etiquetas haya hecho clic en **Más tarde** carga la lista con **Importar …** en la pestaña **Etiquetas** (en «Avanzado», en la ventana acoplable) o en **Herramientas > Etiquetas > Importar lista …**.
+
+### Mi dirección para etiquetas de remitente {#simple-labels-address}
+
+En la primera etiqueta de remitente, TANGENTA pregunta una vez por nombre, calle, CP y localidad. Con **Recordar** valen para todas las etiquetas siguientes; puede cambiarlas en **Opciones > Global > Mi dirección**.
+
+### Generar números {#simple-labels-numbers}
+
+**Generar números …** crea números correlativos en la lista: prefijo (por ejemplo «INV-»), desde, hasta y dígitos.
+
+### Los tres casos habituales {#simple-labels-cases}
+
+**Una hoja de etiquetas de remitente:** fin **Remitente**, elegir la hoja, **Crear**. Su dirección ya está en la etiqueta: procede de **Opciones > Global > Mi dirección** y, si no, del beneficiario de la factura QR; si no hay nada guardado, TANGENTA pregunta una vez. La misma etiqueta está en todas las posiciones de la hoja; la **Cantidad** determina cuántas veces se imprime. **Imprimir** da la hoja.
+
+**Etiquetas de destinatario a partir de una lista de direcciones:** fin **Direcciones**, elegir la hoja, **Crear**, después **Importar …** y elegir el archivo CSV o Excel. La etiqueta contiene las columnas como marcadores y muestra los valores de la etiqueta actual; si en la etiqueta ya hay una dirección de ejemplo de su lista, TANGENTA la convierte en marcadores. Con **‹ ›** sobre la lista recorre las etiquetas. Las filas que no necesita, las elimina. Si la hoja está empezada, active con el lápiz junto a **Posiciones usadas** el marcado y haga clic en las posiciones usadas de la hoja. **Imprimir …** da todas las hojas.
+
+**Nombres para cajitas de archivo a partir de una lista escrita:** fin **Rótulos**, elegir la hoja, **Crear**. Escriba los nombres en la columna **Texto** de la lista, uno por fila. El texto de la etiqueta se hace más pequeño con nombres largos y se mantiene grande con los cortos. Para números correlativos (por ejemplo INV-001 a INV-120), con el fin **Inventario** está el botón **Generar números …**: prefijo, desde, hasta y dígitos.
+
+**Diez lomos de carpeta, cada uno distinto:** fin **Lomos de carpeta**, elegir la hoja, **Crear**. **Se aplica a** ya está en **Solo esta**. Escriba en la etiqueta 1 «Facturas» y «2027»; para el año, elija **Todas** y valdrá para todas las carpetas. Con `Ctrl+Intro` crea la etiqueta siguiente y escribe «Justificantes» encima. Así hasta la etiqueta 10. En «Impuestos» elija rojo y escriba «2026» (solo esta etiqueta). **Imprimir …** da 2 hojas (7 y 3 etiquetas); el resto queda libre.
+
+**Frascos de mermelada:** fin **Frascos y regalos**, elegir la hoja. Etiqueta 1: «Fresa» y la imagen de una fresa. `Ctrl+Intro`, «Albaricoque», cambiar la imagen, color de banda naranja (solo esta). Con **Todas** pone «Julio 2027» en la fecha; vale para todas las variedades. Ponga la **Cantidad** de cada variedad en 6 e imprima.
+
+**Cajitas de archivo:** fin **Rótulos**, elegir la hoja. Copie los nombres de sus notas y péguelos en la lista: cada fila pasa a ser una etiqueta. En «Pilas» añada el símbolo del rayo (solo esa etiqueta). Si la hoja está empezada, haga clic en **4 Imprimir** en el lápiz junto a **Posiciones usadas**, haga clic en las posiciones usadas y termine con **Listo**. Después imprima.
+
+**Descargar:** en un documento de etiquetas, **PDF para la imprenta** y **PDF para enviar** dan las hojas de etiquetas para imprimir, con todas las filas por la cantidad y sin las posiciones usadas. Las imágenes (PNG, JPG) y SVG siguen siendo un archivo por etiqueta.
+
+> **Consejo:** imprima primero con **Prueba de impresión** en papel normal y colóquelo a contraluz sobre la hoja de etiquetas. Más información en «Avanzado»: [Etiquetas](12-dateien.md#labels).
 
 ## Descargar {#simple-download}
 

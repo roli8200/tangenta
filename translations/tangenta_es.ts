@@ -3927,43 +3927,43 @@
     </message>
     <message>
         <source>Druckeinstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustes de impresión</translation>
     </message>
     <message>
         <source>Seite %1 und Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>La página %1 y el papel tienen distinta orientación</translation>
     </message>
     <message>
         <source>%1 Seiten und das Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 páginas y el papel tienen distinta orientación</translation>
     </message>
     <message>
-        <source>Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Anpassen (je Seite)», damit sich das Papier nach der Seite richtet.</source>
-        <translation type="unfinished"></translation>
+        <source>Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Ausrichtung anpassen», damit sich das Papier nach der Seite richtet.</source>
+        <translation>La orientación del papel es fija (página %1). Elija «Ajustar orientación» para que el papel se adapte a la página.</translation>
     </message>
     <message>
         <source>Seite %1 ist grösser als das Papier</source>
-        <translation type="unfinished"></translation>
+        <translation>La página %1 es más grande que el papel</translation>
     </message>
     <message>
         <source>%1 Seiten sind grösser als das Papier</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 páginas son más grandes que el papel</translation>
     </message>
     <message>
         <source>Bei dieser Grösse wird der Rand abgeschnitten (Seite %1). Wählen Sie «An Papier anpassen» oder ein grösseres Papier.</source>
-        <translation type="unfinished"></translation>
+        <translation>Con este tamaño se recorta el borde (página %1). Elija «Ajustar al papel» o un papel más grande.</translation>
     </message>
     <message>
         <source>Verkleinert auf %1 %</source>
-        <translation type="unfinished"></translation>
+        <translation>Reducido al %1 %</translation>
     </message>
     <message>
         <source>Seite %1 wird kleiner als das Original gedruckt.</source>
-        <translation type="unfinished"></translation>
+        <translation>La página %1 se imprime más pequeña que el original.</translation>
     </message>
     <message>
         <source>TANGENTA-Standard</source>
-        <translation type="unfinished">Predeterminado de TANGENTA</translation>
+        <translation>Estándar de TANGENTA</translation>
     </message>
 </context>
 <context>
@@ -4131,11 +4131,11 @@
     </message>
     <message>
         <source>Eigenes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta propia</translation>
     </message>
     <message>
         <source>Eigene Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiquetas propias</translation>
     </message>
 </context>
 <context>
@@ -6636,7 +6636,7 @@ Se devuelve el valor de la última expresión (para datos usar JSON.stringify(..
     </message>
     <message>
         <source>Feld: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Campo: %1</translation>
     </message>
     <message>
         <source>Link: %1</source>
@@ -9509,15 +9509,15 @@ Clic izquierdo: quitar relleno · Clic derecho: quitar contorno</translation>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">Etiquetas</translation>
+        <translation>Etiquetas</translation>
     </message>
     <message>
         <source>Etikettenbögen (zum Drucken)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hojas de etiquetas (para imprimir)</translation>
     </message>
     <message>
         <source>Einzelne Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiquetas individuales</translation>
     </message>
     <message>
         <source> dpi</source>
@@ -10949,571 +10949,571 @@ doble clic añade uno, Supr lo elimina</translation>
     <name>vek::LabelCatalogWidget</name>
     <message>
         <source>Suchen: Hersteller, Nummer oder Grösse (L7160, 70 x 37, rund)</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscar: fabricante, número o tamaño (L7160, 70 x 37, redonda)</translation>
     </message>
     <message>
         <source>Etikettenarten</source>
-        <translation type="unfinished">Tipos de etiqueta</translation>
+        <translation>Tipos de etiqueta</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelImportDialog</name>
     <message>
         <source>Anrede</source>
-        <translation type="unfinished"></translation>
+        <translation>Tratamiento</translation>
     </message>
     <message>
         <source>Vorname</source>
-        <translation type="unfinished">Nombre</translation>
+        <translation>Nombre</translation>
     </message>
     <message>
         <source>Nachname</source>
-        <translation type="unfinished"></translation>
+        <translation>Apellido</translation>
     </message>
     <message>
         <source>Firma</source>
-        <translation type="unfinished">Empresa</translation>
+        <translation>Empresa</translation>
     </message>
     <message>
         <source>Strasse</source>
-        <translation type="unfinished"></translation>
+        <translation>Calle</translation>
     </message>
     <message>
         <source>PLZ</source>
-        <translation type="unfinished">Código postal</translation>
+        <translation>CP</translation>
     </message>
     <message>
         <source>Ort</source>
-        <translation type="unfinished"></translation>
+        <translation>Localidad</translation>
     </message>
     <message>
         <source>Land</source>
-        <translation type="unfinished"></translation>
+        <translation>País</translation>
     </message>
     <message>
         <source>E-Mail</source>
-        <translation type="unfinished">Correo electrónico</translation>
+        <translation>Correo electrónico</translation>
     </message>
     <message>
         <source>Telefon</source>
-        <translation type="unfinished">Teléfono</translation>
+        <translation>Teléfono</translation>
     </message>
     <message>
         <source>Text</source>
-        <translation type="unfinished">Texto</translation>
+        <translation>Texto</translation>
     </message>
     <message>
         <source>(nicht übernehmen)</source>
-        <translation type="unfinished"></translation>
+        <translation>(no importar)</translation>
     </message>
     <message>
         <source>Spalte %1</source>
-        <translation type="unfinished">Columna %1</translation>
+        <translation>Columna %1</translation>
     </message>
     <message>
         <source>PLZ Ort</source>
-        <translation type="unfinished">C.P. Localidad</translation>
+        <translation>CP Localidad</translation>
     </message>
     <message>
         <source>Liste importieren</source>
-        <translation type="unfinished"></translation>
+        <translation>Importar lista</translation>
     </message>
     <message>
         <source>Prüfen Sie, wie TANGENTA die Liste versteht. Der Name über einer Spalte wird zum Platzhalter im Etikett, z. B. {PLZ}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Compruebe cómo interpreta TANGENTA la lista. El nombre sobre una columna se convierte en el marcador de posición de la etiqueta, p. ej. {CP}.</translation>
     </message>
     <message>
         <source>Erste Zeile enthält die Spaltenüberschriften</source>
-        <translation type="unfinished"></translation>
+        <translation>La primera fila contiene los encabezados de columna</translation>
     </message>
     <message>
         <source>Blatt: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja: %1</translation>
     </message>
     <message>
         <source>Semikolon</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto y coma</translation>
     </message>
     <message>
         <source>Komma</source>
-        <translation type="unfinished"></translation>
+        <translation>Coma</translation>
     </message>
     <message>
         <source>Tabulator</source>
-        <translation type="unfinished"></translation>
+        <translation>Tabulación</translation>
     </message>
     <message>
         <source>Trennzeichen: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Separador: %1</translation>
     </message>
     <message>
         <source>Zeichensatz: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Codificación: %1</translation>
     </message>
     <message>
         <source>Importieren</source>
-        <translation type="unfinished">Importar</translation>
+        <translation>Importar</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancelar</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Feld</source>
-        <translation type="unfinished"></translation>
+        <translation>Campo</translation>
     </message>
     <message>
         <source>Überschrift</source>
-        <translation type="unfinished">Título</translation>
+        <translation>Encabezado</translation>
     </message>
     <message>
         <source>Name des Felds; wählen oder selbst eintippen</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre del campo; elíjalo o escríbalo</translation>
     </message>
     <message>
         <source>1 Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>1 dirección</translation>
     </message>
     <message>
         <source>%1 Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 direcciones</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelMyAddressDialog</name>
     <message>
         <source>Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>Mi dirección</translation>
     </message>
     <message>
         <source>Wie lautet Ihre Absenderadresse? Sie steht dann auf allen Absenderetiketten.</source>
-        <translation type="unfinished"></translation>
+        <translation>¿Cuál es su dirección de remitente? Aparecerá en todas las etiquetas de remitente.</translation>
     </message>
     <message>
         <source>Name oder Firma</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre o empresa</translation>
     </message>
     <message>
         <source>Strasse und Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>Calle y número</translation>
     </message>
     <message>
         <source>PLZ</source>
-        <translation type="unfinished">Código postal</translation>
+        <translation>CP</translation>
     </message>
     <message>
         <source>Ort</source>
-        <translation type="unfinished"></translation>
+        <translation>Localidad</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Nombre:</translation>
+        <translation>Nombre:</translation>
     </message>
     <message>
         <source>Strasse:</source>
-        <translation type="unfinished">Calle:</translation>
+        <translation>Calle:</translation>
     </message>
     <message>
         <source>PLZ und Ort:</source>
-        <translation type="unfinished">Código postal y localidad:</translation>
+        <translation>CP y localidad:</translation>
     </message>
     <message>
         <source>Merken (zu ändern unter Optionen › Global › Meine Adresse)</source>
-        <translation type="unfinished"></translation>
+        <translation>Recordar (se cambia en Opciones › Global › Mi dirección)</translation>
     </message>
     <message>
         <source>Weiter</source>
-        <translation type="unfinished">Siguiente</translation>
+        <translation>Siguiente</translation>
     </message>
     <message>
         <source>Später</source>
-        <translation type="unfinished">Más tarde</translation>
+        <translation>Más tarde</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelOptionsPanel</name>
     <message>
         <source>Etikett anpassen …</source>
-        <translation type="unfinished">Personalizar etiqueta …</translation>
+        <translation>Personalizar etiqueta …</translation>
     </message>
     <message>
         <source>Beim Drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Al imprimir</translation>
     </message>
     <message>
         <source>Für angebrochene Bögen: das erste Etikett, das bedruckt wird. Frühere Plätze bleiben leer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Para hojas ya empezadas: la primera etiqueta que se imprime. Las posiciones anteriores quedan vacías.</translation>
     </message>
     <message>
         <source>Beginnen bei Etikett Nr.:</source>
-        <translation type="unfinished"></translation>
+        <translation>Empezar en la etiqueta n.º:</translation>
     </message>
     <message>
         <source>belegt ein Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>ocupa una etiqueta</translation>
     </message>
     <message>
         <source>füllt den ganzen Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>llena toda la hoja</translation>
     </message>
     <message>
         <source>wird mehrfach gedruckt</source>
-        <translation type="unfinished"></translation>
+        <translation>se imprime varias veces</translation>
     </message>
     <message>
         <source> mal</source>
-        <translation type="unfinished"></translation>
+        <translation> veces</translation>
     </message>
     <message>
         <source>Jede Seite:</source>
-        <translation type="unfinished"></translation>
+        <translation>Cada página:</translation>
     </message>
     <message>
         <source>Etikettenränder mitdrucken (Probedruck auf Papier)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimir también los bordes de las etiquetas (prueba en papel)</translation>
     </message>
     <message>
         <source>Etikettendaten: gLabels-Vorlagendatenbank (MIT-Lizenz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Datos de las etiquetas: base de plantillas de gLabels (licencia MIT)</translation>
     </message>
     <message>
         <source>Benutzerdefiniert</source>
-        <translation type="unfinished">Personalizado</translation>
+        <translation>Personalizado</translation>
     </message>
     <message>
         <source>Kein Etikett gewählt.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ninguna etiqueta seleccionada.</translation>
     </message>
     <message>
         <source> (angepasst)</source>
-        <translation type="unfinished"></translation>
+        <translation> (ajustada)</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelSectionHeader</name>
     <message>
         <source>Abschnitt zuklappen</source>
-        <translation type="unfinished"></translation>
+        <translation>Contraer sección</translation>
     </message>
     <message>
         <source>Abschnitt aufklappen</source>
-        <translation type="unfinished"></translation>
+        <translation>Expandir sección</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStock</name>
     <message>
         <source>Durchmesser %1 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Diámetro %1 mm</translation>
     </message>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 por hoja</translation>
     </message>
     <message>
         <source> mm, %1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation> mm, %1 por hoja</translation>
     </message>
     <message>
         <source>Das Etikett braucht eine Breite und eine Höhe.</source>
-        <translation type="unfinished"></translation>
+        <translation>La etiqueta necesita un ancho y un alto.</translation>
     </message>
     <message>
         <source>Die Etiketten passen nicht auf den Bogen: Etikett %1 ragt über den Rand.</source>
-        <translation type="unfinished"></translation>
+        <translation>Las etiquetas no caben en la hoja: la etiqueta %1 sobresale del borde.</translation>
     </message>
     <message>
         <source>Die Abstände dürfen nicht negativ sein.</source>
-        <translation type="unfinished"></translation>
+        <translation>Las separaciones no pueden ser negativas.</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStockDialog</name>
     <message>
         <source>Etikett anpassen</source>
-        <translation type="unfinished">Personalizar etiqueta</translation>
+        <translation>Personalizar etiqueta</translation>
     </message>
     <message>
         <source>Eigene Grösse …</source>
-        <translation type="unfinished">Tamaño personalizado …</translation>
+        <translation>Tamaño personalizado …</translation>
     </message>
     <message>
         <source>Bogen:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja:</translation>
     </message>
     <message>
         <source>Bogenbreite:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ancho de la hoja:</translation>
     </message>
     <message>
         <source>Bogenhöhe:</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto de la hoja:</translation>
     </message>
     <message>
         <source>Rechteck</source>
-        <translation type="unfinished">Rectángulo</translation>
+        <translation>Rectángulo</translation>
     </message>
     <message>
         <source>Rund</source>
-        <translation type="unfinished"></translation>
+        <translation>Redondo</translation>
     </message>
     <message>
         <source>Oval</source>
-        <translation type="unfinished">Óvalo</translation>
+        <translation>Óvalo</translation>
     </message>
     <message>
         <source>CD/DVD</source>
-        <translation type="unfinished"></translation>
+        <translation>CD/DVD</translation>
     </message>
     <message>
         <source>Form:</source>
-        <translation type="unfinished">Forma:</translation>
+        <translation>Forma:</translation>
     </message>
     <message>
         <source>Etikettbreite:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ancho de la etiqueta:</translation>
     </message>
     <message>
         <source>Etiketthöhe:</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto de la etiqueta:</translation>
     </message>
     <message>
         <source>Durchmesser:</source>
-        <translation type="unfinished">Diámetro:</translation>
+        <translation>Diámetro:</translation>
     </message>
     <message>
         <source>Lochdurchmesser:</source>
-        <translation type="unfinished"></translation>
+        <translation>Diámetro del orificio:</translation>
     </message>
     <message>
         <source>Eckenradius:</source>
-        <translation type="unfinished"></translation>
+        <translation>Radio de esquina:</translation>
     </message>
     <message>
         <source>Spalten:</source>
-        <translation type="unfinished">Columnas:</translation>
+        <translation>Columnas:</translation>
     </message>
     <message>
         <source>Zeilen:</source>
-        <translation type="unfinished">Filas:</translation>
+        <translation>Filas:</translation>
     </message>
     <message>
         <source>Automatische Ränder (Raster zentriert)</source>
-        <translation type="unfinished"></translation>
+        <translation>Márgenes automáticos (cuadrícula centrada)</translation>
     </message>
     <message>
         <source>Automatischer Abstand</source>
-        <translation type="unfinished"></translation>
+        <translation>Separación automática</translation>
     </message>
     <message>
         <source>Gleiche Ränder</source>
-        <translation type="unfinished"></translation>
+        <translation>Márgenes iguales</translation>
     </message>
     <message>
         <source>Rand links:</source>
-        <translation type="unfinished"></translation>
+        <translation>Margen izquierdo:</translation>
     </message>
     <message>
         <source>Rand rechts:</source>
-        <translation type="unfinished"></translation>
+        <translation>Margen derecho:</translation>
     </message>
     <message>
         <source>Rand oben:</source>
-        <translation type="unfinished">Margen superior:</translation>
+        <translation>Margen superior:</translation>
     </message>
     <message>
         <source>Rand unten:</source>
-        <translation type="unfinished">Margen inferior:</translation>
+        <translation>Margen inferior:</translation>
     </message>
     <message>
         <source>Abstand waagrecht:</source>
-        <translation type="unfinished">Separación horizontal:</translation>
+        <translation>Separación horizontal:</translation>
     </message>
     <message>
         <source>Abstand senkrecht:</source>
-        <translation type="unfinished">Separación vertical:</translation>
+        <translation>Separación vertical:</translation>
     </message>
     <message numerus="yes">
         <source>Dieses Etikett hat %n weitere(n) Platz/Plätze ausserhalb des Rasters; sie bleiben erhalten.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Esta etiqueta tiene %n posición más fuera de la cuadrícula; se conserva.</numerusform>
+            <numerusform>Esta etiqueta tiene %n posiciones más fuera de la cuadrícula; se conservan.</numerusform>
         </translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancelar</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Als eigenes Etikett speichern …</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar como etiqueta propia …</translation>
     </message>
     <message>
         <source>Löschen</source>
-        <translation type="unfinished">Eliminar</translation>
+        <translation>Eliminar</translation>
     </message>
     <message>
         <source>Der Bogen braucht mindestens ein Etikett.</source>
-        <translation type="unfinished"></translation>
+        <translation>La hoja necesita al menos una etiqueta.</translation>
     </message>
     <message>
         <source>Mein Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Mi etiqueta</translation>
     </message>
     <message>
         <source>Als eigenes Etikett speichern</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar como etiqueta propia</translation>
     </message>
     <message>
         <source>Name des Etiketts:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre de la etiqueta:</translation>
     </message>
     <message>
         <source>Eigenes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta propia</translation>
     </message>
     <message>
         <source>Benutzerdefiniert</source>
-        <translation type="unfinished">Personalizado</translation>
+        <translation>Personalizado</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStrip</name>
     <message>
         <source>Voriges Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta anterior</translation>
     </message>
     <message>
         <source>Voriges Etikett (Bild↑)</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta anterior (Re Pág)</translation>
     </message>
     <message>
         <source>Nächstes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta siguiente</translation>
     </message>
     <message>
         <source>Nächstes Etikett (Bild↓)</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta siguiente (Av Pág)</translation>
     </message>
     <message>
         <source>Nummer des Etiketts eingeben, um dorthin zu springen</source>
-        <translation type="unfinished"></translation>
+        <translation>Escriba el número de una etiqueta para ir directamente a ella</translation>
     </message>
     <message>
         <source>Etikettnummer</source>
-        <translation type="unfinished"></translation>
+        <translation>Número de etiqueta</translation>
     </message>
     <message>
         <source>Daten</source>
-        <translation type="unfinished">Datos</translation>
+        <translation>Datos</translation>
     </message>
     <message>
         <source>Das Etikett zeigt die Werte der Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>La etiqueta muestra los valores de la lista</translation>
     </message>
     <message>
         <source>Platzhalter</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcadores</translation>
     </message>
     <message>
         <source>Das Etikett zeigt die Felder als {Name}, z. B. {Vorname}: so baut man die Vorlage um und tippt neue Felder</source>
-        <translation type="unfinished"></translation>
+        <translation>La etiqueta muestra los campos como {Campo}, p. ej. {Nombre}: así se modifica la plantilla y se escriben campos nuevos</translation>
     </message>
     <message>
         <source>Alle</source>
-        <translation type="unfinished"></translation>
+        <translation>Todas</translation>
     </message>
     <message>
         <source>Änderungen gelten für alle Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Los cambios afectan a todas las etiquetas</translation>
     </message>
     <message>
         <source>Nur dieses</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo esta</translation>
     </message>
     <message>
         <source>Änderungen gelten nur für dieses Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Los cambios solo afectan a esta etiqueta</translation>
     </message>
     <message>
         <source>Wie die anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>Como las demás</translation>
     </message>
     <message>
         <source>Dieses Etikett wieder wie die anderen machen: seine eigenen Werte entfallen</source>
-        <translation type="unfinished"></translation>
+        <translation>Volver a dejar esta etiqueta como las demás: se pierden sus valores propios</translation>
     </message>
     <message>
         <source>Mehrere Gestaltungen auf einem Bogen: wählen, neu anlegen, umbenennen, löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Varios diseños en una hoja: elegir, crear, cambiar de nombre, eliminar</translation>
     </message>
     <message>
         <source>Gestaltung</source>
-        <translation type="unfinished">Diseño</translation>
+        <translation>Diseño</translation>
     </message>
     <message>
         <source>+ Neue Gestaltung (Kopie der aktuellen)</source>
-        <translation type="unfinished"></translation>
+        <translation>+ Nuevo diseño (copia del actual)</translation>
     </message>
     <message>
         <source>+ Neue Gestaltung (leer)</source>
-        <translation type="unfinished"></translation>
+        <translation>+ Nuevo diseño (vacío)</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar nombre del diseño …</translation>
     </message>
     <message>
         <source>Gestaltung löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar diseño</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Insertar campo</translation>
     </message>
     <message>
         <source>Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}</source>
-        <translation type="unfinished"></translation>
+        <translation>Colocar un campo de la lista en la etiqueta, p. ej. {Nombre}</translation>
     </message>
     <message>
         <source>Anzeige</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista</translation>
     </message>
     <message>
         <source>Gilt für</source>
-        <translation type="unfinished"></translation>
+        <translation>Se aplica a</translation>
     </message>
     <message>
         <source> von %1</source>
-        <translation type="unfinished"></translation>
+        <translation> de %1</translation>
     </message>
     <message>
         <source>%1 von %2</source>
-        <translation type="unfinished">%1 de %2</translation>
+        <translation>%1 de %2</translation>
     </message>
     <message>
         <source>Gestaltung 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Diseño 1</translation>
     </message>
     <message>
         <source>Gestaltung «%1»: wählen, neu anlegen, umbenennen, löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Diseño «%1»: elegir, crear, cambiar de nombre, eliminar</translation>
     </message>
     <message>
         <source>%1 (%2 Etiketten)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2 etiquetas)</translation>
     </message>
     <message>
         <source>Eine Gestaltung lässt sich nur löschen, wenn kein Etikett sie braucht</source>
-        <translation type="unfinished"></translation>
+        <translation>Un diseño solo se puede eliminar si ninguna etiqueta lo usa</translation>
     </message>
     <message>
         <source>Auch dort ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar también allí</translation>
     </message>
     <message>
         <source>Rückgängig</source>
-        <translation type="unfinished">Deshacer</translation>
+        <translation>Deshacer</translation>
     </message>
 </context>
 <context>
@@ -12695,7 +12695,7 @@ TANGENTA procesa las imágenes internamente con 16 bits por canal (datos RAW de 
     </message>
     <message>
         <source>Einstellungen Voreinstellungen Preferences Settings Zahnrad</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustes Preferencias Configuración Preferences Settings Engranaje</translation>
     </message>
     <message>
         <source>Schriften &amp;installieren …</source>
@@ -14311,39 +14311,39 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">Etiquetas</translation>
+        <translation>Etiquetas</translation>
     </message>
     <message>
         <source>3  Gestalten</source>
-        <translation type="unfinished"></translation>
+        <translation>3  Diseñar</translation>
     </message>
     <message>
         <source>Dieses Dokument hat keine Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Este documento no tiene etiquetas</translation>
     </message>
     <message>
         <source>Adressetiketten, Namensschilder oder Ordnerrücken legen Sie als eigenes Dokument an: Zweck und Bogen wählen, dann die Liste holen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Las etiquetas de direcciones, los identificadores o los lomos de carpeta se crean como documento propio: elija el fin y la hoja, y luego cargue la lista.</translation>
     </message>
     <message>
         <source>Etiketten anlegen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Crear etiquetas …</translation>
     </message>
     <message>
         <source>Zweck und Bogen wählen, die Liste mit Adressen holen</source>
-        <translation type="unfinished"></translation>
+        <translation>Elegir el fin y la hoja, cargar la lista de direcciones</translation>
     </message>
     <message>
         <source>Hinweis zu den Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Nota sobre las etiquetas</translation>
     </message>
     <message>
         <source>Name der Spalte:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre de la columna:</translation>
     </message>
     <message>
         <source>Neuer Name der Spalte:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuevo nombre de la columna:</translation>
     </message>
     <message>
         <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
@@ -14603,43 +14603,43 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     </message>
     <message>
         <source>Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>Direcciones</translation>
     </message>
     <message>
         <source>Möchten Sie jetzt eine Liste mit Adressen holen?</source>
-        <translation type="unfinished"></translation>
+        <translation>¿Desea cargar ahora una lista de direcciones?</translation>
     </message>
     <message>
         <source>Sie können die Liste jederzeit mit «Importieren …» im Andockfenster Etiketten oder unter Extras › Etiketten › Liste importieren … holen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Puede cargar la lista en cualquier momento con «Importar …» en la ventana acoplable Etiquetas o en Herramientas › Etiquetas › Importar lista …</translation>
     </message>
     <message>
         <source>Importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>Importar …</translation>
     </message>
     <message>
         <source>Später</source>
-        <translation type="unfinished">Más tarde</translation>
+        <translation>Más tarde</translation>
     </message>
     <message>
         <source>Etikettenbogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja de etiquetas</translation>
     </message>
     <message>
         <source>Zeile hinzufügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Añadir fila</translation>
     </message>
     <message>
         <source>Zeilen löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar filas</translation>
     </message>
     <message>
         <source>Liste bearbeiten</source>
-        <translation type="unfinished"></translation>
+        <translation>Editar lista</translation>
     </message>
     <message>
         <source>Anzahl ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar cantidad</translation>
     </message>
     <message>
         <source>Text</source>
@@ -14647,245 +14647,245 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     </message>
     <message>
         <source>Liste anlegen</source>
-        <translation type="unfinished"></translation>
+        <translation>Crear lista</translation>
     </message>
     <message>
         <source>Neue Spalte</source>
-        <translation type="unfinished"></translation>
+        <translation>Columna nueva</translation>
     </message>
     <message>
         <source>Spalte hinzufügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Añadir columna</translation>
     </message>
     <message>
         <source>Spalte umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar nombre de columna</translation>
     </message>
     <message>
         <source>Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>Número</translation>
     </message>
     <message>
         <source>Nummern erzeugen</source>
-        <translation type="unfinished"></translation>
+        <translation>Generar números</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Insertar campo</translation>
     </message>
     <message>
         <source>Liste importieren</source>
-        <translation type="unfinished"></translation>
+        <translation>Importar lista</translation>
     </message>
     <message>
         <source>Tabellen (%1);;Alle Dateien (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hojas de cálculo (%1);;Todos los archivos (*)</translation>
     </message>
     <message>
         <source>Tabellenblatt wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>Elegir hoja de cálculo</translation>
     </message>
     <message>
         <source>Blatt mit der Liste:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja con la lista:</translation>
     </message>
     <message>
         <source>In der Tabelle stehen keine Daten.</source>
-        <translation type="unfinished"></translation>
+        <translation>La tabla no contiene datos.</translation>
     </message>
     <message>
         <source>Die Liste enthält schon Zeilen. Sollen sie ersetzt werden?</source>
-        <translation type="unfinished"></translation>
+        <translation>La lista ya contiene filas. ¿Desea reemplazarlas?</translation>
     </message>
     <message>
         <source>Ersetzen</source>
-        <translation type="unfinished"></translation>
+        <translation>Reemplazar</translation>
     </message>
     <message>
         <source>Anhängen</source>
-        <translation type="unfinished"></translation>
+        <translation>Añadir</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancelar</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>In der Tabelle stehen keine Zeilen.</source>
-        <translation type="unfinished"></translation>
+        <translation>La tabla no contiene filas.</translation>
     </message>
     <message>
         <source>Adresse</source>
-        <translation type="unfinished">Dirección</translation>
+        <translation>Dirección</translation>
     </message>
     <message>
         <source>Vom Etikett entfernt: %1 (nicht in der Liste).</source>
-        <translation type="unfinished"></translation>
+        <translation>Quitado de la etiqueta: %1 (no está en la lista).</translation>
     </message>
     <message>
         <source>Nicht auf dem Etikett: %1. Mit «Feld einfügen» ergänzen.</source>
-        <translation type="unfinished"></translation>
+        <translation>No está en la etiqueta: %1. Añádalo con «Insertar campo».</translation>
     </message>
     <message>
         <source>Etikett wechseln</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar de etiqueta</translation>
     </message>
     <message>
         <source>Neue Spalte «%1» in der Liste: tragen Sie dort die Werte ein.</source>
-        <translation type="unfinished"></translation>
+        <translation>Columna nueva «%1» en la lista: introduzca allí los valores.</translation>
     </message>
     <message>
         <source>Die importierte Liste hat keine Spalte «%1». Vorhandene Spalten: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>La lista importada no tiene la columna «%1». Columnas existentes: %2</translation>
     </message>
     <message>
         <source>Leere Spalte «%1» wieder entfernt.</source>
-        <translation type="unfinished"></translation>
+        <translation>Columna vacía «%1» quitada de nuevo.</translation>
     </message>
     <message>
         <source>Feld %1 vom Etikett entfernt (für alle). Die Daten in der Liste bleiben.</source>
-        <translation type="unfinished"></translation>
+        <translation>Campo %1 quitado de la etiqueta (para todas). Los datos de la lista se conservan.</translation>
     </message>
     <message>
         <source>Feld %1 vom Etikett entfernt (nur dieses). Die Daten in der Liste bleiben.</source>
-        <translation type="unfinished"></translation>
+        <translation>Campo %1 quitado de la etiqueta (solo esta). Los datos de la lista se conservan.</translation>
     </message>
     <message>
         <source>Die Spalte «%1» enthält Daten. Sie gehen mit der Spalte verloren (Rückgängig bringt sie zurück). Löschen?</source>
-        <translation type="unfinished"></translation>
+        <translation>La columna «%1» contiene datos. Se perderán con la columna (Deshacer los recupera). ¿Eliminar?</translation>
     </message>
     <message>
         <source>Neue Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuevo diseño</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar nombre del diseño</translation>
     </message>
     <message>
         <source>Name der Gestaltung:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre del diseño:</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta nueva</translation>
     </message>
     <message>
         <source>Wie bei allen</source>
-        <translation type="unfinished"></translation>
+        <translation>Como en todas</translation>
     </message>
     <message>
         <source>Die eigenen Werte dieses Objekts auf diesem Etikett entfernen: es sieht wieder aus wie bei den anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>Quitar los valores propios de este objeto en esta etiqueta: vuelve a verse como en las demás</translation>
     </message>
     <message>
         <source>Benutzte Plätze</source>
-        <translation type="unfinished"></translation>
+        <translation>Posiciones usadas</translation>
     </message>
     <message>
         <source>Etikett Etiketten Aufkleber Adressetiketten Label Labels Sticker Avery Zweckform Herma Versand Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta Etiquetas Pegatinas Adhesivos Direcciones Label Labels Sticker Avery Zweckform Herma Envío</translation>
     </message>
     <message>
         <source>Neue &amp;Etiketten …</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuevas &amp;etiquetas …</translation>
     </message>
     <message>
         <source>Etikettenbogen anlegen: Zweck und Bogen wählen, die Liste mit Adressen holen</source>
-        <translation type="unfinished"></translation>
+        <translation>Crear una hoja de etiquetas: elegir el fin y la hoja, cargar la lista de direcciones</translation>
     </message>
     <message>
         <source>Liste &amp;importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>Importar &amp;lista …</translation>
     </message>
     <message>
         <source>Adressen aus CSV oder Excel holen; Sie prüfen vorher die Spaltenüberschriften</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargar direcciones desde CSV o Excel; antes podrá comprobar los encabezados de columna</translation>
     </message>
     <message>
         <source> CSV Excel Seriendruck</source>
-        <translation type="unfinished"></translation>
+        <translation> CSV Excel Combinar correspondencia</translation>
     </message>
     <message>
         <source>Etikettenbogen &amp;wechseln …</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar &amp;hoja de etiquetas …</translation>
     </message>
     <message>
         <source>Anderen Etikettenbogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>Elegir otra hoja de etiquetas</translation>
     </message>
     <message>
         <source>&amp;Andockfenster Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ventana acoplable Etiquetas</translation>
     </message>
     <message>
         <source>Liste, Bögen und Ablauf der Etiketten rechts zeigen oder verbergen</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar u ocultar a la derecha la lista, las hojas y el flujo de las etiquetas</translation>
     </message>
     <message>
         <source> Liste Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation> Lista Hoja</translation>
     </message>
     <message>
         <source>&amp;Probedruck</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Prueba de impresión</translation>
     </message>
     <message>
         <source>Zuerst auf Normalpapier drucken: der Bogen mit den Umrissen der Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimir primero en papel normal: la hoja con los contornos de las etiquetas</translation>
     </message>
     <message>
         <source> Test</source>
-        <translation type="unfinished"></translation>
+        <translation> Prueba</translation>
     </message>
     <message>
         <source>Etiketten &amp;drucken …</source>
-        <translation type="unfinished"></translation>
+        <translation>Im&amp;primir etiquetas …</translation>
     </message>
     <message>
         <source>Die Bögen auf die Etiketten drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimir las hojas de etiquetas</translation>
     </message>
     <message>
         <source>&amp;Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nueva etiqueta</translation>
     </message>
     <message>
         <source>Ein neues Etikett hinter dem jetzigen anlegen, als Kopie; schaltet auf «Nur dieses Etikett»</source>
-        <translation type="unfinished"></translation>
+        <translation>Crear una etiqueta nueva tras la actual, como copia; cambia a «Solo esta»</translation>
     </message>
     <message>
         <source> einzeln</source>
-        <translation type="unfinished"></translation>
+        <translation> individual</translation>
     </message>
     <message>
         <source>E&amp;tiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>E&amp;tiquetas</translation>
     </message>
     <message>
         <source>Nur in einem Etikettendokument: legen Sie es mit Datei › Neue Etiketten … an.</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo en un documento de etiquetas: créelo con Archivo › Nuevas etiquetas …</translation>
     </message>
     <message>
         <source>In «Einfach» steht die Liste immer rechts; das Andockfenster gibt es in «Fortgeschritten».</source>
-        <translation type="unfinished"></translation>
+        <translation>En «Sencillo» la lista siempre está a la derecha; la ventana acoplable existe en «Avanzado».</translation>
     </message>
     <message>
         <source>Etikett</source>
-        <translation type="unfinished">Etiqueta</translation>
+        <translation>Etiqueta</translation>
     </message>
     <message>
         <source>%1 × %2 mm</source>
-        <translation type="unfinished">%1 × %2 mm</translation>
+        <translation>%1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 por hoja</translation>
     </message>
     <message numerus="yes">
         <source>%n Etikett(en) auf %1 Bogen</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n etiqueta en %1 hoja(s)</numerusform>
+            <numerusform>%n etiquetas en %1 hoja(s)</numerusform>
         </translation>
     </message>
     <message>
@@ -15206,7 +15206,7 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     </message>
     <message>
         <source>Gedruckt.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impreso.</translation>
     </message>
     <message>
         <source>Neues Dokument aus der Vorlage «%1». Die Vorlage selbst bleibt unverändert.</source>
@@ -18358,11 +18358,11 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     </message>
     <message>
         <source>Optionen suchen</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscar opciones</translation>
     </message>
     <message>
         <source>Seiten und Einstellungen suchen (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscar páginas y ajustes (%1)</translation>
     </message>
     <message>
         <source>Abbrechen</source>
@@ -20189,15 +20189,15 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     </message>
     <message>
         <source>Keine Treffer</source>
-        <translation type="unfinished"></translation>
+        <translation>Sin resultados</translation>
     </message>
     <message>
         <source>1 Seite</source>
-        <translation type="unfinished">1 página</translation>
+        <translation>1 página</translation>
     </message>
     <message>
         <source>%1 Seiten</source>
-        <translation type="unfinished">%1 páginas</translation>
+        <translation>%1 páginas</translation>
     </message>
     <message>
         <source>/Hintergrund</source>
@@ -20621,19 +20621,19 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     </message>
     <message>
         <source>Papierausrichtung beim Drucken:</source>
-        <translation type="unfinished"></translation>
+        <translation>Orientación del papel al imprimir:</translation>
     </message>
     <message>
         <source>Nach der Seite anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustar según la página</translation>
     </message>
     <message>
         <source>Immer Hochformat</source>
-        <translation type="unfinished"></translation>
+        <translation>Siempre vertical</translation>
     </message>
     <message>
         <source>Immer Querformat</source>
-        <translation type="unfinished"></translation>
+        <translation>Siempre horizontal</translation>
     </message>
     <message>
         <source>Etiketten (Dokument &gt; Etikett) und Layouts wie &apos;Buch&apos; werden beim Drucken auf die Bögen verteilt.</source>
@@ -20805,35 +20805,35 @@ Sus cambios siguen ahí: guarde de nuevo o consérvelos con «Guardar como» en 
     </message>
     <message>
         <source>/Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>/Mi dirección</translation>
     </message>
     <message>
         <source>Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>Mi dirección</translation>
     </message>
     <message>
         <source>Ihre Absenderadresse steht auf den Absenderetiketten (Startseite › Etiketten › Absender). Ohne Angaben hier gilt der Zahlungsempfänger der QR-Rechnung.</source>
-        <translation type="unfinished"></translation>
+        <translation>Su dirección de remitente aparece en las etiquetas de remitente (Inicio › Etiquetas › Remitente). Sin datos aquí, se usa el beneficiario de la factura QR.</translation>
     </message>
     <message>
         <source>Absender</source>
-        <translation type="unfinished">Remitente</translation>
+        <translation>Remitente</translation>
     </message>
     <message>
         <source>Name oder Firma:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre o empresa:</translation>
     </message>
     <message>
         <source>Name oder Firma</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre o empresa</translation>
     </message>
     <message>
         <source>Strasse und Nummer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Calle y número:</translation>
     </message>
     <message>
         <source>Strasse und Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>Calle y número</translation>
     </message>
     <message>
         <source>/QR-Rechnung</source>
@@ -23313,447 +23313,447 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     <name>vek::PrintDialog</name>
     <message>
         <source>Drucken</source>
-        <translation type="unfinished">Imprimir</translation>
+        <translation>Imprimir</translation>
     </message>
     <message>
         <source>Allgemein</source>
-        <translation type="unfinished">General</translation>
+        <translation>General</translation>
     </message>
     <message>
         <source>Farbe</source>
-        <translation type="unfinished">Color</translation>
+        <translation>Color</translation>
     </message>
     <message>
         <source>Layout</source>
-        <translation type="unfinished">Diseño</translation>
+        <translation>Diseño</translation>
     </message>
     <message>
         <source>Keine Probleme</source>
-        <translation type="unfinished">Sin problemas</translation>
+        <translation>Sin problemas</translation>
     </message>
     <message>
         <source>Druckstil:</source>
-        <translation type="unfinished"></translation>
+        <translation>Estilo de impresión:</translation>
     </message>
     <message>
         <source>Speichern unter …</source>
-        <translation type="unfinished">Guardar como …</translation>
+        <translation>Guardar como …</translation>
     </message>
     <message>
         <source>Löschen</source>
-        <translation type="unfinished">Eliminar</translation>
+        <translation>Eliminar</translation>
     </message>
     <message>
         <source>Vorheriges Blatt</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja anterior</translation>
     </message>
     <message>
         <source>Nächstes Blatt</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja siguiente</translation>
     </message>
     <message>
         <source>Druckvorschau</source>
-        <translation type="unfinished">Vista previa de impresión</translation>
+        <translation>Vista previa de impresión</translation>
     </message>
     <message>
         <source>Die grosse Vorschau mit diesen Einstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>La vista previa grande con estos ajustes</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancelar</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Übernehmen</source>
-        <translation type="unfinished">Aplicar</translation>
+        <translation>Aplicar</translation>
     </message>
     <message>
         <source>Einstellungen merken, ohne zu drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Recordar los ajustes sin imprimir</translation>
     </message>
     <message>
         <source>Hilfe</source>
-        <translation type="unfinished">Ayuda</translation>
+        <translation>Ayuda</translation>
     </message>
     <message>
         <source>Ziel</source>
-        <translation type="unfinished">Destino</translation>
+        <translation>Destino</translation>
     </message>
     <message>
         <source>Drucker:</source>
-        <translation type="unfinished"></translation>
+        <translation>Impresora:</translation>
     </message>
     <message>
         <source>Druckereinstellungen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustes de la impresora …</translation>
     </message>
     <message>
         <source>Graustufen und Schwarzweiss rechnet TANGENTA selbst um; die Seite wird dafür als Bild gedruckt (Auflösung unter «Als Bild drucken» im Reiter Allgemein).</source>
-        <translation type="unfinished"></translation>
+        <translation>TANGENTA convierte por sí mismo la escala de grises y el blanco y negro; para ello la página se imprime como imagen (resolución en «Imprimir como imagen» en la pestaña General).</translation>
     </message>
     <message>
         <source>Papier und Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>Papel y tamaño</translation>
     </message>
     <message>
         <source>Papier:</source>
-        <translation type="unfinished">Papel:</translation>
+        <translation>Papel:</translation>
     </message>
     <message>
         <source>Hochformat</source>
-        <translation type="unfinished">Vertical</translation>
+        <translation>Vertical</translation>
     </message>
     <message>
         <source>Querformat</source>
-        <translation type="unfinished">Horizontal</translation>
+        <translation>Horizontal</translation>
     </message>
     <message>
         <source>Grösse:</source>
-        <translation type="unfinished">Tamaño:</translation>
+        <translation>Tamaño:</translation>
     </message>
     <message>
         <source>Tatsächliche Grösse (100 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tamaño real (100 %)</translation>
     </message>
     <message>
         <source>An Papier anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustar al papel</translation>
     </message>
     <message>
         <source>Eigene Grösse</source>
-        <translation type="unfinished">Tamaño personalizado</translation>
+        <translation>Tamaño personalizado</translation>
     </message>
     <message>
         <source>Zentriert</source>
-        <translation type="unfinished"></translation>
+        <translation>Centrado</translation>
     </message>
     <message>
         <source>Beidseitig</source>
-        <translation type="unfinished"></translation>
+        <translation>Doble cara</translation>
     </message>
     <message>
         <source>Beidseitig:</source>
-        <translation type="unfinished"></translation>
+        <translation>Doble cara:</translation>
     </message>
     <message>
         <source>Aus</source>
-        <translation type="unfinished"></translation>
+        <translation>Desactivado</translation>
     </message>
     <message>
         <source>Lange Kante</source>
-        <translation type="unfinished"></translation>
+        <translation>Borde largo</translation>
     </message>
     <message>
         <source>Kurze Kante</source>
-        <translation type="unfinished"></translation>
+        <translation>Borde corto</translation>
     </message>
     <message>
         <source>Status:</source>
-        <translation type="unfinished"></translation>
+        <translation>Estado:</translation>
     </message>
     <message>
         <source>Vorschau rechts ein- oder ausblenden</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar u ocultar la vista previa a la derecha</translation>
     </message>
     <message>
         <source>In PDF-Datei drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimir en archivo PDF</translation>
     </message>
     <message>
         <source>PDF-Dateien (*.pdf)</source>
-        <translation type="unfinished"></translation>
+        <translation>Archivos PDF (*.pdf)</translation>
     </message>
     <message>
         <source>Seite:</source>
-        <translation type="unfinished">Página:</translation>
+        <translation>Página:</translation>
     </message>
     <message>
         <source>Ausrichtung anpassen (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustar orientación (%1)</translation>
     </message>
     <message>
         <source>Ausrichtung anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustar orientación</translation>
     </message>
     <message>
         <source>Position:</source>
-        <translation type="unfinished">Posición:</translation>
+        <translation>Ubicación:</translation>
     </message>
     <message>
         <source>Kommentar:</source>
-        <translation type="unfinished"></translation>
+        <translation>Comentario:</translation>
     </message>
     <message>
         <source>In Datei drucken (PDF)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimir en archivo (PDF)</translation>
     </message>
     <message>
         <source>Druckbereich</source>
-        <translation type="unfinished"></translation>
+        <translation>Intervalo de impresión</translation>
     </message>
     <message>
         <source>Alle Seiten</source>
-        <translation type="unfinished">Todas las páginas</translation>
+        <translation>Todas las páginas</translation>
     </message>
     <message>
         <source>Aktuelle Seite</source>
-        <translation type="unfinished">Página actual</translation>
+        <translation>Página actual</translation>
     </message>
     <message>
         <source>Auswahl</source>
-        <translation type="unfinished">Selección</translation>
+        <translation>Selección</translation>
     </message>
     <message>
         <source>Seiten:</source>
-        <translation type="unfinished">Páginas:</translation>
+        <translation>Páginas:</translation>
     </message>
     <message>
         <source>Gerade und ungerade</source>
-        <translation type="unfinished"></translation>
+        <translation>Pares e impares</translation>
     </message>
     <message>
         <source>Nur ungerade</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo impares</translation>
     </message>
     <message>
         <source>Nur gerade</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo pares</translation>
     </message>
     <message>
         <source>Kopien</source>
-        <translation type="unfinished"></translation>
+        <translation>Copias</translation>
     </message>
     <message>
         <source>Anzahl der Kopien:</source>
-        <translation type="unfinished"></translation>
+        <translation>Número de copias:</translation>
     </message>
     <message>
         <source>Sortieren</source>
-        <translation type="unfinished">Ordenar</translation>
+        <translation>Intercalar</translation>
     </message>
     <message>
         <source>Als Bild drucken:</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimir como imagen:</translation>
     </message>
     <message>
         <source>dpi</source>
-        <translation type="unfinished"></translation>
+        <translation>dpi</translation>
     </message>
     <message>
         <source>Farbausgabe</source>
-        <translation type="unfinished"></translation>
+        <translation>Salida de color</translation>
     </message>
     <message>
         <source>Graustufen</source>
-        <translation type="unfinished">Escala de grises</translation>
+        <translation>Escala de grises</translation>
     </message>
     <message>
         <source>Schwarzweiss</source>
-        <translation type="unfinished">Blanco y negro</translation>
+        <translation>Blanco y negro</translation>
     </message>
     <message>
         <source>Ausschiessen</source>
-        <translation type="unfinished">Imposición</translation>
+        <translation>Imposición</translation>
     </message>
     <message>
         <source>Ausschiessen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposición …</translation>
     </message>
     <message>
         <source>Seiten auf Bogen verteilen, mit Schnittmarken, Anschnitt und Falzmarken drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Distribuir las páginas en pliegos e imprimirlas con marcas de corte, sangrado y marcas de plegado</translation>
     </message>
     <message>
         <source>Ein Klick auf einen Befund zeigt die Stelle im Dokument.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un clic en un resultado muestra su ubicación en el documento.</translation>
     </message>
     <message>
         <source>PDF-Datei</source>
-        <translation type="unfinished"></translation>
+        <translation>Archivo PDF</translation>
     </message>
     <message>
         <source>(Kein Drucker eingerichtet)</source>
-        <translation type="unfinished"></translation>
+        <translation>(No hay ninguna impresora configurada)</translation>
     </message>
     <message>
         <source>Kein Drucker</source>
-        <translation type="unfinished"></translation>
+        <translation>Sin impresora</translation>
     </message>
     <message>
         <source>Bereit</source>
-        <translation type="unfinished"></translation>
+        <translation>Lista</translation>
     </message>
     <message>
         <source>Druckt</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimiendo</translation>
     </message>
     <message>
         <source>Abgebrochen</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelada</translation>
     </message>
     <message>
         <source>Fehler</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Standarddrucker; %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Impresora predeterminada; %1</translation>
     </message>
     <message>
         <source>Wie Dokument</source>
-        <translation type="unfinished"></translation>
+        <translation>Como el documento</translation>
     </message>
     <message>
         <source>Ganze Seite</source>
-        <translation type="unfinished">Página completa</translation>
+        <translation>Página completa</translation>
     </message>
     <message>
         <source>Buch</source>
-        <translation type="unfinished">Libro</translation>
+        <translation>Libro</translation>
     </message>
     <message>
         <source>Heft</source>
-        <translation type="unfinished">Folleto</translation>
+        <translation>Folleto</translation>
     </message>
     <message>
         <source>Klappkarte</source>
-        <translation type="unfinished">Tarjeta de mesa</translation>
+        <translation>Tarjeta de mesa</translation>
     </message>
     <message>
         <source>Faltkarte horizontal</source>
-        <translation type="unfinished">Plegado lateral</translation>
+        <translation>Plegado lateral</translation>
     </message>
     <message>
         <source>Faltkarte vertikal</source>
-        <translation type="unfinished">Plegado superior</translation>
+        <translation>Plegado superior</translation>
     </message>
     <message>
         <source>Parallelfalz</source>
-        <translation type="unfinished">Plegado paralelo</translation>
+        <translation>Plegado paralelo</translation>
     </message>
     <message>
         <source>Etikettenbogen: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja de etiquetas: %1</translation>
     </message>
     <message>
         <source>eigener Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>hoja propia</translation>
     </message>
     <message>
         <source>Layout: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Diseño: %1</translation>
     </message>
     <message>
         <source>Bogen: %1 × %2 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliego: %1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 Seiten auf %2 Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 páginas en %2 pliego(s)</translation>
     </message>
     <message>
         <source>Der Drucker hat kein Papier in der Grösse der Seite</source>
-        <translation type="unfinished"></translation>
+        <translation>La impresora no tiene papel del tamaño de la página</translation>
     </message>
     <message>
         <source>Die Seite wird auf das Standardpapier des Druckers gesetzt. Wählen Sie unter «Papier» eine Grösse, die der Drucker kennt.</source>
-        <translation type="unfinished"></translation>
+        <translation>La página se coloca en el papel predeterminado de la impresora. Elija en «Papel» un tamaño que la impresora conozca.</translation>
     </message>
     <message>
         <source>Seite %1: %2</source>
-        <translation type="unfinished">Página %1: %2</translation>
+        <translation>Página %1: %2</translation>
     </message>
     <message>
         <source>Die Prüfung hat nichts gefunden.</source>
-        <translation type="unfinished"></translation>
+        <translation>La comprobación no ha encontrado nada.</translation>
     </message>
     <message>
         <source>Nur Hinweise, nichts Störendes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo avisos, nada molesto.</translation>
     </message>
     <message>
         <source>1 Problem</source>
-        <translation type="unfinished"></translation>
+        <translation>1 problema</translation>
     </message>
     <message>
         <source>%1 Probleme</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 problemas</translation>
     </message>
     <message>
         <source>Ein Problem für den gewählten Druckbereich:</source>
-        <translation type="unfinished"></translation>
+        <translation>Un problema en el intervalo de impresión elegido:</translation>
     </message>
     <message>
         <source>%1 Probleme für den gewählten Druckbereich:</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 problemas en el intervalo de impresión elegido:</translation>
     </message>
     <message>
         <source>Keine Seiten zum Drucken.</source>
-        <translation type="unfinished">No hay páginas para imprimir.</translation>
+        <translation>No hay páginas para imprimir.</translation>
     </message>
     <message>
         <source>%1 × %2 mm</source>
-        <translation type="unfinished">%1 × %2 mm</translation>
+        <translation>%1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 %2 · %3 % · Blatt %4 von %5</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2 · %3 % · Hoja %4 de %5</translation>
     </message>
     <message>
         <source>quer</source>
-        <translation type="unfinished">horizontal</translation>
+        <translation>horizontal</translation>
     </message>
     <message>
         <source>hoch</source>
-        <translation type="unfinished">vertical</translation>
+        <translation>vertical</translation>
     </message>
     <message>
         <source>Die Seite wird abgeschnitten</source>
-        <translation type="unfinished"></translation>
+        <translation>La página se recorta</translation>
     </message>
     <message>
         <source>Seite und Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>La página y el papel tienen distinta orientación</translation>
     </message>
     <message>
         <source>Die Seite wird verkleinert</source>
-        <translation type="unfinished"></translation>
+        <translation>La página se reduce</translation>
     </message>
     <message>
         <source>Angepasst (nicht gespeichert)</source>
-        <translation type="unfinished"></translation>
+        <translation>Modificado (sin guardar)</translation>
     </message>
     <message>
         <source>Druckstil speichern</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar estilo de impresión</translation>
     </message>
     <message>
         <source>Name des Druckstils:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre del estilo de impresión:</translation>
     </message>
     <message>
         <source>Dieser Name ist vergeben. Wählen Sie einen anderen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Este nombre ya existe. Elija otro.</translation>
     </message>
     <message>
         <source>Druckstil löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar estilo de impresión</translation>
     </message>
     <message>
         <source>Druckstil «%1» löschen?</source>
-        <translation type="unfinished"></translation>
+        <translation>¿Eliminar el estilo de impresión «%1»?</translation>
     </message>
     <message>
         <source>Druckereinstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustes de la impresora</translation>
     </message>
     <message>
         <source>Der Druckbereich enthält keine Seite.</source>
-        <translation type="unfinished"></translation>
+        <translation>El intervalo de impresión no contiene ninguna página.</translation>
     </message>
     <message>
         <source>Wird gedruckt …</source>
-        <translation type="unfinished">Imprimiendo …</translation>
+        <translation>Imprimiendo …</translation>
     </message>
 </context>
 <context>
@@ -23768,7 +23768,7 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     </message>
     <message>
         <source>Das Dokument ist ein Etikettenbogen: Jeder Datensatz kommt auf das nächste Etikett, ab dem Startplatz der Etiketten-Optionen.</source>
-        <translation type="unfinished"></translation>
+        <translation>El documento es una hoja de etiquetas: cada registro va a la etiqueta siguiente, a partir de la posición inicial de las opciones de etiquetas.</translation>
     </message>
     <message>
         <source>Datentabelle öffnen …</source>
@@ -26758,35 +26758,35 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     <name>vek::SheetView</name>
     <message>
         <source>Nur im ersten Bogen können Plätze schon benutzt sein.</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo en la primera hoja puede haber posiciones ya usadas.</translation>
     </message>
     <message>
         <source>Schon benutzter Platz: mit «Benutzte Plätze» wieder frei machen</source>
-        <translation type="unfinished"></translation>
+        <translation>Posición ya usada: se libera de nuevo con «Posiciones usadas»</translation>
     </message>
     <message>
         <source>Schon benutzt: Klick macht den Platz wieder frei</source>
-        <translation type="unfinished"></translation>
+        <translation>Ya usada: un clic libera de nuevo la posición</translation>
     </message>
     <message>
         <source>Klick: Platz als schon benutzt markieren</source>
-        <translation type="unfinished"></translation>
+        <translation>Clic: marcar la posición como ya usada</translation>
     </message>
     <message>
         <source>Etikett %1 (mit eigenen Werten): Klick bearbeitet es</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta %1 (con valores propios): un clic la edita</translation>
     </message>
     <message>
         <source>Etikett %1: Klick bearbeitet es</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta %1: un clic la edita</translation>
     </message>
     <message>
         <source>Schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>Ya usada</translation>
     </message>
     <message>
         <source>Freier Platz: Klick legt ein neues Etikett an</source>
-        <translation type="unfinished"></translation>
+        <translation>Posición libre: un clic crea una etiqueta nueva</translation>
     </message>
 </context>
 <context>
@@ -27553,299 +27553,300 @@ Cambiar el método abreviado: a la derecha, en &apos;Métodos abreviados de tecl
     <message>
         <source>Die Spalten stehen als Platzhalter im Etikett, z. B. {Vorname}. Eigenen Text schreiben Sie einfach dazu.
 Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
-        <translation type="unfinished"></translation>
+        <translation>Las columnas aparecen en la etiqueta como marcadores, p. ej. {Nombre}. Escriba simplemente su propio texto junto a ellos.
+Más campos: haga clic en el encabezado de una columna o en «Insertar campo».</translation>
     </message>
     <message>
         <source>Verstanden</source>
-        <translation type="unfinished"></translation>
+        <translation>Entendido</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelDialog</name>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 por hoja</translation>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">Etiquetas</translation>
+        <translation>Etiquetas</translation>
     </message>
     <message>
         <source>Etikettenbogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja de etiquetas</translation>
     </message>
     <message>
         <source>Wofür brauchen Sie Etiketten?</source>
-        <translation type="unfinished"></translation>
+        <translation>¿Para qué necesita etiquetas?</translation>
     </message>
     <message>
         <source>Nummer auf der Packung, z. B. 3474 oder L7160</source>
-        <translation type="unfinished"></translation>
+        <translation>Número del envase, p. ej. 3474 o L7160</translation>
     </message>
     <message>
         <source>Alle Hersteller (%1 Bögen)</source>
-        <translation type="unfinished"></translation>
+        <translation>Todos los fabricantes (%1 hojas)</translation>
     </message>
     <message>
         <source>‹ Zurück</source>
-        <translation type="unfinished"></translation>
+        <translation>‹ Atrás</translation>
     </message>
     <message>
         <source>Erstellen</source>
-        <translation type="unfinished"></translation>
+        <translation>Crear</translation>
     </message>
     <message>
         <source>Übernehmen</source>
-        <translation type="unfinished">Aplicar</translation>
+        <translation>Aplicar</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancelar</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Welcher Bogen?</source>
-        <translation type="unfinished"></translation>
+        <translation>¿Qué hoja?</translation>
     </message>
     <message>
         <source>Welcher Bogen? (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>¿Qué hoja? (%1)</translation>
     </message>
     <message>
         <source>Zuletzt benutzt</source>
-        <translation type="unfinished">Último utilizado</translation>
+        <translation>Usadas recientemente</translation>
     </message>
     <message>
         <source>Häufige Bögen</source>
-        <translation type="unfinished"></translation>
+        <translation>Hojas habituales</translation>
     </message>
     <message>
         <source>Passend für «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>Adecuadas para «%1»</translation>
     </message>
     <message>
         <source>Wählen Sie einen Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Elija una hoja</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelPanel</name>
     <message>
         <source>Importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>Importar …</translation>
     </message>
     <message>
         <source>Spalte hinzufügen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Añadir columna …</translation>
     </message>
     <message>
         <source>Spalte umbenennen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar nombre de columna …</translation>
     </message>
     <message>
         <source>Spalte löschen</source>
-        <translation type="unfinished">Eliminar columna</translation>
+        <translation>Eliminar columna</translation>
     </message>
     <message>
         <source>Nummern erzeugen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Generar números …</translation>
     </message>
     <message>
         <source>Klick: Feld ins Etikett einfügen. Doppelklick: Spalte umbenennen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clic: insertar el campo en la etiqueta. Doble clic: cambiar el nombre de la columna.</translation>
     </message>
     <message>
         <source>Dasselbe Etikett auf allen Plätzen</source>
-        <translation type="unfinished"></translation>
+        <translation>La misma etiqueta en todas las posiciones</translation>
     </message>
     <message>
         <source>ganzer Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>hoja completa</translation>
     </message>
     <message>
         <source>Das Etikett wird so oft gedruckt, wie Sie hier angeben, oder auf alle freien Plätze des Bogens.</source>
-        <translation type="unfinished"></translation>
+        <translation>La etiqueta se imprime tantas veces como indique aquí, o en todas las posiciones libres de la hoja.</translation>
     </message>
     <message>
         <source>Liste anlegen</source>
-        <translation type="unfinished"></translation>
+        <translation>Crear lista</translation>
     </message>
     <message>
         <source>Für jedes Etikett eine Zeile: Namen, Adressen oder Nummern aus einer Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>Una fila por etiqueta: nombres, direcciones o números de una lista</translation>
     </message>
     <message>
         <source>Feld {%1} einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Insertar el campo {%1}</translation>
     </message>
     <message>
         <source>Passt auch verkleinert nicht auf das Etikett: kürzen oder ein grösseres Etikett wählen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ni reducido cabe en la etiqueta: acórtelo o elija una etiqueta más grande.</translation>
     </message>
     <message>
         <source>Anzahl</source>
-        <translation type="unfinished"></translation>
+        <translation>Cantidad</translation>
     </message>
     <message>
         <source>2  Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>2  Lista</translation>
     </message>
     <message>
         <source>Liste importieren: aus einer Datei holen (CSV, Excel, Calc)</source>
-        <translation type="unfinished"></translation>
+        <translation>Importar lista: cargarla desde un archivo (CSV, Excel, Calc)</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta nueva</translation>
     </message>
     <message>
         <source>Neues Etikett: eine neue Zeile hinter der gewählten (%1). Aus Excel kopierte Zellen lassen sich auch einfügen (Strg+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta nueva: una fila nueva tras la seleccionada (%1). También se pueden pegar celdas copiadas de Excel (Ctrl+V).</translation>
     </message>
     <message>
         <source>Zeile löschen</source>
-        <translation type="unfinished">Eliminar fila</translation>
+        <translation>Eliminar fila</translation>
     </message>
     <message>
         <source>Zeile löschen: die gewählten Zeilen (Entf)</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar fila: las filas seleccionadas (Supr)</translation>
     </message>
     <message>
         <source>Spalten</source>
-        <translation type="unfinished">Columnas</translation>
+        <translation>Columnas</translation>
     </message>
     <message>
         <source>Spalten: hinzufügen, umbenennen oder löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Columnas: añadir, cambiar de nombre o eliminar</translation>
     </message>
     <message>
         <source>Nummern erzeugen: fortlaufend, z. B. INV-001 bis INV-120</source>
-        <translation type="unfinished"></translation>
+        <translation>Generar números: correlativos, p. ej. INV-001 a INV-120</translation>
     </message>
     <message>
         <source>Noch keine Liste · Importieren … oder direkt Zeilen tippen</source>
-        <translation type="unfinished"></translation>
+        <translation>Aún no hay lista · Importar … o escribir filas directamente</translation>
     </message>
     <message>
         <source>Spalte «%1» löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar columna «%1»</translation>
     </message>
     <message>
         <source>Feld {%1}: Klick fügt es ins Etikett ein</source>
-        <translation type="unfinished"></translation>
+        <translation>Campo {%1}: un clic lo inserta en la etiqueta</translation>
     </message>
     <message>
         <source>Wie oft das Etikett gedruckt wird (ganzer Bogen = alle freien Plätze)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cuántas veces se imprime la etiqueta (hoja completa = todas las posiciones libres)</translation>
     </message>
     <message numerus="yes">
         <source>%n Zeile(n) passen auch verkleinert nicht auf das Etikett (orange)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n fila no cabe en la etiqueta ni reducida (naranja)</numerusform>
+            <numerusform>%n filas no caben en la etiqueta ni reducidas (naranja)</numerusform>
         </translation>
     </message>
     <message>
         <source>Im Etikett steht {%1}, aber die Liste hat keine Spalte «%1».</source>
-        <translation type="unfinished"></translation>
+        <translation>En la etiqueta aparece {%1}, pero la lista no tiene la columna «%1».</translation>
     </message>
     <message>
         <source>1 Zeile</source>
-        <translation type="unfinished"></translation>
+        <translation>1 fila</translation>
     </message>
     <message>
         <source>%1 Zeilen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 filas</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelSheets</name>
     <message>
         <source>Die Bögen auf Etikettenpapier drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimir las hojas en papel de etiquetas</translation>
     </message>
     <message>
         <source>Probedruck</source>
-        <translation type="unfinished"></translation>
+        <translation>Prueba de impresión</translation>
     </message>
     <message>
         <source>1  Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>1  Hoja</translation>
     </message>
     <message>
         <source>Bogen wechseln …</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar hoja …</translation>
     </message>
     <message>
         <source>Anderen Etikettenbogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>Elegir otra hoja de etiquetas</translation>
     </message>
     <message>
         <source>4  Drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>4  Imprimir</translation>
     </message>
     <message>
         <source>Benutzte Plätze</source>
-        <translation type="unfinished"></translation>
+        <translation>Posiciones usadas</translation>
     </message>
     <message>
         <source>Benutzte Plätze markieren</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcar posiciones usadas</translation>
     </message>
     <message>
         <source>Vorheriger Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja anterior</translation>
     </message>
     <message>
         <source>Nächster Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja siguiente</translation>
     </message>
     <message>
         <source>Klicken Sie auf die schon beklebten Plätze.</source>
-        <translation type="unfinished"></translation>
+        <translation>Haga clic en las posiciones que ya tienen etiqueta pegada.</translation>
     </message>
     <message>
         <source>Fertig</source>
-        <translation type="unfinished">Listo</translation>
+        <translation>Listo</translation>
     </message>
     <message>
         <source>Markieren beenden</source>
-        <translation type="unfinished"></translation>
+        <translation>Terminar de marcar</translation>
     </message>
     <message>
         <source>Auf Normalpapier drucken, mit den Rändern aller Etiketten, und gegen das Licht an den Bogen halten</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimir en papel normal, con los bordes de todas las etiquetas, y colocarlo a contraluz sobre la hoja</translation>
     </message>
     <message>
         <source>Drucken …</source>
-        <translation type="unfinished">Imprimir …</translation>
+        <translation>Imprimir …</translation>
     </message>
     <message>
         <source>Bogen %1 von %2</source>
-        <translation type="unfinished">Pliego %1 de %2</translation>
+        <translation>Hoja %1 de %2</translation>
     </message>
     <message>
         <source>Bogen 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja 1</translation>
     </message>
     <message>
         <source>Klick: Etikett bearbeiten · freier Platz: neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Clic: editar etiqueta · posición libre: etiqueta nueva</translation>
     </message>
     <message>
         <source>Benutzte Plätze: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Posiciones usadas: %1</translation>
     </message>
     <message>
         <source>Plätze, die auf dem Bogen schon beklebt sind; die Etiketten rücken nach</source>
-        <translation type="unfinished"></translation>
+        <translation>Posiciones de la hoja que ya tienen etiqueta pegada; las etiquetas se desplazan</translation>
     </message>
     <message>
         <source>1 Platz ist schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>1 posición ya está usada</translation>
     </message>
     <message>
         <source>%1 Plätze sind schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 posiciones ya están usadas</translation>
     </message>
 </context>
 <context>
@@ -40151,7 +40152,7 @@ nombre@ejemplo.es
     </message>
     <message>
         <source>Eigener Stil</source>
-        <translation type="unfinished"></translation>
+        <translation>Estilo propio</translation>
     </message>
     <message>
         <source>Schriftpaar «%1»</source>
@@ -40218,11 +40219,11 @@ nombre@ejemplo.es
     </message>
     <message>
         <source>Vorschau</source>
-        <translation type="unfinished">Vista previa</translation>
+        <translation>Vista previa</translation>
     </message>
     <message>
         <source>Ein kurzer Beispieltext.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un breve texto de ejemplo.</translation>
     </message>
     <message numerus="yes">
         <source>Branding «%1»: %n Objekt(e) geändert.</source>
@@ -40269,7 +40270,7 @@ nombre@ejemplo.es
     </message>
     <message>
         <source>Im Dokument verwendet</source>
-        <translation type="unfinished"></translation>
+        <translation>Usado en el documento</translation>
     </message>
     <message>
         <source>Brandings</source>
@@ -40359,11 +40360,11 @@ nombre@ejemplo.es
     </message>
     <message>
         <source>Aktueller Stil</source>
-        <translation type="unfinished"></translation>
+        <translation>Estilo actual</translation>
     </message>
     <message>
         <source>(angepasst)</source>
-        <translation type="unfinished"></translation>
+        <translation>(modificado)</translation>
     </message>
     <message>
         <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
@@ -41978,19 +41979,19 @@ ya!</translation>
     </message>
     <message>
         <source>Etikettenbogen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoja de etiquetas …</translation>
     </message>
     <message>
         <source>Anderen Bogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>Elegir otra hoja</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Insertar campo</translation>
     </message>
     <message>
         <source>Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}</source>
-        <translation type="unfinished"></translation>
+        <translation>Colocar un campo de la lista en la etiqueta, p. ej. {Nombre}</translation>
     </message>
     <message>
         <source>Suchen</source>
@@ -42002,11 +42003,11 @@ ya!</translation>
     </message>
     <message>
         <source>Optionen: Einstellungen für Programm und Dokument</source>
-        <translation type="unfinished"></translation>
+        <translation>Opciones: ajustes del programa y del documento</translation>
     </message>
     <message>
         <source>Etikett %1 × %2 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta %1 × %2 mm</translation>
     </message>
     <message>
         <source>Format der aktuellen Seite: %1</source>
@@ -42159,15 +42160,15 @@ ya!</translation>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">Etiquetas</translation>
+        <translation>Etiquetas</translation>
     </message>
     <message>
         <source>Adressen, Aufkleber, CD</source>
-        <translation type="unfinished"></translation>
+        <translation>Direcciones, adhesivos, CD</translation>
     </message>
     <message>
         <source>Etikett Etiketten Aufkleber Adressetikett Adressetiketten Label Labels Sticker Namensschild Versand Avery Zweckform Herma</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta Etiquetas Adhesivo Pegatina Dirección Label Labels Sticker Identificador Envío Avery Zweckform Herma</translation>
     </message>
     <message>
         <source>Leere Seite Blatt Papier Hochformat Querformat</source>
@@ -44897,157 +44898,157 @@ Cree las suyas con Archivo › Guardar como plantilla …</translation>
     <name>vek::labelmodel</name>
     <message>
         <source>Alle oder nur dieses Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Todas las etiquetas o solo esta</translation>
     </message>
     <message>
         <source>Daten oder Platzhalter</source>
-        <translation type="unfinished"></translation>
+        <translation>Datos o marcadores</translation>
     </message>
     <message>
         <source>Etikett wechseln</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar de etiqueta</translation>
     </message>
     <message>
         <source>Gestaltung %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Diseño %1</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Etiqueta nueva</translation>
     </message>
     <message>
         <source>Neue Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuevo diseño</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar nombre del diseño</translation>
     </message>
     <message>
         <source>Gestaltung löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar diseño</translation>
     </message>
     <message>
         <source>Wie die anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>Como las demás</translation>
     </message>
     <message>
         <source>Wie bei allen</source>
-        <translation type="unfinished"></translation>
+        <translation>Como en todas</translation>
     </message>
     <message>
         <source>Auch dort ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambiar también allí</translation>
     </message>
     <message>
         <source> und </source>
-        <translation type="unfinished"></translation>
+        <translation> y </translation>
     </message>
     <message>
         <source>seine eigene Farbe</source>
-        <translation type="unfinished"></translation>
+        <translation>su propio color</translation>
     </message>
     <message>
         <source>ihre eigene Farbe</source>
-        <translation type="unfinished"></translation>
+        <translation>su propio color</translation>
     </message>
     <message>
         <source>seinen eigenen Text</source>
-        <translation type="unfinished"></translation>
+        <translation>su propio texto</translation>
     </message>
     <message>
         <source>ihren eigenen Text</source>
-        <translation type="unfinished"></translation>
+        <translation>su propio texto</translation>
     </message>
     <message>
         <source>seine eigene Schrift</source>
-        <translation type="unfinished"></translation>
+        <translation>su propia fuente</translation>
     </message>
     <message>
         <source>ihre eigene Schrift</source>
-        <translation type="unfinished"></translation>
+        <translation>su propia fuente</translation>
     </message>
     <message>
         <source>seine eigene Lage</source>
-        <translation type="unfinished"></translation>
+        <translation>su propia posición</translation>
     </message>
     <message>
         <source>ihre eigene Lage</source>
-        <translation type="unfinished"></translation>
+        <translation>su propia posición</translation>
     </message>
     <message>
         <source>seine eigene Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>su propio tamaño</translation>
     </message>
     <message>
         <source>ihre eigene Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>su propio tamaño</translation>
     </message>
     <message>
         <source>seine eigene Sichtbarkeit</source>
-        <translation type="unfinished"></translation>
+        <translation>su propia visibilidad</translation>
     </message>
     <message>
         <source>ihre eigene Sichtbarkeit</source>
-        <translation type="unfinished"></translation>
+        <translation>su propia visibilidad</translation>
     </message>
     <message>
         <source>sein eigenes Bild</source>
-        <translation type="unfinished"></translation>
+        <translation>su propia imagen</translation>
     </message>
     <message>
         <source>ihr eigenes Bild</source>
-        <translation type="unfinished"></translation>
+        <translation>su propia imagen</translation>
     </message>
     <message>
         <source>seine eigene Einstellung</source>
-        <translation type="unfinished"></translation>
+        <translation>su propio ajuste</translation>
     </message>
     <message>
         <source>ihre eigene Einstellung</source>
-        <translation type="unfinished"></translation>
+        <translation>su propio ajuste</translation>
     </message>
     <message>
         <source>Etikett %1 behält %2</source>
-        <translation type="unfinished"></translation>
+        <translation>La etiqueta %1 conserva %2</translation>
     </message>
     <message>
         <source>Etikett %1 behalten %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Las etiquetas %1 conservan %2</translation>
     </message>
     <message>
         <source>Etikett %1 hat eine eigene Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>La etiqueta %1 tiene un diseño propio</translation>
     </message>
     <message>
         <source>Etikett %1 haben eine eigene Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>Las etiquetas %1 tienen un diseño propio</translation>
     </message>
 </context>
 <context>
     <name>vek::labelmodel::Extractor</name>
     <message>
         <source>Text</source>
-        <translation type="unfinished">Texto</translation>
+        <translation>Texto</translation>
     </message>
 </context>
 <context>
     <name>vek::labelui</name>
     <message>
         <source>Anzeige</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista</translation>
     </message>
     <message>
         <source>Gilt für</source>
-        <translation type="unfinished"></translation>
+        <translation>Se aplica a</translation>
     </message>
     <message>
         <source>Gestaltung</source>
-        <translation type="unfinished">Diseño</translation>
+        <translation>Diseño</translation>
     </message>
     <message>
         <source>Anzahl</source>
-        <translation type="unfinished"></translation>
+        <translation>Cantidad</translation>
     </message>
 </context>
 <context>

@@ -3927,43 +3927,43 @@
     </message>
     <message>
         <source>Druckeinstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>Print Settings</translation>
     </message>
     <message>
         <source>Seite %1 und Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>Page %1 and the paper have different orientations</translation>
     </message>
     <message>
         <source>%1 Seiten und das Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pages and the paper have different orientations</translation>
     </message>
     <message>
-        <source>Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Anpassen (je Seite)», damit sich das Papier nach der Seite richtet.</source>
-        <translation type="unfinished"></translation>
+        <source>Die Ausrichtung des Papiers ist fest eingestellt (Seite %1). Wählen Sie «Ausrichtung anpassen», damit sich das Papier nach der Seite richtet.</source>
+        <translation>The paper orientation is fixed (page %1). Choose “Match Orientation” so the paper follows the page.</translation>
     </message>
     <message>
         <source>Seite %1 ist grösser als das Papier</source>
-        <translation type="unfinished"></translation>
+        <translation>Page %1 is larger than the paper</translation>
     </message>
     <message>
         <source>%1 Seiten sind grösser als das Papier</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pages are larger than the paper</translation>
     </message>
     <message>
         <source>Bei dieser Grösse wird der Rand abgeschnitten (Seite %1). Wählen Sie «An Papier anpassen» oder ein grösseres Papier.</source>
-        <translation type="unfinished"></translation>
+        <translation>At this size the edge is cut off (page %1). Choose “Fit to Paper” or a larger paper.</translation>
     </message>
     <message>
         <source>Verkleinert auf %1 %</source>
-        <translation type="unfinished"></translation>
+        <translation>Reduced to %1%</translation>
     </message>
     <message>
         <source>Seite %1 wird kleiner als das Original gedruckt.</source>
-        <translation type="unfinished"></translation>
+        <translation>Page %1 is printed smaller than the original.</translation>
     </message>
     <message>
         <source>TANGENTA-Standard</source>
-        <translation type="unfinished">TANGENTA Default</translation>
+        <translation>TANGENTA Default</translation>
     </message>
 </context>
 <context>
@@ -4131,11 +4131,11 @@
     </message>
     <message>
         <source>Eigenes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom Label</translation>
     </message>
     <message>
         <source>Eigene Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom Labels</translation>
     </message>
 </context>
 <context>
@@ -6636,7 +6636,7 @@ The value of the last expression is returned (use JSON.stringify(...) for data).
     </message>
     <message>
         <source>Feld: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Field: %1</translation>
     </message>
     <message>
         <source>Link: %1</source>
@@ -9509,15 +9509,15 @@ Left-click: remove fill · Right-click: remove outline</translation>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">Labels</translation>
+        <translation>Labels</translation>
     </message>
     <message>
         <source>Etikettenbögen (zum Drucken)</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Sheets (for Printing)</translation>
     </message>
     <message>
         <source>Einzelne Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Single Labels</translation>
     </message>
     <message>
         <source> dpi</source>
@@ -10949,571 +10949,571 @@ double-click adds one, Del deletes it</translation>
     <name>vek::LabelCatalogWidget</name>
     <message>
         <source>Suchen: Hersteller, Nummer oder Grösse (L7160, 70 x 37, rund)</source>
-        <translation type="unfinished"></translation>
+        <translation>Search: manufacturer, number or size (L7160, 70 x 37, round)</translation>
     </message>
     <message>
         <source>Etikettenarten</source>
-        <translation type="unfinished">Label types</translation>
+        <translation>Label Types</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelImportDialog</name>
     <message>
         <source>Anrede</source>
-        <translation type="unfinished"></translation>
+        <translation>Salutation</translation>
     </message>
     <message>
         <source>Vorname</source>
-        <translation type="unfinished">First Name</translation>
+        <translation>First Name</translation>
     </message>
     <message>
         <source>Nachname</source>
-        <translation type="unfinished"></translation>
+        <translation>Last Name</translation>
     </message>
     <message>
         <source>Firma</source>
-        <translation type="unfinished">Company</translation>
+        <translation>Company</translation>
     </message>
     <message>
         <source>Strasse</source>
-        <translation type="unfinished"></translation>
+        <translation>Street</translation>
     </message>
     <message>
         <source>PLZ</source>
-        <translation type="unfinished">Postal code</translation>
+        <translation>ZIP</translation>
     </message>
     <message>
         <source>Ort</source>
-        <translation type="unfinished"></translation>
+        <translation>City</translation>
     </message>
     <message>
         <source>Land</source>
-        <translation type="unfinished"></translation>
+        <translation>Country</translation>
     </message>
     <message>
         <source>E-Mail</source>
-        <translation type="unfinished">Email</translation>
+        <translation>Email</translation>
     </message>
     <message>
         <source>Telefon</source>
-        <translation type="unfinished">Phone</translation>
+        <translation>Phone</translation>
     </message>
     <message>
         <source>Text</source>
-        <translation type="unfinished">Text</translation>
+        <translation>Text</translation>
     </message>
     <message>
         <source>(nicht übernehmen)</source>
-        <translation type="unfinished"></translation>
+        <translation>(do not import)</translation>
     </message>
     <message>
         <source>Spalte %1</source>
-        <translation type="unfinished">Column %1</translation>
+        <translation>Column %1</translation>
     </message>
     <message>
         <source>PLZ Ort</source>
-        <translation type="unfinished">Postcode City</translation>
+        <translation>ZIP City</translation>
     </message>
     <message>
         <source>Liste importieren</source>
-        <translation type="unfinished"></translation>
+        <translation>Import List</translation>
     </message>
     <message>
         <source>Prüfen Sie, wie TANGENTA die Liste versteht. Der Name über einer Spalte wird zum Platzhalter im Etikett, z. B. {PLZ}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Check how TANGENTA reads the list. The name above a column becomes a placeholder in the label, e.g. {ZIP}.</translation>
     </message>
     <message>
         <source>Erste Zeile enthält die Spaltenüberschriften</source>
-        <translation type="unfinished"></translation>
+        <translation>First row contains the column headings</translation>
     </message>
     <message>
         <source>Blatt: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sheet: %1</translation>
     </message>
     <message>
         <source>Semikolon</source>
-        <translation type="unfinished"></translation>
+        <translation>Semicolon</translation>
     </message>
     <message>
         <source>Komma</source>
-        <translation type="unfinished"></translation>
+        <translation>Comma</translation>
     </message>
     <message>
         <source>Tabulator</source>
-        <translation type="unfinished"></translation>
+        <translation>Tab</translation>
     </message>
     <message>
         <source>Trennzeichen: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Delimiter: %1</translation>
     </message>
     <message>
         <source>Zeichensatz: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Character set: %1</translation>
     </message>
     <message>
         <source>Importieren</source>
-        <translation type="unfinished">Import</translation>
+        <translation>Import</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancel</translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Feld</source>
-        <translation type="unfinished"></translation>
+        <translation>Field</translation>
     </message>
     <message>
         <source>Überschrift</source>
-        <translation type="unfinished">Heading</translation>
+        <translation>Heading</translation>
     </message>
     <message>
         <source>Name des Felds; wählen oder selbst eintippen</source>
-        <translation type="unfinished"></translation>
+        <translation>Name of the field; choose or type your own</translation>
     </message>
     <message>
         <source>1 Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>1 address</translation>
     </message>
     <message>
         <source>%1 Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 addresses</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelMyAddressDialog</name>
     <message>
         <source>Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>My Address</translation>
     </message>
     <message>
         <source>Wie lautet Ihre Absenderadresse? Sie steht dann auf allen Absenderetiketten.</source>
-        <translation type="unfinished"></translation>
+        <translation>What is your sender address? It will appear on all sender labels.</translation>
     </message>
     <message>
         <source>Name oder Firma</source>
-        <translation type="unfinished"></translation>
+        <translation>Name or company</translation>
     </message>
     <message>
         <source>Strasse und Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>Street and number</translation>
     </message>
     <message>
         <source>PLZ</source>
-        <translation type="unfinished">Postal code</translation>
+        <translation>ZIP</translation>
     </message>
     <message>
         <source>Ort</source>
-        <translation type="unfinished"></translation>
+        <translation>City</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Strasse:</source>
-        <translation type="unfinished">Street:</translation>
+        <translation>Street:</translation>
     </message>
     <message>
         <source>PLZ und Ort:</source>
-        <translation type="unfinished">Postal code and town:</translation>
+        <translation>ZIP and city:</translation>
     </message>
     <message>
         <source>Merken (zu ändern unter Optionen › Global › Meine Adresse)</source>
-        <translation type="unfinished"></translation>
+        <translation>Remember (change under Options › Global › My Address)</translation>
     </message>
     <message>
         <source>Weiter</source>
-        <translation type="unfinished">Next</translation>
+        <translation>Continue</translation>
     </message>
     <message>
         <source>Später</source>
-        <translation type="unfinished">Later</translation>
+        <translation>Later</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelOptionsPanel</name>
     <message>
         <source>Etikett anpassen …</source>
-        <translation type="unfinished">Customize Label …</translation>
+        <translation>Customize Label …</translation>
     </message>
     <message>
         <source>Beim Drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>When Printing</translation>
     </message>
     <message>
         <source>Für angebrochene Bögen: das erste Etikett, das bedruckt wird. Frühere Plätze bleiben leer.</source>
-        <translation type="unfinished"></translation>
+        <translation>For partly used sheets: the first label to be printed. Earlier positions stay empty.</translation>
     </message>
     <message>
         <source>Beginnen bei Etikett Nr.:</source>
-        <translation type="unfinished"></translation>
+        <translation>Start at label no.:</translation>
     </message>
     <message>
         <source>belegt ein Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>takes up one label</translation>
     </message>
     <message>
         <source>füllt den ganzen Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>fills the whole sheet</translation>
     </message>
     <message>
         <source>wird mehrfach gedruckt</source>
-        <translation type="unfinished"></translation>
+        <translation>is printed several times</translation>
     </message>
     <message>
         <source> mal</source>
-        <translation type="unfinished"></translation>
+        <translation> times</translation>
     </message>
     <message>
         <source>Jede Seite:</source>
-        <translation type="unfinished"></translation>
+        <translation>Each page:</translation>
     </message>
     <message>
         <source>Etikettenränder mitdrucken (Probedruck auf Papier)</source>
-        <translation type="unfinished"></translation>
+        <translation>Print label borders too (test print on paper)</translation>
     </message>
     <message>
         <source>Etikettendaten: gLabels-Vorlagendatenbank (MIT-Lizenz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Label data: gLabels template database (MIT license)</translation>
     </message>
     <message>
         <source>Benutzerdefiniert</source>
-        <translation type="unfinished">Custom</translation>
+        <translation>Custom</translation>
     </message>
     <message>
         <source>Kein Etikett gewählt.</source>
-        <translation type="unfinished"></translation>
+        <translation>No label selected.</translation>
     </message>
     <message>
         <source> (angepasst)</source>
-        <translation type="unfinished"></translation>
+        <translation> (customized)</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelSectionHeader</name>
     <message>
         <source>Abschnitt zuklappen</source>
-        <translation type="unfinished"></translation>
+        <translation>Collapse section</translation>
     </message>
     <message>
         <source>Abschnitt aufklappen</source>
-        <translation type="unfinished"></translation>
+        <translation>Expand section</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStock</name>
     <message>
         <source>Durchmesser %1 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Diameter %1 mm</translation>
     </message>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 per sheet</translation>
     </message>
     <message>
         <source> mm, %1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation> mm, %1 per sheet</translation>
     </message>
     <message>
         <source>Das Etikett braucht eine Breite und eine Höhe.</source>
-        <translation type="unfinished"></translation>
+        <translation>The label needs a width and a height.</translation>
     </message>
     <message>
         <source>Die Etiketten passen nicht auf den Bogen: Etikett %1 ragt über den Rand.</source>
-        <translation type="unfinished"></translation>
+        <translation>The labels do not fit on the sheet: label %1 extends past the edge.</translation>
     </message>
     <message>
         <source>Die Abstände dürfen nicht negativ sein.</source>
-        <translation type="unfinished"></translation>
+        <translation>The gaps must not be negative.</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStockDialog</name>
     <message>
         <source>Etikett anpassen</source>
-        <translation type="unfinished">Customize Label</translation>
+        <translation>Customize Label</translation>
     </message>
     <message>
         <source>Eigene Grösse …</source>
-        <translation type="unfinished">Custom Size …</translation>
+        <translation>Custom Size …</translation>
     </message>
     <message>
         <source>Bogen:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sheet:</translation>
     </message>
     <message>
         <source>Bogenbreite:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sheet width:</translation>
     </message>
     <message>
         <source>Bogenhöhe:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sheet height:</translation>
     </message>
     <message>
         <source>Rechteck</source>
-        <translation type="unfinished">Rectangle</translation>
+        <translation>Rectangle</translation>
     </message>
     <message>
         <source>Rund</source>
-        <translation type="unfinished">Round</translation>
+        <translation>Round</translation>
     </message>
     <message>
         <source>Oval</source>
-        <translation type="unfinished">Oval</translation>
+        <translation>Oval</translation>
     </message>
     <message>
         <source>CD/DVD</source>
-        <translation type="unfinished"></translation>
+        <translation>CD/DVD</translation>
     </message>
     <message>
         <source>Form:</source>
-        <translation type="unfinished">Shape:</translation>
+        <translation>Shape:</translation>
     </message>
     <message>
         <source>Etikettbreite:</source>
-        <translation type="unfinished"></translation>
+        <translation>Label width:</translation>
     </message>
     <message>
         <source>Etiketthöhe:</source>
-        <translation type="unfinished"></translation>
+        <translation>Label height:</translation>
     </message>
     <message>
         <source>Durchmesser:</source>
-        <translation type="unfinished">Diameter:</translation>
+        <translation>Diameter:</translation>
     </message>
     <message>
         <source>Lochdurchmesser:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hole diameter:</translation>
     </message>
     <message>
         <source>Eckenradius:</source>
-        <translation type="unfinished"></translation>
+        <translation>Corner radius:</translation>
     </message>
     <message>
         <source>Spalten:</source>
-        <translation type="unfinished">Columns:</translation>
+        <translation>Columns:</translation>
     </message>
     <message>
         <source>Zeilen:</source>
-        <translation type="unfinished">Rows:</translation>
+        <translation>Rows:</translation>
     </message>
     <message>
         <source>Automatische Ränder (Raster zentriert)</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatic margins (grid centered)</translation>
     </message>
     <message>
         <source>Automatischer Abstand</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatic spacing</translation>
     </message>
     <message>
         <source>Gleiche Ränder</source>
-        <translation type="unfinished"></translation>
+        <translation>Equal margins</translation>
     </message>
     <message>
         <source>Rand links:</source>
-        <translation type="unfinished"></translation>
+        <translation>Left margin:</translation>
     </message>
     <message>
         <source>Rand rechts:</source>
-        <translation type="unfinished"></translation>
+        <translation>Right margin:</translation>
     </message>
     <message>
         <source>Rand oben:</source>
-        <translation type="unfinished">Top margin:</translation>
+        <translation>Top margin:</translation>
     </message>
     <message>
         <source>Rand unten:</source>
-        <translation type="unfinished">Bottom margin:</translation>
+        <translation>Bottom margin:</translation>
     </message>
     <message>
         <source>Abstand waagrecht:</source>
-        <translation type="unfinished">Horizontal gap:</translation>
+        <translation>Horizontal gap:</translation>
     </message>
     <message>
         <source>Abstand senkrecht:</source>
-        <translation type="unfinished">Vertical gap:</translation>
+        <translation>Vertical gap:</translation>
     </message>
     <message numerus="yes">
         <source>Dieses Etikett hat %n weitere(n) Platz/Plätze ausserhalb des Rasters; sie bleiben erhalten.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>This label has %n more position outside the grid; it is kept.</numerusform>
+            <numerusform>This label has %n more positions outside the grid; they are kept.</numerusform>
         </translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancel</translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Als eigenes Etikett speichern …</source>
-        <translation type="unfinished"></translation>
+        <translation>Save as Custom Label …</translation>
     </message>
     <message>
         <source>Löschen</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Der Bogen braucht mindestens ein Etikett.</source>
-        <translation type="unfinished"></translation>
+        <translation>The sheet needs at least one label.</translation>
     </message>
     <message>
         <source>Mein Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>My Label</translation>
     </message>
     <message>
         <source>Als eigenes Etikett speichern</source>
-        <translation type="unfinished"></translation>
+        <translation>Save as Custom Label</translation>
     </message>
     <message>
         <source>Name des Etiketts:</source>
-        <translation type="unfinished"></translation>
+        <translation>Label name:</translation>
     </message>
     <message>
         <source>Eigenes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom Label</translation>
     </message>
     <message>
         <source>Benutzerdefiniert</source>
-        <translation type="unfinished">Custom</translation>
+        <translation>Custom</translation>
     </message>
 </context>
 <context>
     <name>vek::LabelStrip</name>
     <message>
         <source>Voriges Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous Label</translation>
     </message>
     <message>
         <source>Voriges Etikett (Bild↑)</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous Label (Page Up)</translation>
     </message>
     <message>
         <source>Nächstes Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Next Label</translation>
     </message>
     <message>
         <source>Nächstes Etikett (Bild↓)</source>
-        <translation type="unfinished"></translation>
+        <translation>Next Label (Page Down)</translation>
     </message>
     <message>
         <source>Nummer des Etiketts eingeben, um dorthin zu springen</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter the label number to jump to it</translation>
     </message>
     <message>
         <source>Etikettnummer</source>
-        <translation type="unfinished"></translation>
+        <translation>Label number</translation>
     </message>
     <message>
         <source>Daten</source>
-        <translation type="unfinished">Data</translation>
+        <translation>Data</translation>
     </message>
     <message>
         <source>Das Etikett zeigt die Werte der Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>The label shows the values from the list</translation>
     </message>
     <message>
         <source>Platzhalter</source>
-        <translation type="unfinished"></translation>
+        <translation>Placeholders</translation>
     </message>
     <message>
         <source>Das Etikett zeigt die Felder als {Name}, z. B. {Vorname}: so baut man die Vorlage um und tippt neue Felder</source>
-        <translation type="unfinished"></translation>
+        <translation>The label shows the fields as {Name}, e.g. {First Name}: this is how you rebuild the template and type new fields</translation>
     </message>
     <message>
         <source>Alle</source>
-        <translation type="unfinished">All</translation>
+        <translation>All</translation>
     </message>
     <message>
         <source>Änderungen gelten für alle Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Changes apply to all labels</translation>
     </message>
     <message>
         <source>Nur dieses</source>
-        <translation type="unfinished"></translation>
+        <translation>Only This One</translation>
     </message>
     <message>
         <source>Änderungen gelten nur für dieses Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Changes apply to this label only</translation>
     </message>
     <message>
         <source>Wie die anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>Like the Others</translation>
     </message>
     <message>
         <source>Dieses Etikett wieder wie die anderen machen: seine eigenen Werte entfallen</source>
-        <translation type="unfinished"></translation>
+        <translation>Make this label like the others again: its own values are discarded</translation>
     </message>
     <message>
         <source>Mehrere Gestaltungen auf einem Bogen: wählen, neu anlegen, umbenennen, löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Several designs on one sheet: choose, create, rename, delete</translation>
     </message>
     <message>
         <source>Gestaltung</source>
-        <translation type="unfinished">Design</translation>
+        <translation>Design</translation>
     </message>
     <message>
         <source>+ Neue Gestaltung (Kopie der aktuellen)</source>
-        <translation type="unfinished"></translation>
+        <translation>+ New Design (copy of the current one)</translation>
     </message>
     <message>
         <source>+ Neue Gestaltung (leer)</source>
-        <translation type="unfinished"></translation>
+        <translation>+ New Design (empty)</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename Design …</translation>
     </message>
     <message>
         <source>Gestaltung löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Design</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert Field</translation>
     </message>
     <message>
         <source>Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}</source>
-        <translation type="unfinished"></translation>
+        <translation>Put a field from the list into the label, e.g. {First Name}</translation>
     </message>
     <message>
         <source>Anzeige</source>
-        <translation type="unfinished">Display</translation>
+        <translation>Display</translation>
     </message>
     <message>
         <source>Gilt für</source>
-        <translation type="unfinished"></translation>
+        <translation>Applies to</translation>
     </message>
     <message>
         <source> von %1</source>
-        <translation type="unfinished"></translation>
+        <translation> of %1</translation>
     </message>
     <message>
         <source>%1 von %2</source>
-        <translation type="unfinished">%1 of %2</translation>
+        <translation>%1 of %2</translation>
     </message>
     <message>
         <source>Gestaltung 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Design 1</translation>
     </message>
     <message>
         <source>Gestaltung «%1»: wählen, neu anlegen, umbenennen, löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Design “%1”: choose, create, rename, delete</translation>
     </message>
     <message>
         <source>%1 (%2 Etiketten)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2 labels)</translation>
     </message>
     <message>
         <source>Eine Gestaltung lässt sich nur löschen, wenn kein Etikett sie braucht</source>
-        <translation type="unfinished"></translation>
+        <translation>A design can only be deleted if no label uses it</translation>
     </message>
     <message>
         <source>Auch dort ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>Change there too</translation>
     </message>
     <message>
         <source>Rückgängig</source>
-        <translation type="unfinished">Undo</translation>
+        <translation>Undo</translation>
     </message>
 </context>
 <context>
@@ -13546,39 +13546,39 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">Labels</translation>
+        <translation>Labels</translation>
     </message>
     <message>
         <source>3  Gestalten</source>
-        <translation type="unfinished"></translation>
+        <translation>3  Design</translation>
     </message>
     <message>
         <source>Dieses Dokument hat keine Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>This document has no labels</translation>
     </message>
     <message>
         <source>Adressetiketten, Namensschilder oder Ordnerrücken legen Sie als eigenes Dokument an: Zweck und Bogen wählen, dann die Liste holen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Create address labels, name badges or binder spines as a separate document: choose the purpose and sheet, then get the list.</translation>
     </message>
     <message>
         <source>Etiketten anlegen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Create Labels …</translation>
     </message>
     <message>
         <source>Zweck und Bogen wählen, die Liste mit Adressen holen</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose the purpose and sheet, get the list of addresses</translation>
     </message>
     <message>
         <source>Hinweis zu den Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Note on Labels</translation>
     </message>
     <message>
         <source>Name der Spalte:</source>
-        <translation type="unfinished"></translation>
+        <translation>Column name:</translation>
     </message>
     <message>
         <source>Neuer Name der Spalte:</source>
-        <translation type="unfinished"></translation>
+        <translation>New column name:</translation>
     </message>
     <message>
         <source>Unter Datei › Herunterladen … speichern Sie als PDF für die Druckerei oder als Bild für Web und Social Media.</source>
@@ -13798,43 +13798,43 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>Addresses</translation>
     </message>
     <message>
         <source>Möchten Sie jetzt eine Liste mit Adressen holen?</source>
-        <translation type="unfinished"></translation>
+        <translation>Do you want to get a list of addresses now?</translation>
     </message>
     <message>
         <source>Sie können die Liste jederzeit mit «Importieren …» im Andockfenster Etiketten oder unter Extras › Etiketten › Liste importieren … holen.</source>
-        <translation type="unfinished"></translation>
+        <translation>You can get the list at any time with “Import …” in the Labels docker or under Tools › Labels › Import List ….</translation>
     </message>
     <message>
         <source>Importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>Import …</translation>
     </message>
     <message>
         <source>Später</source>
-        <translation type="unfinished">Later</translation>
+        <translation>Later</translation>
     </message>
     <message>
         <source>Etikettenbogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Sheet</translation>
     </message>
     <message>
         <source>Zeile hinzufügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Row</translation>
     </message>
     <message>
         <source>Zeilen löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Rows</translation>
     </message>
     <message>
         <source>Liste bearbeiten</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit List</translation>
     </message>
     <message>
         <source>Anzahl ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>Change Quantity</translation>
     </message>
     <message>
         <source>Einfügen</source>
@@ -13842,245 +13842,245 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Liste anlegen</source>
-        <translation type="unfinished"></translation>
+        <translation>Create List</translation>
     </message>
     <message>
         <source>Neue Spalte</source>
-        <translation type="unfinished"></translation>
+        <translation>New Column</translation>
     </message>
     <message>
         <source>Spalte hinzufügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Column</translation>
     </message>
     <message>
         <source>Spalte umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename Column</translation>
     </message>
     <message>
         <source>Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>Number</translation>
     </message>
     <message>
         <source>Nummern erzeugen</source>
-        <translation type="unfinished"></translation>
+        <translation>Generate Numbers</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert Field</translation>
     </message>
     <message>
         <source>Liste importieren</source>
-        <translation type="unfinished"></translation>
+        <translation>Import List</translation>
     </message>
     <message>
         <source>Tabellen (%1);;Alle Dateien (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tables (%1);;All files (*)</translation>
     </message>
     <message>
         <source>Tabellenblatt wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose Spreadsheet</translation>
     </message>
     <message>
         <source>Blatt mit der Liste:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sheet with the list:</translation>
     </message>
     <message>
         <source>In der Tabelle stehen keine Daten.</source>
-        <translation type="unfinished"></translation>
+        <translation>The spreadsheet contains no data.</translation>
     </message>
     <message>
         <source>Die Liste enthält schon Zeilen. Sollen sie ersetzt werden?</source>
-        <translation type="unfinished"></translation>
+        <translation>The list already contains rows. Replace them?</translation>
     </message>
     <message>
         <source>Ersetzen</source>
-        <translation type="unfinished"></translation>
+        <translation>Replace</translation>
     </message>
     <message>
         <source>Anhängen</source>
-        <translation type="unfinished"></translation>
+        <translation>Append</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancel</translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>In der Tabelle stehen keine Zeilen.</source>
-        <translation type="unfinished"></translation>
+        <translation>The spreadsheet contains no rows.</translation>
     </message>
     <message>
         <source>Adresse</source>
-        <translation type="unfinished">Address</translation>
+        <translation>Address</translation>
     </message>
     <message>
         <source>Vom Etikett entfernt: %1 (nicht in der Liste).</source>
-        <translation type="unfinished"></translation>
+        <translation>Removed from the label: %1 (not in the list).</translation>
     </message>
     <message>
         <source>Nicht auf dem Etikett: %1. Mit «Feld einfügen» ergänzen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not on the label: %1. Add it with “Insert Field”.</translation>
     </message>
     <message>
         <source>Etikett wechseln</source>
-        <translation type="unfinished"></translation>
+        <translation>Switch Label</translation>
     </message>
     <message>
         <source>Neue Spalte «%1» in der Liste: tragen Sie dort die Werte ein.</source>
-        <translation type="unfinished"></translation>
+        <translation>New column “%1” in the list: enter the values there.</translation>
     </message>
     <message>
         <source>Die importierte Liste hat keine Spalte «%1». Vorhandene Spalten: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>The imported list has no column “%1”. Available columns: %2</translation>
     </message>
     <message>
         <source>Leere Spalte «%1» wieder entfernt.</source>
-        <translation type="unfinished"></translation>
+        <translation>Empty column “%1” removed again.</translation>
     </message>
     <message>
         <source>Feld %1 vom Etikett entfernt (für alle). Die Daten in der Liste bleiben.</source>
-        <translation type="unfinished"></translation>
+        <translation>Field %1 removed from the label (for all). The data in the list is kept.</translation>
     </message>
     <message>
         <source>Feld %1 vom Etikett entfernt (nur dieses). Die Daten in der Liste bleiben.</source>
-        <translation type="unfinished"></translation>
+        <translation>Field %1 removed from the label (this one only). The data in the list is kept.</translation>
     </message>
     <message>
         <source>Die Spalte «%1» enthält Daten. Sie gehen mit der Spalte verloren (Rückgängig bringt sie zurück). Löschen?</source>
-        <translation type="unfinished"></translation>
+        <translation>The column “%1” contains data. It will be lost with the column (Undo brings it back). Delete?</translation>
     </message>
     <message>
         <source>Neue Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>New Design</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename Design</translation>
     </message>
     <message>
         <source>Name der Gestaltung:</source>
-        <translation type="unfinished"></translation>
+        <translation>Design name:</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>New Label</translation>
     </message>
     <message>
         <source>Wie bei allen</source>
-        <translation type="unfinished"></translation>
+        <translation>Like All</translation>
     </message>
     <message>
         <source>Die eigenen Werte dieses Objekts auf diesem Etikett entfernen: es sieht wieder aus wie bei den anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove this object’s own values on this label: it looks like on the others again</translation>
     </message>
     <message>
         <source>Benutzte Plätze</source>
-        <translation type="unfinished"></translation>
+        <translation>Used Positions</translation>
     </message>
     <message>
         <source>Etikett Etiketten Aufkleber Adressetiketten Label Labels Sticker Avery Zweckform Herma Versand Adressen</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Labels Sticker Stickers Address Labels Avery Zweckform Herma Shipping Addresses</translation>
     </message>
     <message>
         <source>Neue &amp;Etiketten …</source>
-        <translation type="unfinished"></translation>
+        <translation>New &amp;Labels …</translation>
     </message>
     <message>
         <source>Etikettenbogen anlegen: Zweck und Bogen wählen, die Liste mit Adressen holen</source>
-        <translation type="unfinished"></translation>
+        <translation>Create a label sheet: choose the purpose and sheet, get the list of addresses</translation>
     </message>
     <message>
         <source>Liste &amp;importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Import List …</translation>
     </message>
     <message>
         <source>Adressen aus CSV oder Excel holen; Sie prüfen vorher die Spaltenüberschriften</source>
-        <translation type="unfinished"></translation>
+        <translation>Get addresses from CSV or Excel; you check the column headings first</translation>
     </message>
     <message>
         <source> CSV Excel Seriendruck</source>
-        <translation type="unfinished"></translation>
+        <translation> CSV Excel Mail Merge</translation>
     </message>
     <message>
         <source>Etikettenbogen &amp;wechseln …</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Change Label Sheet …</translation>
     </message>
     <message>
         <source>Anderen Etikettenbogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a different label sheet</translation>
     </message>
     <message>
         <source>&amp;Andockfenster Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Labels Docker</translation>
     </message>
     <message>
         <source>Liste, Bögen und Ablauf der Etiketten rechts zeigen oder verbergen</source>
-        <translation type="unfinished"></translation>
+        <translation>Show or hide the list, sheets and label flow on the right</translation>
     </message>
     <message>
         <source> Liste Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation> List Sheet</translation>
     </message>
     <message>
         <source>&amp;Probedruck</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Test Print</translation>
     </message>
     <message>
         <source>Zuerst auf Normalpapier drucken: der Bogen mit den Umrissen der Etiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>Print on plain paper first: the sheet with the outlines of the labels</translation>
     </message>
     <message>
         <source> Test</source>
-        <translation type="unfinished"></translation>
+        <translation> Test</translation>
     </message>
     <message>
         <source>Etiketten &amp;drucken …</source>
-        <translation type="unfinished"></translation>
+        <translation>Print &amp;Labels …</translation>
     </message>
     <message>
         <source>Die Bögen auf die Etiketten drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Print the sheets onto the labels</translation>
     </message>
     <message>
         <source>&amp;Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;New Label</translation>
     </message>
     <message>
         <source>Ein neues Etikett hinter dem jetzigen anlegen, als Kopie; schaltet auf «Nur dieses Etikett»</source>
-        <translation type="unfinished"></translation>
+        <translation>Create a new label after the current one, as a copy; switches to “Only This Label”</translation>
     </message>
     <message>
         <source> einzeln</source>
-        <translation type="unfinished"></translation>
+        <translation> single</translation>
     </message>
     <message>
         <source>E&amp;tiketten</source>
-        <translation type="unfinished"></translation>
+        <translation>L&amp;abels</translation>
     </message>
     <message>
         <source>Nur in einem Etikettendokument: legen Sie es mit Datei › Neue Etiketten … an.</source>
-        <translation type="unfinished"></translation>
+        <translation>Only in a label document: create one with File › New Labels ….</translation>
     </message>
     <message>
         <source>In «Einfach» steht die Liste immer rechts; das Andockfenster gibt es in «Fortgeschritten».</source>
-        <translation type="unfinished"></translation>
+        <translation>In “Simple” the list is always on the right; the docker is available in “Advanced”.</translation>
     </message>
     <message>
         <source>Etikett</source>
-        <translation type="unfinished">Label</translation>
+        <translation>Label</translation>
     </message>
     <message>
         <source>%1 × %2 mm</source>
-        <translation type="unfinished">%1 × %2 mm</translation>
+        <translation>%1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 per sheet</translation>
     </message>
     <message numerus="yes">
         <source>%n Etikett(en) auf %1 Bogen</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n label on %1 sheet(s)</numerusform>
+            <numerusform>%n labels on %1 sheet(s)</numerusform>
         </translation>
     </message>
     <message>
@@ -15546,7 +15546,7 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Gedruckt.</source>
-        <translation type="unfinished"></translation>
+        <translation>Printed.</translation>
     </message>
     <message>
         <source>Neues Dokument aus der Vorlage «%1». Die Vorlage selbst bleibt unverändert.</source>
@@ -16070,7 +16070,7 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Einstellungen Voreinstellungen Preferences Settings Zahnrad</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings Preferences Options Gear</translation>
     </message>
     <message>
         <source>&amp;Feedback senden …</source>
@@ -18358,11 +18358,11 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Optionen suchen</source>
-        <translation type="unfinished"></translation>
+        <translation>Search Options</translation>
     </message>
     <message>
         <source>Seiten und Einstellungen suchen (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Search pages and settings (%1)</translation>
     </message>
     <message>
         <source>Abbrechen</source>
@@ -20189,15 +20189,15 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Keine Treffer</source>
-        <translation type="unfinished"></translation>
+        <translation>No results</translation>
     </message>
     <message>
         <source>1 Seite</source>
-        <translation type="unfinished">1 page</translation>
+        <translation>1 page</translation>
     </message>
     <message>
         <source>%1 Seiten</source>
-        <translation type="unfinished">%1 pages</translation>
+        <translation>%1 pages</translation>
     </message>
     <message>
         <source>/Hintergrund</source>
@@ -20621,19 +20621,19 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Papierausrichtung beim Drucken:</source>
-        <translation type="unfinished"></translation>
+        <translation>Paper orientation when printing:</translation>
     </message>
     <message>
         <source>Nach der Seite anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>Match Page</translation>
     </message>
     <message>
         <source>Immer Hochformat</source>
-        <translation type="unfinished"></translation>
+        <translation>Always Portrait</translation>
     </message>
     <message>
         <source>Immer Querformat</source>
-        <translation type="unfinished"></translation>
+        <translation>Always Landscape</translation>
     </message>
     <message>
         <source>Etiketten (Dokument &gt; Etikett) und Layouts wie &apos;Buch&apos; werden beim Drucken auf die Bögen verteilt.</source>
@@ -20805,35 +20805,35 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>/Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>/My Address</translation>
     </message>
     <message>
         <source>Meine Adresse</source>
-        <translation type="unfinished"></translation>
+        <translation>My Address</translation>
     </message>
     <message>
         <source>Ihre Absenderadresse steht auf den Absenderetiketten (Startseite › Etiketten › Absender). Ohne Angaben hier gilt der Zahlungsempfänger der QR-Rechnung.</source>
-        <translation type="unfinished"></translation>
+        <translation>Your sender address appears on the sender labels (Home › Labels › Sender). Without entries here, the creditor of the QR-bill is used.</translation>
     </message>
     <message>
         <source>Absender</source>
-        <translation type="unfinished">Sender</translation>
+        <translation>Sender</translation>
     </message>
     <message>
         <source>Name oder Firma:</source>
-        <translation type="unfinished"></translation>
+        <translation>Name or company:</translation>
     </message>
     <message>
         <source>Name oder Firma</source>
-        <translation type="unfinished"></translation>
+        <translation>Name or company</translation>
     </message>
     <message>
         <source>Strasse und Nummer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Street and number:</translation>
     </message>
     <message>
         <source>Strasse und Nummer</source>
-        <translation type="unfinished"></translation>
+        <translation>Street and number</translation>
     </message>
     <message>
         <source>/QR-Rechnung</source>
@@ -23313,447 +23313,447 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <name>vek::PrintDialog</name>
     <message>
         <source>Drucken</source>
-        <translation type="unfinished">Print</translation>
+        <translation>Print</translation>
     </message>
     <message>
         <source>Allgemein</source>
-        <translation type="unfinished">General</translation>
+        <translation>General</translation>
     </message>
     <message>
         <source>Farbe</source>
-        <translation type="unfinished"></translation>
+        <translation>Color</translation>
     </message>
     <message>
         <source>Layout</source>
-        <translation type="unfinished">Layout</translation>
+        <translation>Layout</translation>
     </message>
     <message>
         <source>Keine Probleme</source>
-        <translation type="unfinished">No Issues</translation>
+        <translation>No problems</translation>
     </message>
     <message>
         <source>Druckstil:</source>
-        <translation type="unfinished"></translation>
+        <translation>Print style:</translation>
     </message>
     <message>
         <source>Speichern unter …</source>
-        <translation type="unfinished">Save As …</translation>
+        <translation>Save As …</translation>
     </message>
     <message>
         <source>Löschen</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Vorheriges Blatt</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous Sheet</translation>
     </message>
     <message>
         <source>Nächstes Blatt</source>
-        <translation type="unfinished"></translation>
+        <translation>Next Sheet</translation>
     </message>
     <message>
         <source>Druckvorschau</source>
-        <translation type="unfinished">Print Preview</translation>
+        <translation>Print Preview</translation>
     </message>
     <message>
         <source>Die grosse Vorschau mit diesen Einstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>The large preview with these settings</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancel</translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Übernehmen</source>
-        <translation type="unfinished">Apply</translation>
+        <translation>Apply</translation>
     </message>
     <message>
         <source>Einstellungen merken, ohne zu drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Remember the settings without printing</translation>
     </message>
     <message>
         <source>Hilfe</source>
-        <translation type="unfinished">Help</translation>
+        <translation>Help</translation>
     </message>
     <message>
         <source>Ziel</source>
-        <translation type="unfinished">Target</translation>
+        <translation>Destination</translation>
     </message>
     <message>
         <source>Drucker:</source>
-        <translation type="unfinished"></translation>
+        <translation>Printer:</translation>
     </message>
     <message>
         <source>Druckereinstellungen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Printer Settings …</translation>
     </message>
     <message>
         <source>Graustufen und Schwarzweiss rechnet TANGENTA selbst um; die Seite wird dafür als Bild gedruckt (Auflösung unter «Als Bild drucken» im Reiter Allgemein).</source>
-        <translation type="unfinished"></translation>
+        <translation>TANGENTA converts grayscale and black-and-white itself; the page is printed as an image for this (resolution under “Print as Image” in the General tab).</translation>
     </message>
     <message>
         <source>Papier und Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>Paper and Size</translation>
     </message>
     <message>
         <source>Papier:</source>
-        <translation type="unfinished">Paper:</translation>
+        <translation>Paper:</translation>
     </message>
     <message>
         <source>Hochformat</source>
-        <translation type="unfinished">Portrait</translation>
+        <translation>Portrait</translation>
     </message>
     <message>
         <source>Querformat</source>
-        <translation type="unfinished">Landscape</translation>
+        <translation>Landscape</translation>
     </message>
     <message>
         <source>Grösse:</source>
-        <translation type="unfinished">Size:</translation>
+        <translation>Size:</translation>
     </message>
     <message>
         <source>Tatsächliche Grösse (100 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>Actual Size (100%)</translation>
     </message>
     <message>
         <source>An Papier anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>Fit to Paper</translation>
     </message>
     <message>
         <source>Eigene Grösse</source>
-        <translation type="unfinished">Custom size</translation>
+        <translation>Custom Size</translation>
     </message>
     <message>
         <source>Zentriert</source>
-        <translation type="unfinished"></translation>
+        <translation>Centered</translation>
     </message>
     <message>
         <source>Beidseitig</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplex</translation>
     </message>
     <message>
         <source>Beidseitig:</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplex:</translation>
     </message>
     <message>
         <source>Aus</source>
-        <translation type="unfinished"></translation>
+        <translation>Off</translation>
     </message>
     <message>
         <source>Lange Kante</source>
-        <translation type="unfinished"></translation>
+        <translation>Long Edge</translation>
     </message>
     <message>
         <source>Kurze Kante</source>
-        <translation type="unfinished"></translation>
+        <translation>Short Edge</translation>
     </message>
     <message>
         <source>Status:</source>
-        <translation type="unfinished"></translation>
+        <translation>Status:</translation>
     </message>
     <message>
         <source>Vorschau rechts ein- oder ausblenden</source>
-        <translation type="unfinished"></translation>
+        <translation>Show or hide the preview on the right</translation>
     </message>
     <message>
         <source>In PDF-Datei drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Print to PDF File</translation>
     </message>
     <message>
         <source>PDF-Dateien (*.pdf)</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF files (*.pdf)</translation>
     </message>
     <message>
         <source>Seite:</source>
-        <translation type="unfinished">Page:</translation>
+        <translation>Page:</translation>
     </message>
     <message>
         <source>Ausrichtung anpassen (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Match Orientation (%1)</translation>
     </message>
     <message>
         <source>Ausrichtung anpassen</source>
-        <translation type="unfinished"></translation>
+        <translation>Match Orientation</translation>
     </message>
     <message>
         <source>Position:</source>
-        <translation type="unfinished">Position:</translation>
+        <translation>Position:</translation>
     </message>
     <message>
         <source>Kommentar:</source>
-        <translation type="unfinished"></translation>
+        <translation>Comment:</translation>
     </message>
     <message>
         <source>In Datei drucken (PDF)</source>
-        <translation type="unfinished"></translation>
+        <translation>Print to File (PDF)</translation>
     </message>
     <message>
         <source>Druckbereich</source>
-        <translation type="unfinished"></translation>
+        <translation>Print Range</translation>
     </message>
     <message>
         <source>Alle Seiten</source>
-        <translation type="unfinished">All pages</translation>
+        <translation>All Pages</translation>
     </message>
     <message>
         <source>Aktuelle Seite</source>
-        <translation type="unfinished"></translation>
+        <translation>Current Page</translation>
     </message>
     <message>
         <source>Auswahl</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Seiten:</source>
-        <translation type="unfinished">Pages:</translation>
+        <translation>Pages:</translation>
     </message>
     <message>
         <source>Gerade und ungerade</source>
-        <translation type="unfinished"></translation>
+        <translation>Even and Odd</translation>
     </message>
     <message>
         <source>Nur ungerade</source>
-        <translation type="unfinished"></translation>
+        <translation>Odd Only</translation>
     </message>
     <message>
         <source>Nur gerade</source>
-        <translation type="unfinished"></translation>
+        <translation>Even Only</translation>
     </message>
     <message>
         <source>Kopien</source>
-        <translation type="unfinished"></translation>
+        <translation>Copies</translation>
     </message>
     <message>
         <source>Anzahl der Kopien:</source>
-        <translation type="unfinished"></translation>
+        <translation>Number of copies:</translation>
     </message>
     <message>
         <source>Sortieren</source>
-        <translation type="unfinished">Sort</translation>
+        <translation>Collate</translation>
     </message>
     <message>
         <source>Als Bild drucken:</source>
-        <translation type="unfinished"></translation>
+        <translation>Print as Image:</translation>
     </message>
     <message>
         <source>dpi</source>
-        <translation type="unfinished"></translation>
+        <translation>dpi</translation>
     </message>
     <message>
         <source>Farbausgabe</source>
-        <translation type="unfinished"></translation>
+        <translation>Color Output</translation>
     </message>
     <message>
         <source>Graustufen</source>
-        <translation type="unfinished">Grayscale</translation>
+        <translation>Grayscale</translation>
     </message>
     <message>
         <source>Schwarzweiss</source>
-        <translation type="unfinished"></translation>
+        <translation>Black and White</translation>
     </message>
     <message>
         <source>Ausschiessen</source>
-        <translation type="unfinished">Imposition</translation>
+        <translation>Imposition</translation>
     </message>
     <message>
         <source>Ausschiessen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposition …</translation>
     </message>
     <message>
         <source>Seiten auf Bogen verteilen, mit Schnittmarken, Anschnitt und Falzmarken drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Distribute pages across sheets and print with crop marks, bleed and fold marks</translation>
     </message>
     <message>
         <source>Ein Klick auf einen Befund zeigt die Stelle im Dokument.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clicking a finding shows its location in the document.</translation>
     </message>
     <message>
         <source>PDF-Datei</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF file</translation>
     </message>
     <message>
         <source>(Kein Drucker eingerichtet)</source>
-        <translation type="unfinished"></translation>
+        <translation>(No printer set up)</translation>
     </message>
     <message>
         <source>Kein Drucker</source>
-        <translation type="unfinished"></translation>
+        <translation>No printer</translation>
     </message>
     <message>
         <source>Bereit</source>
-        <translation type="unfinished"></translation>
+        <translation>Ready</translation>
     </message>
     <message>
         <source>Druckt</source>
-        <translation type="unfinished"></translation>
+        <translation>Printing</translation>
     </message>
     <message>
         <source>Abgebrochen</source>
-        <translation type="unfinished"></translation>
+        <translation>Canceled</translation>
     </message>
     <message>
         <source>Fehler</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Standarddrucker; %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Default printer; %1</translation>
     </message>
     <message>
         <source>Wie Dokument</source>
-        <translation type="unfinished"></translation>
+        <translation>Like Document</translation>
     </message>
     <message>
         <source>Ganze Seite</source>
-        <translation type="unfinished">Full Page</translation>
+        <translation>Full Page</translation>
     </message>
     <message>
         <source>Buch</source>
-        <translation type="unfinished">Book</translation>
+        <translation>Book</translation>
     </message>
     <message>
         <source>Heft</source>
-        <translation type="unfinished">Booklet</translation>
+        <translation>Booklet</translation>
     </message>
     <message>
         <source>Klappkarte</source>
-        <translation type="unfinished">Tent Card</translation>
+        <translation>Tent Card</translation>
     </message>
     <message>
         <source>Faltkarte horizontal</source>
-        <translation type="unfinished">Side-Fold</translation>
+        <translation>Side-Fold</translation>
     </message>
     <message>
         <source>Faltkarte vertikal</source>
-        <translation type="unfinished">Top-Fold</translation>
+        <translation>Top-Fold</translation>
     </message>
     <message>
         <source>Parallelfalz</source>
-        <translation type="unfinished">Parallel Fold</translation>
+        <translation>Parallel Fold</translation>
     </message>
     <message>
         <source>Etikettenbogen: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Label sheet: %1</translation>
     </message>
     <message>
         <source>eigener Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>custom sheet</translation>
     </message>
     <message>
         <source>Layout: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout: %1</translation>
     </message>
     <message>
         <source>Bogen: %1 × %2 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Sheet: %1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 Seiten auf %2 Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pages on %2 sheets</translation>
     </message>
     <message>
         <source>Der Drucker hat kein Papier in der Grösse der Seite</source>
-        <translation type="unfinished"></translation>
+        <translation>The printer has no paper in the size of the page</translation>
     </message>
     <message>
         <source>Die Seite wird auf das Standardpapier des Druckers gesetzt. Wählen Sie unter «Papier» eine Grösse, die der Drucker kennt.</source>
-        <translation type="unfinished"></translation>
+        <translation>The page is placed on the printer’s default paper. Choose a size the printer knows under “Paper”.</translation>
     </message>
     <message>
         <source>Seite %1: %2</source>
-        <translation type="unfinished">Page %1: %2</translation>
+        <translation>Page %1: %2</translation>
     </message>
     <message>
         <source>Die Prüfung hat nichts gefunden.</source>
-        <translation type="unfinished"></translation>
+        <translation>The check found nothing.</translation>
     </message>
     <message>
         <source>Nur Hinweise, nichts Störendes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Notes only, nothing disruptive.</translation>
     </message>
     <message>
         <source>1 Problem</source>
-        <translation type="unfinished"></translation>
+        <translation>1 problem</translation>
     </message>
     <message>
         <source>%1 Probleme</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 problems</translation>
     </message>
     <message>
         <source>Ein Problem für den gewählten Druckbereich:</source>
-        <translation type="unfinished"></translation>
+        <translation>One problem for the selected print range:</translation>
     </message>
     <message>
         <source>%1 Probleme für den gewählten Druckbereich:</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 problems for the selected print range:</translation>
     </message>
     <message>
         <source>Keine Seiten zum Drucken.</source>
-        <translation type="unfinished">No pages to print.</translation>
+        <translation>No pages to print.</translation>
     </message>
     <message>
         <source>%1 × %2 mm</source>
-        <translation type="unfinished">%1 × %2 mm</translation>
+        <translation>%1 × %2 mm</translation>
     </message>
     <message>
         <source>%1 %2 · %3 % · Blatt %4 von %5</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2 · %3% · Sheet %4 of %5</translation>
     </message>
     <message>
         <source>quer</source>
-        <translation type="unfinished">landscape</translation>
+        <translation>landscape</translation>
     </message>
     <message>
         <source>hoch</source>
-        <translation type="unfinished">portrait</translation>
+        <translation>portrait</translation>
     </message>
     <message>
         <source>Die Seite wird abgeschnitten</source>
-        <translation type="unfinished"></translation>
+        <translation>The page is cut off</translation>
     </message>
     <message>
         <source>Seite und Papier sind verschieden ausgerichtet</source>
-        <translation type="unfinished"></translation>
+        <translation>Page and paper have different orientations</translation>
     </message>
     <message>
         <source>Die Seite wird verkleinert</source>
-        <translation type="unfinished"></translation>
+        <translation>The page is reduced</translation>
     </message>
     <message>
         <source>Angepasst (nicht gespeichert)</source>
-        <translation type="unfinished"></translation>
+        <translation>Modified (not saved)</translation>
     </message>
     <message>
         <source>Druckstil speichern</source>
-        <translation type="unfinished"></translation>
+        <translation>Save Print Style</translation>
     </message>
     <message>
         <source>Name des Druckstils:</source>
-        <translation type="unfinished"></translation>
+        <translation>Print style name:</translation>
     </message>
     <message>
         <source>Dieser Name ist vergeben. Wählen Sie einen anderen.</source>
-        <translation type="unfinished"></translation>
+        <translation>This name is taken. Choose another one.</translation>
     </message>
     <message>
         <source>Druckstil löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Print Style</translation>
     </message>
     <message>
         <source>Druckstil «%1» löschen?</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete print style “%1”?</translation>
     </message>
     <message>
         <source>Druckereinstellungen</source>
-        <translation type="unfinished"></translation>
+        <translation>Printer Settings</translation>
     </message>
     <message>
         <source>Der Druckbereich enthält keine Seite.</source>
-        <translation type="unfinished"></translation>
+        <translation>The print range contains no page.</translation>
     </message>
     <message>
         <source>Wird gedruckt …</source>
-        <translation type="unfinished">Printing …</translation>
+        <translation>Printing …</translation>
     </message>
 </context>
 <context>
@@ -23768,7 +23768,7 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     </message>
     <message>
         <source>Das Dokument ist ein Etikettenbogen: Jeder Datensatz kommt auf das nächste Etikett, ab dem Startplatz der Etiketten-Optionen.</source>
-        <translation type="unfinished"></translation>
+        <translation>The document is a label sheet: each record goes onto the next label, starting from the start position in the label options.</translation>
     </message>
     <message>
         <source>Datentabelle öffnen …</source>
@@ -26758,35 +26758,35 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <name>vek::SheetView</name>
     <message>
         <source>Nur im ersten Bogen können Plätze schon benutzt sein.</source>
-        <translation type="unfinished"></translation>
+        <translation>Positions can only be already used on the first sheet.</translation>
     </message>
     <message>
         <source>Schon benutzter Platz: mit «Benutzte Plätze» wieder frei machen</source>
-        <translation type="unfinished"></translation>
+        <translation>Position already used: free it again with “Used Positions”</translation>
     </message>
     <message>
         <source>Schon benutzt: Klick macht den Platz wieder frei</source>
-        <translation type="unfinished"></translation>
+        <translation>Already used: click to free the position again</translation>
     </message>
     <message>
         <source>Klick: Platz als schon benutzt markieren</source>
-        <translation type="unfinished"></translation>
+        <translation>Click: mark the position as already used</translation>
     </message>
     <message>
         <source>Etikett %1 (mit eigenen Werten): Klick bearbeitet es</source>
-        <translation type="unfinished"></translation>
+        <translation>Label %1 (with its own values): click to edit it</translation>
     </message>
     <message>
         <source>Etikett %1: Klick bearbeitet es</source>
-        <translation type="unfinished"></translation>
+        <translation>Label %1: click to edit it</translation>
     </message>
     <message>
         <source>Schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>Already used</translation>
     </message>
     <message>
         <source>Freier Platz: Klick legt ein neues Etikett an</source>
-        <translation type="unfinished"></translation>
+        <translation>Free position: click to create a new label</translation>
     </message>
 </context>
 <context>
@@ -27553,299 +27553,300 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Die Spalten stehen als Platzhalter im Etikett, z. B. {Vorname}. Eigenen Text schreiben Sie einfach dazu.
 Weitere Felder: Spaltenkopf anklicken oder «Feld einfügen».</source>
-        <translation type="unfinished"></translation>
+        <translation>The columns appear as placeholders in the label, e.g. {First Name}. Just type your own text next to them.
+More fields: click a column heading or “Insert Field”.</translation>
     </message>
     <message>
         <source>Verstanden</source>
-        <translation type="unfinished"></translation>
+        <translation>Got It</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelDialog</name>
     <message>
         <source>%1 je Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 per sheet</translation>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">Labels</translation>
+        <translation>Labels</translation>
     </message>
     <message>
         <source>Etikettenbogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Sheet</translation>
     </message>
     <message>
         <source>Wofür brauchen Sie Etiketten?</source>
-        <translation type="unfinished"></translation>
+        <translation>What do you need labels for?</translation>
     </message>
     <message>
         <source>Nummer auf der Packung, z. B. 3474 oder L7160</source>
-        <translation type="unfinished"></translation>
+        <translation>Number on the package, e.g. 3474 or L7160</translation>
     </message>
     <message>
         <source>Alle Hersteller (%1 Bögen)</source>
-        <translation type="unfinished"></translation>
+        <translation>All manufacturers (%1 sheets)</translation>
     </message>
     <message>
         <source>‹ Zurück</source>
-        <translation type="unfinished"></translation>
+        <translation>‹ Back</translation>
     </message>
     <message>
         <source>Erstellen</source>
-        <translation type="unfinished"></translation>
+        <translation>Create</translation>
     </message>
     <message>
         <source>Übernehmen</source>
-        <translation type="unfinished">Apply</translation>
+        <translation>Apply</translation>
     </message>
     <message>
         <source>Abbrechen</source>
-        <translation type="unfinished">Cancel</translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <source>Welcher Bogen?</source>
-        <translation type="unfinished"></translation>
+        <translation>Which sheet?</translation>
     </message>
     <message>
         <source>Welcher Bogen? (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Which sheet? (%1)</translation>
     </message>
     <message>
         <source>Zuletzt benutzt</source>
-        <translation type="unfinished">Last used</translation>
+        <translation>Recently Used</translation>
     </message>
     <message>
         <source>Häufige Bögen</source>
-        <translation type="unfinished"></translation>
+        <translation>Common Sheets</translation>
     </message>
     <message>
         <source>Passend für «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>Matching “%1”</translation>
     </message>
     <message>
         <source>Wählen Sie einen Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a sheet</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelPanel</name>
     <message>
         <source>Importieren …</source>
-        <translation type="unfinished"></translation>
+        <translation>Import …</translation>
     </message>
     <message>
         <source>Spalte hinzufügen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Column …</translation>
     </message>
     <message>
         <source>Spalte umbenennen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename Column …</translation>
     </message>
     <message>
         <source>Spalte löschen</source>
-        <translation type="unfinished">Delete Column</translation>
+        <translation>Delete Column</translation>
     </message>
     <message>
         <source>Nummern erzeugen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Generate Numbers …</translation>
     </message>
     <message>
         <source>Klick: Feld ins Etikett einfügen. Doppelklick: Spalte umbenennen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Click: insert the field into the label. Double-click: rename the column.</translation>
     </message>
     <message>
         <source>Dasselbe Etikett auf allen Plätzen</source>
-        <translation type="unfinished"></translation>
+        <translation>The same label on all positions</translation>
     </message>
     <message>
         <source>ganzer Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>whole sheet</translation>
     </message>
     <message>
         <source>Das Etikett wird so oft gedruckt, wie Sie hier angeben, oder auf alle freien Plätze des Bogens.</source>
-        <translation type="unfinished"></translation>
+        <translation>The label is printed as many times as you enter here, or on all free positions of the sheet.</translation>
     </message>
     <message>
         <source>Liste anlegen</source>
-        <translation type="unfinished"></translation>
+        <translation>Create List</translation>
     </message>
     <message>
         <source>Für jedes Etikett eine Zeile: Namen, Adressen oder Nummern aus einer Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>One row per label: names, addresses or numbers from a list</translation>
     </message>
     <message>
         <source>Feld {%1} einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert field {%1}</translation>
     </message>
     <message>
         <source>Passt auch verkleinert nicht auf das Etikett: kürzen oder ein grösseres Etikett wählen.</source>
-        <translation type="unfinished"></translation>
+        <translation>Does not fit on the label even when reduced: shorten it or choose a larger label.</translation>
     </message>
     <message>
         <source>Anzahl</source>
-        <translation type="unfinished"></translation>
+        <translation>Quantity</translation>
     </message>
     <message>
         <source>2  Liste</source>
-        <translation type="unfinished"></translation>
+        <translation>2  List</translation>
     </message>
     <message>
         <source>Liste importieren: aus einer Datei holen (CSV, Excel, Calc)</source>
-        <translation type="unfinished"></translation>
+        <translation>Import list: get it from a file (CSV, Excel, Calc)</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>New Label</translation>
     </message>
     <message>
         <source>Neues Etikett: eine neue Zeile hinter der gewählten (%1). Aus Excel kopierte Zellen lassen sich auch einfügen (Strg+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>New label: a new row after the selected one (%1). Cells copied from Excel can also be pasted (Ctrl+V).</translation>
     </message>
     <message>
         <source>Zeile löschen</source>
-        <translation type="unfinished">Delete Row</translation>
+        <translation>Delete Row</translation>
     </message>
     <message>
         <source>Zeile löschen: die gewählten Zeilen (Entf)</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete row: the selected rows (Del)</translation>
     </message>
     <message>
         <source>Spalten</source>
-        <translation type="unfinished">Columns</translation>
+        <translation>Columns</translation>
     </message>
     <message>
         <source>Spalten: hinzufügen, umbenennen oder löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Columns: add, rename or delete</translation>
     </message>
     <message>
         <source>Nummern erzeugen: fortlaufend, z. B. INV-001 bis INV-120</source>
-        <translation type="unfinished"></translation>
+        <translation>Generate numbers: consecutive, e.g. INV-001 to INV-120</translation>
     </message>
     <message>
         <source>Noch keine Liste · Importieren … oder direkt Zeilen tippen</source>
-        <translation type="unfinished"></translation>
+        <translation>No list yet · Import … or type rows directly</translation>
     </message>
     <message>
         <source>Spalte «%1» löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete column “%1”</translation>
     </message>
     <message>
         <source>Feld {%1}: Klick fügt es ins Etikett ein</source>
-        <translation type="unfinished"></translation>
+        <translation>Field {%1}: click to insert it into the label</translation>
     </message>
     <message>
         <source>Wie oft das Etikett gedruckt wird (ganzer Bogen = alle freien Plätze)</source>
-        <translation type="unfinished"></translation>
+        <translation>How often the label is printed (whole sheet = all free positions)</translation>
     </message>
     <message numerus="yes">
         <source>%n Zeile(n) passen auch verkleinert nicht auf das Etikett (orange)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n row does not fit on the label even when reduced (orange)</numerusform>
+            <numerusform>%n rows do not fit on the label even when reduced (orange)</numerusform>
         </translation>
     </message>
     <message>
         <source>Im Etikett steht {%1}, aber die Liste hat keine Spalte «%1».</source>
-        <translation type="unfinished"></translation>
+        <translation>The label contains {%1}, but the list has no column “%1”.</translation>
     </message>
     <message>
         <source>1 Zeile</source>
-        <translation type="unfinished"></translation>
+        <translation>1 row</translation>
     </message>
     <message>
         <source>%1 Zeilen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 rows</translation>
     </message>
 </context>
 <context>
     <name>vek::SimpleLabelSheets</name>
     <message>
         <source>Die Bögen auf Etikettenpapier drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>Print the sheets onto label paper</translation>
     </message>
     <message>
         <source>Probedruck</source>
-        <translation type="unfinished"></translation>
+        <translation>Test Print</translation>
     </message>
     <message>
         <source>1  Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>1  Sheet</translation>
     </message>
     <message>
         <source>Bogen wechseln …</source>
-        <translation type="unfinished"></translation>
+        <translation>Change Sheet …</translation>
     </message>
     <message>
         <source>Anderen Etikettenbogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a different label sheet</translation>
     </message>
     <message>
         <source>4  Drucken</source>
-        <translation type="unfinished"></translation>
+        <translation>4  Print</translation>
     </message>
     <message>
         <source>Benutzte Plätze</source>
-        <translation type="unfinished"></translation>
+        <translation>Used Positions</translation>
     </message>
     <message>
         <source>Benutzte Plätze markieren</source>
-        <translation type="unfinished"></translation>
+        <translation>Mark used positions</translation>
     </message>
     <message>
         <source>Vorheriger Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous Sheet</translation>
     </message>
     <message>
         <source>Nächster Bogen</source>
-        <translation type="unfinished"></translation>
+        <translation>Next Sheet</translation>
     </message>
     <message>
         <source>Klicken Sie auf die schon beklebten Plätze.</source>
-        <translation type="unfinished"></translation>
+        <translation>Click the positions that already have labels stuck on.</translation>
     </message>
     <message>
         <source>Fertig</source>
-        <translation type="unfinished">Done</translation>
+        <translation>Done</translation>
     </message>
     <message>
         <source>Markieren beenden</source>
-        <translation type="unfinished"></translation>
+        <translation>Stop marking</translation>
     </message>
     <message>
         <source>Auf Normalpapier drucken, mit den Rändern aller Etiketten, und gegen das Licht an den Bogen halten</source>
-        <translation type="unfinished"></translation>
+        <translation>Print on plain paper with the borders of all labels, then hold it against the sheet up to the light</translation>
     </message>
     <message>
         <source>Drucken …</source>
-        <translation type="unfinished">Print …</translation>
+        <translation>Print …</translation>
     </message>
     <message>
         <source>Bogen %1 von %2</source>
-        <translation type="unfinished">Sheet %1 of %2</translation>
+        <translation>Sheet %1 of %2</translation>
     </message>
     <message>
         <source>Bogen 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sheet 1</translation>
     </message>
     <message>
         <source>Klick: Etikett bearbeiten · freier Platz: neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>Click: edit label · free position: new label</translation>
     </message>
     <message>
         <source>Benutzte Plätze: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Used positions: %1</translation>
     </message>
     <message>
         <source>Plätze, die auf dem Bogen schon beklebt sind; die Etiketten rücken nach</source>
-        <translation type="unfinished"></translation>
+        <translation>Positions on the sheet that already have labels on them; the labels move up</translation>
     </message>
     <message>
         <source>1 Platz ist schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>1 position is already used</translation>
     </message>
     <message>
         <source>%1 Plätze sind schon benutzt</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 positions are already used</translation>
     </message>
 </context>
 <context>
@@ -40151,7 +40152,7 @@ name@example.com
     </message>
     <message>
         <source>Eigener Stil</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom Style</translation>
     </message>
     <message>
         <source>Schriftpaar «%1»</source>
@@ -40218,11 +40219,11 @@ name@example.com
     </message>
     <message>
         <source>Vorschau</source>
-        <translation type="unfinished">Preview</translation>
+        <translation>Preview</translation>
     </message>
     <message>
         <source>Ein kurzer Beispieltext.</source>
-        <translation type="unfinished"></translation>
+        <translation>A short sample text.</translation>
     </message>
     <message numerus="yes">
         <source>Branding «%1»: %n Objekt(e) geändert.</source>
@@ -40269,7 +40270,7 @@ name@example.com
     </message>
     <message>
         <source>Im Dokument verwendet</source>
-        <translation type="unfinished"></translation>
+        <translation>Used in Document</translation>
     </message>
     <message>
         <source>Brandings</source>
@@ -40359,11 +40360,11 @@ name@example.com
     </message>
     <message>
         <source>Aktueller Stil</source>
-        <translation type="unfinished"></translation>
+        <translation>Current Style</translation>
     </message>
     <message>
         <source>(angepasst)</source>
-        <translation type="unfinished"></translation>
+        <translation>(customized)</translation>
     </message>
     <message>
         <source>Eine Farbe des Dokuments wählen und auf allen Seiten durch eine neue ersetzen: Flächen, Konturen, Verläufe und Text</source>
@@ -41978,19 +41979,19 @@ now!</translation>
     </message>
     <message>
         <source>Etikettenbogen …</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Sheet …</translation>
     </message>
     <message>
         <source>Anderen Bogen wählen</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a Different Sheet</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert Field</translation>
     </message>
     <message>
         <source>Ein Feld der Liste ins Etikett setzen, z. B. {Vorname}</source>
-        <translation type="unfinished"></translation>
+        <translation>Put a field from the list into the label, e.g. {First Name}</translation>
     </message>
     <message>
         <source>Suchen</source>
@@ -42002,11 +42003,11 @@ now!</translation>
     </message>
     <message>
         <source>Optionen: Einstellungen für Programm und Dokument</source>
-        <translation type="unfinished"></translation>
+        <translation>Options: settings for the program and document</translation>
     </message>
     <message>
         <source>Etikett %1 × %2 mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Label %1 × %2 mm</translation>
     </message>
     <message>
         <source>Format der aktuellen Seite: %1</source>
@@ -42159,15 +42160,15 @@ now!</translation>
     </message>
     <message>
         <source>Etiketten</source>
-        <translation type="unfinished">Labels</translation>
+        <translation>Labels</translation>
     </message>
     <message>
         <source>Adressen, Aufkleber, CD</source>
-        <translation type="unfinished"></translation>
+        <translation>Addresses, Stickers, CD</translation>
     </message>
     <message>
         <source>Etikett Etiketten Aufkleber Adressetikett Adressetiketten Label Labels Sticker Namensschild Versand Avery Zweckform Herma</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Labels Sticker Address Label Address Labels Name Badge Shipping Avery Zweckform Herma</translation>
     </message>
     <message>
         <source>Leere Seite Blatt Papier Hochformat Querformat</source>
@@ -44897,157 +44898,157 @@ Create your own with File › Save as template …</translation>
     <name>vek::labelmodel</name>
     <message>
         <source>Alle oder nur dieses Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>All or Only This Label</translation>
     </message>
     <message>
         <source>Daten oder Platzhalter</source>
-        <translation type="unfinished"></translation>
+        <translation>Data or Placeholders</translation>
     </message>
     <message>
         <source>Etikett wechseln</source>
-        <translation type="unfinished"></translation>
+        <translation>Switch Label</translation>
     </message>
     <message>
         <source>Gestaltung %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Design %1</translation>
     </message>
     <message>
         <source>Neues Etikett</source>
-        <translation type="unfinished"></translation>
+        <translation>New Label</translation>
     </message>
     <message>
         <source>Neue Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>New Design</translation>
     </message>
     <message>
         <source>Gestaltung umbenennen</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename Design</translation>
     </message>
     <message>
         <source>Gestaltung löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Design</translation>
     </message>
     <message>
         <source>Wie die anderen</source>
-        <translation type="unfinished"></translation>
+        <translation>Like the Others</translation>
     </message>
     <message>
         <source>Wie bei allen</source>
-        <translation type="unfinished"></translation>
+        <translation>Like All</translation>
     </message>
     <message>
         <source>Auch dort ändern</source>
-        <translation type="unfinished"></translation>
+        <translation>Change there too</translation>
     </message>
     <message>
         <source> und </source>
-        <translation type="unfinished"></translation>
+        <translation> and </translation>
     </message>
     <message>
         <source>seine eigene Farbe</source>
-        <translation type="unfinished"></translation>
+        <translation>its own color</translation>
     </message>
     <message>
         <source>ihre eigene Farbe</source>
-        <translation type="unfinished"></translation>
+        <translation>their own color</translation>
     </message>
     <message>
         <source>seinen eigenen Text</source>
-        <translation type="unfinished"></translation>
+        <translation>its own text</translation>
     </message>
     <message>
         <source>ihren eigenen Text</source>
-        <translation type="unfinished"></translation>
+        <translation>their own text</translation>
     </message>
     <message>
         <source>seine eigene Schrift</source>
-        <translation type="unfinished"></translation>
+        <translation>its own font</translation>
     </message>
     <message>
         <source>ihre eigene Schrift</source>
-        <translation type="unfinished"></translation>
+        <translation>their own font</translation>
     </message>
     <message>
         <source>seine eigene Lage</source>
-        <translation type="unfinished"></translation>
+        <translation>its own position</translation>
     </message>
     <message>
         <source>ihre eigene Lage</source>
-        <translation type="unfinished"></translation>
+        <translation>their own position</translation>
     </message>
     <message>
         <source>seine eigene Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>its own size</translation>
     </message>
     <message>
         <source>ihre eigene Grösse</source>
-        <translation type="unfinished"></translation>
+        <translation>their own size</translation>
     </message>
     <message>
         <source>seine eigene Sichtbarkeit</source>
-        <translation type="unfinished"></translation>
+        <translation>its own visibility</translation>
     </message>
     <message>
         <source>ihre eigene Sichtbarkeit</source>
-        <translation type="unfinished"></translation>
+        <translation>their own visibility</translation>
     </message>
     <message>
         <source>sein eigenes Bild</source>
-        <translation type="unfinished"></translation>
+        <translation>its own image</translation>
     </message>
     <message>
         <source>ihr eigenes Bild</source>
-        <translation type="unfinished"></translation>
+        <translation>their own image</translation>
     </message>
     <message>
         <source>seine eigene Einstellung</source>
-        <translation type="unfinished"></translation>
+        <translation>its own setting</translation>
     </message>
     <message>
         <source>ihre eigene Einstellung</source>
-        <translation type="unfinished"></translation>
+        <translation>their own setting</translation>
     </message>
     <message>
         <source>Etikett %1 behält %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Label %1 keeps %2</translation>
     </message>
     <message>
         <source>Etikett %1 behalten %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Labels %1 keep %2</translation>
     </message>
     <message>
         <source>Etikett %1 hat eine eigene Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>Label %1 has its own design</translation>
     </message>
     <message>
         <source>Etikett %1 haben eine eigene Gestaltung</source>
-        <translation type="unfinished"></translation>
+        <translation>Labels %1 have their own design</translation>
     </message>
 </context>
 <context>
     <name>vek::labelmodel::Extractor</name>
     <message>
         <source>Text</source>
-        <translation type="unfinished">Text</translation>
+        <translation>Text</translation>
     </message>
 </context>
 <context>
     <name>vek::labelui</name>
     <message>
         <source>Anzeige</source>
-        <translation type="unfinished">Display</translation>
+        <translation>Display</translation>
     </message>
     <message>
         <source>Gilt für</source>
-        <translation type="unfinished"></translation>
+        <translation>Applies to</translation>
     </message>
     <message>
         <source>Gestaltung</source>
-        <translation type="unfinished">Design</translation>
+        <translation>Design</translation>
     </message>
     <message>
         <source>Anzahl</source>
-        <translation type="unfinished"></translation>
+        <translation>Quantity</translation>
     </message>
 </context>
 <context>

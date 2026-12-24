@@ -96,6 +96,7 @@ a { color: #1f5fae; }
 <h3 id="import"><a name="import"></a>Opening and importing</h3>
 <ul>
 <li><strong>File &gt; Open …</strong> (<code>Ctrl+O</code>) opens a file as a separate document. Vector files (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) get a new document in their page size; each page of the file becomes a page of the document. Images open in a new A4 document.</li>
+<li>If TANGENTA is already running, double-clicking a file in Explorer opens it in the running program and brings its window to the front; no second program starts. If a dialog is open at that moment, the file is opened as soon as the dialog is closed. With <code>tangenta --new-instance</code> you deliberately start a second program.</li>
 <li><strong>File &gt; Import …</strong> (<code>Ctrl+I</code>) places one or more files into the current document. A vector file arrives as a group on the current page. If it has several pages (for example a PDF), the <strong>Import Pages</strong> dialog asks which ones: <strong>All pages</strong>, <strong>Only page:</strong> or <strong>Pages from:</strong> … <strong>to</strong> …. A single page goes onto the current page, several pages become new pages after it; existing content stays unchanged (see <a href="#dlg-import-pages">Import Pages</a>).</li>
 </ul>
 <p>If a TANGENTA file contains the same object number more than once (for example from a script that generates files), TANGENTA makes the numbers unique when opening it. References such as text on path, clones, and connectors then point to the object on the same page. A message states how many numbers and references were adjusted; check the document and save it. Text on path only follows a path on the same page or on the master page.</p>
@@ -542,28 +543,141 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <blockquote>
 <p><strong>Workflow:</strong> Step by step under <a href="18-ablaeufe.html#workflow-print">Printing on your own printer</a>.</p>
 </blockquote>
-<ul>
-<li><strong>File &gt; Print …</strong> (<code>Ctrl+P</code>) opens the system print dialog. You can print all pages, the current page, or a range of pages.</li>
-<li><strong>File &gt; Print Preview …</strong> shows the pages before printing, see below.</li>
-</ul>
-<p>Under <strong>Tools &gt; Options &gt; Global &gt; Print</strong>, you specify whether only the current page is printed by default. Under <strong>Driver Compatibility</strong>, <strong>Printer can adjust document page sizes</strong> determines how the page is placed on the paper: without this option, the sheet is centered on the paper and reduced if necessary. Text is always printed as curves.</p>
-<p>Labels and layouts such as "Book" from the document options are distributed across the sheets when printing.</p>
+<p><strong>File &gt; Print …</strong> (<code>Ctrl+P</code>) opens the print dialog. On the left, four tabs let you set what is printed and how; on the right, a <strong>preview</strong> shows the sheet: paper in the right proportions and orientation, with the page on it and the printer's non-printable margin hatched. The line below names paper, orientation, scale and sheet, for example "A4 landscape · 100% · Sheet 1 of 8". Use ◀ and ▶ to page through the sheets. If the page is reduced or cut off, the frame and the line turn red. The preview follows every change.</p>
+<p><strong>The paper follows the page.</strong> With <strong>Page: Match Orientation</strong> (the default), the paper rotates for each sheet: landscape pages go onto landscape paper, portrait pages onto portrait paper, even if they alternate in the same job. If a printer driver does not accept the change in the middle of a job, TANGENTA rotates the content by 90° instead of reducing it. The same applies to the print preview and to print merge.</p>
+<h3 id="general"><a name="general"></a>General</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Destination</strong></td>
+<td><strong>Printer:</strong> (the default printer is preselected, the last one used is remembered) with <strong>Printer Settings …</strong> (opens the system dialog with the driver settings; whatever it returns applies). <strong>Page:</strong> <strong>Match Orientation</strong> (the effective orientation is shown in parentheses), <strong>Portrait</strong> or <strong>Landscape</strong>. Also the printer's <strong>Status</strong>, <strong>Position</strong> and <strong>Comment</strong>. <strong>Print to File (PDF)</strong> asks for a file name when printing.</td>
+</tr>
+<tr>
+<td><strong>Print Range</strong></td>
+<td><strong>All Pages</strong>, <strong>Current Page</strong>, <strong>Selection</strong> (only the selected objects) or <strong>Pages:</strong> with an entry such as <code>1-3, 5</code>. Also <strong>Even and Odd</strong>, <strong>Odd Only</strong> or <strong>Even Only</strong> (for All Pages and Pages, for example for double-sided printing by hand). An invalid entry turns red.</td>
+</tr>
+<tr>
+<td><strong>Copies</strong></td>
+<td><strong>Number of copies:</strong> and <strong>Collate</strong> (1-2-3, 1-2-3 instead of 1-1, 2-2, 3-3); the sketch shows the stacks.</td>
+</tr>
+<tr>
+<td><strong>Print as Image</strong></td>
+<td>Sends each page to the printer as an image at the chosen resolution (<strong>dpi</strong>); this helps with printers that output lines, gradients or fonts incorrectly.</td>
+</tr>
+</tbody>
+</table>
+<p>Below the tabs you set the <strong>Print style:</strong> saved settings for paper, orientation, size, duplex and color. <strong>TANGENTA Default</strong> is the preset. If your settings differ from all styles, <strong>Modified (not saved)</strong> is shown; <strong>Save As …</strong> creates a style of your own, <strong>Delete</strong> removes it. The styles apply to all documents.</p>
+<h3 id="color"><a name="color"></a>Color</h3>
+<p><strong>Color</strong>, <strong>Grayscale</strong> or <strong>Black and White</strong>. TANGENTA converts grayscale and black and white itself (the page is printed as an image for this, and the preview already shows it that way; you set the resolution under <strong>Print as Image</strong> in the General tab).</p>
+<h3 id="layout"><a name="layout"></a>Layout</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paper and Size</strong></td>
+<td><strong>Paper:</strong> <strong>Like Document</strong> or one of the sizes the printer knows. If the printer does not have the paper of the page, a note appears in the Problems tab and the page goes onto the default paper. <strong>Size:</strong> <strong>Actual Size (100%)</strong> (the default), <strong>Fit to Paper</strong> or <strong>Custom Size</strong> in percent. The page sits centered on the paper.</td>
+</tr>
+<tr>
+<td><strong>Duplex</strong></td>
+<td><strong>Off</strong>, <strong>Long Edge</strong> or <strong>Short Edge</strong>, only if the printer can do it.</td>
+</tr>
+<tr>
+<td><strong>Imposition</strong></td>
+<td>Shows how the pages go onto the sheet: the layout (<strong>Full Page</strong>, <strong>Book</strong>, <strong>Booklet</strong> …) or the label sheet, the sheet size and the number of sheets. <strong>Imposition …</strong> opens the <a href="#dlg-imposition">Imposition</a> dialog; there you also set crop marks, bleed and fold marks.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="problems"><a name="problems"></a>Problems</h3>
+<p>The tab is called <strong>No problems</strong> or <strong>n problems</strong> with a warning sign. It checks the chosen print range like the <a href="21-einfach.html#simple-print-check">check before printing</a> (text at the edge, small type, weak contrast, low-resolution images, leftover placeholders, CI) and also the settings: page and paper with different orientations when the orientation is fixed, page larger than the paper at 100% (it is cut off) and reduction. Clicking a finding shows its location in the document.</p>
+<h3 id="buttons"><a name="buttons"></a>Buttons</h3>
+<p><strong>Print Preview</strong> opens the large preview with the same settings, the <strong>»</strong> button next to it shows or hides the preview on the right (TANGENTA remembers this), <strong>Print</strong> prints, <strong>Cancel</strong> closes, <strong>Apply</strong> remembers the settings without printing, <strong>Help</strong> (<code>F1</code>) opens this section. TANGENTA remembers range, copies, orientation and size in the document (<strong>Document</strong> under <strong>Tools &gt; Options</strong>), and the last printer used for all documents.</p>
+<p>Under <strong>Tools &gt; Options &gt; Global &gt; Print</strong>, you specify whether only the current page is printed by default, which print style applies and how the paper is oriented by default (<strong>Paper orientation when printing</strong>, effective for print merge and printing without a dialog). Under <strong>Driver Compatibility</strong>, <strong>Printer can adjust document page sizes</strong> determines whether the paper gets the size of the sheet; without this option, the printer's paper stays, the sheet is centered on it and reduced if necessary. Text is always printed as curves.</p>
+<p>Labels and layouts such as "Book" from the document options are distributed across the sheets when printing (for labels with start position, filling and borders, see <a href="#label-printing">Labels</a>).</p>
 <h3 id="dlg-print-preview"><a name="dlg-print-preview"></a>Print Preview</h3>
 <p><strong>File &gt; Print Preview …</strong> shows the pages as they will be printed (all pages, or only the current one if <strong>Print only the current page by default</strong> is switched on under <strong>Tools &gt; Options … &gt; Global &gt; Print</strong>). The bar at the top is the system's print preview: fit page or fit width, zoom, portrait and landscape, paging through the pages, page setup and printing. Labels and layouts such as "Book" appear on their sheets as when printing.</p>
 <p>For print and export, 3D objects are rendered at the resolution of the output and clipped sharply with their outline as a vector path; see <a href="07-effekte.html#print-3d">3D in print and export</a>.</p>
+<h2 id="dlg-label-stock"><a name="dlg-label-stock"></a>Set Up Label Sheet</h2>
+<p>The dialog for custom labels and sheet dimensions: see <a href="#labels">Labels</a>.</p>
 <h2 id="labels"><a name="labels"></a>Labels</h2>
 <blockquote>
 <p><strong>Workflow:</strong> Step by step under <a href="18-ablaeufe.html#workflow-step-repeat">Business cards and labels on one sheet</a>.</p>
 </blockquote>
-<p>For label sheets (address labels, name badges, stickers), switch to <strong>Labels</strong> under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong> and choose the sheet by manufacturer and name in the <strong>Label types</strong> list. On the right, a preview shows the sheet with all labels.</p>
+<p>For label sheets (address labels, name badges, stickers, CD labels), switch to <strong>Labels</strong> under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong> and choose the sheet in the <strong>Label types</strong> tree. The catalog contains about 1500 sheets from over 30 manufacturers (Avery, Avery Zweckform, Herma, Endisch, Rayfilm, Online Labels, Dymo, Brother and others) with rectangular, round and oval labels and CD/DVD discs in A4, Letter and other sheet sizes. The template data comes from the gLabels template database (MIT license).</p>
 <ul>
-<li>With <strong>OK</strong>, each page of the document becomes the size of one label. Design one page per label. <a href="#dlg-print-merge">Print merge</a> does not distribute its records across labels; it outputs each page on a separate sheet.</li>
-<li>When printing, each page goes onto the next label of the sheet; when the sheet is full, a new one begins.</li>
-<li><strong>Customize Label …</strong> lets you enter the dimensions yourself, see below. The sheet is then called "Custom".</li>
-<li><strong>Normal Paper</strong> switches back: each page is printed as a whole sheet again.</li>
+<li><strong>Search field</strong> above the tree: type a manufacturer, article number or size, for example "L7160", "Zweckform", "70 x 37", "round" or "CD". Several words must all match. The tree shows only the matches; your saved sheets are under <strong>Custom Labels</strong>.</li>
+<li>Each entry is named "Number – width × height mm, n per sheet". On the right, the preview shows the sheet with all labels in their shape (rounded corners, circles, CD hole); below it is a line such as "63.5 × 38.1 mm · 3 × 7 = 21 per sheet · A4".</li>
+<li>With <strong>OK</strong>, each page of the document becomes the size of one label. Design one page per label.</li>
+<li><strong>Customize Label …</strong> lets you enter the dimensions yourself, see below.</li>
+<li><strong>Normal Paper</strong> switches back: each page is printed as a whole sheet again; the tree and buttons are then grayed out.</li>
+<li>For round, oval and rounded labels, the drawing area shows the shape as a dashed guide (only with <strong>Show page border</strong>). Whatever lies outside is darkened and left out when printing.</li>
 </ul>
+<h3 id="label-printing"><a name="label-printing"></a>When Printing</h3>
+<p>Under <strong>When Printing</strong> on the <strong>Label</strong> page, you set how the pages go onto the sheet:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Start at label no.:</strong></td>
+<td>for partly used sheets: the first label to be printed; earlier positions stay empty. The preview shows them in gray.</td>
+</tr>
+<tr>
+<td><strong>Each page:</strong> <strong>takes up one label</strong></td>
+<td>each page goes onto the next free label; when the sheet is full, a new one begins</td>
+</tr>
+<tr>
+<td><strong>Each page:</strong> <strong>fills the whole sheet</strong></td>
+<td>the same label on all positions; each page yields a sheet of its own (the first one from the start position)</td>
+</tr>
+<tr>
+<td><strong>Each page:</strong> <strong>is printed several times</strong></td>
+<td>each page goes onto the sheet n times in a row</td>
+</tr>
+<tr>
+<td><strong>Print label borders too</strong></td>
+<td>draws the borders of all labels; for a test print on ordinary paper</td>
+</tr>
+</tbody>
+</table>
+<p><strong>File &gt; Print …</strong> and the print preview distribute the pages onto the sheets this way. The same applies when <strong>exporting</strong> as PDF (<strong>File &gt; Export …</strong>, format PDF): under <strong>Labels</strong>, choose <strong>Label Sheets (for Printing)</strong> (the default, one PDF page per sheet) or <strong>Single Labels</strong> (one PDF page per label).</p>
+<p>In "Simple", use the <strong>Labels</strong> tab in the sidebar: <strong>Import …</strong> (the import adapts the label to the columns of the list), the columns appear as {placeholders} in the label, and each label can be changed individually (see <a href="21-einfach.html#simple-labels">Labels</a>); the assignment is then an ordinary print merge with the column names as {placeholders}.</p>
+<h3 id="labels-dock"><a name="labels-dock"></a>Labels from the Menus and the Docker</h3>
+<p>You start the wizard <strong>What do you need labels for?</strong> (purpose, then sheet) in both perspectives with <strong>File &gt; New Labels …</strong> (under <strong>New from Template …</strong>), even without an open document, and with the <strong>Labels</strong> tile on the start page. The <strong>Tools &gt; Labels</strong> menu contains:</p>
+<ul>
+<li><strong>New Labels …</strong>: as in the File menu.</li>
+<li><strong>Import List …</strong>: gets the address list (CSV, Excel, Calc). Before it is accepted, you check the column headings and the field names in the <a href="21-einfach.html#simple-labels-import">Import List</a> dialog.</li>
+<li><strong>New Label</strong> (<code>Ctrl+Enter</code>): creates another label.</li>
+<li><strong>Change Label Sheet …</strong>: choose a different sheet; the size of all designs on the sheet changes with it.</li>
+<li><strong>Labels Docker</strong>: shows or hides the docker.</li>
+<li><strong>Test Print</strong> and <strong>Print Labels …</strong>.</li>
+</ul>
+<p>What a label document needs is grayed out without one; the status bar names the reason.</p>
+<p>In all perspectives except "Simple" (including Illustrator and InDesign), the <strong>Labels</strong> docker opens on the right as soon as a label document becomes active (also after opening a file); for other documents it is hidden. In "Simple", the same sections are in the <strong>Labels</strong> tab of the sidebar (see <a href="21-einfach.html#simple-labels">Labels</a>). It follows the workflow from top to bottom: <strong>choose the sheet, get the list, design the label, print</strong>. Four numbered sections are stacked; their header (arrow, number, title, and on the right a quiet summary) opens and closes the section, TANGENTA remembers this, and the whole docker scrolls when there is not enough room. Commands are flat icons in a toolbar row each (the name is in the tooltip), choices are rows with the label on the left; framed buttons exist only for <strong>Test Print</strong> and <strong>Print …</strong>. Each command appears exactly once:</p>
+<ol>
+<li><strong>Sheet:</strong> the name of the sheet ("Avery 7160") and on the right the link <strong>Change Sheet …</strong>; the size and number per sheet ("64 × 38.1 mm · 21 per sheet") are in the header.</li>
+<li><strong>List:</strong> a toolbar row with the icons <strong>Import …</strong> (with text and blue when the list is empty), <strong>New Label</strong>, <strong>Delete Row</strong> and <strong>Columns</strong> (menu, which also contains <strong>Generate Numbers …</strong>), and on the right the paging <strong>‹ 4 of 7 ›</strong>. Below it is the table; the selected row is the current label on the drawing area. How often a label is printed is in the <strong>Quantity</strong> column of the table. <strong>New Label</strong> (also <code>Ctrl+Enter</code>) creates a new label after the selected one; fields of the list (addresses) stay empty, fixed texts of the design are kept.</li>
+<li><strong>Design:</strong> at the top <strong>Insert Field</strong> (menu) and <strong>Like the Others</strong>; below it the rows <strong>Display</strong> (<strong>Data</strong> or <strong>Placeholders</strong>: the values of the list or the fields as {Name}; you type new {fields} in both views), <strong>Applies to</strong> (<strong>All</strong> or <strong>Only This One</strong>) and <strong>Design</strong> (choice). If there is something to say ("Label 4 keeps its own color · <strong>Change there too</strong>"), the note line appears below.</li>
+<li><strong>Print:</strong> at the top a toolbar row with <strong>Used Positions</strong> and the pencil button behind it, on the right "Sheet 1 of 2" with <strong>‹ ›</strong> for paging (also with the mouse wheel over the paper); below it the whole sheet as a preview (a click on a label takes you to it), at the bottom right <strong>Test Print</strong> and <strong>Print …</strong> (blue). The pencil (or a click on <strong>Used Positions</strong>) switches marking on: the button stays pressed in blue, a narrow blue info bar shows the instructions and <strong>Done</strong>, the area around the sheet has a blue border, and <strong>Test Print</strong> and <strong>Print …</strong> wait until you click <strong>Done</strong>. If positions are already marked, it shows for example "Used positions: 9".</li>
+</ol>
+<p>On the drawing area, you edit the current label with all tools; <code>Page Up</code> and <code>Page Down</code> page through the labels. What <strong>Display</strong> and <strong>Applies to</strong> do is described under <a href="21-einfach.html#simple-labels-strip">Section 3 "Design"</a>. If you close the docker, it stays closed for this document; you bring it back via <strong>Tools &gt; Labels &gt; Labels Docker</strong> or <strong>Window &gt; Dockers</strong>. Like every docker, it can be moved and detached, and it stays usable as a floating window.</p>
+<p><a href="#dlg-print-merge">Print merge</a> puts each record onto the next label: records times pages of the document make the labels, with start position and borders as above. <strong>Fills the whole sheet</strong> and <strong>several times</strong> do not apply here.</p>
 <h3 id="dlg-label-custom"><a name="dlg-label-custom"></a>Customize Label</h3>
-<p>If your sheet is missing from the list or the printer prints offset, enter the dimensions yourself with <strong>Customize Label …</strong> under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong> (pre-filled with the chosen sheet):</p>
+<p>If your sheet is missing from the catalog or the printer prints offset, enter the dimensions yourself with <strong>Customize Label …</strong> under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong> (pre-filled with the chosen sheet). The preview in the dialog follows every entry.</p>
 <table>
 <thead>
 <tr>
@@ -573,24 +687,34 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </thead>
 <tbody>
 <tr>
-<td><strong>Label width (mm):</strong>, <strong>Label height (mm):</strong></td>
+<td><strong>Sheet:</strong></td>
+<td>A4, Letter, Legal, A5, A6, A3 or <strong>Custom Size …</strong> with <strong>Sheet width</strong> and <strong>Sheet height</strong></td>
+</tr>
+<tr>
+<td><strong>Shape:</strong></td>
+<td><strong>Rectangle</strong> (with <strong>Corner radius</strong>), <strong>Round</strong> (one <strong>Diameter</strong>), <strong>Oval</strong> or <strong>CD/DVD</strong> (diameter and <strong>Hole diameter</strong>)</td>
+</tr>
+<tr>
+<td><strong>Label width</strong>, <strong>Label height</strong></td>
 <td>size of one label; each page becomes this size</td>
 </tr>
 <tr>
-<td><strong>Columns:</strong>, <strong>Rows:</strong></td>
+<td><strong>Columns</strong>, <strong>Rows</strong></td>
 <td>how many labels side by side and one below the other on a sheet</td>
 </tr>
 <tr>
-<td><strong>Left margin (mm):</strong>, <strong>Top margin (mm):</strong></td>
-<td>distance of the first label from the left or top edge of the sheet; this compensates for a printer that prints offset</td>
+<td><strong>Left margin</strong>, <strong>Right margin</strong>, <strong>Top margin</strong>, <strong>Bottom margin</strong></td>
+<td>distance of the grid from the sheet edges; this compensates for a printer that prints offset</td>
 </tr>
 <tr>
-<td><strong>Column gap (mm):</strong>, <strong>Row gap (mm):</strong></td>
+<td><strong>Horizontal gap</strong>, <strong>Vertical gap</strong></td>
 <td>gap between the labels</td>
 </tr>
 </tbody>
 </table>
-<p>The preview on the options page shows the sheet with all labels.</p>
+<p>Three modes belong together: without a check mark, you enter <strong>Left margin</strong>, <strong>Top margin</strong> and the gaps; TANGENTA calculates the right and bottom margins. <strong>Automatic margins (grid centered)</strong> calculates all margins from the gaps. <strong>Automatic spacing</strong> calculates the gaps from the margins; with <strong>Equal margins</strong>, the right margin is the same as the left and the bottom the same as the top.</p>
+<p>If the labels do not fit on the sheet, a red note appears in the dialog and <strong>OK</strong> is disabled.</p>
+<p><strong>Save as Custom Label …</strong> stores the sheet under a name; afterwards it is available for all documents under <strong>Custom Labels</strong>. <strong>Delete</strong> removes a saved sheet again.</p>
 <p>If the same design is to appear several times on normal paper or card without creating a page for each copy, use the layout <strong>Repeat the layout (e.g. business cards)</strong> in <a href="#dlg-imposition">imposition</a>.</p>
 <h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>Print merge</h2>
 <blockquote>
@@ -605,6 +729,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>If needed, limit the output under <strong>Records:</strong>, for example "1-3, 7". Empty means all.</li>
 <li><strong>Save as PDF …</strong> writes all records into one PDF (each record with all pages), <strong>Print …</strong> sends them to the printer.</li>
 </ol>
+<p>If a <a href="#labels">label sheet</a> is chosen under <strong>Document &gt; Label</strong>, each record goes onto the next label; the sheets are filled, with the start position <strong>Start at label no.</strong> for partly used sheets.</p>
 <p>The dialog shows which placeholders the document contains and which of them have no column in the table. Placeholders without a column stay unchanged.</p>
 <h2 id="collect-output"><a name="collect-output"></a>Collect for output</h2>
 <blockquote>

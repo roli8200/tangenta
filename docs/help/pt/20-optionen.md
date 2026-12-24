@@ -3,6 +3,8 @@
 Este capítulo descreve cada página do diálogo Opções: todos os campos, o que eles fazem e quais valores vêm predefinidos. Uma visão geral breve do diálogo está em [O diálogo Opções](13-anpassen.md#dlg-options).
 
 - Abra **Ferramentas > Opções …** (`Ctrl+J`). Alguns lugares abrem as opções diretamente na página correspondente, por exemplo **Exibir > Ajustar a > Configurações …**.
+- Em "Simples", você abre as opções com a engrenagem no extremo direito da barra superior ou com **Janela > Opções …** (veja [A barra superior](21-einfach.md#simple-topbar)).
+- No alto, à esquerda, fica o campo **Pesquisar opções** (`Ctrl+F` coloca o cursor nele). Digite uma ou mais palavras, por exemplo "grade" ou "redimensionar": a árvore mostra apenas as páginas em que todas as palavras ocorrem (em títulos, rótulos, listas de seleção e dicas). Maiúsculas e minúsculas não importam, tremas também não ("groesse", "grosse" e "Grösse" encontram o mesmo). Abaixo do campo aparece o número de páginas ou "Nenhum resultado". Os campos correspondentes na página ficam com fundo colorido. `Enter` salta para a próxima página encontrada, `Esc` primeiro esvazia o campo e só fecha a janela quando o campo está vazio.
 - À esquerda fica a árvore com as áreas **Área de trabalho**, **Documento** e **Global**; à direita, a página selecionada. Um item sem página própria (por exemplo **Texto** ou **Caixa de ferramentas**) mostra a sua primeira subpágina.
 - `F1`, o botão "?" no canto superior direito e **Ajuda** na parte inferior abrem a ajuda na seção da página que está sendo exibida.
 - As alterações só valem com **OK**; **Cancelar** as descarta. As exceções são botões que executam algo por conta própria, como **Adicionar moldura de página** ou os botões das barras de ferramentas próprias.

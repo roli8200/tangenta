@@ -50,6 +50,10 @@ a { color: #1f5fae; }
 <td><a href="#workflow-step-repeat">Business cards and labels on one sheet</a></td>
 </tr>
 <tr>
+<td>label folders or boxes, every label different</td>
+<td><a href="#workflow-label-spines">Labeling folder spines</a></td>
+</tr>
+<tr>
 <td>publish a document in several languages</td>
 <td><a href="#workflow-languages">Multilingual documents</a></td>
 </tr>
@@ -98,14 +102,15 @@ a { color: #1f5fae; }
 <h2 id="workflow-print"><a name="workflow-print"></a>Printing on your own printer</h2>
 <p>You want to print a document on your office or home printer, all of it or individual pages, single-sided or double-sided.</p>
 <ol>
-<li>Check the pages with <strong>File &gt; Print Preview …</strong>. The preview shows each page as it will appear on paper.</li>
-<li>Choose <strong>File &gt; Print …</strong> (<code>Ctrl+P</code>). Your system's print dialog opens.</li>
-<li>Choose the printer and, under the page range, <strong>all pages</strong>, the <strong>current page</strong> or a range from … to ….</li>
-<li><strong>Double-sided:</strong> Turn on double-sided printing in the printer settings (in the print dialog usually under "Properties" or "Preferences"). For portrait pages, flip on the long edge; for landscape, on the short edge.</li>
-<li>Click <strong>Print</strong>.</li>
+<li>Choose <strong>File &gt; Print …</strong> (<code>Ctrl+P</code>). The print dialog opens; on the right, the preview shows the sheet as it will appear on paper.</li>
+<li>Under <strong>General</strong>, choose the <strong>Printer</strong>. The <strong>Paper</strong> follows the page: with <strong>Page: Match Orientation</strong> (the default), landscape pages go onto landscape paper, even if portrait and landscape alternate in the same job.</li>
+<li>Choose the <strong>Print Range</strong>: <strong>All Pages</strong>, the <strong>Current Page</strong>, the <strong>Selection</strong> or <strong>Pages:</strong> with an entry such as <code>1-3, 5</code>. With <strong>Odd Only</strong> and <strong>Even Only</strong> you print double-sided by hand.</li>
+<li>Set the <strong>Copies</strong> and, if the printer can do it, <strong>Duplex:</strong> on the <strong>Layout</strong> tab (<strong>Long Edge</strong> for portrait pages, <strong>Short Edge</strong> for landscape).</li>
+<li>On the <strong>Color</strong> tab, choose <strong>Color</strong>, <strong>Grayscale</strong> or <strong>Black and White</strong>. The <strong>Problems</strong> tab warns you if, for example, a page is larger than the paper and would be cut off; a click shows the spot in the document.</li>
+<li>Click <strong>Print</strong>. <strong>Print Preview</strong> shows the large preview beforehand; <strong>Apply</strong> remembers the settings without printing.</li>
 </ol>
-<p><strong>Paper and page size:</strong> Without further settings, TANGENTA centers each page on the paper and reduces it if it does not fit; it never enlarges. If the paper should follow the page size (for example A3 pages on an A3 printer), turn on the option <strong>Printer can adjust document page sizes</strong> under <strong>Tools &gt; Options … &gt; Global &gt; Print &gt; Driver Compatibility</strong>. If you usually print only the current page, check <strong>Print only the current page by default</strong> under <strong>Global &gt; Print</strong>.</p>
-<p><strong>Colors:</strong> TANGENTA passes the colors of the document (RGB) to the printer driver; you set color adjustments such as economy mode or grayscale in the driver. Bright screen colors often look duller on paper.</p>
+<p><strong>Paper and page size:</strong> By default, TANGENTA prints at actual size (100%), centered on the paper. If the page is larger than the paper, choose <strong>Fit to Paper</strong> (reduces it) or a larger paper under <strong>Paper:</strong> (<strong>Layout</strong> tab). If you usually print only the current page, check <strong>Print only the current page by default</strong> under <strong>Tools &gt; Options … &gt; Global &gt; Print</strong>. You save recurring settings at the bottom as a <strong>Print style</strong>.</p>
+<p><strong>Colors:</strong> TANGENTA passes the colors of the document (RGB) to the printer driver; you set color adjustments such as economy mode under <strong>Printer Settings …</strong>. TANGENTA converts grayscale and black and white itself. Bright screen colors often look duller on paper.</p>
 <p><strong>Labels and folded cards:</strong> If a label sheet is selected under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong>, each page goes onto the next label. A layout under <strong>Document &gt; Layout</strong> (<strong>Book</strong>, <strong>Booklet</strong>, <strong>Tent Card</strong>, <strong>Side-Fold</strong>, <strong>Top-Fold</strong>, <strong>Parallel Fold</strong>) distributes several pages on one sheet. See <a href="12-dateien.html#labels">Labels</a>.</p>
 <p>More information: <a href="12-dateien.html#dlg-print">Printing</a>.</p>
 <h2 id="workflow-print-pdf"><a name="workflow-print-pdf"></a>Print-ready PDF for the print shop</h2>
@@ -247,14 +252,31 @@ a { color: #1f5fae; }
 </ol>
 <p><strong>On a label sheet</strong></p>
 <ol>
-<li>Under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong>, choose <strong>Labels</strong> and your sheet in the <strong>Label types</strong> list; if it is missing, enter the dimensions with <strong>Customize Label …</strong>. With <strong>OK</strong>, the pages become the size of one label.</li>
-<li>Design one page for each label. If all labels are to be the same, duplicate the finished page (<strong>Layout &gt; Duplicate Page …</strong>) until the sheet is full.</li>
-<li><strong>File &gt; Print …</strong>: each page goes onto the next label of the sheet.</li>
+<li>Under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong>, choose <strong>Labels</strong> and look for your sheet in the <strong>Label types</strong> tree, for example with the article number from the package ("L7160") or the size ("70 x 37"). If it is missing, enter the dimensions with <strong>Customize Label …</strong> and save them as a custom label. With <strong>OK</strong>, the pages become the size of one label.</li>
+<li>Design one page for each label. If all labels are to be the same, set <strong>Each page:</strong> to <strong>fills the whole sheet</strong> under <strong>When Printing</strong>; otherwise each page yields one label.</li>
+<li>If the sheet has already been started, enter the first free label under <strong>Start at label no.:</strong>.</li>
+<li><strong>File &gt; Print …</strong>: each page goes onto its label. As a file: <strong>File &gt; Export …</strong> as PDF, <strong>Label Sheets (for Printing)</strong>.
+For addresses from a table: <a href="12-dateien.html#dlg-print-merge">Print merge</a>; each record goes onto the next label. The easiest way is <strong>File &gt; New Labels …</strong> (in "Simple" and "Advanced"): choose the purpose <strong>Addresses</strong>, then <strong>Import …</strong> in the <strong>Labels</strong> tab or docker, or under <strong>Tools &gt; Labels &gt; Import List …</strong>; in the dialog you check the column headings, and the columns appear as placeholders in the label, see <a href="21-einfach.html#simple-labels">Labels</a>.</li>
 </ol>
 <blockquote>
-<p><strong>Caution:</strong> First print on ordinary paper and hold it against the light on top of a label sheet. If the printer prints offset, correct <strong>Left margin (mm):</strong> and <strong>Top margin (mm):</strong> under <strong>Customize Label …</strong>.</p>
+<p><strong>Caution:</strong> First print on ordinary paper and hold it against the light on top of a label sheet. If the printer prints offset, correct <strong>Left margin</strong> and <strong>Top margin</strong> under <strong>Customize Label …</strong>. For the test print, turn on <strong>Print label borders too</strong>.</p>
 </blockquote>
 <p>More information: <a href="12-dateien.html#labels">Labels</a>, <a href="12-dateien.html#dlg-imposition">Imposition</a>.</p>
+<h2 id="workflow-label-spines"><a name="workflow-label-spines"></a>Labeling folder spines</h2>
+<p>You want to label ten folder spines: each has a different title, one has a different color, all have the same year. In "Simple" you do this label by label in the <strong>Labels</strong> tab; in the other perspectives, the same applies in the <strong>Labels</strong> docker.</p>
+<ol>
+<li><strong>Create the labels:</strong> Choose <strong>File &gt; New Labels …</strong>, the purpose <strong>Folder Spines</strong>, the sheet (type the number from the package into the search field) and <strong>Create</strong>. Under <strong>3  Design</strong>, <strong>Applies to</strong> is already set to <strong>Only This One</strong>.</li>
+<li><strong>Write label 1:</strong> Type "Invoices" and "2027" on the label. The list in the <strong>Labels</strong> tab fills itself.</li>
+<li><strong>Change something for all:</strong> For the year, choose <strong>All</strong> under <strong>Applies to</strong>; then it applies to all folders. Afterwards choose <strong>Only This One</strong> again.</li>
+<li><strong>More labels:</strong> Press <code>Ctrl+Enter</code> (or the <strong>New Label</strong> icon above the table) and type "Receipts" over the selected text. Continue like this up to label 10. You can paste several titles at once into the list with <code>Ctrl+V</code>.</li>
+<li><strong>Make one label different:</strong> Page with <strong>‹ ›</strong> above the list (or click in the sheet) to "Taxes", choose red and type "2026". The label then has a dot in the sheet; <strong>Like the Others</strong> takes back its own values.</li>
+<li><strong>Partly used sheet:</strong> Under <strong>4  Print</strong>, click the pencil next to <strong>Used Positions</strong>. The button stays pressed in blue and a blue info bar appears: click the positions that already have labels on them and finish with <strong>Done</strong>. Afterwards it shows how many positions are already used, for example "Used positions: 2".</li>
+<li><strong>Print:</strong> First <strong>Test Print</strong> on ordinary paper, then <strong>Print …</strong>. With ten labels and 7 per sheet, you get 2 sheets (7 and 3 labels); the rest stays free.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> If a label has its own color and you change the color with <strong>All</strong>, it keeps its own and TANGENTA names it under the section <strong>3  Design</strong>. <strong>Change there too</strong> applies the new color there as well.</p>
+</blockquote>
+<p>More information: <a href="21-einfach.html#simple-labels">Labels in "Simple"</a>, <a href="21-einfach.html#simple-labels-strip">Section 3 "Design"</a>, <a href="12-dateien.html#labels">Labels</a>.</p>
 <h2 id="workflow-languages"><a name="workflow-languages"></a>Multilingual documents</h2>
 <p>You want to publish a brochure, a menu or instructions in several languages, with a shared layout and one PDF per language.</p>
 <ol>
@@ -281,7 +303,7 @@ a { color: #1f5fae; }
 <li><strong>Output:</strong> <strong>Save as PDF …</strong> writes all records into one PDF (each record with all pages), <strong>Print …</strong> sends them to the printer.</li>
 </ol>
 <blockquote>
-<p><strong>Caution:</strong> Print merge outputs each page on a separate sheet. For several name badges on one sheet, save the records as a PDF and print it with several pages per sheet from a PDF program, or design the badges with <a href="12-dateien.html#labels">labels</a>.</p>
+<p><strong>Caution:</strong> Print merge outputs each page on a separate sheet. For several name badges or addresses on one sheet, first choose the <a href="12-dateien.html#labels">label sheet</a> under <strong>Document &gt; Label</strong>: then each record goes onto the next label.</p>
 </blockquote>
 <p>More information: <a href="12-dateien.html#dlg-print-merge">Print merge</a>.</p>
 <h2 id="workflow-template"><a name="workflow-template"></a>Creating and sharing a template</h2>

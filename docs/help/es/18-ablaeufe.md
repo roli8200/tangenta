@@ -12,6 +12,7 @@ Algunas tareas requieren varios comandos en el orden correcto: imprimir un cuade
 | imprimir un cuadernillo grapado o un folleto | [Cuadernillo con grapado a caballete](#workflow-booklet) |
 | colocar ocho páginas en una hoja y plegarla | [Pliego de 8 páginas](#workflow-signature) |
 | imprimir tarjetas de visita o etiquetas | [Tarjetas de visita y etiquetas en una hoja](#workflow-step-repeat) |
+| rotular carpetas o cajitas, cada etiqueta distinta | [Rotular lomos de carpeta](#workflow-label-spines) |
 | publicar un documento en varios idiomas | [Documentos multilingües](#workflow-languages) |
 | imprimir cartas, tarjetas o rótulos con nombres variables | [Combinar correspondencia](#workflow-print-merge) |
 | crear una plantilla para usted o para la empresa | [Crear y compartir una plantilla](#workflow-template) |
@@ -28,15 +29,16 @@ Algunas tareas requieren varios comandos en el orden correcto: imprimir un cuade
 
 Quiere imprimir un documento en la impresora de su oficina o de su casa, entero o solo algunas páginas, a una o a dos caras.
 
-1. Revise las páginas con **Archivo > Vista previa de impresión …**. La vista previa muestra cada página tal como quedará en el papel.
-2. Elija **Archivo > Imprimir …** (`Ctrl+P`). Se abre el cuadro de diálogo de impresión de su sistema.
-3. Elija la impresora y, en el intervalo de páginas, **todas las páginas**, la **página actual** o un intervalo de … a ….
-4. **A doble cara:** active la impresión a doble cara en la configuración de la impresora (en el cuadro de diálogo de impresión, normalmente en «Propiedades» o «Preferencias»). Para páginas en vertical, voltee por el borde largo; para páginas en horizontal, por el borde corto.
-5. Haga clic en **Imprimir**.
+1. Elija **Archivo > Imprimir …** (`Ctrl+P`). Se abre el cuadro de diálogo de impresión; a la derecha, la vista previa muestra la hoja tal como quedará en el papel.
+2. En **General**, elija la **Impresora**. El **Papel** se adapta a la página: con **Página: Ajustar orientación** (opción predeterminada), las páginas en horizontal van a papel en horizontal, aunque en el mismo trabajo se alternen vertical y horizontal.
+3. Elija el **Intervalo de impresión**: **Todas las páginas**, la **Página actual**, la **Selección** o **Páginas:** con una entrada como `1-3, 5`. Con **Solo impares** y **Solo pares** imprime a doble cara a mano.
+4. Ajuste las **Copias** y, si la impresora puede, **Doble cara:** en la pestaña **Diseño** (**Borde largo** para páginas en vertical, **Borde corto** para horizontal).
+5. En la pestaña **Color** elija **Color**, **Escala de grises** o **Blanco y negro**. La pestaña **Problemas** avisa, por ejemplo, de que una página es más grande que el papel y se recortaría; un clic muestra el lugar en el documento.
+6. Haga clic en **Imprimir**. **Vista previa de impresión** muestra antes la vista previa grande; **Aplicar** recuerda los ajustes sin imprimir.
 
-**Papel y tamaño de página:** sin más ajustes, TANGENTA centra cada página en el papel y la reduce si no cabe; nunca la amplía. Si el papel debe seguir el tamaño de página (por ejemplo, páginas A3 en una impresora A3), active la opción **La impresora puede ajustar los tamaños de página del documento** en **Herramientas > Opciones … > Global > Imprimir > Compatibilidad del controlador**. Si normalmente solo quiere imprimir la página actual, marque **Imprimir solo la página actual de forma predeterminada** en **Global > Imprimir**.
+**Papel y tamaño de página:** de forma predeterminada, TANGENTA imprime en el tamaño real (100 %), centrado en el papel. Si la página es más grande que el papel, elija **Ajustar al papel** (reduce) o un papel más grande en **Papel:** (pestaña **Diseño**). Si normalmente solo quiere imprimir la página actual, marque **Imprimir solo la página actual de forma predeterminada** en **Herramientas > Opciones … > Global > Imprimir**. Los ajustes que se repiten los guarda abajo como **Estilo de impresión**.
 
-**Colores:** TANGENTA pasa los colores del documento (RGB) al controlador de la impresora; los ajustes de color, como el modo de ahorro o la escala de grises, se configuran en el controlador. Los colores luminosos de la pantalla suelen verse más apagados en papel.
+**Colores:** TANGENTA pasa los colores del documento (RGB) al controlador de la impresora; los ajustes de color, como el modo de ahorro, se configuran en **Ajustes de la impresora …**. TANGENTA convierte por sí mismo la escala de grises y el blanco y negro. Los colores luminosos de la pantalla suelen verse más apagados en papel.
 
 **Etiquetas y tarjetas plegadas:** si en **Herramientas > Opciones … > Documento > Etiqueta** hay elegida una hoja de etiquetas, cada página va a la siguiente etiqueta. Un diseño de **Documento > Diseño** (**Libro**, **Folleto**, **Tarjeta de mesa**, **Plegado lateral**, **Plegado superior**, **Plegado paralelo**) reparte varias páginas en una hoja. Consulte [Etiquetas](12-dateien.md#labels).
 
@@ -153,13 +155,32 @@ Quiere imprimir varias veces en una hoja una tarjeta de visita, un identificador
 
 **En una hoja de etiquetas**
 
-1. En **Herramientas > Opciones … > Documento > Etiqueta**, elija **Etiquetas** y, en la lista **Tipos de etiqueta**, su hoja; si no está, introduzca las medidas con **Personalizar etiqueta …**. Con **OK**, las páginas adquieren el tamaño de una etiqueta.
-2. Diseñe una página por etiqueta. Si todas las etiquetas deben ser iguales, duplique la página terminada (**Diseño > Duplicar página …**) hasta llenar la hoja.
-3. **Archivo > Imprimir …**: cada página va a la siguiente etiqueta de la hoja.
+1. En **Herramientas > Opciones … > Documento > Etiqueta**, elija **Etiquetas** y busque su hoja en el árbol **Tipos de etiqueta**, por ejemplo con el número impreso en el envase («L7160») o con el tamaño («70 x 37»). Si no está, introduzca las medidas con **Personalizar etiqueta …** y guárdelas como etiqueta propia. Con **OK**, las páginas adquieren el tamaño de una etiqueta.
+2. Diseñe una página por etiqueta. Si todas las etiquetas deben ser iguales, ponga en **Al imprimir** **Cada página:** en **llena toda la hoja**; si no, cada página da una etiqueta.
+3. Si la hoja ya está empezada, indique en **Empezar en la etiqueta n.º:** la primera etiqueta libre.
+4. **Archivo > Imprimir …**: cada página va a su etiqueta. Como archivo: **Archivo > Exportar …** como PDF, **Hojas de etiquetas (para imprimir)**.
 
-> **Atención:** Imprima primero en papel normal y colóquelo a contraluz sobre una hoja de etiquetas. Si la impresora imprime desplazado, corrija **Margen izquierdo (mm):** y **Margen superior (mm):** en **Personalizar etiqueta …**.
+Para direcciones de una tabla: [Combinar correspondencia](12-dateien.md#dlg-print-merge); cada registro va a la etiqueta siguiente. Lo más sencillo es con **Archivo > Etiquetas nuevas …** (en «Sencillo» y en «Avanzado»): elija el fin **Direcciones** y después **Importar …** en la pestaña o ventana acoplable **Etiquetas**, o en **Herramientas > Etiquetas > Importar lista …**; en el cuadro de diálogo comprueba los encabezados de columna, y las columnas aparecen como marcadores en la etiqueta, consulte [Etiquetas](21-einfach.md#simple-labels).
+
+> **Atención:** Imprima primero en papel normal y colóquelo a contraluz sobre una hoja de etiquetas. Si la impresora imprime desplazado, corrija **Margen izquierdo** y **Margen superior** en **Personalizar etiqueta …**. Para la prueba de impresión, active **Imprimir también los bordes de las etiquetas**.
 
 Más información: [Etiquetas](12-dateien.md#labels), [Imposición](12-dateien.md#dlg-imposition).
+
+## Rotular lomos de carpeta {#workflow-label-spines}
+
+Quiere rotular diez lomos de carpeta: cada uno con un título distinto, uno con otro color y todos con el mismo año. En «Sencillo» se hace etiqueta por etiqueta en la pestaña **Etiquetas**; en las demás perspectivas, lo mismo en la ventana acoplable **Etiquetas**.
+
+1. **Crear las etiquetas:** elija **Archivo > Etiquetas nuevas …**, el fin **Lomos de carpeta**, la hoja (escriba en el campo de búsqueda el número del envase) y **Crear**. En **3 Diseñar**, **Se aplica a** ya está en **Solo esta**.
+2. **Escribir la etiqueta 1:** escriba en la etiqueta «Facturas» y «2027». La lista de la pestaña **Etiquetas** se rellena sola.
+3. **Cambiar algo para todas:** para el año, elija en **Se aplica a** la opción **Todas**; así vale para todas las carpetas. Después vuelva a elegir **Solo esta**.
+4. **Más etiquetas:** pulse `Ctrl+Intro` (o el símbolo **Etiqueta nueva** sobre la tabla) y escriba «Justificantes» sobre el texto marcado. Siga así hasta la etiqueta 10. Para varios títulos de una vez, péguelos en la lista con `Ctrl+V`.
+5. **Hacer una etiqueta distinta:** con **‹ ›** sobre la lista (o con un clic en la hoja) vaya a «Impuestos», elija rojo y escriba «2026». La etiqueta lleva después un punto en la hoja; **Como las demás** deshace lo propio.
+6. **Hoja ya empezada:** en **4 Imprimir**, haga clic en el lápiz junto a **Posiciones usadas**. El botón queda pulsado en azul y aparece una barra de información azul: haga clic en las posiciones ya pegadas y termine con **Listo**. Después figura cuántas posiciones están usadas, por ejemplo «Posiciones usadas: 2».
+7. **Imprimir:** primero **Prueba de impresión** en papel normal y después **Imprimir …**. Con diez etiquetas y 7 por hoja resultan 2 hojas (7 y 3 etiquetas); el resto queda libre.
+
+> **Consejo:** si una etiqueta tiene un color propio y usted cambia el color con **Todas**, la etiqueta conserva el suyo y TANGENTA la indica bajo la sección **3 Diseñar**. **Cambiar también allí** aplica el nuevo color también allí.
+
+Más información: [Etiquetas en «Sencillo»](21-einfach.md#simple-labels), [Sección 3 «Diseñar»](21-einfach.md#simple-labels-strip), [Etiquetas](12-dateien.md#labels).
 
 ## Documentos multilingües {#workflow-languages}
 
@@ -189,7 +210,7 @@ Quiere imprimir el mismo documento varias veces con datos variables, por ejemplo
 5. **Selección:** en **Registros:** puede limitar la salida si es necesario, por ejemplo «1-3, 7»; vacío significa todos.
 6. **Salida:** **Guardar como PDF …** escribe todos los registros en un PDF (cada registro con todas las páginas); **Imprimir …** los envía a la impresora.
 
-> **Atención:** La combinación de correspondencia imprime cada página en una hoja propia. Para varios identificadores en una hoja, guarde los registros como PDF e imprímalo con varias páginas por hoja desde un programa de PDF, o diseñe los identificadores con [Etiquetas](12-dateien.md#labels).
+> **Atención:** La combinación de correspondencia imprime cada página en una hoja propia. Para varios identificadores o direcciones en una hoja, elija antes en **Documento > Etiqueta** la [hoja de etiquetas](12-dateien.md#labels): entonces cada registro va a la etiqueta siguiente.
 
 Más información: [Combinar correspondencia](12-dateien.md#dlg-print-merge).
 

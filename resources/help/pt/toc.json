@@ -677,6 +677,10 @@
      "title": "Imprimindo"
     },
     {
+     "id": "dlg-label-stock",
+     "title": "Configurar folha de etiquetas"
+    },
+    {
      "id": "labels",
      "title": "Etiquetas"
     },
@@ -937,6 +941,10 @@
      "title": "Cartões de visita e etiquetas em uma folha"
     },
     {
+     "id": "workflow-label-spines",
+     "title": "Rotular lombadas de pasta"
+    },
+    {
      "id": "workflow-languages",
      "title": "Documentos multilíngues"
     },
@@ -1153,6 +1161,10 @@
     {
      "id": "simple-resize",
      "title": "Redimensionar"
+    },
+    {
+     "id": "simple-labels",
+     "title": "Etiquetas"
     },
     {
      "id": "simple-download",
@@ -1510,8 +1522,16 @@
   "html": "12-dateien",
   "dlg-pdf": "12-dateien",
   "dlg-print": "12-dateien",
+  "geral": "12-dateien",
+  "cor": "12-dateien",
+  "layout": "12-dateien",
+  "problemas": "12-dateien",
+  "bot-es": "12-dateien",
   "dlg-print-preview": "12-dateien",
+  "dlg-label-stock": "12-dateien",
   "labels": "12-dateien",
+  "label-printing": "12-dateien",
+  "labels-dock": "12-dateien",
   "dlg-label-custom": "12-dateien",
   "dlg-print-merge": "12-dateien",
   "collect-output": "12-dateien",
@@ -1522,6 +1542,7 @@
   "rea-de-trabalho": "13-anpassen",
   "documento": "13-anpassen",
   "global": "13-anpassen",
+  "opt-global-me": "13-anpassen",
   "dlg-options-qrbill": "13-anpassen",
   "dlg-customize-toolbars": "13-anpassen",
   "criando-uma-barra-de-ferramentas": "13-anpassen",
@@ -1626,6 +1647,7 @@
   "workflow-booklet": "18-ablaeufe",
   "workflow-signature": "18-ablaeufe",
   "workflow-step-repeat": "18-ablaeufe",
+  "workflow-label-spines": "18-ablaeufe",
   "workflow-languages": "18-ablaeufe",
   "workflow-print-merge": "18-ablaeufe",
   "workflow-template": "18-ablaeufe",
@@ -1840,6 +1862,13 @@
   "simple-pages-placement": "21-einfach",
   "simple-pages-size": "21-einfach",
   "simple-resize": "21-einfach",
+  "simple-labels": "21-einfach",
+  "simple-labels-strip": "21-einfach",
+  "simple-labels-list": "21-einfach",
+  "simple-labels-import": "21-einfach",
+  "simple-labels-address": "21-einfach",
+  "simple-labels-numbers": "21-einfach",
+  "simple-labels-cases": "21-einfach",
   "simple-download": "21-einfach",
   "simple-print-check": "21-einfach",
   "simple-guides": "21-einfach",

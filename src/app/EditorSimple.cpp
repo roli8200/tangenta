@@ -498,7 +498,8 @@ bool Editor::pageHasEditableObjects() const
     return false;
 }
 
-QList<NodeId> Editor::applyPageLayout(std::vector<std::unique_ptr<DrawObject>> objects, bool replace, const QString& label)
+QList<NodeId> Editor::applyPageLayout(std::vector<std::unique_ptr<DrawObject>> objects, bool replace, const QString& label,
+                                      const QList<Guide>& guides)
 {
     if (objects.empty())
         return {};
@@ -532,6 +533,22 @@ QList<NodeId> Editor::applyPageLayout(std::vector<std::unique_ptr<DrawObject>> o
             inserted << tx.insert(layer, -1, std::move(o));
     if (inserted.isEmpty())
         return {};
+    // Hilfslinien des Layouts: ersetzt werden die alten Layout-Linien, eigene Linien bleiben; keine doppelt
+    const bool oldLayoutGuides = std::any_of(current.guides().cbegin(), current.guides().cend(), [](const Guide& g) { return g.layout; });
+    if (!guides.isEmpty() || (replace && oldLayoutGuides))
+        tx.modify<Page>(current.id(), [&guides, replace](Page& p) {
+            QList<Guide>& list = p.guides();
+            if (replace)
+                list.removeIf([](const Guide& g) { return g.layout; });
+            for (Guide g : guides) {
+                g.layout = true;
+                const bool known = std::any_of(list.cbegin(), list.cend(), [&g](const Guide& o) {
+                    return std::abs(o.angle - g.angle) < 0.01 && std::abs(o.distance(g.anchor)) < 0.05;
+                });
+                if (!known)
+                    list.append(g);
+            }
+        });
     tx.commit();
     setSelection({});
     return inserted;

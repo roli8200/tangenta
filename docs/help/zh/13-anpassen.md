@@ -73,6 +73,10 @@
 | AI | AI 访问、“允许修改”的默认值、Claude Code 的路径（参见[AI 助手](09-ki.md#dlg-ai-accounts)） |
 | 网页搜索 | AI 使用的搜索服务：SearXNG 或 Brave Search |
 
+### 我的地址 {#opt-global-me}
+
+**全局 > 我的地址** 页面包含您的寄件人地址（姓名或公司、街道和门牌号、邮编和城市）。它会出现在“简单”中的寄件人标签上（参见[标签](21-einfach.md#simple-labels)）。未填写时，使用 QR 账单的收款人。
+
 ### QR 账单 {#dlg-options-qrbill}
 
 **全局 > QR 账单** 页面包含瑞士 QR 账单所需的、有关您作为收款人的信息。这些信息适用于每个启用 **使用选项中的收款人** 的 QR 账单 – 既包括新插入的 QR 账单，也包括来自 **Invoice and quotation (Swiss QR bill)** 等模板的 QR 账单。QR 账单本身如何工作，请参见[瑞士 QR 账单](07-effekte.md#dlg-qrbill)。

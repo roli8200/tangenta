@@ -73,6 +73,10 @@ Ajustes para todo el programa.
 | IA | accesos a IA, valor predeterminado para «puede modificar», ruta a Claude Code (consulte [Asistente de IA](09-ki.md#dlg-ai-accounts)) |
 | Búsqueda web | el servicio de búsqueda de la IA: SearXNG o Brave Search |
 
+### Mi dirección {#opt-global-me}
+
+La página **Global > Mi dirección** contiene su dirección de remitente (nombre o empresa, calle y número, CP y localidad). Aparece en las etiquetas de remitente en «Sencillo» (consulte [Etiquetas](21-einfach.md#simple-labels)). Sin datos, se usa el beneficiario de la factura QR.
+
 ### Factura QR {#dlg-options-qrbill}
 
 La página **Global > Factura QR** contiene los datos sobre usted como beneficiario que necesita una factura QR suiza. Se aplican a cada factura QR con **Beneficiario de las opciones**: las recién insertadas y las de plantillas como **Invoice and quotation (Swiss QR bill)**. Cómo funciona la factura QR en sí se describe en [Factura QR suiza](07-effekte.md#dlg-qrbill).

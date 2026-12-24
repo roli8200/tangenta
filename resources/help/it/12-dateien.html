@@ -96,6 +96,7 @@ a { color: #1f5fae; }
 <h3 id="import"><a name="import"></a>Aprire e importare</h3>
 <ul>
 <li><strong>File &gt; Apri …</strong> (<code>Ctrl+O</code>) apre un file come documento separato. I file vettoriali (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) ricevono un nuovo documento nel loro formato di pagina; ogni pagina del file diventa una pagina del documento. Le immagini si aprono in un nuovo documento A4.</li>
+<li>Se TANGENTA è già in esecuzione, un doppio clic su un file in Esplora risorse lo apre nel programma in esecuzione e porta in primo piano la sua finestra; non ne parte una seconda. Se è aperta una finestra di dialogo, il file viene aperto appena questa è chiusa. Con <code>tangenta --new-instance</code> si avvia di proposito un secondo programma.</li>
 <li><strong>File &gt; Importa …</strong> (<code>Ctrl+I</code>) colloca uno o più file nel documento corrente. Un file vettoriale arriva come gruppo sulla pagina corrente. Se ha più pagine (ad esempio un PDF), la finestra di dialogo <strong>Importa pagine</strong> chiede quali: <strong>Tutte le pagine</strong>, <strong>Solo pagina:</strong> oppure <strong>Pagine da:</strong> … <strong>a</strong> …. Una singola pagina arriva sulla pagina corrente, più pagine come nuove pagine dopo di essa; ciò che esiste già resta invariato (vedere <a href="#dlg-import-pages">Importa pagine</a>).</li>
 </ul>
 <p>Se un file TANGENTA contiene lo stesso numero di oggetto più di una volta (ad esempio da uno script che genera file), TANGENTA rende univoci i numeri all'apertura. Riferimenti come testo su tracciato, cloni e connettori puntano allora all'oggetto sulla stessa pagina. Un messaggio indica quanti numeri e riferimenti sono stati corretti; controllare il documento e salvarlo. Il testo su tracciato segue solo un tracciato sulla stessa pagina o sulla pagina master.</p>
@@ -542,28 +543,141 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <blockquote>
 <p><strong>Procedura:</strong> passo dopo passo in <a href="18-ablaeufe.html#workflow-print">Stampare con la propria stampante</a>.</p>
 </blockquote>
-<ul>
-<li><strong>File &gt; Stampa …</strong> (<code>Ctrl+P</code>) apre la finestra di dialogo di stampa del sistema. Si possono stampare tutte le pagine, la pagina corrente o un intervallo di pagine.</li>
-<li><strong>File &gt; Anteprima di stampa …</strong> mostra le pagine prima della stampa, vedere sotto.</li>
-</ul>
-<p>Sotto <strong>Strumenti &gt; Opzioni &gt; Globale &gt; Stampa</strong> si stabilisce se per impostazione predefinita viene stampata solo la pagina corrente. Sotto <strong>Compatibilità driver</strong>, <strong>La stampante può adattare le dimensioni delle pagine del documento</strong> determina come la pagina viene collocata sulla carta: senza questa opzione il foglio viene centrato sulla carta e ridotto se necessario. Il testo viene sempre stampato come curve.</p>
-<p>Etichette e layout come "Libro" delle opzioni del documento vengono distribuiti sui fogli durante la stampa.</p>
+<p><strong>File &gt; Stampa …</strong> (<code>Ctrl+P</code>) apre la finestra di dialogo di stampa. A sinistra, in quattro schede, si imposta che cosa e come stampare; a destra un'<strong>anteprima</strong> mostra il foglio: la carta nelle proporzioni e nell'orientamento giusti, sopra la pagina, con il margine non stampabile della stampante tratteggiato. La riga sotto indica carta, orientamento, scala e foglio, ad esempio «A4 orizzontale · 100 % · Foglio 1 di 8». Con ◀ e ▶ si scorrono i fogli. Se la pagina viene ridotta o tagliata, cornice e riga diventano rosse. L'anteprima segue ogni modifica.</p>
+<p><strong>La carta si orienta secondo la pagina.</strong> Con <strong>Pagina: Adatta orientamento</strong> (predefinito) la carta ruota foglio per foglio: le pagine orizzontali vanno su carta orizzontale, quelle verticali su carta verticale, anche se si alternano nello stesso lavoro. Se un driver della stampante non accetta il cambio a metà lavoro, TANGENTA ruota il contenuto di 90° invece di ridurlo. Lo stesso vale per l'anteprima di stampa e la stampa unione.</p>
+<h3 id="generale"><a name="generale"></a>Generale</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Impostazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Destinazione</strong></td>
+<td><strong>Stampante:</strong> (è preselezionata la stampante predefinita, quella usata per ultima viene ricordata) con <strong>Impostazioni stampante …</strong> (apre la finestra di dialogo del sistema con le impostazioni del driver; vale ciò che restituisce). <strong>Pagina:</strong> <strong>Adatta orientamento</strong> (l'orientamento effettivo è tra parentesi), <strong>Verticale</strong> oppure <strong>Orizzontale</strong>. Inoltre <strong>Stato</strong>, <strong>Posizione</strong> e <strong>Commento</strong> della stampante. <strong>Stampa su file (PDF)</strong> chiede un nome file al momento della stampa.</td>
+</tr>
+<tr>
+<td><strong>Intervallo di stampa</strong></td>
+<td><strong>Tutte le pagine</strong>, <strong>Pagina corrente</strong>, <strong>Selezione</strong> (solo gli oggetti scelti) oppure <strong>Pagine:</strong> con una voce come <code>1-3, 5</code>. Inoltre <strong>Pari e dispari</strong>, <strong>Solo dispari</strong> o <strong>Solo pari</strong> (per Tutte le pagine e Pagine, ad esempio per la stampa fronte/retro a mano). Una voce non valida diventa rossa.</td>
+</tr>
+<tr>
+<td><strong>Copie</strong></td>
+<td><strong>Numero di copie:</strong> e <strong>Fascicola</strong> (1-2-3, 1-2-3 invece di 1-1, 2-2, 3-3); lo schizzo mostra le pile.</td>
+</tr>
+<tr>
+<td><strong>Stampa come immagine</strong></td>
+<td>Invia alla stampante ogni pagina come immagine con la risoluzione scelta (<strong>dpi</strong>); aiuta con le stampanti che rendono male linee, sfumature o caratteri.</td>
+</tr>
+</tbody>
+</table>
+<p>Sotto le schede si imposta lo <strong>Stile di stampa</strong>: impostazioni salvate per carta, orientamento, dimensione, fronte/retro e colore. <strong>Standard TANGENTA</strong> è quello predefinito. Se le impostazioni si discostano da tutti gli stili, compare <strong>Modificato (non salvato)</strong>; <strong>Salva con nome …</strong> crea uno stile proprio, <strong>Elimina</strong> lo rimuove. Gli stili valgono per tutti i documenti.</p>
+<h3 id="colore"><a name="colore"></a>Colore</h3>
+<p><strong>Colore</strong>, <strong>Scala di grigi</strong> o <strong>Bianco e nero</strong>. Scala di grigi e bianco e nero li converte TANGENTA stesso (a tale scopo la pagina viene stampata come immagine, l'anteprima lo mostra già così; la risoluzione si imposta sotto <strong>Stampa come immagine</strong> nella scheda Generale).</p>
+<h3 id="layout"><a name="layout"></a>Layout</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Impostazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Carta e dimensione</strong></td>
+<td><strong>Carta:</strong> <strong>Come il documento</strong> o uno dei formati noti alla stampante. Se la stampante non ha la carta della pagina, nella scheda Problemi compare un avviso e la pagina va sulla carta predefinita. <strong>Dimensione:</strong> <strong>Dimensione reale (100 %)</strong> (predefinito), <strong>Adatta alla carta</strong> o <strong>Dimensione personalizzata</strong> in percentuale. La pagina è centrata sulla carta.</td>
+</tr>
+<tr>
+<td><strong>Fronte/retro</strong></td>
+<td><strong>Disattivato</strong>, <strong>Lato lungo</strong> o <strong>Lato corto</strong>, solo se la stampante lo supporta.</td>
+</tr>
+<tr>
+<td><strong>Imposizione</strong></td>
+<td>Mostra come le pagine finiscono sul foglio: il layout (<strong>Pagina intera</strong>, <strong>Libro</strong>, <strong>Opuscolo</strong> …) o il foglio di etichette, la dimensione del foglio e il numero di fogli. <strong>Imposizione …</strong> apre l'<a href="#dlg-imposition">Imposizione</a>; lì si impostano anche segni di taglio, abbondanza e segni di piega.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="problemi"><a name="problemi"></a>Problemi</h3>
+<p>La scheda si chiama <strong>Nessun problema</strong> oppure <strong>n problemi</strong> con un segnale di avvertimento. Controlla l'intervallo di stampa scelto come il <a href="21-einfach.html#simple-print-check">controllo prima della stampa</a> (testo al bordo, caratteri piccoli, contrasto debole, immagini a bassa risoluzione, segnaposto rimasti, CI) e inoltre le impostazioni: pagina e carta con orientamento diverso in caso di orientamento fisso, pagina più grande della carta al 100 % (viene tagliata) e riduzione. Un clic su un riscontro mostra il punto nel documento.</p>
+<h3 id="pulsanti"><a name="pulsanti"></a>Pulsanti</h3>
+<p><strong>Anteprima di stampa</strong> apre l'anteprima grande con le stesse impostazioni, il pulsante <strong>»</strong> accanto mostra o nasconde l'anteprima a destra (TANGENTA lo ricorda), <strong>Stampa</strong> stampa, <strong>Annulla</strong> chiude, <strong>Applica</strong> ricorda le impostazioni senza stampare, <strong>Guida</strong> (<code>F1</code>) apre questa sezione. Intervallo, copie, orientamento e dimensione TANGENTA li ricorda nel documento (<strong>Documento</strong> sotto <strong>Strumenti &gt; Opzioni</strong>), l'ultima stampante usata per tutti i documenti.</p>
+<p>Sotto <strong>Strumenti &gt; Opzioni &gt; Globale &gt; Stampa</strong> si stabilisce se per impostazione predefinita viene stampata solo la pagina corrente, quale stile di stampa vale e come si orienta di norma la carta (<strong>Orientamento della carta durante la stampa</strong>, vale per la stampa unione e la stampa senza finestra di dialogo). Sotto <strong>Compatibilità driver</strong>, <strong>La stampante può adattare le dimensioni delle pagine del documento</strong> determina se la carta riceve le dimensioni del foglio; senza questa opzione resta la carta della stampante, il foglio viene centrato sopra e ridotto se necessario. Il testo viene sempre stampato come curve.</p>
+<p>Etichette e layout come «Libro» delle opzioni del documento vengono distribuiti sui fogli durante la stampa (per le etichette con posizione iniziale, riempimento e margini, vedere <a href="#label-printing">Etichette</a>).</p>
 <h3 id="dlg-print-preview"><a name="dlg-print-preview"></a>Anteprima di stampa</h3>
 <p><strong>File &gt; Anteprima di stampa …</strong> mostra le pagine come verranno stampate (tutte le pagine, o solo quella corrente se in <strong>Strumenti &gt; Opzioni … &gt; Globale &gt; Stampa</strong> è attivato <strong>Stampa per impostazione predefinita solo la pagina corrente</strong>). La barra in alto è l'anteprima di stampa del sistema: adatta alla pagina o adatta alla larghezza, zoom, verticale e orizzontale, scorrimento tra le pagine, imposta pagina e stampa. Etichette e layout come «Libro» compaiono sui loro fogli come in stampa.</p>
 <p>Per la stampa e l'esportazione gli oggetti 3D vengono calcolati nella risoluzione dell'output e ritagliati con precisione con il loro contorno come tracciato vettoriale; vedere <a href="07-effekte.html#print-3d">3D in stampa ed esportazione</a>.</p>
+<h2 id="dlg-label-stock"><a name="dlg-label-stock"></a>Imposta foglio di etichette</h2>
+<p>La finestra di dialogo per etichette personalizzate e misure del foglio: vedere <a href="#labels">Etichette</a>.</p>
 <h2 id="labels"><a name="labels"></a>Etichette</h2>
 <blockquote>
 <p><strong>Procedura:</strong> passo dopo passo in <a href="18-ablaeufe.html#workflow-step-repeat">Biglietti da visita ed etichette su un foglio</a>.</p>
 </blockquote>
-<p>Per i fogli di etichette (etichette per indirizzi, cartellini con il nome, adesivi) passare a <strong>Etichette</strong> in <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> e scegliere il foglio per produttore e denominazione nell'elenco <strong>Tipi di etichette</strong>. A destra un'anteprima mostra il foglio con tutte le etichette.</p>
+<p>Per i fogli di etichette (etichette per indirizzi, cartellini con il nome, adesivi, etichette per CD) passare a <strong>Etichette</strong> in <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> e scegliere il foglio nell'albero <strong>Tipi di etichette</strong>. Il catalogo comprende circa 1500 fogli di oltre 30 produttori (Avery, Avery Zweckform, Herma, Endisch, Rayfilm, Online Labels, Dymo, Brother e altri) con etichette rettangolari, rotonde e ovali e dischi CD/DVD in A4, Letter e altri formati di foglio. I dati dei modelli provengono dal database di modelli gLabels (licenza MIT).</p>
 <ul>
-<li>Con <strong>OK</strong> ogni pagina del documento diventa grande come un'etichetta. Impaginare una pagina per ogni etichetta. La <a href="#dlg-print-merge">Stampa unione</a> non distribuisce i suoi record sulle etichette; emette ogni pagina su un foglio a sé.</li>
-<li>In stampa ogni pagina va sull'etichetta successiva del foglio; quando il foglio è pieno, ne inizia uno nuovo.</li>
-<li><strong>Personalizza etichetta …</strong> permette di inserire le misure, vedere sotto. Il foglio si chiama allora «Personalizzato».</li>
-<li><strong>Carta normale</strong> torna indietro: ogni pagina viene di nuovo stampata come foglio intero.</li>
+<li><strong>Campo di ricerca</strong> sopra l'albero: digitare produttore, numero di articolo o dimensione, ad esempio «L7160», «Zweckform», «70 x 37», «rotondo» o «CD». Devono corrispondere tutte le parole. L'albero mostra solo i risultati; sotto <strong>Etichette personalizzate</strong> ci sono i fogli salvati.</li>
+<li>Ogni voce si chiama «Numero – larghezza × altezza mm, n per foglio». A destra l'anteprima mostra il foglio con tutte le etichette nella loro forma (angoli arrotondati, cerchi, foro del CD); sotto compare una riga come «63,5 × 38,1 mm · 3 × 7 = 21 per foglio · A4».</li>
+<li>Con <strong>OK</strong> ogni pagina del documento diventa grande come un'etichetta. Impaginare una pagina per ogni etichetta.</li>
+<li><strong>Personalizza etichetta …</strong> permette di inserire le misure, vedere sotto.</li>
+<li><strong>Carta normale</strong> torna indietro: ogni pagina viene di nuovo stampata come foglio intero; albero e pulsanti sono allora in grigio.</li>
+<li>Con etichette rotonde, ovali e con angoli arrotondati l'area di disegno mostra la forma come linea guida tratteggiata (solo con <strong>Mostra margine pagina</strong>). Ciò che sta fuori è oscurato e in stampa viene omesso.</li>
 </ul>
+<h3 id="label-printing"><a name="label-printing"></a>Durante la stampa</h3>
+<p>Sotto <strong>Durante la stampa</strong> nella pagina <strong>Etichetta</strong> si imposta come le pagine finiscono sul foglio:</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inizia dall'etichetta n.:</strong></td>
+<td>per i fogli già iniziati: la prima etichetta che viene stampata; le posizioni precedenti restano vuote. L'anteprima le mostra in grigio.</td>
+</tr>
+<tr>
+<td><strong>Ogni pagina:</strong> <strong>occupa un'etichetta</strong></td>
+<td>ogni pagina va sulla successiva etichetta libera; quando il foglio è pieno, ne inizia uno nuovo</td>
+</tr>
+<tr>
+<td><strong>Ogni pagina:</strong> <strong>riempie tutto il foglio</strong></td>
+<td>la stessa etichetta su tutte le posizioni; ogni pagina dà un foglio a sé (il primo a partire dalla posizione iniziale)</td>
+</tr>
+<tr>
+<td><strong>Ogni pagina:</strong> <strong>viene stampata più volte</strong></td>
+<td>ogni pagina va n volte di seguito sul foglio</td>
+</tr>
+<tr>
+<td><strong>Stampa anche i bordi delle etichette</strong></td>
+<td>disegna i bordi di tutte le etichette; per una stampa di prova su carta normale</td>
+</tr>
+</tbody>
+</table>
+<p><strong>File &gt; Stampa …</strong> e l'anteprima di stampa distribuiscono così le pagine sui fogli. Lo stesso vale per l'<strong>esportazione</strong> come PDF (<strong>File &gt; Esporta …</strong>, formato PDF): sotto <strong>Etichette</strong> si sceglie <strong>Fogli di etichette (per la stampa)</strong> (predefinito, una pagina PDF per foglio) oppure <strong>Etichette singole</strong> (una pagina PDF per etichetta).</p>
+<p>In «Semplice» si usa la scheda <strong>Etichette</strong> nella barra laterale: <strong>Importa …</strong> (l'importazione adatta l'etichetta alle colonne dell'elenco), le colonne compaiono come {segnaposto} nell'etichetta e ogni etichetta si può modificare singolarmente (vedere <a href="21-einfach.html#simple-labels">Etichette</a>); l'assegnazione è poi una normale stampa unione con i nomi delle colonne come {segnaposto}.</p>
+<h3 id="labels-dock"><a name="labels-dock"></a>Etichette dai menu e la finestra mobile</h3>
+<p>La procedura guidata <strong>Per cosa ti servono le etichette?</strong> (scopo, poi foglio) si avvia in entrambe le prospettive con <strong>File &gt; Nuove etichette …</strong> (sotto <strong>Nuovo da modello …</strong>), anche senza documento aperto, e con il riquadro <strong>Etichette</strong> nella pagina iniziale. Il menu <strong>Strumenti &gt; Etichette</strong> contiene:</p>
+<ul>
+<li><strong>Nuove etichette …</strong>: come nel menu File.</li>
+<li><strong>Importa elenco …</strong>: carica l'elenco di indirizzi (CSV, Excel, Calc). Prima di importare si controllano, nella finestra di dialogo <a href="21-einfach.html#simple-labels-import">Importa elenco</a>, le intestazioni delle colonne e i nomi dei campi.</li>
+<li><strong>Nuova etichetta</strong> (<code>Ctrl+Invio</code>): crea un'altra etichetta.</li>
+<li><strong>Cambia foglio di etichette …</strong>: scegliere un altro foglio; anche la dimensione di tutti i progetti sul foglio cambia di conseguenza.</li>
+<li><strong>Finestra mobile Etichette</strong>: mostra o nasconde la finestra mobile.</li>
+<li><strong>Stampa di prova</strong> e <strong>Stampa etichette …</strong>.</li>
+</ul>
+<p>Ciò che richiede un documento di etichette è in grigio senza di esso; la barra di stato ne indica il motivo.</p>
+<p>In tutte le prospettive tranne «Semplice» (anche Illustrator e InDesign) a destra si apre la finestra mobile <strong>Etichette</strong> non appena diventa attivo un documento di etichette (anche dopo l'apertura di un file); con altri documenti è nascosta. In «Semplice» le stesse sezioni sono nella scheda <strong>Etichette</strong> della barra laterale (vedere <a href="21-einfach.html#simple-labels">Etichette</a>). Segue il flusso di lavoro dall'alto in basso: <strong>scegliere il foglio, caricare l'elenco, progettare l'etichetta, stampare</strong>. Quattro sezioni numerate sono una sotto l'altra; la loro intestazione (freccia, numero, titolo, a destra un riepilogo discreto) apre e chiude la sezione, TANGENTA lo ricorda, e l'intera finestra mobile scorre se lo spazio non basta. I comandi sono icone piatte in una riga di strumenti ciascuna (il nome è nella descrizione comando), le scelte sono righe con l'etichetta a sinistra; pulsanti con cornice ci sono solo per <strong>Stampa di prova</strong> e <strong>Stampa …</strong>. Ogni comando compare esattamente una volta:</p>
+<ol>
+<li><strong>Foglio:</strong> il nome del foglio («Avery 7160») e a destra il link <strong>Cambia foglio …</strong>; dimensione e numero per foglio («64 × 38,1 mm · 21 per foglio») sono nell'intestazione.</li>
+<li><strong>Elenco:</strong> una riga di strumenti con le icone <strong>Importa …</strong> (con elenco vuoto con testo e blu), <strong>Nuova etichetta</strong>, <strong>Elimina riga</strong> e <strong>Colonne</strong> (menu, con anche <strong>Genera numeri …</strong>), a destra lo scorrimento <strong>‹ 4 di 7 ›</strong>. Sotto la tabella; la riga scelta è l'etichetta attuale nell'area di disegno. Quante volte un'etichetta viene stampata è indicato nella colonna <strong>Quantità</strong> della tabella. <strong>Nuova etichetta</strong> (anche <code>Ctrl+Invio</code>) crea una nuova etichetta dopo quella scelta; i campi dell'elenco (indirizzi) restano vuoti, i testi fissi del progetto vengono ripresi.</li>
+<li><strong>Progettazione:</strong> in alto <strong>Inserisci campo</strong> (menu) e <strong>Come le altre</strong>; sotto le righe <strong>Visualizzazione</strong> (<strong>Dati</strong> o <strong>Segnaposto</strong>: i valori dell'elenco o i campi come {Nome}; i nuovi {campi} si digitano in entrambe le viste), <strong>Vale per</strong> (<strong>Tutte</strong> o <strong>Solo questa</strong>) e <strong>Progetto</strong> (selezione). Se c'è qualcosa da dire («L'etichetta 4 mantiene il proprio colore · <strong>Modifica anche lì</strong>»), la riga di avviso compare sotto.</li>
+<li><strong>Stampa:</strong> in alto una riga di strumenti con <strong>Posizioni usate</strong> e il pulsante a matita accanto, a destra «Foglio 1 di 2» con <strong>‹ ›</strong> per scorrere (anche con la rotellina del mouse sopra la carta); sotto l'intero foglio come anteprima (un clic su un'etichetta porta a essa), in basso a destra <strong>Stampa di prova</strong> e <strong>Stampa …</strong> (blu). La matita (o un clic su <strong>Posizioni usate</strong>) attiva la marcatura: il pulsante resta blu e premuto, una barra info blu stretta mostra le istruzioni e <strong>Fatto</strong>, l'area attorno al foglio ha un bordo blu, e <strong>Stampa di prova</strong> e <strong>Stampa …</strong> attendono finché non si fa clic su <strong>Fatto</strong>. Se ci sono già posizioni marcate, compare ad esempio «Posizioni usate: 9».</li>
+</ol>
+<p>Nell'area di disegno si modifica l'etichetta attuale con tutti gli strumenti; <code>Pag su</code> e <code>Pag giù</code> scorrono. Che cosa fanno <strong>Visualizzazione</strong> e <strong>Vale per</strong> è spiegato in <a href="21-einfach.html#simple-labels-strip">Sezione 3 «Progettazione»</a>. Se si chiude la finestra mobile, resta chiusa per questo documento; con <strong>Strumenti &gt; Etichette &gt; Finestra mobile Etichette</strong> o <strong>Finestra &gt; Finestre mobili</strong> la si riporta. Come ogni finestra mobile si può spostare e sganciare, anche come finestra libera resta utilizzabile.</p>
+<p>La <a href="#dlg-print-merge">Stampa unione</a> mette ogni record sull'etichetta successiva: record per pagine del documento danno le etichette, con posizione iniziale e margini come sopra. <strong>Riempie tutto il foglio</strong> e <strong>più volte</strong> qui non valgono.</p>
 <h3 id="dlg-label-custom"><a name="dlg-label-custom"></a>Personalizza etichetta</h3>
-<p>Se il proprio foglio manca nell'elenco o la stampante stampa in posizione spostata, inserire le misure con <strong>Personalizza etichetta …</strong> in <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> (precompilate con il foglio scelto):</p>
+<p>Se il proprio foglio manca nel catalogo o la stampante stampa in posizione spostata, inserire le misure con <strong>Personalizza etichetta …</strong> in <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> (precompilate con il foglio scelto). L'anteprima nella finestra di dialogo segue ogni voce.</p>
 <table>
 <thead>
 <tr>
@@ -573,24 +687,34 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </thead>
 <tbody>
 <tr>
-<td><strong>Larghezza etichetta (mm):</strong>, <strong>Altezza etichetta (mm):</strong></td>
+<td><strong>Foglio:</strong></td>
+<td>A4, Letter, Legal, A5, A6, A3 oppure <strong>Dimensione personalizzata …</strong> con <strong>Larghezza del foglio</strong> e <strong>Altezza del foglio</strong></td>
+</tr>
+<tr>
+<td><strong>Forma:</strong></td>
+<td><strong>Rettangolo</strong> (con <strong>Raggio degli angoli</strong>), <strong>Rotondo</strong> (un <strong>Diametro</strong>), <strong>Ovale</strong> o <strong>CD/DVD</strong> (diametro e <strong>Diametro del foro</strong>)</td>
+</tr>
+<tr>
+<td><strong>Larghezza etichetta</strong>, <strong>Altezza etichetta</strong></td>
 <td>dimensioni di un'etichetta; ogni pagina diventa così grande</td>
 </tr>
 <tr>
-<td><strong>Colonne:</strong>, <strong>Righe:</strong></td>
+<td><strong>Colonne</strong>, <strong>Righe</strong></td>
 <td>quante etichette affiancate e sovrapposte su un foglio</td>
 </tr>
 <tr>
-<td><strong>Margine sinistro (mm):</strong>, <strong>Margine superiore (mm):</strong></td>
-<td>distanza della prima etichetta dal bordo sinistro o superiore del foglio; così si compensa una stampante che stampa in posizione spostata</td>
+<td><strong>Margine sinistro</strong>, <strong>Margine destro</strong>, <strong>Margine superiore</strong>, <strong>Margine inferiore</strong></td>
+<td>distanza della griglia dai bordi del foglio; così si compensa una stampante che stampa in posizione spostata</td>
 </tr>
 <tr>
-<td><strong>Spaziatura colonne (mm):</strong>, <strong>Spaziatura righe (mm):</strong></td>
+<td><strong>Distanza orizzontale</strong>, <strong>Distanza verticale</strong></td>
 <td>spazio tra le etichette</td>
 </tr>
 </tbody>
 </table>
-<p>L'anteprima nella pagina delle opzioni mostra il foglio con tutte le etichette.</p>
+<p>Tre modalità vanno insieme: senza spunta si inseriscono <strong>Margine sinistro</strong>, <strong>Margine superiore</strong> e le distanze; i margini destro e inferiore li calcola TANGENTA. <strong>Margini automatici (griglia centrata)</strong> calcola tutti i margini dalle distanze. <strong>Distanza automatica</strong> calcola le distanze dai margini; con <strong>Margini uguali</strong> a destra vale lo stesso margine che a sinistra e in basso lo stesso che in alto.</p>
+<p>Se le etichette non entrano nel foglio, nella finestra di dialogo compare un avviso rosso e <strong>OK</strong> è bloccato.</p>
+<p><strong>Salva come etichetta personalizzata …</strong> salva il foglio con un nome; poi è disponibile per tutti i documenti sotto <strong>Etichette personalizzate</strong>. <strong>Elimina</strong> rimuove di nuovo un foglio salvato.</p>
 <p>Se lo stesso soggetto deve finire più volte su carta normale o cartoncino, senza creare una pagina per ogni pezzo, usare nell'<a href="#dlg-imposition">Imposizione</a> la disposizione <strong>Ripeti la posa (ad es. biglietti da visita)</strong>.</p>
 <h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>Stampa unione</h2>
 <blockquote>
@@ -605,6 +729,7 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <li>Se necessario, limitare l'output sotto <strong>Record:</strong>, ad esempio "1-3, 7". Vuoto significa tutti.</li>
 <li><strong>Salva come PDF …</strong> scrive tutti i record in un unico PDF (ogni record con tutte le pagine), <strong>Stampa …</strong> li invia alla stampante.</li>
 </ol>
+<p>Se sotto <strong>Documento &gt; Etichetta</strong> è scelto un <a href="#labels">foglio di etichette</a>, ogni record va sull'etichetta successiva; i fogli vengono riempiti, con la posizione iniziale <strong>Inizia dall'etichetta n.</strong> per i fogli già iniziati.</p>
 <p>La finestra di dialogo mostra quali segnaposto contiene il documento e quali di essi non hanno una colonna nella tabella. I segnaposto senza colonna restano invariati.</p>
 <h2 id="collect-output"><a name="collect-output"></a>Raccogli per l'output</h2>
 <blockquote>

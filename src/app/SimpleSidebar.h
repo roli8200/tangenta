@@ -106,6 +106,9 @@ public:
     // die Leiste (objectName simpleLayoutQuestion: «Layout hinzufügen», «Seite ersetzen», Abbrechen, «Nicht mehr fragen»),
     // ausser die Antwort ist gespeichert (simple::layoutMode). false = abgebrochen oder unbekannt
     bool applyLayout(const QString& id);
+    // Layouts setzen Hilfslinien an die Kanten ihrer Felder («Einfügen › Layout …» in «Fortgeschritten»)
+    void setLayoutGuides(bool on) { m_layoutGuides = on; }
+    bool layoutGuides() const { return m_layoutGuides; }
     // Dichte der Registerknöpfe: normal, compact (kleiner) oder tight (nur Symbole), nach der verfügbaren Höhe
     QString railDensity() const;
 
@@ -147,6 +150,7 @@ private:
     QStringList m_order;
     QString m_current;
     bool m_expanded = true;
+    bool m_layoutGuides = false; // setLayoutGuides
     QList<QAction*> m_letters;
     QPointer<QWidget> m_placeholders; // Platzhalter «Foto hierher ziehen» über leeren Fotorahmen (Kind der Zeichenfläche)
     QPointer<PerspectiveManager> m_perspectives;

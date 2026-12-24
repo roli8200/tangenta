@@ -387,7 +387,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-topbar">Barra superiore</a></td>
 <td>sotto</td>
-<td>Home, Annulla, nome e formato del documento, <strong>Ridimensiona …</strong>, <strong>Cerca</strong></td>
+<td>Home, Annulla, nome e formato del documento, <strong>Ridimensiona …</strong>, <strong>Cerca</strong>, <strong>Opzioni</strong> (ingranaggio)</td>
 </tr>
 <tr>
 <td><a href="#simple-context">Barra contestuale</a></td>
@@ -397,7 +397,7 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-sidebar">Barra laterale</a></td>
 <td>a sinistra</td>
-<td>modelli, marchio, layout, elementi, testo, foto, ricerca immagini, IA e livelli</td>
+<td>modelli, marchio, layout, elementi, testo, foto, ricerca immagini, IA, etichette e livelli</td>
 </tr>
 <tr>
 <td>Area di disegno</td>
@@ -448,7 +448,7 @@ AskPerspective=0
 </tr>
 <tr>
 <td><strong>Finestra</strong></td>
-<td>Prospettiva</td>
+<td>Prospettiva, <strong>Opzioni …</strong> (<code>Ctrl+J</code>)</td>
 </tr>
 <tr>
 <td><strong>Aiuto</strong></td>
@@ -498,6 +498,10 @@ AskPerspective=0
 <td>Presentazione 16:9</td>
 <td>1920 × 1080 px</td>
 </tr>
+<tr>
+<td>Etichette</td>
+<td>Foglio con etichette, vedere <a href="#simple-labels">Etichette</a></td>
+</tr>
 </tbody>
 </table>
 <p><strong>Pagina vuota:</strong> La riga più discreta sotto crea un documento vuoto in un formato di carta: <strong>A3</strong>, <strong>A4</strong>, <strong>A5</strong> e <strong>A6</strong>; se Windows è impostato su Stati Uniti o Canada, anche <strong>Letter</strong> e <strong>Legal</strong>. Il selettore <strong>Verticale | Orizzontale</strong> ruota l’anteprima delle schede e la nuova pagina (A4 orizzontale = 297 × 210 mm); TANGENTA ricorda la scelta. <strong>Dimensione personalizzata …</strong> alla fine della riga apre la finestra di dialogo <a href="01-erste-schritte.html#dlg-new-document">Crea nuovo documento</a>. La ricerca trova anche questi formati («A4», «vuota»).</p>
@@ -541,13 +545,21 @@ AskPerspective=0
 <td>lo stesso documento in un altro formato, vedere <a href="#simple-resize">Ridimensiona</a></td>
 </tr>
 <tr>
+<td><strong>Ridimensiona …</strong></td>
+<td>in un <a href="#simple-labels">documento di etichette</a> anche la dimensione di tutte le etichette; il foglio si cambia nella scheda <strong>Etichette</strong> sotto <strong>1 Foglio</strong> (<strong>Cambia foglio …</strong>), <strong>Inserisci campo</strong> è sotto <strong>3 Progettazione</strong></td>
+</tr>
+<tr>
 <td><strong>Cerca</strong></td>
 <td>apre la <a href="#simple-command-search">Ricerca comandi</a>: trovare qualsiasi comando e la guida, anche con <code>/</code></td>
+</tr>
+<tr>
+<td><strong>Opzioni</strong> (ingranaggio, all'estrema destra)</td>
+<td>apre le <a href="20-optionen.html">Opzioni</a>: impostazioni per programma e documento. Lo stesso fa <strong>Finestra &gt; Opzioni …</strong> (<code>Ctrl+J</code>); anche la Ricerca comandi trova «Opzioni»</td>
 </tr>
 </tbody>
 </table>
 <h2 id="simple-sidebar"><a name="simple-sidebar"></a>La barra laterale</h2>
-<p>La barra laterale a sinistra contiene tutto ciò che si porta sulla pagina. È formata da una stretta fila con nove schede e dall'area accanto, che mostra la scheda scelta. Se la finestra è bassa, i pulsanti della fila diventano più piccoli e alla fine mostrano solo la loro icona; il nome compare allora nel tooltip.</p>
+<p>La barra laterale a sinistra contiene tutto ciò che si porta sulla pagina. È formata da una stretta fila con dieci schede e dall'area accanto, che mostra la scheda scelta. Se la finestra è bassa, i pulsanti della fila diventano più piccoli e alla fine mostrano solo la loro icona; il nome compare allora nel tooltip.</p>
 <table>
 <thead>
 <tr>
@@ -587,6 +599,10 @@ AskPerspective=0
 <tr>
 <td><a href="#simple-ki">IA</a></td>
 <td>disegnare, migliorare, estendere e scontornare immagini con l'IA, tradurre testi</td>
+</tr>
+<tr>
+<td><a href="#simple-labels">Etichette</a></td>
+<td>foglio, elenco, progettazione e stampa di un documento di etichette; altrimenti <strong>Crea etichette …</strong></td>
 </tr>
 <tr>
 <td><a href="#simple-ebenen">Livelli</a></td>
@@ -672,7 +688,7 @@ AskPerspective=0
 </ul>
 <p>Ogni gruppo mostra i layout principali; <strong>Mostra tutto ›</strong> apre l'intero gruppo, <strong>‹ Layout</strong> riporta indietro. «Al vivo» significa che la foto arriva fino al bordo del foglio (nell'abbondanza), così dopo il taglio non resta un bordo bianco.</p>
 <h3 id="dlg-insert-layout"><a name="dlg-insert-layout"></a>Layout in «Avanzato»</h3>
-<p>In «Avanzato» e nelle prospettive per chi cambia programma, <strong>Inserisci &gt; Layout …</strong> apre gli stessi layout nella finestra <strong>Inserisci layout</strong>: ricerca, gruppi, preferiti e «Usati di recente» come nella scheda. Un clic mette il layout sulla pagina corrente e chiude la finestra; se sulla pagina c’è già qualcosa, TANGENTA chiede come descritto sopra. <strong>Chiudi</strong> chiude senza modifiche. Per riempire un campo foto: selezionarlo, poi <strong>Inserisci &gt; Immagine da file …</strong>.</p>
+<p>In «Avanzato» e nelle prospettive per chi cambia programma, <strong>Inserisci &gt; Layout …</strong> apre gli stessi layout nella finestra <strong>Inserisci layout</strong>: ricerca, gruppi, preferiti e «Usati di recente» come nella scheda. Un clic mette il layout sulla pagina corrente e chiude la finestra; se sulla pagina c’è già qualcosa, TANGENTA chiede come descritto sopra. <strong>Chiudi</strong> chiude senza modifiche. Per riempire un campo foto: selezionarlo, poi <strong>Inserisci &gt; Immagine da file …</strong>. Il layout mette anche linee guida verdi sui bordi dei suoi campi: foto, testi e oggetti propri vi si agganciano con <strong>Aggancia a &gt; Linee guida</strong>, anche dopo aver spostato o eliminato un campo. Le linee fanno parte del layout: se un nuovo layout sostituisce la pagina, spariscono con esso, e <strong>Annulla</strong> toglie insieme layout e linee. Le linee guida proprie restano.</p>
 <h3 id="simple-layouts-photos"><a name="simple-layouts-photos"></a>Collage di foto e griglia</h3>
 <p>Da uno a sedici campi foto: una foto grande, due affiancate o una sopra l’altra, una grande a sinistra o a destra con due accanto, tre colonne, una foto grande con una striscia o con piccole foto intorno, un mosaico, una girandola di cinque campi, una scala di tre foto, due formati verticali sfalsati, tre foto rotonde, griglie da quattro a sedici campi e tre o quattro Polaroid inclinati. Molti esistono anche a pieno formato. La distanza tra i campi è ovunque la stessa.</p>
 <h3 id="simple-layouts-phototext"><a name="simple-layouts-phototext"></a>Foto e testo</h3>
@@ -1304,11 +1320,12 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Se il documento non è collegato ad alcun pacchetto CI, la scheda lo segnala e offre <strong>Collega pacchetto CI …</strong> (vedere <a href="17-ci-projekte.html#dlg-ci-link">Collegare un documento a un CI</a>). Sotto si trovano i <strong>Colori del documento</strong>: un clic su un colore apre la scelta del colore, e il colore scelto lo sostituisce in tutto il documento, su tutte le pagine, in un solo passo di annullamento (come <a href="#simple-color-replace">Cambiare il colore ovunque</a>).</p>
+<p>Senza pacchetto CI la scheda inizia con la scheda <strong>Stile attuale</strong> (vedere sotto). Sotto si trovano i colori <strong>usati nel documento</strong>: un clic su un colore apre la scelta del colore, e il colore scelto lo sostituisce in tutto il documento, su tutte le pagine, in un solo passo di annullamento (come <a href="#simple-color-replace">Cambiare il colore ovunque</a>). Poi seguono i branding, in fondo la riga <strong>Collega pacchetto CI …</strong> (vedere <a href="17-ci-projekte.html#dlg-ci-link">Collegare un documento a un CI</a>). Con un pacchetto CI la sua scheda sta in alto, la scheda <strong>Stile attuale</strong> sotto.</p>
 <h3 id="simple-marke-styles"><a name="simple-marke-styles"></a>Stile del documento</h3>
-<p>In <strong>Stile del documento</strong> si cambiano colori e caratteri per tutto il documento in una volta: tutte le pagine, un clic, un passaggio di annullamento. Così si porta in pochi secondi un modello nei colori della propria associazione o azienda, anche senza pacchetto CI.</p>
+<p>La scheda <strong>Stile attuale</strong> mostra a colpo d'occhio che cosa vale nel documento: in alto il nome del branding (oppure <strong>Stile personalizzato</strong>, con <strong>(personalizzato)</strong> se in seguito si è cambiato un colore o un carattere), sotto i cinque ruoli dei colori e il carattere dei titoli e del testo, in fondo una piccola anteprima. Con la scheda si cambiano colori e caratteri per tutto il documento in una volta: tutte le pagine, un clic, un passaggio di annullamento. Così si porta in pochi secondi un modello nei colori della propria associazione o azienda, anche senza pacchetto CI.</p>
+<p>Lo stile è uno stato del documento e viene salvato con esso, anche se il documento è ancora vuoto: scegliendo un branding, un colore o un carattere, i nuovi elementi, layout e testi arrivano subito in questo stile. I documenti più vecchi senza stile salvato mostrano i colori e i caratteri che TANGENTA trova nei loro oggetti.</p>
 <h4 id="simple-marke-roles"><a name="simple-marke-roles"></a>Ruoli dei colori</h4>
-<p>TANGENTA assegna i colori del documento a cinque ruoli e li mostra come campi rotondi:</p>
+<p>Lo stile ha cinque ruoli dei colori, come campi rotondi con il nome sotto (il valore del colore è nella descrizione comando):</p>
 <table>
 <thead>
 <tr>
@@ -1345,14 +1362,15 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>Un clic su un campo apre la scelta del colore (con <strong>Altri colori …</strong>); il nuovo colore sostituisce il ruolo in tutto il documento. Le tonalità più chiare e più scure dello stesso colore cambiano insieme: una tinta delicata del colore principale diventa una tinta delicata del nuovo. Un campo tratteggiato indica che il ruolo manca ancora nel documento; anche allora un clic apre la scelta del colore: per lo sfondo imposta il colore di sfondo delle pagine, per gli altri ruoli i nuovi elementi, layout e testi arrivano in questo colore.</p>
+<p>Un clic su un campo apre la scelta del colore (con <strong>Altri colori …</strong>); il nuovo colore sostituisce il ruolo in tutto il documento. Le tonalità più chiare e più scure dello stesso colore cambiano insieme: una tinta delicata del colore principale diventa una tinta delicata del nuovo. Anche se nel documento non ci sono oggetti in questo ruolo, il colore vale subito: per lo sfondo imposta il colore di sfondo delle pagine, per gli altri ruoli i nuovi elementi, layout e testi arrivano in questo colore. Un documento senza stile mostra per i ruoli mancanti un colore di base tranquillo.</p>
 <h4 id="simple-marke-fonts"><a name="simple-marke-fonts"></a>Caratteri del documento</h4>
-<p>Sotto i ruoli dei colori si trovano il <strong>carattere dei titoli</strong> (il carattere più grande del documento) e il <strong>carattere del testo</strong> (quello con più caratteri), ciascuno scritto nel proprio carattere. Un clic apre un elenco con un campo di ricerca; il carattere scelto vale per tutti i titoli o per tutto il resto del testo, gli stili di paragrafo cambiano insieme, in un solo passo di annullamento. Valgono come titoli i testi nettamente più grandi del testo corrente (almeno un quarto), i paragrafi con uno stile di titolo e i testi «Titolo» e «Sottotitolo» della scheda Testo.</p>
+<p>Sotto i ruoli dei colori si trovano il <strong>carattere dei titoli</strong> (il carattere più grande del documento) e il <strong>carattere del testo</strong> (quello con più caratteri), ciascuno scritto nel proprio carattere; senza testo nel documento vale il carattere salvato dello stile. Un clic apre un elenco con un campo di ricerca; il carattere scelto vale per tutti i titoli o per tutto il resto del testo, gli stili di paragrafo cambiano insieme, in un solo passo di annullamento. Valgono come titoli i testi nettamente più grandi del testo corrente (almeno un quarto), i paragrafi con uno stile di titolo e i testi «Titolo» e «Sottotitolo» della scheda Testo.</p>
 <h4 id="simple-marke-brandings"><a name="simple-marke-brandings"></a>Branding</h4>
 <p>Un <strong>branding</strong> è un insieme di colori e caratteri: una palette di cinque colori, uno per ogni ruolo, e una coppia di caratteri composta da carattere dei titoli e carattere del testo. Ci sono circa 100 branding, ordinati per categorie: <strong>Professionale</strong>, <strong>Moderno</strong>, <strong>Elegante</strong>, <strong>Brochure</strong>, <strong>Caldo</strong>, <strong>Freddo</strong>, <strong>Natura</strong>, <strong>Giocoso</strong>, <strong>Primavera</strong>, <strong>Estate</strong>, <strong>Autunno</strong>, <strong>Inverno</strong>, <strong>Rétro</strong> e <strong>Festoso</strong>. Ogni categoria mostra una fila di tre esempi; <strong>Mostra tutto ›</strong> mostra l'intera categoria, <strong>‹ Tutti i branding</strong> riporta indietro. Le miniature mostrano una piccola pagina nei colori del branding con un titolo nel carattere dei titoli.</p>
 <p>Se tenete il mouse per un attimo su un branding, accanto alla striscia delle pagine compare una grande pagina di esempio: titolo e sottotitolo nel carattere dei titoli, un paragrafo nel carattere del testo, le superfici colorate nel colore principale, secondario e di accento, il colore di sfondo come pagina e un campo foto come segnaposto. Così vedete colori e caratteri con precisione, senza modificare nulla. L'anteprima scompare appena il mouse lascia la miniatura.</p>
 <p>Un clic applica il branding a tutto il documento, in un solo passo di annullamento. I colori ricolorano il documento: superfici, sfumature, motivi, contorni, testo, ombre a blocco, tabelle e grafici, inoltre gli stili di paragrafo, la <a href="05-fuellung-kontur.html">palette del documento</a> e il colore di sfondo delle pagine. Se il documento non ha ancora uno sfondo e il fondo della palette non è bianco, le pagine lo ricevono come colore di sfondo, in modo che, per esempio, il testo chiaro di una palette scura resti leggibile. Se invece il fondo è scuro o di un colore intenso (per esempio un manifesto rosso con testo bianco) e la palette è chiara, chiaro e scuro restano come sono: il fondo assume il colore principale della palette (o il suo colore di testo scuro), il testo il suo fondo chiaro. I caratteri: tutti i titoli arrivano nel carattere dei titoli, il resto del testo nel carattere del testo.</p>
-<p>Il branding scelto vale poi come stile del documento e viene salvato con esso: nuove forme, adesivi, layout, testi e combinazioni di caratteri arrivano nei suoi colori e nei suoi caratteri. Il branding scelto è contornato. Una miniatura in grigio richiede un carattere che manca sul vostro computer; la sua descrizione e l'avviso sopra portano a <strong>Installa caratteri …</strong>.</p>
+<p>Il testo resta leggibile: se dopo il cambio di colori un testo si distingue appena dal suo sfondo (per esempio un titolo in un colore secondario chiaro su carta bianca), mantiene la sua tinta e diventa più scuro o più chiaro finché si legge bene; il testo neutro prende il colore del testo o dello sfondo della tavolozza. Il testo sulle foto e i colori aziendali di una CI restano come sono. Così <strong>Controlla prima della stampa …</strong> non segnala alcun contrasto debole dopo un branding.</p>
+<p>Il branding scelto vale poi come stile del documento e viene salvato con esso: nuove forme, adesivi, layout, testi e combinazioni di caratteri arrivano nei suoi colori e nei suoi caratteri. Il branding scelto è contornato finché non lo si è modificato. Una miniatura in grigio richiede un carattere che manca sul vostro computer; la sua descrizione e l'avviso sopra portano a <strong>Installa caratteri …</strong>.</p>
 <h4 id="simple-marke-keep"><a name="simple-marke-keep"></a>Che cosa resta</h4>
 <p>Gli oggetti e i livelli bloccati mantengono colori e caratteri (lo sfondo bloccato sul livello «Sfondo» viene ricolorato insieme), così come foto e mockup. I colori collegati a un colore del marchio del CI restano collegati al CI.</p>
 <p>Con un pacchetto CI compare per primo il <strong>CI</strong> come branding (colori del marchio e caratteri del CI). Se il CI non consente colori e caratteri estranei, c'è solo questo; se ne consente solo uno dei due, i branding modificano soltanto la parte consentita.</p>
@@ -2086,6 +2104,102 @@ AskPerspective=0
 <p>Il contenuto viene scalato in modo uniforme e centrato, nulla viene deformato. Se le proporzioni non corrispondono, resta spazio ai bordi. Per una foto, <strong>Estendi</strong> (Estendi l'immagine con l'IA) la completa fino al bordo. Se il formato pagina è bloccato dal CI, TANGENTA lo segnala e non modifica nulla.</p>
 <blockquote>
 <p><strong>Suggerimento:</strong> TANGENTA converte i formati in pixel in mm a 96 dpi. Scaricando come immagine, l'immagine viene creata esattamente con questi pixel.</p>
+</blockquote>
+<h2 id="simple-labels"><a name="simple-labels"></a>Etichette</h2>
+<p>Per mittenti, indirizzi, scritte, vasetti, dorsi di raccoglitori, cartellini con il nome ed etichette rotonde nella <a href="#simple-start">pagina iniziale</a> c'è il riquadro <strong>Etichette</strong>. La ricerca lo trova anche con «adesivo», «etichetta indirizzo» o «label». La stessa procedura si avvia in qualsiasi momento con <strong>File &gt; Nuove etichette …</strong>, in «Semplice» come in «Avanzato»; qui c'è inoltre il menu <strong>Strumenti &gt; Etichette</strong> (vedere <a href="12-dateien.html#labels">Etichette</a>).</p>
+<p><strong>Due passi:</strong> prima la finestra di dialogo chiede <strong>Per cosa ti servono le etichette?</strong> Ogni riquadro mostra un piccolo esempio: <strong>Mittente</strong>, <strong>Indirizzi</strong>, <strong>Scritte</strong> (scatoline, scomparti, archivio), <strong>Vasetti e regali</strong>, <strong>Dorsi di raccoglitori</strong>, <strong>Cartellini con il nome</strong>, <strong>Inventario</strong> (numeri), <strong>Rotondo e CD/DVD</strong> e <strong>Personalizzate</strong> (vuote). Poi chiede <strong>Quale foglio?</strong> Digitare nel campo di ricerca il numero stampato sulla confezione (ad esempio «3474» o «L7160») oppure scegliere uno dei riquadri. In alto ci sono i fogli usati di recente, sotto quelli adatti allo scopo. <strong>Tutti i produttori</strong> apre l'intero elenco con circa 1500 fogli. <strong>Crea</strong> crea il documento: la pagina è un'etichetta, già impaginata, nei colori e nei caratteri del documento.</p>
+<p>In un documento di etichette la barra superiore mostra la dimensione come «Etichetta 70 × 37 mm (Avery Zweckform 3474)» e accanto <strong>Ridimensiona …</strong>. Un altro foglio si sceglie nella scheda <strong>Etichette</strong> sotto <strong>1 Foglio</strong> con il link <strong>Cambia foglio …</strong> (apre solo il secondo passo). Entrambi cambiano la dimensione di tutte le etichette del foglio contemporaneamente.</p>
+<p><strong>La scheda «Etichette»:</strong> aprendo un documento di etichette, a sinistra nella barra laterale si apre la scheda <strong>Etichette</strong> (un secondo clic sulla scheda la chiude, come per le altre). È più larga delle altre e segue il flusso di lavoro dall'alto in basso: <strong>1 Foglio</strong>, <strong>2 Elenco</strong>, <strong>3 Progettazione</strong>, <strong>4 Stampa</strong>. Con un documento normale mostra «Questo documento non ha etichette» e la scheda <strong>Crea etichette …</strong> (lo stesso di <strong>File &gt; Nuove etichette …</strong>).</p>
+<p><strong>Ogni etichetta singolarmente:</strong> con la sezione <strong>3 Progettazione</strong> si modifica ogni etichetta per conto suo, senza perdere la progettazione comune. Compare in ogni documento di etichette con una pagina, anche più vecchio; non c'è nulla da attivare. I vecchi documenti con più pagine non l'hanno. Vedere <a href="#simple-labels-strip">Sezione 3 «Progettazione»</a>.</p>
+<p><strong>2 Elenco:</strong> l'elenco è una tabella con le colonne dello scopo (ad esempio Nome, Cognome, Via, NPA, Località) e la colonna <strong>Quantità</strong> (predefinito 1; <strong>tutto il foglio</strong> riempie tutte le posizioni libere). Le celle si modificano direttamente; sotto l'ultima riga l'elenco cresce da solo. La riga scelta è l'etichetta attuale. Sopra la tabella c'è una riga di strumenti con icone (il nome è nella descrizione comando), a destra lo scorrimento <strong>‹ 4 di 7 ›</strong>:</p>
+<ul>
+<li><strong>Importa …</strong> (foglio con freccia; finché l'elenco è vuoto, con testo e blu) carica un elenco da Excel, Calc o da un file CSV (con più fogli TANGENTA chiede il foglio). Poi nella finestra di dialogo <a href="#simple-labels-import">Importa elenco</a> si controlla se la prima riga è un'intestazione di colonna e come si chiamano le colonne. Se l'elenco contiene già righe, chiede: sostituire o aggiungere.</li>
+<li><strong>Nuova etichetta</strong> (righe con più, <code>Ctrl+Invio</code>) crea una nuova etichetta dopo quella scelta. Celle copiate da Excel o un elenco di righe si incollano con <code>Ctrl+V</code>; creano righe.</li>
+<li><strong>Elimina riga</strong> (righe con croce, oppure <code>Canc</code>) elimina le righe scelte; con il mouse se ne scelgono più d'una. <strong>Annulla</strong> le ripristina.</li>
+<li><strong>Colonne</strong> (menu) aggiunge colonne, le rinomina (anche con doppio clic sull'intestazione della colonna) o le elimina; nello stesso menu c'è <strong>Genera numeri …</strong>. Rinominando, i segnaposto nell'etichetta seguono; eliminando una colonna che l'etichetta usa ancora, l'elenco lo segnala sotto la tabella.</li>
+<li>Le righe il cui testo non entra nell'etichetta nemmeno ridotto sono arancioni nell'elenco.</li>
+</ul>
+<p><strong>Segnaposto nell'etichetta:</strong> le colonne compaiono visibili come <strong>{Nome}</strong>, <strong>{Cognome}</strong> e così via nell'etichetta, con uno sfondo discreto (solo sullo schermo, non nella stampa). Il proprio testo si scrive semplicemente accanto, ad esempio «Mittente: {Nome} {Cognome}». Una barra di avviso dopo l'importazione lo spiega una volta. Altri campi si inseriscono così:</p>
+<ul>
+<li>clic sull'<strong>intestazione di una colonna</strong> dell'elenco, oppure</li>
+<li><strong>Inserisci campo</strong> (sotto <strong>3 Progettazione</strong>): mette il campo nel punto del cursore di testo, senza cursore come nuova riga nell'etichetta.</li>
+</ul>
+<p>I campi vuoti non danno una riga vuota: una riga che consiste solo di campi vuoti viene omessa. L'etichetta mostra i valori dell'etichetta scelta; come si chiama un campo lo mostra un suggerimento quando il mouse vi si ferma sopra. Se invece dei valori si vogliono vedere i nomi, per ricostruire il modello, scegliere sotto <strong>3 Progettazione</strong> in <strong>Visualizzazione</strong> l'opzione <strong>Segnaposto</strong>; con <strong>Dati</strong> si vedono di nuovo i valori.</p>
+<p><strong>4 Stampa:</strong> la sezione mostra l'intero foglio attuale con i dati reali come carta (Foglio 1, Foglio 2 …). Un clic su un'etichetta nel foglio porta a quell'etichetta: la grande etichetta salta lì. La cornice nel foglio mostra l'etichetta attuale, un punto arancione un'etichetta con valori propri. Un clic su una posizione libera crea una nuova etichetta; lo dice il suggerimento «Clic: modifica etichetta · posizione libera: nuova etichetta». Sopra c'è una riga di strumenti: a sinistra <strong>Posizioni usate</strong> con il pulsante a matita accanto, a destra «Foglio 1 di 2» con <strong>‹ ›</strong> per scorrere (anche con la rotellina del mouse sopra la carta). Un clic sulla matita (o su <strong>Posizioni usate</strong>) attiva la marcatura: il pulsante resta blu e premuto, una barra info blu stretta mostra «Clicca sulle posizioni già usate.», l'area attorno al foglio riceve un bordo blu, e un clic su una posizione nel primo foglio la marca come <strong>già usata</strong> (un secondo clic la libera di nuovo). <strong>Fatto</strong> nella barra info o un secondo clic sulla matita termina la marcatura; poi compare ad esempio «Posizioni usate: 9». Così si continua a stampare su un foglio già iniziato. In basso a destra <strong>Stampa di prova</strong> stampa su carta normale con i bordi di tutte le etichette e <strong>Stampa …</strong> (blu) stampa i fogli; durante la marcatura entrambi attendono.</p>
+<h3 id="simple-labels-strip"><a name="simple-labels-strip"></a>Sezione 3 «Progettazione»</h3>
+<p>La sezione <strong>3 Progettazione</strong> è nella scheda <strong>Etichette</strong>, nelle altre prospettive nella finestra mobile <strong>Etichette</strong> (<a href="12-dateien.html#labels-dock">Etichette</a>). Contiene solo ciò che riguarda l'aspetto dell'etichetta: in alto una riga di strumenti, sotto tre righe con l'etichetta a sinistra e la scelta a destra:</p>
+<ul>
+<li><strong>Inserisci campo</strong> (menu): mette un campo dell'elenco nell'etichetta, ad esempio {Nome}.</li>
+<li><strong>Come le altre:</strong> annulla tutti i valori propri dell'etichetta attuale. Il pulsante è attivo solo se l'etichetta ha valori propri.</li>
+<li><strong>Visualizzazione:</strong> <strong>Dati</strong> mostra sull'etichetta i valori dell'elenco (predefinito), <strong>Segnaposto</strong> i campi come {Nome}, con sfondo discreto (solo sullo schermo). In <strong>Segnaposto</strong> lo strumento Testo modifica direttamente il modello. La scelta vale per il documento e resta salvata.</li>
+<li><strong>Vale per:</strong> <strong>Tutte</strong> o <strong>Solo questa</strong>, vedere sotto.</li>
+<li><strong>Progetto:</strong> la selezione per un foglio misto, vedere sotto.</li>
+</ul>
+<p>Lo scorrimento appartiene all'elenco: <strong>‹ 4 di 12 ›</strong> è a destra nella riga di strumenti direttamente sopra la tabella. Si può anche digitare il numero per saltare subito lì. Anche <code>Pag su</code> e <code>Pag giù</code> scorrono; cliccare una riga dell'elenco o un'etichetta nel foglio porta ugualmente lì. Quante volte un'etichetta viene stampata è indicato nella colonna <strong>Quantità</strong> della tabella (<strong>tutto il foglio</strong> riempie tutte le posizioni libere). <strong>Nuova etichetta</strong> sopra la tabella (<code>Ctrl+Invio</code>, anche durante la scrittura) crea una nuova etichetta dopo l'attuale e passa a <strong>Solo questa</strong>: i campi dell'elenco (indirizzo, nome) restano vuoti, la prima cella è subito aperta per scrivere; i testi fissi del progetto vengono ripresi. Lo stesso fa un clic su una posizione libera nel foglio. Un documento senza elenco (ad esempio mittente) mostra la riga <strong>Quantità</strong> e con il link <strong>Crea elenco</strong> ottiene l'elenco.</p>
+<p><strong>L'elenco si riempie da solo:</strong> scrivendo con <strong>Solo questa</strong> un testo proprio su un'etichetta, l'elenco ottiene da sé una colonna, chiamata come il campo di testo (ad esempio «Titolo»), e il testo nella riga di questa etichetta. Viceversa una cella dell'elenco cambia l'etichetta di quella riga. Nell'elenco, in <strong>grassetto</strong> c'è un valore proprio dell'etichetta, in <strong>grigio</strong> un testo che eredita dal progetto («come tutte»). Più righe da Excel, da una e-mail o da appunti si incollano nell'elenco con <code>Ctrl+V</code>: ogni riga diventa un'etichetta e, come con <strong>Nuova etichetta</strong>, riprende le altre colonne della riga sopra (ad esempio l'anno dei dorsi di raccoglitori). Un file CSV si carica come prima con <strong>Importa …</strong>.</p>
+<p><strong>Valori dei campi sull'etichetta:</strong> l'etichetta mostra i valori invece dei segnaposto. Scrivendo in un valore, si cambia il valore di questa etichetta, ad esempio un errore di battitura in un indirizzo; il segnaposto resta per tutte le altre. Lettere e cifre alla fine di un valore fanno parte del valore. Il testo inserito all'inizio di un valore o chiuso con uno spazio o un segno di punteggiatura diventa testo fisso e non parte del valore. Se si sostituisce una selezione che comprende due campi, entrambi i campi restano e il nuovo testo è testo fisso. Eliminando un valore per intero (o una selezione che lo comprende tutto), si toglie il campo dall'etichetta: con <strong>Tutte</strong> dal progetto, con <strong>Solo questa</strong> dal modello di questa etichetta. I dati nell'elenco restano, in tutte le righe; lo dice la riga di avviso («Campo {Via} rimosso dall'etichetta (per tutte). I dati nell'elenco restano.»). Lo stesso vale per un {segnaposto} eliminato nella vista <strong>Segnaposto</strong>. Svuotare una cella ed eliminare una colonna si può solo nell'elenco (<strong>Colonne › Elimina colonna</strong>, anche con clic destro sull'intestazione della colonna; se la colonna contiene dati, TANGENTA chiede conferma).</p>
+<p><strong>Digitare nuovi segnaposto:</strong> scrivendo nella vista <strong>Dati</strong> o <strong>Segnaposto</strong> semplicemente {Via} in un testo (testo di campo, testo vincolato o testo fisso), ne nasce un segnaposto; maiuscole e minuscole non contano. Se la colonna esiste, <strong>Dati</strong> mostra subito i valori. Se non esiste, TANGENTA crea la colonna vuota nell'elenco quando l'elenco è vuoto o è stato digitato a mano («Nuova colonna «Via» nell'elenco: inserisci lì i valori.», con il link <strong>Annulla</strong>); se ci si è sbagliati e si corregge il segnaposto, TANGENTA rimuove da sé di nuovo la colonna vuota. Colonne con dati o provenienti da un'importazione TANGENTA non le rimuove mai da sé. Con un elenco importato (CSV o Excel) non nasce alcuna nuova colonna: il segnaposto resta nell'etichetta come campo sconosciuto (colore di avviso sullo schermo) e stampa vuoto; la riga di avviso indica le colonne presenti. Nessun segnaposto va perso in silenzio.</p>
+<p><strong>Vale per:</strong> <strong>Tutte</strong> o <strong>Solo questa</strong> dice per che cosa vale una modifica:</p>
+<table>
+<thead>
+<tr>
+<th>Si modifica</th>
+<th><strong>Tutte</strong></th>
+<th><strong>Solo questa</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scrivere testo</td>
+<td>vale per tutte quelle che in questo punto non hanno un testo proprio</td>
+<td>vale solo qui</td>
+</tr>
+<tr>
+<td>Colore, carattere, dimensione, posizione</td>
+<td>tutte quelle senza colore o carattere propri ecc.</td>
+<td>solo qui; l'etichetta riceve un punto nel foglio</td>
+</tr>
+<tr>
+<td>Sostituire immagine o simbolo, aggiungere, spostare, eliminare, mostrare e nascondere un oggetto</td>
+<td>tutte</td>
+<td>solo qui (ad esempio una stella solo su «Importante»)</td>
+</tr>
+<tr>
+<td>Campo dell'elenco ({Nome})</td>
+<td>il segnaposto vale per tutte</td>
+<td>correggere il valore di questa riga</td>
+</tr>
+</tbody>
+</table>
+<p>Se con <strong>Tutte</strong> singole etichette hanno un valore proprio, lo mantengono, e sotto la sezione compare ad esempio «Le etichette 4 e 7 mantengono il proprio colore · <strong>Modifica anche lì</strong>». Il link applica la modifica anche lì (un passaggio di annullamento). L'avviso scompare dopo alcuni secondi o al cambio successivo. <strong>Come le altre</strong> annulla tutto ciò che un'etichetta ha di proprio; un clic destro su un oggetto con valori propri offre <strong>Come tutte</strong> solo per quell'oggetto.</p>
+<p><strong>Predefinito di «Vale per»:</strong> dipende dallo scopo. Con <strong>Scritte</strong>, <strong>Dorsi di raccoglitori</strong>, <strong>Vasetti e regali</strong>, <strong>Rotondo e CD/DVD</strong> e <strong>Personalizzate</strong> c'è <strong>Solo questa</strong>, perché lì ogni etichetta è diversa. Con <strong>Mittente</strong>, <strong>Indirizzi</strong>, <strong>Cartellini con il nome</strong> e <strong>Inventario</strong> c'è <strong>Tutte</strong>, perché lì la differenza viene dall'elenco. La scelta resta salvata nel documento.</p>
+<p><strong>Annulla:</strong> un cambio di etichetta e la modifica successiva sono insieme un passaggio di annullamento; un cambio da solo è il passaggio <strong>Cambia etichetta</strong>.</p>
+<p><strong>Progetti (foglio misto):</strong> tutte le etichette di un foglio hanno la stessa dimensione, ma non sempre lo stesso progetto: ad esempio un mittente e più scatoline sullo stesso foglio. La selezione <strong>Progetto</strong> apre il menu: si sceglie un progetto (il menu salta alla sua prima etichetta), se ne crea uno nuovo con <strong>+ Nuovo progetto (copia di quello attuale)</strong> o <strong>+ Nuovo progetto (vuoto)</strong> (con una prima etichetta dopo), lo si rinomina con <strong>Rinomina progetto …</strong> o lo si elimina con <strong>Elimina progetto</strong>. L'eliminazione è possibile solo se nessuna etichetta usa più il progetto. <strong>Tutte</strong> vale allora per le etichette del progetto dell'etichetta attuale. Stampa, PDF e anteprima del foglio mescolano i progetti nell'ordine dell'elenco. Se si cambia la dimensione dell'etichetta (<strong>Ridimensiona …</strong> o <strong>Cambia foglio …</strong>), vale per tutti i progetti insieme, in un passaggio di annullamento.</p>
+<h3 id="simple-labels-list"><a name="simple-labels-list"></a>L'elenco e i fogli</h3>
+<p>La scheda <strong>Etichette</strong> segue il flusso di lavoro <strong>1 Foglio, 2 Elenco, 3 Progettazione, 4 Stampa</strong>; le sezioni sono una sotto l'altra, e la scheda scorre se lo spazio non basta. Ogni intestazione indica a destra un riepilogo discreto (dimensione e numero per foglio, righe e file, etichette e fogli). I comandi sono icone piatte in una riga di strumenti ciascuna, le scelte righe con etichetta; pulsanti con cornice ci sono solo per <strong>Stampa di prova</strong> e <strong>Stampa …</strong>. Ogni comando compare esattamente una volta. In «Avanzato» la stessa colonna è nella finestra mobile <strong>Etichette</strong> con barra del titolo (chiudibile, spostabile, anche libera), dove le sezioni si possono aprire e chiudere; vedere <a href="12-dateien.html#labels-dock">Etichette</a>.</p>
+<h3 id="simple-labels-import"><a name="simple-labels-import"></a>Importa elenco</h3>
+<p>Dopo la scelta del file, la finestra di dialogo <strong>Importa elenco</strong> mostra le prime righe della tabella prima che venga importato qualcosa:</p>
+<ul>
+<li><strong>La prima riga contiene le intestazioni delle colonne:</strong> TANGENTA propone la spunta; si può cambiarla. L'anteprima mostra subito se la prima riga è un'intestazione o già un indirizzo.</li>
+<li><strong>Campo:</strong> sopra ogni colonna c'è il nome del campo. Viene dall'intestazione; senza intestazione TANGENTA lo indovina dal contenuto (quattro o cinque cifre danno <strong>NPA</strong>, il testo dopo <strong>Località</strong>, testo con numero civico <strong>Via</strong>, con @ <strong>E-mail</strong>), altrimenti la colonna si chiama «Colonna A», «Colonna B» e così via. Si sceglie un nome noto (Nome, Cognome, Azienda, Via, NPA, Località, Paese …) o se ne digita uno proprio. <strong>(non importare)</strong> omette la colonna.</li>
+<li>I nomi diventano le colonne dell'elenco e quindi i segnaposto nell'etichetta, ad esempio {NPA}.</li>
+<li>Sotto l'anteprima ci sono il file, per CSV il delimitatore riconosciuto e il set di caratteri, nonché il numero di indirizzi.</li>
+</ul>
+<p><strong>Importa</strong> accetta l'elenco e adatta l'etichetta alle sue colonne: un blocco di indirizzo non modificato viene ricostruito dalle colonne dell'elenco (una riga per colonna; Nome e Cognome ovvero NPA e Località in una riga), con un testo modificato a mano i segnaposto vengono portati sulle colonne e quelli senza colonna tolti dall'etichetta; un avviso sopra l'etichetta dice che cosa è stato rimosso o manca ancora. Il tutto si annulla con un solo passaggio. <strong>Annulla</strong> lascia tutto com'era. Chi alla creazione delle etichette ha fatto clic su <strong>Più tardi</strong> carica l'elenco con <strong>Importa …</strong> nella scheda <strong>Etichette</strong> (in «Avanzato» nella finestra mobile) o sotto <strong>Strumenti &gt; Etichette &gt; Importa elenco …</strong>.</p>
+<h3 id="simple-labels-address"><a name="simple-labels-address"></a>Il mio indirizzo per le etichette del mittente</h3>
+<p>Alla prima etichetta del mittente TANGENTA chiede una volta nome, via, NPA e località. Con <strong>Ricorda</strong> valgono per tutte le etichette successive; si possono cambiare sotto <strong>Opzioni &gt; Globale &gt; Il mio indirizzo</strong>.</p>
+<h3 id="simple-labels-numbers"><a name="simple-labels-numbers"></a>Genera numeri</h3>
+<p><strong>Genera numeri …</strong> crea numeri progressivi nell'elenco: prefisso (ad esempio «INV-»), da, a e cifre.</p>
+<h3 id="simple-labels-cases"><a name="simple-labels-cases"></a>I tre casi più frequenti</h3>
+<p><strong>Un foglio di etichette del mittente:</strong> scopo <strong>Mittente</strong>, scegliere il foglio, <strong>Crea</strong>. Il vostro indirizzo è già sull'etichetta: da <strong>Opzioni &gt; Globale &gt; Il mio indirizzo</strong>, altrimenti dal creditore della QR-fattura; se non c'è nulla, TANGENTA lo chiede una volta. La stessa etichetta è su tutte le posizioni del foglio; la <strong>Quantità</strong> determina quante volte viene stampata. <strong>Stampa</strong> emette il foglio.</p>
+<p><strong>Etichette dei destinatari da un elenco di indirizzi:</strong> scopo <strong>Indirizzi</strong>, scegliere il foglio, <strong>Crea</strong>, poi <strong>Importa …</strong> e scegliere il file CSV o Excel. L'etichetta contiene le colonne come segnaposto e mostra i valori dell'etichetta attuale; se sull'etichetta c'è già un indirizzo di esempio dal vostro elenco, TANGENTA ne fa dei segnaposto. Con <strong>‹ ›</strong> sopra l'elenco si scorrono le etichette. Le righe che non servono si eliminano. Se il foglio è già iniziato, con la matita accanto a <strong>Posizioni usate</strong> si attiva la marcatura e si cliccano le posizioni usate nel foglio. <strong>Stampa …</strong> emette tutti i fogli.</p>
+<p><strong>Nomi per scatoline di archivio da un elenco digitato:</strong> scopo <strong>Scritte</strong>, scegliere il foglio, <strong>Crea</strong>. Digitare i nomi nella colonna <strong>Testo</strong> dell'elenco, uno per riga. Il testo sull'etichetta diventa più piccolo con nomi lunghi, con quelli corti resta grande. Per numeri progressivi (ad esempio da INV-001 a INV-120) con lo scopo <strong>Inventario</strong> c'è il pulsante <strong>Genera numeri …</strong>: prefisso, da, a e cifre.</p>
+<p><strong>Dieci dorsi di raccoglitori, ognuno diverso:</strong> scopo <strong>Dorsi di raccoglitori</strong>, scegliere il foglio, <strong>Crea</strong>. <strong>Vale per</strong> è già su <strong>Solo questa</strong>. Digitare sull'etichetta 1 «Fatture» e «2027»; per l'anno scegliere <strong>Tutte</strong>, così vale per tutti i raccoglitori. Con <code>Ctrl+Invio</code> si crea l'etichetta successiva e si digita «Ricevute» sopra. Così via fino all'etichetta 10. Su «Imposte» si sceglie il rosso e si digita «2026» (solo questa etichetta). <strong>Stampa …</strong> emette 2 fogli (7 e 3 etichette); il resto resta libero.</p>
+<p><strong>Vasetti di marmellata:</strong> scopo <strong>Vasetti e regali</strong>, scegliere il foglio. Etichetta 1: «Fragola» e l'immagine di una fragola. <code>Ctrl+Invio</code>, «Albicocca», sostituire l'immagine, il colore del nastro arancione (solo questa). Con <strong>Tutte</strong> si mette «Luglio 2027» nella data; vale per tutte le varietà. Impostare la <strong>Quantità</strong> per varietà su 6 e stampare.</p>
+<p><strong>Scatoline di archivio:</strong> scopo <strong>Scritte</strong>, scegliere il foglio. Copiare i nomi dai propri appunti e incollarli nell'elenco: ogni riga diventa un'etichetta. Su «Batterie» aggiungere il simbolo del fulmine (solo questa etichetta). Se il foglio è già iniziato, sotto <strong>4 Stampa</strong> fare clic sulla matita accanto a <strong>Posizioni usate</strong>, cliccare le posizioni usate e chiudere con <strong>Fatto</strong>. Poi stampare.</p>
+<p><strong>Scaricare:</strong> con un documento di etichette, <strong>PDF per la tipografia</strong> e <strong>PDF da inviare</strong> danno i fogli di etichette da stampare, con tutte le righe per quantità e senza le posizioni usate. Immagini (PNG, JPG) e SVG restano un file per etichetta.</p>
+<blockquote>
+<p><strong>Suggerimento:</strong> Stampare prima con <strong>Stampa di prova</strong> su carta normale e tenerla in controluce contro il foglio di etichette. Altro in «Avanzato»: <a href="12-dateien.html#labels">Etichette</a>.</p>
 </blockquote>
 <h2 id="simple-download"><a name="simple-download"></a>Scarica</h2>
 <p><strong>File &gt; Scarica …</strong> non chiede il formato del file, ma lo scopo:</p>
