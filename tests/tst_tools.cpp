@@ -45182,6 +45182,64 @@ private slots:
         QVERIFY2(!weakIds().contains(heading), qPrintable(inkOf().toHex()));
     }
 
+    // Video 76 mit Build 781: «Wald» machte den hellen Titel auf dem grünen Verlauf schwarz, und der Fliesstext auf Seite 1
+    // bekam die Titelschrift (fett), weil die Karte auf Seite 2 mehr Zeichen in 8 pt hat
+    void brandingFontsPerPageAndDarkLightGradient()
+    {
+        namespace ds = simple::docstyle;
+        const ds::Branding* wald = ds::findBranding(QStringLiteral("wald"));
+        QVERIFY(wald && wald->hasPalette);
+        // Schriftpaar wie «Natur» (Titel fett), Namen frei: die Zuordnung Titel/Fliesstext hängt nicht an den Schriften
+        const ds::FontPair pair{QStringLiteral("test"), QStringLiteral("Test"), QStringLiteral("Test Titelschrift"), simpleTestFamily(), true};
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(148, 210)), QString());
+        Editor& ed = *m_editor;
+        auto addText = [&ed](const QString& text, double pt, bool bold, const QPointF& at, const Color& ink, const QString& name) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(120, 40));
+            t->setPlainText(text, CharFormat(simpleTestFamily(), pt, bold));
+            Style s = t->style();
+            s.fill = Fill::solid(ink);
+            t->setStyle(s);
+            t->applyTransform(xform::translation(at));
+            return ed.addObject(std::move(t), name);
+        };
+        // Seite 1: Band mit Verlauf Oliv nach Braun, heller Titel darauf, Fliesstext in 10 pt darunter
+        auto band = std::make_unique<RectangleObject>(QSizeF(148, 70));
+        Style bs;
+        bs.fill = Fill::gradient(Fill::Type::Linear, Color(0x99, 0x83, 0x17), Color(0x7A, 0x55, 0x2B));
+        bs.stroke.reset();
+        band->setStyle(bs);
+        const NodeId bandId = ed.addObject(std::move(band), QStringLiteral("Band"));
+        const NodeId title = addText(QStringLiteral("Café Lindengarten"), 28, true, QPointF(12, 25), Color(0xF6, 0xF0, 0xE2), QStringLiteral("Titel"));
+        const NodeId intro = addText(QStringLiteral("Kaffee, Kuchen und frische Crêpes unter alten Linden. Alles hausgemacht, mit Zutaten aus der "
+                                                    "Region. Wir freuen uns auf Ihren Besuch."),
+                                     10, false, QPointF(12, 120), Color(0x2A, 0x22, 0x1C), QStringLiteral("Text"));
+        // Seite 2: lange Preislisten in 8 pt (mehr Zeichen als der Fliesstext auf Seite 1)
+        ed.insertPage(1);
+        ed.setCurrentPageIndex(1);
+        QList<NodeId> lists;
+        for (int i = 0; i < 3; ++i)
+            lists << addText(QStringLiteral("Espresso 4.20\nCappuccino 5.20\nLatte macchiato 5.50\nHeisse Schokolade 5.80\nChai Latte 5.90\n"
+                                            "Tee nach Wahl 4.50\nRüeblitorte 6.50\nZitronenkuchen 6.00"),
+                             8, false, QPointF(12, 20 + 60 * i), Color(0x2A, 0x22, 0x1C), QStringLiteral("Liste"));
+        ed.setCurrentPageIndex(0);
+        QVERIFY(ds::applyPalette(ed, wald->palette) > 0);
+        QVERIFY(ds::applyFontPair(ed, pair) > 0);
+        auto runOf = [&ed](NodeId id) { return ed.document().findAs<TextObject>(id)->paragraphs().first().runs.first().format; };
+        QCOMPARE(runOf(title).family, pair.heading);
+        QCOMPARE(runOf(intro).family, pair.body);
+        QVERIFY(!runOf(intro).bold);
+        for (NodeId id : std::as_const(lists))
+            QCOMPARE(runOf(id).family, pair.body);
+        // Der Verlauf geht jetzt von Dunkel- nach Hellgrün: keine Farbe ist darauf überall lesbar, der Titel bleibt hell
+        const auto* bandNow = ed.document().findAs<RectangleObject>(bandId);
+        QVERIFY(bandNow && bandNow->style().fill.stops.size() == 2);
+        QCOMPARE(bandNow->style().fill.stops.first().color, wald->palette.colors[std::size_t(ds::Role::Main)]);
+        QCOMPARE(bandNow->style().fill.stops.last().color, wald->palette.colors[std::size_t(ds::Role::Second)]);
+        const auto* t = ed.document().findAs<TextObject>(title);
+        const Color ink = runOf(title).color.value_or(t->style().fill.color);
+        QVERIFY2(QColor(ink.r, ink.g, ink.b).lightness() > 150, qPrintable(ink.toHex()));
+    }
+
     // Hover-Vorschau: nach kurzer Verzögerung ein grosses Fenster mit der Beispielseite, ohne Fokus, im Bildschirm; beim
     // Verlassen weg
     void canvaBrandingHover()
