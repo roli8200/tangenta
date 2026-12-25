@@ -42,6 +42,12 @@ QString tr(const char* text)
     return translateIn({"vek::labelmodel", "vek::labelmodel::Extractor"}, text);
 }
 
+// Mit Mehrzahl (%n)
+QString tr(const char* text, const char* comment, int n)
+{
+    return translateIn({"vek::labelmodel", "vek::labelmodel::Extractor"}, text, comment, n);
+}
+
 // --- Seitenbäume als JSON ---------------------------------------------------------------------------------------------
 
 QString idOf(const J& n)
@@ -302,7 +308,7 @@ public:
         if (m_nur && !page)
             modifyOnlyThis(id, d, before, gn, type);
         else
-            modifyAll(id, d, gn, type);
+            modifyAll(id, d, before, gn, type);
     }
 
     void insert(const QString& parent, int index, const J& node)
@@ -419,23 +425,42 @@ private:
         return -1;
     }
 
-    void modifyAll(const QString& id, J d, const J& gn, const QString& type)
+    void modifyAll(const QString& id, J d, const J& before, const J& gn, const QString& type)
     {
         const int col = type == QLatin1String("text") && d.contains(kParagraphs) ? boundColumn(id) : -1;
+        // Eigener Text dieses Etiketts (nicht in einer Spalte der Liste), und diese Änderung lässt den Text, wie er ist: «Alle» gilt dem
+        // Format (Farbe, Schrift …) und nimmt den eigenen Text nicht in die Gestaltung. Das Etikett behält Text und folgt dem Format.
+        bool ownText = false;
+        if (type == QLatin1String("text") && col < 0 && d.contains(kParagraphs)) {
+            const QJsonArray after = d.value(kParagraphs).toArray();
+            const QString plainBefore = plainText(before.value(kParagraphs).toArray());
+            const QString plainG = plainText(gn.value(kParagraphs).toArray());
+            if (before.contains(kParagraphs) && plainText(after) == plainBefore && plainBefore != plainG) {
+                d[kParagraphs] = applyCellText(after, plainG);
+                ownText = true;
+            }
+        }
         if (col >= 0) {
             // Gebundener Text: die Zelle dieser Zeile ist der Text dieses Etiketts
             const QString cell = m_st.table.cell(m_st.cur, col);
             const QJsonArray after = d.value(kParagraphs).toArray();
-            if (!cell.isEmpty() && plainText(after) == cell)
+            if (!cell.isEmpty() && plainText(after) == cell) {
                 d[kParagraphs] = applyCellText(after, plainText(gn.value(kParagraphs).toArray())); // nur das Format
-            else
+            } else {
                 m_st.table.setCell(m_st.cur, col, QString()); // neuer Text für alle
+                // Andere Etiketten mit eigenem Text (eigene Zelle) behalten ihn
+                for (int r = 0; r < m_st.table.rowCount(); ++r)
+                    if (r != m_st.cur && designIndex(m_st, r) == designIndex(m_st, m_st.cur) && !m_st.table.cell(r, col).isEmpty())
+                        m_kept.append({r, id, kParagraphs, QStringLiteral("text")});
+            }
         }
         editNode(m_g, id, [&](J& n) { mergeProps(n, d); });
         // Dieses Etikett übernimmt die Änderung und verliert dafür die eigene Abweichung
         J pe = m_p.value(id).toObject();
         for (auto it = d.begin(); it != d.end(); ++it)
             pe.remove(it.key());
+        if (ownText)
+            pe[kParagraphs] = applyCellText(d.value(kParagraphs).toArray(), plainText(before.value(kParagraphs).toArray()));
         if (pe.isEmpty())
             m_p.remove(id);
         else
@@ -1188,7 +1213,10 @@ bool alsoThere(Document& doc)
         J dv = st.table.deviation(k.row);
         J p = dv.value(QStringLiteral("p")).toObject();
         J pe = p.value(k.id).toObject();
-        if (!pe.contains(k.key))
+        // eigener Text einer Spalte der Liste: die Zelle ist der eigene Wert
+        const int cell = k.key == kParagraphs ? boundColumnOf(st, k.id) : -1;
+        const bool ownCell = cell >= 0 && !st.table.cell(k.row, cell).isEmpty();
+        if (!pe.contains(k.key) && !ownCell)
             continue;
         pe.remove(k.key);
         if (pe.isEmpty())
@@ -1217,6 +1245,7 @@ bool alsoThere(Document& doc)
 
 QString keptHint(const QList<Kept>& kept, bool* canAlso)
 {
+    constexpr qsizetype kMostNamed = 3;
     if (canAlso)
         *canAlso = false;
     if (kept.isEmpty())
@@ -1247,7 +1276,11 @@ QString keptHint(const QList<Kept>& kept, bool* canAlso)
         else if (what == QLatin1String("visible")) { one = tr("seine eigene Sichtbarkeit"); many = tr("ihre eigene Sichtbarkeit"); }
         else if (what == QLatin1String("image")) { one = tr("sein eigenes Bild"); many = tr("ihr eigenes Bild"); }
         else { one = tr("seine eigene Einstellung"); many = tr("ihre eigene Einstellung"); }
-        sentences << (rows.size() == 1 ? tr("Etikett %1 behält %2").arg(list, one) : tr("Etikett %1 behalten %2").arg(list, many));
+        // Bis drei Etiketten mit Nummern, darüber nur die Zahl («12 Etiketten behalten ihre eigene Farbe»)
+        if (rows.size() > kMostNamed)
+            sentences << tr("%n Etiketten behalten %1", nullptr, int(rows.size())).arg(many);
+        else
+            sentences << (rows.size() == 1 ? tr("Etikett %1 behält %2").arg(list, one) : tr("Etikett %1 behalten %2").arg(list, many));
         if (canAlso)
             *canAlso = true;
     }

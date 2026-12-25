@@ -28,25 +28,21 @@ RELEASES = GITHUB + '/releases/latest'
 # Direkte Links auf die Dateien der aktuellen Version (GitHub ersetzt ~ im Namen durch ., asset() ebenso;
 # angezeigt werden die Namen, wie man sie herunterlädt)
 ASSETS = GITHUB + '/releases/download/v{}/'
-VERSION = '0.94'
+VERSION = '0.95'
 DEBS = ['debian12', 'debian13', 'ubuntu24.04', 'ubuntu26.04']
 DEB_NAMES = {'debian12': 'Debian 12', 'debian13': 'Debian 13', 'ubuntu24.04': 'Ubuntu 24.04', 'ubuntu26.04': 'Ubuntu 26.04'}
 RPMS = ['fc43', 'el9', 'el10', 'suse.tw', 'suse.lp160']
 RPM_NAMES = {'fc43': 'Fedora 43', 'el9': 'AlmaLinux / Rocky / RHEL 9', 'el10': 'AlmaLinux / Rocky / RHEL 10',
              'suse.tw': 'openSUSE Tumbleweed', 'suse.lp160': 'openSUSE Leap 16'}
 # Zusatzpakete für alle Linux-Systeme (Vorlagen, Schriften, KI-Modelle), Reihenfolge wie die Texte 'extras'
-EXTRAS = ['templates', 'fonts', 'models']
+EXTRAS = ['templates-de', 'templates-en', 'templates-fr', 'templates-it', 'fonts', 'models']
 PUBLISHER = {'@type': 'Organization', 'name': 'Roland Käser (InterSoft Networks)', 'url': 'https://intersoft-networks.ch'}
 # Vorschaubild je Seite (Open Graph, Twitter, JSON-LD)
 OG_IMAGE = {'index': '01-hauptfenster.png', 'features': '06-andockfenster.png', 'tutorials': '01-hauptfenster.png',
             'ai': '02-ki-assistent.png', 'download': '01-hauptfenster.png', 'privacy': '01-hauptfenster.png',
             'feedback': '01-hauptfenster.png'}
-# Code signing policy (Bedingung der SignPath Foundation: Begriff auf Start- und Downloadseite, beide Namen verlinkt,
-# Rollen, Datenschutz). Platzhalter in den Texten: {signpath}, {roka}, {privacy}, {download}
-SIGNPATH_IO = '<a href="https://about.signpath.io">SignPath.io</a>'
-SIGNPATH_ORG = '<a href="https://signpath.org">SignPath Foundation</a>'
-# Der Satz steht in allen Sprachen im englischen Wortlaut der SignPath-Bedingungen
-SIGNPATH_SENTENCE = f'Free code signing provided by {SIGNPATH_IO}, certificate by {SIGNPATH_ORG}.'
+# Code signing policy: Platzhalter in den Texten: {certum}, {roka}, {privacy}, {download}, {feedback}
+CERTUM = '<a href="https://www.certum.eu">Certum</a>'
 DEVELOPER = '<a href="https://github.com/roli8200">Roland Käser</a>'
 # Datenschutzerklärungen der Dienste, die TANGENTA auf Wunsch anspricht (Seite privacy)
 PRIVACY_LINKS = [
@@ -140,8 +136,7 @@ def esc(s):
 
 def links(lang, s):
     """Setzt die Links der Code signing policy in Texte ein."""
-    sentence = SIGNPATH_SENTENCE if lang == 'en' else f'<span lang="en">{SIGNPATH_SENTENCE}</span>'
-    for key, value in (('{signpath}', sentence), ('{roka}', DEVELOPER),
+    for key, value in (('{certum}', CERTUM), ('{roka}', DEVELOPER),
                        ('{privacy}', rel(lang, lang, 'privacy')), ('{download}', rel(lang, lang, 'download')),
                        ('{feedback}', rel(lang, lang, 'feedback'))):
         s = s.replace(key, value)

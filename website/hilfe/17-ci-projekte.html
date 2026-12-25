@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CI und Projekte – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: CI und Projekte">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/17-ci-projekte.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3be42caadb">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="../feedback.html">Feedback</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="../feedback.html">Feedback</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li><li class="current"><a href="17-ci-projekte.html" aria-current="page">CI und Projekte</a></li><li><a href="18-ablaeufe.html">Schritt für Schritt</a></li><li><a href="19-bitmap-effekte.html">Bitmap-Effekte im Einzelnen</a></li><li><a href="20-optionen.html">Optionen im Einzelnen</a></li><li><a href="21-einfach.html">Einfach arbeiten</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="ci-und-projekte">CI und Projekte</h1>
+<p>Ein CI (Corporate Identity, Erscheinungsbild) legt fest, wie die Drucksachen eines Kunden aussehen: Hausfarben, Schriften, Absatzstile, Logos, feste Texte und das Seitenformat. TANGENTA hält das CI in einer eigenen Datei, dem <strong>CI-Paket</strong>, und verknüpft Dokumente damit. Projekte fassen die Dokumente eines Auftrags in einem Ordner mit eigenem CI zusammen.</p>
+<h2 id="ci-overview">Worum es geht</h2>
+<p>Stellen Sie sich das CI als Regelheft vor, das die Grafikabteilung (bei grösseren Firmen die Abteilung «Intake») einmal anlegt und pflegt. Wer danach einen Flyer, eine Visitenkarte oder ein Inserat gestaltet, verknüpft sein Dokument mit diesem Regelheft. TANGENTA übernimmt daraus die Stile und Farben und achtet darauf, dass die Regeln eingehalten werden.</p>
+<ul>
+<li><strong>CI-Paket</strong> (Endung <strong>.vci</strong>): eine Datei mit Farben, Absatz- und Zeichenstilen, erlaubten Schriften, Logos, Textvariablen (zum Beispiel ein Impressum), Seitenformat mit Satzspiegel und Raster, auf Wunsch einer Masterseite und Verweisen auf Vorlagen. Jedes Element hat einen Namen bzw. eine Rolle, etwa die Farbe «Hausrot», den Absatzstil «Titel» oder das Logo «Hauptlogo farbig».</li>
+<li><strong>Drei Ebenen</strong>: Kunde → Projekt → Publikation. Das Kunden-CI gilt für alles; ein Projekt-CI ergänzt oder ändert einzelne Elemente für eine Kampagne; eine Publikation (etwa die Visitenkarte) kann noch einmal abweichen.</li>
+<li><strong>Sperren</strong>: Ein gesperrtes Element lässt sich weder in einer tieferen Ebene noch im Dokument ändern.</li>
+<li><strong>Verknüpft statt kopiert</strong>: Das Dokument merkt sich, mit welchem Paket in welcher Version es arbeitet. Ändert Intake das CI, fragt TANGENTA beim nächsten Öffnen: «CI aktualisiert – übernehmen?».</li>
+<li>Das Dokument hält den übernommenen Stand selbst: Es bleibt auch ohne Zugriff auf das Paket benutzbar, und die Sperren gelten weiter.</li>
+</ul>
+<h2 id="ci-cascade">Ebenen und Kaskade</h2>
+<p>Jedes CI-Paket gehört zu einer Ebene und verweist auf sein übergeordnetes CI. Für ein Dokument führt TANGENTA die Ebenen von oben nach unten zusammen:</p>
+<table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eine tiefere Ebene hat ein Element, das es oben nicht gibt</td>
+<td>Das Element kommt dazu (ergänzen).</td>
+</tr>
+<tr>
+<td>Eine tiefere Ebene hat ein gleichnamiges Element derselben Art</td>
+<td>Es ersetzt das obere (übersteuern).</td>
+</tr>
+<tr>
+<td>Das obere Element ist gesperrt</td>
+<td>Es bleibt, wie es ist. Die Abweichung darunter gilt nicht; der CI-Editor zeigt sie rot mit «gesperrt in … – wird nicht übernommen».</td>
+</tr>
+<tr>
+<td>Eine Ebene verbietet CI-fremde Farben oder Schriften</td>
+<td>Das Verbot gilt auch für alle Ebenen darunter.</td>
+</tr>
+</tbody>
+</table>
+<p>Bei jedem Element steht seine <strong>Herkunft</strong>, zum Beispiel «Kunde Rösterei Talwind, gesperrt» oder «Projekt Herbstaktion (übersteuert Kunde)». Das Seitenformat, das ein Dokument bekommt, ist das der tiefsten Ebene.</p>
+<p>TANGENTA sucht das übergeordnete CI zuerst am gespeicherten Ort (relativ zum Paket), dann im globalen CI-Ordner nach dem Dateinamen und zuletzt nach der Kennung des Pakets. Fehlt es, oder verweisen zwei Pakete im Kreis aufeinander, meldet TANGENTA das, statt ein halbes CI zu verwenden.</p>
+<h2 id="ci-rules">Sperren und Regeln</h2>
+<p>Gesperrte Elemente sind im Dokument mit einem <strong>Schloss</strong> markiert und lassen sich nicht ändern oder löschen:</p>
+<ul>
+<li>Im Andockfenster <strong>Stile</strong> sind <strong>Neu festlegen</strong>, <strong>Umbenennen …</strong> und <strong>Löschen</strong> ausgegraut, der Tooltip nennt den Grund: «Gesperrt durch CI «Name»». <strong>Bearbeiten …</strong> öffnet den Stil nur zum Ansehen.</li>
+<li>In der <strong>Dokumentpalette</strong> tragen gesperrte Farben ein kleines Schloss; <strong>Farbe bearbeiten …</strong> und <strong>Aus der Palette entfernen</strong> sind ausgegraut.</li>
+<li>In der <strong>Eigenschaftsleiste</strong> (ohne Auswahl) sind Papierformat, Breite, Höhe sowie Hoch- und Querformat ausgegraut, wenn das CI das Seitenformat sperrt.</li>
+</ul>
+<p>Was dennoch versucht wird (etwa über ein Skript), weist TANGENTA zurück und meldet es in der Statusleiste.</p>
+<p>Jedes CI legt im CI-Editor fest, ob <strong>CI-fremde Farben</strong> und <strong>CI-fremde Schriften</strong> erlaubt sind. Sind sie verboten:</p>
+<ul>
+<li>bietet die Farbwahl nur noch die Farben des CI an (ein kleines Fenster mit den Farbfeldern und ihren Namen),</li>
+<li>lehnt TANGENTA fremde Farben aus der Farbpalette ab,</li>
+<li>zeigt die Schriftliste nur die Schriften des CI und die Schriften seiner Stile.</li>
+</ul>
+<p>Was auf anderem Weg ins Dokument kommt (eingefügt, importiert), findet die <a href="#dlg-ci-check">CI-Prüfung</a>.</p>
+<h3 id="ci-defaults">Neue Texte und Objekte im CI-Dokument</h3>
+<p>In einem Dokument mit CI beginnt Neues gleich im CI:</p>
+<ul>
+<li><strong>Neuer Text</strong> (Textwerkzeug, Seitenzahl, eingefügter Text) bekommt den <strong>Grundstil</strong> des CI: Schrift, Grösse und Farbe dieses Absatzstils, und der Absatz ist mit dem Stil verknüpft. Welcher Absatzstil das ist, legt das CI im CI-Editor fest (<strong>Grundstil für neuen Text</strong>); ohne Angabe nimmt TANGENTA «Grundtext», «Standard», «Fliesstext» oder «Text», sonst den ersten Absatzstil des CI.</li>
+<li>Verbietet das CI fremde Farben, haben <strong>neue Formen</strong> keine fremde Füllung und eine Kontur in der dunkelsten CI-Farbe statt Schwarz; neuer Text ohne eigene Stilfarbe nimmt ebenfalls diese Farbe.</li>
+</ul>
+<h3 id="ci-color-links">Farben als Verweis</h3>
+<p>Ein Absatzstil oder ein Logo im CI kann seine Farbe als <strong>Verweis</strong> auf eine CI-Farbe tragen, z. B. «Titel» in «Talwind-Rot». Ändert Intake die Farbe «Talwind-Rot», folgen nach dem Übernehmen der Titelstil, alle Texte mit diesem Stil und jedes Logo im Dokument, auch die schon platzierten. So entstehen Verweise:</p>
+<ul>
+<li><strong>Aus aktuellem Dokument übernehmen …</strong> verwandelt Farben, die einem Farbstil des Dokuments entsprechen, in Verweise (in Stilen, Logos und der Masterseite).</li>
+<li>Ein Logo <strong>aus der Auswahl im Dokument</strong> verweist auf die CI-Farben, deren Wert es trägt.</li>
+<li>Im Stil-Dialog bietet das Menü am Knopf der Schriftfarbe die Farbstile an («Farbstil «Name»»); auch eine Farbe, die genau einem Farbstil entspricht, wird zum Verweis. Die Beschreibung unten nennt dann «Farbe «Name» (#Wert)».</li>
+</ul>
+<p>Dasselbe gilt im Dokument selbst: Ändert sich ein Farbstil, folgen alle Stile und Texte, die auf ihn verweisen. Färben Sie einen solchen Text beim Schreiben von Hand um, gilt an dieser Stelle der neue Wert und kein Verweis mehr.</p>
+<h3 id="dlg-ci-colors">Farbwahl mit den CI-Farben</h3>
+<p>Verbietet das CI fremde Farben, öffnet jede Farbwahl (Füllung, Kontur, Schriftfarbe …) statt des gewohnten Farbdialogs ein kleines Fenster. Oben steht «Das CI «Name» erlaubt nur seine eigenen Farben.», darunter je Farbe des CI ein Knopf mit Farbfeld, Name und Farbwert (z. B. «Hausrot  #c8102e»). Die aktuelle Farbe ist eingedrückt, wenn sie zum CI gehört. Klicken Sie eine Farbe an und bestätigen Sie mit <strong>OK</strong>; ohne gewählte Farbe bleibt das Fenster offen. <strong>Abbrechen</strong> lässt alles, wie es war.</p>
+<h2 id="dlg-ci-editor">Der CI-Editor</h2>
+<p><strong>Layout &gt; CI &gt; CI-Editor …</strong> (auch <strong>CI-Editor …</strong> im Andockfenster Projekt/CI) öffnet den Editor, mit dem Designer bzw. Intake CI-Pakete anlegen und pflegen. Oben stehen die Befehle:</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Neu</strong></td>
+<td>leeres CI der Ebene Kunde</td>
+</tr>
+<tr>
+<td><strong>Öffnen …</strong></td>
+<td>ein CI-Paket (.vci) öffnen</td>
+</tr>
+<tr>
+<td><strong>Speichern</strong>, <strong>Speichern unter …</strong></td>
+<td>das Paket speichern; jede Speicherung erhöht die <strong>Version</strong> um eins</td>
+</tr>
+<tr>
+<td><strong>Aus aktuellem Dokument übernehmen …</strong></td>
+<td>Farben (Farbstile und Dokumentpalette), Absatz- und Zeichenstile, die Schriften der Stile, Seitenformat mit Satzspiegel und Raster, die Masterseite und die Auswahl als Logo ins CI holen; gleichnamige Elemente werden ersetzt</td>
+</tr>
+<tr>
+<td><strong>Signiert speichern …</strong></td>
+<td>mit dem privaten Schlüssel signieren und speichern (siehe <a href="#ci-signing">Signieren</a>)</td>
+</tr>
+<tr>
+<td><strong>Schlüsselpaar erzeugen …</strong></td>
+<td>einen neuen Schlüssel für Intake anlegen</td>
+</tr>
+</tbody>
+</table>
+<p>Darunter zeigt ein Kopf den Namen, die Ebene (farbiges Feld), die Version, den Zustand der Signatur und das übergeordnete CI.</p>
+<p><strong>Register Allgemein</strong>: Name, Ebene (Kunde, Projekt, Publikation), Beschreibung und Kennung; <strong>Übergeordnetes CI</strong> mit <strong>Wählen …</strong> und <strong>Kein übergeordnetes CI</strong>; die Regeln <strong>CI-fremde Farben erlaubt</strong> und <strong>CI-fremde Schriften erlaubt</strong> sowie den <strong>Grundstil für neuen Text</strong> (siehe <a href="#ci-defaults">Neue Texte und Objekte</a>); die Signatur und die <strong>Vertrauenswürdigen Schlüssel für die Ebenen darunter</strong>.</p>
+<p><strong>Register Farben, Stile, Schriften, Logos, Textvariablen und Seite</strong>: links die Liste mit <strong>Name</strong>, <strong>Wert</strong>, <strong>Herkunft</strong> und <strong>Sperre</strong>, rechts eine Vorschau (Farbfeld, Schriftprobe, Logo, Seite mit Satzspiegel). Eigene Elemente stehen schwarz, geerbte grau mit ihrer Herkunft.</p>
+<ul>
+<li><strong>Neu …</strong> legt ein Element an. Farben bekommen einen Namen und eine Farbe, Stile öffnen den gewohnten Stil-Dialog, Schriften eine Rolle (z. B. «Hausschrift») und eine Familie. Ein Logo entsteht <strong>aus der Auswahl im Dokument</strong> oder <strong>aus einer Bilddatei</strong>; im Register Seite wählen Sie zwischen <strong>Seite und Satzspiegel</strong>, <strong>Masterseite</strong> (aus dem aktuellen Dokument) und <strong>Vorlage</strong> (eine .vte-Datei).</li>
+<li><strong>Bearbeiten …</strong> (oder Doppelklick) ändert ein eigenes Element.</li>
+<li><strong>Übersteuern</strong> übernimmt ein geerbtes Element in dieses CI, damit Sie es hier ändern können. Bei einem oben gesperrten Element ist der Knopf ausgegraut.</li>
+<li><strong>Entfernen</strong> löscht ein eigenes Element; ein geerbtes erscheint danach wieder mit seiner Herkunft.</li>
+<li>Das Häkchen in der Spalte <strong>Sperre</strong> sperrt ein Element für alle Ebenen darunter und für die Dokumente.</li>
+</ul>
+<p>Im Register <strong>Seite</strong> gelten alle Masse in Millimetern; 0 heisst «keine Angabe». Die Ränder werden im Dokument zu Hilfslinien (Satzspiegel), Spalten mit Spaltenabstand ebenfalls; das Grundlinienraster und das Dokumentraster stellt TANGENTA in den Dokumentoptionen ein.</p>
+<h3 id="dlg-ci-font">CI-Schrift</h3>
+<p><strong>Neu …</strong> bzw. <strong>Bearbeiten …</strong> im Register <strong>Schriften</strong> des CI-Editors:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rolle:</strong></td>
+<td>wofür die Schrift steht, z. B. «Hausschrift» oder «Auszeichnung»; leer = der Name der Schrift</td>
+</tr>
+<tr>
+<td><strong>Schrift:</strong></td>
+<td>die Schriftfamilie (Liste mit Suche, wie in der Eigenschaftsleiste)</td>
+</tr>
+</tbody>
+</table>
+<p>Ohne gewählte Schrift legt <strong>OK</strong> nichts an.</p>
+<h3 id="dlg-ci-variable">Textvariable</h3>
+<p><strong>Neu …</strong> bzw. <strong>Bearbeiten …</strong> im Register <strong>Textvariablen</strong>: ein fester Text, den alle Dokumente des CI gleich verwenden.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name:</strong></td>
+<td>Name der Variablen, z. B. «Impressum», «Absender» oder «Slogan»; ohne Namen legt <strong>OK</strong> nichts an</td>
+</tr>
+<tr>
+<td><strong>Text:</strong></td>
+<td>der Text, auch über mehrere Zeilen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-ci-page">Seite und Satzspiegel</h3>
+<p><strong>Neu …</strong> im Register <strong>Seite</strong> mit der Wahl <strong>Seite und Satzspiegel</strong> (oder <strong>Bearbeiten …</strong> einer solchen Seite). Alle Masse in mm; 0 heisst «keine Angabe».</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name:</strong></td>
+<td>Name des Seitenformats, z. B. «Brief A4»</td>
+</tr>
+<tr>
+<td><strong>Breite:</strong>, <strong>Höhe:</strong></td>
+<td>Seitengrösse (mindestens 1 mm)</td>
+</tr>
+<tr>
+<td><strong>Rand oben:</strong>, <strong>Rand unten:</strong></td>
+<td>Satzspiegel oben und unten</td>
+</tr>
+<tr>
+<td><strong>Rand innen (links):</strong>, <strong>Rand aussen (rechts):</strong></td>
+<td>Satzspiegel links (innen) und rechts (aussen)</td>
+</tr>
+<tr>
+<td><strong>Spalten:</strong></td>
+<td>Anzahl Spalten im Satzspiegel (1 bis 12)</td>
+</tr>
+<tr>
+<td><strong>Spaltenabstand:</strong></td>
+<td>Lücke zwischen den Spalten</td>
+</tr>
+<tr>
+<td><strong>Grundlinienraster:</strong></td>
+<td>Abstand der Grundlinien</td>
+</tr>
+<tr>
+<td><strong>Erste Grundlinie:</strong></td>
+<td>wo die erste Grundlinie liegt</td>
+</tr>
+<tr>
+<td><strong>Dokumentraster:</strong></td>
+<td>Abstand des Dokumentrasters</td>
+</tr>
+</tbody>
+</table>
+<p>Die Ränder und Spalten werden im Dokument zu Hilfslinien (Satzspiegel).</p>
+<h3 id="dlg-ci-take-over">Aus aktuellem Dokument übernehmen</h3>
+<p><strong>Aus aktuellem Dokument übernehmen …</strong> in der Leiste des CI-Editors holt Elemente aus dem Dokument, das gerade offen ist, ins CI. Gleichnamige Elemente werden ersetzt. Die Zahlen in Klammern sagen, wie viel das Dokument enthält.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farben (Farbstile und Dokumentpalette, n)</strong></td>
+<td>alle Farbstile und die Farben der Dokumentpalette</td>
+<td>ein, wenn es welche gibt</td>
+</tr>
+<tr>
+<td><strong>Absatz- und Zeichenstile (n)</strong></td>
+<td>alle Absatz- und Zeichenstile</td>
+<td>ein, wenn es welche gibt</td>
+</tr>
+<tr>
+<td><strong>Schriften der Stile</strong></td>
+<td>die Schriften, die diese Stile verwenden, als CI-Schriften</td>
+<td>wie die Stile</td>
+</tr>
+<tr>
+<td><strong>Seitenformat, Satzspiegel und Raster</strong></td>
+<td>Seitenformat, Satzspiegel und Raster des Dokuments</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Masterseite</strong></td>
+<td>die Objekte der Masterseite</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Auswahl als Logo (n Objekt(e))</strong> und Name (Vorgabe «Hauptlogo»)</td>
+<td>die ausgewählten Objekte als Logo; nur, wenn etwas ausgewählt ist</td>
+<td>aus</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Übernehmen</strong> holt alles Angehakte auf einmal. Farben in Stilen, Logos und der Masterseite, die einem Farbstil des Dokuments entsprechen, kommen als <a href="#ci-color-links">Verweis</a> ins CI und folgen damit jeder späteren Änderung der Farbe.</p>
+<h2 id="ci-signing">Signieren</h2>
+<p>Sperren schützen vor Versehen. Gegen Absicht schützt erst die <strong>Signatur</strong>: Intake signiert das Paket mit einem privaten Schlüssel, und TANGENTA lehnt jedes signierte Paket ab, das danach verändert wurde, sei es eine Farbe, ein Stil oder ein Logo.</p>
+<ol>
+<li><strong>Schlüsselpaar erzeugen …</strong>: Name für die Signatur eingeben (z. B. «Intake Muster AG») und den <strong>privaten Schlüssel</strong> als Datei (.vcikey) speichern. Diese Datei bleibt bei Intake; sie gehört nie ins CI-Paket und nie auf ein Netzlaufwerk für alle. Der <strong>öffentliche Schlüssel</strong> steht danach in der Zwischenablage, zusammen mit seinem Fingerabdruck.</li>
+<li>Den öffentlichen Schlüssel gibt Intake der IT. Sie trägt ihn als <code>TrustedCiKeys</code> ein (siehe <a href="#ci-global-folder">Globaler CI-Ordner</a>).</li>
+<li><strong>Signiert speichern …</strong> und die Schlüsseldatei wählen. Im Register Allgemein steht danach «Signiert von … am …» mit dem Fingerabdruck und ob der Schlüssel bekannt ist.</li>
+</ol>
+<p>Darf eine Agentur das Projekt-CI selbst pflegen, trägt Intake deren öffentlichen Schlüssel im Kunden-CI unter <strong>Vertrauenswürdige Schlüssel für die Ebenen darunter</strong> ein. Pakete darunter mit diesem Schlüssel gelten dann als vertrauenswürdig.</p>
+<table>
+<thead>
+<tr>
+<th>Paket</th>
+<th>ohne Richtlinie</th>
+<th>mit <code>RequireSignedCi = 1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nicht signiert</td>
+<td>erlaubt</td>
+<td>abgelehnt</td>
+</tr>
+<tr>
+<td>signiert, Schlüssel bekannt</td>
+<td>erlaubt</td>
+<td>erlaubt</td>
+</tr>
+<tr>
+<td>signiert, Schlüssel unbekannt</td>
+<td>erlaubt («Schlüssel unbekannt»)</td>
+<td>abgelehnt</td>
+</tr>
+<tr>
+<td>signiert und danach verändert</td>
+<td><strong>abgelehnt</strong></td>
+<td><strong>abgelehnt</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Wer ein signiertes Paket ändert und ohne Schlüssel speichert, entfernt damit die Signatur.</p>
+<h2 id="ci-global-folder">Globaler CI-Ordner für die IT</h2>
+<p>Die Kunden-CIs liegen am besten zentral, zum Beispiel auf einem Netzlaufwerk, auf das nur Intake schreiben darf. TANGENTA sucht dort beim Verknüpfen und beim Anlegen von Projekten und findet dort auch übergeordnete CIs, deren gespeicherter Pfad nicht mehr stimmt. Den Ordner stellen Sie unter <strong>Extras &gt; Optionen … &gt; Global &gt; Vorlagen</strong> im Abschnitt <strong>CI-Pakete für alle Benutzer (global)</strong> ein; leer heisst der Ordner <code>CI</code> neben dem globalen Vorlagenordner, unter Windows <code>C:\ProgramData\Tangenta\CI</code>.</p>
+<p>Die IT kann den Ordner und die Signaturregeln an denselben Stellen vorgeben wie den <a href="12-dateien.html#template-folders">Vorlagenordner</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Wert</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalCiFolder</code></td>
+<td>Text</td>
+<td>globaler CI-Ordner</td>
+</tr>
+<tr>
+<td><code>GlobalCiFolderHasPriority</code></td>
+<td><code>1</code></td>
+<td>der Ordner gilt immer, das Feld in den Optionen ist gesperrt</td>
+</tr>
+<tr>
+<td><code>TrustedCiKeys</code></td>
+<td>Text</td>
+<td>öffentliche Schlüssel von Intake, getrennt durch Komma, Strichpunkt oder Leerzeichen</td>
+</tr>
+<tr>
+<td><code>RequireSignedCi</code></td>
+<td><code>1</code></td>
+<td>nur signierte Pakete mit bekanntem Schlüssel</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Windows</strong>: unter <code>HKLM\Software\TANGENTA</code> (Gruppenrichtlinie oder .reg-Datei); <code>GlobalCiFolderHasPriority</code> und <code>RequireSignedCi</code> als DWORD.</li>
+<li><strong>Linux</strong>: in <code>/etc/tangenta/tangenta.ini</code> im Abschnitt <code>[Ci]</code>; ist dort ein Ordner eingetragen, gilt er ohne weitere Angabe als verbindlich.</li>
+<li><strong>macOS</strong>: im Profil bzw. in <code>ch.tangenta.Tangenta.plist</code>, Schlüssel auf oberster Ebene.</li>
+</ul>
+<pre><code class="language-ini"># /etc/tangenta/tangenta.ini
+[Ci]
+GlobalCiFolder=/srv/firma/ci
+TrustedCiKeys=Base64-Schlüssel-von-Intake
+RequireSignedCi=1
+</code></pre>
+<h2 id="ci-projects">Projekte</h2>
+<p>Ein Projekt ist ein Ordner mit der Datei <code>project.json</code>, einem eigenen CI und den Unterordnern <strong>Dokumente</strong>, <strong>Bilder</strong> und <strong>Ausgabe</strong>:</p>
+<pre><code>Herbstaktion 2027/
+  project.json
+  CI/Herbstaktion 2027.vci    Projekt-CI (erbt vom Kunden-CI)
+  Dokumente/
+  Bilder/
+  Ausgabe/
+</code></pre>
+<h3 id="dlg-new-project">Neues Projekt</h3>
+<p><strong>Datei &gt; Neues Projekt …</strong> fragt nach dem <strong>Namen</strong>, dem <strong>Ort</strong> (Vorgabe: «TANGENTA-Projekte» unter Dokumente) und dem <strong>Kunden-CI</strong> (aus dem globalen CI-Ordner, «Andere Datei …» oder «(ohne Kunden-CI)»). <strong>Anlegen</strong> erstellt den Ordner mit allem darin und ein leeres Projekt-CI, das alles vom Kunden-CI erbt. <strong>Datei &gt; Projekt öffnen …</strong> öffnet ein bestehendes Projekt über seine <code>project.json</code>.</p>
+<p>Solange ein Projekt offen ist:</p>
+<ul>
+<li>bekommt jedes <strong>neue Dokument</strong> das Projekt-CI, auch ein neues Dokument <strong>aus einer Vorlage</strong>;</li>
+<li>schlägt <strong>Speichern unter</strong> den Ordner <strong>Dokumente</strong> des Projekts vor;</li>
+<li>zeigt das Andockfenster Projekt/CI die Dokumente des Projekts.</li>
+</ul>
+<p><strong>Datei &gt; Als PDF freigeben …</strong>, <strong>Datei &gt; Exportieren …</strong> und <strong>Datei &gt; Im Web veröffentlichen: HTML …</strong> schlagen für ein Dokument im Projektordner den Ordner <strong>Ausgabe</strong> des Projekts vor, mit dem Namen des Dokuments (z. B. «Flyer Herbst.pdf»), auch wenn das Projekt gerade nicht offen ist.</p>
+<h3 id="docker-project-ci">Andockfenster Projekt/CI</h3>
+<p><strong>Fenster &gt; Andockfenster &gt; Projekt/CI</strong> (oder <strong>Layout &gt; CI &gt; Andockfenster Projekt/CI</strong>):</p>
+<ul>
+<li>Oben das offene Projekt mit den Knöpfen <strong>Neues Projekt …</strong>, <strong>Projekt öffnen …</strong> und <strong>Projekt schliessen</strong>, darunter die Dokumente (Doppelklick öffnet), <strong>Neues Dokument</strong> und <strong>Ordner</strong> (öffnet den Projektordner im Dateimanager).</li>
+<li>Darunter das CI des aktiven Dokuments mit Name, Ebene, Version und der Kette («Rösterei Talwind → Herbstaktion 2027»), mit <strong>Verknüpfen …</strong>, <strong>CI-Editor …</strong> und <strong>Prüfen …</strong>. Ist das Dokument noch nicht verknüpft, steht dort das Projekt-CI.</li>
+<li>Die Elemente nach Art geordnet, je mit Vorschau, <strong>Herkunft</strong> und Schloss.</li>
+</ul>
+<p>Ein Doppelklick verwendet ein Element: Eine <strong>Farbe</strong> füllt die Auswahl, ein <strong>Stil</strong> wird zugewiesen, eine <strong>Schrift</strong> auf den gewählten Text gesetzt, eine <strong>Textvariable</strong> an der Schreibmarke eingefügt (dazu mit dem Textwerkzeug in den Text klicken), ein <strong>Logo</strong> mitten auf die Seite gesetzt und eine <strong>Vorlage</strong> als neues Dokument geöffnet. Logos und Farben lassen sich auch auf die Zeichenfläche ziehen.</p>
+<p>Ein Doppelklick auf einen <strong>Absatz- oder Zeichenstil</strong>, während Sie mit dem Textwerkzeug schreiben, gilt für den Absatz an der Schreibmarke bzw. die markierten Zeichen; sonst für die gewählten Texte. Textvariablen und Felder im Absatz bleiben dabei Variablen. Nach jedem Doppelklick ist die Zeichenfläche wieder bereit: Sie schreiben gleich weiter.</p>
+<p>Eine Textvariable aus dem CI bleibt im Text eine Variable: Ändert Intake das Impressum, ändert es sich nach dem Übernehmen in allen Dokumenten. Beim Schreiben steht dort ihr Name in spitzen Klammern, z. B. «‹Impressum›»; diese Platzhalter prüft die Rechtschreibung nicht.</p>
+<h2 id="dlg-ci-link">Dokument mit einem CI verknüpfen</h2>
+<p>Ohne Projekt verknüpfen Sie ein Dokument selbst: <strong>Layout &gt; CI &gt; CI verknüpfen …</strong> zeigt die Pakete im globalen CI-Ordner mit Ebene, Version und Ort; <strong>Andere Datei …</strong> wählt ein Paket anderswo. Unter der Liste steht die Kette des gewählten Pakets mit der Zahl der Elemente und der gesperrten. <strong>Verknüpfen</strong> übernimmt das CI in einem Rückgängig-Schritt:</p>
+<ul>
+<li>Absatz-, Zeichen- und Farbstile des CI ersetzen gleichnamige Stile des Dokuments; Texte mit diesen Stilen folgen.</li>
+<li>Die CI-Farben stehen vorne in der Dokumentpalette.</li>
+<li>Das Seitenformat gilt für alle Seiten; die Ränder und Spalten werden Hilfslinien, das Grundlinienraster wird eingestellt.</li>
+<li>Eine Masterseite aus dem CI kommt als Ebene «CI: …» zuunterst auf die Masterseite (gesperrt, wenn das Element im CI gesperrt ist).</li>
+</ul>
+<p>Der Verweis auf das Paket wird relativ zum Dokument gespeichert, so bleibt er gültig, wenn Sie den ganzen Projektordner verschieben. <strong>Layout &gt; CI &gt; CI-Verknüpfung lösen</strong> trennt das Dokument vom CI: Stile und Farben bleiben als eigene, Sperren und Aktualisierungen entfallen.</p>
+<h2 id="ci-update">CI aktualisieren</h2>
+<p>Beim Öffnen eines verknüpften Dokuments liest TANGENTA das Paket (und seine übergeordneten CIs) neu. Gibt es einen neueren Stand, erscheint über der Zeichenfläche die Leiste <strong>CI aktualisiert – übernehmen?</strong>. Sie nennt das CI der Kette, das sich geändert hat, mit seinen Versionen, z. B. «Rösterei Talwind (Kunde), Version 1 → 2», auch wenn das Dokument mit dem Projekt-CI verknüpft ist, und die Zahl der Änderungen:</p>
+<ul>
+<li><strong>Übernehmen</strong> setzt Stile, Farben und Seitenformat auf den neuen Stand (ein Rückgängig-Schritt). Eine CI-Farbe, die es so nicht mehr gibt (z. B. das alte Talwind-Rot), verschwindet aus den eigenen Farben der Dokumentpalette; verwendet ein Objekt sie noch, steht sie bei den vorkommenden Farben.</li>
+<li><strong>Änderungen …</strong> zeigt die Übersicht: jede Änderung als <strong>Neu</strong>, <strong>Geändert</strong> oder <strong>Entfernt</strong> mit dem Wert vorher und nachher.</li>
+<li><strong>Später</strong> blendet die Leiste aus; das Dokument behält seinen Stand. <strong>Layout &gt; CI &gt; CI aktualisieren</strong> fragt jederzeit erneut.</li>
+</ul>
+<h3 id="dlg-ci-update">Übersicht der Änderungen</h3>
+<p><strong>Änderungen …</strong> in der Leiste öffnet das Fenster <strong>CI aktualisiert</strong>. Oben steht «Geändert:» mit jedem geänderten CI der Kette und seinen Versionen (z. B. «Rösterei Talwind (Kunde), Version 1 → 2»), darunter das CI, mit dem das Dokument verknüpft ist, und die Zahl der Änderungen. Die Liste zeigt je Änderung:</p>
+<table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Änderung</strong></td>
+<td><strong>Neu</strong>, <strong>Geändert</strong> oder <strong>Entfernt</strong></td>
+</tr>
+<tr>
+<td><strong>Element</strong></td>
+<td>welche Farbe, welcher Stil, welche Schrift oder welches Seitenformat</td>
+</tr>
+<tr>
+<td><strong>Vorher</strong>, <strong>Nachher</strong></td>
+<td>der bisherige und der neue Wert</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Übernehmen</strong> setzt Stile, Farben und Seitenformat des Dokuments auf den neuen Stand (ein Rückgängig-Schritt), <strong>Später</strong> schliesst das Fenster, ohne etwas zu ändern.</p>
+<p>Fehlt das Paket oder lehnt TANGENTA es ab (verändert, unbekannter Schlüssel), sagt die Leiste das, und das Dokument arbeitet mit dem gespeicherten Stand weiter. Ein Element, das aus dem CI entfernt wurde, bleibt im Dokument als eigener Stil bestehen.</p>
+<h2 id="dlg-ci-check">CI-Prüfung</h2>
+<p><strong>Layout &gt; CI &gt; CI-Prüfung …</strong> (oder <strong>Prüfen …</strong> im Andockfenster) listet alle Farben und Schriften im Dokument, die das CI verbietet: Füllfarben, Konturfarben, Textfarben und Schriften, je mit Seite und Objekt («Text», «Kurve», «Rechteck» oder der Name des Objekts). Das Fenster bleibt neben dem Dokument offen: <strong>Gehe zu</strong> (oder Doppelklick) wechselt auf die Seite und wählt das Objekt, Sie korrigieren es und klicken <strong>Erneut prüfen</strong>. Bilder prüft TANGENTA nicht; ihre Farben gehören zum Bild.</p>
+<p>Gemeldet wird nur, was zu sehen ist. Die Füllung eines Texts, dessen Zeichen alle eine eigene Farbe haben, ein leerer Text oder eine Kontur der Breite 0 erscheinen nicht in der Liste.</p>
+<p>Vor <strong>Datei &gt; Als PDF freigeben …</strong> prüft TANGENTA von selbst. Gibt es Verstösse, erscheint dieselbe Liste als Warnung: <strong>Trotzdem exportieren</strong> schreibt das PDF, <strong>Schliessen</strong> bricht ab. <strong>Gehe zu</strong> bricht den Export ebenfalls ab und wählt das Objekt («Export abgebrochen» in der Statusleiste); nach dem Korrigieren exportieren Sie erneut.</p>
+<h2 id="ci-howto">Schritt für Schritt</h2>
+<h3 id="ci-howto-company">Wenn ich das Firmen-CI allen Mitarbeitenden bereitstellen will, gehe ich so vor</h3>
+<ol>
+<li>Ein Musterdokument mit den Hausfarben (als Farbstile), den Absatzstilen, dem Logo und dem Seitenformat öffnen, das Logo auswählen.</li>
+<li><strong>Layout &gt; CI &gt; CI-Editor …</strong>, <strong>Aus aktuellem Dokument übernehmen …</strong>, alles ankreuzen, <strong>Auswahl als Logo</strong> mit Namen «Hauptlogo farbig», <strong>Übernehmen</strong>.</li>
+<li>Im Register <strong>Allgemein</strong> Name und Ebene <strong>Kunde</strong> eintragen; bei Bedarf <strong>CI-fremde Farben erlaubt</strong> und <strong>CI-fremde Schriften erlaubt</strong> ausschalten.</li>
+<li>In den Registern die verbindlichen Elemente (Logo, Hausfarben, Titelstil, Impressum) mit dem Häkchen <strong>Sperre</strong> sperren.</li>
+<li><strong>Schlüsselpaar erzeugen …</strong> (nur einmal), dann <strong>Signiert speichern …</strong> in den globalen CI-Ordner, zum Beispiel <code>\\server\ci\Muster AG.vci</code>.</li>
+<li>Die IT trägt <code>GlobalCiFolder</code>, <code>GlobalCiFolderHasPriority = 1</code>, <code>TrustedCiKeys</code> (den öffentlichen Schlüssel aus Schritt 5) und auf Wunsch <code>RequireSignedCi = 1</code> ein (siehe <a href="#ci-global-folder">Globaler CI-Ordner</a>).</li>
+</ol>
+<h3 id="ci-howto-project">Wenn ich ein Projekt mit dem Kunden-CI anlegen will, gehe ich so vor</h3>
+<ol>
+<li><strong>Datei &gt; Neues Projekt …</strong>, Name (z. B. «Herbstaktion 2027») und Ort eingeben, beim <strong>Kunden-CI</strong> das Paket des Kunden wählen, <strong>Anlegen</strong>.</li>
+<li>Das Andockfenster <strong>Projekt/CI</strong> öffnet sich mit dem Projekt.</li>
+<li><strong>Neues Dokument</strong> im Andockfenster (oder <strong>Datei &gt; Neu</strong>): Das Dokument hat sofort die Stile, Farben und das Seitenformat des Kunden.</li>
+<li>Speichern: TANGENTA schlägt den Ordner <strong>Dokumente</strong> des Projekts vor.</li>
+</ol>
+<h3 id="ci-howto-publication">Wenn eine Publikation vom CI abweichen soll, gehe ich so vor</h3>
+<ol>
+<li><strong>Layout &gt; CI &gt; CI-Editor …</strong>, <strong>Neu</strong>; im Register <strong>Allgemein</strong> Name (z. B. «Visitenkarte») und <strong>Übergeordnetes CI</strong> &gt; <strong>Wählen …</strong> das Projekt-CI im Ordner <code>CI</code> des Projekts. Die Ebene wird <strong>Publikation</strong>.</li>
+<li>Im Register <strong>Seite</strong> <strong>Neu …</strong> &gt; <strong>Seite und Satzspiegel …</strong> mit 85 × 55 mm; ein geerbtes Element mit <strong>Übersteuern</strong> ändern, ein neues mit <strong>Neu …</strong> ergänzen. Gesperrte Elemente des Kunden lassen sich nicht übersteuern.</li>
+<li><strong>Speichern unter …</strong> im Ordner <code>CI</code> des Projekts.</li>
+<li>Im Dokument <strong>Layout &gt; CI &gt; CI verknüpfen …</strong>, <strong>Andere Datei …</strong>, das neue Paket wählen, <strong>Verknüpfen</strong>.</li>
+</ol>
+<p>Will das Projekt als Ganzes abweichen (etwa eine Herbstfarbe statt der Akzentfarbe), klicken Sie im Andockfenster auf <strong>CI-Editor …</strong>: Er öffnet das CI, mit dem das Dokument verknüpft ist, bzw. das Projekt-CI. Dort übersteuern Sie die Akzentfarbe und speichern.</p>
+<h3 id="ci-howto-update">Wenn ich das CI ändern und die Dokumente nachführen will, gehe ich so vor</h3>
+<ol>
+<li><strong>Layout &gt; CI &gt; CI-Editor …</strong>, <strong>Öffnen …</strong> das Paket, Elemente ändern, ergänzen oder entfernen.</li>
+<li><strong>Speichern</strong> bzw. <strong>Signiert speichern …</strong>: Die Version steigt um eins.</li>
+<li>Jedes Dokument, das das CI verwendet, zeigt beim nächsten Öffnen <strong>CI aktualisiert – übernehmen?</strong>. Mit <strong>Änderungen …</strong> sehen Sie, was neu, geändert oder entfernt ist; <strong>Übernehmen</strong> führt das Dokument nach.</li>
+<li>Danach <strong>Layout &gt; CI &gt; CI-Prüfung …</strong>, um zu sehen, ob im Dokument noch Farben oder Schriften stehen, die das CI nicht mehr erlaubt.</li>
+</ol>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a><a href="../feedback.html">Feedback senden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a><a href="../datenschutz.html">Datenschutz</a></div>
+  </div>
+  <p class="fine">© 2026 Roland Käser (InterSoft Networks) · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

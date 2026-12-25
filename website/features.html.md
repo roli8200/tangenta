@@ -110,6 +110,7 @@ Von der ersten Linie bis zum Druckbogen: Was TANGENTA kann, auf einen Blick.
 - Schnitt- und Falzmarken, Anschnitt
 - Etiketten
 - PDF mit Voreinstellungen und Vorabkontrolle
+- Vor dem Druck prüfen mit Korrektur per Klick
 
 ### Automatisieren
 
@@ -125,6 +126,9 @@ Von der ersten Linie bis zum Druckbogen: Was TANGENTA kann, auf einen Blick.
 - Andockfenster als Reiter oder untereinander
 - Zahlenfelder rechnen (297/2)
 - Schriftsuche nach einem Teil des Namens
+- Perspektive «Einfach» mit Vorlagen, Layouts und Brandings
+- Dunkles Farbschema
+- Befehlssuche
 
 **01** / Im Detail
 

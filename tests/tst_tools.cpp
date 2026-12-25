@@ -35,6 +35,7 @@
 #include "ImagePool.h"
 #include "SuperClipObject.h"
 #include <QListWidget>
+#include <QScreen>
 #include <QScrollBar>
 #include <QThread>
 #include <QThreadPool>
@@ -4488,6 +4489,63 @@ private slots:
         }
     }
 
+    // Fehler 5 (Build 784): der Import-Dialog zeigt alle Spalten der Datei (Rollbalken, Spaltenbreiten nach Inhalt mit Grenzen, breit genug für 8)
+    void labelImportDialogShowsAllColumns()
+    {
+        const QByteArray csv = "Anrede;Vorname;Nachname;Firma;Strasse;PLZ;Ort;Land;E-Mail;Telefon;Notiz;Kundennummer\n"
+                               "Frau;Anna;Muster;Beispiel AG;Beispielweg 1;8999;Musterhausen;Schweiz;anna@beispiel.example;044 000 00 00;"
+                               "Dies ist eine sehr lange Notiz, die weit mehr Platz braucht als eine Spalte der Vorschau je haben darf, damit die Vorschau nicht "
+                               "auseinanderläuft und die übrigen Spalten nicht hinausgeschoben werden;K-1\n";
+        LabelImportDialog d(csvData(csv), QStringLiteral("viele.csv"), QString());
+        QCOMPARE(d.columnCount(), 12);
+        QCOMPARE(d.preview()->columnCount(), 12);
+        QVERIFY(d.preview()->horizontalScrollBarPolicy() != Qt::ScrollBarAlwaysOff);
+        // Breite nach dem Inhalt, mit Mindest- und Höchstbreite
+        for (int c = 0; c < 12; ++c) {
+            QVERIFY2(d.preview()->columnWidth(c) >= 130, qPrintable(QString::number(c)));
+            QVERIFY2(d.preview()->columnWidth(c) <= 280, qPrintable(QString::number(c)));
+        }
+        // Der Dialog startet breit genug für etwa 8 Spalten, aber nie breiter als der Bildschirm
+        QVERIFY(LabelImportDialog::preferredWidth(12, 4000) >= 8 * 130);
+        QCOMPARE(LabelImportDialog::preferredWidth(12, 900), 900);
+        QCOMPARE(LabelImportDialog::preferredWidth(2, 4000), 780);
+        if (const QScreen* screen = QGuiApplication::primaryScreen())
+            QVERIFY(d.width() <= screen->availableGeometry().width());
+        // Schmaler Dialog: der waagrechte Rollbalken erreicht die letzte Spalte
+        d.resize(780, 460);
+        d.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&d));
+        QTRY_VERIFY(d.preview()->horizontalScrollBar()->maximum() > 0);
+        d.preview()->scrollToItem(d.preview()->item(2, 11));
+        QVERIFY(d.preview()->visualRect(d.preview()->model()->index(2, 11)).isValid());
+        QVERIFY(d.preview()->horizontalScrollBar()->value() > 0);
+    }
+
+    // Fehler 6 (Build 784): was der Benutzer pro Spalte gewählt hat, bleibt beim Umschalten der Kopfzeile
+    void labelImportDialogHeaderToggleKeepsChoices()
+    {
+        LabelImportDialog d(csvData("Vorname;Nachname;Strasse;PLZ;Ort\nAnna;Muster;Beispielweg 1;8999;Musterhausen\nBeat;Beispiel;Dorfweg 5;8998;Musterdorf\n"),
+                            QStringLiteral("a.csv"), QString());
+        QVERIFY(d.hasHeader());
+        d.skipColumn(1);
+        d.setFieldName(0, QStringLiteral("Rufname"));
+        d.headerCheck()->setChecked(false);
+        QVERIFY(d.isSkipped(1));
+        QCOMPARE(d.fieldNames().value(0), QStringLiteral("Rufname"));
+        QCOMPARE(d.fieldNames().value(2), QStringLiteral("Strasse")); // unberührte Spalten werden neu zugeordnet (aus dem Inhalt)
+        d.headerCheck()->setChecked(true);
+        QVERIFY(d.isSkipped(1));
+        QCOMPARE(d.fieldNames().value(0), QStringLiteral("Rufname"));
+        QCOMPARE(d.fieldNames().value(4), QStringLiteral("Ort"));
+        QCOMPARE(d.table().columns(), QStringList({"Rufname", "Strasse", "PLZ", "Ort"}));
+        // wieder einschalten, was weggelassen war: bleibt auch beim nächsten Umschalten
+        d.setFieldName(1, QStringLiteral("Familie"));
+        d.headerCheck()->setChecked(false);
+        d.headerCheck()->setChecked(true);
+        QVERIFY(!d.isSkipped(1));
+        QCOMPARE(d.fieldNames().value(1), QStringLiteral("Familie"));
+    }
+
     void labelDockInAdvancedFollowsTheDocument()
     {
         QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
@@ -5141,6 +5199,255 @@ private slots:
         doc.undo();
         QCOMPARE(sizeOf(), 40.0);
         resetLabelOptions();
+    }
+
+    // Fehler 4 (Build 784): «Alle» von einem Etikett mit eigener Farbe aus ändert die gemeinsame Gestaltung; das Etikett macht mit,
+    // andere mit eigenem Wert behalten ihren, und der Hinweis nennt, wie viele es sind
+    void labelAllFromLabelWithOwnValueChangesTheDesign()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Editor& ed = window.canvas()->editor();
+        Document& doc = ed.document();
+        LabelStrip* strip = window.labelStrip();
+        const NodeId id = window.labelTextObjects().first();
+        auto setColor = [&](const Color& c) {
+            ed.modifyText(id, [c](TextObject& t) {
+                TextParagraph p = t.paragraphs().first();
+                p.runs.first().format.color = c;
+                t.setParagraphs({p});
+            }, QStringLiteral("Farbe"));
+        };
+        auto colorOf = [&] { return ed.document().findAs<TextObject>(id)->paragraphs().first().runs.first().format.color; };
+        const Color red(255, 0, 0), green(0, 200, 0), blue(0, 0, 255);
+        // Etikett 2 und 3 haben eigene Farben (Nur dieses)
+        window.goLabel(1);
+        window.setLabelScope(1);
+        setColor(red);
+        window.goLabel(2);
+        setColor(green);
+        // Etikett 2 ändert bei «Alle» die Farbe: es macht mit, Etikett 3 behält seine, Etikett 1 folgt
+        window.goLabel(1);
+        window.setLabelScope(0);
+        setColor(blue);
+        window.updateLabelTable();
+        QCOMPARE(colorOf(), std::optional<Color>(blue));
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1)); // seine eigene Farbe ist weg
+        QVERIFY(strip->hintLabel()->isVisibleTo(strip));
+        const QString hint = strip->hintLabel()->text();
+        QVERIFY2(hint.contains(QStringLiteral("Etikett 3 behält seine eigene Farbe")), qPrintable(hint));
+        window.goLabel(0);
+        QCOMPARE(colorOf(), std::optional<Color>(blue));
+        window.goLabel(2);
+        QCOMPARE(colorOf(), std::optional<Color>(green));
+        // Hat nur das jetzige Etikett einen eigenen Wert, ändern alle anderen mit, und es gibt keinen Hinweis
+        window.goLabel(2);
+        window.resetLabel();
+        window.goLabel(1);
+        window.setLabelScope(1);
+        setColor(red);
+        window.setLabelScope(0);
+        setColor(green);
+        window.updateLabelTable();
+        QVERIFY(!strip->hintLabel()->isVisibleTo(strip));
+        QVERIFY(labelmodel::keptOverrides().isEmpty());
+        for (const int row : {0, 1, 2}) {
+            window.goLabel(row);
+            QCOMPARE(colorOf(), std::optional<Color>(green));
+        }
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        resetLabelOptions();
+    }
+
+    // Dasselbe für Schrift, Grösse, Lage, Sichtbarkeit und Bild: das jetzige Etikett verliert den eigenen Wert dieser Eigenschaft
+    void labelAllFromLabelWithOwnValueEveryProperty()
+    {
+        for (int index = 0; index < 5; ++index) {
+            const ModelDoc m = makeModelDoc(4);
+            Document& doc = m_editor->document();
+            const QList<LabelProp> props = labelProps(m);
+            const LabelProp& p = props[index];
+            const QString id = QString::number(p.id);
+            // Etikett 1 (Index 0) und 3 haben einen eigenen Wert, Etikett 2 und 4 keinen. Sichtbarkeit kennt nur zwei Zustände:
+            // dort ist die Gestaltung erst «ausgeblendet», die eigenen Werte sind «sichtbar», und «Alle» blendet aus.
+            const bool visible = p.what == QLatin1String("visible");
+            const int own = visible ? 0 : 1, change = visible ? 1 : 2;
+            if (visible)
+                p.set(1);
+            labelmodel::setScope(doc, 1);
+            QVERIFY(labelmodel::go(doc, 2));
+            p.set(own);
+            QVERIFY(labelmodel::go(doc, 0));
+            p.set(own);
+            QVERIFY2(labelmodel::objectDeviates(labelmodel::read(doc), 0, id), qPrintable(p.name));
+            labelmodel::setScope(doc, 0);
+            p.set(change);
+            QVERIFY2(p.get() == p.alleValue, qPrintable(p.name));
+            const labelmodel::State st = labelmodel::read(doc);
+            QVERIFY2(!labelmodel::objectDeviates(st, 0, id), qPrintable(p.name)); // das jetzige Etikett macht mit
+            QVERIFY2(labelmodel::objectDeviates(st, 2, id), qPrintable(p.name));  // Etikett 3 behält seinen
+            const QList<labelmodel::Kept> kept = labelmodel::keptOverrides();
+            QCOMPARE(int(kept.size()), 1);
+            QCOMPARE(kept.first().row, 2);
+            QVERIFY2(!labelmodel::keptHint(kept).isEmpty(), qPrintable(p.name));
+            for (const int row : {1, 3}) {
+                QVERIFY(labelmodel::go(doc, row));
+                QVERIFY2(p.get() == p.alleValue, qPrintable(p.name));
+            }
+            QVERIFY(labelmodel::go(doc, 2));
+            QVERIFY2(p.get() == own, qPrintable(p.name));
+        }
+        resetLabelOptions();
+    }
+
+    // Fehler 3 (Build 784): «Wie die anderen» nimmt alles zurück, was das Etikett mit «Nur dieses» bekommen hat; die Daten der Liste bleiben
+    void labelResetTakesBackEveryOwnValue()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        Document& doc = m_editor->document();
+        const QList<LabelProp> props = labelProps(m);
+        labelmodel::setScope(doc, 1);
+        QVERIFY(labelmodel::go(doc, 1));
+        const QJsonObject beforePage = serial::toJson(doc.page(0));
+        const int childCountBefore = int(doc.find(m.layer)->childCount());
+        for (const LabelProp& p : props)
+            p.set(1);
+        setTitleText(m.title, QStringLiteral("Eigener Text"));
+        const NodeId extra = m_editor->addObject(std::make_unique<RectangleObject>(QSizeF(5, 5)), QStringLiteral("Nur hier"));
+        QVERIFY(doc.find(extra));
+        labelfill::Table t = labelfill::tableFromOptions();
+        t.setCount(1, 4); // Anzahl und Zelle «Name» sind Daten der Liste
+        labelmodel::storeTable(doc, t, labelfill::Settings(), QStringLiteral("Anzahl"));
+        QVERIFY(labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        const std::size_t mark = doc.undoMark();
+        QVERIFY(labelmodel::resetLabel(doc));
+        QCOMPARE(doc.undoMark(), mark + 1); // ein Schritt
+        const labelmodel::State st = labelmodel::read(doc);
+        QVERIFY(!labelmodel::rowDeviates(st, 1));
+        QVERIFY(!st.table.hasDeviation(1));
+        // alle Zellen der Spalten mit eigenem Text sind leer, die Daten bleiben
+        QCOMPARE(st.table.cell(1, 0), QStringLiteral("Name 2"));
+        for (const QString& col : st.table.bind.keys())
+            QCOMPARE(st.table.cell(1, int(st.table.columns().indexOf(col))), QString());
+        QCOMPARE(st.table.count(1), 4);
+        // das Etikett sieht aus wie die anderen: dieselbe Seite wie das Etikett daneben
+        QVERIFY(!doc.find(extra));
+        QCOMPARE(int(doc.find(m.layer)->childCount()), childCountBefore);
+        QCOMPARE(labelmodel::materialize(st.design, st.table, 1), labelmodel::materialize(st.design, st.table, 0));
+        QCOMPARE(titleText(m.title), QStringLiteral("Text A"));
+        for (const LabelProp& p : props)
+            QVERIFY2(p.get() == 0 || p.name == QLatin1String("Bild"), qPrintable(p.name));
+        QCOMPARE(serial::toJson(doc.page(0)), beforePage);
+        // Rückgängig: in einem Schritt kommt alles zurück
+        doc.undo();
+        QVERIFY(labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        QCOMPARE(titleText(m.title), QStringLiteral("Eigener Text"));
+        QVERIFY(doc.find(extra));
+        doc.redo();
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 1));
+        resetLabelOptions();
+    }
+
+    // Fehler 4 (Build 784), Nebenfall: hat das Etikett einen eigenen Text (und eine eigene Farbe), nimmt «Alle» mit der Farbe nicht seinen Text mit
+    void labelAllFromLabelWithOwnTextChangesOnlyTheFormat()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        Editor& ed = window.canvas()->editor();
+        Document& doc = ed.document();
+        const NodeId id = window.labelTextObjects().first();
+        auto setColor = [&](const Color& c) {
+            ed.modifyText(id, [c](TextObject& t) {
+                TextParagraph p = t.paragraphs().first();
+                for (TextRun& r : p.runs)
+                    r.format.color = c;
+                t.setParagraphs({p});
+            }, QStringLiteral("Farbe"));
+        };
+        auto colorOf = [&] { return ed.document().findAs<TextObject>(id)->paragraphs().first().runs.first().format.color; };
+        auto textOf = [&] { return ed.document().findAs<TextObject>(id)->plainText(); };
+        const Color red(255, 0, 0), blue(0, 0, 255);
+        QCOMPARE(textOf(), QStringLiteral("{Text}"));
+        window.goLabel(1);
+        window.setLabelScope(1);
+        ed.modifyText(id, [](TextObject& t) {
+            CharFormat f = t.paragraphs().first().runs.first().format;
+            t.setPlainText(QStringLiteral("Eigen"), f);
+        }, QStringLiteral("Text"));
+        setColor(red);
+        QCOMPARE(textOf(), QStringLiteral("Eigen"));
+        // «Alle»: die Farbe gilt für alle, der eigene Text bleibt bei diesem Etikett
+        window.setLabelScope(0);
+        setColor(blue);
+        window.updateLabelTable();
+        QCOMPARE(textOf(), QStringLiteral("Eigen"));
+        QCOMPARE(colorOf(), std::optional<Color>(blue));
+        for (const int row : {0, 2}) {
+            window.goLabel(row);
+            QCOMPARE(textOf(), QStringLiteral("{Text}"));
+            QCOMPARE(colorOf(), std::optional<Color>(blue));
+        }
+        window.goLabel(1);
+        QCOMPARE(textOf(), QStringLiteral("Eigen"));
+        QCOMPARE(colorOf(), std::optional<Color>(blue));
+        resetLabelOptions();
+    }
+
+    // Fehler 4 (Build 784), Text: «Alle» ändert den Text der Gestaltung; Etiketten mit eigenem Text (Zelle der Liste) behalten ihn, der Hinweis sagt es
+    void labelAllTextKeepsOwnTextOfOthers()
+    {
+        const ModelDoc m = makeModelDoc(3);
+        Document& doc = m_editor->document();
+        labelmodel::setScope(doc, 1);
+        QVERIFY(labelmodel::go(doc, 0));
+        setTitleText(m.title, QStringLiteral("Hallo"));
+        QVERIFY(labelmodel::go(doc, 2));
+        setTitleText(m.title, QStringLiteral("Welt"));
+        QVERIFY(labelmodel::go(doc, 0));
+        labelmodel::setScope(doc, 0);
+        setTitleText(m.title, QStringLiteral("Neu"));
+        QCOMPARE(labelfill::tableFromOptions().cell(0, 1), QString()); // das jetzige Etikett macht mit
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 0));
+        const QList<labelmodel::Kept> kept = labelmodel::keptOverrides();
+        QCOMPARE(int(kept.size()), 1);
+        QCOMPARE(kept.first().row, 2);
+        QCOMPARE(kept.first().what, QStringLiteral("text"));
+        QCOMPARE(labelmodel::keptHint(kept), QStringLiteral("Etikett 3 behält seinen eigenen Text"));
+        QVERIFY(labelmodel::go(doc, 1));
+        QCOMPARE(titleText(m.title), QStringLiteral("Neu"));
+        QVERIFY(labelmodel::go(doc, 2));
+        QCOMPARE(titleText(m.title), QStringLiteral("Welt"));
+        // «Auch dort ändern»: auch Etikett 3 übernimmt, ein Rückgängig-Schritt
+        QVERIFY(labelmodel::go(doc, 0));
+        const std::size_t mark = doc.undoMark();
+        QVERIFY(labelmodel::alsoThere(doc));
+        QCOMPARE(doc.undoMark(), mark + 1);
+        QVERIFY(labelmodel::go(doc, 2));
+        QCOMPARE(titleText(m.title), QStringLiteral("Neu"));
+        QVERIFY(!labelmodel::rowDeviates(labelmodel::read(doc), 2));
+        doc.undo();
+        doc.undo(); // Etikett wechseln
+        QVERIFY(labelmodel::rowDeviates(labelmodel::read(doc), 2));
+        resetLabelOptions();
+    }
+
+    // Der Hinweis nennt bis drei Etiketten mit Nummern, darüber nur die Zahl
+    void labelKeptHintCountsManyLabels()
+    {
+        QList<labelmodel::Kept> kept;
+        for (const int row : {1, 2, 3})
+            kept.append({row, QStringLiteral("7"), QStringLiteral("style"), QStringLiteral("color")});
+        QCOMPARE(labelmodel::keptHint(kept), QStringLiteral("Etikett 2, 3 und 4 behalten ihre eigene Farbe"));
+        kept.append({4, QStringLiteral("7"), QStringLiteral("style"), QStringLiteral("color")});
+        kept.append({5, QStringLiteral("7"), QStringLiteral("style"), QStringLiteral("color")});
+        bool canAlso = false;
+        QCOMPARE(labelmodel::keptHint(kept, &canAlso), QStringLiteral("5 Etiketten behalten ihre eigene Farbe"));
+        QVERIFY(canAlso);
+        // doppelte Zeilen zählen einmal
+        kept.append({5, QStringLiteral("8"), QStringLiteral("style"), QStringLiteral("color")});
+        QCOMPARE(labelmodel::keptHint(kept), QStringLiteral("5 Etiketten behalten ihre eigene Farbe"));
     }
 
     void labelFieldTooltipNamesField()
@@ -7377,6 +7684,69 @@ private slots:
         QCOMPARE(t.cell(0, 0), QStringLiteral("Lena"));
         QVERIFY2(t.rowCount() > rows || labelmodel::labelCount(labelmodel::read(window.canvas()->editor().document())) > 1,
                  qPrintable(QString::number(t.rowCount())));
+        resetLabelOptions();
+    }
+
+    // Fehler 7 (Build 784): nach Strg+Enter bleibt der Fokus in der Liste; Buchstaben auf einem Knopf des Etiketten-Bereichs lösen keine Werkzeugkürzel aus
+    void labelCtrlEnterKeepsFocusInList()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = purposeWindow(LabelPurpose::Addresses, Perspective::Simple);
+        MainWindow& window = *w;
+        window.activateWindow();
+        QTRY_VERIFY(window.labelPanel() && window.labelPanel()->table()->isVisible());
+        QTableWidget* table = window.labelPanel()->table();
+        table->setCurrentCell(0, 0);
+        if (!table->item(0, 0))
+            table->setItem(0, 0, new QTableWidgetItem);
+        table->editItem(table->item(0, 0));
+        QLineEdit* editor = nullptr;
+        QTRY_VERIFY((editor = table->viewport()->findChild<QLineEdit*>()) != nullptr);
+        editor->setFocus();
+        QTRY_COMPARE(QApplication::focusWidget(), static_cast<QWidget*>(editor));
+        editor->setText(QStringLiteral("Lena"));
+        QAction* neu = window.findChild<QAction*>(QStringLiteral("labelsNewLabel"));
+        QVERIFY(neu);
+        neu->trigger(); // wie Strg+Enter
+        const int cur = labelmodel::read(window.canvas()->editor().document()).cur;
+        QVERIFY(cur > 0);
+        QTRY_VERIFY(QApplication::focusWidget() && (QApplication::focusWidget() == table || table->isAncestorOf(QApplication::focusWidget())));
+        QCOMPARE(table->currentRow(), cur);
+        // Weitertippen: die Buchstaben landen in der Zelle, kein Werkzeug wechselt
+        const ToolId tool = window.canvas()->toolId();
+        for (const Qt::Key key : {Qt::Key_Z, Qt::Key_H, Qt::Key_X})
+            QTest::keyClick(QApplication::focusWidget(), key);
+        QCOMPARE(window.canvas()->toolId(), tool);
+        auto* now = qobject_cast<QLineEdit*>(QApplication::focusWidget());
+        QVERIFY(now);
+        QCOMPARE(now->text(), QStringLiteral("zhx"));
+        resetLabelOptions();
+    }
+
+    void labelLetterKeysOnButtonsStayInLabelArea()
+    {
+        PerspectiveScope scope;
+        std::unique_ptr<MainWindow> w = captionsWindow(Perspective::Simple);
+        MainWindow& window = *w;
+        window.activateWindow();
+        LabelStrip* strip = window.labelStrip();
+        QTRY_VERIFY(strip->isVisible());
+        // ein Knopf, der den Fokus annimmt (die Knöpfe der Leiste nehmen ihn nicht; das Hinweisband und Kombinationsfelder schon)
+        auto* button = new QPushButton(QStringLiteral("Probe"), strip);
+        button->show();
+        button->setFocusPolicy(Qt::StrongFocus);
+        button->setFocus();
+        QTRY_COMPARE(QApplication::focusWidget(), static_cast<QWidget*>(button));
+        QVERIFY(window.labelAreaHasFocus());
+        const ToolId tool = window.canvas()->toolId();
+        for (const Qt::Key key : {Qt::Key_Z, Qt::Key_H, Qt::Key_X, Qt::Key_T, Qt::Key_V, Qt::Key_M, Qt::Key_G, Qt::Key_D})
+            QTest::keyClick(button, key);
+        QCOMPARE(window.canvas()->toolId(), tool);
+        // Ausserhalb des Etiketten-Bereichs gilt das Kürzel weiter (Zoom)
+        window.canvas()->setFocus();
+        QTRY_VERIFY(!window.labelAreaHasFocus());
+        QTest::keyClick(window.canvas(), Qt::Key_Z);
+        QCOMPARE(window.canvas()->toolId(), ToolId::Zoom);
         resetLabelOptions();
     }
 
@@ -34565,6 +34935,35 @@ private slots:
 
     // Auflösung mit KI erhöhen: ohne Grafikkarte ist «Schnell» die Vorgabe und die Dauer nennt den Prozessor; mit Karte
     // «Beste Qualität» und die Dauer nennt die Karte. Die gemessenen Zeiten gelten je Rechenweg.
+    void upscalePreviewSpeedCountsDoubleOnCpu()
+    {
+        // Box 25.12.2026: aus der Vorschau gemessen «etwa 20 Sekunden», der ganze Lauf brauchte 35-40 s. Die Vorschau hat
+        // einen eigenen Schlüssel, zählt auf dem Prozessor doppelt und überschreibt keine Messung eines ganzen Laufs
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QString cpu = QStringLiteral("cpu"), gpu = QStringLiteral("10de:1cb6:0/dml");
+        QCOMPARE(previewSpeedSettingsKey(upscale::Quality::Fast, cpu), QStringLiteral("upscale/previewSecondsPerMp/fast"));
+        QCOMPARE(previewSpeedSettingsKey(upscale::Quality::Best, gpu), QStringLiteral("upscale/previewSecondsPerMpGpu/10de-1cb6-0_dml/best"));
+        QSettings settings;
+        auto clear = [&] {
+            for (const QString& d : {cpu, gpu})
+                for (auto q : {upscale::Quality::Fast, upscale::Quality::Best}) {
+                    settings.remove(speedSettingsKey(q, d));
+                    settings.remove(previewSpeedSettingsKey(q, d));
+                }
+        };
+        clear();
+        auto cleanup = qScopeGuard(clear);
+        QCOMPARE(secondsPerMegapixel(upscale::Quality::Fast, cpu, upscale::DeviceKind::Cpu),
+                 upscale::referenceSecondsPerMegapixel(upscale::Quality::Fast, upscale::DeviceKind::Cpu));
+        settings.setValue(previewSpeedSettingsKey(upscale::Quality::Fast, cpu), 10.0);
+        QCOMPARE(secondsPerMegapixel(upscale::Quality::Fast, cpu, upscale::DeviceKind::Cpu), 10.0 * kPreviewToRunCpu);
+        settings.setValue(speedSettingsKey(upscale::Quality::Fast, cpu), 15.0); // ganzer Lauf geht vor
+        QCOMPARE(secondsPerMegapixel(upscale::Quality::Fast, cpu, upscale::DeviceKind::Cpu), 15.0);
+        settings.setValue(previewSpeedSettingsKey(upscale::Quality::Best, gpu), 30.0); // Karte: Vorschau wie gemessen
+        QCOMPARE(secondsPerMegapixel(upscale::Quality::Best, gpu, upscale::DeviceKind::Discrete), 30.0);
+        QVERIFY(kPreviewToRunCpu >= 1.75); // gemessen 35-40 s statt 20 s
+    }
+
     void upscaleDialogDeviceDefault()
     {
         QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
@@ -36118,6 +36517,47 @@ private slots:
         panel->close();
         ResizeDocumentDialog dialog(QStringLiteral("Test"), QSizeF(210, 297));
         QVERIFY(dialog.styleSheet().contains(QStringLiteral("QRadioButton::indicator")));
+    }
+
+    // «Eigene Grösse»: Hoch- und Querformat gelten auch hier (Querformat: Breite ist die längere Seite), in mm und px
+    void resizeDialogCustomOrientation()
+    {
+        ResizeDocumentDialog dialog(QStringLiteral("Test"), QSizeF(210, 297));
+        auto* portrait = dialog.findChild<QRadioButton*>(QStringLiteral("resizePortrait"));
+        auto* landscape = dialog.findChild<QRadioButton*>(QStringLiteral("resizeLandscape"));
+        auto* width = dialog.findChild<QDoubleSpinBox*>(QStringLiteral("resizeWidth"));
+        auto* height = dialog.findChild<QDoubleSpinBox*>(QStringLiteral("resizeHeight"));
+        auto* unit = dialog.findChild<QComboBox*>(QStringLiteral("resizeUnit"));
+        QVERIFY(portrait && landscape && width && height && unit);
+        dialog.setCustomSize(QSizeF(100, 200));
+        QVERIFY(portrait->isEnabled() && landscape->isEnabled());
+        QVERIFY(portrait->isChecked());
+        dialog.setLandscape(true);
+        QCOMPARE(dialog.chosenSize(), QSizeF(200, 100));
+        QCOMPARE(width->value(), 200.0);
+        QCOMPARE(height->value(), 100.0);
+        dialog.setLandscape(false);
+        QCOMPARE(dialog.chosenSize(), QSizeF(100, 200));
+        // Mass von Hand getippt: die Ausrichtung folgt
+        width->setValue(300);
+        QVERIFY(landscape->isChecked());
+        QCOMPARE(dialog.chosenSize(), QSizeF(300, 200));
+        // Pixel
+        unit->setCurrentIndex(1);
+        QCOMPARE(width->decimals(), 0);
+        const QSizeF before = dialog.chosenSize();
+        dialog.setLandscape(false);
+        QVERIFY(std::abs(dialog.chosenSize().width() - before.height()) < 0.5 && std::abs(dialog.chosenSize().height() - before.width()) < 0.5);
+        QVERIFY(dialog.chosenSize().height() > dialog.chosenSize().width());
+        dialog.setLandscape(true);
+        QVERIFY(dialog.chosenSize().width() > dialog.chosenSize().height());
+        // quadratisch bleibt
+        unit->setCurrentIndex(0);
+        dialog.setCustomSize(QSizeF(150, 150));
+        dialog.setLandscape(true);
+        QCOMPARE(dialog.chosenSize(), QSizeF(150, 150));
+        dialog.setLandscape(false);
+        QCOMPARE(dialog.chosenSize(), QSizeF(150, 150));
     }
 
     // Seitenstreifen: rechts (Vorgabe) bei 1366 px Fensterbreite kompakt, bei 1920 px wie bisher; unten bei 768 px

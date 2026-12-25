@@ -110,6 +110,7 @@ Dalla prima linea al foglio stampato: tutto ciò che TANGENTA sa fare, a colpo d
 - Segni di taglio e di piega, abbondanza
 - Etichette
 - PDF con preimpostazioni e controllo preliminare
+- Controllo prima della stampa con correzione in un clic
 
 ### Automatizzare
 
@@ -125,6 +126,9 @@ Dalla prima linea al foglio stampato: tutto ciò che TANGENTA sa fare, a colpo d
 - Finestre agganciabili a schede o impilate
 - Campi numerici che calcolano (297/2)
 - Ricerca dei font per parte del nome
+- Prospettiva Semplice con modelli, layout e branding
+- Combinazione di colori scura
+- Ricerca comandi
 
 **01** / Nel dettaglio
 

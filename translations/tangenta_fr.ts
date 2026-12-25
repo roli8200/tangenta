@@ -14041,7 +14041,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Vorsatz:</source>
-        <translation>Préfixe :</translation>
+        <translation>Préfixe&#xa0;:</translation>
     </message>
     <message>
         <source>Von:</source>
@@ -14053,7 +14053,7 @@ Vos modifications sont toujours là : enregistrez à nouveau ou conservez-les av
     </message>
     <message>
         <source>Stellen:</source>
-        <translation>Chiffres :</translation>
+        <translation>Chiffres&#xa0;:</translation>
     </message>
     <message>
         <source>Feld einfügen</source>
@@ -45206,6 +45206,13 @@ Créez les vôtres avec Fichier › Enregistrer comme modèle …</translation>
     <message>
         <source>ihre eigene Einstellung</source>
         <translation>leur propre réglage</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Etiketten behalten %1</source>
+        <translation>
+            <numerusform>%n étiquette conserve %1</numerusform>
+            <numerusform>%n étiquettes conservent %1</numerusform>
+        </translation>
     </message>
     <message>
         <source>Etikett %1 behält %2</source>

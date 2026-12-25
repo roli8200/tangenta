@@ -1,0 +1,2276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options en détail – Guide de l’utilisateur – TANGENTA</title>
+  <meta name="description" content="Guide de l’utilisateur: Options en détail">
+  <link rel="canonical" href="https://tangenta.ch/fr/help/20-optionen.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3be42caadb">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="../../fr/feedback.html">Votre avis</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Langue">FR</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr" aria-current="true"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../fr/download.html">Télécharger</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="../../fr/feedback.html">Votre avis</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Sommaire</h2><ol><li><a href="00-index.html">Aide de TANGENTA</a></li><li><a href="01-erste-schritte.html">Premiers pas</a></li><li><a href="02-oberflaeche.html">L&#x27;interface</a></li><li><a href="03-werkzeuge.html">Outils</a></li><li><a href="04-objekte.html">Modifier des objets</a></li><li><a href="05-fuellung-kontur.html">Remplissage et contour</a></li><li><a href="06-text.html">Texte</a></li><li><a href="07-effekte.html">Effets</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">Assistant IA et accès IA</a></li><li><a href="10-bildersuche.html">Recherche d&#x27;images</a></li><li><a href="11-seiten-ebenen.html">Pages, calques et repères</a></li><li><a href="12-dateien.html">Fichiers, importation, exportation et impression</a></li><li><a href="13-anpassen.html">Personnaliser</a></li><li><a href="14-skripte.html">Scripts JavaScript</a></li><li><a href="15-tastenkuerzel.html">Raccourcis clavier</a></li><li><a href="16-fragen.html">Questions fréquentes</a></li><li><a href="17-ci-projekte.html">CI et projets</a></li><li><a href="18-ablaeufe.html">Pas à pas</a></li><li><a href="19-bitmap-effekte.html">Effets bitmap en détail</a></li><li class="current"><a href="20-optionen.html" aria-current="page">Options en détail</a></li><li><a href="21-einfach.html">Travailler simplement</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="options-en-detail">Options en détail</h1>
+<p>Ce chapitre décrit chaque page de la boîte de dialogue Options : tous les champs, leur effet et les valeurs définies par défaut. Un bref aperçu de la boîte de dialogue figure sous <a href="13-anpassen.html#dlg-options">La boîte de dialogue Options</a>.</p>
+<ul>
+<li>Ouvrez <strong>Outils &gt; Options …</strong> (<code>Ctrl+J</code>). Certains endroits ouvrent les options directement à la bonne page, par exemple <strong>Affichage &gt; Aligner sur &gt; Paramètres …</strong>.</li>
+<li>Dans « Simple », vous ouvrez les options avec la roue dentée tout à droite de la barre supérieure ou avec <strong>Fenêtre &gt; Options …</strong> (voir <a href="21-einfach.html#simple-topbar">La barre supérieure</a>).</li>
+<li>En haut à gauche se trouve le champ <strong>Rechercher dans les options</strong> (<code>Ctrl+F</code> y place le curseur). Saisissez un ou plusieurs mots, par exemple « grille » ou « Redimensionner » : l'arborescence n'affiche plus que les pages où tous les mots apparaissent (dans les titres, libellés, listes de choix et info-bulles). La casse n'a pas d'importance, les tréma non plus (« groesse », « grosse » et « Grösse » trouvent la même chose). Sous le champ figure le nombre de pages ou « Aucun résultat ». Les champs correspondants de la page sont surlignés. <code>Entrée</code> saute à la page suivante trouvée, <code>Échap</code> vide d'abord le champ et ne ferme la fenêtre que si le champ est vide.</li>
+<li>À gauche se trouve l'arborescence avec les zones <strong>Espace de travail</strong>, <strong>Document</strong> et <strong>Global</strong>, à droite la page sélectionnée. Une entrée sans page propre (par exemple <strong>Texte</strong> ou <strong>Boîte à outils</strong>) affiche sa première sous-page.</li>
+<li><code>F1</code>, le bouton « ? » en haut à droite et <strong>Aide</strong> en bas ouvrent l'aide à la section de la page actuellement affichée.</li>
+<li>Les modifications ne s'appliquent qu'avec <strong>OK</strong> ; <strong>Annuler</strong> les rejette. Font exception les boutons qui exécutent eux-mêmes une action, comme <strong>Ajouter un cadre de page</strong> ou les boutons des barres d'outils personnalisées.</li>
+<li>Les champs grisés correspondent à des fonctions que TANGENTA ne possède pas encore ; leur info-bulle indique « Prévu dans une version ultérieure de TANGENTA ». Dans les tableaux, ils portent la mention « (pas encore fonctionnel) », de même que les quelques champs utilisables qui n'ont encore aucun effet.</li>
+<li>La colonne « Par défaut » indique la valeur après une nouvelle installation ou dans un nouveau document.</li>
+</ul>
+<h2 id="espace-de-travail">Espace de travail</h2>
+<p>Ces paramètres s'appliquent à votre travail avec TANGENTA, indépendamment du document. Ils sont enregistrés pour votre utilisateur.</p>
+<h3 id="opt-ws-general">Général</h3>
+<p>Vous définissez ici comment TANGENTA démarre, combien d'étapes il peut annuler et à quoi ressemble l'interface.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Démarrage</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Au démarrage de TANGENTA :</strong></td>
+<td><strong>Écran d'accueil</strong> et <strong>Rien</strong> : page d'accueil sans document (Nouveau, Ouvrir, fichiers récemment ouverts) ; <strong>Nouveau document</strong> : un document vide ; <strong>Nouveau document à partir d'un modèle</strong> : la boîte de dialogue des modèles ; <strong>Ouvrir un document</strong> : la boîte de dialogue d'ouverture ; <strong>Ouvrir le dernier document modifié</strong> : le dernier fichier utilisé, s'il existe encore</td>
+<td>Nouveau document</td>
+</tr>
+<tr>
+<td><strong>Afficher la boîte de dialogue « Nouveau document »</strong></td>
+<td><strong>Fichier &gt; Nouveau</strong> affiche la boîte de dialogue « Créer un nouveau document » avec le format et le nombre de pages, de même au démarrage avec « Nouveau document » ; désactivé, un document A4 d'une page est créé immédiatement</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Rechercher les nouvelles versions au démarrage</strong></td>
+<td>après le démarrage, interroge GitHub (<code>api.github.com</code>) sur la dernière version publiée et signale une version plus récente ; seule la version du programme est envoyée</td>
+<td>le choix fait dans le setup ; sans lui, désactivé jusqu'à ce que vous répondiez à la question posée une fois après le premier démarrage</td>
+</tr>
+<tr>
+<td><strong>Perspective</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Perspective au démarrage :</strong></td>
+<td><strong>Simple</strong>, <strong>Avancé</strong> ou <strong>Dernière utilisée</strong> : la perspective dans laquelle TANGENTA démarre. Si un utilisateur n'en a encore jamais utilisé, « Dernière utilisée » applique le réglage par défaut de l'ordinateur, sinon « Avancé ».</td>
+<td>Dernière utilisée</td>
+</tr>
+<tr>
+<td><strong>Demander la perspective lors de la création et de l’ouverture</strong></td>
+<td>demande, pour Nouveau, Ouvrir et les modèles, si vous souhaitez travailler en « Simple » ou en « Avancé » ; réactive la question après que vous avez choisi « Ne plus demander »</td>
+<td>activé (le service informatique peut l'imposer pour tous les utilisateurs)</td>
+</tr>
+<tr>
+<td><strong>Niveaux d'annulation</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Normal :</strong></td>
+<td>nombre d'étapes sur lesquelles <strong>Édition &gt; Annuler</strong> peut revenir (1–99999)</td>
+<td>150</td>
+</tr>
+<tr>
+<td><strong>Effets bitmap :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Interface utilisateur</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Langue (Language) :</strong></td>
+<td><strong>Comme le système</strong>, Deutsch, English, Français, Italiano, Español, Português ou 简体中文 ; le même choix que sous <strong>Affichage &gt; Langue</strong>. La langue s'applique à partir du prochain démarrage.</td>
+<td>Comme le système</td>
+</tr>
+<tr>
+<td><strong>Jeu de couleurs :</strong></td>
+<td><strong>Comme le système</strong>, <strong>Clair</strong> ou <strong>Sombre</strong> ; change immédiatement avec <strong>OK</strong>, sans redémarrage</td>
+<td>Clair</td>
+</tr>
+<tr>
+<td><strong>Centrer les boîtes de dialogue à l'affichage</strong></td>
+<td>activé : les boîtes de dialogue s'ouvrent centrées sur la fenêtre principale ; désactivé : chaque boîte de dialogue s'ouvre là où vous l'avez déplacée en dernier</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher les titres des menus fixes flottants</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Exécuter automatiquement les menus contextuels à une seule entrée</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Activer les sons</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="01-erste-schritte.html#first-start">Le premier démarrage</a>, <a href="01-erste-schritte.html#dlg-new-document">Créer un nouveau document</a>, <a href="21-einfach.html#simple-perspectives">Deux façons de travailler : Simple et Avancé</a>, <a href="13-anpassen.html#color-scheme">Jeu de couleurs : clair ou sombre</a>.</p>
+<h3 id="opt-ws-display">Affichage</h3>
+<p>Paramètres de l'affichage à l'écran et de la molette de la souris.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Épreuvage des couleurs par défaut</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Autres contrôles</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Rafraîchissement interruptible</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Rafraîchissement manuel</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Utiliser une image hors écran</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Défilement automatique</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher les info-bulles</strong></td>
+<td>affiche les info-bulles lorsque la souris se trouve sur un bouton ou un champ ; désactivé, aucune n'apparaît</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher le suivi des nœuds</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Afficher les remplissages PostScript en mode d'affichage amélioré</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Bitmaps anticrénelés en affichage Amélioré</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Masquer le cadre de sélection pour les outils de courbe</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Mettre en évidence le contour des objets sélectionnés</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Aperçu plein écran</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Affichage Brouillon</strong> / <strong>Affichage Amélioré</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>Affichage Amélioré</td>
+</tr>
+<tr>
+<td><strong>Afficher le bord de la page</strong></td>
+<td>dessine à l'écran un cadre autour de la page ; même paramètre que sous <strong>Document &gt; Taille de page</strong>, il appartient au document</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Étapes de dégradé à l'aperçu :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>256</td>
+</tr>
+<tr>
+<td><strong>Action par défaut de la molette de la souris :</strong></td>
+<td><strong>Zoom</strong> : la molette agrandit ou réduit autour de la position de la souris ; <strong>Défilement</strong> : la molette fait défiler la vue verticalement. Avec <code>Ctrl</code>, la molette fait toujours défiler horizontalement, avec <code>Shift</code> verticalement.</td>
+<td>Zoom</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="02-oberflaeche.html">L'interface</a> et <a href="#opt-tool-zoom">Zoom/Panoramique</a>.</p>
+<h3 id="opt-ws-edit">Édition</h3>
+<p>Paramètres généraux pour la modification des objets.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Général</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Angle de contrainte :</strong></td>
+<td>pas auquel l'angle s'enclenche lorsque vous faites pivoter ou inclinez avec l'outil Sélecteur en maintenant la touche de contrainte enfoncée (<code>Ctrl</code> en mode classique, voir <a href="#opt-tool-pick">Outil Sélecteur</a>) ; de même lorsque vous faites glisser des remplissages et des effets interactifs avec <code>Ctrl</code> (1–90 degrés)</td>
+<td>15,0 degrés</td>
+</tr>
+<tr>
+<td><strong>Précision du dessin :</strong></td>
+<td>(pas encore fonctionnel ; la barre d'état affiche les coordonnées avec 3 décimales)</td>
+<td>3 décimales</td>
+</tr>
+<tr>
+<td><strong>Taille min. des facettes d'extrusion :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>1,00 mm</td>
+</tr>
+<tr>
+<td><strong>Taille des nœuds :</strong></td>
+<td><strong>Petite</strong>, <strong>Moyenne</strong> ou <strong>Grande</strong> (pas encore fonctionnel)</td>
+<td>Petite</td>
+</tr>
+<tr>
+<td><strong>Enregistrer la taille des facettes avec le document</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Double-cliquer pour modifier les bitmaps</strong></td>
+<td>activé : un double-clic sur une image ouvre l'<a href="08-bitmaps.html#dlg-image-adjust">Éditeur de réglage d'image</a> ; désactivé : le double-clic ne fait que sélectionner</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher le sens de la courbe pendant la modification</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Cadre SuperClip</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Centrer automatiquement le nouveau contenu du cadre SuperClip :</strong></td>
+<td>ce qu'il advient des objets que vous placez dans un cadre SuperClip : <strong>Lorsque le contenu se trouve entièrement hors du cadre</strong> – il n'est déplacé au centre du cadre que dans ce cas ; <strong>Toujours</strong> – toujours au centre ; <strong>Jamais</strong> – le contenu conserve sa position</td>
+<td>Lorsque le contenu se trouve entièrement hors du cadre</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : SuperClip dans le chapitre <a href="07-effekte.html">Effets</a>.</p>
+<h3 id="opt-ws-snap">Aligner sur les objets</h3>
+<p>Comment les points s'alignent sur d'autres objets et sur la page lors du dessin, du déplacement et de la mise à l'échelle. <strong>Affichage &gt; Aligner sur &gt; Paramètres …</strong> ouvre directement cette page.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activer l'alignement sur les objets (Alt+Z)</strong></td>
+<td>active ou désactive l'alignement sur les objets, comme <strong>Affichage &gt; Aligner sur &gt; Objets</strong> (<code>Alt+Z</code>)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Rayon d'alignement :</strong></td>
+<td>zone de capture en pixels d'écran (1–50) : distance à laquelle un point doit s'approcher pour s'aligner</td>
+<td>10 pixels</td>
+</tr>
+<tr>
+<td><strong>Afficher les marques de position d'alignement</strong></td>
+<td>affiche un petit carré au point d'alignement</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Info-bulle à l'écran</strong></td>
+<td>indique à côté du point d'alignement sur quoi le point s'aligne</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Aligner sur la page</strong></td>
+<td>alignement sur la page, comme <strong>Affichage &gt; Aligner sur &gt; Page</strong></td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td>Liste des types d'alignement</td>
+<td>les coches déterminent sur quoi les points s'alignent. <strong>Nœud</strong>, <strong>Bord</strong> et <strong>Centre</strong> peuvent être activés et désactivés. <strong>Intersection</strong>, <strong>Milieu</strong>, <strong>Quadrant</strong>, <strong>Tangente</strong> et <strong>Perpendiculaire</strong> sont grisés (pas encore fonctionnels). <strong>Ligne de base du texte</strong> est grisée, mais fonctionne : si vous déplacez du texte, le début et la fin de ses lignes de base s'alignent.</td>
+<td>tous activés</td>
+</tr>
+<tr>
+<td><strong>Tout sélectionner</strong> / <strong>Tout désélectionner</strong></td>
+<td>pose ou retire toutes les coches de la liste</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="04-objekte.html#snapping">Alignement magnétique</a>.</p>
+<h3 id="opt-ws-dynamic-guides">Repères dynamiques</h3>
+<p>Les repères dynamiques sont des repères temporaires qui apparaissent pendant le dessin et le déplacement, selon des angles fixes, à partir des nœuds et des centres d'autres objets.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activer les repères dynamiques (Alt+Maj+D)</strong></td>
+<td>active ou désactive, comme <strong>Affichage &gt; Aligner sur &gt; Repères dynamiques</strong></td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Aligner sur les graduations</strong></td>
+<td>le long d'un repère dynamique, le point s'aligne par pas de la valeur <strong>Espacement des graduations :</strong></td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Info-bulle d'angle</strong></td>
+<td>l'indication au point d'alignement donne l'angle du repère</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Espacement des graduations :</strong></td>
+<td>pas le long du repère (0,1–100 mm)</td>
+<td>2,5 mm</td>
+</tr>
+<tr>
+<td><strong>Info-bulle de distance</strong></td>
+<td>l'indication donne la distance au point de départ en mm</td>
+<td>activé</td>
+</tr>
+<tr>
+<td>Liste des angles</td>
+<td>les coches déterminent selon quels angles des repères apparaissent : 0°, 30°, 45°, 60°, 90°, 120°, 135°, 150°</td>
+<td>0°, 45°, 90°, 135°</td>
+</tr>
+<tr>
+<td><strong>Prolonger le long du segment</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="04-objekte.html#snapping">Alignement magnétique</a>, <a href="11-seiten-ebenen.html#guides">Repères</a>.</p>
+<h3 id="opt-ws-alignment-guides">Repères d'alignement</h3>
+<p>Les repères d'alignement apparaissent lors du déplacement dès que les bords ou les centres de l'objet déplacé sont alignés avec ceux d'autres objets.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repères d'alignement activés (Alt+Maj+A)</strong></td>
+<td>active ou désactive, comme <strong>Affichage &gt; Aligner sur &gt; Repères d'alignement</strong></td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Couleur :</strong></td>
+<td>couleur des lignes ; un clic ouvre le choix de la couleur</td>
+<td>Magenta (#ff00ff)</td>
+</tr>
+<tr>
+<td><strong>Afficher les repères d'alignement pour :</strong></td>
+<td><strong>Cadre de sélection d'un groupe</strong> : un groupe compte comme un tout ; <strong>Objets individuels d'un groupe</strong> : chaque objet d'un groupe fournit ses propres lignes</td>
+<td>Cadre de sélection d'un groupe</td>
+</tr>
+<tr>
+<td><strong>Alignement bord sur centre</strong></td>
+<td>les centres des objets fournissent aussi des lignes, pas seulement leurs bords</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Utiliser les marges comme repères d'alignement</strong></td>
+<td>lignes supplémentaires à la distance <strong>Marge :</strong> à l'extérieur des bords des objets</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Marge :</strong></td>
+<td>distance de ces lignes de marge par rapport aux bords des objets (0–100 mm)</td>
+<td>5,0 mm</td>
+</tr>
+<tr>
+<td><strong>Afficher pour :</strong></td>
+<td><strong>Marges uniquement</strong> : uniquement les lignes de marge ; <strong>Marges et objet</strong> : lignes de marge et bords des objets</td>
+<td>Marges et objet</td>
+</tr>
+<tr>
+<td><strong>Afficher les espacements égaux</strong></td>
+<td>lors du déplacement et du redimensionnement, affiche les espacements égaux avec les objets voisins et leur cote, et y aligne l'objet ; lors du déplacement, aussi sur le centre de la page. S'applique indépendamment de l'interrupteur <strong>Repères d'alignement activés</strong>, dans les deux perspectives.</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="04-objekte.html#snapping">Alignement magnétique</a>.</p>
+<h3 id="opt-ws-warnings">Avertissements</h3>
+<p>Prévu pour activer et désactiver certains messages d'avertissement. La liste est grisée.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Afficher les avertissements pour :</strong> (liste avec coches)</td>
+<td>Entrées : Application d'une transparence à une couleur d'accompagnement, Remplissage motif hors mode RVB, Bitmaps bichromes, Application d'effets de lentille, Distorsion trop complexe, Masque progressif, Effets sur du texte avec graphiques, Collage et importation de texte, Importation de pages en vis-à-vis, Le format de fichier cible ne prend en charge que les pages simples, Modification de repères existants (pas encore fonctionnel)</td>
+<td>toutes activées</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-ws-scripts">Scripts</h3>
+<p>La page s'intitule « Scripts (JavaScript) » et définit où se trouvent vos scripts et combien de temps un script peut s'exécuter.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dossier des scripts :</strong></td>
+<td>dossier contenant vos scripts. Vide = dossier <code>Skripte</code> dans le dossier de données du programme ; le chemin exact figure sous le champ.</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Interrompre le script après :</strong></td>
+<td>limite de temps pour une exécution de script (1–3600 secondes)</td>
+<td>30 secondes</td>
+</tr>
+</tbody>
+</table>
+<p>Les scripts sont écrits en JavaScript (ECMAScript 7) et agissent sur le document via l'objet <code>tg</code>. Chaque exécution constitue une étape d'annulation ; en cas d'erreur, le document reste inchangé. Les scripts n'ont accès ni aux fichiers ni au réseau. Pour en savoir plus : <a href="14-skripte.html#docker-script">Menu fixe Scripts</a>.</p>
+<h3 id="opt-ws-save">Enregistrement</h3>
+<p>Sauvegarde automatique et copie de sauvegarde à l'enregistrement.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sauvegarde automatique</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Sauvegarder automatiquement</strong></td>
+<td>enregistre régulièrement les documents modifiés sous <code>AutoBackup_of_&lt;name&gt;.vek</code></td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>toutes les (minutes) :</strong></td>
+<td>intervalle entre les sauvegardes : 1, 2, 5, 10, 15, 20, 30, 45 ou 60 minutes</td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Dossier par défaut :</strong></td>
+<td>emplacement des sauvegardes : <strong>Dossier temporaire de l'utilisateur</strong> ou <strong>Dossier spécifique</strong> (celui du champ <strong>Dossier :</strong>) ; si ce dossier n'existe pas, TANGENTA utilise le dossier temporaire</td>
+<td>Dossier temporaire de l'utilisateur</td>
+</tr>
+<tr>
+<td><strong>Dossier :</strong></td>
+<td>dossier pour <strong>Dossier spécifique</strong></td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Parcourir …</strong></td>
+<td>choisit le dossier et règle <strong>Dossier par défaut :</strong> sur <strong>Dossier spécifique</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Enregistrement du texte dans une version antérieure</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Conserver l'apparence du texte</strong> / <strong>Garder le texte modifiable</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>Conserver l'apparence du texte</td>
+</tr>
+<tr>
+<td><strong>Demander avant d'enregistrer</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Créer une copie de sauvegarde à l'enregistrement</strong></td>
+<td>avant d'écraser le fichier, place la version précédente sous le nom <code>Backup_of_&lt;file name&gt;</code> dans le même dossier</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : section « Copies de sauvegarde » du chapitre <a href="01-erste-schritte.html">Premiers pas</a>.</p>
+<h3 id="opt-ws-supertrace">SuperTrace</h3>
+<p>Paramètres de la vectorisation d'images.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vectorisation rapide :</strong></td>
+<td>type d'image pour <strong>Bitmaps &gt; Vectorisation rapide</strong> (sans boîte de dialogue) : <strong>Dernière utilisation</strong> reprend le type d'image choisi en dernier dans la boîte de dialogue SuperTrace (au début Logo) ; peuvent être choisis de façon fixe <strong>Dessin au trait</strong>, <strong>Logo</strong>, <strong>Logo détaillé</strong>, <strong>Clipart</strong>, <strong>Image de faible qualité</strong> et <strong>Image de haute qualité</strong></td>
+<td>Dernière utilisation</td>
+</tr>
+<tr>
+<td><strong>Performances (meilleures performances … qualité supérieure) :</strong></td>
+<td>curseur 0–100 : TANGENTA réduit l'image avant la vectorisation de sorte que son plus grand côté mesure au plus 400 (curseur tout à gauche) à 1600 pixels (tout à droite). À gauche, c'est plus rapide ; à droite, plus précis. S'applique à la vectorisation rapide et à la boîte de dialogue SuperTrace.</td>
+<td>50</td>
+</tr>
+<tr>
+<td><strong>Fusion des couleurs :</strong></td>
+<td>couleur obtenue par <strong>Fusionner</strong> dans l'onglet <strong>Couleurs</strong> de la boîte de dialogue SuperTrace : <strong>Fusion des couleurs moyenne</strong> (moyenne des couleurs, pondérée par le nombre de pixels) ou <strong>Fusionner avec la première couleur sélectionnée</strong></td>
+<td>Fusion des couleurs moyenne</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="08-bitmaps.html#dlg-trace">SuperTrace et vectorisation rapide</a>, <a href="18-ablaeufe.html#workflow-trace">Vectoriser un logo ou une esquisse</a>.</p>
+<h3 id="opt-ws-plugins">Modules externes</h3>
+<p>Prévu pour les dossiers d'extensions. Toute la page est grisée.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dossier des modules externes :</strong> (liste)</td>
+<td>(pas encore fonctionnel)</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Ajouter …</strong> / <strong>Retirer</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-text-frames">Texte &gt; Cadres de texte courant</h3>
+<p>Comment les cadres de texte courant apparaissent à l'écran.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Afficher la liaison des cadres de texte</strong></td>
+<td>pour les cadres de texte courant liés, montre la liaison d'un cadre à l'autre</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher les cadres de texte</strong></td>
+<td>affiche le cadre du texte courant en tirets, uniquement à l'écran ; en rouge si le texte ne tient pas dans le (dernier) cadre</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Agrandir et réduire les cadres de texte courant pour ajuster le texte</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Lors de la modification, appliquer la mise en forme des cadres de texte à :</strong></td>
+<td><strong>tous les cadres liés</strong>, <strong>cadres sélectionnés uniquement</strong> ou <strong>cadres sélectionnés et suivants</strong> (pas encore fonctionnel)</td>
+<td>cadres sélectionnés et suivants</td>
+</tr>
+<tr>
+<td><strong>Rendre compatibles web tous les nouveaux cadres de texte courant</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : texte courant dans le chapitre <a href="06-text.html">Texte</a>.</p>
+<h3 id="opt-text-fonts">Texte &gt; Polices</h3>
+<p>Quelles polices la liste des polices affiche, et comment.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contenu de la liste des polices</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Afficher les polices TrueType</strong></td>
+<td>la liste contient les polices vectorielles redimensionnables (TrueType et OpenType)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher les symboles TrueType</strong></td>
+<td>la liste contient aussi les polices de symboles</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher les polices Type 1</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher les symboles Type 1</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Afficher uniquement les polices du document</strong></td>
+<td>la liste n'affiche que les polices déjà présentes dans les textes et les tableaux du document</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Menu flottant avec exemple de police à côté de la liste des polices</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Menu déroulant des styles de police disponibles</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Utiliser la police pour afficher le nom de la police</strong></td>
+<td>la liste affiche chaque nom de police dans sa propre police</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Nombre de polices récemment utilisées :</strong></td>
+<td>ce nombre de polices utilisées en dernier figure en tête de la liste (0–20)</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Correspondance des polices :</strong></td>
+<td><strong>Ne pas utiliser le catalogue de polices</strong> ou <strong>Utiliser le catalogue de polices à l'ouverture</strong> (pas encore fonctionnel)</td>
+<td>Utiliser le catalogue de polices à l'ouverture</td>
+</tr>
+<tr>
+<td><strong>Correspondance des polices PANOSE …</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Astuce :</strong> Si le document est lié à un CI qui n'autorise pas les polices hors CI, la liste n'affiche que les polices du CI, indépendamment de ces paramètres (voir <a href="17-ci-projekte.html#ci-rules">Verrous et règles</a>).</p>
+</blockquote>
+<h3 id="opt-text-spelling">Texte &gt; Vérification orthographique</h3>
+<p>Comment TANGENTA signale les fautes d'orthographe et propose des corrections.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Effectuer la vérification orthographique automatique</strong></td>
+<td>souligne en rouge les mots inconnus pendant la modification</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Visibilité des erreurs :</strong></td>
+<td><strong>Afficher les erreurs dans tous les cadres de texte</strong> : également dans les autres textes ; <strong>Afficher les erreurs uniquement dans le cadre de texte sélectionné</strong> : uniquement dans le texte que vous êtes en train de modifier</td>
+<td>Afficher les erreurs uniquement dans le cadre de texte sélectionné</td>
+</tr>
+<tr>
+<td><strong>Afficher (suggestions orthographiques) :</strong></td>
+<td>nombre maximal de suggestions dans le menu contextuel et dans la boîte de dialogue Vérification orthographique (1–50)</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Ajouter les corrections à la Correction rapide</strong></td>
+<td>si vous choisissez une suggestion dans le menu contextuel, la correction est ajoutée sous la forme <code>faux=correct</code> au <strong>Texte de remplacement :</strong> de la correction rapide</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Afficher les erreurs ignorées</strong></td>
+<td>les mots que vous avez ignorés avec <strong>Tout ignorer</strong> (menu contextuel) ou <strong>Ignorer tout</strong> (boîte de dialogue) restent soulignés en gris</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<p>Le dictionnaire suit la langue définie sous <a href="#opt-text-quickcorrect">Texte &gt; Correction rapide</a>. Un clic droit sur un mot souligné en rouge affiche des suggestions ; <strong>Texte &gt; Vérification orthographique …</strong> (<code>Ctrl+F12</code>) vérifie tout le document. Pour en savoir plus : <a href="06-text.html#dlg-spell">Vérifier l'orthographe</a>.</p>
+<h3 id="opt-text-quickcorrect">Texte &gt; Correction rapide</h3>
+<p>La correction rapide améliore le texte pendant la saisie.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mettre une majuscule à la première lettre des phrases</strong></td>
+<td>met en majuscule la première lettre après la fin d'une phrase</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Corriger deux majuscules consécutives en début de mot</strong></td>
+<td>« TAngenta » devient « Tangenta »</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Mettre une majuscule aux noms des jours</strong></td>
+<td>les jours de la semaine commencent par une majuscule</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Créer automatiquement les liens hypertexte</strong></td>
+<td>transforme en <a href="04-objekte.html#links">liens</a>, pendant la saisie, les adresses web (<code>www.…</code>, <code>https://…</code>) et les adresses e-mail dès qu'elles sont suivies d'une espace ou d'une fin de paragraphe</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Langue :</strong></td>
+<td><strong>Allemand (Suisse)</strong>, <strong>Allemand (Allemagne)</strong>, <strong>Anglais</strong> ou <strong>Français</strong> ; détermine aussi le dictionnaire de la vérification orthographique</td>
+<td>Allemand (Suisse)</td>
+</tr>
+<tr>
+<td><strong>Remplacer les guillemets droits par des guillemets typographiques</strong></td>
+<td>pendant la saisie, remplace les guillemets droits par les caractères des quatre champs situés en dessous</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Utiliser des guillemets droits après les chiffres</strong></td>
+<td>laisse droits les guillemets placés directement après des chiffres (signes de pouce et de minute)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Simples : ouvrant</strong></td>
+<td>caractère du guillemet simple ouvrant</td>
+<td>‹</td>
+</tr>
+<tr>
+<td><strong>Simples : fermant</strong></td>
+<td>caractère du guillemet simple fermant</td>
+<td>›</td>
+</tr>
+<tr>
+<td><strong>Doubles : ouvrant</strong></td>
+<td>caractère du guillemet double ouvrant</td>
+<td>«</td>
+</tr>
+<tr>
+<td><strong>Doubles : fermant</strong></td>
+<td>caractère du guillemet double fermant</td>
+<td>»</td>
+</tr>
+<tr>
+<td><strong>Remplacer le texte lors de la frappe</strong></td>
+<td>pendant la saisie, remplace les abréviations selon la liste <strong>Texte de remplacement :</strong></td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Texte de remplacement :</strong></td>
+<td>entrées de la forme <code>ancien=nouveau</code>, séparées par un point-virgule ou un saut de ligne, p. ex. <code>pex=p. ex.;cdt=Cordialement</code></td>
+<td>vide</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : correction rapide dans le chapitre <a href="06-text.html">Texte</a>.</p>
+<h3 id="opt-tool-dimension">Boîte à outils &gt; Cote</h3>
+<p>Valeurs par défaut du texte de cote des nouvelles cotes.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style :</strong></td>
+<td><strong>Décimal</strong> ou <strong>Fractionnaire</strong></td>
+<td>Décimal</td>
+</tr>
+<tr>
+<td><strong>Précision :</strong></td>
+<td>nombre de décimales du texte de cote : <code>0</code>, <code>0.0</code>, <code>0.00</code> ou <code>0.000</code></td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><strong>Unités :</strong></td>
+<td>unité du texte de cote : mm, cm, m, in, pt, px, pc, km ou ft</td>
+<td>mm</td>
+</tr>
+<tr>
+<td><strong>Préfixe :</strong></td>
+<td>texte placé avant la valeur de cote</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Suffixe :</strong></td>
+<td>texte placé après la valeur de cote</td>
+<td>vide</td>
+</tr>
+</tbody>
+</table>
+<p>La police et le contour de la cote proviennent des valeurs par défaut du texte artistique et des contours. L'échelle du dessin définie sous <strong>Document &gt; Règles</strong> s'applique aussi au texte de cote. Pour en savoir plus : <a href="03-werkzeuge.html#tool-dimension">Cote</a>, <a href="11-seiten-ebenen.html#rulers">Règles</a>.</p>
+<h3 id="opt-tool-shape-recognition">Boîte à outils &gt; Reconnaissance de formes</h3>
+<p>Paramètre du dessin intelligent (<code>Shift+S</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Délai :</strong></td>
+<td>curseur 0,10–10,00 secondes : durée pendant laquelle vous pouvez continuer à dessiner après avoir relâché le bouton, avant que la forme soit reconnue</td>
+<td>1,00 seconde</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : Dessin intelligent sous <a href="03-werkzeuge.html#tool-curve">Dessiner des courbes</a>.</p>
+<h3 id="opt-tool-freehand">Boîte à outils &gt; Main levée/Bézier</h3>
+<p>Comment un trait à main levée devient une courbe. Les valeurs en pixels sont des pixels d'écran.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lissage à main levée :</strong></td>
+<td>curseur 0–100 : intensité du lissage du trait ; plus de lissage donne moins de nœuds</td>
+<td>50</td>
+</tr>
+<tr>
+<td><strong>Seuil d'angle :</strong></td>
+<td>à partir de quelle cassure un angle est conservé (1–10 pixels) ; des valeurs plus petites donnent plus d'angles</td>
+<td>5 pixels</td>
+</tr>
+<tr>
+<td><strong>Seuil de ligne droite :</strong></td>
+<td>écart maximal autorisé entre la courbe et le trait dessiné (1–10 pixels)</td>
+<td>5 pixels</td>
+</tr>
+<tr>
+<td><strong>Jonction auto. :</strong></td>
+<td>si un trait se termine aussi près de son début ou, lors du prolongement d'une courbe, de l'autre extrémité de celle-ci, la courbe est fermée (0–20 pixels)</td>
+<td>5 pixels</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-curve">Dessiner des courbes</a>.</p>
+<h3 id="opt-tool-pick">Boîte à outils &gt; Outil Sélecteur</h3>
+<p>Comportement de l'outil Sélecteur.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Curseur en croix</strong></td>
+<td>affiche à la position de la souris un réticule en pointillés sur toute la zone de dessin</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Considérer tous les objets comme remplis</strong></td>
+<td>un clic à l'intérieur sélectionne aussi les objets sans remplissage</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Déplacement et transformation</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Redessiner les objets complexes</strong></td>
+<td>pendant le glissement, l'objet lui-même apparaît au nouvel emplacement après le <strong>Délai :</strong> ; avant cela, et sans cette option, seul un contour bleu apparaît</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Délai :</strong></td>
+<td>temps d'attente correspondant (0–10 secondes)</td>
+<td>0,5 seconde</td>
+</tr>
+<tr>
+<td><strong>Touches Ctrl et Maj</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Classique : Ctrl = contrainte, Maj = modifier à partir du centre</strong></td>
+<td><code>Ctrl</code> contraint (déplacement uniquement horizontal ou vertical, angle par pas de l'<a href="#opt-ws-edit">Angle de contrainte</a>), <code>Shift</code> modifie à partir du centre ; <code>Ctrl</code>+clic sélectionne un objet à l'intérieur d'un groupe</td>
+<td>sélectionné</td>
+</tr>
+<tr>
+<td><strong>Standard Windows : Ctrl = dupliquer/conserver l'original, Maj = contrainte</strong></td>
+<td><code>Ctrl</code> au relâchement dépose une copie et laisse l'original en place, <code>Shift</code> contraint, <code>Alt</code> modifie à partir du centre</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-pick">Sélecteur</a>.</p>
+<h3 id="opt-tool-ellipse">Boîte à outils &gt; Outil Ellipse</h3>
+<p>Valeurs par défaut des nouvelles ellipses. La barre de propriétés de l'outil Ellipse règle les mêmes valeurs.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ellipse</strong> / <strong>Secteur</strong> / <strong>Arc</strong></td>
+<td>type de la nouvelle ellipse : ellipse fermée, secteur ou arc ouvert</td>
+<td>Ellipse</td>
+</tr>
+<tr>
+<td><strong>Angle de départ :</strong></td>
+<td>début du secteur et de l'arc (−360 à 360 degrés)</td>
+<td>0,0 degré</td>
+</tr>
+<tr>
+<td><strong>Angle de fin :</strong></td>
+<td>fin du secteur et de l'arc (−360 à 360 degrés)</td>
+<td>270,0 degrés</td>
+</tr>
+<tr>
+<td><strong>Sens anti-horaire</strong> / <strong>Sens horaire</strong></td>
+<td>sens de parcours de l'angle de départ vers l'angle de fin</td>
+<td>Sens anti-horaire</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-ellipse">Ellipse</a>.</p>
+<h3 id="opt-tool-eraser">Boîte à outils &gt; Outil Gomme</h3>
+<p>Valeurs par défaut de l'outil Gomme.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Épaisseur :</strong></td>
+<td>largeur de la pointe de la gomme (0,01–100 mm)</td>
+<td>1,00 mm</td>
+</tr>
+<tr>
+<td><strong>Réduire automatiquement les nœuds des objets obtenus</strong></td>
+<td>les bords des objets gommés reçoivent moins de nœuds ; désactivé, ils suivent la trace plus fidèlement</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-crop">Rognage, Couteau, Gomme</a>.</p>
+<h3 id="opt-tool-rectangle">Boîte à outils &gt; Outil Rectangle</h3>
+<p>Valeurs par défaut des nouveaux rectangles.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type d'angle :</strong></td>
+<td><strong>Arrondi</strong>, <strong>Festonné</strong> ou <strong>Chanfrein</strong></td>
+<td>Arrondi</td>
+</tr>
+<tr>
+<td><strong>Angles du rectangle :</strong></td>
+<td>rayon d'angle pour les quatre angles (0–1000 mm)</td>
+<td>0,0 mm</td>
+</tr>
+<tr>
+<td><strong>Mettre les angles à l'échelle</strong></td>
+<td>si vous modifiez la taille d'un rectangle, les angles grandissent ou rétrécissent avec lui ; désactivé, ils conservent leur rayon. S'applique à tous les rectangles.</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-rectangle">Rectangle</a>.</p>
+<h3 id="opt-tool-table">Boîte à outils &gt; Outil Tableau</h3>
+<p>Valeurs par défaut des nouveaux tableaux et de la touche Tab dans les tableaux.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lignes :</strong></td>
+<td>lignes d'un nouveau tableau (1–99)</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Colonnes :</strong></td>
+<td>colonnes d'un nouveau tableau (1–99)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Lors de la modification d'un tableau, la touche Tab permet de :</strong></td>
+<td><strong>Insérer une tabulation dans le texte</strong> ou <strong>Passer à la cellule suivante</strong></td>
+<td>Passer à la cellule suivante</td>
+</tr>
+<tr>
+<td><strong>Ordre de tabulation :</strong></td>
+<td><strong>De gauche à droite, de haut en bas</strong> ou <strong>De droite à gauche, de haut en bas</strong></td>
+<td>De gauche à droite, de haut en bas</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-table">Tableau</a>.</p>
+<h3 id="opt-tool-connector">Boîte à outils &gt; Outil Connecteur</h3>
+<p>Valeurs par défaut des connecteurs.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Utiliser les points d'ancrage géométriques comme points d'alignement</strong></td>
+<td>les extrémités d'un connecteur s'alignent non seulement sur les angles, les milieux des côtés et le centre d'un objet, mais aussi sur ses nœuds</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Distance des lignes par rapport aux objets :</strong></td>
+<td>distance entre la ligne et les objets reliés pour les nouveaux connecteurs (0–100 mm) ; modifiable individuellement dans la barre de propriétés</td>
+<td>8,0 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-connector">Connecteur</a>.</p>
+<h3 id="opt-tool-mesh">Boîte à outils &gt; Remplissage maillé</h3>
+<p>Valeur par défaut du maillage créé lorsque vous cliquez dans un objet avec l'outil Remplissage maillé.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nombre de colonnes :</strong></td>
+<td>colonnes du maillage (1–50)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Nombre de lignes :</strong></td>
+<td>lignes du maillage (1–50)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-mesh">Remplissage maillé</a>.</p>
+<h3 id="opt-tool-knife">Boîte à outils &gt; Couteau</h3>
+<p>Ce qu'il advient des parties que le couteau découpe.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conserver comme un seul objet</strong></td>
+<td>les deux parties restent un seul objet (une courbe) ; désactivé, deux objets sont créés</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Fermer automatiquement l'objet</strong></td>
+<td>les parties deviennent des surfaces fermées ; désactivé, elles restent des courbes ouvertes sans bord de coupe</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-crop">Rognage, Couteau, Gomme</a>.</p>
+<h3 id="opt-tool-graph-paper">Boîte à outils &gt; Papier millimétré</h3>
+<p>Valeur par défaut de l'outil Papier millimétré ; il crée un groupe de rectangles de même taille.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nombre de cellules (largeur) :</strong></td>
+<td>cellules côte à côte (1–99)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Nombre de cellules (hauteur) :</strong></td>
+<td>cellules les unes sous les autres (1–99)</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-polygon">Polygone, Étoile, Spirale, Papier millimétré</a>.</p>
+<h3 id="opt-tool-spiral">Boîte à outils &gt; Spirale</h3>
+<p>Valeurs par défaut des nouvelles spirales ; la barre de propriétés règle les mêmes valeurs.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Symétrique</strong> / <strong>Logarithmique</strong></td>
+<td><strong>Symétrique</strong> : spires d'écartement égal ; <strong>Logarithmique</strong> : les spires s'écartent vers l'extérieur</td>
+<td>Symétrique</td>
+</tr>
+<tr>
+<td><strong>Nombre de révolutions :</strong></td>
+<td>spires de la spirale (1–100)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Expansion :</strong></td>
+<td>curseur 1–100, uniquement pour les spirales logarithmiques : plus la valeur est élevée, plus les spires s'écartent rapidement</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="03-werkzeuge.html#tool-polygon">Polygone, Étoile, Spirale, Papier millimétré</a>.</p>
+<h3 id="opt-tool-angular-dimension">Boîte à outils &gt; Cote angulaire</h3>
+<p>Valeurs par défaut du texte de cote des nouvelles cotes angulaires.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Précision :</strong></td>
+<td>nombre de décimales : <code>0</code>, <code>0.0</code>, <code>0.00</code> ou <code>0.000</code></td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><strong>Unités :</strong></td>
+<td><strong>°</strong> (degrés), <strong>Radians</strong> ou <strong>Grades</strong></td>
+<td>°</td>
+</tr>
+<tr>
+<td><strong>Préfixe :</strong></td>
+<td>texte placé avant la valeur de cote</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Suffixe :</strong></td>
+<td>texte placé après la valeur de cote</td>
+<td>vide</td>
+</tr>
+</tbody>
+</table>
+<p>Comme pour la <a href="#opt-tool-dimension">Cote</a>, la police et le contour proviennent des valeurs par défaut du texte artistique et des contours. Pour en savoir plus : <a href="03-werkzeuge.html#tool-dimension">Cote</a>.</p>
+<h3 id="opt-tool-zoom">Boîte à outils &gt; Zoom/Panoramique</h3>
+<p>Bouton droit de la souris, niveau de zoom 100 % et molette de la souris.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bouton droit de la souris pour l'outil Zoom :</strong></td>
+<td>clic droit avec l'outil Zoom : <strong>Zoom arrière</strong> (moitié de l'agrandissement) ou <strong>Menu contextuel</strong></td>
+<td>Zoom arrière</td>
+</tr>
+<tr>
+<td><strong>Bouton droit de la souris pour l'outil 'Panoramique' :</strong></td>
+<td>même chose pour l'outil Panoramique : <strong>Zoom arrière</strong> ou <strong>Menu contextuel</strong></td>
+<td>Zoom arrière</td>
+</tr>
+<tr>
+<td><strong>Zoom relatif à 1:1</strong></td>
+<td>100 % affiche la page en taille réelle, calculée à partir de la densité de pixels de l'écran ; désactivé, 100 % correspond à une résolution de 96 dpi</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Centrer sur la souris lors du zoom avec la molette</strong></td>
+<td>après chaque palier de zoom avec la molette, l'endroit situé sous la souris passe au centre de la fenêtre</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Étalonner les règles …</strong></td>
+<td>ouvre une boîte de dialogue avec une règle de 0 à 10 cm. Tenez une vraie règle contre l'écran et réglez la taille (10–400 %) de sorte que les centimètres correspondent. Après <strong>OK</strong> dans les deux boîtes de dialogue, la valeur s'applique à tous les documents.</td>
+<td>100 %</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="11-seiten-ebenen.html#rulers">Étalonner les règles</a>, <a href="03-werkzeuge.html#tool-zoom">Zoom et Panoramique</a>.</p>
+<h3 id="opt-palette">Personnalisation &gt; Palette de couleurs</h3>
+<p>Prévu pour l'affichage de la palette de couleurs. Toute la page est grisée.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mettre à jour automatiquement la palette du document</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Nombre maximal de lignes de palette en mode ancré :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Bordures larges</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Grands échantillons</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Afficher la case « Aucune couleur »</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Bouton droit de la souris :</strong></td>
+<td><strong>Menu contextuel</strong> ou <strong>Définir la couleur de contour</strong> (pas encore fonctionnel)</td>
+<td>Définir la couleur de contour</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-application">Personnalisation &gt; Application</h3>
+<p>Prévu pour une interface transparente. Toute la page est grisée.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rendre l'interface utilisateur transparente</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Barres de commandes</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Menus fixes</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Interface utilisateur avec informations de couleur</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Niveau de transparence :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>0 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Autres pages de l'espace de travail</strong>, décrites en détail dans d'autres chapitres :</p>
+<ul>
+<li><strong>Personnalisation &gt; Barres de commandes</strong> : <a href="13-anpassen.html#dlg-customize-toolbars">Barres d'outils personnalisées</a></li>
+<li><strong>Personnalisation &gt; Commandes</strong> : <a href="13-anpassen.html#dlg-shortcuts">Modifier les raccourcis</a></li>
+</ul>
+<h2 id="document">Document</h2>
+<p>Ces paramètres appartiennent au document actif et sont enregistrés avec lui ; un autre document a ses propres valeurs.</p>
+<h3 id="opt-doc-general">Général</h3>
+<p>Paramètres de base, mode d'affichage et distance de duplication du document.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paramètres de base</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Remplir les courbes ouvertes</strong></td>
+<td>les courbes ouvertes affichent aussi leur remplissage ; désactivé, TANGENTA ne remplit que les parties fermées d'une courbe</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Convertir automatiquement tous les bitmaps pour les effets bitmap</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Mode d'affichage :</strong></td>
+<td><strong>Brouillon</strong>, <strong>Amélioré</strong>, <strong>Fil de fer simple</strong>, <strong>Fil de fer</strong>, <strong>Normal</strong> ou <strong>Pixels</strong>, comme les modes d'affichage du menu <strong>Affichage</strong> ; l'impression et l'exportation se font toujours en pleine qualité</td>
+<td>Amélioré</td>
+</tr>
+<tr>
+<td><strong>Distance de duplication</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Horizontal :</strong> / <strong>Vertical :</strong></td>
+<td>décalage des duplicatas et des clones par rapport à l'original (−1000 à 1000 mm) ; même valeur que dans la barre de propriétés lorsque rien n'est sélectionné</td>
+<td>5,00 mm / 5,00 mm</td>
+</tr>
+<tr>
+<td><strong>Couleurs</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Mode couleur par défaut :</strong></td>
+<td><strong>RVB</strong> ou <strong>CMJN</strong> (pas encore fonctionnel)</td>
+<td>RVB</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA travaille en RVB ; les images en couleur sont calculées en interne avec 16 bits par canal. Pour en savoir plus sur les modes d'affichage, consultez le chapitre <a href="02-oberflaeche.html">L'interface</a>.</p>
+<h3 id="opt-doc-page-size">Taille de page</h3>
+<p>Taille, orientation, résolution et fond perdu des pages.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille et orientation</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Taille :</strong></td>
+<td><strong>Personnalisé</strong>, <strong>A3</strong>, <strong>A4</strong>, <strong>A5</strong>, <strong>A6</strong>, <strong>Lettre US</strong> ou <strong>Légal US</strong> ; un format définit la largeur et la hauteur tout en conservant l'orientation portrait ou paysage</td>
+<td>format de la page active</td>
+</tr>
+<tr>
+<td><strong>Largeur :</strong> / <strong>Hauteur :</strong></td>
+<td>dimensions de la page (1–10000 mm) ; si elles ne correspondent à aucun format, <strong>Taille :</strong> passe sur <strong>Personnalisé</strong></td>
+<td>dimensions de la page active</td>
+</tr>
+<tr>
+<td><strong>Portrait</strong> / <strong>Paysage</strong></td>
+<td>intervertit la largeur et la hauteur si nécessaire</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Appliquer la taille à la page active uniquement</strong></td>
+<td>la nouvelle taille ne s'applique qu'à la page active ; sans coche, à toutes les pages</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Afficher le bord de la page</strong></td>
+<td>dessine à l'écran un cadre autour de la page</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Ajouter un cadre de page</strong></td>
+<td>crée immédiatement (et non seulement avec <strong>OK</strong>) un rectangle exactement aussi grand que la page active et placé sur elle</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Résolution</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Résolution de rendu :</strong></td>
+<td>résolution pour l'exportation bitmap et pour les images RAW sans résolution propre (72–2400 DPI) ; également la valeur par défaut de <strong>Convertir en bitmap</strong></td>
+<td>300 DPI</td>
+</tr>
+<tr>
+<td><strong>Fond perdu</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Fond perdu :</strong></td>
+<td>largeur du fond perdu autour de la page (0–100 mm) ; s'applique à l'affichage ci-dessous et à la prédéfinition de repères <strong>Zone de fond perdu</strong></td>
+<td>0,0 mm</td>
+</tr>
+<tr>
+<td><strong>Afficher la zone de fond perdu</strong></td>
+<td>affiche le fond perdu à l'écran sous la forme d'une ligne rouge en tirets autour de la page</td>
+<td>désactivé</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="11-seiten-ebenen.html#pages">Pages</a>, <a href="18-ablaeufe.html#workflow-print-pdf">PDF prêt à imprimer pour l'imprimerie</a>.</p>
+<h3 id="opt-doc-layout">Mise en page</h3>
+<p>Comment les pages sont placées sur les feuilles, comment les pages en vis-à-vis apparaissent et comment l'affichage multipage dispose les pages.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mise en page :</strong></td>
+<td><strong>Pleine page</strong> (une page par feuille), <strong>Livre</strong> et <strong>Livret</strong> (2 pages côte à côte), <strong>Carte chevalet</strong> (2 l'une sous l'autre), <strong>Pli latéral</strong> et <strong>Pli supérieur</strong> (4 chacun), <strong>Pli parallèle</strong> (3 côte à côte). En dessous figurent la largeur et la hauteur d'une page et le nombre de pages par feuille, à côté un aperçu de la feuille. Avec <strong>OK</strong>, chaque page prend la taille d'un champ de la feuille ; à l'impression, TANGENTA répartit les pages sur les feuilles.</td>
+<td>Pleine page</td>
+</tr>
+<tr>
+<td><strong>Pages en vis-à-vis</strong></td>
+<td>affiche à côté de la page active sa page partenaire, uniquement à l'écran ; un clic sur la deuxième page en fait la page active</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Livre : imprimer les objets qui passent la reliure sur les deux pages</strong></td>
+<td>les objets qui dépassent la reliure apparaissent aussi sur la page voisine, dans le PDF et à l'impression</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Commencer par :</strong></td>
+<td>répartition des pages en vis-à-vis : <strong>Page de droite</strong> – la page 1 est seule à droite, puis suivent 2 et 3, 4 et 5 … ; <strong>Page de gauche</strong> – 1 et 2, 3 et 4 …</td>
+<td>Page de droite</td>
+</tr>
+<tr>
+<td><strong>Affichage multipage</strong> (groupe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Afficher toutes les pages en même temps</strong></td>
+<td>active l'affichage multipage, comme <strong>Affichage &gt; Affichage multipage</strong></td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Disposition :</strong></td>
+<td><strong>Grille</strong>, <strong>Horizontal</strong> ou <strong>Vertical</strong></td>
+<td>Grille</td>
+</tr>
+<tr>
+<td><strong>Colonnes :</strong></td>
+<td>pages par rangée dans la disposition en grille (1–50)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Espacement entre les pages :</strong></td>
+<td>espace entre les pages (0–1000 mm)</td>
+<td>40,0 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : affichage multipage dans le chapitre <a href="11-seiten-ebenen.html">Pages, calques et repères</a>, <a href="11-seiten-ebenen.html#book-view">Vue livre</a>, <a href="12-dateien.html#dlg-print">Imprimer</a>, <a href="18-ablaeufe.html#workflow-booklet">Brochure en piqûre à cheval</a>.</p>
+<h3 id="opt-doc-background">Arrière-plan</h3>
+<p>Une couleur ou une image comme arrière-plan de toutes les pages.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aucun arrière-plan</strong> / <strong>Uni</strong> / <strong>Bitmap</strong></td>
+<td>type d'arrière-plan : aucun (la page reste blanche), une couleur ou une image</td>
+<td>Aucun arrière-plan</td>
+</tr>
+<tr>
+<td><strong>Couleur :</strong></td>
+<td>couleur pour <strong>Uni</strong> ; un clic ouvre le choix de la couleur</td>
+<td>Blanc (#ffffff)</td>
+</tr>
+<tr>
+<td><strong>Bitmap :</strong></td>
+<td>affiche le fichier image choisi, « (incorporé) » si l'image est contenue dans le document</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Parcourir …</strong></td>
+<td>choisit une image (PNG, JPEG, TIFF, BMP, WebP) et passe à <strong>Bitmap</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Source :</strong></td>
+<td><strong>Lié</strong> : le document mémorise le chemin du fichier image ; <strong>Incorporé</strong> : avec <strong>OK</strong>, l'image est placée dans le document et enregistrée avec lui</td>
+<td>Incorporé</td>
+</tr>
+<tr>
+<td><strong>Taille personnalisée (sinon taille par défaut, en mosaïque)</strong></td>
+<td>l'image est répétée en mosaïque à la taille <strong>H :</strong> × <strong>V :</strong> ; sans coche, à sa taille par défaut (selon la résolution du fichier image, 96 dpi si elle n'est pas indiquée)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>H :</strong> / <strong>V :</strong></td>
+<td>largeur et hauteur d'une tuile (0–10000 mm)</td>
+<td>0,0 mm</td>
+</tr>
+<tr>
+<td><strong>Conserver les proportions</strong></td>
+<td>avec <strong>Taille personnalisée</strong> : <strong>V :</strong> suit <strong>H :</strong> selon les proportions du fichier image (V n'est alors qu'un affichage), l'image n'est pas déformée</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Imprimer et exporter l'arrière-plan</strong></td>
+<td>l'arrière-plan apparaît aussi à l'impression et à l'exportation ; désactivé, uniquement à l'écran</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides">Repères</h3>
+<p>La page <strong>Repères</strong> active et désactive les repères et définit leurs couleurs. Les sous-pages contiennent les listes des différents repères.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Afficher les repères</strong></td>
+<td>comme <strong>Affichage &gt; Repères</strong></td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Aligner sur les repères</strong></td>
+<td>comme <strong>Affichage &gt; Aligner sur &gt; Repères</strong></td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Couleur par défaut des repères :</strong></td>
+<td>couleur des repères</td>
+<td>Bleu (#0000ff)</td>
+</tr>
+<tr>
+<td><strong>Couleur par défaut des repères prédéfinis :</strong></td>
+<td>couleur des repères issus des <a href="#opt-doc-guides-presets">Prédéfinitions</a></td>
+<td>Vert (#008000)</td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="11-seiten-ebenen.html#guides">Repères</a>.</p>
+<h3 id="opt-doc-guides-horizontal">Repères &gt; Horizontal</h3>
+<p>Créer, déplacer et supprimer des repères horizontaux à l'aide de valeurs numériques. Les modifications de la liste s'appliquent avec <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Champ de position</td>
+<td>position du repère en mm, mesurée depuis le bord supérieur de la page</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Sur cette page uniquement</strong></td>
+<td>le repère ne s'applique qu'à la page active, sinon à toutes les pages ; la liste indique alors « (cette page uniquement) »</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td>Liste</td>
+<td>tous les repères horizontaux ; un clic sur une entrée reprend ses valeurs dans les champs</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Ajouter</strong></td>
+<td>crée un repère avec les valeurs saisies</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Déplacer</strong></td>
+<td>donne au repère sélectionné les valeurs saisies</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Supprimer</strong></td>
+<td>supprime le repère sélectionné</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Tout supprimer</strong></td>
+<td>supprime tous les repères horizontaux</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Afficher les repères</strong> / <strong>Aligner sur les repères</strong></td>
+<td>comme sur la page <a href="#opt-doc-guides">Repères</a></td>
+<td>activé / désactivé</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides-vertical">Repères &gt; Vertical</h3>
+<p>Créer, déplacer et supprimer des repères verticaux à l'aide de valeurs numériques. Les modifications de la liste s'appliquent avec <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Champ de position</td>
+<td>position du repère en mm, mesurée depuis le bord gauche de la page</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Sur cette page uniquement</strong></td>
+<td>le repère ne s'applique qu'à la page active, sinon à toutes les pages ; la liste indique alors « (cette page uniquement) »</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td>Liste</td>
+<td>tous les repères verticaux ; un clic sur une entrée reprend ses valeurs dans les champs</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Ajouter</strong></td>
+<td>crée un repère avec les valeurs saisies</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Déplacer</strong></td>
+<td>donne au repère sélectionné les valeurs saisies</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Supprimer</strong></td>
+<td>supprime le repère sélectionné</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Tout supprimer</strong></td>
+<td>supprime tous les repères verticaux</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Afficher les repères</strong> / <strong>Aligner sur les repères</strong></td>
+<td>comme sur la page <a href="#opt-doc-guides">Repères</a></td>
+<td>activé / désactivé</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides-slanted">Repères &gt; Repères (inclinés)</h3>
+<p>La sous-page <strong>Repères</strong> contient les repères inclinés. Les modifications de la liste s'appliquent avec <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>X :</strong> / <strong>Y :</strong></td>
+<td>un point par lequel passe le repère, en mm depuis le bord gauche ou le bord supérieur de la page</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Angle :</strong></td>
+<td>angle du repère (−360 à 360 degrés, dans le sens anti-horaire)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Sur cette page uniquement</strong></td>
+<td>le repère ne s'applique qu'à la page active, sinon à toutes les pages</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td>Liste</td>
+<td>tous les repères inclinés sous la forme « (x, y) angle° » ; un clic sur une entrée reprend ses valeurs dans les champs</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Ajouter</strong>, <strong>Déplacer</strong>, <strong>Supprimer</strong>, <strong>Tout supprimer</strong></td>
+<td>comme pour <a href="#opt-doc-guides-horizontal">Horizontal</a> ; <strong>Tout supprimer</strong> supprime tous les repères inclinés</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Un repère horizontal ou vertical apparaît dans la liste <strong>Horizontal</strong> ou <strong>Vertical</strong>.</p>
+<h3 id="opt-doc-guides-presets">Repères &gt; Prédéfinitions</h3>
+<p>Jeux de repères prêts à l'emploi pour les marges, les colonnes et les grilles.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prédéfinitions standard</strong> / <strong>Prédéfinitions personnalisées</strong></td>
+<td>indique si ce sont les jeux de la liste qui s'appliquent ou les valeurs du groupe <strong>Personnalisé</strong></td>
+<td>Prédéfinitions standard</td>
+</tr>
+<tr>
+<td>Liste avec coches</td>
+<td><strong>Marges d'un centimètre</strong> : à 10 mm à l'intérieur des bords de la page ; <strong>Zone de fond perdu</strong> : à la distance du fond perdu à l'extérieur de la page (sans fond perdu, 3,175 mm) ; <strong>Bords de page</strong> : sur les bords de la page ; <strong>Zone imprimable</strong> : 4,233 mm à l'intérieur des bords de la page ; <strong>Bulletin à trois colonnes</strong> : marge de 12,7 mm et trois colonnes espacées de 6,35 mm ; <strong>Grille de base</strong> : tous les 25,4 mm dans les deux directions ; <strong>Origine de la grille (coin supérieur gauche)</strong> : un repère vertical et un repère horizontal passant par le coin supérieur gauche de la page. Avec <strong>Prédéfinitions personnalisées</strong>, seule la coche <strong>Grille de base</strong> compte.</td>
+<td>toutes désactivées</td>
+</tr>
+<tr>
+<td><strong>Personnalisé</strong> (groupe)</td>
+<td>s'applique avec <strong>Prédéfinitions personnalisées</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Marges :</strong></td>
+<td>repères à cette distance à l'intérieur des bords de la page (0 = aucun)</td>
+<td>12,70 mm</td>
+</tr>
+<tr>
+<td><strong>Colonnes :</strong></td>
+<td>divise la zone entre les marges en ce nombre de colonnes (1–50)</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Gouttière :</strong></td>
+<td>distance entre les colonnes</td>
+<td>5,00 mm</td>
+</tr>
+<tr>
+<td><strong>Grille horizontale (avec « Grille de base ») :</strong></td>
+<td>uniquement si <strong>Grille de base</strong> est cochée : distance entre les lignes verticales de la grille</td>
+<td>25,40 mm</td>
+</tr>
+<tr>
+<td><strong>Grille verticale :</strong></td>
+<td>également uniquement avec <strong>Grille de base</strong> : distance entre les lignes horizontales de la grille</td>
+<td>25,40 mm</td>
+</tr>
+<tr>
+<td><strong>Appliquer la prédéfinition</strong></td>
+<td>insère dans les listes les repères de la prédéfinition choisie, avec les valeurs de cette page ; ils sont créés avec <strong>OK</strong>, <strong>Annuler</strong> les rejette</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-save">Enregistrement</h3>
+<p>Prévu pour l'optimisation du fichier enregistré. Tous les champs sont grisés.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enregistrer l'échange de présentation (CMX)</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Optimisation des fichiers :</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Utiliser la compression des bitmaps</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Utiliser la compression des objets graphiques</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Motifs de remplissage :</strong></td>
+<td><strong>Enregistrer les motifs de remplissage avec le fichier</strong> ou <strong>Reconstruire les motifs de remplissage à l'ouverture du fichier</strong> (pas encore fonctionnel)</td>
+<td>Enregistrer les motifs de remplissage avec le fichier</td>
+</tr>
+<tr>
+<td><strong>Mélanges et extrusions :</strong></td>
+<td><strong>Enregistrer avec le fichier</strong> ou <strong>Recréer à l'ouverture du fichier</strong> (pas encore fonctionnel)</td>
+<td>Recréer à l'ouverture du fichier</td>
+</tr>
+</tbody>
+</table>
+<p>Les fichiers TANGENTA (<code>.vek</code>) sont des archives ZIP ; les images y sont stockées sans modification.</p>
+<h3 id="opt-doc-html">Exportation HTML</h3>
+<p>Prévu pour <strong>Fichier &gt; Publier sur le Web : HTML …</strong>. Tous les champs sont grisés.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tolérance de position :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Espace blanc dans l'image :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Positionner l'espace blanc :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Image map : client</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td><strong>Image map : serveur</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>NCSA</strong> / <strong>CERN</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>NCSA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Autres pages de la zone Document</strong>, décrites en détail dans d'autres chapitres :</p>
+<ul>
+<li><strong>Étiquette</strong> : <a href="12-dateien.html#labels">Étiquettes</a></li>
+<li><strong>Grille</strong> : <a href="11-seiten-ebenen.html#grid">Grille</a></li>
+<li><strong>Règles</strong> : <a href="11-seiten-ebenen.html#rulers">Règles</a></li>
+</ul>
+<h2 id="global">Global</h2>
+<p>Paramètres de l'ensemble du programme. Ils sont enregistrés pour votre utilisateur.</p>
+<h3 id="opt-print">Impression</h3>
+<p>Valeurs par défaut pour <strong>Fichier &gt; Imprimer …</strong> et <strong>Fichier &gt; Aperçu avant impression …</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style d'impression par défaut :</strong></td>
+<td>actuellement une seule entrée : <strong>TANGENTA par défaut</strong></td>
+<td>TANGENTA par défaut</td>
+</tr>
+<tr>
+<td><strong>Imprimer par défaut uniquement la page actuelle</strong></td>
+<td>la boîte de dialogue d'impression sélectionne d'emblée la page active, l'aperçu avant impression n'affiche que la page active</td>
+<td>désactivé</td>
+</tr>
+</tbody>
+</table>
+<p>Les étiquettes (<strong>Document &gt; Étiquette</strong>) et les mises en page comme <strong>Livre</strong> sont réparties sur les feuilles à l'impression. Pour en savoir plus : <a href="12-dateien.html#dlg-print">Imprimer</a>, <a href="18-ablaeufe.html#workflow-print">Imprimer sur votre propre imprimante</a>.</p>
+<h3 id="opt-print-driver">Impression &gt; Compatibilité des pilotes</h3>
+<p>Comment la feuille est placée sur le papier de l'imprimante.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tout le texte en graphiques</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Utiliser le découpage logiciel pour les remplissages</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Sortir les bitmaps par blocs de 64 Ko</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Envoyer les courbes de Bézier et les segments au pilote</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>Envoyer des bandes au pilote</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>désactivé</td>
+</tr>
+<tr>
+<td><strong>L'imprimante peut adapter les formats de page du document</strong></td>
+<td>TANGENTA règle le papier de l'imprimante sur la taille de la feuille ; désactivé, il centre la feuille sur le papier défini et la réduit si nécessaire</td>
+<td>désactivé</td>
+</tr>
+</tbody>
+</table>
+<p>Le texte est toujours imprimé sous forme de courbes ; les autres options concernent d'anciens pilotes d'imprimante Windows et n'ont aucun effet dans TANGENTA.</p>
+<h3 id="opt-bitmap-effects">Effets bitmap</h3>
+<p>Valeurs par défaut des boîtes de dialogue avec aperçu sous <strong>Effets &gt; Ajuster</strong> et <strong>Effets &gt; Correction</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode d'aperçu à l'ouverture :</strong></td>
+<td>vue par laquelle l'aperçu commence : <strong>Plein écran</strong> et <strong>Résultat seul</strong> montrent le résultat, <strong>Avant/après</strong> l'original à gauche et le résultat à droite, <strong>Dernière utilisation</strong> la vue que vous avez choisie en dernier dans l'une de ces boîtes de dialogue</td>
+<td>Dernière utilisation</td>
+</tr>
+<tr>
+<td><strong>Afficher les dernières valeurs utilisées dans les champs de saisie</strong></td>
+<td>les curseurs d'une boîte de dialogue commencent avec les valeurs que vous y avez appliquées en dernier avec <strong>OK</strong></td>
+<td>désactivé</td>
+</tr>
+</tbody>
+</table>
+<p>Dans chaque boîte de dialogue, l'aperçu peut être changé sous l'image. Pour en savoir plus : section « Boîtes de dialogue avec aperçu » du chapitre <a href="08-bitmaps.html">Bitmaps</a>.</p>
+<h3 id="opt-filters">Filtres</h3>
+<p>Vue d'ensemble des formats que TANGENTA peut importer.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Réinitialiser</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA peut importer tous les formats d'image de Qt (PNG, JPEG, TIFF 16 bits, WebP, GIF, BMP …) et les données brutes d'appareil photo (NEF, CR2, CR3, ARW, DNG, RAF, ORF …). Pour en savoir plus : <a href="12-dateien.html#formats">Formats de fichier</a>.</p>
+<h3 id="opt-associate">Filtres &gt; Associer</h3>
+<p>Quels types de fichier sont associés à TANGENTA sous Windows.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liste avec coches : <strong>VEK (TANGENTA)</strong>, <strong>SVG (Scalable Vector Graphics)</strong>, <strong>NEF (données brutes Nikon)</strong>, <strong>PNG</strong></td>
+<td>Si vous modifiez les coches, TANGENTA réenregistre les types de fichier avec <strong>OK</strong>. Les fichiers VEK s'ouvrent ensuite dans TANGENTA par un double-clic ; les autres types apparaissent dans l'Explorateur sous « Ouvrir avec », sans remplacer le programme par défaut actuel.</td>
+<td>VEK uniquement</td>
+</tr>
+</tbody>
+</table>
+<p>Sous macOS et Linux, la liste est grisée : le paquet de l'application ou le fichier desktop (<code>tangenta.desktop</code>) y associe les types de fichier ; sous macOS, le Finder choisit d'autres programmes sous <strong>Lire les informations &gt; Ouvrir avec</strong>.</p>
+<h3 id="opt-color">Couleur</h3>
+<p>Prévu pour les couleurs d'accompagnement. Tous les champs sont grisés.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Palette de tons directs par défaut :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>Aucune (RVB uniquement)</td>
+</tr>
+<tr>
+<td><strong>Couleurs PANTONE :</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>Aucune</td>
+</tr>
+<tr>
+<td><strong>Afficher la boîte de dialogue « Sélectionner une palette de couleurs »</strong></td>
+<td>(pas encore fonctionnel)</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-image-search">Recherche d'images</h3>
+<p>Clés API pour les archives de la recherche d'images. Wikimedia Commons, Openverse et Icons8 (petits PNG) fonctionnent sans clé. Un champ vide signifie : l'archive n'est pas interrogée. Les clés restent en local dans les paramètres de votre utilisateur et restent masquées même pendant la saisie ; l'info-bulle d'un champ indique d'où provient la clé.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Icons8:</strong></td>
+<td>clé de developers.icons8.com ; elle permet d'obtenir les icônes en SVG et pas seulement en petits PNG</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Magnific / Flaticon :</strong></td>
+<td>clé de magnific.com/developers/dashboard ; Flaticon utilise la même clé. Magnific facture l'API séparément de l'abonnement.</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Pixabay:</strong></td>
+<td>clé du compte Pixabay sous « Documentation → API »</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Unsplash:</strong></td>
+<td>« Access Key » d'une application de unsplash.com/oauth/applications</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Pexels:</strong></td>
+<td>clé de pexels.com/api</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Adobe Stock:</strong></td>
+<td>clé de l'Adobe Developer Console ; uniquement des aperçus avec filigrane</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Getty Images:</strong></td>
+<td>clé de developers.gettyimages.com ; uniquement des aperçus avec filigrane</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>iStock:</strong></td>
+<td>clé distincte, même interface que Getty ; uniquement des aperçus avec filigrane</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Tester</strong> (à côté de chaque champ)</td>
+<td>vérifie la clé du champ, même si elle n'est pas encore enregistrée, par une petite recherche d'essai, sans rien télécharger ; le résultat s'affiche en dessous avec ✔ ou ✘</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="10-bildersuche.html#dlg-image-search">Recherche d'images</a>.</p>
+<h3 id="opt-3d">3D</h3>
+<p>Avec quoi le lanceur de rayons calcule les objets 3D.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calcul avec :</strong></td>
+<td><strong>Automatique</strong> choisit la méthode la plus rapide disponible sur cet ordinateur ; peuvent être choisis de façon fixe <strong>CUDA</strong> (NVIDIA), <strong>Vulkan</strong>, <strong>Direct3D 11</strong>, <strong>OpenGL</strong>, <strong>Metal</strong> et <strong>Processeur</strong>. Le processeur fonctionne toujours et calcule la même image, mais plus lentement.</td>
+<td>Automatique</td>
+</tr>
+<tr>
+<td><strong>Vérifier les cartes graphiques</strong></td>
+<td>affiche en dessous les méthodes de calcul que TANGENTA trouve sur cet ordinateur</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="07-effekte.html#docker-3d">3D réelle</a>.</p>
+<h3 id="opt-web-search">Recherche web</h3>
+<p>Avec quoi l'assistant IA effectue ses recherches sur le Web.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service de recherche :</strong></td>
+<td><strong>SearXNG (serveur personnel)</strong>, un métamoteur de recherche libre sur votre propre serveur, ou <strong>Brave Search API</strong>, un service avec sa propre clé</td>
+<td>SearXNG (serveur personnel)</td>
+</tr>
+<tr>
+<td><strong>Adresse SearXNG :</strong></td>
+<td>adresse de votre serveur SearXNG ; dans son <code>settings.yml</code>, l'entrée <code>json</code> doit figurer sous <code>search &gt; formats</code></td>
+<td><code>http://127.0.0.1:8888</code></td>
+</tr>
+<tr>
+<td><strong>Clé SearXNG (si requise) :</strong></td>
+<td>nécessaire uniquement si votre serveur en exige une ; masquée</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Clé Brave :</strong></td>
+<td>clé de api-dashboard.search.brave.com (avec un quota gratuit) ; masquée</td>
+<td>vide</td>
+</tr>
+<tr>
+<td><strong>Tester</strong></td>
+<td>vérifie le service de recherche choisi avec les valeurs de la boîte de dialogue, même si elles ne sont pas encore enregistrées ; le résultat s'affiche en dessous avec ✔ ou ✘</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus : <a href="09-ki.html#docker-ai">Assistant IA</a>.</p>
+<p><strong>Autres pages de la zone Global</strong>, décrites en détail dans d'autres chapitres :</p>
+<ul>
+<li><strong>Modèles</strong> : <a href="12-dateien.html#template-folders">Dossiers de modèles</a></li>
+<li><strong>QR-facture</strong> : <a href="13-anpassen.html#dlg-options-qrbill">QR-facture</a></li>
+<li><strong>IA</strong> : <a href="09-ki.html#dlg-ai-accounts">Accès IA</a></li>
+<li><strong>MCP</strong> : <a href="09-ki.html#dlg-mcp">Interface MCP pour programmes externes</a></li>
+</ul>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Dessin vectoriel libre pour Windows, macOS et Linux.</p>
+    </div>
+    <div><h4>Programme</h4><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html">Aide</a><a href="../../fr/download.html">Téléchargement</a></div>
+    <div><h4>Projet</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compiler soi-même</a><a href="https://github.com/roli8200/tangenta/issues">Signaler un bug</a><a href="../../fr/feedback.html">Envoyer un feedback</a></div>
+    <div><h4>Éditeur</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a><a href="../../fr/privacy.html">Confidentialité</a></div>
+  </div>
+  <p class="fine">© 2026 Roland Käser (InterSoft Networks) · TANGENTA est un logiciel libre sous licence GPLv3. Photos de la recherche d’images : Wikimedia Commons, licences indiquées sur chaque vignette.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schritt für Schritt – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: Schritt für Schritt">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/18-ablaeufe.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3be42caadb">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="../feedback.html">Feedback</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="../feedback.html">Feedback</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li><li><a href="17-ci-projekte.html">CI und Projekte</a></li><li class="current"><a href="18-ablaeufe.html" aria-current="page">Schritt für Schritt</a></li><li><a href="19-bitmap-effekte.html">Bitmap-Effekte im Einzelnen</a></li><li><a href="20-optionen.html">Optionen im Einzelnen</a></li><li><a href="21-einfach.html">Einfach arbeiten</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="schritt-fur-schritt">Schritt für Schritt</h1>
+<p>Manche Aufgaben brauchen mehrere Befehle in der richtigen Reihenfolge: ein Heft drucken, ein PDF für die Druckerei erstellen, ein Dokument in mehreren Sprachen herausgeben. Dieses Kapitel führt Sie durch diese Abläufe von Anfang bis Ende. Jeder Ablauf nennt das Ziel, die Schritte mit den genauen Menübefehlen und typische Fehler; die Einstellungen im Einzelnen erklären die verlinkten Abschnitte.</p>
+<h2 id="workflows">Übersicht</h2>
+<table>
+<thead>
+<tr>
+<th>Sie wollen …</th>
+<th>Ablauf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ein Dokument auf Ihrem Drucker ausgeben</td>
+<td><a href="#workflow-print">Auf dem eigenen Drucker drucken</a></td>
+</tr>
+<tr>
+<td>ein PDF an eine Druckerei schicken</td>
+<td><a href="#workflow-print-pdf">Druckfertiges PDF für die Druckerei</a></td>
+</tr>
+<tr>
+<td>Seiten für den Druck auf grössere Bogen verteilen</td>
+<td><a href="#workflow-imposition">Ausschiessen: welche Anordnung wofür</a></td>
+</tr>
+<tr>
+<td>ein geheftetes Heft oder eine Broschüre drucken</td>
+<td><a href="#workflow-booklet">Heft mit Rückendrahtheftung</a></td>
+</tr>
+<tr>
+<td>acht Seiten auf einen Bogen bringen und falzen</td>
+<td><a href="#workflow-signature">Falzbogen mit 8 Seiten</a></td>
+</tr>
+<tr>
+<td>Visitenkarten oder Etiketten drucken</td>
+<td><a href="#workflow-step-repeat">Visitenkarten und Etiketten auf einem Bogen</a></td>
+</tr>
+<tr>
+<td>Ordner oder Kästchen beschriften, jedes Etikett anders</td>
+<td><a href="#workflow-label-spines">Ordnerrücken beschriften</a></td>
+</tr>
+<tr>
+<td>ein Dokument in mehreren Sprachen herausgeben</td>
+<td><a href="#workflow-languages">Mehrsprachige Dokumente</a></td>
+</tr>
+<tr>
+<td>Briefe, Karten oder Schilder mit wechselnden Namen drucken</td>
+<td><a href="#workflow-print-merge">Seriendruck</a></td>
+</tr>
+<tr>
+<td>eine Vorlage für sich oder die Firma anlegen</td>
+<td><a href="#workflow-template">Vorlage erstellen und weitergeben</a></td>
+</tr>
+<tr>
+<td>ein Buch, einen Bericht oder ein Magazin gestalten</td>
+<td><a href="#workflow-book">Buch und lange Dokumente</a></td>
+</tr>
+<tr>
+<td>den Hintergrund eines Fotos entfernen</td>
+<td><a href="#workflow-cutout">Bild freistellen</a></td>
+</tr>
+<tr>
+<td>aus einem gescannten Logo Vektoren machen</td>
+<td><a href="#workflow-trace">Logo oder Skizze vektorisieren</a></td>
+</tr>
+<tr>
+<td>alle Dateien für Druckerei oder Kollegen zusammenstellen</td>
+<td><a href="#workflow-collect">Dateien für die Weitergabe sammeln</a></td>
+</tr>
+<tr>
+<td>Bilder für eine Webseite oder soziale Medien erzeugen</td>
+<td><a href="#workflow-web">Export fürs Web und für soziale Medien</a></td>
+</tr>
+<tr>
+<td>schnell einen Flyer gestalten, ohne die vielen Werkzeuge</td>
+<td><a href="#workflow-flyer-simple">Einen Flyer in «Einfach» gestalten</a></td>
+</tr>
+<tr>
+<td>zu kleine Fotos für den Druck schärfer machen</td>
+<td><a href="#workflow-upscale">Bilder für den Druck hochrechnen</a></td>
+</tr>
+<tr>
+<td>Zahlen aus Excel oder Calc als Diagramm zeigen</td>
+<td><a href="#workflow-chart">Diagramm aus einer Excel- oder Calc-Tabelle</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="workflow-print">Auf dem eigenen Drucker drucken</h2>
+<p>Sie wollen ein Dokument auf Ihrem Büro- oder Heimdrucker ausgeben, ganz oder einzelne Seiten, ein- oder beidseitig.</p>
+<ol>
+<li>Wählen Sie <strong>Datei &gt; Drucken …</strong> (<code>Strg+P</code>). Es öffnet sich der Druckdialog; rechts zeigt die Vorschau das Blatt so, wie es aufs Papier kommt.</li>
+<li>Wählen Sie unter <strong>Allgemein</strong> den <strong>Drucker</strong>. Das <strong>Papier</strong> richtet sich nach der Seite: Mit <strong>Seite: Ausrichtung anpassen</strong> (Vorgabe) kommen Seiten im Querformat auf Papier im Querformat, auch wenn Hoch- und Querformat im selben Auftrag wechseln.</li>
+<li>Wählen Sie den <strong>Druckbereich</strong>: <strong>Alle Seiten</strong>, die <strong>aktuelle Seite</strong>, die <strong>Auswahl</strong> oder <strong>Seiten:</strong> mit Eingabe wie <code>1-3, 5</code>. Mit <strong>Nur ungerade</strong> und <strong>Nur gerade</strong> drucken Sie von Hand beidseitig.</li>
+<li>Stellen Sie die <strong>Kopien</strong> ein und, wenn der Drucker es kann, <strong>Beidseitig:</strong> im Reiter <strong>Layout</strong> (<strong>Lange Kante</strong> für Seiten im Hochformat, <strong>Kurze Kante</strong> für Querformat).</li>
+<li>Auf dem Reiter <strong>Farbe</strong> wählen Sie <strong>Farbe</strong>, <strong>Graustufen</strong> oder <strong>Schwarzweiss</strong>. Der Reiter <strong>Probleme</strong> warnt, wenn zum Beispiel eine Seite grösser als das Papier ist und abgeschnitten würde; ein Klick zeigt die Stelle im Dokument.</li>
+<li>Klicken Sie <strong>Drucken</strong>. <strong>Druckvorschau</strong> zeigt vorher die grosse Vorschau, <strong>Übernehmen</strong> merkt die Einstellungen, ohne zu drucken.</li>
+</ol>
+<p><strong>Papier und Seitengrösse:</strong> Standardmässig druckt TANGENTA in der tatsächlichen Grösse (100 %), mittig auf dem Papier. Ist die Seite grösser als das Papier, wählen Sie <strong>An Papier anpassen</strong> (verkleinert) oder ein grösseres Papier unter <strong>Papier:</strong> (Reiter <strong>Layout</strong>). Wollen Sie meist nur die aktuelle Seite drucken, setzen Sie unter <strong>Extras &gt; Optionen … &gt; Global &gt; Drucken</strong> den Haken <strong>Standardmässig nur aktuelle Seite drucken</strong>. Wiederkehrende Einstellungen speichern Sie unten als <strong>Druckstil</strong>.</p>
+<p><strong>Farben:</strong> TANGENTA gibt die Farben des Dokuments (RGB) an den Druckertreiber; Farbanpassungen wie Sparmodus stellen Sie unter <strong>Druckereinstellungen …</strong> ein. Graustufen und Schwarzweiss rechnet TANGENTA selbst um. Leuchtende Bildschirmfarben wirken auf Papier oft matter.</p>
+<p><strong>Etiketten und Faltkarten:</strong> Ist unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Etikett</strong> ein Etikettenbogen gewählt, kommt jede Seite auf das nächste Etikett. Ein Layout unter <strong>Dokument &gt; Layout</strong> (<strong>Buch</strong>, <strong>Heft</strong>, <strong>Klappkarte</strong>, <strong>Faltkarte horizontal</strong>, <strong>Faltkarte vertikal</strong>, <strong>Parallelfalz</strong>) verteilt mehrere Seiten auf ein Blatt. Siehe <a href="12-dateien.html#labels">Etiketten</a>.</p>
+<p>Mehr dazu: <a href="12-dateien.html#dlg-print">Drucken</a>.</p>
+<h2 id="workflow-print-pdf">Druckfertiges PDF für die Druckerei</h2>
+<p>Sie wollen ein Plakat, einen Flyer oder einen Kalender professionell drucken lassen. Druckereien verlangen meist ein PDF im <strong>Endformat plus Anschnitt</strong>: Was bis an den Rand gehen soll, ist rundum ein paar Millimeter grösser gedruckt und wird danach weggeschnitten. So entsteht kein weisser Blitzer am Rand.</p>
+<p><strong>Vorbereiten im Dokument</strong></p>
+<ol>
+<li>Legen Sie das Dokument gleich im <strong>Endformat</strong> an (zum Beispiel A4 oder 85 x 55 mm), mit <strong>Datei &gt; Neu</strong> oder in der Eigenschaftsleiste bei nichts ausgewähltem Objekt.</li>
+<li>Fragen Sie die Druckerei nach dem <strong>Anschnitt</strong> (oft 2 oder 3 mm). Tragen Sie ihn unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Seitengrösse</strong> bei <strong>Randanschnitt:</strong> ein und schalten Sie <strong>Randanschnittbereich anzeigen</strong> ein: Eine gestrichelte rote Linie zeigt nun, wie weit Bilder und Flächen über den Seitenrand reichen müssen.</li>
+<li>Ziehen Sie Hintergrundbilder und Farbflächen, die bis an den Rand gehen sollen, <strong>bis an die gestrichelte Linie</strong>. Wichtige Texte und Logos halten dagegen einige Millimeter Abstand zum Seitenrand.</li>
+<li>Prüfen Sie Bilder: Im Druck brauchen sie rund 300 dpi in der gedruckten Grösse. Ein Bild, das Sie stark vergrössern, wird unscharf. Zu kleine Bilder rechnen Sie mit <a href="#workflow-upscale">Bilder für den Druck hochrechnen</a> hoch.</li>
+</ol>
+<p><strong>PDF schreiben</strong></p>
+<p>Es gibt zwei Wege; fragen Sie die Druckerei, was sie verlangt.</p>
+<ul>
+<li><strong>Endformat + Anschnitt</strong> (Ausschiessen; auf Wunsch auch in CMYK oder als PDF/X):<ol>
+<li><strong>Datei &gt; Ausschiessen …</strong> öffnen, bei <strong>Anordnung:</strong> <strong>Für den Druck vorbereiten (Endformat + Anschnitt)</strong> wählen.</li>
+<li><strong>Anschnitt:</strong> einstellen (Vorschlag 2 mm) und <strong>Grösse:</strong> <strong>Originalgrösse (100 %)</strong> lassen, wenn das Dokument im Endformat angelegt ist.</li>
+<li><strong>Fehlenden Anschnitt ergänzen (Seitenrand spiegeln)</strong> eingeschaltet lassen: Wo ein Bild oder eine Fläche genau an der Seitenkante endet, spiegelt TANGENTA den äussersten Rand in den Anschnitt.</li>
+<li><strong>Als PDF speichern …</strong>; der Vorschlag heisst «… – druckfertig.pdf». Jede Seite wird ein eigenes PDF-Blatt mit Endformat (TrimBox) und Anschnitt (BleedBox), ohne Schnittmarken. Verlangt die Druckerei CMYK oder PDF/X, wählen Sie im Speichern-Fenster unter <strong>PDF-Voreinst.:</strong> <strong>Druckvorstufe</strong> oder <strong>PDF/X-3</strong>; <strong>Einstellungen …</strong> öffnet die übrigen PDF-Einstellungen.</li>
+</ol>
+</li>
+<li><strong>CMYK oder PDF/X</strong> (wenn die Druckerei es ausdrücklich verlangt):<ol>
+<li><strong>Datei &gt; Als PDF freigeben …</strong>, unter <strong>PDF-Voreinst.:</strong> <strong>Druckvorstufe</strong>, <strong>PDF/X-1a</strong> oder <strong>PDF/X-3</strong> wählen und <strong>Einstellungen …</strong> öffnen.</li>
+<li>Register <strong>Druckvorstufe</strong>: <strong>Randanschnittgrenze:</strong> einschalten und den Anschnitt eintragen; <strong>Schneidemarken</strong> und die übrigen <strong>Druckermarkierungen</strong> nur, wenn die Druckerei sie will.</li>
+<li>Register <strong>Farbe</strong>: <strong>Farben ausgeben als:</strong> <strong>CMYK</strong>.</li>
+<li>Register <strong>Objekte</strong>: <strong>Schriften im Dokument einbetten</strong> eingeschaltet lassen (oder <strong>Allen Text als Kurven exportieren</strong>, wenn die Druckerei keine Schriften will).</li>
+<li>Letztes Register (<strong>Keine Probleme</strong> bzw. <strong>Problem(e)</strong>): Die Vorabkontrolle meldet zum Beispiel Bilder unter 150 dpi, Haarlinien unter 0,1 mm, die Umrechnung von RGB in CMYK oder ein fehlendes Ghostscript. Beheben Sie, was Sie beheben können, und klicken Sie <strong>OK</strong>.</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p><strong>Achtung:</strong> CMYK, PDF/X, Lesezeichen und Kennwörter brauchen Ghostscript. Fehlt es, schreibt TANGENTA das PDF trotzdem, aber ohne diese Teile; die Vorabkontrolle sagt es vorher.</p>
+</blockquote>
+<p><strong>Vor dem Senden prüfen</strong></p>
+<ul>
+<li>Öffnen Sie das PDF in einem PDF-Programm und prüfen Sie jede Seite: Reichen Bilder bis in den Anschnitt? Steht nichts Wichtiges zu nah am Rand?</li>
+<li>Stimmen Seitenzahl und Reihenfolge? Druckereien wollen Einzelseiten, kein Heft im Ausschuss, wenn nicht anders vereinbart.</li>
+<li>Brauchen Sie die offene Datei später wieder, oder arbeitet jemand anders weiter, legen Sie mit <a href="#workflow-collect">Dateien für die Weitergabe sammeln</a> alles in einen Ordner.</li>
+</ul>
+<p>Mehr dazu: <a href="12-dateien.html#print-ready">Für den Druck vorbereiten</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>.</p>
+<h2 id="workflow-imposition">Ausschiessen: welche Anordnung wofür</h2>
+<p>Ausschiessen heisst, die Seiten so auf grössere Druckbogen zu verteilen, dass nach Drucken, Falzen und Schneiden das gewünschte Produkt entsteht. Alles geschieht unter <strong>Datei &gt; Ausschiessen …</strong>; das Dokument selbst bleibt unverändert.</p>
+<table>
+<thead>
+<tr>
+<th>Anordnung</th>
+<th>Wofür</th>
+<th>Ablauf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Für den Druck vorbereiten (Endformat + Anschnitt)</strong></td>
+<td>PDF für die Druckerei, jede Seite einzeln</td>
+<td><a href="#workflow-print-pdf">Druckfertiges PDF</a></td>
+</tr>
+<tr>
+<td><strong>Heft – Rückendrahtheftung (2 Seiten je Bogenseite)</strong></td>
+<td>Heft, Broschüre, Programmheft: Bogen ineinanderlegen, in der Mitte falzen und heften</td>
+<td><a href="#workflow-booklet">Heft</a></td>
+</tr>
+<tr>
+<td><strong>Falzbogen 8 Seiten – Kreuzbruch (4 Seiten je Bogenseite)</strong></td>
+<td>kleine Formate (A6 aus A4, A5 aus A3): ein Bogen wird zweimal gefalzt</td>
+<td><a href="#workflow-signature">Falzbogen</a></td>
+</tr>
+<tr>
+<td><strong>Mehrfachnutzen (Seiten der Reihe nach)</strong></td>
+<td>mehrere verschiedene Seiten auf einem Bogen, z. B. vier A6-Karten auf A4</td>
+<td>Spalten und Zeilen wählen, drucken, schneiden</td>
+</tr>
+<tr>
+<td><strong>Nutzen wiederholen (z.B. Visitenkarten)</strong></td>
+<td>dieselbe Seite so oft wie möglich auf einen Bogen</td>
+<td><a href="#workflow-step-repeat">Visitenkarten</a></td>
+</tr>
+<tr>
+<td><strong>Einzelseiten (mit Anschnitt und Marken)</strong></td>
+<td>jede Seite auf ein grösseres Blatt mit Schnittmarken, zum Selberschneiden</td>
+<td>Papier grösser als die Seite wählen</td>
+</tr>
+</tbody>
+</table>
+<p>Für jede Anordnung gilt:</p>
+<ol>
+<li><strong>Papier:</strong> das Blattformat im Drucker (zum Beispiel <strong>A4</strong> oder <strong>SRA3</strong>). Hoch oder quer wählt TANGENTA selbst.</li>
+<li><strong>Seiten:</strong> von … <strong>bis</strong> … – welche Seiten des Dokuments.</li>
+<li><strong>Grösse:</strong> <strong>Originalgrösse (100 %)</strong>, <strong>Auf das Papier einpassen</strong>, ein Zielformat wie <strong>Auf A5 (148 x 210 mm)</strong> oder <strong>Benutzerdefiniert</strong>. Passen die Seiten nicht, bietet TANGENTA einen Knopf zum Verkleinern an.</li>
+<li>Die Vorschau rechts zeigt jeden Bogen; <strong>Zurück</strong> und <strong>Weiter</strong> (oder <code>Bild auf</code>/<code>Bild ab</code>) blättern, bei beidseitigen Anordnungen mit Vorder- und Rückseite. Darunter steht, wie viele Bogen entstehen und wie Sie sie weiterverarbeiten.</li>
+<li><strong>Drucken …</strong> schickt die Bogen an den Drucker, <strong>Als PDF speichern …</strong> schreibt sie in eine Datei.</li>
+</ol>
+<blockquote>
+<p><strong>Tipp:</strong> Drucken Sie einen Bogen zur Probe auf gewöhnliches Papier, falzen Sie ihn und prüfen Sie Reihenfolge und Lage, bevor Sie die ganze Auflage drucken.</p>
+</blockquote>
+<p>Mehr dazu: <a href="12-dateien.html#dlg-imposition">Ausschiessen</a>.</p>
+<h2 id="workflow-booklet">Heft mit Rückendrahtheftung</h2>
+<p>Sie wollen ein geheftetes Heft drucken, zum Beispiel ein A5-Programmheft auf A4-Papier: je vier Seiten auf einem Blatt, die Blätter ineinandergelegt, in der Mitte gefalzt und geheftet.</p>
+<ol>
+<li><strong>Seitenzahl:</strong> Ein Heft hat immer ein Vielfaches von 4 Seiten (4, 8, 12 …), weil jedes Blatt vier Seiten trägt. Fehlen Seiten, ergänzt TANGENTA leere Seiten am Ende; planen Sie lieber selbst, wo leere Seiten stehen sollen (zum Beispiel innen auf dem Umschlag).</li>
+<li><strong>Format:</strong> Legen Sie die Seiten im Endformat an, hier A5. Ein schon fertiges A4-Dokument lässt sich auch verkleinern (Schritt 5). Mit der <a href="11-seiten-ebenen.html#book-view">Buchansicht</a> sehen Sie die Doppelseiten wie im fertigen Heft.</li>
+<li>Öffnen Sie <strong>Datei &gt; Ausschiessen …</strong> und wählen Sie bei <strong>Anordnung:</strong> <strong>Heft – Rückendrahtheftung (2 Seiten je Bogenseite)</strong>.</li>
+<li><strong>Papier:</strong> <strong>A4 (210 x 297 mm)</strong>. TANGENTA legt die zwei A5-Seiten nebeneinander auf A4 quer.</li>
+<li><strong>Grösse:</strong> <strong>Originalgrösse (100 %)</strong> für A5-Seiten; für A4-Seiten wählen Sie <strong>Auf A5 (148 x 210 mm)</strong>.</li>
+<li><strong>Beidseitig wenden:</strong> <strong>an der kurzen Kante</strong> – so wendet ein Drucker A4 quer beim beidseitigen Druck. TANGENTA stellt den Drucker beim Drucken passend ein.</li>
+<li><strong>Bundzuwachs:</strong> Bei dicken Heften (viele Blätter oder schweres Papier) schieben sich die inneren Blätter nach dem Falzen nach aussen. Ein Bundzuwachs von einigen Zehntelmillimetern rückt die Seiten der inneren Bogen zum Bund. Bei dünnen Heften bleibt er bei 0.</li>
+<li>Prüfen Sie in der Vorschau Vorder- und Rückseite jedes Bogens. Unter der Vorschau steht zum Beispiel «2 Bogen beidseitig» und die Anleitung zum Zusammenlegen.</li>
+<li><strong>Drucken …</strong> (beidseitig) oder <strong>Als PDF speichern …</strong>.</li>
+<li>Nach dem Druck die Bogen <strong>in der gedruckten Reihenfolge ineinanderlegen</strong>, in der Mitte falzen und im Falz heften.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Kann Ihr Drucker nicht beidseitig drucken, speichern Sie die Bogen als PDF. Im PDF folgen auf jede Vorderseite ihre Rückseite; drucken Sie aus einem PDF-Programm zuerst die ungeraden Seiten, legen Sie den Stapel gewendet wieder ein und drucken Sie die geraden. Probieren Sie das Wenden mit einem Bogen aus.</p>
+<p><strong>Tipp:</strong> Für eine Druckerei schicken Sie kein ausgeschossenes Heft, sondern ein <a href="#workflow-print-pdf">druckfertiges PDF</a> mit Einzelseiten; das Ausschiessen macht die Druckerei.</p>
+</blockquote>
+<h2 id="workflow-signature">Falzbogen mit 8 Seiten</h2>
+<p>Sie wollen kleine Seiten sparsam drucken, etwa ein A6-Heftchen auf A4 oder ein A5-Heft auf A3: Ein Bogen trägt auf jeder Seite vier Seiten und wird zweimal gefalzt (Kreuzbruch).</p>
+<ol>
+<li>Legen Sie das Dokument im Endformat an; die Seitenzahl ist ein Vielfaches von 8 (fehlende Seiten ergänzt TANGENTA leer).</li>
+<li><strong>Datei &gt; Ausschiessen …</strong>, <strong>Anordnung:</strong> <strong>Falzbogen 8 Seiten – Kreuzbruch (4 Seiten je Bogenseite)</strong>, <strong>Papier:</strong> zum Beispiel <strong>A4 (210 x 297 mm)</strong> für A6-Seiten.</li>
+<li><strong>Falzbogen:</strong> <strong>ineinander (Rückenheftung)</strong>, wenn mehrere Falzbogen ineinandergesteckt und geheftet werden, oder <strong>hintereinander (Klebebindung)</strong>, wenn sie gestapelt und gebunden werden.</li>
+<li><strong>Abstand:</strong> ist beim Falzbogen der Kopfbeschnitt, der nach dem Falzen weggeschnitten wird.</li>
+<li><strong>Beidseitig wenden:</strong> so, wie Ihr Drucker das Blatt wendet; <strong>Bundzuwachs</strong> wie beim Heft.</li>
+<li><strong>Drucken …</strong> oder <strong>Als PDF speichern …</strong>.</li>
+<li>Jeden Bogen zuerst quer (Köpfe aufeinander), dann längs falzen. Mehrere Falzbogen je nach Wahl ineinanderstecken und heften oder der Reihe nach stapeln und binden, dann an Kopf und Vorderkante beschneiden.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Einige Seiten stehen auf dem Bogen auf dem Kopf; das ist richtig so. Ändern Sie nichts an der Drehung, sondern prüfen Sie die Reihenfolge an einem gefalzten Probebogen.</p>
+</blockquote>
+<h2 id="workflow-step-repeat">Visitenkarten und Etiketten auf einem Bogen</h2>
+<p>Sie wollen eine Visitenkarte, ein Namensschild oder ein Etikett mehrfach auf ein Blatt drucken.</p>
+<p><strong>Auf normales Papier oder Karton, danach schneiden</strong></p>
+<ol>
+<li>Legen Sie das Dokument im Endformat an, zum Beispiel 85 x 55 mm. Für eine Rückseite legen Sie eine zweite Seite an.</li>
+<li><strong>Datei &gt; Ausschiessen …</strong>, <strong>Anordnung:</strong> <strong>Nutzen wiederholen (z.B. Visitenkarten)</strong>.</li>
+<li><strong>Papier:</strong> zum Beispiel <strong>A4 (210 x 297 mm)</strong> oder <strong>SRA3</strong>. <strong>Spalten / Zeilen:</strong> auf <strong>auto</strong> passt TANGENTA so viele Karten ein wie möglich; sonst tragen Sie die Zahl selbst ein.</li>
+<li><strong>Abstand:</strong> zwischen den Karten; <strong>Anschnitt:</strong>, wenn die Karte bis an den Rand farbig ist.</li>
+<li><strong>Marken:</strong> <strong>Schnittmarken</strong> zeigen, wo geschnitten wird.</li>
+<li>Jede Seite füllt einen eigenen Bogen: Bogen 1 ist die Vorderseite, Bogen 2 die Rückseite. Drucken Sie die Rückseite auf die Rückseite desselben Blatts und prüfen Sie die Lage zuerst mit einem Probedruck gegen das Licht.</li>
+<li><strong>Drucken …</strong> oder <strong>Als PDF speichern …</strong>, danach an den Schnittmarken schneiden.</li>
+</ol>
+<p><strong>Auf einen Etikettenbogen</strong></p>
+<ol>
+<li>Wählen Sie unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Etikett</strong> <strong>Etiketten</strong> und suchen Sie Ihren Bogen im Baum <strong>Etikettenarten</strong>, zum Beispiel mit der Artikelnummer vom Packungsaufdruck («L7160») oder der Grösse («70 x 37»). Fehlt er, geben Sie die Masse mit <strong>Etikett anpassen …</strong> ein und speichern sie als eigenes Etikett. Mit <strong>OK</strong> werden die Seiten so gross wie ein Etikett.</li>
+<li>Gestalten Sie für jedes Etikett eine Seite. Sollen alle Etiketten gleich sein, stellen Sie unter <strong>Beim Drucken</strong> <strong>Jede Seite:</strong> auf <strong>füllt den ganzen Bogen</strong>; sonst gibt jede Seite ein Etikett.</li>
+<li>Ist der Bogen schon angebrochen, tragen Sie unter <strong>Beginnen bei Etikett Nr.:</strong> das erste freie Etikett ein.</li>
+<li><strong>Datei &gt; Drucken …</strong>: Jede Seite kommt auf ihr Etikett. Als Datei: <strong>Datei &gt; Exportieren …</strong> als PDF, <strong>Etikettenbögen (zum Drucken)</strong>.
+Für Adressen aus einer Tabelle: <a href="12-dateien.html#dlg-print-merge">Seriendruck</a>; jeder Datensatz kommt auf das nächste Etikett. Am einfachsten über <strong>Datei &gt; Neue Etiketten …</strong> (in «Einfach» und «Fortgeschritten»): Zweck <strong>Adressen</strong> wählen, danach <strong>Importieren …</strong> im Register bzw. Andockfenster <strong>Etiketten</strong> oder unter <strong>Extras &gt; Etiketten &gt; Liste importieren …</strong>; im Dialog prüfen Sie die Spaltenüberschriften, die Spalten stehen als Platzhalter im Etikett, siehe <a href="21-einfach.html#simple-labels">Etiketten</a>.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Drucken Sie zuerst auf gewöhnliches Papier und legen Sie es gegen das Licht auf einen Etikettenbogen. Druckt der Drucker versetzt, korrigieren Sie <strong>Rand links</strong> und <strong>Rand oben</strong> unter <strong>Etikett anpassen …</strong>. Für den Probedruck schalten Sie <strong>Etikettenränder mitdrucken</strong> ein.</p>
+</blockquote>
+<p>Mehr dazu: <a href="12-dateien.html#labels">Etiketten</a>, <a href="12-dateien.html#dlg-imposition">Ausschiessen</a>.</p>
+<h2 id="workflow-label-spines">Ordnerrücken beschriften</h2>
+<p>Sie wollen zehn Ordnerrücken beschriften: Jeder hat einen anderen Titel, einer eine andere Farbe, alle dasselbe Jahr. Das geht in «Einfach» Etikett für Etikett im Register <strong>Etiketten</strong>; in den anderen Perspektiven gilt dasselbe im Andockfenster <strong>Etiketten</strong>.</p>
+<ol>
+<li><strong>Etiketten anlegen:</strong> Wählen Sie <strong>Datei &gt; Neue Etiketten …</strong>, den Zweck <strong>Ordnerrücken</strong>, den Bogen (Nummer von der Packung ins Suchfeld) und <strong>Erstellen</strong>. Unter <strong>3 Gestalten</strong> steht <strong>Gilt für</strong> schon auf <strong>Nur dieses</strong>.</li>
+<li><strong>Etikett 1 schreiben:</strong> Tippen Sie auf dem Etikett «Rechnungen» und «2027». Die Liste im Register <strong>Etiketten</strong> füllt sich von selbst.</li>
+<li><strong>Etwas für alle ändern:</strong> Wählen Sie für das Jahr bei <strong>Gilt für</strong> die Option <strong>Alle</strong>, dann gilt es für alle Ordner. Wählen Sie danach wieder <strong>Nur dieses</strong>.</li>
+<li><strong>Weitere Etiketten:</strong> Drücken Sie <code>Strg+Enter</code> (oder das Symbol <strong>Neues Etikett</strong> über der Tabelle) und tippen Sie «Belege» über den markierten Text. So weiter bis Etikett 10. Mehrere Titel auf einmal fügen Sie mit <code>Strg+V</code> in die Liste ein.</li>
+<li><strong>Ein Etikett anders machen:</strong> Blättern Sie mit <strong>‹ ›</strong> über der Liste (oder einem Klick im Bogen) zu «Steuern», wählen Sie Rot und tippen Sie «2026». Das Etikett hat danach im Bogen einen Punkt; <strong>Wie die anderen</strong> nimmt die eigene Farbe zurück; das getippte Jahr gehört zu den Daten der Liste und bleibt dort stehen (ändern Sie es bei Bedarf in der Liste).</li>
+<li><strong>Angebrochenen Bogen:</strong> Klicken Sie unter <strong>4 Drucken</strong> auf den Bleistift neben <strong>Benutzte Plätze</strong>. Der Knopf bleibt blau gedrückt, und eine blaue Infoleiste erscheint: Klicken Sie die schon beklebten Plätze an und schliessen Sie mit <strong>Fertig</strong>. Danach steht dort, wie viele Plätze schon benutzt sind, zum Beispiel «Benutzte Plätze: 2».</li>
+<li><strong>Drucken:</strong> Zuerst <strong>Probedruck</strong> auf gewöhnliches Papier, dann <strong>Drucken …</strong>. Bei zehn Etiketten und 7 je Bogen entstehen 2 Bogen (7 und 3 Etiketten); der Rest bleibt frei.</li>
+</ol>
+<blockquote>
+<p><strong>Tipp:</strong> Haben andere Etiketten eine eigene Farbe und Sie ändern bei <strong>Alle</strong> die Farbe, behalten sie ihre eigene und TANGENTA nennt sie unter dem Abschnitt <strong>3 Gestalten</strong>; das Etikett, von dem aus Sie ändern, macht die neue Farbe mit. <strong>Auch dort ändern</strong> übernimmt die neue Farbe auch dort.</p>
+</blockquote>
+<p>Mehr dazu: <a href="21-einfach.html#simple-labels">Etiketten in «Einfach»</a>, <a href="21-einfach.html#simple-labels-strip">Abschnitt 3 «Gestalten»</a>, <a href="12-dateien.html#labels">Etiketten</a>.</p>
+<h2 id="workflow-languages">Mehrsprachige Dokumente</h2>
+<p>Sie wollen einen Prospekt, eine Speisekarte oder eine Anleitung in mehreren Sprachen herausgeben, mit gemeinsamem Layout und je einem PDF pro Sprache.</p>
+<ol>
+<li><strong>Original fertig gestalten:</strong> Gestalten Sie das Dokument zuerst vollständig in der Originalsprache. Absatzstile und verkettete Textrahmen helfen, weil übersetzte Texte oft länger sind.</li>
+<li><strong>Sprache anlegen:</strong> <strong>Layout &gt; Sprachen &gt; Neue Sprache …</strong>. Beim ersten Mal wählen Sie unter <strong>Sprache des Dokuments:</strong> die Sprache des Originals, dann unter <strong>Neue Sprache:</strong> die Zielsprache.</li>
+<li><strong>Übersetzen lassen:</strong> Mit <strong>Gleich alle Seiten mit der KI übersetzen</strong> übersetzt TANGENTA sofort alle Seiten; dafür braucht es einen KI-Zugang unter <strong>Extras &gt; Optionen … &gt; Global &gt; KI</strong>. Ohne Haken entstehen Kopien des Originals, die Sie selbst übersetzen oder später mit <strong>Seite übersetzen</strong> bzw. <strong>Alle Seiten übersetzen</strong> (in der Sprachleiste über dem Lineal oder unter <strong>Layout &gt; Sprachen</strong>).</li>
+<li><strong>Prüfen:</strong> Wechseln Sie mit den Reitern der Sprachleiste zwischen den Sprachen. Ein grüner Punkt heisst übersetzt, grau noch nicht übersetzt, orange veraltet. <strong>Sprachen nebeneinander</strong> zeigt Original und Übersetzung nebeneinander. Achten Sie auf übervolle Textrahmen, Silbentrennung und Zeilenumbrüche; korrigieren Sie direkt auf der Seite der jeweiligen Sprache.</li>
+<li><strong>Später ändern:</strong> Ändern Sie danach das Original, wird die Übersetzung als veraltet markiert und die geänderten Stellen sind umrahmt. <strong>Geändertes übersetzen</strong> übernimmt nur diese Stellen; Ihre Korrekturen in der Übersetzung bleiben.</li>
+<li><strong>Ausgeben:</strong> <strong>Datei &gt; Als PDF freigeben …</strong> fragt bei mehrsprachigen Dokumenten: <strong>Alle Sprachen (je ein PDF)</strong> schreibt zum Beispiel <code>prospekt-de-CH.pdf</code> und <code>prospekt-en-US.pdf</code>, <strong>Nur …</strong> nur die angezeigte Sprache. Drucken und Exportieren nehmen die angezeigte Sprache.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Neue, gelöschte und verschobene Seiten gelten in allen Sprachen, ebenso die Masterseite und die Seitengrösse. Legen Sie deshalb die Seitenstruktur fertig an, bevor Sie übersetzen.</p>
+<p><strong>Tipp:</strong> Lassen Sie die KI-Übersetzung von jemandem gegenlesen, der die Sprache gut kennt, besonders bei Werbetexten und Fachbegriffen.</p>
+</blockquote>
+<p>Mehr dazu: <a href="11-seiten-ebenen.html#languages">Mehrsprachige Dokumente</a>.</p>
+<h2 id="workflow-print-merge">Seriendruck</h2>
+<p>Sie wollen dasselbe Dokument mehrmals mit wechselnden Angaben drucken, etwa Einladungen mit Namen, Namensschilder oder nummerierte Gutscheine.</p>
+<ol>
+<li><strong>Daten vorbereiten:</strong> Legen Sie in einer Tabellenkalkulation eine Tabelle an: in der ersten Zeile die Feldnamen (zum Beispiel Vorname, Name, Firma), darunter je Zeile einen Datensatz. Speichern Sie sie als <strong>CSV-Datei</strong>.</li>
+<li><strong>Platzhalter setzen:</strong> Schreiben Sie in die Texte des Dokuments die Feldnamen in geschweiften Klammern, zum Beispiel «Liebe {Vorname} {Name}». Die Schreibweise muss genau zur ersten Zeile der Tabelle passen.</li>
+<li><strong>Datei &gt; Seriendruck …</strong> öffnen und <strong>Datentabelle öffnen …</strong> wählen.</li>
+<li><strong>Prüfen:</strong> Der Dialog listet die Platzhalter im Dokument und meldet die, für die es keine Spalte gibt. Mit <strong>Vorschau Datensatz:</strong> oder einem Klick in die Tabelle sehen Sie einen Datensatz auf der Zeichenfläche; achten Sie auf lange Namen, die nicht in den Rahmen passen. <strong>Platzhalter zeigen</strong> zeigt wieder die Felder.</li>
+<li><strong>Auswahl:</strong> Unter <strong>Datensätze:</strong> schränken Sie bei Bedarf ein, zum Beispiel «1-3, 7»; leer heisst alle.</li>
+<li><strong>Ausgeben:</strong> <strong>Als PDF speichern …</strong> schreibt alle Datensätze in ein PDF (jeder Datensatz mit allen Seiten), <strong>Drucken …</strong> schickt sie an den Drucker.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Der Seriendruck gibt jede Seite auf einem eigenen Blatt aus. Für mehrere Namensschilder oder Adressen auf einem Bogen wählen Sie vorher unter <strong>Dokument &gt; Etikett</strong> den <a href="12-dateien.html#labels">Etikettenbogen</a>: Dann kommt jeder Datensatz auf das nächste Etikett.</p>
+</blockquote>
+<p>Mehr dazu: <a href="12-dateien.html#dlg-print-merge">Seriendruck</a>.</p>
+<h2 id="workflow-template">Vorlage erstellen und weitergeben</h2>
+<p>Sie wollen ein Briefpapier, einen Flyer oder eine Rechnung immer wieder verwenden, für sich selbst oder für alle in der Firma.</p>
+<ol>
+<li><strong>Gestalten:</strong> Legen Sie das Dokument so an, wie jedes neue Dokument beginnen soll: Seitengrösse, Masterseite (Logo, Fusszeile), Stile, Platzhaltertexte.</li>
+<li><strong>Datumsfelder:</strong> Wo das aktuelle Datum stehen soll, schreiben Sie Felder in eckigen Klammern, zum Beispiel «Bern, [D]. [MMM] [YYYY]». TANGENTA setzt beim Öffnen der Vorlage das heutige Datum ein.</li>
+<li><strong>Speichern:</strong> <strong>Datei &gt; Als Vorlage speichern …</strong> schlägt Ihren eigenen Vorlagenordner vor. Legen Sie die Vorlage in einen Unterordner, erscheint sie im Vorlagen-Dialog unter dieser Kategorie (zum Beispiel «Briefe»). TANGENTA speichert ein Vorschaubild der ersten Seite mit; das offene Dokument behält seinen Namen.</li>
+<li><strong>Ausprobieren:</strong> <strong>Datei &gt; Neu aus Vorlage …</strong> öffnet den Vorlagen-Dialog. Ein Doppelklick erzeugt ein neues, unbenanntes Dokument; die Vorlage bleibt unverändert.</li>
+<li><strong>Für alle in der Firma:</strong> Kopieren Sie die <code>.vte</code>-Datei in den <strong>globalen Vorlagenordner</strong> (Ordner unter <strong>Extras &gt; Optionen … &gt; Global &gt; Vorlagen</strong>, unter Windows vorgegeben <code>C:\ProgramData\Tangenta\Vorlagen</code>; Schreibrechte haben dort nur Administratoren). Darf Ihr Konto dort schreiben, nennt der Speicherdialog von <strong>Als Vorlage speichern …</strong> den Ordner in seinem Titel, und Sie speichern direkt hinein. Die IT kann stattdessen einen Netzwerkordner für alle Rechner vorgeben, siehe <a href="12-dateien.html#template-folders">Vorlagenordner</a>.</li>
+<li><strong>Sprachen:</strong> Im globalen Ordner gibt es für die mitgelieferten Vorlagen Sprachordner (<code>de</code>, <code>en</code>, <code>fr</code>, <code>it</code>); ein Unterordner darin erscheint nur bei dieser Sprache der Oberfläche. Ein Kategorienordner direkt im Vorlagenordner erscheint bei allen Sprachen.</li>
+<li><strong>Ändern:</strong> Machen Sie aus der Vorlage ein Dokument, passen Sie es an und speichern Sie es mit <strong>Als Vorlage speichern …</strong> unter demselben Namen.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Ein Dokument aus einer Vorlage ist ein neues Dokument. <strong>Datei &gt; Speichern</strong> fragt deshalb nach einem Namen und schreibt eine gewöhnliche <code>.vek</code>-Datei; die Vorlage selbst ändert sich nur mit <strong>Als Vorlage speichern …</strong>.</p>
+</blockquote>
+<p>Mehr dazu: <a href="12-dateien.html#templates">Vorlagen</a>.</p>
+<h2 id="workflow-book">Buch und lange Dokumente</h2>
+<p>Sie wollen einen Bericht, ein Magazin oder ein Buch mit vielen Seiten gestalten, mit Seitenzahlen, Kopfzeilen und Inhaltsverzeichnis.</p>
+<ol>
+<li><strong>Anlegen:</strong> <strong>Datei &gt; Neu</strong> mit dem Dialog «Neues Dokument erstellen» (gegebenenfalls unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Allgemein</strong> «Dialogfeld 'Neue Dokumente' anzeigen» einschalten): Seitenformat, <strong>Seitenanzahl:</strong> und <strong>Seitenansicht:</strong> <strong>Buchansicht (Buch, Broschüre)</strong>. Für ein geheftetes Heft wählen Sie eine durch 4 teilbare Seitenzahl.</li>
+<li><strong>Stile:</strong> Legen Sie im Andockfenster <strong>Stile</strong> (<strong>Fenster &gt; Andockfenster &gt; Stile</strong>) Absatzstile an, zum Beispiel «Überschrift 1», «Überschrift 2» und «Fliesstext». Wer Stile nutzt, ändert später die ganze Gestaltung an einer Stelle.</li>
+<li><strong>Masterseite:</strong> Was auf jeder Seite stehen soll (Kopfzeile, Logo, Rahmen), setzen Sie auf die Seite und verschieben es mit <strong>Anordnen &gt; Auf Masterseite verschieben</strong> auf die Masterseite.</li>
+<li><strong>Seitenzahlen:</strong> <strong>Layout &gt; Seitenzahl einfügen &gt; Auf allen Seiten</strong> setzt eine laufende Seitenzahl. Einen Kolumnentitel (die aktuelle Kapitelüberschrift) setzen Sie mit <strong>Text &gt; Einfügen</strong> als Variable auf die Masterseite.</li>
+<li><strong>Fliesstext:</strong> Lange Texte fliessen durch verkettete Mengentextrahmen von Seite zu Seite (siehe <a href="06-text.html">Mengentextrahmen verknüpfen</a>); ein <strong>Grundlinienraster</strong> hält die Zeilen benachbarter Spalten auf gleicher Höhe.</li>
+<li><strong>Inhaltsverzeichnis:</strong> Auf der gewünschten Seite <strong>Layout &gt; Inhaltsverzeichnis …</strong>, die Absatzstile der Überschriften anhaken und Ebenen wählen. Die Seitenzahlen bleiben von selbst aktuell; nach geänderten Überschriften holt <strong>Layout &gt; Inhaltsverzeichnisse aktualisieren</strong> die neuen Texte.</li>
+<li><strong>Verweise:</strong> «siehe Seite 12» setzen Sie mit <strong>Text &gt; Einfügen &gt; Querverweis …</strong>; die Seitenzahl folgt dem Ziel.</li>
+<li><strong>Kontrollieren:</strong> <strong>Ansicht &gt; Buchansicht</strong> zeigt die Doppelseiten wie im gedruckten Buch, die <a href="06-text.html#dlg-spell">Rechtschreibprüfung</a> prüft das ganze Dokument.</li>
+<li><strong>Ausgeben:</strong> als <a href="#workflow-print-pdf">druckfertiges PDF</a> für die Druckerei oder selbst als <a href="#workflow-booklet">Heft</a>.</li>
+</ol>
+<blockquote>
+<p><strong>Tipp:</strong> Objekte dürfen in der Buchansicht über den Bund (die Mitte) reichen, etwa ein Bild über zwei Seiten. Lassen Sie bei Text über den Bund eine kleine Lücke in der Mitte.</p>
+</blockquote>
+<p>Mehr dazu: <a href="11-seiten-ebenen.html#book-view">Buchansicht</a>, <a href="11-seiten-ebenen.html#text-variables">Textvariablen</a>, <a href="11-seiten-ebenen.html#toc">Inhaltsverzeichnis</a>, <a href="06-text.html#docker-styles">Stile</a>.</p>
+<h2 id="workflow-cutout">Bild freistellen</h2>
+<p>Sie wollen eine Person oder einen Gegenstand aus einem Foto lösen, damit der Hintergrund verschwindet, etwa für einen Flyer.</p>
+<ol>
+<li>Wählen Sie das Bild aus und öffnen Sie <strong>Bitmaps &gt; Freistellungs-Assistent …</strong>.</li>
+<li><strong>Mit KI:</strong> Wählen Sie oben das <strong>Verfahren</strong> (<strong>Lokal, pixelgenau (offline)</strong> auf Ihrem Rechner oder über OpenAI) und klicken Sie <strong>Mit KI freistellen</strong>. Beim ersten lokalen Freistellen lädt TANGENTA das Modell einmalig herunter.</li>
+<li><strong>Prüfen:</strong> Schalten Sie unter <strong>Hintergrund</strong> zwischen hellem und dunklem Grund um und zoomen Sie an die Kanten. Haare und feine Kanten zeigen Fehler am besten auf <strong>Schwarz</strong> und <strong>Weiss</strong>.</li>
+<li><strong>Nachbessern:</strong> Fehlt etwas oder ist Hintergrund stehen geblieben, malen Sie mit <strong>Rand zeichnen</strong> ein Band über die Kante, entfernen Zuviel mit dem <strong>Radierer</strong> und füllen mit dem <strong>Füller</strong> neu. Ohne KI gehen Sie genauso vor: Band über die ganze Kante, innen füllen, <strong>Vorschau</strong>.</li>
+<li><strong>Kanten:</strong> <strong>Farbsaum entfernen</strong> gegen Reste des alten Hintergrunds in Haaren, <strong>Kante verschieben</strong> gegen helle oder dunkle Säume.</li>
+<li><strong>Ergebnis:</strong> <strong>Ausschnitt</strong> ersetzt das Bild durch das Motiv, <strong>Ausschnitt und Originalbild</strong> legt das Motiv über das unveränderte Foto. <strong>OK</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Hat der gemalte Rand eine Lücke, füllt der <strong>Füller</strong> fast das ganze Bild. Machen Sie den Schritt rückgängig (<code>Strg+Z</code>), schliessen Sie die Lücke und füllen Sie erneut.</p>
+</blockquote>
+<p>Mehr dazu: <a href="08-bitmaps.html#dlg-cutout-assistant">Freistellungs-Assistent</a>.</p>
+<h2 id="workflow-trace">Logo oder Skizze vektorisieren</h2>
+<p>Sie haben ein Logo nur als Bild (Scan, Foto, kleine PNG-Datei) oder eine Handskizze und wollen daraus Vektoren machen, die sich beliebig vergrössern und bearbeiten lassen.</p>
+<ol>
+<li><strong>Bild importieren</strong> (<strong>Datei &gt; Importieren …</strong>) und auswählen. Je grösser und sauberer der Scan, desto besser das Ergebnis; ein schief eingescanntes Blatt richten Sie vorher mit <strong>Bitmaps &gt; Bild geraderichten …</strong> gerade.</li>
+<li><strong>Flächen (Logo):</strong> <strong>Bitmaps &gt; Umrissvektorisierung &gt; Logo …</strong> (für feine Details <strong>Detailliertes Logo …</strong>). Im Dialog <strong>SuperTrace</strong>:<ul>
+<li><strong>Hintergrund entfernen</strong> einschalten, damit der weisse Hintergrund keine Fläche wird.</li>
+<li>Mit <strong>Detail</strong> und <strong>Glättung</strong> zwischen genau und ruhig abwägen; im Register <strong>Farben</strong> die <strong>Anzahl der Farben</strong> auf die Farben des Logos setzen und ähnliche Farben <strong>Zusammenführen</strong>.</li>
+<li><strong>Objekte farblich gruppieren</strong> hilft beim späteren Umfärben.</li>
+<li><strong>OK</strong> legt die Kurven als Gruppe an.</li>
+</ul>
+</li>
+<li><strong>Linien (Skizze, Plan, Unterschrift):</strong> <strong>Bitmaps &gt; Mittellinienvektorisierung …</strong> macht aus Strichen offene Linien mit der gemessenen Strichbreite; im Dialog <strong>SuperTrace</strong> gibt es dafür auch den <strong>Vektorisierungstyp</strong> <strong>Mittellinie (Striche)</strong>.</li>
+<li><strong>Schnell ohne Dialog:</strong> <strong>Bitmaps &gt; Blitzvektorisierung</strong> nimmt die Voreinstellung aus <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; SuperTrace</strong>.</li>
+<li><strong>Nacharbeiten:</strong> Schieben Sie das Ergebnis neben das Original und vergleichen Sie. Einzelne Kurven bearbeiten Sie mit dem Werkzeug <a href="04-objekte.html">Form</a>; löschen Sie das Bild, wenn Sie es nicht mehr brauchen (oder schalten Sie im Dialog <strong>Originalbild löschen</strong> ein).</li>
+</ol>
+<blockquote>
+<p><strong>Tipp:</strong> Für Schneideplotter und Laser wählen Sie als <strong>Vektorisierungstyp</strong> <strong>Konturlinien (nur Umrisse)</strong>.</p>
+</blockquote>
+<p>Mehr dazu: <a href="08-bitmaps.html#dlg-trace">SuperTrace</a>, <a href="08-bitmaps.html#trace-centerline">Mittellinienvektorisierung</a>.</p>
+<h2 id="workflow-collect">Dateien für die Weitergabe sammeln</h2>
+<p>Sie wollen ein Dokument an eine Druckerei, eine Agentur oder einen anderen Rechner geben, mit allem, was dazugehört.</p>
+<ol>
+<li>Speichern Sie das Dokument.</li>
+<li>Wählen Sie <strong>Datei &gt; Für Ausgabe sammeln …</strong> und einen Zielordner. TANGENTA legt darin den Ordner «‹Name› – Ausgabe» an.</li>
+<li>Darin liegen: eine Kopie des Dokuments (<code>.vek</code>), ein PDF aller Seiten, die Ordner «Schriften» (alle benutzten Schriftdateien), «Bilder» (die Bilder in ihrer ursprünglichen Form), bei platzierten Seiten «Verknüpfte Dokumente» und der Bericht «Ausgabe-Info.txt».</li>
+<li>Lesen Sie die Meldung am Schluss: Sie nennt Schriften ohne auffindbare Datei und Bilder mit geringer Auflösung (unter 200 dpi). Ersetzen Sie solche Bilder, rechnen Sie sie mit <a href="#workflow-upscale">Bilder für den Druck hochrechnen</a> hoch oder klären Sie es mit dem Empfänger.</li>
+<li>Packen Sie den Ordner (zum Beispiel als ZIP) und schicken Sie ihn.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Prüfen Sie die Lizenz der Schriften, bevor Sie Schriftdateien weitergeben. Ein PDF ohne Schriftdateien genügt oft: Im <a href="#workflow-print-pdf">druckfertigen PDF</a> sind die Schriften eingebettet.</p>
+</blockquote>
+<p>Mehr dazu: <a href="12-dateien.html#collect-output">Für Ausgabe sammeln</a>.</p>
+<h2 id="workflow-web">Export fürs Web und für soziale Medien</h2>
+<p>Sie wollen eine Grafik, einen Beitrag oder ein Banner als Bild für eine Webseite oder soziale Medien erzeugen.</p>
+<ol>
+<li><strong>Format anlegen:</strong> Legen Sie die Seite im Seitenverhältnis an, das die Plattform verlangt, zum Beispiel quadratisch für ein Bild mit 1080 x 1080 Pixeln. In der Eigenschaftsleiste (nichts ausgewählt) lässt sich unter <strong>Einheiten:</strong> auch <strong>Pixel</strong> wählen.</li>
+<li><strong>Gestalten:</strong> Bleiben Sie mit wichtigen Texten etwas vom Rand weg; manche Plattformen schneiden Ränder oder legen Schaltflächen darüber.</li>
+<li><strong>Exportieren:</strong> <strong>Datei &gt; Exportieren …</strong> (<code>Strg+E</code>), Dateityp wählen:<ul>
+<li><strong>PNG</strong> für Grafiken, Logos und Texte, auch mit <strong>Transparenter Hintergrund</strong>;</li>
+<li><strong>JPEG</strong> für Fotos, <strong>Qualität</strong> um 80–90 %;</li>
+<li><strong>WebP</strong> für Webseiten (klein, auch mit Transparenz);</li>
+<li><strong>SVG</strong> für Logos und Symbole auf Webseiten, die scharf skalieren sollen.</li>
+</ul>
+</li>
+<li>Im Dialog <strong>Exportieren – …</strong> tragen Sie unter <strong>Breite</strong> die verlangte Pixelzahl ein; <strong>Höhe</strong> und <strong>Auflösung</strong> passen sich an, das Seitenverhältnis bleibt. <strong>Nur markierte Objekte</strong> gibt nur die Auswahl aus, etwa ein einzelnes Logo.</li>
+<li><strong>Farbmodus:</strong> <strong>RGB-Farbe (24 Bit)</strong> für Bildschirme.</li>
+</ol>
+<blockquote>
+<p><strong>Tipp:</strong> Mehrere Seiten als kleine Webseite schreibt <strong>Datei &gt; Im Web veröffentlichen: HTML …</strong>.</p>
+<p><strong>Tipp:</strong> In «Einfach» geht es kürzer: <strong>Grösse ändern …</strong> macht aus einem Plakat zum Beispiel einen Instagram-Beitrag (1080 × 1350 px), <strong>Datei &gt; Herunterladen … &gt; Bild PNG</strong> schreibt jede Seite genau in diesen Pixeln. Siehe <a href="21-einfach.html#simple-resize">Grösse ändern</a> und <a href="21-einfach.html#simple-download">Herunterladen</a>.</p>
+</blockquote>
+<p>Mehr dazu: <a href="12-dateien.html#dlg-export">Exportieren</a>.</p>
+<h2 id="workflow-flyer-simple">Einen Flyer in «Einfach» gestalten</h2>
+<p>Sie wollen schnell einen Flyer gestalten, zum Beispiel für ein Vereinsfest, und ihn als PDF in die Druckerei geben. Dafür brauchen Sie nur die Perspektive «Einfach».</p>
+<ol>
+<li><strong>Anfangen:</strong> Klicken Sie oben rechts neben den Menüs auf den Knopf mit der aktuellen Perspektive und wählen Sie <strong>Einfach</strong>. Ist kein Dokument offen, sehen Sie die Startseite; sonst öffnet <strong>Startseite</strong> in der oberen Leiste sie.</li>
+<li><strong>Vorlage oder Format wählen:</strong> Tippen Sie ins Suchfeld der Startseite «Flyer». Klicken Sie eine Vorlage an, die Ihnen gefällt, oder das Format <strong>Flyer A5</strong> für eine leere Seite. Fragt TANGENTA, wie Sie arbeiten möchten, klicken Sie <strong>Einfach</strong>.</li>
+<li><strong>Vorlage auf eine leere Seite holen (falls Sie leer begonnen haben):</strong> Öffnen Sie links das Register <strong>Vorlagen</strong>, klicken Sie eine Vorlage an und wählen Sie <strong>Auf diese Seite anwenden</strong>.</li>
+<li><strong>Texte ändern:</strong> Doppelklicken Sie auf einen Text der Vorlage und tippen Sie Ihren Text. Schrift, Grösse, Farbe und Ausrichtung ändern Sie oben in der Kontextleiste. Einen weiteren Text fügen Sie im Register <strong>Text</strong> ein oder mit der Taste <code>T</code>.</li>
+<li><strong>Fotos einsetzen:</strong> Öffnen Sie das Register <strong>Fotos</strong>, suchen Sie ein Motiv und ziehen Sie das Foto auf einen Fotorahmen der Vorlage oder an eine freie Stelle. Eigene Fotos ziehen Sie aus dem Datei-Explorer auf die Seite oder holen sie mit <strong>Bild einfügen …</strong>. Ein Doppelklick auf den Rahmen wählt das Foto darin aus; verschieben oder vergrössern Sie es, bis der Ausschnitt stimmt.</li>
+<li><strong>Schmücken (wenn Sie möchten):</strong> Im Register <strong>Elemente</strong> finden Sie Sticker wie «Neu» oder «Eröffnung», Symbole und Hintergründe. Ein Klick fügt ein, die Farbe ändern Sie in der Kontextleiste.</li>
+<li><strong>Anschnitt prüfen:</strong> Klicken Sie auf eine leere Stelle neben der Seite, damit nichts ausgewählt ist. Die Kontextleiste zeigt <strong>Anschnitt:</strong>; tragen Sie den Wert der Druckerei ein (meist 3 mm). Hintergründe und Fotos, die bis an den Rand gehen, müssen über den Seitenrand hinaus reichen.</li>
+<li><strong>Herunterladen:</strong> Wählen Sie <strong>Datei &gt; Herunterladen …</strong>, dann <strong>PDF für die Druckerei</strong>. Lassen Sie <strong>Alle</strong> Seiten gewählt und klicken Sie <strong>Herunterladen</strong>. Speichern Sie die Datei; TANGENTA schlägt «Name – druckfertig.pdf» vor.</li>
+<li><strong>Speichern:</strong> Speichern Sie den Flyer zusätzlich mit <strong>Datei &gt; Speichern</strong> (<code>Strg+S</code>) als <code>.vek</code>-Datei. Nur so können Sie ihn später ändern.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Wichtige Texte und Logos brauchen einige Millimeter Abstand zum Seitenrand, sonst schneidet die Druckerei sie womöglich an.</p>
+<p><strong>Achtung:</strong> Für den Druck brauchen Fotos rund 300 dpi in der gedruckten Grösse. Zu kleine Fotos rechnen Sie mit <a href="#workflow-upscale">Bilder für den Druck hochrechnen</a> hoch. Viele freie Fotos verlangen eine Namensnennung: Schreiben Sie den Nachweis klein auf den Flyer.</p>
+</blockquote>
+<p>Mehr dazu: <a href="21-einfach.html">Einfach arbeiten</a>, <a href="21-einfach.html#simple-start">Die Startseite</a>, <a href="21-einfach.html#simple-download">Herunterladen</a>, <a href="#workflow-print-pdf">Druckfertiges PDF für die Druckerei</a>.</p>
+<h2 id="workflow-upscale">Bilder für den Druck hochrechnen</h2>
+<p>Sie wollen ein Dokument drucken lassen, aber einige Fotos haben zu wenig Pixel für ihre Grösse auf der Seite. Im Druck würden sie unscharf. Mit der KI rechnen Sie alle zu kleinen Fotos auf einmal hoch, ohne dass sich das Layout ändert.</p>
+<ol>
+<li><strong>Zu kleine Bilder finden:</strong> Wählen Sie <strong>Datei &gt; Als PDF freigeben …</strong>, unter <strong>PDF-Voreinst.:</strong> <strong>Druckvorstufe</strong> und klicken Sie <strong>Einstellungen …</strong>. Das letzte Register (<strong>Keine Probleme</strong> bzw. <strong>Problem(e)</strong>) meldet zum Beispiel «2 Bitmaps mit weniger als 150 dpi» und nennt die niedrigste Auflösung. <strong>Datei &gt; Für Ausgabe sammeln …</strong> nennt im Bericht die Bilder unter 200 dpi. Den genauen Überblick gibt der Dialog im nächsten Schritt.</li>
+<li><strong>Dialog öffnen:</strong> Wählen Sie irgendein Foto des Dokuments aus und öffnen Sie <strong>Bitmaps &gt; Auflösung mit KI erhöhen …</strong>. In «Einfach» klicken Sie in der Kontextleiste <strong>Auflösung erhöhen</strong>.</li>
+<li><strong>Ziel wählen:</strong> Lassen Sie <strong>Für den Druck: 300 dpi</strong> stehen. Für grosse Drucke, die man aus der Nähe betrachtet, wählen Sie <strong>Für grosse Drucke: 400 dpi</strong>.</li>
+<li><strong>Alle zu kleinen Bilder:</strong> Wählen Sie unter <strong>Bilder:</strong> <strong>Alle Bilder unter 300 dpi</strong>. Der Dialog nennt, wie viele Bilder es sind (alle Seiten, Masterseite und Sprachen) und wie gross die Dateien danach etwa werden.</li>
+<li><strong>Qualität wählen:</strong> Mit einer eigenständigen Grafikkarte ist <strong>Beste Qualität (Fotos)</strong> vorgewählt, sonst <strong>Schnell</strong>. Die Zeile darunter nennt die ungefähre Dauer. Sehen Sie sich in der Vorschau links an, was die KI aus der Bildmitte macht (links ohne, rechts mit KI).</li>
+<li><strong>Starten:</strong> Klicken Sie <strong>Auflösung erhöhen</strong>. Fehlen die Modelle, laden Sie sie vorher mit <strong>Modelle herunterladen</strong> (einmalig). Während TANGENTA rechnet, zeigt ein Fenster den Stand; <strong>Abbrechen</strong> lässt alle Bilder, wie sie waren.</li>
+<li><strong>Prüfen und speichern:</strong> Zoomen Sie auf 100 % und prüfen Sie die Fotos, besonders Gesichter und Schrift im Bild. Gefällt Ihnen etwas nicht, nimmt <code>Strg+Z</code> alle Bilder in einem Schritt zurück. Speichern Sie das Dokument und schreiben Sie das PDF für die Druckerei (siehe <a href="#workflow-print-pdf">Druckfertiges PDF für die Druckerei</a>); die Vorabkontrolle meldet die Bilder nun nicht mehr.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Haben Sie die Fotos in besserer Auflösung (zum Beispiel das Original aus der Kamera statt eines verkleinerten Bildes aus einer Mail), setzen Sie zuerst diese ein. Die KI ergänzt Einzelheiten, die sie erfindet; ein echtes grösseres Foto ist immer besser.</p>
+<p><strong>Tipp:</strong> Auf dem Prozessor dauert «Beste Qualität» bei grossen Fotos lange. Rechnen Sie zuerst mit <strong>Schnell</strong> und prüfen Sie das Ergebnis; für die meisten Drucksachen genügt es. Eine Grafikkarte stellen Sie unter <a href="09-ki.html#ai-gpu">Grafikkarte für KI-Modelle</a> ein.</p>
+</blockquote>
+<p>Mehr dazu: <a href="08-bitmaps.html#dlg-ai-upscale">Auflösung mit KI erhöhen</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>, <a href="12-dateien.html#collect-output">Für Ausgabe sammeln</a>.</p>
+<h2 id="workflow-chart">Diagramm aus einer Excel- oder Calc-Tabelle</h2>
+<p>Sie haben Zahlen in Microsoft Excel oder LibreOffice Calc, zum Beispiel den Umsatz je Quartal, und wollen daraus ein Diagramm für einen Bericht oder ein Plakat machen.</p>
+<ol>
+<li><strong>Tabelle vorbereiten:</strong> Schreiben Sie in die erste Zeile die Namen der Reihen (zum Beispiel «2025», «2026») und in die erste Spalte die Kategorien (zum Beispiel «Q1» bis «Q4»). In den Zellen stehen nur Zahlen, ohne Einheit wie «CHF».</li>
+<li><strong>Kopieren:</strong> Markieren Sie in Excel oder Calc die ganze Tabelle samt erster Zeile und erster Spalte und kopieren Sie sie (<code>Strg+C</code>).</li>
+<li><strong>Dialog öffnen:</strong> Wählen Sie in TANGENTA <strong>Einfügen &gt; Diagramm &gt; Diagramm …</strong>. In «Einfach» fügen Sie im Register <strong>Elemente</strong> unter <strong>Diagramme</strong> eine Art ein und klicken dann in der Kontextleiste <strong>Daten bearbeiten …</strong>.</li>
+<li><strong>Art wählen:</strong> Klicken Sie oben die Art an, zum Beispiel <strong>Säulendiagramm</strong>.</li>
+<li><strong>Einfügen:</strong> Klicken Sie in die Tabelle des Dialogs und drücken Sie <code>Strg+V</code> (oder den Knopf <strong>Tabelle aus der Zwischenablage übernehmen (Excel, LibreOffice Calc)</strong>). Die Vorschau zeigt sofort das Diagramm. Unter der Tabelle steht, wie viele Kategorien und Reihen erkannt wurden. Rote Zellen enthalten keine Zahl.</li>
+<li><strong>Statt kopieren: Datei lesen:</strong> <strong>Tabelle importieren (CSV, Excel, Calc) …</strong> liest eine <code>.xlsx</code>-, <code>.ods</code>- oder <code>.csv</code>-Datei direkt.</li>
+<li><strong>Gestalten:</strong> Im Register <strong>Darstellung</strong> tragen Sie den <strong>Titel:</strong> ein, wählen die <strong>Legende:</strong> und schalten <strong>Werte anzeigen</strong> ein; unter <strong>Einheit:</strong> wählen Sie zum Beispiel CHF oder %. Im Register <strong>Farben und Schrift</strong> wählen Sie die <strong>Farbreihe:</strong>; ist ein CI-Paket verknüpft, stehen dort die Hausfarben.</li>
+<li><strong>Einfügen:</strong> Klicken Sie <strong>Einfügen</strong> (bzw. <strong>OK</strong>). Verschieben und skalieren Sie das Diagramm wie jedes Objekt.</li>
+</ol>
+<blockquote>
+<p><strong>Achtung:</strong> Das Diagramm übernimmt die Zahlen; mit der Excel- oder Calc-Datei bleibt es nicht verbunden. Ändern sich die Zahlen, doppelklicken Sie auf das Diagramm und fügen Sie die Tabelle neu ein.</p>
+<p><strong>Achtung:</strong> Kreis- und Ringdiagramm zeigen nur die erste Reihe. Für den Vergleich mehrerer Jahre nehmen Sie Säulen oder Balken.</p>
+<p><strong>Tipp:</strong> Soll das Dokument auch mit einer älteren Version von TANGENTA (bis 0.95) aufgehen oder wollen Sie einzelne Säulen frei gestalten, wandeln Sie das Diagramm am Schluss mit <strong>Anordnen &gt; In Kurven konvertieren</strong> (<code>Strg+Q</code>) in Formen und Texte um.</p>
+</blockquote>
+<p>Mehr dazu: <a href="04-objekte.html#charts">Diagramme</a>, <a href="04-objekte.html#dlg-chart">Diagrammdaten</a>.</p>
+<h2 id="workflow-more">Weitere Abläufe</h2>
+<ul>
+<li><strong>QR-Rechnung erstellen:</strong> Wie Sie eine Rechnung mit Schweizer QR-Zahlteil anlegen und mit einer Tabelle verbinden, steht unter <a href="07-effekte.html#dlg-qrbill">Schweizer QR-Rechnung</a>.</li>
+<li><strong>CI und Projekte:</strong> Wie Sie Farben, Schriften und Logos einer Firma als CI anlegen und in Dokumenten verwenden, beschreibt das Kapitel <a href="17-ci-projekte.html">CI-Projekte</a>.</li>
+</ul>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a><a href="../feedback.html">Feedback senden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a><a href="../datenschutz.html">Datenschutz</a></div>
+  </div>
+  <p class="fine">© 2026 Roland Käser (InterSoft Networks) · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

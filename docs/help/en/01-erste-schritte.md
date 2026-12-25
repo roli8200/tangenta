@@ -4,7 +4,7 @@ This chapter takes you from installation to your first saved drawing: set up TAN
 
 ## Installation
 
-You can find the installation packages on the download page (https://tangenta.ch/download.html) and on GitHub (https://github.com/roli8200/tangenta/releases/latest). In the following examples, `0.96` stands for the version number; use the number of your file.
+You can find the installation packages on the download page (https://tangenta.ch/download.html) and on GitHub (https://github.com/roli8200/tangenta/releases/latest). In the following examples, `0.95` stands for the version number; use the number of your file.
 
 On every system, TANGENTA comes with three extras that you can install or leave out:
 
@@ -20,11 +20,11 @@ Style transfer is always part of the program.
 
 | File | Purpose |
 |---|---|
-| `TANGENTA-0.96-x64-setup.exe` | Setup with a wizard; downloads the AI models during installation |
-| `TANGENTA-0.96-x64-setup-offline.exe` | the same with built-in AI models, no internet needed |
-| `TANGENTA-0.96-x64.msi` | Network deployment, for example via GPO, Intune, or a script; contains the AI models |
+| `TANGENTA-0.95-x64-setup.exe` | Setup with a wizard; downloads the AI models during installation |
+| `TANGENTA-0.95-x64-setup-offline.exe` | the same with built-in AI models, no internet needed |
+| `TANGENTA-0.95-x64.msi` | Network deployment, for example via GPO, Intune, or a script; contains the AI models |
 
-1. Download `TANGENTA-0.96-x64-setup.exe` and double-click the file.
+1. Download `TANGENTA-0.95-x64-setup.exe` and double-click the file.
 2. Follow the pages of the setup (see below). Windows asks once for administrator rights when the installation begins.
 3. At the end, leave **Start TANGENTA** turned on, or start TANGENTA later from the Start menu.
 
@@ -87,7 +87,7 @@ If a newer version is already installed, the setup says so and changes nothing.
 
 TANGENTA only looks for new versions by itself if you want it to. The setup asks on the **Destination folder and options** page: **Check for new versions automatically** (default on). When it is on, TANGENTA asks GitHub (`api.github.com`) after each start whether there is a newer version; only the program version is sent. You can change this later under **Tools > Options > Workspace > General** ("Check for new versions at startup"). With the MSI you choose it with `UPDATECHECK=0` or `1`.
 
-Without this choice (portable version, macOS, Linux or an installation before 0.96), TANGENTA asks once after the first start: "Check for new versions automatically?" with **Yes** and **No**. Until you answer, TANGENTA does not search. **Help > Check for New Version …** always works.
+Without this choice (portable version, macOS, Linux or an installation before 0.95), TANGENTA asks once after the first start: "Check for new versions automatically?" with **Yes** and **No**. Until you answer, TANGENTA does not search. **Help > Check for New Version …** always works.
 
 #### DirectML for the graphics card {#setup-directml}
 
@@ -99,23 +99,23 @@ Without DirectML, the models compute with **WebGPU** on the graphics card or on 
 
 | Task | Command |
 |---|---|
-| Setup, no prompts | `TANGENTA-0.96-x64-setup.exe /quiet` |
-| Setup with progress display only | `TANGENTA-0.96-x64-setup.exe /passive` |
-| Target folder and desktop shortcut | `TANGENTA-0.96-x64-setup.exe /quiet INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
-| without drawing and background-removal models | `TANGENTA-0.96-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
-| only the recommended fonts | `TANGENTA-0.96-x64-setup.exe /quiet FONTS=Recommended` |
-| templates in all languages | `TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All` |
-| program only in German and French, templates in German and French | `TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr` |
-| for a school: "Simple", without the question | `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
-| Remove setup | `TANGENTA-0.96-x64-setup.exe /uninstall /quiet` |
-| MSI, no prompts | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
-| MSI with target folder | `msiexec /i TANGENTA-0.96-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
-| MSI without AI models | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
-| MSI without checking for new versions and without DirectML | `msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
-| MSI with French and Italian templates | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
-| MSI with the program only in German and English | `msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en` |
-| MSI with log file | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
-| Remove MSI | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
+| Setup, no prompts | `TANGENTA-0.95-x64-setup.exe /quiet` |
+| Setup with progress display only | `TANGENTA-0.95-x64-setup.exe /passive` |
+| Target folder and desktop shortcut | `TANGENTA-0.95-x64-setup.exe /quiet INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
+| without drawing and background-removal models | `TANGENTA-0.95-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
+| only the recommended fonts | `TANGENTA-0.95-x64-setup.exe /quiet FONTS=Recommended` |
+| templates in all languages | `TANGENTA-0.95-x64-setup.exe /quiet TEMPLATELANG=All` |
+| program only in German and French, templates in German and French | `TANGENTA-0.95-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr` |
+| for a school: "Simple", without the question | `TANGENTA-0.95-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
+| Remove setup | `TANGENTA-0.95-x64-setup.exe /uninstall /quiet` |
+| MSI, no prompts | `msiexec /i TANGENTA-0.95-x64.msi /qn` |
+| MSI with target folder | `msiexec /i TANGENTA-0.95-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
+| MSI without AI models | `msiexec /i TANGENTA-0.95-x64.msi /qn MODELS=None` |
+| MSI without checking for new versions and without DirectML | `msiexec /i TANGENTA-0.95-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
+| MSI with French and Italian templates | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI with the program only in German and English | `msiexec /i TANGENTA-0.95-x64.msi /qn UILANG=en` |
+| MSI with log file | `msiexec /i TANGENTA-0.95-x64.msi /qn /l*v C:\Temp\tangenta.log` |
+| Remove MSI | `msiexec /x TANGENTA-0.95-x64.msi /qn` |
 
 Further switches of the setup: `/lang 1033` selects the language of the setup (1031 German, 1033 English, 1036 French, 1040 Italian, 3082 Spanish, 2070 Portuguese, 2052 Chinese); `--modify`, `--repair` and `--uninstall` start directly with that choice. The setup accepts all properties in the table below and passes any other `PROPERTY=value` unchanged to the MSI. The setup also understands the properties in the table in mixed case (`InstallFolder` = `INSTALLFOLDER`); write properties that only the MSI knows in capitals.
 
@@ -146,8 +146,8 @@ Both files run on Macs with Apple silicon and with Intel processors:
 
 | File | Purpose |
 |---|---|
-| `TANGENTA-0.96-macos.pkg` | Installer; under **Customize** you choose templates, fonts and AI models |
-| `TANGENTA-0.96-macos.dmg` | only the program, to drag into the **Applications** folder |
+| `TANGENTA-0.95-macos.pkg` | Installer; under **Customize** you choose templates, fonts and AI models |
+| `TANGENTA-0.95-macos.dmg` | only the program, to drag into the **Applications** folder |
 
 With the `.pkg`, double-click the file and follow the installer. With the `.dmg`, open the disk image, drag TANGENTA into the **Applications** folder and start it from there.
 
@@ -165,18 +165,18 @@ xattr -dr com.apple.quarantine /Applications/TANGENTA.app
 Silent installation for IT, with all parts:
 
 ```sh
-sudo installer -pkg TANGENTA-0.96-macos.pkg -target /
+sudo installer -pkg TANGENTA-0.95-macos.pkg -target /
 ```
 
-The **Templates** part contains all four languages; TANGENTA shows the templates in the language of the user interface. For a selection, write the parts to a file with `installer -showChoiceChangesXML -pkg TANGENTA-0.96-macos.pkg > choices.xml`, adjust it and install with `-applyChoiceChangesXML choices.xml`. The fonts go to `/Library/Fonts/TANGENTA`, templates and models to `/Library/Application Support/Tangenta`.
+The **Templates** part contains all four languages; TANGENTA shows the templates in the language of the user interface. For a selection, write the parts to a file with `installer -showChoiceChangesXML -pkg TANGENTA-0.95-macos.pkg > choices.xml`, adjust it and install with `-applyChoiceChangesXML choices.xml`. The fonts go to `/Library/Fonts/TANGENTA`, templates and models to `/Library/Application Support/Tangenta`.
 
 ### Debian and Ubuntu
 
 There is one program package each for Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04, plus extra packages for all of them: the templates per language (`tangenta-templates-de`, `tangenta-templates-en`, `tangenta-templates-fr`, `tangenta-templates-it`), `tangenta-fonts` and `tangenta-models`. Qt 6.10 is included in the program package. Put the packages in one folder and install them in a terminal, for example with the German templates:
 
 ```sh
-sudo apt install ./tangenta_0.96-1~debian13_amd64.deb ./tangenta-templates-de_0.96-1_all.deb \
-     ./tangenta-fonts_0.96-1_all.deb ./tangenta-models_0.96-1_all.deb
+sudo apt install ./tangenta_0.95-1.debian13_amd64.deb ./tangenta-templates-de_0.95-1_all.deb \
+     ./tangenta-fonts_0.95-1_all.deb ./tangenta-models_0.95-1_all.deb
 ```
 
 Leave out any extra you do not want. Several template languages can be installed side by side; TANGENTA shows the templates in the language of the user interface (otherwise English). Remove: `sudo apt remove tangenta tangenta-templates-de tangenta-fonts tangenta-models`
@@ -188,8 +188,8 @@ Up to 0.94 there was a single package `tangenta-templates` with the German templ
 There is one program package each for Fedora 43 (`fc43`), AlmaLinux, Rocky Linux and RHEL 9 and 10 (`el9`, `el10`), openSUSE Tumbleweed (`suse.tw`) and openSUSE Leap 16 (`suse.lp160`), plus the same extra packages as for Debian (`tangenta-templates-de`, `-en`, `-fr`, `-it`, `tangenta-fonts`, `tangenta-models`):
 
 ```sh
-sudo dnf install ./tangenta-0.96-1.fc43.x86_64.rpm ./tangenta-templates-de-0.96-1.noarch.rpm \
-     ./tangenta-fonts-0.96-1.noarch.rpm ./tangenta-models-0.96-1.noarch.rpm
+sudo dnf install ./tangenta-0.95-1.fc43.x86_64.rpm ./tangenta-templates-de-0.95-1.noarch.rpm \
+     ./tangenta-fonts-0.95-1.noarch.rpm ./tangenta-models-0.95-1.noarch.rpm
 ```
 
 On openSUSE, use `sudo zypper install` with the same files. Remove: `sudo dnf remove tangenta` or `sudo zypper remove tangenta` (and the extra packages likewise).
@@ -202,19 +202,19 @@ For Arch, Mint, and all other systems with Flatpak. Templates (in all four langu
 
 | File | Contents |
 |---|---|
-| `TANGENTA-0.96-x86_64.flatpak` | downloads the other AI models from the internet when needed |
-| `TANGENTA-0.96-x86_64-models.flatpak` | with all AI models, no internet needed |
+| `TANGENTA-0.95-x86_64.flatpak` | downloads the other AI models from the internet when needed |
+| `TANGENTA-0.95-x86_64-models.flatpak` | with all AI models, no internet needed |
 
 Flatpak fetches the KDE runtime (Qt 6.10) from Flathub during installation.
 
 ```sh
-flatpak install --user TANGENTA-0.96-x86_64.flatpak
+flatpak install --user TANGENTA-0.95-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 How IT sets a shared template folder on Linux and macOS is described under [Template folders](12-dateien.md#template-folders-linux-mac).
 
-> **Tip:** To check that the downloaded files are unchanged, use the checksum file `SHA256SUMS-0.96.txt`: `sha256sum --ignore-missing -c SHA256SUMS-0.96.txt`
+> **Tip:** To check that the downloaded files are unchanged, use the checksum file `SHA256SUMS-0.95.txt`: `sha256sum --ignore-missing -c SHA256SUMS-0.95.txt`
 
 ## The first start {#first-start}
 

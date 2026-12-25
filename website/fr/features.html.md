@@ -110,6 +110,7 @@ De la première ligne à la feuille imprimée : tout ce que TANGENTA sait faire,
 - Traits de coupe et de pli, fond perdu
 - Étiquettes
 - PDF avec préréglages et contrôle préalable
+- Contrôle avant impression avec correction en un clic
 
 ### Automatiser
 
@@ -125,6 +126,9 @@ De la première ligne à la feuille imprimée : tout ce que TANGENTA sait faire,
 - Fenêtres ancrables en onglets ou empilées
 - Champs numériques qui calculent (297/2)
 - Recherche de police par une partie du nom
+- Perspective Simple avec modèles, mises en page et brandings
+- Thème de couleurs sombre
+- Recherche de commandes
 
 **01** / En détail
 

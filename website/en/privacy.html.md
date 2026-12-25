@@ -12,11 +12,11 @@ TANGENTA works on your computer. It collects no usage data, sends no crash repor
 
 **01** / By itself
 
-## Only the check for new versions.
+## Only the check for new versions, and only if you agree.
 
-A few seconds after each start, TANGENTA asks GitHub (api.github.com) for the latest version. GitHub receives the TANGENTA version number and, as with any connection, your IP address and your system language; nothing else. If a newer version is out, TANGENTA lets you know.
+If you agree, TANGENTA asks GitHub (api.github.com) for the latest version a few seconds after each start. GitHub receives the TANGENTA version number and, as with any connection, your IP address and your system language; nothing else. If a newer version is out, TANGENTA lets you know.
 
-To switch it off, clear **Check for new versions at startup** under **Tools › Options › Workspace › General**. **Help › Check for New Version …** still lets you check by hand.
+The Windows setup asks for your choice; on other systems TANGENTA asks once after the first start. Until you answer, it does not check. You can change the choice under **Tools › Options › Workspace › General** (**Check for new versions at startup**). **Help › Check for New Version …** always lets you check by hand. On Windows with a graphics card, the setup also downloads DirectML.dll from nuget.org during installation.
 
 **02** / Only when you ask
 

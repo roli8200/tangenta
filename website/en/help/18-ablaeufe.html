@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step by Step – User guide – TANGENTA</title>
+  <meta name="description" content="User guide: Step by Step">
+  <link rel="canonical" href="https://tangenta.ch/en/help/18-ablaeufe.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3be42caadb">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="../../en/feedback.html">Feedback</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Language">EN</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en" aria-current="true"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../en/download.html">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html" aria-current="page">Help</a><a href="../../en/download.html">Download</a><a href="../../en/feedback.html">Feedback</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Contents</h2><ol><li><a href="00-index.html">TANGENTA Help</a></li><li><a href="01-erste-schritte.html">Getting Started</a></li><li><a href="02-oberflaeche.html">The User Interface</a></li><li><a href="03-werkzeuge.html">Tools</a></li><li><a href="04-objekte.html">Editing Objects</a></li><li><a href="05-fuellung-kontur.html">Fill and Outline</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effects</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">AI Assistant and AI accounts</a></li><li><a href="10-bildersuche.html">Image Search</a></li><li><a href="11-seiten-ebenen.html">Pages, Layers, and Guides</a></li><li><a href="12-dateien.html">Files, Import, Export, and Printing</a></li><li><a href="13-anpassen.html">Customizing</a></li><li><a href="14-skripte.html">JavaScript Scripts</a></li><li><a href="15-tastenkuerzel.html">Shortcuts</a></li><li><a href="16-fragen.html">Frequently Asked Questions</a></li><li><a href="17-ci-projekte.html">CI and Projects</a></li><li class="current"><a href="18-ablaeufe.html" aria-current="page">Step by Step</a></li><li><a href="19-bitmap-effekte.html">Bitmap effects in detail</a></li><li><a href="20-optionen.html">Options in Detail</a></li><li><a href="21-einfach.html">Working in Simple</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="step-by-step">Step by Step</h1>
+<p>Some tasks need several commands in the right order: printing a booklet, creating a PDF for the print shop, publishing a document in several languages. This chapter takes you through these workflows from start to finish. Each workflow states the goal, the steps with the exact menu commands and typical mistakes; the linked sections explain the settings in detail.</p>
+<h2 id="workflows">Overview</h2>
+<table>
+<thead>
+<tr>
+<th>You want to …</th>
+<th>Workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>print a document on your printer</td>
+<td><a href="#workflow-print">Printing on your own printer</a></td>
+</tr>
+<tr>
+<td>send a PDF to a print shop</td>
+<td><a href="#workflow-print-pdf">Print-ready PDF for the print shop</a></td>
+</tr>
+<tr>
+<td>distribute pages on larger sheets for printing</td>
+<td><a href="#workflow-imposition">Imposition: which layout for what</a></td>
+</tr>
+<tr>
+<td>print a stapled booklet or brochure</td>
+<td><a href="#workflow-booklet">Saddle-stitched booklet</a></td>
+</tr>
+<tr>
+<td>put eight pages on one sheet and fold it</td>
+<td><a href="#workflow-signature">8-page signature</a></td>
+</tr>
+<tr>
+<td>print business cards or labels</td>
+<td><a href="#workflow-step-repeat">Business cards and labels on one sheet</a></td>
+</tr>
+<tr>
+<td>label folders or boxes, every label different</td>
+<td><a href="#workflow-label-spines">Labeling folder spines</a></td>
+</tr>
+<tr>
+<td>publish a document in several languages</td>
+<td><a href="#workflow-languages">Multilingual documents</a></td>
+</tr>
+<tr>
+<td>print letters, cards or signs with changing names</td>
+<td><a href="#workflow-print-merge">Print merge</a></td>
+</tr>
+<tr>
+<td>create a template for yourself or your company</td>
+<td><a href="#workflow-template">Creating and sharing a template</a></td>
+</tr>
+<tr>
+<td>design a book, a report or a magazine</td>
+<td><a href="#workflow-book">Books and long documents</a></td>
+</tr>
+<tr>
+<td>remove the background of a photo</td>
+<td><a href="#workflow-cutout">Cutting out an image</a></td>
+</tr>
+<tr>
+<td>turn a scanned logo into vectors</td>
+<td><a href="#workflow-trace">Tracing a logo or sketch</a></td>
+</tr>
+<tr>
+<td>gather all files for a print shop or colleagues</td>
+<td><a href="#workflow-collect">Collecting files for handover</a></td>
+</tr>
+<tr>
+<td>create images for a website or social media</td>
+<td><a href="#workflow-web">Exporting for the web and social media</a></td>
+</tr>
+<tr>
+<td>design a flyer quickly, without the many tools</td>
+<td><a href="#workflow-flyer-simple">Designing a flyer in "Simple"</a></td>
+</tr>
+<tr>
+<td>make photos that are too small sharper for printing</td>
+<td><a href="#workflow-upscale">Upscaling images for print</a></td>
+</tr>
+<tr>
+<td>show numbers from Excel or Calc as a chart</td>
+<td><a href="#workflow-chart">Creating a chart from an Excel or Calc table</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="workflow-print">Printing on your own printer</h2>
+<p>You want to print a document on your office or home printer, all of it or individual pages, single-sided or double-sided.</p>
+<ol>
+<li>Choose <strong>File &gt; Print …</strong> (<code>Ctrl+P</code>). The print dialog opens; on the right, the preview shows the sheet as it will appear on paper.</li>
+<li>Under <strong>General</strong>, choose the <strong>Printer</strong>. The <strong>Paper</strong> follows the page: with <strong>Page: Match Orientation</strong> (the default), landscape pages go onto landscape paper, even if portrait and landscape alternate in the same job.</li>
+<li>Choose the <strong>Print Range</strong>: <strong>All Pages</strong>, the <strong>Current Page</strong>, the <strong>Selection</strong> or <strong>Pages:</strong> with an entry such as <code>1-3, 5</code>. With <strong>Odd Only</strong> and <strong>Even Only</strong> you print double-sided by hand.</li>
+<li>Set the <strong>Copies</strong> and, if the printer can do it, <strong>Duplex:</strong> on the <strong>Layout</strong> tab (<strong>Long Edge</strong> for portrait pages, <strong>Short Edge</strong> for landscape).</li>
+<li>On the <strong>Color</strong> tab, choose <strong>Color</strong>, <strong>Grayscale</strong> or <strong>Black and White</strong>. The <strong>Problems</strong> tab warns you if, for example, a page is larger than the paper and would be cut off; a click shows the spot in the document.</li>
+<li>Click <strong>Print</strong>. <strong>Print Preview</strong> shows the large preview beforehand; <strong>Apply</strong> remembers the settings without printing.</li>
+</ol>
+<p><strong>Paper and page size:</strong> By default, TANGENTA prints at actual size (100%), centered on the paper. If the page is larger than the paper, choose <strong>Fit to Paper</strong> (reduces it) or a larger paper under <strong>Paper:</strong> (<strong>Layout</strong> tab). If you usually print only the current page, check <strong>Print only the current page by default</strong> under <strong>Tools &gt; Options … &gt; Global &gt; Print</strong>. You save recurring settings at the bottom as a <strong>Print style</strong>.</p>
+<p><strong>Colors:</strong> TANGENTA passes the colors of the document (RGB) to the printer driver; you set color adjustments such as economy mode under <strong>Printer Settings …</strong>. TANGENTA converts grayscale and black and white itself. Bright screen colors often look duller on paper.</p>
+<p><strong>Labels and folded cards:</strong> If a label sheet is selected under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong>, each page goes onto the next label. A layout under <strong>Document &gt; Layout</strong> (<strong>Book</strong>, <strong>Booklet</strong>, <strong>Tent Card</strong>, <strong>Side-Fold</strong>, <strong>Top-Fold</strong>, <strong>Parallel Fold</strong>) distributes several pages on one sheet. See <a href="12-dateien.html#labels">Labels</a>.</p>
+<p>More information: <a href="12-dateien.html#dlg-print">Printing</a>.</p>
+<h2 id="workflow-print-pdf">Print-ready PDF for the print shop</h2>
+<p>You want to have a poster, a flyer or a calendar printed professionally. Print shops usually require a PDF in the <strong>final format plus bleed</strong>: whatever is meant to reach the edge is printed a few millimeters larger all around and trimmed off afterwards. This way no white sliver remains at the edge.</p>
+<p><strong>Preparing the document</strong></p>
+<ol>
+<li>Create the document in the <strong>final format</strong> right away (for example A4 or 85 x 55 mm), with <strong>File &gt; New</strong> or in the property bar with no object selected.</li>
+<li>Ask the print shop for the <strong>bleed</strong> (often 2 or 3 mm). Enter it under <strong>Tools &gt; Options … &gt; Document &gt; Page Size</strong> in <strong>Bleed:</strong> and turn on <strong>Show bleed area</strong>: a dashed red line now shows how far images and areas must extend beyond the page edge.</li>
+<li>Drag background images and color areas that should reach the edge <strong>up to the dashed line</strong>. Important text and logos, on the other hand, keep a few millimeters away from the page edge.</li>
+<li>Check the images: for print they need about 300 dpi at the printed size. An image that you enlarge a lot becomes blurred. Upscale images that are too small as described in <a href="#workflow-upscale">Upscaling images for print</a>.</li>
+</ol>
+<p><strong>Writing the PDF</strong></p>
+<p>There are two ways; ask the print shop what it requires.</p>
+<ul>
+<li><strong>Final format + bleed</strong> (imposition; in CMYK or as PDF/X if required):<ol>
+<li>Open <strong>File &gt; Imposition …</strong> and choose <strong>Prepare for print (final format + bleed)</strong> under <strong>Layout:</strong>.</li>
+<li>Set <strong>Bleed:</strong> (suggested 2 mm) and leave <strong>Size:</strong> at <strong>Original size (100 %)</strong> if the document was created in the final format.</li>
+<li>Leave <strong>Fill missing bleed (mirror the page edge)</strong> turned on: where an image or area ends exactly at the page edge, TANGENTA mirrors the outermost edge into the bleed.</li>
+<li><strong>Save as PDF …</strong>; the suggested name is "… – print-ready.pdf". Each page becomes a separate PDF sheet with the final format (TrimBox) and bleed (BleedBox), without crop marks. If the print shop requires CMYK or PDF/X, choose <strong>Prepress</strong> or <strong>PDF/X-3</strong> under <strong>PDF preset:</strong> in the save window; <strong>Settings …</strong> opens the remaining PDF settings.</li>
+</ol>
+</li>
+<li><strong>CMYK or PDF/X</strong> (if the print shop explicitly requires it):<ol>
+<li><strong>File &gt; Share as PDF …</strong>, under <strong>PDF preset:</strong> choose <strong>Prepress</strong>, <strong>PDF/X-1a</strong> or <strong>PDF/X-3</strong> and open <strong>Settings …</strong>.</li>
+<li><strong>Prepress</strong> tab: turn on <strong>Bleed limit:</strong> and enter the bleed; <strong>Crop marks</strong> and the other <strong>Printer's Marks</strong> only if the print shop wants them.</li>
+<li><strong>Color</strong> tab: <strong>Output colors as:</strong> <strong>CMYK</strong>.</li>
+<li><strong>Objects</strong> tab: leave <strong>Embed fonts in document</strong> turned on (or <strong>Export all text as curves</strong> if the print shop does not want fonts).</li>
+<li>Last tab (<strong>No Issues</strong> or <strong>Issues</strong>): preflight reports, for example, images below 150 dpi, hairlines below 0.1 mm, the conversion from RGB to CMYK or a missing Ghostscript. Fix what you can and click <strong>OK</strong>.</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p><strong>Caution:</strong> CMYK, PDF/X, bookmarks and passwords require Ghostscript. If it is missing, TANGENTA still writes the PDF, but without these parts; preflight tells you beforehand.</p>
+</blockquote>
+<p><strong>Checking before sending</strong></p>
+<ul>
+<li>Open the PDF in a PDF program and check every page: do images reach into the bleed? Is anything important too close to the edge?</li>
+<li>Are the page count and order correct? Print shops want single pages, not an imposed booklet, unless agreed otherwise.</li>
+<li>If you will need the open file again later, or someone else will continue working on it, put everything in one folder with <a href="#workflow-collect">Collecting files for handover</a>.</li>
+</ul>
+<p>More information: <a href="12-dateien.html#print-ready">Prepare for print</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>.</p>
+<h2 id="workflow-imposition">Imposition: which layout for what</h2>
+<p>Imposition means distributing the pages on larger printing sheets so that printing, folding and trimming produce the desired product. Everything happens under <strong>File &gt; Imposition …</strong>; the document itself stays unchanged.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Purpose</th>
+<th>Workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prepare for print (final format + bleed)</strong></td>
+<td>PDF for the print shop, each page separately</td>
+<td><a href="#workflow-print-pdf">Print-ready PDF</a></td>
+</tr>
+<tr>
+<td><strong>Booklet – saddle stitching (2 pages per sheet side)</strong></td>
+<td>booklet, brochure, program booklet: nest the sheets, fold them in the middle and staple them</td>
+<td><a href="#workflow-booklet">Booklet</a></td>
+</tr>
+<tr>
+<td><strong>8-page signature – right-angle fold (4 pages per sheet side)</strong></td>
+<td>small formats (A6 from A4, A5 from A3): one sheet is folded twice</td>
+<td><a href="#workflow-signature">Signature</a></td>
+</tr>
+<tr>
+<td><strong>Multiple-up (pages in sequence)</strong></td>
+<td>several different pages on one sheet, e.g. four A6 cards on A4</td>
+<td>choose columns and rows, print, cut</td>
+</tr>
+<tr>
+<td><strong>Repeat the layout (e.g. business cards)</strong></td>
+<td>the same page as many times as possible on one sheet</td>
+<td><a href="#workflow-step-repeat">Business cards</a></td>
+</tr>
+<tr>
+<td><strong>Single pages (with bleed and marks)</strong></td>
+<td>each page on a larger sheet with crop marks, for trimming yourself</td>
+<td>choose paper larger than the page</td>
+</tr>
+</tbody>
+</table>
+<p>For every layout:</p>
+<ol>
+<li><strong>Paper:</strong> the sheet size in the printer (for example <strong>A4</strong> or <strong>SRA3</strong>). TANGENTA chooses portrait or landscape itself.</li>
+<li><strong>Pages:</strong> from … <strong>to</strong> … – which pages of the document.</li>
+<li><strong>Size:</strong> <strong>Original size (100 %)</strong>, <strong>Fit to paper</strong>, a target format such as <strong>To A5 (148 x 210 mm)</strong> or <strong>Custom</strong>. If the pages do not fit, TANGENTA offers a button to reduce them.</li>
+<li>The preview on the right shows each sheet; <strong>Back</strong> and <strong>Next</strong> (or <code>Page Up</code>/<code>Page Down</code>) page through the sheets, with front and back for double-sided layouts. Below it you see how many sheets result and how to process them further.</li>
+<li><strong>Print …</strong> sends the sheets to the printer, <strong>Save as PDF …</strong> writes them to a file.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> Print one sheet as a test on ordinary paper, fold it and check the order and position before you print the whole run.</p>
+</blockquote>
+<p>More information: <a href="12-dateien.html#dlg-imposition">Imposition</a>.</p>
+<h2 id="workflow-booklet">Saddle-stitched booklet</h2>
+<p>You want to print a stapled booklet, for example an A5 program booklet on A4 paper: four pages on each sheet, the sheets nested inside each other, folded in the middle and stapled.</p>
+<ol>
+<li><strong>Page count:</strong> A booklet always has a multiple of 4 pages (4, 8, 12 …), because each sheet carries four pages. If pages are missing, TANGENTA adds blank pages at the end; it is better to plan yourself where blank pages should go (for example on the inside of the cover).</li>
+<li><strong>Format:</strong> Create the pages in the final format, here A5. A finished A4 document can also be reduced (step 5). With <a href="11-seiten-ebenen.html#book-view">Book view</a> you see the spreads as in the finished booklet.</li>
+<li>Open <strong>File &gt; Imposition …</strong> and choose <strong>Booklet – saddle stitching (2 pages per sheet side)</strong> under <strong>Layout:</strong>.</li>
+<li><strong>Paper:</strong> <strong>A4 (210 x 297 mm)</strong>. TANGENTA places the two A5 pages side by side on landscape A4.</li>
+<li><strong>Size:</strong> <strong>Original size (100 %)</strong> for A5 pages; for A4 pages choose <strong>To A5 (148 x 210 mm)</strong>.</li>
+<li><strong>Duplex flip:</strong> <strong>on the short edge</strong> – this is how a printer turns landscape A4 in double-sided printing. TANGENTA sets the printer accordingly when printing.</li>
+<li><strong>Creep:</strong> In thick booklets (many sheets or heavy paper), the inner sheets push outward after folding. A creep of a few tenths of a millimeter moves the pages of the inner sheets toward the spine. For thin booklets, leave it at 0.</li>
+<li>Check the front and back of each sheet in the preview. Below the preview you see, for example, "2 sheets, double-sided" and the instructions for gathering the sheets.</li>
+<li><strong>Print …</strong> (double-sided) or <strong>Save as PDF …</strong>.</li>
+<li>After printing, <strong>nest the sheets inside each other in the printed order</strong>, fold them in the middle and staple them in the fold.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> If your printer cannot print double-sided, save the sheets as a PDF. In the PDF, each front is followed by its back; from a PDF program, first print the odd pages, put the stack back in turned over and print the even pages. Try out turning the stack with one sheet.</p>
+<p><strong>Tip:</strong> Do not send an imposed booklet to a print shop, but a <a href="#workflow-print-pdf">print-ready PDF</a> with single pages; the print shop does the imposition.</p>
+</blockquote>
+<h2 id="workflow-signature">8-page signature</h2>
+<p>You want to print small pages economically, for example an A6 booklet on A4 or an A5 booklet on A3: one sheet carries four pages on each side and is folded twice (right-angle fold).</p>
+<ol>
+<li>Create the document in the final format; the page count is a multiple of 8 (TANGENTA adds missing pages as blank pages).</li>
+<li><strong>File &gt; Imposition …</strong>, <strong>Layout:</strong> <strong>8-page signature – right-angle fold (4 pages per sheet side)</strong>, <strong>Paper:</strong> for example <strong>A4 (210 x 297 mm)</strong> for A6 pages.</li>
+<li><strong>Signatures:</strong> <strong>nested (saddle stitch)</strong> if several signatures are inserted into each other and stapled, or <strong>stacked (perfect binding)</strong> if they are stacked and bound.</li>
+<li><strong>Spacing:</strong> for a signature, this is the head trim that is cut off after folding.</li>
+<li><strong>Duplex flip:</strong> the way your printer turns the sheet; <strong>Creep</strong> as for the booklet.</li>
+<li><strong>Print …</strong> or <strong>Save as PDF …</strong>.</li>
+<li>Fold each sheet first crosswise (heads together), then lengthwise. Depending on your choice, insert several signatures into each other and staple them, or stack them in order and bind them, then trim them at the head and fore edge.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> Some pages are upside down on the sheet; that is correct. Do not change the rotation, but check the order on a folded test sheet.</p>
+</blockquote>
+<h2 id="workflow-step-repeat">Business cards and labels on one sheet</h2>
+<p>You want to print a business card, a name badge or a label several times on one sheet.</p>
+<p><strong>On normal paper or card, cut afterwards</strong></p>
+<ol>
+<li>Create the document in the final format, for example 85 x 55 mm. For a back side, create a second page.</li>
+<li><strong>File &gt; Imposition …</strong>, <strong>Layout:</strong> <strong>Repeat the layout (e.g. business cards)</strong>.</li>
+<li><strong>Paper:</strong> for example <strong>A4 (210 x 297 mm)</strong> or <strong>SRA3</strong>. With <strong>Columns / rows:</strong> at <strong>auto</strong>, TANGENTA fits as many cards as possible; otherwise enter the number yourself.</li>
+<li><strong>Spacing:</strong> between the cards; <strong>Bleed:</strong> if the card is colored up to the edge.</li>
+<li><strong>Marks:</strong> <strong>Crop Marks</strong> show where to cut.</li>
+<li>Each page fills its own sheet: sheet 1 is the front, sheet 2 the back. Print the back onto the back of the same sheet and first check the position with a test print held against the light.</li>
+<li><strong>Print …</strong> or <strong>Save as PDF …</strong>, then cut along the crop marks.</li>
+</ol>
+<p><strong>On a label sheet</strong></p>
+<ol>
+<li>Under <strong>Tools &gt; Options … &gt; Document &gt; Label</strong>, choose <strong>Labels</strong> and look for your sheet in the <strong>Label types</strong> tree, for example with the article number from the package ("L7160") or the size ("70 x 37"). If it is missing, enter the dimensions with <strong>Customize Label …</strong> and save them as a custom label. With <strong>OK</strong>, the pages become the size of one label.</li>
+<li>Design one page for each label. If all labels are to be the same, set <strong>Each page:</strong> to <strong>fills the whole sheet</strong> under <strong>When Printing</strong>; otherwise each page yields one label.</li>
+<li>If the sheet has already been started, enter the first free label under <strong>Start at label no.:</strong>.</li>
+<li><strong>File &gt; Print …</strong>: each page goes onto its label. As a file: <strong>File &gt; Export …</strong> as PDF, <strong>Label Sheets (for Printing)</strong>.
+For addresses from a table: <a href="12-dateien.html#dlg-print-merge">Print merge</a>; each record goes onto the next label. The easiest way is <strong>File &gt; New Labels …</strong> (in "Simple" and "Advanced"): choose the purpose <strong>Addresses</strong>, then <strong>Import …</strong> in the <strong>Labels</strong> tab or docker, or under <strong>Tools &gt; Labels &gt; Import List …</strong>; in the dialog you check the column headings, and the columns appear as placeholders in the label, see <a href="21-einfach.html#simple-labels">Labels</a>.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> First print on ordinary paper and hold it against the light on top of a label sheet. If the printer prints offset, correct <strong>Left margin</strong> and <strong>Top margin</strong> under <strong>Customize Label …</strong>. For the test print, turn on <strong>Print label borders too</strong>.</p>
+</blockquote>
+<p>More information: <a href="12-dateien.html#labels">Labels</a>, <a href="12-dateien.html#dlg-imposition">Imposition</a>.</p>
+<h2 id="workflow-label-spines">Labeling folder spines</h2>
+<p>You want to label ten folder spines: each has a different title, one has a different color, all have the same year. In "Simple" you do this label by label in the <strong>Labels</strong> tab; in the other perspectives, the same applies in the <strong>Labels</strong> docker.</p>
+<ol>
+<li><strong>Create the labels:</strong> Choose <strong>File &gt; New Labels …</strong>, the purpose <strong>Folder Spines</strong>, the sheet (type the number from the package into the search field) and <strong>Create</strong>. Under <strong>3  Design</strong>, <strong>Applies to</strong> is already set to <strong>Only This One</strong>.</li>
+<li><strong>Write label 1:</strong> Type "Invoices" and "2027" on the label. The list in the <strong>Labels</strong> tab fills itself.</li>
+<li><strong>Change something for all:</strong> For the year, choose <strong>All</strong> under <strong>Applies to</strong>; then it applies to all folders. Afterwards choose <strong>Only This One</strong> again.</li>
+<li><strong>More labels:</strong> Press <code>Ctrl+Enter</code> (or the <strong>New Label</strong> icon above the table) and type "Receipts" over the selected text. Continue like this up to label 10. You can paste several titles at once into the list with <code>Ctrl+V</code>.</li>
+<li><strong>Make one label different:</strong> Page with <strong>‹ ›</strong> above the list (or click in the sheet) to "Taxes", choose red and type "2026". The label then has a dot in the sheet; <strong>Like the Others</strong> takes back the own color; the typed year belongs to the data of the list and stays there (change it in the list if needed).</li>
+<li><strong>Partly used sheet:</strong> Under <strong>4  Print</strong>, click the pencil next to <strong>Used Positions</strong>. The button stays pressed in blue and a blue info bar appears: click the positions that already have labels on them and finish with <strong>Done</strong>. Afterwards it shows how many positions are already used, for example "Used positions: 2".</li>
+<li><strong>Print:</strong> First <strong>Test Print</strong> on ordinary paper, then <strong>Print …</strong>. With ten labels and 7 per sheet, you get 2 sheets (7 and 3 labels); the rest stays free.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> If other labels have their own color and you change the color with <strong>All</strong>, they keep their own and TANGENTA names them under the section <strong>3  Design</strong>; the label you change from joins the new color. <strong>Change there too</strong> applies the new color there as well.</p>
+</blockquote>
+<p>More information: <a href="21-einfach.html#simple-labels">Labels in "Simple"</a>, <a href="21-einfach.html#simple-labels-strip">Section 3 "Design"</a>, <a href="12-dateien.html#labels">Labels</a>.</p>
+<h2 id="workflow-languages">Multilingual documents</h2>
+<p>You want to publish a brochure, a menu or instructions in several languages, with a shared layout and one PDF per language.</p>
+<ol>
+<li><strong>Finish the original:</strong> First design the document completely in the original language. Paragraph styles and linked text frames help, because translated texts are often longer.</li>
+<li><strong>Create a language:</strong> <strong>Layout &gt; Languages &gt; New Language …</strong>. The first time, choose the language of the original under <strong>Document language:</strong>, then the target language under <strong>New language:</strong>.</li>
+<li><strong>Have it translated:</strong> With <strong>Translate all pages with AI right away</strong>, TANGENTA translates all pages immediately; this requires an AI account under <strong>Tools &gt; Options … &gt; Global &gt; AI</strong>. Without the check mark, copies of the original are created, which you translate yourself or later with <strong>Translate page</strong> or <strong>Translate all pages</strong> (in the language bar above the ruler or under <strong>Layout &gt; Languages</strong>).</li>
+<li><strong>Check:</strong> Switch between the languages with the tabs of the language bar. A green dot means translated, gray not translated yet, orange out of date. <strong>Languages Side by Side</strong> shows the original and the translation next to each other. Watch out for overfull text frames, hyphenation and line breaks; make corrections directly on the page of the respective language.</li>
+<li><strong>Change later:</strong> If you then change the original, the translation is marked as out of date and the changed spots are framed. <strong>Translate changes</strong> takes over only these spots; your corrections in the translation are kept.</li>
+<li><strong>Output:</strong> For multilingual documents, <strong>File &gt; Share as PDF …</strong> asks: <strong>All languages (one PDF each)</strong> writes, for example, <code>brochure-de-CH.pdf</code> and <code>brochure-en-US.pdf</code>, <strong>Only …</strong> only the language shown. Printing and exporting use the language shown.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> New, deleted and moved pages apply to all languages, as do the master page and the page size. So set up the page structure completely before you translate.</p>
+<p><strong>Tip:</strong> Have the AI translation proofread by someone who knows the language well, especially for advertising copy and technical terms.</p>
+</blockquote>
+<p>More information: <a href="11-seiten-ebenen.html#languages">Multilingual documents</a>.</p>
+<h2 id="workflow-print-merge">Print merge</h2>
+<p>You want to print the same document several times with changing details, for example invitations with names, name badges or numbered vouchers.</p>
+<ol>
+<li><strong>Prepare the data:</strong> Create a table in a spreadsheet: the field names in the first row (for example FirstName, Name, Company), and one record per row below. Save it as a <strong>CSV file</strong>.</li>
+<li><strong>Insert placeholders:</strong> In the texts of the document, write the field names in curly braces, for example "Dear {FirstName} {Name}". The spelling must match the first row of the table exactly.</li>
+<li>Open <strong>File &gt; Print merge …</strong> and choose <strong>Open data table …</strong>.</li>
+<li><strong>Check:</strong> The dialog lists the placeholders in the document and reports those for which there is no column. With <strong>Preview record:</strong> or a click in the table, you see a record on the drawing area; watch out for long names that do not fit in the frame. <strong>Show placeholders</strong> shows the fields again.</li>
+<li><strong>Selection:</strong> If needed, limit the output under <strong>Records:</strong>, for example "1-3, 7"; empty means all.</li>
+<li><strong>Output:</strong> <strong>Save as PDF …</strong> writes all records into one PDF (each record with all pages), <strong>Print …</strong> sends them to the printer.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> Print merge outputs each page on a separate sheet. For several name badges or addresses on one sheet, first choose the <a href="12-dateien.html#labels">label sheet</a> under <strong>Document &gt; Label</strong>: then each record goes onto the next label.</p>
+</blockquote>
+<p>More information: <a href="12-dateien.html#dlg-print-merge">Print merge</a>.</p>
+<h2 id="workflow-template">Creating and sharing a template</h2>
+<p>You want to use a letterhead, a flyer or an invoice again and again, for yourself or for everyone in the company.</p>
+<ol>
+<li><strong>Design:</strong> Set up the document the way every new document should start: page size, master page (logo, footer), styles, placeholder texts.</li>
+<li><strong>Date fields:</strong> Where the current date should appear, write fields in square brackets, for example "London, [D] [MMM] [YYYY]". TANGENTA fills in today's date when the template is opened.</li>
+<li><strong>Save:</strong> <strong>File &gt; Save as Template …</strong> suggests your own template folder. If you put the template in a subfolder, it appears in the template dialog under this category (for example "Letters"). TANGENTA saves a preview image of the first page with it; the open document keeps its name.</li>
+<li><strong>Try it out:</strong> <strong>File &gt; New from Template …</strong> opens the template dialog. A double-click creates a new, untitled document; the template stays unchanged.</li>
+<li><strong>For everyone in the company:</strong> Copy the <code>.vte</code> file into the <strong>global template folder</strong> (the folder under <strong>Tools &gt; Options … &gt; Global &gt; Templates</strong>, on Windows by default <code>C:\ProgramData\Tangenta\Vorlagen</code>; only administrators have write access there). If your account may write there, the save dialog of <strong>Save as Template …</strong> names the folder in its title, and you save directly into it. IT can instead specify a network folder for all computers, see <a href="12-dateien.html#template-folders">Template folders</a>.</li>
+<li><strong>Languages:</strong> In the global folder, the bundled templates have language folders (<code>de</code>, <code>en</code>, <code>fr</code>, <code>it</code>); a subfolder inside them only appears with that interface language. A category folder directly in the template folder appears with all languages.</li>
+<li><strong>Change:</strong> Create a document from the template, adjust it and save it with <strong>Save as Template …</strong> under the same name.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> A document created from a template is a new document. <strong>File &gt; Save</strong> therefore asks for a name and writes an ordinary <code>.vek</code> file; the template itself only changes with <strong>Save as Template …</strong>.</p>
+</blockquote>
+<p>More information: <a href="12-dateien.html#templates">Templates</a>.</p>
+<h2 id="workflow-book">Books and long documents</h2>
+<p>You want to design a report, a magazine or a book with many pages, with page numbers, headers and a table of contents.</p>
+<ol>
+<li><strong>Create:</strong> <strong>File &gt; New</strong> with the "Create a New Document" dialog (if necessary, turn on "Show 'New Document' dialog box" under <strong>Tools &gt; Options … &gt; Workspace &gt; General</strong>): page format, <strong>Number of pages:</strong> and <strong>Page view:</strong> <strong>Book view (book, booklet)</strong>. For a stapled booklet, choose a page count divisible by 4.</li>
+<li><strong>Styles:</strong> In the <strong>Styles</strong> docker (<strong>Window &gt; Dockers &gt; Styles</strong>), create paragraph styles, for example "Heading 1", "Heading 2" and "Body text". If you use styles, you can later change the entire design in one place.</li>
+<li><strong>Master page:</strong> Place what should appear on every page (header, logo, frame) on the page and move it to the master page with <strong>Arrange &gt; Move to Master Page</strong>.</li>
+<li><strong>Page numbers:</strong> <strong>Layout &gt; Insert page number &gt; On all pages</strong> adds a running page number. You place a running head (the current chapter heading) on the master page as a variable with <strong>Text &gt; Insert</strong>.</li>
+<li><strong>Body text:</strong> Long texts flow from page to page through linked paragraph text frames (see <a href="06-text.html">Linking paragraph text frames</a>); a <strong>baseline grid</strong> keeps the lines of neighboring columns at the same height.</li>
+<li><strong>Table of contents:</strong> On the desired page, choose <strong>Layout &gt; Table of contents …</strong>, check the paragraph styles of the headings and choose the levels. The page numbers stay up to date by themselves; after headings have changed, <strong>Layout &gt; Update tables of contents</strong> fetches the new texts.</li>
+<li><strong>References:</strong> Insert "see page 12" with <strong>Text &gt; Insert &gt; Cross-reference …</strong>; the page number follows the target.</li>
+<li><strong>Check:</strong> <strong>View &gt; Book View</strong> shows the spreads as in the printed book, and <a href="06-text.html#dlg-spell">spell checking</a> checks the whole document.</li>
+<li><strong>Output:</strong> as a <a href="#workflow-print-pdf">print-ready PDF</a> for the print shop, or print it yourself as a <a href="#workflow-booklet">booklet</a>.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> In book view, objects may extend across the gutter (the middle), for example an image across two pages. For text across the gutter, leave a small gap in the middle.</p>
+</blockquote>
+<p>More information: <a href="11-seiten-ebenen.html#book-view">Book view</a>, <a href="11-seiten-ebenen.html#text-variables">Text variables</a>, <a href="11-seiten-ebenen.html#toc">Table of contents</a>, <a href="06-text.html#docker-styles">Styles</a>.</p>
+<h2 id="workflow-cutout">Cutting out an image</h2>
+<p>You want to separate a person or an object from a photo so that the background disappears, for example for a flyer.</p>
+<ol>
+<li>Select the image and open <strong>Bitmaps &gt; Cutout Assistant …</strong>.</li>
+<li><strong>With AI:</strong> At the top, choose the <strong>Method</strong> (<strong>Local, pixel-accurate (offline)</strong> on your computer or via OpenAI) and click <strong>Cut Out with AI</strong>. The first time you cut out locally, TANGENTA downloads the model once.</li>
+<li><strong>Check:</strong> Under <strong>Background</strong>, switch between a light and a dark background and zoom in on the edges. Hair and fine edges show errors best on <strong>Black</strong> and <strong>White</strong>.</li>
+<li><strong>Touch up:</strong> If something is missing or background has remained, paint a band over the edge with <strong>Draw Edge</strong>, remove too much with the <strong>Eraser</strong> and fill again with <strong>Fill</strong>. Without AI you proceed the same way: a band over the whole edge, fill the inside, <strong>Preview</strong>.</li>
+<li><strong>Edges:</strong> <strong>Remove color fringe</strong> against remnants of the old background in hair, <strong>Shift edge</strong> against light or dark fringes.</li>
+<li><strong>Result:</strong> <strong>Cutout</strong> replaces the image with the subject, <strong>Cutout and original image</strong> places the subject over the unchanged photo. <strong>OK</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> If the painted edge has a gap, <strong>Fill</strong> fills almost the whole image. Undo the step (<code>Ctrl+Z</code>), close the gap and fill again.</p>
+</blockquote>
+<p>More information: <a href="08-bitmaps.html#dlg-cutout-assistant">Cutout Assistant</a>.</p>
+<h2 id="workflow-trace">Tracing a logo or sketch</h2>
+<p>You have a logo only as an image (scan, photo, small PNG file) or a hand sketch and want to turn it into vectors that can be enlarged and edited at will.</p>
+<ol>
+<li><strong>Import the image</strong> (<strong>File &gt; Import …</strong>) and select it. The larger and cleaner the scan, the better the result; straighten a crookedly scanned sheet beforehand with <strong>Bitmaps &gt; Straighten Image …</strong>.</li>
+<li><strong>Areas (logo):</strong> <strong>Bitmaps &gt; Outline Trace &gt; Logo</strong> (for fine details <strong>Detailed Logo</strong>). In the <strong>SuperTrace</strong> dialog:<ul>
+<li>Turn on <strong>Remove background</strong> so that the white background does not become an area.</li>
+<li>Use <strong>Detail</strong> and <strong>Smoothing</strong> to balance accuracy against smooth shapes; on the <strong>Colors</strong> tab, set the <strong>Number of colors</strong> to the colors of the logo and <strong>Merge</strong> similar colors.</li>
+<li><strong>Group objects by color</strong> helps with recoloring later.</li>
+<li><strong>OK</strong> creates the curves as a group.</li>
+</ul>
+</li>
+<li><strong>Lines (sketch, plan, signature):</strong> <strong>Bitmaps &gt; Centerline Trace …</strong> turns strokes into open lines with the measured stroke width; in the <strong>SuperTrace</strong> dialog there is also the <strong>Trace type</strong> <strong>Centerline (strokes)</strong> for this.</li>
+<li><strong>Quickly without a dialog:</strong> <strong>Bitmaps &gt; Quick Trace</strong> uses the preset from <strong>Tools &gt; Options … &gt; Workspace &gt; SuperTrace</strong>.</li>
+<li><strong>Finishing:</strong> Move the result next to the original and compare. Edit individual curves with the <a href="04-objekte.html">Shape</a> tool; delete the image when you no longer need it (or turn on <strong>Delete original image</strong> in the dialog).</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> For cutting plotters and lasers, choose <strong>Contour lines (outlines only)</strong> as the <strong>Trace type</strong>.</p>
+</blockquote>
+<p>More information: <a href="08-bitmaps.html#dlg-trace">SuperTrace</a>, <a href="08-bitmaps.html#trace-centerline">Centerline trace</a>.</p>
+<h2 id="workflow-collect">Collecting files for handover</h2>
+<p>You want to give a document to a print shop, an agency or another computer, with everything that belongs to it.</p>
+<ol>
+<li>Save the document.</li>
+<li>Choose <strong>File &gt; Collect for output …</strong> and a target folder. TANGENTA creates the folder "‹Name› – Output" in it.</li>
+<li>It contains: a copy of the document (<code>.vek</code>), a PDF of all pages, the folders "Fonts" (all font files used), "Images" (the images in their original form), "Linked documents" for placed pages, and the report "Output-Info.txt".</li>
+<li>Read the message at the end: it names fonts for which no font file could be found and images with low resolution (below 200 dpi). Replace such images, upscale them as described in <a href="#workflow-upscale">Upscaling images for print</a> or clarify this with the recipient.</li>
+<li>Pack the folder (for example as a ZIP file) and send it.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> Check the license of the fonts before you pass on font files. A PDF without font files is often enough: in the <a href="#workflow-print-pdf">print-ready PDF</a>, the fonts are embedded.</p>
+</blockquote>
+<p>More information: <a href="12-dateien.html#collect-output">Collect for output</a>.</p>
+<h2 id="workflow-web">Exporting for the web and social media</h2>
+<p>You want to create a graphic, a post or a banner as an image for a website or social media.</p>
+<ol>
+<li><strong>Set up the format:</strong> Create the page in the aspect ratio the platform requires, for example square for an image of 1080 x 1080 pixels. In the property bar (nothing selected), you can also choose <strong>Pixels</strong> under <strong>Units:</strong>.</li>
+<li><strong>Design:</strong> Keep important text a little away from the edge; some platforms crop the edges or place buttons over them.</li>
+<li><strong>Export:</strong> <strong>File &gt; Export …</strong> (<code>Ctrl+E</code>), choose the file type:<ul>
+<li><strong>PNG</strong> for graphics, logos and text, also with <strong>Transparent Background</strong>;</li>
+<li><strong>JPEG</strong> for photos, <strong>Quality</strong> around 80–90%;</li>
+<li><strong>WebP</strong> for websites (small, also with transparency);</li>
+<li><strong>SVG</strong> for logos and symbols on websites that should scale sharply.</li>
+</ul>
+</li>
+<li>In the <strong>Export – …</strong> dialog, enter the required number of pixels under <strong>Width</strong>; <strong>Height</strong> and <strong>Resolution</strong> adjust, and the aspect ratio is kept. <strong>Selected Objects Only</strong> outputs only the selection, for example a single logo.</li>
+<li><strong>Color mode:</strong> <strong>RGB Color (24-bit)</strong> for screens.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> <strong>File &gt; Publish to the Web: HTML …</strong> writes several pages as a small website.</p>
+<p><strong>Tip:</strong> In "Simple" it is quicker: <strong>Resize …</strong> turns a poster into an Instagram post (1080 × 1350 px), for example, and <strong>File &gt; Download … &gt; PNG image</strong> writes each page with exactly these pixels. See <a href="21-einfach.html#simple-resize">Resize</a> and <a href="21-einfach.html#simple-download">Download</a>.</p>
+</blockquote>
+<p>More information: <a href="12-dateien.html#dlg-export">Exporting</a>.</p>
+<h2 id="workflow-flyer-simple">Designing a flyer in "Simple"</h2>
+<p>You want to design a flyer quickly, for example for a club party, and send it to the print shop as a PDF. All you need is the "Simple" perspective.</p>
+<ol>
+<li><strong>Get started:</strong> Click the button with the current perspective at the top right next to the menus and choose <strong>Simple</strong>. If no document is open, you see the start page; otherwise <strong>Home</strong> in the top bar opens it.</li>
+<li><strong>Choose a template or format:</strong> Type "flyer" into the search field of the start page. Click a template you like, or the <strong>Flyer A5</strong> format for an empty page. If TANGENTA asks how you would like to work, click <strong>Simple</strong>.</li>
+<li><strong>Put a template on an empty page (if you started empty):</strong> Open the <strong>Templates</strong> tab on the left, click a template and choose <strong>Apply to This Page</strong>.</li>
+<li><strong>Change the texts:</strong> Double-click a text of the template and type your text. Change font, size, color and alignment at the top in the context bar. Insert another text in the <strong>Text</strong> tab or with the <code>T</code> key.</li>
+<li><strong>Insert photos:</strong> Open the <strong>Photos</strong> tab, search for a subject and drag the photo onto a photo frame of the template or to a free spot. Drag your own photos from File Explorer onto the page or get them with <strong>Insert Image …</strong>. A double-click on the frame selects the photo inside it; move or enlarge it until the section is right.</li>
+<li><strong>Decorate (if you like):</strong> In the <strong>Elements</strong> tab you find stickers such as "New" or "Grand Opening", icons and backgrounds. One click inserts; change the color in the context bar.</li>
+<li><strong>Check the bleed:</strong> Click an empty spot next to the page so that nothing is selected. The context bar shows <strong>Bleed:</strong>; enter the print shop's value (usually 3 mm). Backgrounds and photos that go up to the edge must extend beyond the page edge.</li>
+<li><strong>Download:</strong> Choose <strong>File &gt; Download …</strong>, then <strong>PDF for the print shop</strong>. Leave <strong>All</strong> pages selected and click <strong>Download</strong>. Save the file; TANGENTA suggests "Name – print-ready.pdf".</li>
+<li><strong>Save:</strong> Also save the flyer with <strong>File &gt; Save</strong> (<code>Ctrl+S</code>) as a <code>.vek</code> file. Only then can you change it later.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> Important text and logos need a few millimeters of distance from the page edge; otherwise the print shop may cut into them.</p>
+<p><strong>Caution:</strong> For printing, photos need about 300 dpi at the printed size. Upscale photos that are too small as described in <a href="#workflow-upscale">Upscaling images for print</a>. Many free photos require attribution: put the credit on the flyer in small print.</p>
+</blockquote>
+<p>More information: <a href="21-einfach.html">Working in Simple</a>, <a href="21-einfach.html#simple-start">The start page</a>, <a href="21-einfach.html#simple-download">Download</a>, <a href="#workflow-print-pdf">Print-ready PDF for the print shop</a>.</p>
+<h2 id="workflow-upscale">Upscaling images for print</h2>
+<p>You want to have a document printed, but some photos have too few pixels for their size on the page. In print they would be blurry. With the AI you upscale all photos that are too small at once, without changing the layout.</p>
+<ol>
+<li><strong>Find images that are too small:</strong> Choose <strong>File &gt; Share as PDF …</strong>, under <strong>PDF preset:</strong> choose <strong>Prepress</strong> and click <strong>Settings …</strong>. The last tab (<strong>No Issues</strong> or <strong>Issues</strong>) reports, for example, "2 bitmaps below 150 dpi" and states the lowest resolution. <strong>File &gt; Collect for output …</strong> names the images below 200 dpi in its report. The dialog in the next step gives the exact overview.</li>
+<li><strong>Open the dialog:</strong> Select any photo of the document and open <strong>Bitmaps &gt; Increase Resolution with AI …</strong>. In "Simple", click <strong>Increase Resolution</strong> in the context bar.</li>
+<li><strong>Choose the target:</strong> Leave <strong>For print: 300 dpi</strong>. For large prints that are viewed from close up, choose <strong>For large prints: 400 dpi</strong>.</li>
+<li><strong>All images that are too small:</strong> Under <strong>Images:</strong>, choose <strong>All images below 300 dpi</strong>. The dialog states how many images there are (all pages, master page and languages) and about how large the files will be afterwards.</li>
+<li><strong>Choose the quality:</strong> With a dedicated graphics card, <strong>Best quality (photos)</strong> is preselected, otherwise <strong>Fast</strong>. The line below states the approximate duration. Look at the preview on the left to see what the AI makes of the center of the image (left without, right with AI).</li>
+<li><strong>Start:</strong> Click <strong>Increase Resolution</strong>. If the models are missing, download them first with <strong>Download Models</strong> (once). While TANGENTA computes, a window shows the status; <strong>Cancel</strong> leaves all images as they were.</li>
+<li><strong>Check and save:</strong> Zoom to 100% and check the photos, especially faces and text in the image. If you do not like something, <code>Ctrl+Z</code> takes back all images in one step. Save the document and write the PDF for the print shop (see <a href="#workflow-print-pdf">Print-ready PDF for the print shop</a>); the preflight no longer reports the images.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> If you have the photos in a better resolution (for example the original from the camera instead of a reduced image from an email), use those first. The AI adds details that it invents; a real larger photo is always better.</p>
+<p><strong>Tip:</strong> On the processor, "Best quality" takes a long time for large photos. Compute with <strong>Fast</strong> first and check the result; it is enough for most print jobs. You set a graphics card under <a href="09-ki.html#ai-gpu">Graphics card for AI models</a>.</p>
+</blockquote>
+<p>More information: <a href="08-bitmaps.html#dlg-ai-upscale">Increase Resolution with AI</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>, <a href="12-dateien.html#collect-output">Collect for output</a>.</p>
+<h2 id="workflow-chart">Creating a chart from an Excel or Calc table</h2>
+<p>You have numbers in Microsoft Excel or LibreOffice Calc, for example the revenue per quarter, and want to turn them into a chart for a report or a poster.</p>
+<ol>
+<li><strong>Prepare the table:</strong> Write the names of the series in the first row (for example "2025", "2026") and the categories in the first column (for example "Q1" to "Q4"). The cells contain only numbers, without a unit such as "CHF".</li>
+<li><strong>Copy:</strong> In Excel or Calc, select the whole table including the first row and first column and copy it (<code>Ctrl+C</code>).</li>
+<li><strong>Open the dialog:</strong> In TANGENTA, choose <strong>Insert &gt; Chart &gt; Chart …</strong>. In "Simple", insert a type in the <strong>Elements</strong> tab under <strong>Charts</strong> and then click <strong>Edit Data …</strong> in the context bar.</li>
+<li><strong>Choose the type:</strong> Click the type at the top, for example <strong>Column Chart</strong>.</li>
+<li><strong>Paste:</strong> Click into the table of the dialog and press <code>Ctrl+V</code> (or the button <strong>Take the table from the clipboard (Excel, LibreOffice Calc)</strong>). The preview shows the chart immediately. Below the table you see how many categories and series were detected. Red cells contain no number.</li>
+<li><strong>Instead of copying: read a file:</strong> <strong>Import Table (CSV, Excel, Calc) …</strong> reads an <code>.xlsx</code>, <code>.ods</code> or <code>.csv</code> file directly.</li>
+<li><strong>Design:</strong> In the <strong>Appearance</strong> tab, enter the <strong>Title:</strong>, choose the <strong>Legend:</strong> and turn on <strong>Show values</strong>; under <strong>Unit:</strong> choose, for example, CHF or %. In the <strong>Colors and Font</strong> tab, choose the <strong>Color scheme:</strong>; if a CI package is linked, the brand colors are offered there.</li>
+<li><strong>Insert:</strong> Click <strong>Insert</strong> (or <strong>OK</strong>). Move and scale the chart like any object.</li>
+</ol>
+<blockquote>
+<p><strong>Caution:</strong> The chart takes over the numbers; it does not stay linked to the Excel or Calc file. If the numbers change, double-click the chart and paste the table again.</p>
+<p><strong>Caution:</strong> Pie and donut charts show only the first series. To compare several years, use columns or bars.</p>
+<p><strong>Tip:</strong> If the document should also open in an older version of TANGENTA (up to 0.95), or if you want to design individual columns freely, convert the chart into shapes and text at the end with <strong>Arrange &gt; Convert to Curves</strong> (<code>Ctrl+Q</code>).</p>
+</blockquote>
+<p>More information: <a href="04-objekte.html#charts">Charts</a>, <a href="04-objekte.html#dlg-chart">Chart data</a>.</p>
+<h2 id="workflow-more">More workflows</h2>
+<ul>
+<li><strong>Creating a QR-bill:</strong> How to create an invoice with a Swiss QR payment part and link it to a table is described under <a href="07-effekte.html#dlg-qrbill">Swiss QR-bill</a>.</li>
+<li><strong>CI and projects:</strong> How to set up a company's colors, fonts and logos as a CI and use them in documents is described in the chapter <a href="17-ci-projekte.html">CI projects</a>.</li>
+</ul>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../en/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Free vector graphics for Windows, macOS and Linux.</p>
+    </div>
+    <div><h4>Program</h4><a href="../../en/features.html">Features</a><a href="../../en/tutorials.html">Tutorials</a><a href="../../en/ai.html">AI assistant</a><a href="../../en/help/00-index.html">Help</a><a href="../../en/download.html">Download</a></div>
+    <div><h4>Project</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Build it yourself</a><a href="https://github.com/roli8200/tangenta/issues">Report a bug</a><a href="../../en/feedback.html">Send feedback</a></div>
+    <div><h4>Publisher</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a><a href="../../en/privacy.html">Privacy</a></div>
+  </div>
+  <p class="fine">© 2026 Roland Käser (InterSoft Networks) · TANGENTA is free software under the GPLv3. Photos in the image search: Wikimedia Commons, licences shown on each tile.</p>
+</footer>
+
+</body>
+</html>
