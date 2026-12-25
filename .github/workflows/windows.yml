@@ -1,5 +1,17 @@
-# Windows-Fassung: Programm, MSI und Setups auf einem GitHub-Runner, auf Wunsch signiert über die SignPath Foundation
-# (kostenloses Code-Signing für Open Source, Zertifikat auf «SignPath Foundation»).
+# Windows-Fassung: Programm, MSI und Setups auf einem GitHub-Runner, auf Wunsch signiert.
+#
+# Signierwege (env SIGNER):
+#   certum   Certum «Open Source Code Signing in the cloud» auf Roland Käser (ROKA 25.12.2026), Vorgabe für Tags v*.
+#            Der Schlüssel liegt bei SimplySign und braucht bei jeder Anmeldung einen Code aus der SimplySign-App,
+#            darum signiert der PC mit dem Zertifikat: Die CI lädt die Dateien als Artefakt hoch und wartet
+#            (tools/ci-wait-signed.ps1), auf dem PC holt tools/sign-ci-run.ps1 -RunId <lauf> sie ab, signiert sie und
+#            legt sie als Anhang des Release-Entwurfs «ci-signing» zurück (nie veröffentlicht). Zwei Stufen wie unten.
+#   sslcom   SSL.com eSigner (Secrets ES_*), für Tags mit der Repository-Variable TANGENTA_SIGNER = sslcom.
+#   signpath SignPath Foundation (SIGNPATH_ENABLED = true), siehe unten; das Projekt ist dort nicht aufgenommen.
+#   none     unsigniert (Pushes auf ci/**, Handstart ohne Wahl).
+# Handstart: Eingabe «signer» (none, certum, sslcom). Für Tags wählt die Variable TANGENTA_SIGNER, sonst certum.
+#
+# SignPath Foundation: kostenloses Code-Signing für Open Source, Zertifikat auf «SignPath Foundation».
 #
 # Signieren ist aus, bis SignPath das Projekt aufgenommen hat: erst die Repository-Variable SIGNPATH_ENABLED = true
 # schaltet es ein. Zwei Signieranfragen, weil das Setup das MSI und die Programmdateien in einem eigenen Format enthält,
@@ -26,13 +38,16 @@ on:
         type: choice
         options: [core, all]
         default: core
-      sign:
-        description: 'Mit SSL.com signieren (zählt Signaturen des eSigner-Kontingents; Tags v* signieren immer)'
-        type: boolean
-        default: false
+      signer:
+        description: 'Signieren: certum = auf dem PC mit SimplySign (tools/sign-ci-run.ps1 -RunId <lauf>), sslcom = SSL.com eSigner (zählt Signaturen), none = unsigniert'
+        type: choice
+        options: [none, certum, sslcom]
+        default: none
 
 permissions:
-  contents: read
+  # write nur für den Release-Entwurf «ci-signing» (Certum-Übergabe: Entwürfe sieht nur, wer schreiben darf);
+  # actions/checkout behält das Token nicht (persist-credentials: false)
+  contents: write
   actions: read # SignPath holt das Artefakt dieses Laufs bei GitHub ab
 
 concurrency:
@@ -50,12 +65,10 @@ env:
   # quelloffen, ROKA 16.12.2026) im Programmordner; das Offline-Setup bringt sie mit (package-windows.ps1 aus dem
   # Fremddateien-Cache, ROKA 18.12.2026), Online-Setup, MSI (DIRECTML=1) und Programm laden sie von nuget.org
   TANGENTA_AI: ${{ inputs.ai || vars.TANGENTA_AI || 'gpu' }}
-  # Signieren (ROKA 17.12.2026): SSL.com eSigner mit dem Zertifikat auf Roland Käser, wenn die Repository-Variable
-  # SSLCOM_ENABLED = true ist (Secrets ES_USERNAME, ES_PASSWORD, ES_CREDENTIAL_ID, ES_TOTP_SECRET), und zwar nur für Tags v*
-  # und für Handstarts mit «sign» (eSigner zählt jede Signatur); sonst SignPath mit
-  # SIGNPATH_ENABLED = true (Tags mit der Freigabe-Richtlinie, sonst Testzertifikat); sonst unsigniert
-  SIGNER: ${{ (vars.SSLCOM_ENABLED == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.sign == true)) && 'sslcom' || (vars.SIGNPATH_ENABLED == 'true' && 'signpath' || 'none') }}
-  SIGN: ${{ (vars.SSLCOM_ENABLED == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.sign == true)) || vars.SIGNPATH_ENABLED == 'true' }}
+  # Signierweg (siehe Kopf): Handstart nach Eingabe, Tags nach TANGENTA_SIGNER (Vorgabe certum), sonst SignPath, wenn
+  # eingeschaltet, sonst unsigniert. SIGN wiederholt den Ausdruck (env kann env nicht lesen).
+  SIGNER: ${{ github.event_name == 'workflow_dispatch' && inputs.signer || (startsWith(github.ref, 'refs/tags/v') && (vars.TANGENTA_SIGNER || 'certum')) || (vars.SIGNPATH_ENABLED == 'true' && 'signpath') || 'none' }}
+  SIGN: ${{ (github.event_name == 'workflow_dispatch' && inputs.signer || (startsWith(github.ref, 'refs/tags/v') && (vars.TANGENTA_SIGNER || 'certum')) || (vars.SIGNPATH_ENABLED == 'true' && 'signpath') || 'none') != 'none' }}
   RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
   SIGNPATH_POLICY: ${{ startsWith(github.ref, 'refs/tags/v') && (vars.SIGNPATH_RELEASE_POLICY || 'release-signing') || (vars.SIGNPATH_TEST_POLICY || 'test-signing') }}
 
@@ -71,6 +84,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           lfs: false
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -176,7 +190,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Programmdateien nicht bereitgestellt' }
 
       - name: Hochladen (unsignierte Programmdateien)
-        if: env.SIGNER == 'signpath'
+        if: env.SIGNER == 'signpath' || env.SIGNER == 'certum'
         id: upload-binaries
         uses: actions/upload-artifact@v4
         with:
@@ -201,6 +215,15 @@ jobs:
           output-artifact-directory: build/signed-binaries
           parameters: |
             version: "${{ steps.version.outputs.version }}"
+
+      - name: Signieren (Certum, Programmdateien, auf dem PC mit SimplySign)
+        if: env.SIGNER == 'certum'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Write-Host "Auf dem PC: powershell -ExecutionPolicy Bypass -File tools\sign-ci-run.ps1 -RunId $env:GITHUB_RUN_ID"
+          & pwsh -NoProfile -File tools/ci-wait-signed.ps1 -Name "signed-binaries-$env:GITHUB_RUN_ID.zip" -Dest build\signed-binaries -TimeoutMinutes ${{ vars.CERTUM_WAIT_MINUTES || 240 }}
+          if ($LASTEXITCODE -ne 0) { throw 'Keine signierten Programmdateien' }
 
       - name: Ordner für signierte Dateien (SSL.com)
         if: env.SIGNER == 'sslcom'
@@ -250,7 +273,7 @@ jobs:
           }
 
       - name: Hochladen (unsignierte Pakete)
-        if: env.SIGNER == 'signpath'
+        if: env.SIGNER == 'signpath' || env.SIGNER == 'certum'
         id: upload-packages
         uses: actions/upload-artifact@v4
         with:
@@ -276,6 +299,14 @@ jobs:
           output-artifact-directory: build/signed-packages
           parameters: |
             version: "${{ steps.version.outputs.version }}"
+
+      - name: Signieren (Certum, MSI und Setups, auf dem PC mit SimplySign)
+        if: env.SIGNER == 'certum'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          & pwsh -NoProfile -File tools/ci-wait-signed.ps1 -Name "signed-packages-$env:GITHUB_RUN_ID.zip" -Dest build\signed-packages -TimeoutMinutes ${{ vars.CERTUM_WAIT_MINUTES || 240 }}
+          if ($LASTEXITCODE -ne 0) { throw 'Keine signierten Pakete' }
 
       - name: Signieren (SSL.com eSigner, MSI und Setups)
         if: env.SIGNER == 'sslcom'
