@@ -3657,6 +3657,16 @@ void MainWindow::newDocument(bool ask)
             height->setValue(w);
         }
     });
+    // Eigene Grösse von Hand getippt: Querformat heisst, die Breite ist die längere Seite; der Haken folgt den Massen
+    auto followSize = [=] {
+        const double w = width->value(), h = height->value();
+        if (w != h && landscape->isChecked() != (w > h)) {
+            const QSignalBlocker block(landscape);
+            landscape->setChecked(w > h);
+        }
+    };
+    connect(width, &QDoubleSpinBox::valueChanged, &dialog, followSize);
+    connect(height, &QDoubleSpinBox::valueChanged, &dialog, followSize);
     form->addRow(tr("Seitenformat:"), format);
     form->addRow(tr("Breite:"), width);
     form->addRow(tr("Höhe:"), height);

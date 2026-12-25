@@ -222,7 +222,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           Write-Host "Auf dem PC: powershell -ExecutionPolicy Bypass -File tools\sign-ci-run.ps1 -RunId $env:GITHUB_RUN_ID"
-          & pwsh -NoProfile -File tools/ci-wait-signed.ps1 -Name "signed-binaries-$env:GITHUB_RUN_ID.zip" -Dest build\signed-binaries -TimeoutMinutes ${{ vars.CERTUM_WAIT_MINUTES || 240 }}
+          & pwsh -NoProfile -File tools/ci-wait-signed.ps1 -Name "signed-binaries-$env:GITHUB_RUN_ID" -Dest build\signed-binaries -TimeoutMinutes ${{ vars.CERTUM_WAIT_MINUTES || 240 }}
           if ($LASTEXITCODE -ne 0) { throw 'Keine signierten Programmdateien' }
 
       - name: Ordner für signierte Dateien (SSL.com)
@@ -305,7 +305,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          & pwsh -NoProfile -File tools/ci-wait-signed.ps1 -Name "signed-packages-$env:GITHUB_RUN_ID.zip" -Dest build\signed-packages -TimeoutMinutes ${{ vars.CERTUM_WAIT_MINUTES || 240 }}
+          & pwsh -NoProfile -File tools/ci-wait-signed.ps1 -Name "signed-packages-$env:GITHUB_RUN_ID" -Dest build\signed-packages -TimeoutMinutes ${{ vars.CERTUM_WAIT_MINUTES || 240 }}
           if ($LASTEXITCODE -ne 0) { throw 'Keine signierten Pakete' }
 
       - name: Signieren (SSL.com eSigner, MSI und Setups)

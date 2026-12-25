@@ -132,7 +132,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <ul>
-<li><strong>Windows：</strong> 安装时使用 <code>PERSPECTIVE=Simple</code> 和 <code>ASKPERSPECTIVE=0</code>，例如 <code>TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0</code>。安装程序会将这些值写入 <code>HKLM\Software\TANGENTA</code>（参见<a href="01-erste-schritte.html#setup-silent">安装</a>）。</li>
+<li><strong>Windows：</strong> 安装时使用 <code>PERSPECTIVE=Simple</code> 和 <code>ASKPERSPECTIVE=0</code>，例如 <code>TANGENTA-0.95-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0</code>。安装程序会将这些值写入 <code>HKLM\Software\TANGENTA</code>（参见<a href="01-erste-schritte.html#setup-silent">安装</a>）。</li>
 <li><strong>Linux：</strong> 在文件 <code>/etc/tangenta/tangenta.ini</code> 的 <code>[Perspective]</code> 部分中设置；Flatpak 读取计算机上的同一文件。</li>
 <li><strong>macOS：</strong> 在 <code>/Library/Preferences/ch.tangenta.Tangenta.plist</code> 中或在配置描述文件中使用相同的键。</li>
 </ul>
@@ -2079,7 +2079,7 @@ AskPerspective=0
 <li><strong>自定义尺寸…</strong>：以 mm 或 px 为单位的宽度和高度</li>
 </ul>
 </li>
-<li>对于纸张格式，选择 <strong>方向：</strong> <strong>纵向</strong> 或 <strong>横向</strong>。列表下方显示页面的新尺寸。</li>
+<li>对于纸张格式，选择 <strong>方向：</strong> <strong>纵向</strong> 或 <strong>横向</strong>。列表下方显示页面的新尺寸。对于 <strong>自定义尺寸 …</strong>，方向会交换宽度和高度（横向：宽度为较长的一边）。</li>
 <li>决定是创建副本还是更改此文档（见下文）。</li>
 <li>单击 <strong>创建副本</strong> 或 <strong>调整尺寸</strong>。</li>
 </ol>
@@ -2130,12 +2130,12 @@ AskPerspective=0
 <p><strong>3 设计</strong> 部分位于 <strong>标签</strong> 选项卡中，在其他界面模式中位于 <strong>标签</strong> 泊坞窗中（<a href="12-dateien.html#labels-dock">标签</a>）。它只包含与标签外观有关的内容：上方是一行工具，其下是三行，左侧是名称，右侧是选项：</p>
 <ul>
 <li><strong>插入字段</strong>（菜单）：将列表中的某个字段放入标签，例如 {名字}。</li>
-<li><strong>与其他相同：</strong> 撤销当前标签的所有自有值。只有当标签有自有值时，该按钮才可用。</li>
+<li><strong>与其他相同：</strong> 撤销当前标签通过 <strong>仅此标签</strong> 获得的所有自有值：自有的颜色、字体、大小和位置，添加或删除的对象，自有设计和自有文本（在列表中为粗体）。之后该标签看起来与其他标签完全一样。列表中的数据始终保持不变（地址、姓名，包括在那里更正过的值），数量和所选的 <strong>设计</strong> 也一样。只有当标签有自有值时，该按钮才可用；<strong>撤销</strong> 一步即可全部恢复。</li>
 <li><strong>显示：</strong> <strong>数据</strong> 在标签上显示列表中的值（默认），<strong>占位符</strong> 以 {名称} 显示字段，带有淡淡的底色（仅在屏幕上）。在 <strong>占位符</strong> 中，文本工具可以直接编辑模板。该选择对文档有效，并随文档保存。</li>
 <li><strong>适用于：</strong> <strong>全部</strong> 或 <strong>仅此标签</strong>，见下文。</li>
 <li><strong>设计：</strong> 用于混合标签纸的选择，见下文。</li>
 </ul>
-<p>翻页属于列表：<strong>‹ 4 / 12 ›</strong> 位于表格正上方的工具行右侧。您也可以输入编号直接跳转。<code>Page Up</code> 和 <code>Page Down</code> 同样可以翻页；单击列表中的一行或标签纸上的一个标签也会跳到那里。标签的打印次数在表格的 <strong>数量</strong> 列中（<strong>整张</strong> 填满所有空闲位置）。表格上方的 <strong>新建标签</strong>（<code>Ctrl+Enter</code>，输入时也可用）在当前标签之后创建新标签，并切换为 <strong>仅此标签</strong>：列表中的字段（地址、姓名）保持为空，第一个单元格随即可以输入；设计中的固定文字会保留。单击标签纸上的空闲位置也有同样的效果。没有列表的文档（例如寄件人）会显示 <strong>数量</strong> 行，并通过链接 <strong>创建列表</strong> 获得列表。</p>
+<p>翻页属于列表：<strong>‹ 4 / 12 ›</strong> 位于表格正上方的工具行右侧。您也可以输入编号直接跳转。<code>Page Up</code> 和 <code>Page Down</code> 同样可以翻页；单击列表中的一行或标签纸上的一个标签也会跳到那里。标签的打印次数在表格的 <strong>数量</strong> 列中（<strong>整张</strong> 填满所有空闲位置）。表格上方的 <strong>新建标签</strong>（<code>Ctrl+Enter</code>，输入时也可用）在当前标签之后创建新标签，并切换为 <strong>仅此标签</strong>：列表中的字段（地址、姓名）保持为空，第一个单元格随即可以输入；设计中的固定文字会保留。单击标签纸上的空闲位置也有同样的效果。没有列表的文档（例如寄件人）会显示 <strong>数量</strong> 行，并通过链接 <strong>创建列表</strong> 获得列表。按 <code>Ctrl+Enter</code> 后焦点留在列表中：您可以直接在下一行继续输入。只要焦点位于标签区域的输入或操作元素中，单个字母就不会触发工具快捷键。</p>
 <p><strong>列表会自动填充：</strong> 在 <strong>仅此标签</strong> 时，如果您在标签上写自己的文字，列表会自动为此新增一列，名称与文本框相同（例如“标题”），并将文字放在该标签所在的行。反过来，列表中的单元格会更改该行的标签。在列表中，标签自有的值以 <strong>粗体</strong> 显示，从设计继承的文字（“与全部相同”）以 <strong>灰色</strong> 显示。来自 Excel、邮件或笔记的多行内容，可用 <code>Ctrl+V</code> 粘贴到列表中：每一行成为一个标签，并像 <strong>新建标签</strong> 一样沿用上一行的其余列（例如文件夹书脊的年份）。CSV 文件仍像以前一样用 <strong>导入 …</strong> 导入。</p>
 <p><strong>标签上的字段值：</strong> 标签显示的是值，而不是占位符。如果您在某个值中输入文字，更改的是该标签的值，例如地址中的一个笔误；占位符对其他所有标签保持不变。值末尾的字母和数字属于该值。在值开头插入的文字，或以空格或标点符号结束的文字，会成为固定文字，而不是值的一部分。如果替换了跨越两个字段的选区，两个字段都会保留，新文字是固定文字。如果您完全删除一个值（或完全包含它的选区），就等于将该字段从标签中移除：在 <strong>全部</strong> 时从设计中移除，在 <strong>仅此标签</strong> 时从该标签的模板中移除。列表中的数据保留，所有行都是如此；提示行会说明这一点（“已从标签中移除字段 {Strasse}（对所有标签）。列表中的数据保留。”）。在 <strong>占位符</strong> 视图中删除 {占位符} 也是如此。清空单元格和删除列只能在列表中进行（<strong>列 › 删除列</strong>，也可右键单击列标题；如果该列有数据，TANGENTA 会询问）。</p>
 <p><strong>输入新的占位符：</strong> 在 <strong>数据</strong> 或 <strong>占位符</strong> 视图中，只需在文本（字段文本、绑定文本或固定文本）中输入 {Strasse}，就会生成一个占位符；不区分大小写。如果有这一列，<strong>数据</strong> 会立即显示值。如果没有，当列表为空或是手动输入的列表时，TANGENTA 会在列表中新建一个空列（“列表中新增了列“Strasse”：请在那里填写数值。”，带有链接 <strong>撤销</strong>）；如果您输错了并更正了占位符，TANGENTA 会自动再次移除该空列。有数据的列或来自导入的列，TANGENTA 绝不会自动移除。对于导入的列表（CSV 或 Excel），不会新增列：占位符作为未知字段（屏幕上显示警告色）保留在标签中，打印时为空；提示行会列出现有的列。没有占位符会悄悄丢失。</p>
@@ -2171,7 +2171,7 @@ AskPerspective=0
 </tr>
 </tbody>
 </table>
-<p>如果在 <strong>全部</strong> 时个别标签有自有值，它们会保留，该部分下方会显示例如“标签 4 和 7 保留自有颜色 · <strong>也在那里更改</strong>”。该链接会将更改同样应用到那里（一个撤销步骤）。提示几秒钟后或下次切换时消失。<strong>与其他相同</strong> 会撤销标签的所有自有设置；右键单击带有自有值的对象会提供仅针对该对象的 <strong>与全部相同</strong>。</p>
+<p>如果在 <strong>全部</strong> 时个别标签有自有值，它们会保留，该部分下方会显示例如“标签 4 和 7 保留自有颜色 · <strong>也在那里更改</strong>”。该链接会将更改同样应用到那里（一个撤销步骤）。提示几秒钟后或下次切换时消失。超过三个标签时，提示只给出数量（“12 个标签保留自有颜色”）。您从中进行更改的标签始终会跟随更改，并因此失去该属性的自有值，字体、大小、位置和文本同样如此。<strong>与其他相同</strong> 会撤销标签的所有自有设置；右键单击带有自有值的对象会提供仅针对该对象的 <strong>与全部相同</strong>。</p>
 <p><strong>“适用于”的默认值：</strong> 取决于用途。对于 <strong>说明标签</strong>、<strong>文件夹书脊</strong>、<strong>玻璃罐和礼物</strong>、<strong>圆形和 CD/DVD</strong> 以及 <strong>自定义</strong>，默认是 <strong>仅此标签</strong>，因为每个标签都不同。对于 <strong>寄件人</strong>、<strong>地址</strong>、<strong>姓名牌</strong> 和 <strong>库存</strong>，默认是 <strong>全部</strong>，因为差别来自列表。您的选择会保存在文档中。</p>
 <p><strong>撤销：</strong> 切换标签以及之后的更改合起来是一个撤销步骤；单独的切换是步骤 <strong>切换标签</strong>。</p>
 <p><strong>设计（混合标签纸）：</strong> 一张标签纸上的所有标签大小相同，但设计并不总是相同：例如同一张标签纸上有一个寄件人和多个小盒子。<strong>设计</strong> 选择会打开菜单：您可以选择一种设计（菜单会跳到它的第一个标签），用 <strong>+ 新建设计（复制当前设计）</strong> 或 <strong>+ 新建设计（空白）</strong> 新建设计（后面带第一个标签），用 <strong>重命名设计 …</strong> 重命名，或用 <strong>删除设计</strong> 删除。只有在没有标签再使用该设计时才能删除。此时 <strong>全部</strong> 适用于当前标签所属设计的标签。打印、PDF 和标签纸预览会按列表顺序混合各种设计。如果您更改标签的大小（<strong>调整尺寸…</strong> 或 <strong>更换标签纸 …</strong>），它同时适用于所有设计，只需一个撤销步骤。</p>
@@ -2180,9 +2180,10 @@ AskPerspective=0
 <h3 id="simple-labels-import"><a name="simple-labels-import"></a>导入列表</h3>
 <p>选择文件后，<strong>导入列表</strong> 对话框会在接受任何内容之前显示表格的前几行：</p>
 <ul>
-<li><strong>第一行为列标题：</strong> TANGENTA 建议勾选；您可以切换。预览会立刻显示第一行是标题还是已经是一个地址。</li>
+<li><strong>第一行为列标题：</strong> TANGENTA 建议勾选；您可以切换。预览会立刻显示第一行是标题还是已经是一个地址。您为某一列所选的内容（包括 <strong>（不导入）</strong>）在切换时保持不变；TANGENTA 只会重新分配您没有动过的列。</li>
 <li><strong>字段：</strong> 每列上方是字段的名称。它来自标题；没有标题时，TANGENTA 会根据内容推断（四位或五位数字得到 <strong>邮编</strong>，其后的文字得到 <strong>城市</strong>，带门牌号的文字得到 <strong>街道</strong>，带 @ 的得到 <strong>电子邮件</strong>），否则该列称为“列 A”、“列 B”等。您可以选择一个已知名称（名字、姓氏、公司、街道、邮编、城市、国家 …），也可以输入自己的名称。<strong>（不导入）</strong> 会略过该列。</li>
 <li>这些名称会成为列表的列，也就是标签中的占位符，例如 {邮编}。</li>
+<li>如果文件的列数多于对话框能容纳的，请水平滚动预览。对话框打开时的宽度足以容纳约八列（绝不超过屏幕宽度），列宽随内容而定。</li>
 <li>预览下方是文件、CSV 时识别出的分隔符和字符集，以及地址数量。</li>
 </ul>
 <p><strong>导入</strong> 会接受列表，并使标签适应它的列：未更改的地址块会根据列表的列重新构建（每列一行；名字和姓氏、邮编和城市放在同一行）；对于自己编辑过的文字，占位符会改为对应各列，没有对应列的占位符会从标签中移除；标签上方的提示会说明移除了什么或还缺少什么。整个过程可以一步撤销。<strong>取消</strong> 则保持原样。如果在创建标签时单击了 <strong>稍后</strong>，可通过 <strong>标签</strong> 选项卡（在“高级”中为泊坞窗）中的 <strong>导入 …</strong>，或通过 <strong>工具 &gt; 标签 &gt; 导入列表 …</strong> 导入列表。</p>

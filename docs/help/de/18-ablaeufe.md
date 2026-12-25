@@ -173,11 +173,11 @@ Sie wollen zehn Ordnerrücken beschriften: Jeder hat einen anderen Titel, einer 
 2. **Etikett 1 schreiben:** Tippen Sie auf dem Etikett «Rechnungen» und «2027». Die Liste im Register **Etiketten** füllt sich von selbst.
 3. **Etwas für alle ändern:** Wählen Sie für das Jahr bei **Gilt für** die Option **Alle**, dann gilt es für alle Ordner. Wählen Sie danach wieder **Nur dieses**.
 4. **Weitere Etiketten:** Drücken Sie `Strg+Enter` (oder das Symbol **Neues Etikett** über der Tabelle) und tippen Sie «Belege» über den markierten Text. So weiter bis Etikett 10. Mehrere Titel auf einmal fügen Sie mit `Strg+V` in die Liste ein.
-5. **Ein Etikett anders machen:** Blättern Sie mit **‹ ›** über der Liste (oder einem Klick im Bogen) zu «Steuern», wählen Sie Rot und tippen Sie «2026». Das Etikett hat danach im Bogen einen Punkt; **Wie die anderen** nimmt das Eigene zurück.
+5. **Ein Etikett anders machen:** Blättern Sie mit **‹ ›** über der Liste (oder einem Klick im Bogen) zu «Steuern», wählen Sie Rot und tippen Sie «2026». Das Etikett hat danach im Bogen einen Punkt; **Wie die anderen** nimmt die eigene Farbe zurück; das getippte Jahr gehört zu den Daten der Liste und bleibt dort stehen (ändern Sie es bei Bedarf in der Liste).
 6. **Angebrochenen Bogen:** Klicken Sie unter **4 Drucken** auf den Bleistift neben **Benutzte Plätze**. Der Knopf bleibt blau gedrückt, und eine blaue Infoleiste erscheint: Klicken Sie die schon beklebten Plätze an und schliessen Sie mit **Fertig**. Danach steht dort, wie viele Plätze schon benutzt sind, zum Beispiel «Benutzte Plätze: 2».
 7. **Drucken:** Zuerst **Probedruck** auf gewöhnliches Papier, dann **Drucken …**. Bei zehn Etiketten und 7 je Bogen entstehen 2 Bogen (7 und 3 Etiketten); der Rest bleibt frei.
 
-> **Tipp:** Hat ein Etikett eine eigene Farbe und Sie ändern bei **Alle** die Farbe, behält es seine eigene und TANGENTA nennt es unter dem Abschnitt **3 Gestalten**. **Auch dort ändern** übernimmt die neue Farbe auch dort.
+> **Tipp:** Haben andere Etiketten eine eigene Farbe und Sie ändern bei **Alle** die Farbe, behalten sie ihre eigene und TANGENTA nennt sie unter dem Abschnitt **3 Gestalten**; das Etikett, von dem aus Sie ändern, macht die neue Farbe mit. **Auch dort ändern** übernimmt die neue Farbe auch dort.
 
 Mehr dazu: [Etiketten in «Einfach»](21-einfach.md#simple-labels), [Abschnitt 3 «Gestalten»](21-einfach.md#simple-labels-strip), [Etiketten](12-dateien.md#labels).
 

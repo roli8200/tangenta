@@ -45207,6 +45207,13 @@ Cree las suyas con Archivo › Guardar como plantilla …</translation>
         <source>ihre eigene Einstellung</source>
         <translation>su propio ajuste</translation>
     </message>
+    <message numerus="yes">
+        <source>%n Etiketten behalten %1</source>
+        <translation>
+            <numerusform>%n etiqueta conserva %1</numerusform>
+            <numerusform>%n etiquetas conservan %1</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Etikett %1 behält %2</source>
         <translation>La etiqueta %1 conserva %2</translation>

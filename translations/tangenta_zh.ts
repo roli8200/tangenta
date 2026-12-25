@@ -45137,6 +45137,12 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
         <source>ihre eigene Einstellung</source>
         <translation>自有设置</translation>
     </message>
+    <message numerus="yes">
+        <source>%n Etiketten behalten %1</source>
+        <translation>
+            <numerusform>%n 个标签保留%1</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Etikett %1 behält %2</source>
         <translation>标签 %1 保留%2</translation>

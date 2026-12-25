@@ -4,7 +4,7 @@
 
 ## 安装
 
-安装包可在下载页面（https://tangenta.ch/download.html）和 GitHub（https://github.com/roli8200/tangenta/releases/latest）上获取。在下面的示例中，`0.96` 代表版本号；请使用您所下载文件的版本号。
+安装包可在下载页面（https://tangenta.ch/download.html）和 GitHub（https://github.com/roli8200/tangenta/releases/latest）上获取。在下面的示例中，`0.95` 代表版本号；请使用您所下载文件的版本号。
 
 在每个系统上，TANGENTA 都附带三个附加组件，您可以选择安装或不安装：
 
@@ -20,11 +20,11 @@
 
 | 文件 | 用途 |
 |---|---|
-| `TANGENTA-0.96-x64-setup.exe` | 带向导的安装程序；在安装过程中下载 AI 模型 |
-| `TANGENTA-0.96-x64-setup-offline.exe` | 同上，但已内置 AI 模型，无需联网 |
-| `TANGENTA-0.96-x64.msi` | 网络分发，例如通过 GPO、Intune 或脚本；包含 AI 模型 |
+| `TANGENTA-0.95-x64-setup.exe` | 带向导的安装程序；在安装过程中下载 AI 模型 |
+| `TANGENTA-0.95-x64-setup-offline.exe` | 同上，但已内置 AI 模型，无需联网 |
+| `TANGENTA-0.95-x64.msi` | 网络分发，例如通过 GPO、Intune 或脚本；包含 AI 模型 |
 
-1. 下载 `TANGENTA-0.96-x64-setup.exe`，然后双击该文件。
+1. 下载 `TANGENTA-0.95-x64-setup.exe`，然后双击该文件。
 2. 按照安装程序的各个页面操作（见下文）。开始安装时，Windows 会询问一次管理员权限。
 3. 在最后保持 **启动 TANGENTA** 处于勾选状态，或者稍后从“开始”菜单启动 TANGENTA。
 
@@ -87,7 +87,7 @@
 
 只有在您希望时，TANGENTA 才会自行检查新版本。安装程序在 **目标文件夹和选项** 页面上询问：**自动检查新版本**（默认开启）。开启后，TANGENTA 每次启动后都会向 GitHub（`api.github.com`）查询是否有更新的版本；只发送程序版本号。以后可在 **工具 > 选项 > 工作区 > 常规** 中更改（“启动时检查新版本”）。使用 MSI 时，用 `UPDATECHECK=0` 或 `1` 来选择。
 
-如果没有做出这一选择（便携版、macOS、Linux 或 0.96 之前的安装），TANGENTA 会在首次启动后询问一次：“自动检查新版本？”，可选 **是** 和 **否**。在您回答之前，TANGENTA 不会检查。**帮助 > 检查新版本…** 始终可用。
+如果没有做出这一选择（便携版、macOS、Linux 或 0.95 之前的安装），TANGENTA 会在首次启动后询问一次：“自动检查新版本？”，可选 **是** 和 **否**。在您回答之前，TANGENTA 不会检查。**帮助 > 检查新版本…** 始终可用。
 
 #### 用于显卡的 DirectML {#setup-directml}
 
@@ -99,23 +99,23 @@
 
 | 任务 | 命令 |
 |---|---|
-| 安装程序，无提示 | `TANGENTA-0.96-x64-setup.exe /quiet` |
-| 安装程序，仅显示进度 | `TANGENTA-0.96-x64-setup.exe /passive` |
-| 目标文件夹和桌面快捷方式 | `TANGENTA-0.96-x64-setup.exe /quiet INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
-| 不含绘图模型和抠图模型 | `TANGENTA-0.96-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
-| 仅安装推荐的字体 | `TANGENTA-0.96-x64-setup.exe /quiet FONTS=Recommended` |
-| 所有语言的模板 | `TANGENTA-0.96-x64-setup.exe /quiet TEMPLATELANG=All` |
-| 程序仅含德语和法语，模板为德语和法语 | `TANGENTA-0.96-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr` |
-| 用于学校：“简单”，不询问 | `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
-| 卸载（安装程序） | `TANGENTA-0.96-x64-setup.exe /uninstall /quiet` |
-| MSI，无提示 | `msiexec /i TANGENTA-0.96-x64.msi /qn` |
-| MSI，指定目标文件夹 | `msiexec /i TANGENTA-0.96-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
-| MSI，不含 AI 模型 | `msiexec /i TANGENTA-0.96-x64.msi /qn MODELS=None` |
-| MSI，不检查新版本且不含 DirectML | `msiexec /i TANGENTA-0.96-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
-| MSI，含法语和意大利语模板 | `msiexec /i TANGENTA-0.96-x64.msi /qn TEMPLATELANG=fr,it` |
-| MSI，程序仅含德语和英语 | `msiexec /i TANGENTA-0.96-x64.msi /qn UILANG=en` |
-| MSI，生成日志文件 | `msiexec /i TANGENTA-0.96-x64.msi /qn /l*v C:\Temp\tangenta.log` |
-| 卸载（MSI） | `msiexec /x TANGENTA-0.96-x64.msi /qn` |
+| 安装程序，无提示 | `TANGENTA-0.95-x64-setup.exe /quiet` |
+| 安装程序，仅显示进度 | `TANGENTA-0.95-x64-setup.exe /passive` |
+| 目标文件夹和桌面快捷方式 | `TANGENTA-0.95-x64-setup.exe /quiet INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
+| 不含绘图模型和抠图模型 | `TANGENTA-0.95-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
+| 仅安装推荐的字体 | `TANGENTA-0.95-x64-setup.exe /quiet FONTS=Recommended` |
+| 所有语言的模板 | `TANGENTA-0.95-x64-setup.exe /quiet TEMPLATELANG=All` |
+| 程序仅含德语和法语，模板为德语和法语 | `TANGENTA-0.95-x64-setup.exe /quiet UILANG=fr TEMPLATELANG=de,fr` |
+| 用于学校：“简单”，不询问 | `TANGENTA-0.95-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0` |
+| 卸载（安装程序） | `TANGENTA-0.95-x64-setup.exe /uninstall /quiet` |
+| MSI，无提示 | `msiexec /i TANGENTA-0.95-x64.msi /qn` |
+| MSI，指定目标文件夹 | `msiexec /i TANGENTA-0.95-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
+| MSI，不含 AI 模型 | `msiexec /i TANGENTA-0.95-x64.msi /qn MODELS=None` |
+| MSI，不检查新版本且不含 DirectML | `msiexec /i TANGENTA-0.95-x64.msi /qn UPDATECHECK=0 DIRECTML=0` |
+| MSI，含法语和意大利语模板 | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI，程序仅含德语和英语 | `msiexec /i TANGENTA-0.95-x64.msi /qn UILANG=en` |
+| MSI，生成日志文件 | `msiexec /i TANGENTA-0.95-x64.msi /qn /l*v C:\Temp\tangenta.log` |
+| 卸载（MSI） | `msiexec /x TANGENTA-0.95-x64.msi /qn` |
 
 安装程序的其他开关：`/lang 1033` 选择安装程序的语言（1031 德语、1033 英语、1036 法语、1040 意大利语、3082 西班牙语、2070 葡萄牙语、2052 中文）；`--modify`、`--repair` 和 `--uninstall` 直接以相应的选择启动。安装程序接受下表中的所有属性，并将其他任何 `属性=值` 原样传给 MSI。下表中的属性，安装程序也接受小写形式（`InstallFolder` = `INSTALLFOLDER`）；只有 MSI 才认识的属性请用大写。
 
@@ -146,8 +146,8 @@
 
 | 文件 | 用途 |
 |---|---|
-| `TANGENTA-0.96-macos.pkg` | 安装器；在 **自定** 下选择模板、字体和 AI 模型 |
-| `TANGENTA-0.96-macos.dmg` | 仅含程序，拖入 **应用程序** 文件夹即可 |
+| `TANGENTA-0.95-macos.pkg` | 安装器；在 **自定** 下选择模板、字体和 AI 模型 |
+| `TANGENTA-0.95-macos.dmg` | 仅含程序，拖入 **应用程序** 文件夹即可 |
 
 使用 `.pkg` 时，双击该文件并按照安装器操作。使用 `.dmg` 时，打开磁盘映像，将 TANGENTA 拖入 **应用程序** 文件夹，然后从那里启动。
 
@@ -165,18 +165,18 @@ xattr -dr com.apple.quarantine /Applications/TANGENTA.app
 面向 IT 部门的静默安装（包含所有组件）：
 
 ```sh
-sudo installer -pkg TANGENTA-0.96-macos.pkg -target /
+sudo installer -pkg TANGENTA-0.95-macos.pkg -target /
 ```
 
-**模板** 组件包含全部四种语言；TANGENTA 以界面语言显示模板。如需选择组件，请使用 `installer -showChoiceChangesXML -pkg TANGENTA-0.96-macos.pkg > choices.xml` 将组件写入文件，修改后使用 `-applyChoiceChangesXML choices.xml` 进行安装。字体安装到 `/Library/Fonts/TANGENTA`，模板和模型安装到 `/Library/Application Support/Tangenta`。
+**模板** 组件包含全部四种语言；TANGENTA 以界面语言显示模板。如需选择组件，请使用 `installer -showChoiceChangesXML -pkg TANGENTA-0.95-macos.pkg > choices.xml` 将组件写入文件，修改后使用 `-applyChoiceChangesXML choices.xml` 进行安装。字体安装到 `/Library/Fonts/TANGENTA`，模板和模型安装到 `/Library/Application Support/Tangenta`。
 
 ### Debian 和 Ubuntu
 
 Debian 12、Debian 13、Ubuntu 24.04 和 Ubuntu 26.04 各有一个程序包，另外还有适用于所有这些系统的附加包：按语言划分的模板包（`tangenta-templates-de`、`tangenta-templates-en`、`tangenta-templates-fr`、`tangenta-templates-it`）、`tangenta-fonts` 和 `tangenta-models`。程序包中已包含 Qt 6.10。将这些包放在同一个文件夹中，然后在终端中安装，例如连同德语模板一起安装：
 
 ```sh
-sudo apt install ./tangenta_0.96-1~debian13_amd64.deb ./tangenta-templates-de_0.96-1_all.deb \
-     ./tangenta-fonts_0.96-1_all.deb ./tangenta-models_0.96-1_all.deb
+sudo apt install ./tangenta_0.95-1.debian13_amd64.deb ./tangenta-templates-de_0.95-1_all.deb \
+     ./tangenta-fonts_0.95-1_all.deb ./tangenta-models_0.95-1_all.deb
 ```
 
 不需要的附加组件可在命令中省略。可以同时安装多种模板语言；TANGENTA 以界面语言显示模板（否则显示英语模板）。卸载：`sudo apt remove tangenta tangenta-templates-de tangenta-fonts tangenta-models`
@@ -188,8 +188,8 @@ sudo apt install ./tangenta_0.96-1~debian13_amd64.deb ./tangenta-templates-de_0.
 Fedora 43（`fc43`）、AlmaLinux、Rocky Linux 和 RHEL 9 与 10（`el9`、`el10`）、openSUSE Tumbleweed（`suse.tw`）以及 openSUSE Leap 16（`suse.lp160`）各有一个程序包，另外还有与 Debian 相同的附加包（`tangenta-templates-de`、`-en`、`-fr`、`-it`、`tangenta-fonts`、`tangenta-models`）：
 
 ```sh
-sudo dnf install ./tangenta-0.96-1.fc43.x86_64.rpm ./tangenta-templates-de-0.96-1.noarch.rpm \
-     ./tangenta-fonts-0.96-1.noarch.rpm ./tangenta-models-0.96-1.noarch.rpm
+sudo dnf install ./tangenta-0.95-1.fc43.x86_64.rpm ./tangenta-templates-de-0.95-1.noarch.rpm \
+     ./tangenta-fonts-0.95-1.noarch.rpm ./tangenta-models-0.95-1.noarch.rpm
 ```
 
 在 openSUSE 上，对相同的文件使用 `sudo zypper install`。卸载：`sudo dnf remove tangenta` 或 `sudo zypper remove tangenta`（附加包同理）。
@@ -202,19 +202,19 @@ sudo dnf install ./tangenta-0.96-1.fc43.x86_64.rpm ./tangenta-templates-de-0.96-
 
 | 文件 | 内容 |
 |---|---|
-| `TANGENTA-0.96-x86_64.flatpak` | 需要时从互联网下载其他 AI 模型 |
-| `TANGENTA-0.96-x86_64-models.flatpak` | 包含所有 AI 模型，无需联网 |
+| `TANGENTA-0.95-x86_64.flatpak` | 需要时从互联网下载其他 AI 模型 |
+| `TANGENTA-0.95-x86_64-models.flatpak` | 包含所有 AI 模型，无需联网 |
 
 安装时，Flatpak 会从 Flathub 获取 KDE 运行时（Qt 6.10）。
 
 ```sh
-flatpak install --user TANGENTA-0.96-x86_64.flatpak
+flatpak install --user TANGENTA-0.95-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 IT 部门如何在 Linux 和 macOS 上设置共享模板文件夹，请参见[模板文件夹](12-dateien.md#template-folders-linux-mac)。
 
-> **提示：** 要检查下载的文件是否未被更改，请使用校验和文件 `SHA256SUMS-0.96.txt`：`sha256sum --ignore-missing -c SHA256SUMS-0.96.txt`
+> **提示：** 要检查下载的文件是否未被更改，请使用校验和文件 `SHA256SUMS-0.95.txt`：`sha256sum --ignore-missing -c SHA256SUMS-0.95.txt`
 
 ## 首次启动 {#first-start}
 

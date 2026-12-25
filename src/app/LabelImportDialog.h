@@ -47,6 +47,8 @@ public:
 
     // Namen der Felder aus dem Inhalt der Spalten raten (Zeilen ohne Überschrift); leer = nichts erkannt
     static QStringList guessFieldNames(const QList<QStringList>& dataRows, int columns);
+    // Breite des Dialogs beim Öffnen: etwa 8 Spalten (weniger Spalten, schmaler, mindestens 780), nie breiter als availableWidth (0 = keine Grenze)
+    static int preferredWidth(int columns, int availableWidth);
     // «Spalte A», «Spalte B» … «Spalte AA»
     static QString columnName(int column);
 
@@ -64,6 +66,8 @@ private:
     QTableWidget* m_preview = nullptr;
     QPushButton* m_import = nullptr;
     QList<QComboBox*> m_boxes;
+    QList<bool> m_touched;  // Spalte hat der Benutzer selbst gewählt (bleibt beim Umschalten der Kopfzeile)
+    QStringList m_choice;   // und was er gewählt hat
     bool m_busy = false;
 };
 

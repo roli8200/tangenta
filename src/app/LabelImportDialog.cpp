@@ -4,10 +4,12 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
+#include <QGuiApplication>
 #include <QHeaderView>
 #include <QLabel>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QScreen>
 #include <QSignalBlocker>
 #include <QTableWidget>
 #include <QVBoxLayout>
@@ -19,6 +21,11 @@ namespace vek {
 namespace {
 
 constexpr int kPreviewRows = 6;
+constexpr int kMinColumnWidth = 130; // das Auswahlfeld über der Spalte braucht Platz
+constexpr int kMaxColumnWidth = 280; // lange Zellen werden abgeschnitten, die Spalte bleibt handlich
+constexpr int kWideColumns = 8;      // so viele Spalten sollen ohne Rollen sichtbar sein
+constexpr int kRowHeaderWidth = 70;
+constexpr int kDialogChrome = 60;    // Ränder des Dialogs
 
 bool allBlank(const QStringList& row)
 {
@@ -35,6 +42,15 @@ QStringList knownFields()
 }
 
 } // namespace
+
+int LabelImportDialog::preferredWidth(int columns, int availableWidth)
+{
+    const int wanted = kRowHeaderWidth + std::clamp(columns, 1, kWideColumns) * (kMinColumnWidth + 20) + kDialogChrome;
+    int width = std::max(780, wanted);
+    if (availableWidth > 0)
+        width = std::min(width, availableWidth); // nie breiter als der Bildschirm
+    return width;
+}
 
 QString LabelImportDialog::skipText()
 {
@@ -112,7 +128,14 @@ LabelImportDialog::LabelImportDialog(const sheet::Data& data, const QString& sou
     setWindowTitle(tr("Liste importieren"));
     setProperty("helpTopic", QStringLiteral("simple-labels-import"));
     setSizeGripEnabled(true);
-    resize(780, 460);
+    {
+        const QScreen* screen = parent && parent->screen() ? parent->screen() : QGuiApplication::primaryScreen();
+        const int available = screen ? screen->availableGeometry().width() * 19 / 20 : 0;
+        int columns = 0;
+        for (const QStringList& r : data.rows)
+            columns = std::max(columns, int(r.size()));
+        resize(preferredWidth(columns, available), 460);
+    }
     // Leere Zeilen am Ende fallen weg; alle Zeilen gleich lang
     while (!m_data.rows.isEmpty() && allBlank(m_data.rows.last()))
         m_data.rows.removeLast();
@@ -140,6 +163,8 @@ LabelImportDialog::LabelImportDialog(const sheet::Data& data, const QString& sou
     m_preview->setSelectionMode(QAbstractItemView::NoSelection);
     m_preview->setFocusPolicy(Qt::NoFocus);
     m_preview->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
+    m_preview->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded); // alle Spalten der Datei sind erreichbar
+    m_preview->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     m_preview->setWordWrap(false);
     m_preview->setMinimumHeight(190);
     outer->addWidget(m_preview, 1);
@@ -200,6 +225,10 @@ QComboBox* LabelImportDialog::fieldBox(int column) const
 void LabelImportDialog::rebuild()
 {
     m_busy = true;
+    while (m_touched.size() < m_columns) {
+        m_touched << false;
+        m_choice << QString();
+    }
     const bool header = m_header->isChecked();
     const int first = firstDataRow();
     // Namen: Überschrift, sonst aus dem Inhalt erraten, sonst «Spalte A» …
@@ -241,9 +270,16 @@ void LabelImportDialog::rebuild()
         box->setMinimumContentsLength(10);
         box->addItem(skipText());
         box->addItems(knownFields());
-        box->setCurrentText(names[c]);
+        // Was der Benutzer gewählt hat (auch «nicht übernehmen»), bleibt beim Umschalten der Kopfzeile; nur unberührte Spalten werden neu zugeordnet
+        box->setCurrentText(m_touched.value(c) ? m_choice.value(c) : names[c]);
         box->setToolTip(tr("Name des Felds; wählen oder selbst eintippen"));
-        connect(box, &QComboBox::currentTextChanged, this, [this] { updateState(); });
+        connect(box, &QComboBox::currentTextChanged, this, [this, c](const QString& text) {
+            if (!m_busy && c < m_touched.size()) {
+                m_touched[c] = true;
+                m_choice[c] = text;
+            }
+            updateState();
+        });
         m_preview->setCellWidget(0, c, box);
         m_boxes << box;
         if (header) {
@@ -254,9 +290,10 @@ void LabelImportDialog::rebuild()
         for (int r = 0; r < shown; ++r)
             m_preview->setItem(1 + extra + r, c, new QTableWidgetItem(body[r].value(c)));
     }
+    // Breite nach dem Inhalt, mit Mindest- und Höchstbreite
     m_preview->resizeColumnsToContents();
     for (int c = 0; c < m_columns; ++c)
-        m_preview->setColumnWidth(c, std::max(m_preview->columnWidth(c), 150));
+        m_preview->setColumnWidth(c, std::clamp(m_preview->columnWidth(c), kMinColumnWidth, kMaxColumnWidth));
     m_preview->resizeRowToContents(0);
     m_preview->setRowHeight(0, std::max(m_preview->rowHeight(0), 30));
     m_busy = false;

@@ -173,11 +173,11 @@ You want to label ten folder spines: each has a different title, one has a diffe
 2. **Write label 1:** Type "Invoices" and "2027" on the label. The list in the **Labels** tab fills itself.
 3. **Change something for all:** For the year, choose **All** under **Applies to**; then it applies to all folders. Afterwards choose **Only This One** again.
 4. **More labels:** Press `Ctrl+Enter` (or the **New Label** icon above the table) and type "Receipts" over the selected text. Continue like this up to label 10. You can paste several titles at once into the list with `Ctrl+V`.
-5. **Make one label different:** Page with **‹ ›** above the list (or click in the sheet) to "Taxes", choose red and type "2026". The label then has a dot in the sheet; **Like the Others** takes back its own values.
+5. **Make one label different:** Page with **‹ ›** above the list (or click in the sheet) to "Taxes", choose red and type "2026". The label then has a dot in the sheet; **Like the Others** takes back the own color; the typed year belongs to the data of the list and stays there (change it in the list if needed).
 6. **Partly used sheet:** Under **4  Print**, click the pencil next to **Used Positions**. The button stays pressed in blue and a blue info bar appears: click the positions that already have labels on them and finish with **Done**. Afterwards it shows how many positions are already used, for example "Used positions: 2".
 7. **Print:** First **Test Print** on ordinary paper, then **Print …**. With ten labels and 7 per sheet, you get 2 sheets (7 and 3 labels); the rest stays free.
 
-> **Tip:** If a label has its own color and you change the color with **All**, it keeps its own and TANGENTA names it under the section **3  Design**. **Change there too** applies the new color there as well.
+> **Tip:** If other labels have their own color and you change the color with **All**, they keep their own and TANGENTA names them under the section **3  Design**; the label you change from joins the new color. **Change there too** applies the new color there as well.
 
 More information: [Labels in "Simple"](21-einfach.md#simple-labels), [Section 3 "Design"](21-einfach.md#simple-labels-strip), [Labels](12-dateien.md#labels).
 

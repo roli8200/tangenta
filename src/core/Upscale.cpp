@@ -10,6 +10,7 @@
 #include <QImageWriter>
 #include <QMutex>
 #include <QMutexLocker>
+#include <QThread>
 
 #include <algorithm>
 #include <cmath>
@@ -317,7 +318,12 @@ Quality defaultQuality()
                                                                   : DeviceKind::Integrated);
 }
 
-double referenceSecondsPerMegapixel(Quality quality, DeviceKind device)
+double cpuThreadFactor(int threads)
+{
+    return threads > 0 && threads < 8 ? 8.0 / threads : 1.0;
+}
+
+double referenceSecondsPerMegapixel(Quality quality, DeviceKind device, int threads)
 {
     // gemessen 14.12.2026 am Kalenderfoto 2000 x 3008 -> 3581 x 5386 (Kacheln 256 px):
     //   Core i7-10700 (8 Kerne, ein Faden je Kern, ONNX Runtime 1.32): Schnell 74 s, Beste Qualität 1554 s
@@ -329,7 +335,7 @@ double referenceSecondsPerMegapixel(Quality quality, DeviceKind device)
     case DeviceKind::Integrated: return quality == Quality::Fast ? 12.2 : 175.0;
     case DeviceKind::Cpu: break;
     }
-    return quality == Quality::Fast ? 12.5 : 258.0;
+    return (quality == Quality::Fast ? 12.5 : 258.0) * cpuThreadFactor(threads > 0 ? threads : QThread::idealThreadCount());
 }
 
 Tiling automaticTiling(DeviceKind device, qint64 memoryMB)

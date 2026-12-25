@@ -5,8 +5,9 @@
 #   1. Artefakt «unsigned-binaries»: eigene Programmdateien (exe, dll) vor dem Einpacken
 #   2. Artefakt «unsigned-packages»: MSI und die beiden Setups
 # Dieses Skript holt jedes Artefakt, sobald es da ist, signiert alle Dateien darin mit signtool (SHA-256, Zeitstempel
-# von Certum), prüft die Signaturen und legt sie als Anhang des Release-Entwurfs «ci-signing» ab (wird nie
-# veröffentlicht). Die CI holt den Anhang, löscht ihn und baut weiter.
+# von Certum), prüft die Signaturen und legt sie als Anhänge des Release-Entwurfs «ci-signing» ab (wird nie
+# veröffentlicht): die Programmdateien als ein ZIP, die Pakete einzeln (GitHub nimmt höchstens 2 GiB je Anhang),
+# zuletzt je Stufe eine Marke «<stufe>-<lauf>.done» mit den Dateinamen. Die CI holt die Anhänge, löscht sie und baut weiter.
 #
 # Voraussetzungen:
 #   - SimplySign Desktop läuft und ist angemeldet (Code aus der SimplySign-App); das Zertifikat steht dann unter
@@ -96,7 +97,20 @@ function Wait-Artifact([string]$name) {
     }
 }
 
-function Invoke-Stage([string]$artifact, [string]$asset, [string[]]$patterns) {
+function Send-Asset([object]$rel, [string]$name, [string]$path, [string]$type) {
+    foreach ($old in @($rel.assets | Where-Object { $_.name -eq $name })) {
+        Invoke-RestMethod -Method Delete -Headers $h -Uri "$api/releases/assets/$($old.id)" | Out-Null
+    }
+    $up = "https://uploads.github.com/repos/$Repo/releases/$($rel.id)/assets?name=$name"
+    $t0 = Get-Date
+    # -T schickt die Datei gestreamt (nicht ganz im Speicher)
+    Invoke-Curl @('-o', 'NUL', '-X', 'POST', '-H', "Content-Type: $type", '-T', $path, $up)
+    $mb = (Get-Item -LiteralPath $path).Length / 1MB
+    $s = [math]::Max(1, ((Get-Date) - $t0).TotalSeconds)
+    Write-Host ("Abgelegt: {0} ({1:N1} MB, {2:N0} s, {3:N1} MB/s)" -f $name, $mb, $s, ($mb / $s))
+}
+
+function Invoke-Stage([string]$artifact, [string]$asset, [string[]]$patterns, [switch]$PerFile) {
     $a = Wait-Artifact $artifact
     $dir = Join-Path $WorkDir $artifact
     if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
@@ -115,21 +129,31 @@ function Invoke-Stage([string]$artifact, [string]$asset, [string[]]$patterns) {
         if (-not $ok -or -not $sig.TimeStamperCertificate) { throw "Signatur von $($f.Name) nicht in Ordnung: $($sig.Status) $($sig.StatusMessage)" }
         Write-Host "  $($f.FullName.Substring($dir.Length + 1)): $($sig.Status), Zeitstempel $($sig.TimeStamperCertificate.Subject)"
     }
-    $zipOut = Join-Path $WorkDir $asset
-    if (Test-Path $zipOut) { Remove-Item -Force $zipOut }
-    Compress-Archive -Path (Join-Path $dir '*') -DestinationPath $zipOut -CompressionLevel Fastest
     $rel = Get-Draft
-    foreach ($old in @($rel.assets | Where-Object { $_.name -eq $asset })) {
-        Invoke-RestMethod -Method Delete -Headers $h -Uri "$api/releases/assets/$($old.id)" | Out-Null
+    $names = @()
+    if ($PerFile) {
+        foreach ($f in $files) {
+            $n = "$asset--$($f.Name)"
+            Send-Asset $rel $n $f.FullName 'application/octet-stream'
+            $names += $n
+        }
+    } else {
+        $zipOut = Join-Path $WorkDir "$asset.zip"
+        if (Test-Path $zipOut) { Remove-Item -Force $zipOut }
+        Compress-Archive -Path (Join-Path $dir '*') -DestinationPath $zipOut -CompressionLevel Fastest
+        Send-Asset $rel "$asset.zip" $zipOut 'application/zip'
+        $names += "$asset.zip"
     }
-    $up = "https://uploads.github.com/repos/$Repo/releases/$($rel.id)/assets?name=$asset"
-    Invoke-Curl @('-o', 'NUL', '-H', 'Content-Type: application/zip', '--data-binary', "@$zipOut", $up)
-    Write-Host ("Abgelegt: {0} ({1:N1} MB) im Entwurf «{2}»" -f $asset, ((Get-Item $zipOut).Length / 1MB), $Tag)
+    # Marke zuletzt: erst jetzt holt die CI ab
+    $done = Join-Path $WorkDir "$asset.done"
+    Set-Content -LiteralPath $done -Value $names -Encoding ascii
+    Send-Asset $rel "$asset.done" $done 'text/plain'
+    Write-Host "Stufe fertig im Entwurf «$Tag»: $($names -join ', ')"
 }
 
 try {
-    if ($Stage -in 'both', 'binaries') { Invoke-Stage 'unsigned-binaries' "signed-binaries-$RunId.zip" @('*.exe', '*.dll') }
-    if ($Stage -in 'both', 'packages') { Invoke-Stage 'unsigned-packages' "signed-packages-$RunId.zip" @('*.msi', '*.exe') }
+    if ($Stage -in 'both', 'binaries') { Invoke-Stage 'unsigned-binaries' "signed-binaries-$RunId" @('*.exe', '*.dll') }
+    if ($Stage -in 'both', 'packages') { Invoke-Stage 'unsigned-packages' "signed-packages-$RunId" @('*.msi', '*.exe') -PerFile }
     Write-Host 'Fertig. Die CI holt die Dateien selbst ab.'
 } finally {
     Remove-Item -LiteralPath $hdr -Force -ErrorAction SilentlyContinue

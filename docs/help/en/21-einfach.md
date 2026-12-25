@@ -67,7 +67,7 @@ Schools, clubs and companies can specify the perspective in which TANGENTA start
 | `DefaultPerspective` | `Simple`, `Advanced`, `Illustrator` (Adobe® Illustrator®) or `InDesign` (Adobe® InDesign®): applies to every user who has not used a perspective yet (with "Perspective at startup: Last used", the default) |
 | `AskPerspective` | `1` or `0`: default for "Ask for the perspective when creating and opening"; every user can change it in the options |
 
-- **Windows:** During installation with `PERSPECTIVE=Simple` and `ASKPERSPECTIVE=0`, for example `TANGENTA-0.96-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0`. The setup writes the values to `HKLM\Software\TANGENTA` (see [Installation](01-erste-schritte.md#setup-silent)).
+- **Windows:** During installation with `PERSPECTIVE=Simple` and `ASKPERSPECTIVE=0`, for example `TANGENTA-0.95-x64-setup.exe /quiet PERSPECTIVE=Simple ASKPERSPECTIVE=0`. The setup writes the values to `HKLM\Software\TANGENTA` (see [Installation](01-erste-schritte.md#setup-silent)).
 - **Linux:** In the file `/etc/tangenta/tangenta.ini`, section `[Perspective]`; the Flatpak reads the same file of the computer.
 - **macOS:** With the same keys in `/Library/Preferences/ch.tangenta.Tangenta.plist` or in a configuration profile.
 
@@ -1089,7 +1089,7 @@ In a small window the strip becomes more compact: the thumbnails get smaller and
     - **Paper**: A0 to A6, Letter, Legal, Business card
     - **Screen and social media**: Instagram post, Instagram square, Instagram story, Facebook post, YouTube thumbnail, Presentation 16:9 (in pixels)
     - **Custom Size …**: width and height in mm or px
-2. For paper formats, choose the **Orientation:** **Portrait** or **Landscape**. Below the list you can see how large the page will be.
+2. For paper formats, choose the **Orientation:** **Portrait** or **Landscape**. Below the list you can see how large the page will be. With **Custom Size …** the orientation swaps width and height (Landscape: the width is the longer side).
 3. Decide whether a copy is created or this document is changed (see below).
 4. Click **Create Copy** or **Resize**.
 
@@ -1136,12 +1136,12 @@ Empty fields do not produce an empty line: a line that consists only of empty fi
 The section **3  Design** is in the **Labels** tab, and in the other perspectives in the **Labels** docker ([Labels](12-dateien.md#labels-dock)). It contains only what concerns the look of the label: a toolbar row at the top, below it three rows with the label on the left and the choice on the right:
 
 - **Insert Field** (menu): puts a field of the list into the label, for example {First Name}.
-- **Like the Others:** takes back all own values of the current label. The button is active only if the label has own values.
+- **Like the Others:** takes back all own values the current label got with **Only This One**: own color, font, size and position, added or deleted objects, an own design and own text (bold in the list). The label then looks exactly like the others. The data in the list always stay as they are (address, name, also a value corrected there), and so do the quantity and the chosen **Design**. The button is active only if the label has own values; **Undo** brings everything back in one step.
 - **Display:** **Data** shows the values of the list on the label (the default), **Placeholders** the fields as {Name} with a subtle background (only on screen). In **Placeholders**, the Text tool edits the template directly. The choice applies to the document and is kept when saving.
 - **Applies to:** **All** or **Only This One**, see below.
 - **Design:** the choice for a mixed sheet, see below.
 
-Paging belongs to the list: **‹ 4 of 12 ›** is on the right of the toolbar row directly above the table. You can also type the number to jump there. `Page Up` and `Page Down` page through as well; clicking a row in the list or a label in the sheet also takes you there. How often a label is printed is in the **Quantity** column of the table (**whole sheet** fills all free positions). **New Label** above the table (`Ctrl+Enter`, also while writing) creates a new label after the current one and switches to **Only This One**: the fields of the list (address, name) stay empty, the first cell is open for writing right away; fixed texts of the design are kept. A click on a free position in the sheet does the same. A document without a list (for example a sender) shows the **Quantity** row and gets the list with the link **Create List**.
+Paging belongs to the list: **‹ 4 of 12 ›** is on the right of the toolbar row directly above the table. You can also type the number to jump there. `Page Up` and `Page Down` page through as well; clicking a row in the list or a label in the sheet also takes you there. How often a label is printed is in the **Quantity** column of the table (**whole sheet** fills all free positions). **New Label** above the table (`Ctrl+Enter`, also while writing) creates a new label after the current one and switches to **Only This One**: the fields of the list (address, name) stay empty, the first cell is open for writing right away; fixed texts of the design are kept. A click on a free position in the sheet does the same. A document without a list (for example a sender) shows the **Quantity** row and gets the list with the link **Create List**. After `Ctrl+Enter` the focus stays in the list: you keep typing in the next row. As long as the focus is in an input or control of the labels area, single letters do not trigger tool shortcuts.
 
 **The list fills itself:** If you write your own text on a label with **Only This One**, the list automatically gets a column for it, named like the text field (for example "Title"), and the text in the row of this label. Conversely, a cell of the list changes the label of this row. In the list, an own value of the label is shown in **bold**, a text it inherits from the design ("like all") in **gray**. You paste several lines from Excel, an email or notes into the list with `Ctrl+V`: each line becomes a label and, as with **New Label**, takes over the other columns of the row above (for example the year of the folder spines). You get a CSV file as before with **Import …**.
 
@@ -1158,7 +1158,7 @@ Paging belongs to the list: **‹ 4 of 12 ›** is on the right of the toolbar r
 | Replace image or icon, add, move, delete, show and hide an object | all | only here (for example a star only on "Important") |
 | Field from the list ({First Name}) | the placeholder applies to all | correct the value of this row |
 
-If individual labels have an own value with **All**, they keep it, and below the section you see for example "Labels 4 and 7 keep their own color · **Change there too**". The link applies the change there too (one undo step). The note disappears after a few seconds or at the next switch. **Like the Others** takes back everything own of a label; a right-click on an object with own values offers **Like All** for this object only.
+If individual labels have an own value with **All**, they keep it, and below the section you see for example "Labels 4 and 7 keep their own color · **Change there too**". The link applies the change there too (one undo step). The note disappears after a few seconds or at the next switch. With more than three labels the note gives only the number ("12 labels keep their own color"). The label you change from always joins the change and loses its own value of that property for it, likewise for font, size, position and text. **Like the Others** takes back everything own of a label; a right-click on an object with own values offers **Like All** for this object only.
 
 **Default of "Applies to":** It depends on the purpose. For **Labeling**, **Folder Spines**, **Jars and Gifts**, **Round and CD/DVD** and **Custom**, it is **Only This One**, because there every label is different. For **Sender**, **Addresses**, **Name Badges** and **Inventory**, it is **All**, because there the difference comes from the list. Your choice is saved in the document.
 
@@ -1174,9 +1174,10 @@ The **Labels** tab follows the workflow **1  Sheet, 2  List, 3  Design, 4  Print
 
 After you choose the file, the **Import List** dialog shows the first rows of the table before anything is accepted:
 
-- **First row contains the column headings:** TANGENTA suggests the check mark; you can switch it. The preview shows right away whether the first row is a heading or already an address.
+- **First row contains the column headings:** TANGENTA suggests the check mark; you can switch it. The preview shows right away whether the first row is a heading or already an address. What you chose for a column (also **(do not import)**) stays when you switch it; TANGENTA reassigns only columns you have not touched.
 - **Field:** Above each column is the name of the field. It comes from the heading; without a heading, TANGENTA guesses it from the content (four or five digits give **ZIP**, the text after it **City**, text with a house number **Street**, with @ **Email**), otherwise the column is called "Column A", "Column B" and so on. You choose a known name (First Name, Last Name, Company, Street, ZIP, City, Country …) or type your own. **(do not import)** leaves the column out.
 - The names become the columns of the list and with that the placeholders in the label, for example {ZIP}.
+- If the file has more columns than fit in the dialog, scroll the preview sideways. The dialog opens wide enough for about eight columns (never wider than the screen), and the column width follows the content.
 - Below the preview are the file, for CSV the detected delimiter and the character set, and the number of addresses.
 
 **Import** accepts the list and adapts the label to its columns: an unchanged address block is rebuilt from the columns of the list (one line per column; first name and last name or ZIP and city in one line); in a text you edited yourself, the placeholders are switched to the columns and placeholders without a column are removed from the label; a note above the label says what was removed or is still missing. The whole thing can be undone in one step. **Cancel** leaves everything as it was. If you clicked **Later** when creating the labels, you get the list with **Import …** in the **Labels** tab (in "Advanced" in the docker) or under **Tools > Labels > Import List …**.
