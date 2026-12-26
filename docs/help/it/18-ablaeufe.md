@@ -173,11 +173,11 @@ Si vogliono etichettare dieci dorsi di raccoglitori: ognuno ha un titolo diverso
 2. **Scrivere l'etichetta 1:** digitare sull'etichetta «Fatture» e «2027». L'elenco nella scheda **Etichette** si riempie da solo.
 3. **Cambiare qualcosa per tutte:** per l'anno scegliere in **Vale per** l'opzione **Tutte**, così vale per tutti i raccoglitori. Poi scegliere di nuovo **Solo questa**.
 4. **Altre etichette:** premere `Ctrl+Invio` (o l'icona **Nuova etichetta** sopra la tabella) e digitare «Ricevute» sopra il testo evidenziato. Così via fino all'etichetta 10. Più titoli in una volta si incollano nell'elenco con `Ctrl+V`.
-5. **Rendere diversa un'etichetta:** scorrere con **‹ ›** sopra l'elenco (o con un clic nel foglio) fino a «Imposte», scegliere il rosso e digitare «2026». L'etichetta ha poi un punto nel foglio; **Come le altre** annulla le impostazioni proprie.
+5. **Rendere diversa un'etichetta:** scorrere con **‹ ›** sopra l'elenco (o con un clic nel foglio) fino a «Imposte», scegliere il rosso e digitare «2026». L'etichetta ha poi un punto nel foglio; **Come le altre** annulla il colore proprio; l'anno digitato fa parte dei dati dell'elenco e vi resta (se serve, modificarlo nell'elenco).
 6. **Foglio già iniziato:** sotto **4 Stampa** fare clic sulla matita accanto a **Posizioni usate**. Il pulsante resta blu e premuto, e compare una barra info blu: cliccare le posizioni già occupate da etichette e chiudere con **Fatto**. Poi compare quante posizioni sono già usate, ad esempio «Posizioni usate: 2».
 7. **Stampare:** prima **Stampa di prova** su carta normale, poi **Stampa …**. Con dieci etichette e 7 per foglio si ottengono 2 fogli (7 e 3 etichette); il resto resta libero.
 
-> **Suggerimento:** Se un'etichetta ha un colore proprio e con **Tutte** si cambia il colore, mantiene il proprio e TANGENTA la indica sotto la sezione **3 Progettazione**. **Modifica anche lì** applica il nuovo colore anche a quella.
+> **Suggerimento:** Se altre etichette hanno un colore proprio e con **Tutte** si cambia il colore, mantengono il proprio e TANGENTA le indica sotto la sezione **3 Progettazione**; l'etichetta da cui si modifica segue il nuovo colore. **Modifica anche lì** applica il nuovo colore anche a quella.
 
 Per saperne di più: [Etichette in «Semplice»](21-einfach.md#simple-labels), [Sezione 3 «Progettazione»](21-einfach.md#simple-labels-strip), [Etichette](12-dateien.md#labels).
 

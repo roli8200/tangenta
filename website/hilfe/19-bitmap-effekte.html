@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitmap-Effekte im Einzelnen – Benutzerhilfe – TANGENTA</title>
+  <meta name="description" content="Benutzerhilfe: Bitmap-Effekte im Einzelnen">
+  <link rel="canonical" href="https://tangenta.ch/hilfe/19-bitmap-effekte.html">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=3be42caadb">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="../feedback.html">Feedback</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Sprache">DE</summary><div class="lang-menu"><a href="../help.html" hreflang="de" lang="de" aria-current="true"><b>DE</b> Deutsch</a><a href="../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../fr/help.html" hreflang="fr" lang="fr"><b>FR</b> Français</a><a href="../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../download.html">Herunterladen</a>
+  <details class="menu"><summary aria-label="Menü"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html" aria-current="page">Hilfe</a><a href="../download.html">Download</a><a href="../feedback.html">Feedback</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Inhalt</h2><ol><li><a href="00-index.html">TANGENTA-Hilfe</a></li><li><a href="01-erste-schritte.html">Erste Schritte</a></li><li><a href="02-oberflaeche.html">Die Oberfläche</a></li><li><a href="03-werkzeuge.html">Werkzeuge</a></li><li><a href="04-objekte.html">Objekte bearbeiten</a></li><li><a href="05-fuellung-kontur.html">Füllung und Kontur</a></li><li><a href="06-text.html">Text</a></li><li><a href="07-effekte.html">Effekte</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">KI-Assistent und KI-Zugänge</a></li><li><a href="10-bildersuche.html">Bildersuche</a></li><li><a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a></li><li><a href="12-dateien.html">Dateien, Import, Export und Druck</a></li><li><a href="13-anpassen.html">Anpassen</a></li><li><a href="14-skripte.html">JavaScript-Skripte</a></li><li><a href="15-tastenkuerzel.html">Tastenkürzel</a></li><li><a href="16-fragen.html">Häufige Fragen</a></li><li><a href="17-ci-projekte.html">CI und Projekte</a></li><li><a href="18-ablaeufe.html">Schritt für Schritt</a></li><li class="current"><a href="19-bitmap-effekte.html" aria-current="page">Bitmap-Effekte im Einzelnen</a></li><li><a href="20-optionen.html">Optionen im Einzelnen</a></li><li><a href="21-einfach.html">Einfach arbeiten</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="bitmap-effekte-im-einzelnen">Bitmap-Effekte im Einzelnen</h1>
+<p>Dieses Kapitel beschreibt jeden Effekt-Dialog aus den Menüs <strong>Bitmaps</strong> und <strong>Effekte</strong> mit allen Feldern, ihren Bereichen, Vorgaben und Wirkungen. Eine Übersicht der Gruppen finden Sie unter <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmap-Effekte</a>.</p>
+<h2 id="so-arbeiten-die-dialoge">So arbeiten die Dialoge</h2>
+<p>Alle Effekt-Dialoge sind gleich aufgebaut (siehe auch <a href="08-bitmaps.html">Vorschaudialoge</a>):</p>
+<ul>
+<li>Links steht die Vorschau, rechts stehen die Felder und darunter ein Histogramm des Ergebnisses. Unter der Vorschau schalten Sie zwischen <strong>Nur Ergebnis</strong> und <strong>Vorher/Nachher</strong> um. Bei Vorher/Nachher zeigt die linke Seite das Original; die Teilungslinie lässt sich ziehen oder mit einem Klick ins Bild versetzen. <strong>−</strong>, <strong>+</strong> und <strong>Ganzes Bild</strong> zoomen, ebenso das Mausrad; vergrössert verschieben Sie den Ausschnitt durch Ziehen, ein Doppelklick zeigt wieder das ganze Bild.</li>
+<li>Regler und Zahlenfeld gehören zusammen: Ziehen Sie den Regler oder tippen Sie den Wert ein. Felder mit «(1/0)» im Namen sind Schalter: 1 = ein, 0 = aus. Dialoge mit vielen Reglern zeigen sie in einem Rollbereich.</li>
+<li>Ein Klick auf ein Farbfeld öffnet die <a href="05-fuellung-kontur.html#dlg-color">Farbauswahl</a>.</li>
+<li><strong>Zurücksetzen</strong> stellt die Vorgaben aus den Tabellen unten wieder her. Nur die Dialoge <strong>Zylinder</strong> und <strong>Seite aufrollen</strong> haben diesen Knopf nicht.</li>
+<li><strong>OK</strong> wendet den Effekt an, <strong>Abbrechen</strong> verwirft ihn.</li>
+<li><strong>Auf einem Bild</strong> ändert der Effekt die Pixel in voller Auflösung. Das ist ein einziger Rückgängig-Schritt (<code>Strg+Z</code>). Aufwendige Effekte rechnen im Hintergrund; dauert es länger, erscheint ein Fortschrittsfenster mit <strong>Abbrechen</strong>.</li>
+<li><strong>Auf einem Vektorobjekt, einem Text oder einer Gruppe</strong> wird der Effekt als Live-Effekt angehängt; das Objekt bleibt bearbeitbar. Im Andockfenster <strong>Effekte</strong> öffnen Sie ihn mit einem Doppelklick wieder, schalten ihn aus, ändern die Reihenfolge oder löschen ihn (siehe <a href="07-effekte.html#docker-effects">Effekte</a>).</li>
+<li><strong>Werte in Pixeln</strong> (in den Tabellen mit «Pixel» beim Bereich angegeben): Auf einem Bild meinen sie Pixel dieses Bildes. Bei Live-Effekten beziehen sie sich auf 300 dpi, also rund 12 Pixel je Millimeter. Rastert TANGENTA je nach Zoom oder Ausgabe feiner oder gröber, rechnet es diese Werte mit um, damit der Effekt gleich gross bleibt.</li>
+<li>Effekte mit Zufall (zum Beispiel Rauschen hinzufügen, Streuen, Wind, Kacheln, Kristallisieren) erzeugen bei gleichen Werten immer dasselbe Muster.</li>
+<li>Unter <strong>Extras &gt; Optionen &gt; Global &gt; Bitmap Effects</strong> legen Sie fest, mit welcher Vorschau die Dialoge öffnen (<strong>Vorschaumethode beim Öffnen</strong>) und ob sie die zuletzt verwendeten Werte zeigen.</li>
+</ul>
+<h2 id="fx-group-mode">Modus</h2>
+<p>Unter <strong>Bitmaps &gt; Modus</strong> wandeln Sie die Farben eines Bildes um. <strong>Graustufen (8 Bit)</strong> und <strong>Graustufen (16 Bit)</strong> wirken ohne Dialog: Jedes Pixel wird grau nach seiner Helligkeit, bei 8 Bit auf 256 Stufen gerundet.</p>
+<h3 id="fx-mode-bw">Schwarzweiss</h3>
+<p><strong>Bitmaps &gt; Modus &gt; Schwarzweiss (1 Bit) …</strong></p>
+<p>Macht aus dem Bild reines Schwarz und Weiss. Durchsichtige Stellen bleiben durchsichtig.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schwelle:</strong></td>
+<td>0 bis 255 (128)</td>
+<td>Pixel, deren Helligkeit diesen Wert erreicht, werden weiss, alle anderen schwarz. Höher = mehr Schwarz.</td>
+</tr>
+</tbody>
+</table>
+<p>Gehen feine dunkle Linien verloren, erhöhen Sie die Schwelle; wird das Bild zu dunkel, senken Sie sie.</p>
+<h3 id="fx-mode-duotone">Duoton</h3>
+<p><strong>Bitmaps &gt; Modus &gt; Duoton (8 Bit) …</strong> und <strong>Bitmaps &gt; Modus &gt; Duoton (16 Bit) …</strong></p>
+<p>Setzt das Bild nach seiner Helligkeit in zwei Druckfarben auf weissem Papier um; die Farben überlagern sich wie im Druck. Farbe 1 trägt die Tiefen, Farbe 2 die Mitteltöne. Beide Menüeinträge öffnen denselben Dialog: Bei 8 Bit wird das Ergebnis auf 256 Stufen je Kanal gerundet, bei 16 Bit behält es die volle Tiefe.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbe 1 (Tiefen):</strong></td>
+<td>Farbfeld (#000000, Schwarz)</td>
+<td>Farbe der dunklen Töne</td>
+</tr>
+<tr>
+<td><strong>Farbe 2:</strong></td>
+<td>Farbfeld (#965f28, ein Braun)</td>
+<td>Farbe der Mitteltöne</td>
+</tr>
+<tr>
+<td><strong>Gewichtung Farbe 2:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Höher = Farbe 2 wird kräftiger und reicht weiter ins Helle, Farbe 1 zieht sich in die tiefsten Töne zurück. Tiefer = mehr Farbe 1.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-adjust">Anpassen und Korrektur</h2>
+<p><strong>Effekte &gt; Anpassen</strong> und <strong>Effekte &gt; Korrektur</strong> enthalten Farb- und Tonwertkorrekturen. Eine Kurzübersicht steht unter <a href="08-bitmaps.html#dlg-color-corrections">Weitere Farbkorrekturen</a>. Ohne Dialog wirken:</p>
+<ul>
+<li><strong>Kontrastverbesserung</strong>: streckt die Helligkeiten für alle Kanäle gemeinsam auf den vollen Umfang; die Farben bleiben.</li>
+<li><strong>Sättigung reduzieren</strong>: wandelt das Bild in Graustufen um.</li>
+<li><strong>Invertieren</strong> (unter <strong>Effekte &gt; Korrektur</strong>): macht ein Negativ.</li>
+</ul>
+<p><strong>Tonkurve …</strong> beschreibt der Abschnitt <a href="08-bitmaps.html#dlg-tone-curve">Tonkurve</a>.</p>
+<h3 id="fx-adjust-localequalize">Lokaler Ausgleich</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Lokaler Ausgleich …</strong></p>
+<p>Gleicht die Helligkeit bereichsweise aus: TANGENTA teilt das Bild in Fenster der eingestellten Grösse, verteilt die Helligkeiten in jedem Fenster neu und blendet zwischen den Fenstern weich über. So gewinnen flaue Bildteile an Kontrast. Die Verstärkung ist begrenzt, damit Rauschen nicht hervortritt. Die Farben werden nur heller oder dunkler; durchsichtige Pixel bleiben unberührt.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Breite (Pixel):</strong></td>
+<td>4 bis 2000 Pixel (100)</td>
+<td>Breite eines Fensters</td>
+</tr>
+<tr>
+<td><strong>Höhe (Pixel):</strong></td>
+<td>4 bis 2000 Pixel (100)</td>
+<td>Höhe eines Fensters</td>
+</tr>
+</tbody>
+</table>
+<p>Kleine Fenster wirken sehr örtlich; ein Fenster so gross wie das Bild gleicht das ganze Bild gemeinsam aus.</p>
+<h3 id="fx-adjust-sampletarget">Proben-/Zielabgleich</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Proben-/Zielabgleich …</strong></p>
+<p>Korrigiert Farbstiche und Tonwerte über drei Farbpaare: Für Schatten, Mitteltöne und Glanzlichter nehmen Sie je eine <strong>Probe</strong> aus dem Bild und legen fest, welche Farbe sie im Ergebnis haben soll (<strong>Ziel</strong>). TANGENTA legt je Farbkanal eine Kurve durch die drei Paare. Dabei gilt je Kanal: Was dunkler als die Schattenprobe ist, bekommt den Wert des Schattenziels, was heller als die Glanzlichtprobe ist, den Wert des Glanzlichtziels.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schatten:</strong> Probe, Ziel</td>
+<td>Farbfelder (#000000 und #000000)</td>
+<td>Probe: Farbe einer dunklen Stelle im Bild; Ziel: die Farbe, die sie bekommen soll</td>
+</tr>
+<tr>
+<td><strong>Mitteltöne:</strong> Probe, Ziel</td>
+<td>Farbfelder (#808080 und #808080)</td>
+<td>dasselbe für einen mittleren Ton</td>
+</tr>
+<tr>
+<td><strong>Glanzlichter:</strong> Probe, Ziel</td>
+<td>Farbfelder (#ffffff und #ffffff)</td>
+<td>dasselbe für eine helle Stelle</td>
+</tr>
+<tr>
+<td><strong>Pipette</strong> (je Zeile)</td>
+<td>Knopf</td>
+<td>Pipette einschalten und in die Vorschau klicken: Die Farbe dort wird zur Probe. Bei den Mitteltönen setzt die Pipette das Ziel zugleich auf das neutrale Grau gleicher Helligkeit.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tipp:</strong> Klicken Sie mit der Pipette der Mitteltöne auf eine Stelle, die grau sein sollte, etwa eine Mauer oder eine Strasse. Damit entfernen Sie einen Farbstich in einem Schritt.</p>
+</blockquote>
+<h3 id="fx-adjust-bci">Helligkeit/Kontrast/Intensität</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Helligkeit/Kontrast/Intensität …</strong> (<code>Strg+B</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Helligkeit:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>verschiebt alle Tonwerte gleichmässig heller (+) oder dunkler (−)</td>
+</tr>
+<tr>
+<td><strong>Kontrast:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ spreizt die Töne um das mittlere Grau (Dunkles dunkler, Helles heller), − macht das Bild flauer</td>
+</tr>
+<tr>
+<td><strong>Intensität:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>hellt die Mitteltöne auf (+) oder dunkelt sie ab (−); die Enden der Tonskala bleiben</td>
+</tr>
+</tbody>
+</table>
+<p>Beim Bearbeiten von Text formatiert <code>Strg+B</code> stattdessen fett.</p>
+<h3 id="fx-adjust-colorbalance">Farbbalance</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Farbbalance …</strong> (<code>Strg+Umschalt+B</code>)</p>
+<p>Verschiebt die Farben zwischen Gegenfarben, vor allem in den Mitteltönen; Schatten und Lichter ändern sich weniger. Damit gleichen Sie Farbstiche aus.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cyan – Rot:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ mehr Rot, − mehr Cyan</td>
+</tr>
+<tr>
+<td><strong>Magenta – Grün:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ mehr Grün, − mehr Magenta</td>
+</tr>
+<tr>
+<td><strong>Gelb – Blau:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ mehr Blau, − mehr Gelb</td>
+</tr>
+</tbody>
+</table>
+<p>Hat ein Foto einen Gelbstich, ziehen Sie <strong>Gelb – Blau</strong> etwas ins Plus.</p>
+<h3 id="fx-adjust-gamma">Gamma</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Gamma …</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gamma-Wert (×100):</strong></td>
+<td>10 bis 500 (100)</td>
+<td>der Gammawert mal 100. 100 (= 1,0) lässt das Bild unverändert, höhere Werte hellen die Mitteltöne auf, tiefere dunkeln sie ab. Schwarz und Weiss bleiben.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-hsl">Farbton/Sättigung/Helligkeit</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Farbton/Sättigung/Helligkeit …</strong> (<code>Strg+Umschalt+U</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbton:</strong></td>
+<td>−180 bis 180 (0)</td>
+<td>dreht alle Farben im Farbkreis um so viele Grad; Grau bleibt grau. ±180 ergibt die Gegenfarben.</td>
+</tr>
+<tr>
+<td><strong>Sättigung:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>− blasser, bei −100 ganz grau; + kräftiger</td>
+</tr>
+<tr>
+<td><strong>Helligkeit:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ Richtung Weiss, − Richtung Schwarz; ±100 ergibt ganz Weiss bzw. ganz Schwarz</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-selectivecolor">Selektive Farbe</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Selektive Farbe …</strong></p>
+<p>Verändert nur einen Farbbereich, etwa die Rottöne, über die Anteile der Druckfarben Cyan, Magenta, Gelb und Schwarz. Die Regler gelten je Farbbereich: Wählen Sie oben den Bereich, stellen Sie die Regler ein und wechseln Sie dann zum nächsten. Alle Bereiche wirken zusammen. Ein Pixel zählt umso stärker zu einem Farbbereich, je deutlicher es diesen Farbton zeigt; Weisstöne sind die hellen, Schwarztöne die dunklen und Neutraltöne die mittleren, wenig farbigen Pixel.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbbereich:</strong></td>
+<td>Rottöne, Gelbtöne, Grüntöne, Cyantöne, Blautöne, Magentatöne, Weisstöne, Neutraltöne, Schwarztöne (Rottöne)</td>
+<td>welcher Bereich bearbeitet wird; die Regler zeigen seine Werte</td>
+</tr>
+<tr>
+<td><strong>Cyan (%):</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ mehr Cyan (weniger Rot), − weniger Cyan</td>
+</tr>
+<tr>
+<td><strong>Magenta (%):</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ mehr Magenta (weniger Grün), − weniger Magenta</td>
+</tr>
+<tr>
+<td><strong>Gelb (%):</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ mehr Gelb (weniger Blau), − weniger Gelb</td>
+</tr>
+<tr>
+<td><strong>Schwarz (%):</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ dunkler, − heller; wirkt auf alle drei Farbkanäle</td>
+</tr>
+<tr>
+<td><strong>Methode:</strong></td>
+<td>Relativ, Absolut (Relativ)</td>
+<td>Relativ: Die Änderung richtet sich nach der vorhandenen Farbmenge. Absolut: Die Änderung ist eine feste Menge.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-replacecolors">Farben ersetzen</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Farben ersetzen …</strong></p>
+<p>Ersetzt eine Farbe samt ähnlichen Farben durch eine andere. Schattierungen bleiben erhalten: TANGENTA verschiebt Farbton, Sättigung und Helligkeit der getroffenen Pixel um den Unterschied zwischen alter und neuer Farbe. Ist die alte Farbe ein Grau, bekommen die Pixel den Farbton der neuen Farbe.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alte Farbe:</strong></td>
+<td>Farbfeld (#ff0000, Rot) mit Knopf <strong>Pipette</strong></td>
+<td>die Farbe, die ersetzt wird; mit der Pipette klicken Sie sie in der Vorschau an</td>
+</tr>
+<tr>
+<td><strong>Neue Farbe:</strong></td>
+<td>Farbfeld (#0000ff, Blau)</td>
+<td>die Farbe, die an ihre Stelle tritt</td>
+</tr>
+<tr>
+<td><strong>Bereich:</strong></td>
+<td>0 bis 100 (30)</td>
+<td>wie ähnlich eine Farbe der alten sein muss, um mitersetzt zu werden. In der inneren Hälfte des Bereichs wird voll ersetzt, nach aussen läuft es weich aus; 0 = nur genau diese Farbe.</td>
+</tr>
+<tr>
+<td><strong>Farbton:</strong></td>
+<td>−180 bis 180 (0)</td>
+<td>dreht den Farbton der ersetzten Pixel zusätzlich (Grad)</td>
+</tr>
+<tr>
+<td><strong>Sättigung:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>macht die ersetzten Pixel zusätzlich blasser (−) oder kräftiger (+)</td>
+</tr>
+<tr>
+<td><strong>Helligkeit:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>macht die ersetzten Pixel zusätzlich dunkler (−) oder heller (+)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-channelmixer">Kanalmixer</h3>
+<p><strong>Effekte &gt; Anpassen &gt; Kanalmixer …</strong></p>
+<p>Setzt jeden Farbkanal des Ergebnisses neu aus Anteilen der drei Eingangskanäle zusammen. Wählen Sie oben den <strong>Ausgabekanal</strong> und stellen Sie seine Mischung ein; jeder Ausgabekanal behält seine eigenen Werte. Der Ausgabekanal ergibt sich aus Rot × Anteil Rot + Grün × Anteil Grün + Blau × Anteil Blau + Konstante, geteilt durch 100.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ausgabekanal:</strong></td>
+<td>Rot, Grün, Blau (Rot)</td>
+<td>welcher Kanal des Ergebnisses eingestellt wird</td>
+</tr>
+<tr>
+<td><strong>Rot (%):</strong></td>
+<td>−200 bis 200 (100 beim Ausgabekanal Rot, sonst 0)</td>
+<td>Anteil des roten Eingangskanals</td>
+</tr>
+<tr>
+<td><strong>Grün (%):</strong></td>
+<td>−200 bis 200 (100 beim Ausgabekanal Grün, sonst 0)</td>
+<td>Anteil des grünen Eingangskanals</td>
+</tr>
+<tr>
+<td><strong>Blau (%):</strong></td>
+<td>−200 bis 200 (100 beim Ausgabekanal Blau, sonst 0)</td>
+<td>Anteil des blauen Eingangskanals</td>
+</tr>
+<tr>
+<td><strong>Konstante (%):</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>hebt (+) oder senkt (−) den Ausgabekanal um einen festen Anteil des vollen Werts</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tipp:</strong> Für ein Graustufenbild stellen Sie bei allen drei Ausgabekanälen dieselbe Mischung ein, zum Beispiel Rot 30, Grün 59, Blau 11. So gewichtet auch <strong>Sättigung reduzieren</strong>.</p>
+</blockquote>
+<h3 id="fx-correction-posterize">Abstufen</h3>
+<p><strong>Effekte &gt; Korrektur &gt; Abstufen …</strong></p>
+<p>Verringert die Zahl der Tonstufen; Verläufe werden zu Stufen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stufen:</strong></td>
+<td>2 bis 32 (4)</td>
+<td>Anzahl der Tonstufen je Farbkanal; weniger Stufen = gröbere Flächen</td>
+</tr>
+</tbody>
+</table>
+<p>Ähnlich wirkt <strong>Bitmaps &gt; Künstlerische Striche &gt; Posterisieren …</strong> (Vorgabe 6 Stufen).</p>
+<h2 id="fx-group-3d">3D-Effekte</h2>
+<p><strong>Bitmaps &gt; 3D-Effekte</strong> verformt das Bild, als läge es im Raum oder auf einer gewölbten Fläche. Das Ergebnis behält die Grösse des Bildes.</p>
+<h3 id="fx-3d-rotate">3D-Drehung</h3>
+<p><strong>Bitmaps &gt; 3D-Effekte &gt; 3D-Drehung …</strong></p>
+<p>Dreht das Bild wie eine Karte im Raum, mit perspektivischer Verkürzung. Das gedrehte Bild wird in das bisherige Format eingepasst; die übrigen Stellen werden durchsichtig.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Senkrecht (Grad):</strong></td>
+<td>−75 bis 75 (20)</td>
+<td>kippt das Bild um die waagrechte Achse</td>
+</tr>
+<tr>
+<td><strong>Waagrecht (Grad):</strong></td>
+<td>−75 bis 75 (20)</td>
+<td>dreht das Bild um die senkrechte Achse</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-perspective">Perspektive</h3>
+<p><strong>Bitmaps &gt; 3D-Effekte &gt; Perspektive …</strong></p>
+<p>Verkürzt eine Kante des Bildes, sodass es schräg in die Tiefe zu laufen scheint. Das verzerrte Bild wird in das bisherige Format eingepasst; die übrigen Stellen werden durchsichtig.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Waagrecht (%):</strong></td>
+<td>−100 bis 100 (40)</td>
+<td>+ verkürzt die rechte Kante, − die linke</td>
+</tr>
+<tr>
+<td><strong>Senkrecht (%):</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>+ verkürzt die obere Kante, − die untere</td>
+</tr>
+</tbody>
+</table>
+<p>Bei 100 ist die verkürzte Kante nur noch ein Zehntel so lang wie die gegenüberliegende.</p>
+<h3 id="fx-3d-sphere">Sphäre</h3>
+<p><strong>Bitmaps &gt; 3D-Effekte &gt; Sphäre …</strong></p>
+<p>Wölbt die Bildmitte wie eine Kugel nach vorn: In einem Kreis um die Bildmitte, dessen Durchmesser der kürzeren Bildseite entspricht, wird die Mitte vergrössert und der Rand gestaucht. Ausserhalb des Kreises bleibt das Bild unverändert.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke:</strong></td>
+<td>0 bis 100 (60)</td>
+<td>0 = keine Wölbung, 100 = volle Kugel</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-cylinder">Zylinder</h3>
+<p><strong>Bitmaps &gt; 3D-Effekte &gt; Zylinder …</strong></p>
+<p>Wölbt das Bild in einer Richtung, als wäre es um einen Zylinder gelegt.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modus:</strong></td>
+<td>Waagrecht, Senkrecht (Waagrecht)</td>
+<td>Waagrecht: Das Bild wölbt sich über die Breite (Achse senkrecht). Senkrecht: Es wölbt sich über die Höhe (Achse waagrecht).</td>
+</tr>
+<tr>
+<td><strong>Prozent:</strong></td>
+<td>−100 bis 100 (40)</td>
+<td>+ nach aussen: Mitte vergrössert, Ränder gestaucht; − nach innen: Mitte gestaucht; 0 = unverändert</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pagecurl">Seite aufrollen</h3>
+<p><strong>Bitmaps &gt; 3D-Effekte &gt; Seite aufrollen …</strong></p>
+<p>Rollt eine Ecke des Bildes ein wie ein Blatt Papier. Die Rolle ist schattiert und wirft einen Schatten auf das Bild; unter der eingerollten Ecke erscheint der Hintergrund.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ecke:</strong></td>
+<td>vier Knöpfe: oben links, oben rechts, unten rechts, unten links (unten rechts)</td>
+<td>welche Ecke sich einrollt</td>
+</tr>
+<tr>
+<td><strong>Richtung:</strong></td>
+<td>Senkrecht, Waagrecht (Senkrecht)</td>
+<td>Senkrecht: Die Ecke rollt nach oben bzw. unten. Waagrecht: Sie rollt seitwärts.</td>
+</tr>
+<tr>
+<td><strong>Papier:</strong></td>
+<td>Undurchsichtig, Durchsichtig (Undurchsichtig)</td>
+<td>Undurchsichtig: Die Rückseite zeigt die Rollenfarbe. Durchsichtig: Das Bild scheint spiegelverkehrt durch, aufgehellt mit der Rollenfarbe.</td>
+</tr>
+<tr>
+<td><strong>Rollenfarbe:</strong></td>
+<td>Farbfeld (#ffffff, Weiss)</td>
+<td>Farbe der Papierrückseite</td>
+</tr>
+<tr>
+<td><strong>Hintergrundfarbe:</strong></td>
+<td>Farbfeld (#ffffff, Weiss) und Schalter <strong>Durchsichtig</strong> (aus)</td>
+<td>was unter der eingerollten Ecke sichtbar wird; mit <strong>Durchsichtig</strong> bleibt die Stelle durchsichtig</td>
+</tr>
+<tr>
+<td><strong>Breite (%):</strong></td>
+<td>1 bis 100 (50)</td>
+<td>wie weit der eingerollte Bereich in die Bildbreite reicht</td>
+</tr>
+<tr>
+<td><strong>Höhe (%):</strong></td>
+<td>1 bis 100 (50)</td>
+<td>wie weit der eingerollte Bereich in die Bildhöhe reicht</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-emboss">Relief</h3>
+<p><strong>Bitmaps &gt; 3D-Effekte &gt; Relief …</strong></p>
+<p>Lässt das Bild wie geprägt erscheinen: Helligkeitsunterschiede werden zu Kanten mit einer hellen und einer dunklen Seite. Auch die Ränder deckender Flächen bekommen eine Kante; durchsichtige Stellen bleiben durchsichtig.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Andere Farbe:</strong></td>
+<td>Farbfeld (#c8a03c, ein Goldton)</td>
+<td>Grundfarbe des Reliefs, wenn <strong>Farbe</strong> auf 3 steht</td>
+</tr>
+<tr>
+<td><strong>Tiefe:</strong></td>
+<td>1 bis 100 (20)</td>
+<td>wie stark die Kanten hervortreten</td>
+</tr>
+<tr>
+<td><strong>Richtung (Grad):</strong></td>
+<td>0 bis 359 (135)</td>
+<td>Richtung des Reliefs: bestimmt, welche Seite einer Kante hell und welche dunkel wird</td>
+</tr>
+<tr>
+<td><strong>Farbe (0 Original, 1 Grau, 2 Schwarz, 3 andere):</strong></td>
+<td>0 bis 3 (0)</td>
+<td>Grundfarbe: 0 = Farben des Bildes, 1 = Mittelgrau, 2 = Schwarz, 3 = <strong>Andere Farbe</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pinch">Ein-/Ausbuchten</h3>
+<p><strong>Bitmaps &gt; 3D-Effekte &gt; Ein-/Ausbuchten …</strong></p>
+<p>Wölbt die Bildmitte nach aussen oder zieht sie nach innen. Der Effekt wirkt in einem Kreis um die Bildmitte, dessen Durchmesser der kürzeren Bildseite entspricht; ausserhalb bleibt das Bild unverändert.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke (− ein, + aus):</strong></td>
+<td>−100 bis 100 (50)</td>
+<td>+ wölbt die Mitte nach aussen (vergrössert), − zieht sie nach innen (verkleinert)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-art">Künstlerische Striche</h2>
+<p><strong>Bitmaps &gt; Künstlerische Striche</strong> setzt das Bild in eine Zeichnung oder Malerei um. Wie <strong>Skizzenblock</strong>, <strong>Kohle</strong>, <strong>Wasserfarben</strong> und <strong>Impressionismus</strong> vorgehen, beschreibt das Kapitel <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmaps</a> im Abschnitt «Zeichnen und Malen wie von Hand». Diese Effekte rechnen länger; unter der Vorschau läuft dabei ein Fortschrittsbalken. Am Ende des Menüs steht <strong>Mit KI zeichnen lassen …</strong>, siehe <a href="08-bitmaps.html#dlg-ai-art">Mit KI zeichnen lassen</a>.</p>
+<p><strong>Zeichenmodelle:</strong> Bei <strong>Skizzenblock</strong>, <strong>Kohle</strong> und <strong>Wasserfarben</strong> zeigt der Dialog oben einen Hinweis mit dem Knopf <strong>Zeichenmodelle herunterladen</strong>, wenn die Modelle «Informative Drawings» (Linien wie von Hand) oder das Tiefenmodell «Depth Anything V2» (was vorne liegt und was in der Ferne) fehlen. Der Hinweis nennt Grösse, Herkunft und Speicherort. Die Modelle werden einmalig geladen und geprüft; danach verschwindet der Hinweis, und die Vorschau zeigt die Linien der Modelle. Ohne Modelle rechnet TANGENTA die Linien selbst. Der Hinweis erscheint nur, wenn ONNX Runtime vorhanden ist.</p>
+<h3 id="fx-art-posterize">Posterisieren</h3>
+<p><strong>Bitmaps &gt; Künstlerische Striche &gt; Posterisieren …</strong></p>
+<p>Verringert die Zahl der Farbstufen und macht das Bild plakativ und flächig. Durchsichtige Stellen bleiben durchsichtig.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stufen:</strong></td>
+<td>2 bis 32 (6)</td>
+<td>Anzahl der Stufen je Farbkanal; weniger Stufen = grössere, einheitliche Farbflächen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-charcoal">Kohle</h3>
+<p><strong>Bitmaps &gt; Künstlerische Striche &gt; Kohle …</strong></p>
+<p>Zeichnet das Bild als Kohlezeichnung auf hellem Papier: wenige Tonstufen in breiten Zügen, kräftige Umrisse, Papierkorn. Durchsichtige Stellen bleiben durchsichtig. Zu den Zeichenmodellen siehe oben.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grösse:</strong></td>
+<td>1 bis 20 Pixel (3)</td>
+<td>Breite der Kohle: Umrisse, breite Züge und Korn werden gröber</td>
+</tr>
+<tr>
+<td><strong>Kante:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Kraft der Umrisse</td>
+</tr>
+<tr>
+<td><strong>Details (sparsam – viel):</strong></td>
+<td>0 bis 100 (40)</td>
+<td>links nur die grossen Formen, rechts jede Einzelheit</td>
+</tr>
+<tr>
+<td><strong>Lockerheit (sauber – gestisch):</strong></td>
+<td>0 bis 100 (65)</td>
+<td>links saubere Umrisse, rechts lockere, gestische Züge</td>
+</tr>
+<tr>
+<td><strong>Kohle auf Flächen:</strong></td>
+<td>0 bis 100 (60)</td>
+<td>wie viel Kohle die Flächen bekommen (Züge mit der Seite der Kohle)</td>
+</tr>
+<tr>
+<td><strong>Verwischen:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>mit dem Finger in Zugrichtung verrieben; 0 = nicht verwischt</td>
+</tr>
+<tr>
+<td><strong>Lichter herausradieren:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>helle, mit dem Radierer herausgehobene Züge in den Lichtern; 0 = keine</td>
+</tr>
+<tr>
+<td><strong>Papierstruktur:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Stärke des Papierkorns; die Kohle haftet nur auf den Erhebungen</td>
+</tr>
+<tr>
+<td><strong>Handwinkel (Grad):</strong></td>
+<td>−90 bis 90 (−55)</td>
+<td>Grundrichtung der Züge, wie die Hand sie führt; an klaren Formen folgen sie teilweise der Form</td>
+</tr>
+<tr>
+<td><strong>Offener Rand:</strong></td>
+<td>0 bis 100 (0)</td>
+<td>die Zeichnung läuft zum Bildrand hin unregelmässig ins Papier aus; 0 = bis zum Rand gezeichnet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-impressionism">Impressionismus</h3>
+<p><strong>Bitmaps &gt; Künstlerische Striche &gt; Impressionismus …</strong></p>
+<p>Malt das Bild mit Pinselstrichen in der Handschrift eines Malers neu. Die Auswahl <strong>Stil</strong> steht oben im Dialog. Bei <strong>Monet</strong> malt TANGENTA das vorbereitete Bild zusätzlich per Stiltransfer mit der Malstruktur von Monets «Impression, soleil levant»; dafür braucht es die mitgelieferten Stiltransfer-Modelle und ONNX Runtime, sonst bleibt <strong>Malstruktur des Vorbilds</strong> ohne Wirkung. Der Effekt kann an einem Foto eine Weile rechnen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stil:</strong></td>
+<td>Ohne Vorbild; Monet – Impression, Licht und Dunst; Renoir – weich und warm; Pissarro – dichte, gekreuzte Striche; Sisley – licht und kühl; Van Gogh – geschwungene Pinselzüge; Seurat – Punkte reiner Farbe; Cézanne – Farbflächen und Konturen (Monet)</td>
+<td>Malweise: Strichlänge, Strichrichtung, Farbklang, Schatten, Konturen und Leinwand nach dem Vorbild</td>
+</tr>
+<tr>
+<td><strong>Strichgrösse (Pixel):</strong></td>
+<td>3 bis 100 Pixel (16)</td>
+<td>Grösse der Pinselstriche</td>
+</tr>
+<tr>
+<td><strong>Färbung:</strong></td>
+<td>0 bis 100 (30)</td>
+<td>wie farbig und gebrochen die Striche werden</td>
+</tr>
+<tr>
+<td><strong>Helligkeit:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>heller oder dunkler</td>
+</tr>
+<tr>
+<td><strong>Auflösung (detailliert – locker):</strong></td>
+<td>0 bis 100 (40)</td>
+<td>links bleiben die Formen lesbar mit feinen Strichen, rechts lösen sich die Einzelheiten in grösseren Zügen und Dunst auf</td>
+</tr>
+<tr>
+<td><strong>Strichlänge (kurz – lang):</strong></td>
+<td>0 bis 100 (50)</td>
+<td>50 = wie der gewählte Stil, links kürzer, rechts länger; bei Seurat (Punkte) ohne Wirkung</td>
+</tr>
+<tr>
+<td><strong>Farbige Schatten:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Schatten in Richtung Blau-Violett; 50 = wie der Stil. Ohne Wirkung bei «Ohne Vorbild» und Monet.</td>
+</tr>
+<tr>
+<td><strong>Leinwand sichtbar:</strong></td>
+<td>0 bis 100 (0)</td>
+<td>helle Leinwand scheint zwischen den Strichen durch (zusätzlich zum Stil)</td>
+</tr>
+<tr>
+<td><strong>Konturen:</strong></td>
+<td>0 bis 100 (0)</td>
+<td>dunkle Konturen zusätzlich zum Stil; ohne Wirkung bei Monet</td>
+</tr>
+<tr>
+<td><strong>Malstruktur des Vorbilds:</strong></td>
+<td>0 bis 100 (80)</td>
+<td>nur bei Monet: wie stark der Stiltransfer wirkt; 0 = aus</td>
+</tr>
+<tr>
+<td><strong>Farben (Foto – Vorbild):</strong></td>
+<td>0 bis 100 (0)</td>
+<td>nur bei Monet: links bleiben die Farben des Fotos, rechts übernimmt das Bild Monets Farbklang</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-watercolor">Wasserfarben</h3>
+<p><strong>Bitmaps &gt; Künstlerische Striche &gt; Wasserfarben …</strong></p>
+<p>Malt das Bild als Aquarell: Lasuren von hell nach dunkel, verlaufene Ränder, Körnung im Papier, auf Wunsch mit Bleistift-Vorzeichnung. Weisses Papier scheint durch. Zu den Zeichenmodellen siehe oben.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pinselgrösse:</strong></td>
+<td>1 bis 50 Pixel (5)</td>
+<td>Grösse der Lasuren</td>
+</tr>
+<tr>
+<td><strong>Körnung:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Farbe sammelt sich in den Poren des Papiers</td>
+</tr>
+<tr>
+<td><strong>Wassermenge:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>wie weit die Farbe verläuft und wie kräftig sich die Ränder der Lasuren abzeichnen</td>
+</tr>
+<tr>
+<td><strong>Helligkeit:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>heller oder dunkler</td>
+</tr>
+<tr>
+<td><strong>Auflösung (detailliert – locker):</strong></td>
+<td>0 bis 100 (40)</td>
+<td>links mehr und feinere Lasuren, rechts grössere, lockere Flächen</td>
+</tr>
+<tr>
+<td><strong>Details (sparsam – viel):</strong></td>
+<td>0 bis 100 (50)</td>
+<td>links ruhige Farbflächen statt Kleinkram, rechts jede Einzelheit</td>
+</tr>
+<tr>
+<td><strong>Bleistift-Vorzeichnung:</strong></td>
+<td>0 bis 100 (30)</td>
+<td>leichte Bleistiftlinien, die durch die Lasuren scheinen; 0 = keine</td>
+</tr>
+<tr>
+<td><strong>Lichter aussparen:</strong></td>
+<td>0 bis 100 (30)</td>
+<td>sehr helle Stellen bleiben weisses Papier</td>
+</tr>
+<tr>
+<td><strong>Farbkraft:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>50 = Farben wie im Bild, links blasser, rechts kräftiger</td>
+</tr>
+<tr>
+<td><strong>Offener Rand:</strong></td>
+<td>0 bis 100 (0)</td>
+<td>das Aquarell läuft zum Bildrand hin ins Papier aus; 0 = bis zum Rand gemalt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-scraperboard">Papierschnitzel</h3>
+<p><strong>Bitmaps &gt; Künstlerische Striche &gt; Papierschnitzel …</strong></p>
+<p>Setzt das Bild aus hellen, schräg verlaufenden Linien auf Schwarz zusammen, wie bei einem Schabkarton: Je heller eine Stelle, desto breiter die Linien. Durchsichtige Stellen bleiben durchsichtig.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dichte:</strong></td>
+<td>1 bis 100 (50)</td>
+<td>Abstand der Linien; höher = engere Linien</td>
+</tr>
+<tr>
+<td><strong>Strichbreite:</strong></td>
+<td>1 bis 100 (50)</td>
+<td>wie breit die Linien in hellen Bereichen werden</td>
+</tr>
+<tr>
+<td><strong>Farbig (1/0):</strong></td>
+<td>0 bis 1 (0)</td>
+<td>0 = weisse Linien, 1 = Linien in den Farben des Bildes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-wavypaper">Wellenpapier</h3>
+<p><strong>Bitmaps &gt; Künstlerische Striche &gt; Wellenpapier …</strong></p>
+<p>Bringt das Bild auf gewelltes Papier mit Faserstruktur: Unregelmässige Wellen verschieben und schattieren das Bild leicht, helle und dunkle Fasern nehmen die Farbe unterschiedlich an. Die Wellenlänge richtet sich nach der Bildgrösse.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pinseldruck:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Stärke der Wellen und der Papierstruktur</td>
+</tr>
+<tr>
+<td><strong>Farbig (1/0):</strong></td>
+<td>0 bis 1 (1)</td>
+<td>1 = Farben des Bildes, 0 = Graustufen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-sketch">Skizzenblock</h3>
+<p><strong>Bitmaps &gt; Künstlerische Striche &gt; Skizzenblock …</strong></p>
+<p>Zeichnet das Bild als Bleistiftskizze auf Papier: Umrisse mit wechselndem Druck, Schraffur in Strichgruppen, leicht verriebener Graphit, viel weisses Papier im Licht. Durchsichtige Stellen bleiben durchsichtig. Zu den Zeichenmodellen siehe oben.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strichbreite (Pixel):</strong></td>
+<td>1 bis 20 Pixel (3)</td>
+<td>Breite des Stifts; bestimmt auch Breite und Abstand der Schraffurstriche</td>
+</tr>
+<tr>
+<td><strong>Details (sparsam – viel):</strong></td>
+<td>0 bis 100 (50)</td>
+<td>links eine schnelle Skizze der grossen Formen, rechts jede Einzelheit</td>
+</tr>
+<tr>
+<td><strong>Linien:</strong></td>
+<td>0 bis 100 (70)</td>
+<td>Stärke der Umrisse; 0 = keine Umrisse</td>
+</tr>
+<tr>
+<td><strong>Lockerheit (sauber – skizziert):</strong></td>
+<td>0 bis 100 (40)</td>
+<td>links saubere, durchgezogene Linien, rechts lockere Skizzenstriche mit kleinen Lücken</td>
+</tr>
+<tr>
+<td><strong>Schraffur:</strong></td>
+<td>0 bis 100 (60)</td>
+<td>Ton durch Schraffur; 0 = nur Linien</td>
+</tr>
+<tr>
+<td><strong>Schraffurabstand (eng – weit):</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Abstand der Schraffurstriche</td>
+</tr>
+<tr>
+<td><strong>Richtung (Form – Hand):</strong></td>
+<td>0 bis 100 (25)</td>
+<td>links folgt die Schraffur stärker der Form, rechts verläuft sie immer im Handwinkel</td>
+</tr>
+<tr>
+<td><strong>Handwinkel (Grad):</strong></td>
+<td>−90 bis 90 (−50)</td>
+<td>Richtung der Schraffur aus der Hand</td>
+</tr>
+<tr>
+<td><strong>Kreuzschraffur:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>zusätzliche, quer gelegte Schraffur in den Schatten; 0 = keine</td>
+</tr>
+<tr>
+<td><strong>Lichter freilassen:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>wie viel Helles weisses Papier bleibt</td>
+</tr>
+<tr>
+<td><strong>Bleistift (H – 6B):</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Härte des Bleistifts: links H (hell und fein), rechts 6B (weich und dunkel)</td>
+</tr>
+<tr>
+<td><strong>Papierstruktur:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>Stärke der Papierstruktur; in den Tälern des Papiers bleibt Weiss</td>
+</tr>
+<tr>
+<td><strong>Offener Rand:</strong></td>
+<td>0 bis 100 (0)</td>
+<td>die Zeichnung läuft zum Bildrand hin unregelmässig ins Papier aus; 0 = bis zum Rand gezeichnet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-oilpaint">Ölfarbe</h3>
+<p><strong>Bitmaps &gt; Künstlerische Striche &gt; Ölfarbe …</strong></p>
+<p>Fasst benachbarte Pixel zu Farbflecken zusammen wie Pinselstriche in Öl: Jedes Pixel bekommt die mittlere Farbe der häufigsten Helligkeitsstufe in seiner Umgebung.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pinselgrösse:</strong></td>
+<td>1 bis 8 (3)</td>
+<td>Radius der Umgebung in Pixeln des gerasterten Bildes (wird bei Live-Effekten nicht umgerechnet); grösser = gröbere Flecken</td>
+</tr>
+<tr>
+<td><strong>Farbstufen:</strong></td>
+<td>2 bis 64 (20)</td>
+<td>in wie viele Helligkeitsstufen die Umgebung eingeteilt wird; weniger = grössere, ruhigere Flächen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-blur">Unschärfe</h2>
+<h3 id="fx-blur-smooth">Glätten</h3>
+<p><strong>Bitmaps &gt; Unschärfe &gt; Glätten …</strong></p>
+<p>Glättet das Bild mit einem kleinen Mittelwertfilter (3 × 3 Pixel), je nach Stärke mehrmals hintereinander.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke:</strong></td>
+<td>1 bis 100 (40)</td>
+<td>Anzahl der Durchgänge: unter 40 einer, ab 40 zwei, ab 60 drei, ab 80 vier, bei 100 fünf. Werte innerhalb einer Stufe wirken gleich.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-soften">Weichzeichnen</h3>
+<p><strong>Bitmaps &gt; Unschärfe &gt; Weichzeichnen …</strong></p>
+<p>Mischt dem Bild eine leicht weichgezeichnete Fassung bei. Die Deckkraft bleibt die des Originals, nur die Farben werden weicher.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prozent:</strong></td>
+<td>1 bis 100 (50)</td>
+<td>wie stark die weiche Fassung beigemischt wird</td>
+</tr>
+</tbody>
+</table>
+<p>Auch bei 100 bleibt die Wirkung sanft. Für eine deutliche Unschärfe nehmen Sie die <strong>Gausssche Unschärfe</strong>.</p>
+<h3 id="fx-blur-gaussian">Gausssche Unschärfe</h3>
+<p><strong>Bitmaps &gt; Unschärfe &gt; Gausssche Unschärfe …</strong></p>
+<p>Zeichnet das Bild gleichmässig weich. Bei Live-Effekten wächst der gerasterte Bereich mit, damit der weiche Rand nicht abgeschnitten wird.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Radius (Pixel):</strong></td>
+<td>1 bis 200 Pixel (10)</td>
+<td>Stärke der Unschärfe; sie läuft etwa 1,5-mal so weit aus wie der Radius</td>
+</tr>
+</tbody>
+</table>
+<p>Für leichtes Weichzeichnen genügen 2 bis 5 Pixel; grosse Werte verwischen das Motiv stark.</p>
+<h3 id="fx-blur-motion">Bewegungsunschärfe</h3>
+<p><strong>Bitmaps &gt; Unschärfe &gt; Bewegungsunschärfe …</strong></p>
+<p>Verwischt das Bild in einer Richtung, als hätte sich Motiv oder Kamera bewegt.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Abstand (Pixel):</strong></td>
+<td>1 bis 200 Pixel (20)</td>
+<td>Länge der Verwischung</td>
+</tr>
+<tr>
+<td><strong>Richtung (Grad):</strong></td>
+<td>0 bis 359 (0)</td>
+<td>0 = waagrecht, 90 = senkrecht. Die Verwischung reicht nach beiden Seiten gleich weit; 0 und 180 wirken darum gleich.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-radial">Kreisförmige Unschärfe</h3>
+<p><strong>Bitmaps &gt; Unschärfe &gt; Kreisförmige Unschärfe …</strong></p>
+<p>Verwischt das Bild in einer Drehung um die Bildmitte; je weiter aussen, desto stärker.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke:</strong></td>
+<td>1 bis 100 (20)</td>
+<td>Drehwinkel der Verwischung; 100 entspricht 30 Grad</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-zoom">Zoom-Unschärfe</h3>
+<p><strong>Bitmaps &gt; Unschärfe &gt; Zoom-Unschärfe …</strong></p>
+<p>Verwischt das Bild strahlenförmig zur Bildmitte hin; die Mitte bleibt scharf, nach aussen nimmt die Unschärfe zu.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke:</strong></td>
+<td>1 bis 100 (30)</td>
+<td>Länge der Verwischung; bei 100 reicht sie ein Viertel des Wegs zur Bildmitte</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-color">Farbtransformation</h2>
+<h3 id="fx-color-solarize">Solarisation</h3>
+<p><strong>Bitmaps &gt; Farbtransformation &gt; Solarisation …</strong></p>
+<p>Kehrt in jedem Farbkanal die Werte oberhalb der Stufe um (wie ein Negativ); die Werte darunter bleiben.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stufe:</strong></td>
+<td>0 bis 255 (128)</td>
+<td>ab welchem Wert umgekehrt wird; 255 = keine Änderung, 0 = fast vollständiges Negativ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-psychedelic">Psychedelisch</h3>
+<p><strong>Bitmaps &gt; Farbtransformation &gt; Psychedelisch …</strong></p>
+<p>Verdreifacht die Farbwerte und lässt sie überlaufen: Verläufe werden zu grellen, mehrfach wiederholten Farbbändern.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stufe:</strong></td>
+<td>0 bis 255 (60)</td>
+<td>verschiebt die Farbbänder; andere Werte ergeben andere Farben</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-halftone">Farbraster</h3>
+<p><strong>Bitmaps &gt; Farbtransformation &gt; Farbraster …</strong></p>
+<p>Setzt das Bild in ein Raster aus schwarzen Punkten auf Weiss um: Je dunkler eine Stelle, desto grösser der Punkt. Die Farben gehen dabei verloren. Durchsichtige Stellen bleiben durchsichtig, halbdurchsichtige behalten ihre Deckkraft.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rasterweite (Pixel):</strong></td>
+<td>2 bis 100 Pixel (8)</td>
+<td>Abstand der Rasterpunkte; grösser = gröberes Raster</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-contour">Kontur</h2>
+<p>Die Effekte unter <strong>Bitmaps &gt; Kontur</strong> liefern ein deckendes Graustufenbild; Farben und Durchsichtigkeit des Originals gehen verloren.</p>
+<h3 id="fx-contour-findedges">Kanten suchen</h3>
+<p><strong>Bitmaps &gt; Kontur &gt; Kanten suchen …</strong></p>
+<p>Zeichnet die Kanten des Bildes dunkel auf Weiss.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke:</strong></td>
+<td>1 bis 100 (50)</td>
+<td>höher = dunklere Kanten, auch schwache Kanten werden sichtbar</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-detectedges">Kanten erkennen</h3>
+<p><strong>Bitmaps &gt; Kontur &gt; Kanten erkennen …</strong></p>
+<p>Zeichnet die Kanten des Bildes hell auf Schwarz.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke:</strong></td>
+<td>1 bis 100 (50)</td>
+<td>höher = hellere Kanten, auch schwache Kanten werden sichtbar</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-trace">Kontur verfolgen</h3>
+<p><strong>Bitmaps &gt; Kontur &gt; Kontur verfolgen …</strong></p>
+<p>Zieht dünne schwarze Linien auf Weiss überall dort, wo die Helligkeit die Schwelle über- oder unterschreitet.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schwelle:</strong></td>
+<td>0 bis 255 (128)</td>
+<td>Helligkeit, an deren Grenze die Linien entstehen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-creative">Kreativ</h2>
+<h3 id="fx-creative-fabric">Gewebe</h3>
+<p><strong>Bitmaps &gt; Kreativ &gt; Gewebe …</strong></p>
+<p>Webt das Bild als Leinwandbindung: Die Fäden laufen abwechselnd über und unter den Querfäden und nehmen die Farben des Bildes an.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grösse (Pixel):</strong></td>
+<td>3 bis 200 Pixel (16)</td>
+<td>Breite eines Fadens</td>
+</tr>
+<tr>
+<td><strong>Komplexität:</strong></td>
+<td>0 bis 100 (50)</td>
+<td>mehr Garne je Faden (bis vier), stärker verdrillt und unregelmässiger</td>
+</tr>
+<tr>
+<td><strong>Helligkeit:</strong></td>
+<td>−100 bis 100 (0)</td>
+<td>heller oder dunkler</td>
+</tr>
+<tr>
+<td><strong>Drehung (Grad):</strong></td>
+<td>−90 bis 90 (0)</td>
+<td>dreht die Fadenrichtung</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-glassblock">Glasblock</h3>
+<p><strong>Bitmaps &gt; Kreativ &gt; Glasblock …</strong></p>
+<p>Zeigt das Bild durch Glasbausteine: Jeder Block vergrössert seinen Ausschnitt leicht und verzerrt ihn mit feinen Wellen; dunkle Fugen und Fasen mit heller und dunkler Seite trennen die Blöcke.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blockbreite (Pixel):</strong></td>
+<td>4 bis 2000 Pixel (60)</td>
+<td>Breite eines Blocks</td>
+</tr>
+<tr>
+<td><strong>Blockhöhe (Pixel):</strong></td>
+<td>4 bis 2000 Pixel (60)</td>
+<td>Höhe eines Blocks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-frame">Rahmen</h3>
+<p><strong>Bitmaps &gt; Kreativ &gt; Rahmen …</strong></p>
+<p>Legt einen Zierrand um das Bild. Die Vorlagen werden berechnet und skalieren mit dem Bild; das Ergebnis hängt nicht von der Auflösung ab.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rahmenvorlage:</strong></td>
+<td>Gerissenes Papier, Pinselstrich, Weicher Rand, Briefmarke, Spritzer, Welle, Oval, Zackenschere (Gerissenes Papier)</td>
+<td>Form des Randes; die Liste zeigt zu jeder Vorlage ein Vorschaubild</td>
+</tr>
+<tr>
+<td><strong>Modus:</strong></td>
+<td>Maske (Rand durchsichtig), Farbrand (Maske)</td>
+<td>Maske: Der Rand wird durchsichtig. Farbrand: Der Rand wird in der Rahmenfarbe über das Bild gemalt; die Deckkraft des Bildes bleibt.</td>
+</tr>
+<tr>
+<td><strong>Rahmenfarbe:</strong></td>
+<td>Farbfeld (#ffffff, Weiss)</td>
+<td>Farbe des Randes, nur im Modus <strong>Farbrand</strong></td>
+</tr>
+<tr>
+<td><strong>Randbreite (%):</strong></td>
+<td>1 bis 50 (12)</td>
+<td>Breite des Randes in Prozent der kürzeren Bildseite</td>
+</tr>
+<tr>
+<td><strong>Deckkraft (%):</strong></td>
+<td>0 bis 100 (100)</td>
+<td>wie stark der Rand wirkt; unter 100 bleibt das Bild im Rand teilweise sichtbar</td>
+</tr>
+<tr>
+<td><strong>Weichheit (%):</strong></td>
+<td>0 bis 100 (10)</td>
+<td>Weichheit des Übergangs zwischen Bild und Rand</td>
+</tr>
+<tr>
+<td><strong>Skalierung (%):</strong></td>
+<td>10 bis 300 (100)</td>
+<td>Grösse des Rahmens im Verhältnis zum Bild; was ausserhalb eines verkleinerten Rahmens liegt, gehört zum Rand</td>
+</tr>
+<tr>
+<td><strong>Drehung (Grad):</strong></td>
+<td>−180 bis 180 (0)</td>
+<td>dreht den Rahmen um die Bildmitte</td>
+</tr>
+<tr>
+<td><strong>Variation:</strong></td>
+<td>1 bis 100 (1)</td>
+<td>andere Zufallsform bei <strong>Gerissenes Papier</strong>, <strong>Pinselstrich</strong> und <strong>Spritzer</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Foto mit ausgefranstem Rahmen und roter Einfärbung – Rahmen-Effekt und Multiplizieren</a></p>
+<h3 id="fx-creative-smokedglass">Rauchglas</h3>
+<p><strong>Bitmaps &gt; Kreativ &gt; Rauchglas …</strong></p>
+<p>Zeigt das Bild wie hinter getöntem, mattiertem Glas: Die Glasfarbe filtert und verschleiert, die Mattierung streut und verwischt; dazu kommen eine feine Körnung und ein schwacher Lichtschimmer oben links.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbe:</strong></td>
+<td>Farbfeld (#202020, dunkles Grau)</td>
+<td>Farbe des Glases</td>
+</tr>
+<tr>
+<td><strong>Färbung (%):</strong></td>
+<td>0 bis 100 (50)</td>
+<td>wie stark das Glas tönt; 0 = keine Tönung</td>
+</tr>
+<tr>
+<td><strong>Unschärfe (%):</strong></td>
+<td>0 bis 100 (20)</td>
+<td>Stärke der Mattierung; sie richtet sich nach der Bildgrösse (bei 100 rund 2 % der längeren Seite). 0 = klares Glas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-crystallize">Kristallisieren</h3>
+<p><strong>Bitmaps &gt; Kreativ &gt; Kristallisieren …</strong></p>
+<p>Zerlegt das Bild in unregelmässige, vieleckige Zellen; jede Zelle bekommt die Farbe an ihrem Zellkern.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zellgrösse (Pixel):</strong></td>
+<td>2 bis 200 Pixel (16)</td>
+<td>ungefähre Grösse einer Zelle</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-mosaic">Mosaik</h3>
+<p><strong>Bitmaps &gt; Kreativ &gt; Mosaik …</strong></p>
+<p>Setzt das Bild aus quadratischen Steinen in ihrer Durchschnittsfarbe zusammen, getrennt durch helle Fugen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Steingrösse (Pixel):</strong></td>
+<td>2 bis 200 Pixel (12)</td>
+<td>Kantenlänge eines Steins</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-vignette">Vignette</h3>
+<p><strong>Bitmaps &gt; Kreativ &gt; Vignette …</strong></p>
+<p>Lässt den Rand des Bildes zur gewählten Farbe hin verlaufen; die Mitte bleibt unberührt. Die Form folgt dem Seitenverhältnis des Bildes.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbe:</strong></td>
+<td>Farbfeld (#000000, Schwarz)</td>
+<td>Farbe, zu der der Rand hin verläuft</td>
+</tr>
+<tr>
+<td><strong>Stärke (%):</strong></td>
+<td>0 bis 100 (60)</td>
+<td>Deckung der Farbe in den Ecken; 100 = Ecken ganz in der Farbe</td>
+</tr>
+<tr>
+<td><strong>Innenbereich (%):</strong></td>
+<td>5 bis 100 (50)</td>
+<td>Grösse der unberührten Mitte; grösser = die Vignette beginnt weiter aussen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-distort">Verzerren</h2>
+<h3 id="fx-distort-pixelate">Verpixeln</h3>
+<p><strong>Bitmaps &gt; Verzerren &gt; Verpixeln …</strong></p>
+<p>Setzt das Bild aus groben, quadratischen Blöcken zusammen; jeder Block bekommt die Durchschnittsfarbe seiner Pixel.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pixelgrösse:</strong></td>
+<td>1 bis 200 Pixel (10)</td>
+<td>Kantenlänge eines Blocks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-ripple">Welle</h3>
+<p><strong>Bitmaps &gt; Verzerren &gt; Welle …</strong></p>
+<p>Verschiebt das Bild in Wellen, waagrecht und senkrecht zugleich.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amplitude (Pixel):</strong></td>
+<td>0 bis 200 Pixel (8)</td>
+<td>wie weit die Pixel ausschlagen</td>
+</tr>
+<tr>
+<td><strong>Periode (Pixel):</strong></td>
+<td>2 bis 1000 Pixel (60)</td>
+<td>Wellenlänge</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-swirl">Strudel</h3>
+<p><strong>Bitmaps &gt; Verzerren &gt; Strudel …</strong></p>
+<p>Dreht das Bild in der Mitte am stärksten; zu den Ecken hin nimmt die Drehung bis auf null ab.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ganze Umdrehungen:</strong></td>
+<td>−10 bis 10 (0)</td>
+<td>volle Drehungen zu je 360 Grad</td>
+</tr>
+<tr>
+<td><strong>Zusätzliche Grad:</strong></td>
+<td>−359 bis 359 (120)</td>
+<td>Winkel, der dazukommt</td>
+</tr>
+</tbody>
+</table>
+<p>Der Drehwinkel in der Mitte ist Umdrehungen × 360 + Grad; negative Werte drehen in die andere Richtung.</p>
+<h3 id="fx-distort-wind">Wind</h3>
+<p><strong>Bitmaps &gt; Verzerren &gt; Wind …</strong></p>
+<p>Zieht von den Pixeln Schlieren nach rechts, wie vom Wind verweht; helle Pixel ziehen längere Schlieren als dunkle.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke:</strong></td>
+<td>1 bis 200 Pixel (30)</td>
+<td>grösste Länge der Schlieren</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-tiles">Kacheln</h3>
+<p><strong>Bitmaps &gt; Verzerren &gt; Kacheln …</strong></p>
+<p>Zerschneidet das Bild in gleich grosse Kacheln und verschiebt sie zufällig gegeneinander; was dabei frei wird, ist weiss.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kacheln je Zeile:</strong></td>
+<td>1 bis 100 (8)</td>
+<td>Anzahl der Kacheln nebeneinander; übereinander sind es gleich viele</td>
+</tr>
+<tr>
+<td><strong>Versatz (%):</strong></td>
+<td>0 bis 100 (20)</td>
+<td>wie weit die Kacheln zufällig verschoben werden; 0 = nicht verschoben</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-diffuse">Streuen</h3>
+<p><strong>Bitmaps &gt; Verzerren &gt; Streuen …</strong></p>
+<p>Ersetzt jedes Pixel durch ein zufälliges Pixel aus seiner Umgebung; Flächen werden körnig, Kanten ausgefranst.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Abstand (Pixel):</strong></td>
+<td>1 bis 50 Pixel (4)</td>
+<td>wie weit das Ersatzpixel höchstens entfernt liegt</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-noise">Rauschen</h2>
+<h3 id="fx-noise-add">Rauschen hinzufügen</h3>
+<p><strong>Bitmaps &gt; Rauschen &gt; Rauschen hinzufügen …</strong></p>
+<p>Legt zufälliges Korn über das Bild. Durchsichtige Stellen bleiben frei.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke (%):</strong></td>
+<td>0 bis 100 (25)</td>
+<td>wie weit die Farbwerte zufällig abweichen; 0 = kein Rauschen</td>
+</tr>
+<tr>
+<td><strong>Einfarbig (1/0):</strong></td>
+<td>0 bis 1 (0)</td>
+<td>1 = gleiche Abweichung in allen Kanälen (graues Korn), 0 = jeder Kanal für sich (farbiges Rauschen)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-noise-median">Rauschen entfernen</h3>
+<p><strong>Bitmaps &gt; Rauschen &gt; Rauschen entfernen …</strong></p>
+<p>Ersetzt jeden Farbwert durch den mittleren Wert (Median) seiner Umgebung. Einzelne Ausreisser wie Staub oder Störpixel verschwinden.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Radius (Pixel):</strong></td>
+<td>1 bis 10 (2)</td>
+<td>Grösse der Umgebung: 1 = 3 × 3 Pixel, 2 = 5 × 5 Pixel usw. Der Wert gilt in Pixeln des gerasterten Bildes und wird bei Live-Effekten nicht umgerechnet.</td>
+</tr>
+</tbody>
+</table>
+<p>Für einzelne Störpixel genügen 1 oder 2; grössere Werte glätten auch feine Einzelheiten weg.</p>
+<h2 id="fx-group-sharpen">Schärfe</h2>
+<h3 id="fx-sharpen-sharpen">Schärfen</h3>
+<p><strong>Bitmaps &gt; Schärfe &gt; Schärfen …</strong></p>
+<p>Verstärkt die Kanten des Bildes. Der Effekt entspricht <strong>Unscharf maskieren</strong> mit doppelter Stärke als Prozentwert, Radius 1,5 Pixel und Schwelle 0.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stärke:</strong></td>
+<td>1 bis 100 (40)</td>
+<td>wie stark die Kanten verstärkt werden; 40 entspricht 80 % beim Unscharf maskieren</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-sharpen-unsharp">Unscharf maskieren</h3>
+<p><strong>Bitmaps &gt; Schärfe &gt; Unscharf maskieren …</strong></p>
+<p>Schärft, indem der Unterschied zwischen dem Bild und einer weichgezeichneten Fassung verstärkt wird. Mit den drei Reglern lässt sich das Schärfen genauer steuern als mit <strong>Schärfen</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bereich (Vorgabe)</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prozent:</strong></td>
+<td>1 bis 500 (100)</td>
+<td>Stärke; bei 100 wird der Unterschied einmal dazugerechnet</td>
+</tr>
+<tr>
+<td><strong>Radius (Pixel):</strong></td>
+<td>1 bis 50 Pixel (2)</td>
+<td>Radius der Weichzeichnung für den Vergleich; klein = feine Kanten, gross = breitere Kontrastsäume</td>
+</tr>
+<tr>
+<td><strong>Schwelle:</strong></td>
+<td>0 bis 255 (0)</td>
+<td>Unterschiede unter diesem Wert bleiben unberührt; 0 = alles wird geschärft</td>
+</tr>
+</tbody>
+</table>
+<p>Tritt beim Schärfen Rauschen in glatten Flächen hervor, erhöhen Sie die <strong>Schwelle</strong>.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../index.html"><img src="../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Freie Vektorgrafik für Windows, macOS und Linux.</p>
+    </div>
+    <div><h4>Programm</h4><a href="../features.html">Funktionen</a><a href="../tutorials.html">Tutorials</a><a href="../ai.html">KI-Assistent</a><a href="../hilfe/00-index.html">Hilfe</a><a href="../download.html">Download</a></div>
+    <div><h4>Projekt</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Selbst bauen</a><a href="https://github.com/roli8200/tangenta/issues">Fehler melden</a><a href="../feedback.html">Feedback senden</a></div>
+    <div><h4>Herausgeber</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Lizenz GPLv3</a><a href="../datenschutz.html">Datenschutz</a></div>
+  </div>
+  <p class="fine">© 2026 Roland Käser (InterSoft Networks) · TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.</p>
+</footer>
+
+</body>
+</html>

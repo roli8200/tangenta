@@ -174,11 +174,11 @@ Quiere rotular diez lomos de carpeta: cada uno con un título distinto, uno con 
 2. **Escribir la etiqueta 1:** escriba en la etiqueta «Facturas» y «2027». La lista de la pestaña **Etiquetas** se rellena sola.
 3. **Cambiar algo para todas:** para el año, elija en **Se aplica a** la opción **Todas**; así vale para todas las carpetas. Después vuelva a elegir **Solo esta**.
 4. **Más etiquetas:** pulse `Ctrl+Intro` (o el símbolo **Etiqueta nueva** sobre la tabla) y escriba «Justificantes» sobre el texto marcado. Siga así hasta la etiqueta 10. Para varios títulos de una vez, péguelos en la lista con `Ctrl+V`.
-5. **Hacer una etiqueta distinta:** con **‹ ›** sobre la lista (o con un clic en la hoja) vaya a «Impuestos», elija rojo y escriba «2026». La etiqueta lleva después un punto en la hoja; **Como las demás** deshace lo propio.
+5. **Hacer una etiqueta distinta:** con **‹ ›** sobre la lista (o con un clic en la hoja) vaya a «Impuestos», elija rojo y escriba «2026». La etiqueta lleva después un punto en la hoja; **Como las demás** deshace el color propio; el año escrito forma parte de los datos de la lista y permanece allí (cámbielo en la lista si hace falta).
 6. **Hoja ya empezada:** en **4 Imprimir**, haga clic en el lápiz junto a **Posiciones usadas**. El botón queda pulsado en azul y aparece una barra de información azul: haga clic en las posiciones ya pegadas y termine con **Listo**. Después figura cuántas posiciones están usadas, por ejemplo «Posiciones usadas: 2».
 7. **Imprimir:** primero **Prueba de impresión** en papel normal y después **Imprimir …**. Con diez etiquetas y 7 por hoja resultan 2 hojas (7 y 3 etiquetas); el resto queda libre.
 
-> **Consejo:** si una etiqueta tiene un color propio y usted cambia el color con **Todas**, la etiqueta conserva el suyo y TANGENTA la indica bajo la sección **3 Diseñar**. **Cambiar también allí** aplica el nuevo color también allí.
+> **Consejo:** si otras etiquetas tienen un color propio y usted cambia el color con **Todas**, conservan el suyo y TANGENTA las indica bajo la sección **3 Diseñar**; la etiqueta desde la que cambia sigue el nuevo color. **Cambiar también allí** aplica el nuevo color también allí.
 
 Más información: [Etiquetas en «Sencillo»](21-einfach.md#simple-labels), [Sección 3 «Diseñar»](21-einfach.md#simple-labels-strip), [Etiquetas](12-dateien.md#labels).
 

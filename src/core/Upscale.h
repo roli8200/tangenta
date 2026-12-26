@@ -63,7 +63,11 @@ Quality defaultQuality(DeviceKind best);
 Quality defaultQuality();
 // Rechenzeit je Megapixel Eingabe (Sekunden), gemessen auf dem Entwicklungsrechner (8 Kerne; Quadro P620 mit 2 GB;
 // UHD Graphics 630). Der Dialog nimmt danach die auf dem Rechner gemessene Zeit je Rechenweg
-double referenceSecondsPerMegapixel(Quality quality, DeviceKind device = DeviceKind::Cpu);
+// Auf dem Prozessor gilt die Zeit für so viele Fäden, wie der Rechner hat (threads <= 0: die dieses Rechners); die Messung
+// stammt von 8 Kernen, ein Rechner mit weniger braucht entsprechend länger (Aufnahme-Box ohne Grafikkarte, ROKA 25.12.2026)
+double referenceSecondsPerMegapixel(Quality quality, DeviceKind device = DeviceKind::Cpu, int threads = 0);
+// Faktor für die Referenzzeit auf dem Prozessor: 8 / Fäden, nie unter 1 (mehr Kerne rechnen nicht schneller als gemessen)
+double cpuThreadFactor(int threads);
 
 // Bilder im Dokument mit weniger als belowDpi wirksamer Auflösung (auf ganze dpi gerundet): alle Seiten, die Masterseite und
 // alle Sprachfassungen, auch in Gruppen und SuperClip-Rahmen

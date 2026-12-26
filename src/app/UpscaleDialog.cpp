@@ -85,10 +85,22 @@ QString speedSettingsKey(upscale::Quality quality, const QString& deviceKey)
     return QStringLiteral("upscale/secondsPerMpGpu/%1/%2").arg(device, q);
 }
 
+QString previewSpeedSettingsKey(upscale::Quality quality, const QString& deviceKey)
+{
+    QString key = speedSettingsKey(quality, deviceKey);
+    return key.replace(QStringLiteral("upscale/secondsPerMp"), QStringLiteral("upscale/previewSecondsPerMp"));
+}
+
 double secondsPerMegapixel(upscale::Quality quality, const QString& deviceKey, upscale::DeviceKind kind)
 {
-    const double measured = QSettings().value(speedSettingsKey(quality, deviceKey)).toDouble();
-    return measured > 0 ? measured : upscale::referenceSecondsPerMegapixel(quality, kind);
+    const QSettings settings;
+    const double measured = settings.value(speedSettingsKey(quality, deviceKey)).toDouble();
+    if (measured > 0)
+        return measured;
+    const double preview = settings.value(previewSpeedSettingsKey(quality, deviceKey)).toDouble();
+    if (preview > 0)
+        return kind == upscale::DeviceKind::Cpu ? preview * kPreviewToRunCpu : preview;
+    return upscale::referenceSecondsPerMegapixel(quality, kind);
 }
 
 double secondsPerMegapixel(upscale::Quality quality)
@@ -604,8 +616,9 @@ void UpscaleDialog::startPreview()
                     return;
                 self->m_after = result->after;
                 self->m_previewDone = true;
+                // eigener Schlüssel: die Vorschau überschreibt keine Messung eines ganzen Laufs
                 if (result->secondsPerMp > 0)
-                    QSettings().setValue(speedSettingsKey(q, result->device), result->secondsPerMp);
+                    QSettings().setValue(previewSpeedSettingsKey(q, result->device), result->secondsPerMp);
                 if (result->bytesPerPixel > 0)
                     self->m_bytesPerPixel = result->bytesPerPixel;
                 self->showPreviewImages();
@@ -711,12 +724,14 @@ QHash<NodeId, QString> runUpscaleJobs(QWidget* parent, const QList<UpscaleJob>& 
     QElapsedTimer clock;
     clock.start();
     QString shown;
+    int shownValue = 0;
     QObject::connect(&poll, &QTimer::timeout, &loop, [&] {
         if (state->done) {
             loop.quit();
             return;
         }
-        const int v = std::clamp(permille->load(), 0, 999); // 1000 schlösse das Fenster
+        // 1000 schlösse das Fenster; der Fortschritt springt nie zurück (zweiter Durchlauf, nächstes Bild)
+        const int v = shownValue = std::max(shownValue, std::clamp(permille->load(), 0, 999));
         // Restzeit, sobald sich der Fortschritt abschätzen lässt (das beste Modell braucht für ein Foto Minuten)
         QString label = text(state->current);
         if (v >= 20 && clock.elapsed() > 5000) {

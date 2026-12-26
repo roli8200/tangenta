@@ -51,6 +51,7 @@
 #include <QTableWidget>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <QScopeGuard>
 
 namespace vek {
 
@@ -1193,9 +1194,47 @@ void MainWindow::deleteDesign(int index)
         updateLabelTable();
 }
 
+// Liegt der Fokus in einem Element des Etiketten-Bereichs (Liste, Gestalten, Bogen, Hinweisband)?
+bool MainWindow::labelAreaHasFocus() const
+{
+    QWidget* focus = QApplication::focusWidget();
+    if (!focus)
+        return false;
+    for (const QWidget* area : {static_cast<const QWidget*>(m_labelPanel), static_cast<const QWidget*>(m_labelStrip),
+                                static_cast<const QWidget*>(m_labelSheets), static_cast<const QWidget*>(m_labelBandBar),
+                                static_cast<const QWidget*>(m_labelDesignSection)})
+        if (area && (area == focus || area->isAncestorOf(focus)))
+            return true;
+    return false;
+}
+
+// Nach Strg+Enter bleibt der Fokus in der Liste: nächste Zeile, gleiche Spalte, zum Weitertippen. Sonst fiele er mit der neu
+// aufgebauten Liste auf einen Knopf, und weitere Buchstaben lösten Werkzeugkürzel aus (ROKA 25.12.2026).
+void MainWindow::focusLabelList(int column)
+{
+    if (!m_labelPanel || !labelmodel::read(m_editor.document()).valid)
+        return;
+    QTableWidget* table = m_labelPanel->table();
+    const int row = labelmodel::read(m_editor.document()).cur;
+    if (!table->isVisible() || row < 0 || row >= table->rowCount() || table->columnCount() < 1)
+        return;
+    const int col = std::clamp(column, 0, table->columnCount() - 1);
+    table->setCurrentCell(row, col);
+    table->setFocus();
+    if (QTableWidgetItem* item = table->item(row, col))
+        if (item->flags() & Qt::ItemIsEditable)
+            table->editItem(item);
+}
+
 void MainWindow::newLabel()
 {
     commitOpenCell();
+    const bool keepFocusInList = labelAreaHasFocus();
+    const int focusColumn = m_labelPanel ? std::max(0, m_labelPanel->table()->currentColumn()) : 0;
+    const auto focusList = qScopeGuard([&] {
+        if (keepFocusInList)
+            focusLabelList(focusColumn);
+    });
     if (m_documentless || m_startOverlay || Options::instance().integer(QStringLiteral("doc/label/labels")) != 1
         || m_editor.document().pageCount() != 1)
         return;

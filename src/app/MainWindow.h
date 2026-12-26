@@ -235,6 +235,8 @@ public:
     bool labelAvailable() const;
     void goLabel(int row);
     void newLabel();
+    bool labelAreaHasFocus() const;
+    void focusLabelList(int column);
     // Gestaltungen (Etappe 3): wählen, neu (Kopie | leer), umbenennen, löschen
     void goDesign(int index);
     void newDesign(bool copy);

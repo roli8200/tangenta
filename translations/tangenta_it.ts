@@ -45207,6 +45207,13 @@ Crea i tuoi con File › Salva come modello …</translation>
         <source>ihre eigene Einstellung</source>
         <translation>la propria impostazione</translation>
     </message>
+    <message numerus="yes">
+        <source>%n Etiketten behalten %1</source>
+        <translation>
+            <numerusform>%n etichetta mantiene %1</numerusform>
+            <numerusform>%n etichette mantengono %1</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Etikett %1 behält %2</source>
         <translation>L’etichetta %1 mantiene %2</translation>

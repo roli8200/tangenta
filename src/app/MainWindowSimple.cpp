@@ -42,6 +42,7 @@
 #include <QVBoxLayout>
 #include <QAction>
 #include <QApplication>
+#include <QKeyEvent>
 #include <QDir>
 #include <QDockWidget>
 #include <QFileInfo>
@@ -110,6 +111,31 @@ PropertyBar* MainWindow::propertyBar() const
 }
 
 namespace {
+
+// Einbuchstabige Kürzel (Werkzeuge, Ausrichten …) gehören nicht dem Hauptfenster, solange der Fokus in einem Eingabe- oder Bedienelement
+// des Etiketten-Bereichs liegt: Qt reicht die Taste sonst nicht an einen Knopf, sondern löst das Kürzel aus. Dieselbe Quelle wie beim
+// Schreiben in Textfeldern (ShortcutOverride annehmen, dann kommt der Tastendruck beim Element an und verfällt dort).
+class LabelKeyGuard : public QObject {
+public:
+    LabelKeyGuard(QObject* parent, std::function<bool()> inLabelArea) : QObject(parent), m_inArea(std::move(inLabelArea)) {}
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override
+    {
+        if (event->type() == QEvent::ShortcutOverride && watched == QApplication::focusWidget()) {
+            const auto* key = static_cast<QKeyEvent*>(event);
+            const Qt::KeyboardModifiers mods = key->modifiers() & ~(Qt::ShiftModifier | Qt::KeypadModifier);
+            if (mods == Qt::NoModifier && !key->text().isEmpty() && key->text().at(0).isPrint() && m_inArea && m_inArea()) {
+                event->accept();
+                return true;
+            }
+        }
+        return QObject::eventFilter(watched, event);
+    }
+
+private:
+    std::function<bool()> m_inArea;
+};
 
 // Meldet, wenn ein Andockfenster geschlossen wird (X, Menü); verbergen per hide() meldet es nicht
 class CloseWatcher : public QObject {
@@ -320,6 +346,7 @@ void MainWindow::setupSimpleBars()
         connect(strip, &LabelStrip::deleteDesignRequested, this, &MainWindow::deleteDesign);
         connect(strip, &LabelStrip::fieldNamesChanged, this, [this](bool names) { setLabelDataView(!names); });
     }
+    qApp->installEventFilter(new LabelKeyGuard(this, [this] { return labelAreaHasFocus(); }));
     m_labelBandBar->toggleViewAction()->setVisible(false);
     connect(m_labelBand, &SimpleLabelBand::closed, this, [this] {
         m_labelBandDone.insert(&m_editor.document());

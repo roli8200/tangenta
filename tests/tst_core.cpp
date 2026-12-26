@@ -9777,6 +9777,23 @@ private slots:
         QCOMPARE(messages, QStringList{QStringLiteral("Test")});
     }
 
+    // Erste Zeitschätzung auf dem Prozessor (Aufnahme-Box ohne Grafikkarte, 25.12.2026): die Referenz stammt von 8 Kernen, ein
+    // Rechner mit weniger Fäden braucht entsprechend länger; mehr Fäden machen die Schätzung nicht kürzer; Karten bleiben
+    void upscaleCpuEstimateScalesWithThreads()
+    {
+        QCOMPARE(upscale::cpuThreadFactor(8), 1.0);
+        QCOMPARE(upscale::cpuThreadFactor(16), 1.0);
+        QCOMPARE(upscale::cpuThreadFactor(4), 2.0);
+        QCOMPARE(upscale::cpuThreadFactor(2), 4.0);
+        for (const upscale::Quality q : {upscale::Quality::Fast, upscale::Quality::Best}) {
+            const double eight = upscale::referenceSecondsPerMegapixel(q, upscale::DeviceKind::Cpu, 8);
+            QCOMPARE(upscale::referenceSecondsPerMegapixel(q, upscale::DeviceKind::Cpu, 2), eight * 4.0);
+            QCOMPARE(upscale::referenceSecondsPerMegapixel(q, upscale::DeviceKind::Cpu, 32), eight);
+            QCOMPARE(upscale::referenceSecondsPerMegapixel(q, upscale::DeviceKind::Discrete, 2),
+                     upscale::referenceSecondsPerMegapixel(q, upscale::DeviceKind::Discrete, 16));
+        }
+    }
+
     // Hochrechnen je Rechenweg: Vorgabe der Qualität (mit Grafikkarte «Beste Qualität», ohne «Schnell»), Kacheln nach
     // Grafikspeicher, Richtwerte der Zeit; Kachelgrösse 0 heisst automatisch (wie 256 auf dem Prozessor)
     void upscaleDeviceDefaults()

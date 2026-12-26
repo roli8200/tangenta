@@ -110,6 +110,7 @@ From the first line to the printed sheet: everything TANGENTA can do, at a glanc
 - Crop and fold marks, bleed
 - Labels
 - PDF with presets and preflight
+- Check before printing with one-click fixes
 
 ### Automate
 
@@ -125,6 +126,9 @@ From the first line to the printed sheet: everything TANGENTA can do, at a glanc
 - Dockers as tabs or stacked
 - Number fields that calculate (297/2)
 - Font search by part of the name
+- Simple perspective with templates, layouts and brandings
+- Dark color scheme
+- Command search
 
 **01** / In detail
 

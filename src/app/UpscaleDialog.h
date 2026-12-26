@@ -139,11 +139,17 @@ private:
 // Schlüssel im Bildpool; gleiche Bilder mit gleichem Ziel nur einmal. Abgebrochen: leer und cancelled = true.
 QHash<NodeId, QString> runUpscaleJobs(QWidget* parent, const QList<UpscaleJob>& jobs, upscale::Quality quality, bool* cancelled = nullptr,
                                       QString* error = nullptr);
-// Rechenzeit je Megapixel auf diesem Rechner und Rechenweg (zuletzt gemessen, sonst der Referenzwert der Geräteart)
+// Rechenzeit je Megapixel auf diesem Rechner und Rechenweg: zuletzt bei einem ganzen Lauf gemessen; sonst aus der
+// Vorschau (auf dem Prozessor mal kPreviewToRunCpu); sonst der Referenzwert der Geräteart
 double secondsPerMegapixel(upscale::Quality quality, const QString& deviceKey, upscale::DeviceKind kind);
 double secondsPerMegapixel(upscale::Quality quality);
-// Schlüssel der gemessenen Zeit in QSettings (je Qualität und Rechenweg)
+// Schlüssel der gemessenen Zeit in QSettings (je Qualität und Rechenweg): ganzer Lauf bzw. Vorschau
 QString speedSettingsKey(upscale::Quality quality, const QString& deviceKey);
+QString previewSpeedSettingsKey(upscale::Quality quality, const QString& deviceKey);
+// Die Vorschau misst nur das Rechnen eines kleinen Ausschnitts mit schon geladenem Modell; ein ganzer Lauf lädt, rechnet
+// mit Kachelrändern, kodiert und speichert. Auf dem Prozessor dauerte er doppelt so lange (Aufnahme-Box 25.12.2026:
+// Anzeige «etwa 20 Sekunden», gerechnet 35-40 s). Karten unverändert (dort nicht beobachtet)
+constexpr double kPreviewToRunCpu = 2.0;
 // «etwa 3 Minuten»
 QString durationText(double seconds);
 

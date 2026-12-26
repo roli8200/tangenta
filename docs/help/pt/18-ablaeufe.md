@@ -173,11 +173,11 @@ Você quer rotular dez lombadas de pasta: cada uma tem um título diferente, uma
 2. **Escrever a etiqueta 1:** digite na etiqueta "Faturas" e "2027". A lista na aba **Etiquetas** se preenche sozinha.
 3. **Alterar algo para todas:** para o ano, escolha em **Vale para** a opção **Todas**; então ele vale para todas as pastas. Depois volte para **Somente esta**.
 4. **Mais etiquetas:** pressione `Ctrl+Enter` (ou o ícone **Nova etiqueta** acima da tabela) e digite "Comprovantes" sobre o texto marcado. Assim por diante até a etiqueta 10. Vários títulos de uma vez, você cola com `Ctrl+V` na lista.
-5. **Deixar uma etiqueta diferente:** navegue com **‹ ›** acima da lista (ou com um clique na folha) até "Impostos", escolha vermelho e digite "2026". A etiqueta passa a ter um ponto na folha; **Como as outras** desfaz o que é próprio dela.
+5. **Deixar uma etiqueta diferente:** navegue com **‹ ›** acima da lista (ou com um clique na folha) até "Impostos", escolha vermelho e digite "2026". A etiqueta passa a ter um ponto na folha; **Como as outras** desfaz a cor própria; o ano digitado faz parte dos dados da lista e permanece ali (altere-o na lista, se necessário).
 6. **Folha já iniciada:** em **4 Imprimir**, clique no lápis ao lado de **Posições usadas**. O botão permanece azul e pressionado, e aparece uma barra de informação azul: clique nas posições já coladas e termine com **Concluído**. Depois aparece ali quantas posições já estão usadas, por exemplo "Posições usadas: 2".
 7. **Imprimir:** primeiro **Impressão de teste** em papel comum, depois **Imprimir …**. Com dez etiquetas e 7 por folha, resultam 2 folhas (7 e 3 etiquetas); o resto fica livre.
 
-> **Dica:** Se uma etiqueta tiver cor própria e você alterar a cor em **Todas**, ela mantém a sua e o TANGENTA a cita sob a seção **3 Design**. **Alterar também lá** aplica a nova cor também ali.
+> **Dica:** Se outras etiquetas tiverem cor própria e você alterar a cor em **Todas**, elas mantêm a sua e o TANGENTA as cita sob a seção **3 Design**; a etiqueta a partir da qual você altera acompanha a nova cor. **Alterar também lá** aplica a nova cor também ali.
 
 Saiba mais: [Etiquetas em "Simples"](21-einfach.md#simple-labels), [Seção 3 "Design"](21-einfach.md#simple-labels-strip), [Etiquetas](12-dateien.md#labels).
 

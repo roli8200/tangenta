@@ -59,6 +59,35 @@ Your files stay with you.
 - **Open**: your document is a plain file. Opens CDR, CMX, PDF, AI, SVG, EPS and DXF. Exports PDF, SVG,
   EPS, DXF and all common image formats. Scripting in JavaScript.
 
+## Design in minutes: the Simple perspective
+
+New in 0.95: **Simple** is a second way of working next to the full interface (**Advanced**). Both edit the same
+document, and you switch at any time. In Simple, a sidebar holds everything you place on the page: **templates**,
+**325 layouts**, about **100 brandings** (colors and fonts together, applied to the whole document in one step),
+shapes, stickers, photo frames, backgrounds, **tables by purpose**, a **chart gallery** with 3D charts, and **mockups**
+that put your design on 87 photos. A start page, a context bar that shows what fits the selected object and a
+**command search** (`/` or `Ctrl+F`) keep it short. **File > Download …** asks for the purpose (PDF for the print shop,
+PDF to send, PNG, JPG, SVG), and **Check before printing** finds the usual mistakes first: text too close to the
+edge, missing bleed, images below 300 dpi, empty photo frames, sample text, weak contrast. Most of them can be fixed
+with one click.
+
+## Labels
+
+**File > New Labels …** starts with the purpose (return address, addresses, jars, folder spines, name tags,
+inventory numbers, round labels) and the sheet, from a catalog of 1468 sheets. Type the data into a list, paste it
+from Excel or Calc or import a CSV file; fields such as `{Name}` fill every label. Each label can be changed on its
+own, too long texts shrink, and the sheet prints with the real data from the start slot you choose.
+
+## Also new in 0.95
+
+- **Charts as real objects** with a data dialog, **links and alternative text** that arrive in PDF, SVG and HTML,
+  **Insert > Place Page …** (a page of another document as a linked object), Swiss QR-bill with the payee in the
+  options, 3D objects in print and export, CI packages for customers, projects and publications.
+- A **dark color scheme** (*Tools > Options > Workspace > General*) and a **new print dialog** with live preview.
+- **Increase resolution with AI** on your own computer, on the graphics card when there is one (DirectML, WebGPU or
+  CUDA).
+- Windows packages are **signed** (see [Code signing policy](#code-signing-policy)).
+
 ## Languages
 
 TANGENTA is available in seven languages:
@@ -168,11 +197,11 @@ translates only that. The **book view** shows the document like a booklet on the
 dog-ear, see the languages side by side, keep sketches on the desk next to it – and prepares it for saddle
 stitching.
 
-## 156 templates
+## 306 templates
 
-Flyers, invitations, business cards, calendars, brochures, menus, vouchers, posters, labels and more, in 15
-categories, with 226 free font families. Templates work like Word templates (opening one gives a new
-document), date fields such as `[YYYY+1]` are filled in when you open them, and IT can set a shared template
+Flyers, invitations, business cards, calendars, brochures, menus, vouchers, posters, labels and more, in 18
+categories, in German, English, French and Italian, with 226 free font families. Opening a template gives a new
+document, the template itself stays unchanged; date fields such as `[YYYY+1]` are filled in when you open them, and IT can set a shared template
 folder for everybody on Windows, macOS and Linux.
 
 ## Millions of free images, right inside the program
@@ -210,16 +239,16 @@ Help > Tutorial Videos.
 
 ## Installation
 
-Download TANGENTA 0.94 directly (all files and the release notes: [releases](https://github.com/roli8200/tangenta/releases/latest)):
+Download TANGENTA 0.95 directly (all files and the release notes: [releases](https://github.com/roli8200/tangenta/releases/latest)):
 
 | System | Download |
 |---|---|
-| **Windows 10 / 11** | [Setup](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup.exe) · [Setup offline](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup-offline.exe) · [MSI](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64.msi) |
-| **macOS 13 or newer** | [Installer (.pkg)](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.pkg) · [Disk image (.dmg)](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.dmg) |
-| **Debian / Ubuntu** | [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian12_amd64.deb) · [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb) · [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu24.04_amd64.deb) · [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu26.04_amd64.deb) <br> plus [templates](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates_0.94-1_all.deb) · [fonts](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts_0.94-1_all.deb) · [AI models](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models_0.94-1_all.deb) |
-| **Fedora / RHEL / openSUSE** | [Fedora 43](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm) · [AlmaLinux/Rocky/RHEL 9](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el9.x86_64.rpm) · [10](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el10.x86_64.rpm) · [Tumbleweed](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.tw.x86_64.rpm) · [Leap 16](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.lp160.x86_64.rpm) <br> plus [templates](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates-0.94-1.noarch.rpm) · [fonts](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts-0.94-1.noarch.rpm) · [AI models](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models-0.94-1.noarch.rpm) |
-| **Other Linux (Flatpak)** | [Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64.flatpak) · [Flatpak with AI models](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64-models.flatpak) |
-| Checksums | [SHA256SUMS-0.94.txt](https://github.com/roli8200/tangenta/releases/download/v0.94/SHA256SUMS-0.94.txt) |
+| **Windows 10 / 11** | [Setup](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x64-setup.exe) · [Setup offline](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x64-setup-offline.exe) · [MSI](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x64.msi) |
+| **macOS 13 or newer** | [Installer (.pkg)](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-macos.pkg) · [Disk image (.dmg)](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-macos.dmg) |
+| **Debian / Ubuntu** | [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.debian12_amd64.deb) · [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.debian13_amd64.deb) · [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.ubuntu24.04_amd64.deb) · [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.ubuntu26.04_amd64.deb) <br> plus templates [de](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-de_0.95-1_all.deb) [en](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-en_0.95-1_all.deb) [fr](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-fr_0.95-1_all.deb) [it](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-it_0.95-1_all.deb) · [fonts](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-fonts_0.95-1_all.deb) · [AI models](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-models_0.95-1_all.deb) |
+| **Fedora / RHEL / openSUSE** | [Fedora 43](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.fc43.x86_64.rpm) · [AlmaLinux/Rocky/RHEL 9](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.el9.x86_64.rpm) · [10](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.el10.x86_64.rpm) · [Tumbleweed](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.suse.tw.x86_64.rpm) · [Leap 16](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.suse.lp160.x86_64.rpm) <br> plus templates [de](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-de-0.95-1.noarch.rpm) [en](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-en-0.95-1.noarch.rpm) [fr](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-fr-0.95-1.noarch.rpm) [it](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-it-0.95-1.noarch.rpm) · [fonts](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-fonts-0.95-1.noarch.rpm) · [AI models](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-models-0.95-1.noarch.rpm) |
+| **Other Linux (Flatpak)** | [Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x86_64.flatpak) · [Flatpak with AI models](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x86_64-models.flatpak) |
+| Checksums | [SHA256SUMS-0.95.txt](https://github.com/roli8200/tangenta/releases/download/v0.95/SHA256SUMS-0.95.txt) |
 
 ### Windows 10 / 11
 
@@ -231,9 +260,9 @@ There are three packages:
 Silent installation, e.g. via GPO, Intune or a script:
 
 ```bat
-TANGENTA-0.94-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.94-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1
-msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None FONTS=Sans,Serif
+TANGENTA-0.95-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.95-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1
+msiexec /i TANGENTA-0.95-x64.msi /qn MODELS=None FONTS=Sans,Serif
 ```
 
 `MODELS` takes `All` (default), `None`, `Drawing`, `Matting`; `FONTS` takes `Default` (silent default: all fonts,
@@ -241,13 +270,14 @@ unless a choice was already made on this computer), `All`, `None`, `Ask` (font p
 a user interface) or groups of `Sans`, `Serif`, `Display`, `Script`, `Mono`, `Decorative`, `Historic`. The font files
 always go to the program folder (`fonts`); only the chosen ones are installed. Later: *Tools > Install fonts*.
 
-The packages are not signed yet. If Windows shows "Windows protected your PC", click *More info* →
-*Run anyway*.
+The packages are signed (see [Code signing policy](#code-signing-policy)); Windows shows "Open Source Developer
+Roland Käser" as the publisher. A new certificate has no reputation with SmartScreen yet. If Windows still shows
+"Windows protected your PC", click *More info* → *Run anyway*.
 
 ### macOS 13 or newer
 
-`TANGENTA-0.94-macos.pkg` installs TANGENTA with templates, fonts and AI models (choose them under
-*Customize*; silent: `sudo installer -pkg TANGENTA-0.94-macos.pkg -target /`). `TANGENTA-0.94-macos.dmg`
+`TANGENTA-0.95-macos.pkg` installs TANGENTA with templates, fonts and AI models (choose them under
+*Customize*; silent: `sudo installer -pkg TANGENTA-0.95-macos.pkg -target /`). `TANGENTA-0.95-macos.dmg`
 contains only the program: open the disk image and drag TANGENTA into *Applications*. Both run on Macs with
 Apple silicon and with Intel processors. The style transfer models for artistic strokes are not part of the Mac
 version yet.
@@ -262,21 +292,22 @@ Windows and Linux versions. [Feedback](#feedback-welcome) is very welcome.
 ### Debian and Ubuntu
 
 One program package each for Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 (Qt 6.10 included), plus
-`tangenta-templates`, `tangenta-fonts` and `tangenta-models` for all of them:
+`tangenta-templates-de`, `-en`, `-fr`, `-it` (templates per language), `tangenta-fonts` and `tangenta-models` for
+all of them. Install only the template languages you want:
 
 ```sh
-sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
-     ./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+sudo apt install ./tangenta_0.95-1.debian13_amd64.deb ./tangenta-templates-de_0.95-1_all.deb \
+     ./tangenta-fonts_0.95-1_all.deb ./tangenta-models_0.95-1_all.deb
 ```
 
 ### Fedora, AlmaLinux, Rocky Linux, RHEL and openSUSE
 
 One program package each for Fedora 43, AlmaLinux/Rocky/RHEL 9 and 10, openSUSE Tumbleweed and Leap 16, plus
-the same three extra packages:
+the same extra packages:
 
 ```sh
-sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
-     ./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+sudo dnf install ./tangenta-0.95-1.fc43.x86_64.rpm ./tangenta-templates-de-0.95-1.noarch.rpm \
+     ./tangenta-fonts-0.95-1.noarch.rpm ./tangenta-models-0.95-1.noarch.rpm
 ```
 
 On openSUSE use `sudo zypper install` with the same files. IT can set a shared template folder in
@@ -285,11 +316,11 @@ On openSUSE use `sudo zypper install` with the same files. IT can set a shared t
 ### Other Linux systems (Flatpak)
 
 For Arch, Mint and every other system with Flatpak. Templates, fonts and style transfer are included;
-`TANGENTA-0.94-x86_64-models.flatpak` also contains all AI models for computers without internet access.
+`TANGENTA-0.95-x86_64-models.flatpak` also contains all AI models for computers without internet access.
 Flatpak fetches the KDE runtime (Qt 6.10) from Flathub during installation.
 
 ```sh
-flatpak install --user TANGENTA-0.94-x86_64.flatpak
+flatpak install --user TANGENTA-0.95-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
@@ -313,25 +344,27 @@ architecture is described in [docs/architecture.md](docs/architecture.md), the s
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
-[SignPath Foundation](https://signpath.org).
+The Windows packages (`TANGENTA-<version>-x64-setup.exe`, `TANGENTA-<version>-x64-setup-offline.exe` and
+`TANGENTA-<version>-x64.msi`) are built from this repository by GitHub Actions on GitHub-hosted runners. They are
+signed with a Certum "Open Source Code Signing" certificate issued to "Open Source Developer Roland Käser"; Windows
+shows this name as the publisher. The private key lives in Certum's cloud (SimplySign) and is used only by the
+project maintainer, who signs in with two-factor authentication.
 
-Signed Windows packages (`TANGENTA-<version>-x64-setup.exe`, `TANGENTA-<version>-x64-setup-offline.exe` and
-`TANGENTA-<version>-x64.msi`) are built from this repository by GitHub Actions on GitHub-hosted runners. Each release
-is signed only after a manual approval; Windows then shows "SignPath Foundation" as the publisher. Only TANGENTA's
-own files are signed; bundled open source libraries stay as their projects publish them. Version 0.94 is not signed
-yet.
+Only TANGENTA's own files are signed: the program, the setup, the helper programs and the MSI. Bundled open source
+libraries stay as their projects publish them. Version 0.94 and older are not signed.
 
 Team roles:
 
 - Committers and reviewers: [Roland Käser](https://github.com/roli8200)
 - Approvers: [Roland Käser](https://github.com/roli8200)
 
-**Privacy:** After each start, TANGENTA asks GitHub (api.github.com) for the latest version. GitHub receives the
-program version and, as with any connection, your IP address and your system language. To switch this off, clear
-*Check for new versions at startup* under *Tools > Options > Workspace > General*. Everything else TANGENTA transfers
-only when you ask for it; the [privacy policy](https://tangenta.ch/en/privacy.html) lists these features and the
-services involved.
+**Privacy:** TANGENTA checks for new versions only if you agree. The Windows setup asks, and on other systems
+TANGENTA asks once after the first start. If you agree, TANGENTA asks GitHub (api.github.com) after each start for the
+latest version. GitHub receives the program version and, as with any connection, your IP address and your system
+language. You can change the choice at any time under *Tools > Options > Workspace > General*
+(*Check for new versions at startup*). On Windows with a graphics card, the setup downloads `DirectML.dll` from
+nuget.org. Everything else TANGENTA transfers only when you ask for it; the
+[privacy policy](https://tangenta.ch/en/privacy.html) lists these features and the services involved.
 
 ## License
 

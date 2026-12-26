@@ -173,11 +173,11 @@ Vous voulez étiqueter dix dos de classeur : chacun a un titre différent, l'un 
 2. **Écrire l'étiquette 1 :** saisissez sur l'étiquette « Factures » et « 2027 ». La liste de l'onglet **Étiquettes** se remplit toute seule.
 3. **Modifier quelque chose pour toutes :** pour l'année, choisissez **Toutes** sous **S'applique à**, puis cela vaut pour tous les classeurs. Choisissez ensuite de nouveau **Celle-ci seulement**.
 4. **Autres étiquettes :** appuyez sur `Ctrl+Entrée` (ou sur le symbole **Nouvelle étiquette** au-dessus du tableau) et saisissez « Justificatifs » par-dessus le texte sélectionné. Et ainsi de suite jusqu'à l'étiquette 10. Plusieurs titres à la fois se collent dans la liste avec `Ctrl+V`.
-5. **Rendre une étiquette différente :** feuilletez avec **‹ ›** au-dessus de la liste (ou d'un clic dans la planche) jusqu'à « Impôts », choisissez le rouge et saisissez « 2026 ». L'étiquette porte ensuite un point dans la planche ; **Comme les autres** reprend ce qui lui est propre.
+5. **Rendre une étiquette différente :** feuilletez avec **‹ ›** au-dessus de la liste (ou d'un clic dans la planche) jusqu'à « Impôts », choisissez le rouge et saisissez « 2026 ». L'étiquette porte ensuite un point dans la planche ; **Comme les autres** reprend la couleur propre ; l'année saisie fait partie des données de la liste et y reste (modifiez-la au besoin dans la liste).
 6. **Planche entamée :** sous **4  Impression**, cliquez sur le crayon à côté de **Emplacements utilisés**. Le bouton reste enfoncé en bleu et une barre d'information bleue apparaît : cliquez sur les emplacements déjà collés et terminez avec **Terminé**. Ensuite, on lit combien d'emplacements sont déjà utilisés, par exemple « Emplacements utilisés : 2 ».
 7. **Imprimer :** d'abord **Essai d'impression** sur du papier ordinaire, puis **Imprimer …**. Avec dix étiquettes et 7 par planche, on obtient 2 planches (7 et 3 étiquettes) ; le reste demeure libre.
 
-> **Astuce :** si une étiquette a sa propre couleur et que vous changez la couleur avec **Toutes**, elle garde la sienne et TANGENTA la signale sous la section **3  Conception**. **Modifier là aussi** reprend la nouvelle couleur également là.
+> **Astuce :** si d'autres étiquettes ont leur propre couleur et que vous changez la couleur avec **Toutes**, elles gardent la leur et TANGENTA les signale sous la section **3  Conception** ; l'étiquette depuis laquelle vous modifiez suit la nouvelle couleur. **Modifier là aussi** reprend la nouvelle couleur également là.
 
 Pour en savoir plus : [Étiquettes dans « Simple »](21-einfach.md#simple-labels), [Section 3 « Conception »](21-einfach.md#simple-labels-strip), [Étiquettes](12-dateien.md#labels).
 

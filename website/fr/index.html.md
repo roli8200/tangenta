@@ -206,87 +206,97 @@ Invitations, étiquettes et logos d’association, gratuitement et sans abonneme
 
 Setup avec assistant qui télécharge les modèles d’IA pendant l’installation, setup hors ligne avec les modèles intégrés ou MSI avec les modèles pour le déploiement en réseau. Tous installables en silence.
 
-[Télécharger le setup](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup.exe)
+[Télécharger le setup](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x64-setup.exe)
 
-- [Setup hors ligne avec modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64-setup-offline.exe)
-- [MSI pour le déploiement](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x64.msi)
+- [Setup hors ligne avec modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x64-setup-offline.exe)
+- [MSI pour le déploiement](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x64.msi)
 
 ```
-TANGENTA-0.94-x64-setup.exe /quiet
-msiexec /i TANGENTA-0.94-x64.msi /qn
+TANGENTA-0.95-x64-setup.exe /quiet
+msiexec /i TANGENTA-0.95-x64.msi /qn
 ```
 
 ### macOS 13 ou plus récent
 
 Paquet d’installation pour les Mac avec puce Apple et avec processeur Intel. Vous choisissez les modèles de documents, les polices et les modèles d’IA pendant l’installation.
 
-[Télécharger le paquet d’installation](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.pkg)
+[Télécharger le paquet d’installation](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-macos.pkg)
 
-- [Image disque, programme seul](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-macos.dmg)
+- [Image disque, programme seul](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-macos.dmg)
 
 ```
-sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
+sudo installer -pkg TANGENTA-0.95-macos.pkg -target /
 ```
 
 ### Debian et Ubuntu
 
-Un paquet programme pour chacun de Debian 12, Debian 13, Ubuntu 24.04 et 26.04, avec son propre Qt 6.10, plus trois paquets complémentaires communs.
+Un paquet programme pour chacun de Debian 12, Debian 13, Ubuntu 24.04 et 26.04, avec son propre Qt 6.10, plus des paquets complémentaires communs : modèles par langue, polices et modèles d’IA.
 
-[Télécharger le .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb)
+[Télécharger le .deb (Debian 13)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.debian13_amd64.deb)
 
 Programme par système :
 
-- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian12_amd64.deb)
-- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.debian13_amd64.deb)
-- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu24.04_amd64.deb)
-- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta_0.94-1.ubuntu26.04_amd64.deb)
+- [Debian 12](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.debian12_amd64.deb)
+- [Debian 13](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.debian13_amd64.deb)
+- [Ubuntu 24.04](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.ubuntu24.04_amd64.deb)
+- [Ubuntu 26.04](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta_0.95-1.ubuntu26.04_amd64.deb)
 
 Compléments pour tous :
 
-- [Modèles](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates_0.94-1_all.deb)
-- [Polices](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts_0.94-1_all.deb)
-- [Modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models_0.94-1_all.deb)
+- [Modèles (allemand)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-de_0.95-1_all.deb)
+- [Modèles (anglais)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-en_0.95-1_all.deb)
+- [Modèles (français)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-fr_0.95-1_all.deb)
+- [Modèles (italien)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-it_0.95-1_all.deb)
+- [Polices](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-fonts_0.95-1_all.deb)
+- [Modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-models_0.95-1_all.deb)
 
 ```
-sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
-./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+sudo apt install ./tangenta_0.95-1.debian13_amd64.deb ./tangenta-templates-de_0.95-1_all.deb \
+./tangenta-templates-en_0.95-1_all.deb ./tangenta-templates-fr_0.95-1_all.deb \
+./tangenta-templates-it_0.95-1_all.deb ./tangenta-fonts_0.95-1_all.deb \
+./tangenta-models_0.95-1_all.deb
 ```
 
 ### Fedora, RHEL et openSUSE
 
-Un paquet programme pour chacun de Fedora 43, AlmaLinux, Rocky Linux et RHEL 9 et 10, openSUSE Tumbleweed et Leap 16, plus les trois mêmes paquets complémentaires. Sous openSUSE, installez avec `zypper`.
+Un paquet programme pour chacun de Fedora 43, AlmaLinux, Rocky Linux et RHEL 9 et 10, openSUSE Tumbleweed et Leap 16, plus les mêmes paquets complémentaires. Sous openSUSE, installez avec `zypper`.
 
-[Télécharger le .rpm (Fedora 43)](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm)
+[Télécharger le .rpm (Fedora 43)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.fc43.x86_64.rpm)
 
 Programme par système :
 
-- [Fedora 43](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.fc43.x86_64.rpm)
-- [AlmaLinux / Rocky / RHEL 9](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el9.x86_64.rpm)
-- [AlmaLinux / Rocky / RHEL 10](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.el10.x86_64.rpm)
-- [openSUSE Tumbleweed](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.tw.x86_64.rpm)
-- [openSUSE Leap 16](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-0.94-1.suse.lp160.x86_64.rpm)
+- [Fedora 43](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.fc43.x86_64.rpm)
+- [AlmaLinux / Rocky / RHEL 9](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.el9.x86_64.rpm)
+- [AlmaLinux / Rocky / RHEL 10](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.el10.x86_64.rpm)
+- [openSUSE Tumbleweed](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.suse.tw.x86_64.rpm)
+- [openSUSE Leap 16](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-0.95-1.suse.lp160.x86_64.rpm)
 
 Compléments pour tous :
 
-- [Modèles](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-templates-0.94-1.noarch.rpm)
-- [Polices](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-fonts-0.94-1.noarch.rpm)
-- [Modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.94/tangenta-models-0.94-1.noarch.rpm)
+- [Modèles (allemand)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-de-0.95-1.noarch.rpm)
+- [Modèles (anglais)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-en-0.95-1.noarch.rpm)
+- [Modèles (français)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-fr-0.95-1.noarch.rpm)
+- [Modèles (italien)](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-templates-it-0.95-1.noarch.rpm)
+- [Polices](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-fonts-0.95-1.noarch.rpm)
+- [Modèles d’IA](https://github.com/roli8200/tangenta/releases/download/v0.95/tangenta-models-0.95-1.noarch.rpm)
 
 ```
-sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
-./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+sudo dnf install ./tangenta-0.95-1.fc43.x86_64.rpm ./tangenta-templates-de-0.95-1.noarch.rpm \
+./tangenta-templates-en-0.95-1.noarch.rpm ./tangenta-templates-fr-0.95-1.noarch.rpm \
+./tangenta-templates-it-0.95-1.noarch.rpm ./tangenta-fonts-0.95-1.noarch.rpm \
+./tangenta-models-0.95-1.noarch.rpm
 ```
 
 ### Autres systèmes Linux
 
 Flatpak pour Arch, Mint et tous les autres systèmes avec Flatpak, avec modèles, polices et transfert de style. Le runtime vient de Flathub.
 
-[Télécharger le Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64.flatpak)
+[Télécharger le Flatpak](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x86_64.flatpak)
 
-- [Avec tous les modèles d’IA, sans Internet](https://github.com/roli8200/tangenta/releases/download/v0.94/TANGENTA-0.94-x86_64-models.flatpak)
+- [Avec tous les modèles d’IA, sans Internet](https://github.com/roli8200/tangenta/releases/download/v0.95/TANGENTA-0.95-x86_64-models.flatpak)
 
 ```
-flatpak install --user TANGENTA-0.94-x86_64.flatpak
+flatpak install --user TANGENTA-0.95-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
@@ -294,17 +304,17 @@ flatpak run ch.tangenta.Tangenta
 
 Tous les paquets se trouvent sur GitHub. Les sommes de contrôle permettent de vérifier les fichiers téléchargés.
 
-[SHA256SUMS-0.94.txt](https://github.com/roli8200/tangenta/releases/download/v0.94/SHA256SUMS-0.94.txt)
+[SHA256SUMS-0.95.txt](https://github.com/roli8200/tangenta/releases/download/v0.95/SHA256SUMS-0.95.txt)
 
-- [Tous les fichiers et sommes de contrôle →](https://github.com/roli8200/tangenta/releases/tag/v0.94)
+- [Tous les fichiers et sommes de contrôle →](https://github.com/roli8200/tangenta/releases/tag/v0.95)
 
 ```
-sha256sum --ignore-missing -c SHA256SUMS-0.94.txt
+sha256sum --ignore-missing -c SHA256SUMS-0.95.txt
 ```
 
 [Tous les paquets, la configuration requise et l’installation silencieuse →](https://tangenta.ch/fr/download.html)
 
-**[Code signing policy](https://tangenta.ch/fr/download.html#code-signing-policy) :**  Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+**[Code signing policy](https://tangenta.ch/fr/download.html#code-signing-policy) :** les paquets Windows sont signés avec un certificat « Open Source Code Signing » de [Certum](https://www.certum.eu), émis au nom de « Open Source Developer Roland Käser ».
 
 **11** / Questions
 

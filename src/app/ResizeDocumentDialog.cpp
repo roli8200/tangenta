@@ -148,7 +148,20 @@ ResizeDocumentDialog::ResizeDocumentDialog(const QString& documentName, const QS
             accept();
     });
     for (QRadioButton* r : {m_portrait, m_landscape})
-        connect(r, &QRadioButton::toggled, this, [this] { updateState(); });
+        connect(r, &QRadioButton::toggled, this, [this](bool on) {
+            if (!on)
+                return; // das Abwählen des einen kommt vor dem Wählen des anderen; erst dessen Signal zählt
+            // Eigene Grösse: die Ausrichtung tauscht Breite und Höhe (Querformat: die Breite ist die längere Seite)
+            if (selectedFormat() == kCustom) {
+                const double w = m_width->value(), h = m_height->value();
+                if (w != h && (w > h) != m_landscape->isChecked()) {
+                    const QSignalBlocker a(m_width), b(m_height);
+                    m_width->setValue(h);
+                    m_height->setValue(w);
+                }
+            }
+            updateState();
+        });
     for (QDoubleSpinBox* s : {m_width, m_height})
         connect(s, &QDoubleSpinBox::valueChanged, this, [this] { updateState(); });
     connect(m_unit, &QComboBox::currentIndexChanged, this, [this](int unit) {
@@ -243,8 +256,13 @@ void ResizeDocumentDialog::updateState()
         if (f.id == id)
             screen = f.screen();
     const bool custom = id == kCustom;
-    m_portrait->setEnabled(!screen && !custom);
-    m_landscape->setEnabled(!screen && !custom);
+    if (custom && m_width->value() != m_height->value()) {
+        // Eigene Grösse: die Wahl Hoch/Quer folgt den Massen (quadratisch: bleibt, wie sie ist)
+        const QSignalBlocker a(m_portrait), b(m_landscape);
+        (m_width->value() > m_height->value() ? m_landscape : m_portrait)->setChecked(true);
+    }
+    m_portrait->setEnabled(!screen);
+    m_landscape->setEnabled(!screen);
     m_width->setEnabled(custom);
     m_height->setEnabled(custom);
     m_unit->setEnabled(custom);

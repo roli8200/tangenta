@@ -12,11 +12,11 @@ TANGENTA fonctionne sur votre ordinateur. Le programme ne collecte aucune donné
 
 **01** / Automatiquement
 
-## Seulement la recherche de nouvelles versions.
+## Seulement la recherche de nouvelles versions, et seulement si vous êtes d’accord.
 
-Quelques secondes après chaque démarrage, TANGENTA demande à GitHub (api.github.com) la dernière version. GitHub reçoit alors le numéro de version de TANGENTA et, comme pour toute connexion, votre adresse IP et la langue de votre système ; rien d’autre. Si une version plus récente est disponible, TANGENTA vous le signale.
+Si vous acceptez, TANGENTA demande à GitHub (api.github.com) la dernière version quelques secondes après chaque démarrage. GitHub reçoit alors le numéro de version de TANGENTA et, comme pour toute connexion, votre adresse IP et la langue de votre système ; rien d’autre. Si une version plus récente est disponible, TANGENTA vous le signale.
 
-Pour la désactiver, décochez **Rechercher les nouvelles versions au démarrage** sous **Outils › Options › Espace de travail › Général**. **Aide › Rechercher une nouvelle version …** permet toujours de lancer la recherche vous-même.
+Le setup Windows pose la question ; sur les autres systèmes, TANGENTA la pose une fois après le premier démarrage. Tant que vous n’avez pas répondu, il ne cherche pas. Vous pouvez modifier ce choix sous **Outils › Options › Espace de travail › Général** (**Rechercher les nouvelles versions au démarrage**). **Aide › Rechercher une nouvelle version …** permet toujours de lancer la recherche vous-même. Sous Windows avec une carte graphique, le setup télécharge en plus `DirectML.dll` depuis nuget.org pendant l’installation.
 
 **02** / Seulement à votre demande
 

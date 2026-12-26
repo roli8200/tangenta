@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effets bitmap en détail – Guide de l’utilisateur – TANGENTA</title>
+  <meta name="description" content="Guide de l’utilisateur: Effets bitmap en détail">
+  <link rel="canonical" href="https://tangenta.ch/fr/help/19-bitmap-effekte.html">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="stylesheet" href="../../styles.css?v=3be42caadb">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="32" height="32"><span>TANGENTA</span></a>
+  <nav class="links"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="../../fr/feedback.html">Votre avis</a><a href="https://github.com/roli8200/tangenta">GitHub</a></nav>
+  <details class="lang"><summary aria-label="Langue">FR</summary><div class="lang-menu"><a href="../../help.html" hreflang="de" lang="de"><b>DE</b> Deutsch</a><a href="../../en/help.html" hreflang="en" lang="en"><b>EN</b> English</a><a href="../../fr/help.html" hreflang="fr" lang="fr" aria-current="true"><b>FR</b> Français</a><a href="../../it/help.html" hreflang="it" lang="it"><b>IT</b> Italiano</a></div></details>
+  <a class="btn btn-primary btn-small" href="../../fr/download.html">Télécharger</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-panel"><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html" aria-current="page">Aide</a><a href="../../fr/download.html">Téléchargement</a><a href="../../fr/feedback.html">Votre avis</a><a href="https://github.com/roli8200/tangenta">GitHub</a></div></details>
+</header>
+
+<main class="help">
+  <aside class="help-toc"><h2>Sommaire</h2><ol><li><a href="00-index.html">Aide de TANGENTA</a></li><li><a href="01-erste-schritte.html">Premiers pas</a></li><li><a href="02-oberflaeche.html">L&#x27;interface</a></li><li><a href="03-werkzeuge.html">Outils</a></li><li><a href="04-objekte.html">Modifier des objets</a></li><li><a href="05-fuellung-kontur.html">Remplissage et contour</a></li><li><a href="06-text.html">Texte</a></li><li><a href="07-effekte.html">Effets</a></li><li><a href="08-bitmaps.html">Bitmaps</a></li><li><a href="09-ki.html">Assistant IA et accès IA</a></li><li><a href="10-bildersuche.html">Recherche d&#x27;images</a></li><li><a href="11-seiten-ebenen.html">Pages, calques et repères</a></li><li><a href="12-dateien.html">Fichiers, importation, exportation et impression</a></li><li><a href="13-anpassen.html">Personnaliser</a></li><li><a href="14-skripte.html">Scripts JavaScript</a></li><li><a href="15-tastenkuerzel.html">Raccourcis clavier</a></li><li><a href="16-fragen.html">Questions fréquentes</a></li><li><a href="17-ci-projekte.html">CI et projets</a></li><li><a href="18-ablaeufe.html">Pas à pas</a></li><li class="current"><a href="19-bitmap-effekte.html" aria-current="page">Effets bitmap en détail</a></li><li><a href="20-optionen.html">Options en détail</a></li><li><a href="21-einfach.html">Travailler simplement</a></li></ol></aside>
+  <article class="help-body">
+<h1 id="effets-bitmap-en-detail">Effets bitmap en détail</h1>
+<p>Ce chapitre décrit chaque boîte de dialogue d'effet des menus <strong>Bitmaps</strong> et <strong>Effets</strong> avec tous ses champs, leurs plages, leurs valeurs par défaut et leurs effets. Vous trouverez une vue d'ensemble des groupes sous <a href="08-bitmaps.html#dlg-bitmap-effects">Effets bitmap</a>.</p>
+<h2 id="fonctionnement-des-boites-de-dialogue">Fonctionnement des boîtes de dialogue</h2>
+<p>Toutes les boîtes de dialogue d'effet sont construites de la même manière (voir aussi <a href="08-bitmaps.html">Boîtes de dialogue avec aperçu</a>) :</p>
+<ul>
+<li>L'aperçu se trouve à gauche, les champs à droite avec, en dessous, un histogramme du résultat. Sous l'aperçu, vous basculez entre <strong>Résultat seul</strong> et <strong>Avant/après</strong>. En mode Avant/après, la partie gauche montre l'original ; vous pouvez faire glisser la ligne de séparation ou la déplacer d'un clic dans l'image. <strong>−</strong>, <strong>+</strong> et <strong>Image entière</strong> zooment, tout comme la molette de la souris ; une fois l'image agrandie, vous déplacez la portion visible en la faisant glisser, et un double-clic affiche à nouveau l'image entière.</li>
+<li>Le curseur et le champ numérique vont ensemble : faites glisser le curseur ou saisissez la valeur. Les champs dont le nom contient « (1/0) » sont des interrupteurs : 1 = activé, 0 = désactivé. Les boîtes de dialogue comportant de nombreux curseurs les présentent dans une zone défilante.</li>
+<li>Un clic sur un champ de couleur ouvre la <a href="05-fuellung-kontur.html#dlg-color">boîte de dialogue des couleurs</a>.</li>
+<li><strong>Réinitialiser</strong> rétablit les valeurs par défaut indiquées dans les tableaux ci-dessous. Seules les boîtes de dialogue <strong>Cylindre</strong> et <strong>Page enroulée</strong> n'ont pas ce bouton.</li>
+<li><strong>OK</strong> applique l'effet, <strong>Annuler</strong> l'abandonne.</li>
+<li><strong>Appliqué à une image</strong>, l'effet modifie les pixels en pleine résolution. Cela constitue une seule étape d'annulation (<code>Ctrl+Z</code>). Les effets gourmands sont calculés en arrière-plan ; si cela dure plus longtemps, une fenêtre de progression apparaît avec <strong>Annuler</strong>.</li>
+<li><strong>Appliqué à un objet vectoriel, à un texte ou à un groupe</strong>, l'effet est attaché comme effet dynamique ; l'objet reste modifiable. Dans le menu fixe <strong>Effets</strong>, vous le rouvrez par un double-clic, le désactivez, modifiez l'ordre ou le supprimez (voir <a href="07-effekte.html#docker-effects">Effets</a>).</li>
+<li><strong>Valeurs en pixels</strong> (signalées dans les tableaux par « pixels » dans la plage) : sur une image, elles désignent les pixels de cette image. Pour les effets dynamiques, elles se rapportent à 300 dpi, soit environ 12 pixels par millimètre. Si TANGENTA pixellise plus finement ou plus grossièrement selon le zoom ou la sortie, il convertit ces valeurs en conséquence afin que l'effet garde la même taille.</li>
+<li>Les effets aléatoires (par exemple Ajouter du bruit, Diffusion, Vent, Mosaïque de carreaux, Cristalliser) produisent toujours le même motif avec les mêmes valeurs.</li>
+<li>Sous <strong>Outils &gt; Options &gt; Global &gt; Effets bitmap</strong>, vous définissez avec quel aperçu les boîtes de dialogue s'ouvrent (<strong>Mode d'aperçu à l'ouverture</strong>) et si elles affichent les dernières valeurs utilisées.</li>
+</ul>
+<h2 id="fx-group-mode">Mode</h2>
+<p>Sous <strong>Bitmaps &gt; Mode</strong>, vous convertissez les couleurs d'une image. <strong>Niveaux de gris (8 bits)</strong> et <strong>Niveaux de gris (16 bits)</strong> agissent sans boîte de dialogue : chaque pixel devient gris selon sa luminosité, arrondi à 256 niveaux en 8 bits.</p>
+<h3 id="fx-mode-bw">Noir et blanc</h3>
+<p><strong>Bitmaps &gt; Mode &gt; Noir et blanc (1 bit) …</strong></p>
+<p>Transforme l'image en noir et blanc purs. Les zones transparentes restent transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Seuil :</strong></td>
+<td>0 à 255 (128)</td>
+<td>Les pixels dont la luminosité atteint cette valeur deviennent blancs, tous les autres noirs. Plus élevé = plus de noir.</td>
+</tr>
+</tbody>
+</table>
+<p>Si de fines lignes sombres disparaissent, augmentez le seuil ; si l'image devient trop sombre, abaissez-le.</p>
+<h3 id="fx-mode-duotone">Bichromie</h3>
+<p><strong>Bitmaps &gt; Mode &gt; Bichromie (8 bits) …</strong> et <strong>Bitmaps &gt; Mode &gt; Bichromie (16 bits) …</strong></p>
+<p>Convertit l'image, selon sa luminosité, en deux encres d'impression sur papier blanc ; les couleurs se superposent comme à l'impression. La couleur 1 porte les ombres, la couleur 2 les tons moyens. Les deux entrées de menu ouvrent la même boîte de dialogue : en 8 bits, le résultat est arrondi à 256 niveaux par couche ; en 16 bits, il conserve toute la profondeur.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Couleur 1 (ombres) :</strong></td>
+<td>champ de couleur (#000000, noir)</td>
+<td>couleur des tons sombres</td>
+</tr>
+<tr>
+<td><strong>Couleur 2 :</strong></td>
+<td>champ de couleur (#965f28, un brun)</td>
+<td>couleur des tons moyens</td>
+</tr>
+<tr>
+<td><strong>Pondération couleur 2 :</strong></td>
+<td>0 à 100 (50)</td>
+<td>Plus élevé = la couleur 2 devient plus intense et s'étend davantage vers les tons clairs, la couleur 1 se retire dans les tons les plus sombres. Plus bas = davantage de couleur 1.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-adjust">Ajuster et correction</h2>
+<p><strong>Effets &gt; Ajuster</strong> et <strong>Effets &gt; Correction</strong> contiennent des corrections de couleur et de tonalité. Un bref aperçu se trouve sous <a href="08-bitmaps.html#dlg-color-corrections">Autres corrections de couleur</a>. Agissent sans boîte de dialogue :</p>
+<ul>
+<li><strong>Amélioration du contraste</strong> : étire les luminosités de toutes les couches ensemble sur toute la plage ; les couleurs sont conservées.</li>
+<li><strong>Désaturer</strong> : convertit l'image en niveaux de gris.</li>
+<li><strong>Inverser</strong> (sous <strong>Effets &gt; Correction</strong>) : crée un négatif.</li>
+</ul>
+<p>La section <a href="08-bitmaps.html#dlg-tone-curve">Courbe de tonalité</a> décrit <strong>Courbe de tonalité …</strong>.</p>
+<h3 id="fx-adjust-localequalize">Égalisation locale</h3>
+<p><strong>Effets &gt; Ajuster &gt; Égalisation locale …</strong></p>
+<p>Égalise la luminosité par zones : TANGENTA divise l'image en fenêtres de la taille réglée, redistribue les luminosités dans chaque fenêtre et passe en douceur d'une fenêtre à l'autre. Les parties ternes de l'image gagnent ainsi en contraste. L'amplification est limitée afin que le bruit ne ressorte pas. Les couleurs deviennent seulement plus claires ou plus sombres ; les pixels transparents ne sont pas touchés.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Largeur (pixels) :</strong></td>
+<td>4 à 2000 pixels (100)</td>
+<td>largeur d'une fenêtre</td>
+</tr>
+<tr>
+<td><strong>Hauteur (pixels) :</strong></td>
+<td>4 à 2000 pixels (100)</td>
+<td>hauteur d'une fenêtre</td>
+</tr>
+</tbody>
+</table>
+<p>De petites fenêtres agissent très localement ; une fenêtre aussi grande que l'image égalise toute l'image d'un seul tenant.</p>
+<h3 id="fx-adjust-sampletarget">Équilibrage échantillon/cible</h3>
+<p><strong>Effets &gt; Ajuster &gt; Équilibrage échantillon/cible …</strong></p>
+<p>Corrige les dominantes de couleur et les valeurs tonales à l'aide de trois paires de couleurs : pour les ombres, les tons moyens et les tons clairs, vous prélevez chaque fois un <strong>Échantillon</strong> dans l'image et définissez la couleur qu'il doit avoir dans le résultat (<strong>Cible</strong>). TANGENTA trace, pour chaque couche de couleur, une courbe passant par les trois paires. Pour chaque couche, ce qui est plus sombre que l'échantillon des ombres prend la valeur de la cible des ombres, et ce qui est plus clair que l'échantillon des tons clairs prend la valeur de la cible des tons clairs.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ombres :</strong> Échantillon, Cible</td>
+<td>champs de couleur (#000000 et #000000)</td>
+<td>Échantillon : couleur d'un endroit sombre de l'image ; Cible : la couleur qu'il doit prendre</td>
+</tr>
+<tr>
+<td><strong>Tons moyens :</strong> Échantillon, Cible</td>
+<td>champs de couleur (#808080 et #808080)</td>
+<td>idem pour un ton moyen</td>
+</tr>
+<tr>
+<td><strong>Tons clairs :</strong> Échantillon, Cible</td>
+<td>champs de couleur (#ffffff et #ffffff)</td>
+<td>idem pour un endroit clair</td>
+</tr>
+<tr>
+<td><strong>Pipette</strong> (par ligne)</td>
+<td>bouton</td>
+<td>Activez la pipette et cliquez dans l'aperçu : la couleur à cet endroit devient l'échantillon. Pour les tons moyens, la pipette règle en même temps la cible sur le gris neutre de même luminosité.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Astuce :</strong> Avec la pipette des tons moyens, cliquez sur un endroit qui devrait être gris, par exemple un mur ou une route. Vous supprimez ainsi une dominante de couleur en une seule étape.</p>
+</blockquote>
+<h3 id="fx-adjust-bci">Luminosité/Contraste/Intensité</h3>
+<p><strong>Effets &gt; Ajuster &gt; Luminosité/Contraste/Intensité …</strong> (<code>Ctrl+B</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Luminosité :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>décale toutes les valeurs tonales uniformément vers le clair (+) ou vers le sombre (−)</td>
+</tr>
+<tr>
+<td><strong>Contraste :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ écarte les tons autour du gris moyen (le sombre plus sombre, le clair plus clair), − rend l'image plus terne</td>
+</tr>
+<tr>
+<td><strong>Intensité :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>éclaircit (+) ou assombrit (−) les tons moyens ; les extrémités de l'échelle tonale sont conservées</td>
+</tr>
+</tbody>
+</table>
+<p>Pendant la modification d'un texte, <code>Ctrl+B</code> met plutôt en gras.</p>
+<h3 id="fx-adjust-colorbalance">Équilibre des couleurs</h3>
+<p><strong>Effets &gt; Ajuster &gt; Équilibre des couleurs …</strong> (<code>Ctrl+Shift+B</code>)</p>
+<p>Décale les couleurs entre couleurs complémentaires, surtout dans les tons moyens ; les ombres et les lumières changent moins. Vous compensez ainsi les dominantes de couleur.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cyan – Rouge :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ plus de rouge, − plus de cyan</td>
+</tr>
+<tr>
+<td><strong>Magenta – Vert :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ plus de vert, − plus de magenta</td>
+</tr>
+<tr>
+<td><strong>Jaune – Bleu :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ plus de bleu, − plus de jaune</td>
+</tr>
+</tbody>
+</table>
+<p>Si une photo présente une dominante jaune, tirez <strong>Jaune – Bleu</strong> légèrement vers le plus.</p>
+<h3 id="fx-adjust-gamma">Gamma</h3>
+<p><strong>Effets &gt; Ajuster &gt; Gamma …</strong></p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valeur gamma (×100) :</strong></td>
+<td>10 à 500 (100)</td>
+<td>la valeur gamma multipliée par 100. 100 (= 1.0) laisse l'image inchangée, des valeurs plus élevées éclaircissent les tons moyens, des valeurs plus basses les assombrissent. Le noir et le blanc sont conservés.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-hsl">Teinte/Saturation/Luminosité</h3>
+<p><strong>Effets &gt; Ajuster &gt; Teinte/Saturation/Luminosité …</strong> (<code>Ctrl+Shift+U</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Teinte :</strong></td>
+<td>−180 à 180 (0)</td>
+<td>fait tourner toutes les couleurs d'autant de degrés sur le cercle chromatique ; le gris reste gris. ±180 donne les couleurs complémentaires.</td>
+</tr>
+<tr>
+<td><strong>Saturation :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>− plus pâle, entièrement gris à −100 ; + plus intense</td>
+</tr>
+<tr>
+<td><strong>Luminosité :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ vers le blanc, − vers le noir ; ±100 donne du blanc pur ou du noir pur</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-selectivecolor">Correction sélective</h3>
+<p><strong>Effets &gt; Ajuster &gt; Correction sélective …</strong></p>
+<p>Modifie uniquement une plage de couleurs, par exemple les rouges, au moyen des proportions des encres cyan, magenta, jaune et noir. Les curseurs s'appliquent par plage de couleurs : choisissez la plage en haut, réglez les curseurs, puis passez à la suivante. Toutes les plages agissent ensemble. Un pixel compte d'autant plus pour une plage de couleurs qu'il présente nettement cette teinte ; les blancs sont les pixels clairs, les noirs les pixels sombres et les neutres les pixels moyens peu colorés.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Couleurs :</strong></td>
+<td>Rouges, Jaunes, Verts, Cyans, Bleus, Magentas, Blancs, Neutres, Noirs (Rouges)</td>
+<td>la plage modifiée ; les curseurs affichent ses valeurs</td>
+</tr>
+<tr>
+<td><strong>Cyan (%) :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ plus de cyan (moins de rouge), − moins de cyan</td>
+</tr>
+<tr>
+<td><strong>Magenta (%) :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ plus de magenta (moins de vert), − moins de magenta</td>
+</tr>
+<tr>
+<td><strong>Jaune (%) :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ plus de jaune (moins de bleu), − moins de jaune</td>
+</tr>
+<tr>
+<td><strong>Noir (%) :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ plus sombre, − plus clair ; agit sur les trois couches de couleur</td>
+</tr>
+<tr>
+<td><strong>Méthode :</strong></td>
+<td>Relative, Absolue (Relative)</td>
+<td>Relative : la modification dépend de la quantité de couleur présente. Absolue : la modification est une quantité fixe.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-replacecolors">Remplacer les couleurs</h3>
+<p><strong>Effets &gt; Ajuster &gt; Remplacer les couleurs …</strong></p>
+<p>Remplace une couleur, ainsi que les couleurs similaires, par une autre. Les nuances sont conservées : TANGENTA décale la teinte, la saturation et la luminosité des pixels concernés de la différence entre l'ancienne et la nouvelle couleur. Si l'ancienne couleur est un gris, les pixels prennent la teinte de la nouvelle couleur.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ancienne couleur :</strong></td>
+<td>champ de couleur (#ff0000, rouge) avec le bouton <strong>Pipette</strong></td>
+<td>la couleur qui est remplacée ; avec la pipette, vous cliquez dessus dans l'aperçu</td>
+</tr>
+<tr>
+<td><strong>Nouvelle couleur :</strong></td>
+<td>champ de couleur (#0000ff, bleu)</td>
+<td>la couleur qui prend sa place</td>
+</tr>
+<tr>
+<td><strong>Plage :</strong></td>
+<td>0 à 100 (30)</td>
+<td>degré de ressemblance qu'une couleur doit avoir avec l'ancienne pour être remplacée elle aussi. Dans la moitié intérieure de la plage, le remplacement est total, vers l'extérieur il s'estompe en douceur ; 0 = uniquement cette couleur exacte.</td>
+</tr>
+<tr>
+<td><strong>Teinte :</strong></td>
+<td>−180 à 180 (0)</td>
+<td>fait tourner en plus la teinte des pixels remplacés (degrés)</td>
+</tr>
+<tr>
+<td><strong>Saturation :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>rend en plus les pixels remplacés plus pâles (−) ou plus intenses (+)</td>
+</tr>
+<tr>
+<td><strong>Luminosité :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>rend en plus les pixels remplacés plus sombres (−) ou plus clairs (+)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-channelmixer">Mélangeur de couches</h3>
+<p><strong>Effets &gt; Ajuster &gt; Mélangeur de couches …</strong></p>
+<p>Recompose chaque couche de couleur du résultat à partir de proportions des trois couches d'entrée. Choisissez en haut la <strong>Couche de sortie</strong> et réglez son mélange ; chaque couche de sortie conserve ses propres valeurs. La couche de sortie s'obtient par rouge × proportion de rouge + vert × proportion de vert + bleu × proportion de bleu + constante, divisé par 100.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Couche de sortie :</strong></td>
+<td>Rouge, Vert, Bleu (Rouge)</td>
+<td>la couche du résultat qui est réglée</td>
+</tr>
+<tr>
+<td><strong>Rouge (%) :</strong></td>
+<td>−200 à 200 (100 pour la couche de sortie Rouge, sinon 0)</td>
+<td>proportion de la couche d'entrée rouge</td>
+</tr>
+<tr>
+<td><strong>Vert (%) :</strong></td>
+<td>−200 à 200 (100 pour la couche de sortie Vert, sinon 0)</td>
+<td>proportion de la couche d'entrée verte</td>
+</tr>
+<tr>
+<td><strong>Bleu (%) :</strong></td>
+<td>−200 à 200 (100 pour la couche de sortie Bleu, sinon 0)</td>
+<td>proportion de la couche d'entrée bleue</td>
+</tr>
+<tr>
+<td><strong>Constante (%) :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>élève (+) ou abaisse (−) la couche de sortie d'une proportion fixe de la valeur maximale</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Astuce :</strong> Pour une image en niveaux de gris, réglez le même mélange pour les trois couches de sortie, par exemple Rouge 30, Vert 59, Bleu 11. C'est aussi la pondération qu'utilise <strong>Désaturer</strong>.</p>
+</blockquote>
+<h3 id="fx-correction-posterize">Postériser</h3>
+<p><strong>Effets &gt; Correction &gt; Postériser …</strong></p>
+<p>Réduit le nombre de niveaux de tons ; les dégradés deviennent des paliers.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Niveaux :</strong></td>
+<td>2 à 32 (4)</td>
+<td>nombre de niveaux de tons par couche de couleur ; moins de niveaux = zones plus grossières</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Postériser …</strong> agit de manière similaire (6 niveaux par défaut).</p>
+<h2 id="fx-group-3d">Effets 3D</h2>
+<p><strong>Bitmaps &gt; Effets 3D</strong> déforme l'image comme si elle se trouvait dans l'espace ou sur une surface bombée. Le résultat conserve la taille de l'image.</p>
+<h3 id="fx-3d-rotate">Rotation 3D</h3>
+<p><strong>Bitmaps &gt; Effets 3D &gt; Rotation 3D …</strong></p>
+<p>Fait pivoter l'image comme une carte dans l'espace, avec un raccourcissement perspectif. L'image pivotée est ajustée au format précédent ; les autres zones deviennent transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vertical (degrés) :</strong></td>
+<td>−75 à 75 (20)</td>
+<td>bascule l'image autour de l'axe horizontal</td>
+</tr>
+<tr>
+<td><strong>Horizontal (degrés) :</strong></td>
+<td>−75 à 75 (20)</td>
+<td>fait pivoter l'image autour de l'axe vertical</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-perspective">Perspective</h3>
+<p><strong>Bitmaps &gt; Effets 3D &gt; Perspective …</strong></p>
+<p>Raccourcit un bord de l'image de sorte qu'elle semble fuir en biais dans la profondeur. L'image déformée est ajustée au format précédent ; les autres zones deviennent transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horizontal (%) :</strong></td>
+<td>−100 à 100 (40)</td>
+<td>+ raccourcit le bord droit, − le bord gauche</td>
+</tr>
+<tr>
+<td><strong>Vertical (%) :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>+ raccourcit le bord supérieur, − le bord inférieur</td>
+</tr>
+</tbody>
+</table>
+<p>À 100, le bord raccourci ne mesure plus qu'un dixième du bord opposé.</p>
+<h3 id="fx-3d-sphere">Sphère</h3>
+<p><strong>Bitmaps &gt; Effets 3D &gt; Sphère …</strong></p>
+<p>Bombe le centre de l'image vers l'avant comme une sphère : dans un cercle autour du centre de l'image, dont le diamètre correspond au plus petit côté de l'image, le centre est agrandi et le bord comprimé. En dehors du cercle, l'image reste inchangée.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force :</strong></td>
+<td>0 à 100 (60)</td>
+<td>0 = aucun bombement, 100 = sphère complète</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-cylinder">Cylindre</h3>
+<p><strong>Bitmaps &gt; Effets 3D &gt; Cylindre …</strong></p>
+<p>Courbe l'image dans une direction, comme si elle était enroulée autour d'un cylindre.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode :</strong></td>
+<td>Horizontal, Vertical (Horizontal)</td>
+<td>Horizontal : l'image se courbe sur la largeur (axe vertical). Vertical : elle se courbe sur la hauteur (axe horizontal).</td>
+</tr>
+<tr>
+<td><strong>Pourcentage :</strong></td>
+<td>−100 à 100 (40)</td>
+<td>+ vers l'extérieur : centre agrandi, bords comprimés ; − vers l'intérieur : centre comprimé ; 0 = inchangé</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pagecurl">Page enroulée</h3>
+<p><strong>Bitmaps &gt; Effets 3D &gt; Page enroulée …</strong></p>
+<p>Enroule un coin de l'image comme une feuille de papier. L'enroulement est ombré et projette une ombre sur l'image ; sous le coin enroulé apparaît l'arrière-plan.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coin :</strong></td>
+<td>quatre boutons : en haut à gauche, en haut à droite, en bas à droite, en bas à gauche (en bas à droite)</td>
+<td>le coin qui s'enroule</td>
+</tr>
+<tr>
+<td><strong>Direction :</strong></td>
+<td>Vertical, Horizontal (Vertical)</td>
+<td>Vertical : le coin s'enroule vers le haut ou vers le bas. Horizontal : il s'enroule latéralement.</td>
+</tr>
+<tr>
+<td><strong>Papier :</strong></td>
+<td>Opaque, Transparent (Opaque)</td>
+<td>Opaque : le verso affiche la couleur de l'enroulement. Transparent : l'image transparaît en miroir, éclaircie par la couleur de l'enroulement.</td>
+</tr>
+<tr>
+<td><strong>Couleur de l'enroulement :</strong></td>
+<td>champ de couleur (#ffffff, blanc)</td>
+<td>couleur du verso du papier</td>
+</tr>
+<tr>
+<td><strong>Couleur d'arrière-plan :</strong></td>
+<td>champ de couleur (#ffffff, blanc) et interrupteur <strong>Transparent</strong> (désactivé)</td>
+<td>ce qui devient visible sous le coin enroulé ; avec <strong>Transparent</strong>, l'endroit reste transparent</td>
+</tr>
+<tr>
+<td><strong>Largeur (%) :</strong></td>
+<td>1 à 100 (50)</td>
+<td>jusqu'où la zone enroulée s'étend dans la largeur de l'image</td>
+</tr>
+<tr>
+<td><strong>Hauteur (%) :</strong></td>
+<td>1 à 100 (50)</td>
+<td>jusqu'où la zone enroulée s'étend dans la hauteur de l'image</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-emboss">Relief</h3>
+<p><strong>Bitmaps &gt; Effets 3D &gt; Relief …</strong></p>
+<p>Fait apparaître l'image comme estampée : les différences de luminosité deviennent des arêtes avec un côté clair et un côté sombre. Les bords des surfaces opaques reçoivent aussi une arête ; les zones transparentes restent transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Autre couleur :</strong></td>
+<td>champ de couleur (#c8a03c, un ton doré)</td>
+<td>couleur de base du relief lorsque <strong>Couleur</strong> est sur 3</td>
+</tr>
+<tr>
+<td><strong>Profondeur :</strong></td>
+<td>1 à 100 (20)</td>
+<td>à quel point les arêtes ressortent</td>
+</tr>
+<tr>
+<td><strong>Direction (degrés) :</strong></td>
+<td>0 à 359 (135)</td>
+<td>direction du relief : détermine quel côté d'une arête devient clair et lequel devient sombre</td>
+</tr>
+<tr>
+<td><strong>Couleur (0 originale, 1 gris, 2 noir, 3 autre) :</strong></td>
+<td>0 à 3 (0)</td>
+<td>couleur de base : 0 = couleurs de l'image, 1 = gris moyen, 2 = noir, 3 = <strong>Autre couleur</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pinch">Pincement/Gonflement</h3>
+<p><strong>Bitmaps &gt; Effets 3D &gt; Pincement/Gonflement …</strong></p>
+<p>Bombe le centre de l'image vers l'extérieur ou le tire vers l'intérieur. L'effet agit dans un cercle autour du centre de l'image dont le diamètre correspond au plus petit côté de l'image ; à l'extérieur, l'image reste inchangée.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensité (− pincer, + gonfler) :</strong></td>
+<td>−100 à 100 (50)</td>
+<td>+ bombe le centre vers l'extérieur (l'agrandit), − le tire vers l'intérieur (le réduit)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-art">Traits artistiques</h2>
+<p><strong>Bitmaps &gt; Traits artistiques</strong> transforme l'image en dessin ou en peinture. La façon dont procèdent <strong>Bloc à croquis</strong>, <strong>Fusain</strong>, <strong>Aquarelle</strong> et <strong>Impressionnisme</strong> est décrite dans le chapitre <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmaps</a>, section « Dessiner et peindre comme à la main ». Le calcul de ces effets prend plus de temps ; une barre de progression défile alors sous l'aperçu. À la fin du menu se trouve <strong>Dessiner avec l’IA …</strong>, voir <a href="08-bitmaps.html#dlg-ai-art">Dessiner avec l'IA</a>.</p>
+<p><strong>Modèles de dessin :</strong> pour <strong>Bloc à croquis</strong>, <strong>Fusain</strong> et <strong>Aquarelle</strong>, la boîte de dialogue affiche en haut une remarque avec le bouton <strong>Télécharger les modèles de dessin</strong> lorsque les modèles « Informative Drawings » (lignes comme à la main) ou le modèle de profondeur « Depth Anything V2 » (ce qui est au premier plan et ce qui est au loin) manquent. La remarque indique la taille, la provenance et l'emplacement d'enregistrement. Les modèles sont téléchargés une seule fois et vérifiés ; ensuite, la remarque disparaît et l'aperçu montre les lignes des modèles. Sans les modèles, TANGENTA calcule les lignes lui-même. La remarque n'apparaît que si ONNX Runtime est présent.</p>
+<h3 id="fx-art-posterize">Postériser</h3>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Postériser …</strong></p>
+<p>Réduit le nombre de niveaux de couleur et donne à l'image un aspect d'affiche, en aplats. Les zones transparentes restent transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Niveaux :</strong></td>
+<td>2 à 32 (6)</td>
+<td>nombre de niveaux par couche de couleur ; moins de niveaux = zones de couleur uniformes plus grandes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-charcoal">Fusain</h3>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Fusain …</strong></p>
+<p>Dessine l'image au fusain sur papier clair : peu de niveaux de tons en larges traits, contours vigoureux, grain du papier. Les zones transparentes restent transparentes. Pour les modèles de dessin, voir plus haut.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille :</strong></td>
+<td>1 à 20 pixels (3)</td>
+<td>largeur du fusain : les contours, les larges traits et le grain deviennent plus grossiers</td>
+</tr>
+<tr>
+<td><strong>Bord :</strong></td>
+<td>0 à 100 (50)</td>
+<td>force des contours</td>
+</tr>
+<tr>
+<td><strong>Détails (peu – beaucoup) :</strong></td>
+<td>0 à 100 (40)</td>
+<td>à gauche seulement les grandes formes, à droite chaque détail</td>
+</tr>
+<tr>
+<td><strong>Liberté du trait (net – gestuel) :</strong></td>
+<td>0 à 100 (65)</td>
+<td>à gauche des contours nets, à droite des traits libres et gestuels</td>
+</tr>
+<tr>
+<td><strong>Fusain sur les surfaces :</strong></td>
+<td>0 à 100 (60)</td>
+<td>quantité de fusain que reçoivent les surfaces (traits faits avec le côté du fusain)</td>
+</tr>
+<tr>
+<td><strong>Estomper :</strong></td>
+<td>0 à 100 (50)</td>
+<td>estompé au doigt dans le sens des traits ; 0 = pas estompé</td>
+</tr>
+<tr>
+<td><strong>Gommer les lumières :</strong></td>
+<td>0 à 100 (50)</td>
+<td>traits clairs dégagés à la gomme dans les lumières ; 0 = aucun</td>
+</tr>
+<tr>
+<td><strong>Texture du papier :</strong></td>
+<td>0 à 100 (50)</td>
+<td>intensité du grain du papier ; le fusain n'adhère que sur les reliefs</td>
+</tr>
+<tr>
+<td><strong>Angle de la main (degrés) :</strong></td>
+<td>−90 à 90 (−55)</td>
+<td>direction de base des traits, telle que la main les guide ; sur les formes nettes, ils suivent en partie la forme</td>
+</tr>
+<tr>
+<td><strong>Bord ouvert :</strong></td>
+<td>0 à 100 (0)</td>
+<td>le dessin se fond irrégulièrement dans le papier vers le bord de l'image ; 0 = dessiné jusqu'au bord</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-impressionism">Impressionnisme</h3>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Impressionnisme …</strong></p>
+<p>Repeint l'image avec des touches de pinceau dans la manière d'un peintre. La liste <strong>Style</strong> se trouve en haut de la boîte de dialogue. Avec <strong>Monet</strong>, TANGENTA peint en plus l'image préparée par transfert de style avec la facture du tableau « Impression, soleil levant » de Monet ; il faut pour cela les modèles de transfert de style fournis et ONNX Runtime, sinon <strong>Facture du modèle</strong> reste sans effet. Sur une photo, le calcul de l'effet peut prendre un moment.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style :</strong></td>
+<td>Sans modèle ; Monet – impression, lumière et brume ; Renoir – doux et chaleureux ; Pissarro – touches denses et croisées ; Sisley – lumineux et frais ; Van Gogh – touches ondoyantes ; Seurat – points de couleur pure ; Cézanne – plans de couleur et contours (Monet)</td>
+<td>manière de peindre : longueur et direction des touches, harmonie des couleurs, ombres, contours et toile d'après le modèle</td>
+</tr>
+<tr>
+<td><strong>Taille du trait (pixels) :</strong></td>
+<td>3 à 100 pixels (16)</td>
+<td>taille des touches de pinceau</td>
+</tr>
+<tr>
+<td><strong>Coloration :</strong></td>
+<td>0 à 100 (30)</td>
+<td>à quel point les touches deviennent colorées et rompues</td>
+</tr>
+<tr>
+<td><strong>Luminosité :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>plus clair ou plus sombre</td>
+</tr>
+<tr>
+<td><strong>Résolution (détaillé – libre) :</strong></td>
+<td>0 à 100 (40)</td>
+<td>à gauche, les formes restent lisibles avec des touches fines ; à droite, les détails se dissolvent en touches plus grandes et en brume</td>
+</tr>
+<tr>
+<td><strong>Longueur des touches (courte – longue) :</strong></td>
+<td>0 à 100 (50)</td>
+<td>50 = comme le style choisi, à gauche plus courtes, à droite plus longues ; sans effet avec Seurat (points)</td>
+</tr>
+<tr>
+<td><strong>Ombres colorées :</strong></td>
+<td>0 à 100 (50)</td>
+<td>ombres tirant vers le bleu-violet ; 50 = comme le style. Sans effet avec « Sans modèle » et Monet.</td>
+</tr>
+<tr>
+<td><strong>Toile visible :</strong></td>
+<td>0 à 100 (0)</td>
+<td>la toile claire transparaît entre les touches (en plus du style)</td>
+</tr>
+<tr>
+<td><strong>Contours :</strong></td>
+<td>0 à 100 (0)</td>
+<td>contours sombres en plus du style ; sans effet avec Monet</td>
+</tr>
+<tr>
+<td><strong>Facture du modèle :</strong></td>
+<td>0 à 100 (80)</td>
+<td>uniquement avec Monet : intensité du transfert de style ; 0 = désactivé</td>
+</tr>
+<tr>
+<td><strong>Couleurs (photo – modèle) :</strong></td>
+<td>0 à 100 (0)</td>
+<td>uniquement avec Monet : à gauche, les couleurs de la photo sont conservées ; à droite, l'image adopte l'harmonie de couleurs de Monet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-watercolor">Aquarelle</h3>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Aquarelle …</strong></p>
+<p>Peint l'image à l'aquarelle : lavis du clair au foncé, bords diffus, granulation dans le papier, au besoin avec une esquisse préalable au crayon. Le papier blanc transparaît. Pour les modèles de dessin, voir plus haut.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille du pinceau :</strong></td>
+<td>1 à 50 pixels (5)</td>
+<td>taille des lavis</td>
+</tr>
+<tr>
+<td><strong>Granulation :</strong></td>
+<td>0 à 100 (50)</td>
+<td>la couleur s'accumule dans les pores du papier</td>
+</tr>
+<tr>
+<td><strong>Quantité d'eau :</strong></td>
+<td>0 à 100 (50)</td>
+<td>jusqu'où la couleur diffuse et à quel point les bords des lavis se dessinent</td>
+</tr>
+<tr>
+<td><strong>Luminosité :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>plus clair ou plus sombre</td>
+</tr>
+<tr>
+<td><strong>Résolution (détaillé – libre) :</strong></td>
+<td>0 à 100 (40)</td>
+<td>à gauche des lavis plus nombreux et plus fins, à droite des surfaces plus grandes et plus libres</td>
+</tr>
+<tr>
+<td><strong>Détails (peu – beaucoup) :</strong></td>
+<td>0 à 100 (50)</td>
+<td>à gauche des surfaces de couleur calmes au lieu de petits détails, à droite chaque détail</td>
+</tr>
+<tr>
+<td><strong>Esquisse au crayon :</strong></td>
+<td>0 à 100 (30)</td>
+<td>légères lignes de crayon qui transparaissent sous les lavis ; 0 = aucune</td>
+</tr>
+<tr>
+<td><strong>Réserver les lumières :</strong></td>
+<td>0 à 100 (30)</td>
+<td>les endroits très clairs restent en papier blanc</td>
+</tr>
+<tr>
+<td><strong>Intensité des couleurs :</strong></td>
+<td>0 à 100 (50)</td>
+<td>50 = couleurs comme dans l'image, à gauche plus pâles, à droite plus intenses</td>
+</tr>
+<tr>
+<td><strong>Bord ouvert :</strong></td>
+<td>0 à 100 (0)</td>
+<td>l'aquarelle se fond dans le papier vers le bord de l'image ; 0 = peint jusqu'au bord</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-scraperboard">Carte à gratter</h3>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Carte à gratter …</strong></p>
+<p>Compose l'image de lignes claires obliques sur fond noir, comme sur une carte à gratter : plus un endroit est clair, plus les lignes sont larges. Les zones transparentes restent transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Densité :</strong></td>
+<td>1 à 100 (50)</td>
+<td>espacement des lignes ; plus élevé = lignes plus serrées</td>
+</tr>
+<tr>
+<td><strong>Largeur du trait :</strong></td>
+<td>1 à 100 (50)</td>
+<td>largeur des lignes dans les zones claires</td>
+</tr>
+<tr>
+<td><strong>En couleur (1/0) :</strong></td>
+<td>0 à 1 (0)</td>
+<td>0 = lignes blanches, 1 = lignes dans les couleurs de l'image</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-wavypaper">Papier ondulé</h3>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Papier ondulé …</strong></p>
+<p>Place l'image sur un papier ondulé à structure fibreuse : des ondes irrégulières décalent et ombrent légèrement l'image, des fibres claires et sombres prennent la couleur différemment. La longueur d'onde dépend de la taille de l'image.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pression du pinceau :</strong></td>
+<td>0 à 100 (50)</td>
+<td>intensité des ondes et de la structure du papier</td>
+</tr>
+<tr>
+<td><strong>En couleur (1/0) :</strong></td>
+<td>0 à 1 (1)</td>
+<td>1 = couleurs de l'image, 0 = niveaux de gris</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-sketch">Bloc à croquis</h3>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Bloc à croquis …</strong></p>
+<p>Dessine l'image comme une esquisse au crayon sur papier : contours avec une pression variable, hachures par groupes de traits, graphite légèrement estompé, beaucoup de papier blanc dans la lumière. Les zones transparentes restent transparentes. Pour les modèles de dessin, voir plus haut.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Largeur du trait (pixels) :</strong></td>
+<td>1 à 20 pixels (3)</td>
+<td>largeur du crayon ; détermine aussi la largeur et l'espacement des traits de hachure</td>
+</tr>
+<tr>
+<td><strong>Détails (peu – beaucoup) :</strong></td>
+<td>0 à 100 (50)</td>
+<td>à gauche une esquisse rapide des grandes formes, à droite chaque détail</td>
+</tr>
+<tr>
+<td><strong>Lignes :</strong></td>
+<td>0 à 100 (70)</td>
+<td>intensité des contours ; 0 = pas de contours</td>
+</tr>
+<tr>
+<td><strong>Liberté du trait (net – esquissé) :</strong></td>
+<td>0 à 100 (40)</td>
+<td>à gauche des lignes nettes et continues, à droite des traits d'esquisse libres avec de petites interruptions</td>
+</tr>
+<tr>
+<td><strong>Hachures :</strong></td>
+<td>0 à 100 (60)</td>
+<td>ton par hachures ; 0 = lignes seules</td>
+</tr>
+<tr>
+<td><strong>Écart des hachures (serré – large) :</strong></td>
+<td>0 à 100 (50)</td>
+<td>espacement des traits de hachure</td>
+</tr>
+<tr>
+<td><strong>Direction (forme – main) :</strong></td>
+<td>0 à 100 (25)</td>
+<td>à gauche, les hachures suivent davantage la forme ; à droite, elles suivent toujours l'angle de la main</td>
+</tr>
+<tr>
+<td><strong>Angle de la main (degrés) :</strong></td>
+<td>−90 à 90 (−50)</td>
+<td>direction des hachures donnée par la main</td>
+</tr>
+<tr>
+<td><strong>Hachures croisées :</strong></td>
+<td>0 à 100 (50)</td>
+<td>hachures supplémentaires posées en travers dans les ombres ; 0 = aucune</td>
+</tr>
+<tr>
+<td><strong>Laisser les lumières :</strong></td>
+<td>0 à 100 (50)</td>
+<td>quelle part des zones claires reste en papier blanc</td>
+</tr>
+<tr>
+<td><strong>Crayon (H – 6B) :</strong></td>
+<td>0 à 100 (50)</td>
+<td>dureté du crayon : à gauche H (clair et fin), à droite 6B (tendre et foncé)</td>
+</tr>
+<tr>
+<td><strong>Texture du papier :</strong></td>
+<td>0 à 100 (50)</td>
+<td>intensité de la structure du papier ; dans les creux du papier, le blanc demeure</td>
+</tr>
+<tr>
+<td><strong>Bord ouvert :</strong></td>
+<td>0 à 100 (0)</td>
+<td>le dessin se fond irrégulièrement dans le papier vers le bord de l'image ; 0 = dessiné jusqu'au bord</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-oilpaint">Peinture à l’huile</h3>
+<p><strong>Bitmaps &gt; Traits artistiques &gt; Peinture à l’huile …</strong></p>
+<p>Regroupe les pixels voisins en taches de couleur, comme des touches de peinture à l'huile : chaque pixel reçoit la couleur moyenne du niveau de luminosité le plus fréquent dans son voisinage.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille du pinceau :</strong></td>
+<td>1 à 8 (3)</td>
+<td>rayon du voisinage en pixels de l'image pixellisée (non converti pour les effets dynamiques) ; plus grand = taches plus grossières</td>
+</tr>
+<tr>
+<td><strong>Niveaux de couleur :</strong></td>
+<td>2 à 64 (20)</td>
+<td>nombre de niveaux de luminosité entre lesquels le voisinage est réparti ; moins = surfaces plus grandes et plus calmes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-blur">Flou</h2>
+<h3 id="fx-blur-smooth">Lisser</h3>
+<p><strong>Bitmaps &gt; Flou &gt; Lisser …</strong></p>
+<p>Lisse l'image avec un petit filtre de moyenne (3 × 3 pixels), appliqué plusieurs fois de suite selon la force.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force :</strong></td>
+<td>1 à 100 (40)</td>
+<td>nombre de passes : une en dessous de 40, deux à partir de 40, trois à partir de 60, quatre à partir de 80, cinq à 100. Les valeurs d'un même palier ont le même effet.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-soften">Adoucir</h3>
+<p><strong>Bitmaps &gt; Flou &gt; Adoucir …</strong></p>
+<p>Mélange à l'image une version légèrement adoucie. L'opacité reste celle de l'original, seules les couleurs deviennent plus douces.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pourcentage :</strong></td>
+<td>1 à 100 (50)</td>
+<td>proportion de la version adoucie mélangée à l'image</td>
+</tr>
+</tbody>
+</table>
+<p>Même à 100, l'effet reste discret. Pour un flou marqué, utilisez le <strong>Flou gaussien</strong>.</p>
+<h3 id="fx-blur-gaussian">Flou gaussien</h3>
+<p><strong>Bitmaps &gt; Flou &gt; Flou gaussien …</strong></p>
+<p>Rend l'image uniformément floue. Pour les effets dynamiques, la zone pixellisée s'agrandit en conséquence afin que le bord flou ne soit pas coupé.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rayon (pixels) :</strong></td>
+<td>1 à 200 pixels (10)</td>
+<td>intensité du flou ; il s'étend environ 1.5 fois plus loin que le rayon</td>
+</tr>
+</tbody>
+</table>
+<p>Pour un léger adoucissement, 2 à 5 pixels suffisent ; de grandes valeurs brouillent fortement le sujet.</p>
+<h3 id="fx-blur-motion">Flou de mouvement</h3>
+<p><strong>Bitmaps &gt; Flou &gt; Flou de mouvement …</strong></p>
+<p>Brouille l'image dans une direction, comme si le sujet ou l'appareil photo avait bougé.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distance (pixels) :</strong></td>
+<td>1 à 200 pixels (20)</td>
+<td>longueur du flou</td>
+</tr>
+<tr>
+<td><strong>Direction (degrés) :</strong></td>
+<td>0 à 359 (0)</td>
+<td>0 = horizontal, 90 = vertical. Le flou s'étend aussi loin des deux côtés ; 0 et 180 ont donc le même effet.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-radial">Flou radial</h3>
+<p><strong>Bitmaps &gt; Flou &gt; Flou radial …</strong></p>
+<p>Brouille l'image par une rotation autour du centre de l'image ; plus on s'éloigne du centre, plus l'effet est fort.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force :</strong></td>
+<td>1 à 100 (20)</td>
+<td>angle de rotation du flou ; 100 correspond à 30 degrés</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-zoom">Flou de zoom</h3>
+<p><strong>Bitmaps &gt; Flou &gt; Flou de zoom …</strong></p>
+<p>Brouille l'image en rayons dirigés vers le centre de l'image ; le centre reste net, le flou augmente vers l'extérieur.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force :</strong></td>
+<td>1 à 100 (30)</td>
+<td>longueur du flou ; à 100, il couvre un quart du chemin jusqu'au centre de l'image</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-color">Transformation des couleurs</h2>
+<h3 id="fx-color-solarize">Solarisation</h3>
+<p><strong>Bitmaps &gt; Transformation des couleurs &gt; Solarisation …</strong></p>
+<p>Inverse dans chaque couche de couleur les valeurs supérieures au niveau (comme un négatif) ; les valeurs inférieures restent inchangées.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Niveau :</strong></td>
+<td>0 à 255 (128)</td>
+<td>valeur à partir de laquelle l'inversion s'applique ; 255 = aucune modification, 0 = négatif presque complet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-psychedelic">Psychédélique</h3>
+<p><strong>Bitmaps &gt; Transformation des couleurs &gt; Psychédélique …</strong></p>
+<p>Triple les valeurs de couleur et les fait déborder : les dégradés deviennent des bandes de couleur criardes répétées plusieurs fois.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Niveau :</strong></td>
+<td>0 à 255 (60)</td>
+<td>décale les bandes de couleur ; d'autres valeurs donnent d'autres couleurs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-halftone">Similitramé</h3>
+<p><strong>Bitmaps &gt; Transformation des couleurs &gt; Similitramé …</strong></p>
+<p>Convertit l'image en une trame de points noirs sur fond blanc : plus un endroit est sombre, plus le point est grand. Les couleurs sont perdues. Les zones transparentes restent transparentes, les zones semi-transparentes conservent leur opacité.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille de cellule (pixels) :</strong></td>
+<td>2 à 100 pixels (8)</td>
+<td>espacement des points de trame ; plus grand = trame plus grossière</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-contour">Contour</h2>
+<p>Les effets sous <strong>Bitmaps &gt; Contour</strong> produisent une image opaque en niveaux de gris ; les couleurs et la transparence de l'original sont perdues.</p>
+<h3 id="fx-contour-findedges">Trouver les contours</h3>
+<p><strong>Bitmaps &gt; Contour &gt; Trouver les contours …</strong></p>
+<p>Dessine les contours de l'image en sombre sur fond blanc.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force :</strong></td>
+<td>1 à 100 (50)</td>
+<td>plus élevé = contours plus sombres, les contours faibles deviennent aussi visibles</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-detectedges">Détection des contours</h3>
+<p><strong>Bitmaps &gt; Contour &gt; Détection des contours …</strong></p>
+<p>Dessine les contours de l'image en clair sur fond noir.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force :</strong></td>
+<td>1 à 100 (50)</td>
+<td>plus élevé = contours plus clairs, les contours faibles deviennent aussi visibles</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-trace">Suivi des contours</h3>
+<p><strong>Bitmaps &gt; Contour &gt; Suivi des contours …</strong></p>
+<p>Trace de fines lignes noires sur fond blanc partout où la luminosité franchit le seuil, vers le haut ou vers le bas.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Seuil :</strong></td>
+<td>0 à 255 (128)</td>
+<td>luminosité à la limite de laquelle les lignes apparaissent</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-creative">Créatif</h2>
+<h3 id="fx-creative-fabric">Tissu</h3>
+<p><strong>Bitmaps &gt; Créatif &gt; Tissu …</strong></p>
+<p>Tisse l'image en armure toile : les fils passent alternativement au-dessus et au-dessous des fils transversaux et prennent les couleurs de l'image.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille (pixels) :</strong></td>
+<td>3 à 200 pixels (16)</td>
+<td>largeur d'un fil</td>
+</tr>
+<tr>
+<td><strong>Complexité :</strong></td>
+<td>0 à 100 (50)</td>
+<td>davantage de brins par fil (jusqu'à quatre), plus torsadés et plus irréguliers</td>
+</tr>
+<tr>
+<td><strong>Luminosité :</strong></td>
+<td>−100 à 100 (0)</td>
+<td>plus clair ou plus sombre</td>
+</tr>
+<tr>
+<td><strong>Rotation (degrés) :</strong></td>
+<td>−90 à 90 (0)</td>
+<td>fait pivoter la direction des fils</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-glassblock">Bloc de verre</h3>
+<p><strong>Bitmaps &gt; Créatif &gt; Bloc de verre …</strong></p>
+<p>Montre l'image à travers des briques de verre : chaque bloc agrandit légèrement sa portion d'image et la déforme par de fines ondulations ; des joints sombres et des chanfreins avec un côté clair et un côté sombre séparent les blocs.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Largeur des blocs (pixels) :</strong></td>
+<td>4 à 2000 pixels (60)</td>
+<td>largeur d'un bloc</td>
+</tr>
+<tr>
+<td><strong>Hauteur des blocs (pixels) :</strong></td>
+<td>4 à 2000 pixels (60)</td>
+<td>hauteur d'un bloc</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-frame">Cadre</h3>
+<p><strong>Bitmaps &gt; Créatif &gt; Cadre …</strong></p>
+<p>Pose une bordure décorative autour de l'image. Les modèles sont calculés et s'adaptent à la taille de l'image ; le résultat ne dépend pas de la résolution.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modèle de cadre :</strong></td>
+<td>Papier déchiré, Coup de pinceau, Bord flou, Timbre-poste, Éclaboussures, Vague, Ovale, Ciseaux cranteurs (Papier déchiré)</td>
+<td>forme du bord ; la liste affiche une vignette d'aperçu pour chaque modèle</td>
+</tr>
+<tr>
+<td><strong>Mode :</strong></td>
+<td>Masque (bord transparent), Bord coloré (Masque)</td>
+<td>Masque : le bord devient transparent. Bord coloré : le bord est peint par-dessus l'image dans la couleur du cadre ; l'opacité de l'image est conservée.</td>
+</tr>
+<tr>
+<td><strong>Couleur du cadre :</strong></td>
+<td>champ de couleur (#ffffff, blanc)</td>
+<td>couleur du bord, uniquement en mode <strong>Bord coloré</strong></td>
+</tr>
+<tr>
+<td><strong>Largeur du bord (%) :</strong></td>
+<td>1 à 50 (12)</td>
+<td>largeur du bord en pourcentage du plus petit côté de l'image</td>
+</tr>
+<tr>
+<td><strong>Opacité (%) :</strong></td>
+<td>0 à 100 (100)</td>
+<td>intensité du bord ; en dessous de 100, l'image reste en partie visible dans le bord</td>
+</tr>
+<tr>
+<td><strong>Douceur (%) :</strong></td>
+<td>0 à 100 (10)</td>
+<td>douceur de la transition entre l'image et le bord</td>
+</tr>
+<tr>
+<td><strong>Échelle (%) :</strong></td>
+<td>10 à 300 (100)</td>
+<td>taille du cadre par rapport à l'image ; ce qui se trouve en dehors d'un cadre réduit fait partie du bord</td>
+</tr>
+<tr>
+<td><strong>Rotation (degrés) :</strong></td>
+<td>−180 à 180 (0)</td>
+<td>fait pivoter le cadre autour du centre de l'image</td>
+</tr>
+<tr>
+<td><strong>Variation :</strong></td>
+<td>1 à 100 (1)</td>
+<td>autre forme aléatoire pour <strong>Papier déchiré</strong>, <strong>Coup de pinceau</strong> et <strong>Éclaboussures</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Vidéo : photo avec cadre effiloché et teinte rouge : effet de cadre et produit</a></p>
+<h3 id="fx-creative-smokedglass">Verre fumé</h3>
+<p><strong>Bitmaps &gt; Créatif &gt; Verre fumé …</strong></p>
+<p>Montre l'image comme derrière un verre teinté et dépoli : la couleur du verre filtre et voile, le dépoli diffuse et brouille ; s'y ajoutent un grain fin et un léger reflet de lumière en haut à gauche.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Couleur :</strong></td>
+<td>champ de couleur (#202020, gris foncé)</td>
+<td>couleur du verre</td>
+</tr>
+<tr>
+<td><strong>Teinte (%) :</strong></td>
+<td>0 à 100 (50)</td>
+<td>intensité de la teinte du verre ; 0 = aucune teinte</td>
+</tr>
+<tr>
+<td><strong>Flou (%) :</strong></td>
+<td>0 à 100 (20)</td>
+<td>intensité du dépoli ; il dépend de la taille de l'image (à 100, environ 2 % du plus grand côté). 0 = verre clair</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-crystallize">Cristalliser</h3>
+<p><strong>Bitmaps &gt; Créatif &gt; Cristalliser …</strong></p>
+<p>Décompose l'image en cellules polygonales irrégulières ; chaque cellule prend la couleur de son noyau.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille de cellule (pixels) :</strong></td>
+<td>2 à 200 pixels (16)</td>
+<td>taille approximative d'une cellule</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-mosaic">Mosaïque</h3>
+<p><strong>Bitmaps &gt; Créatif &gt; Mosaïque …</strong></p>
+<p>Compose l'image de tesselles carrées dans leur couleur moyenne, séparées par des joints clairs.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille des tesselles (pixels) :</strong></td>
+<td>2 à 200 pixels (12)</td>
+<td>longueur du côté d'une tesselle</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-vignette">Vignette</h3>
+<p><strong>Bitmaps &gt; Créatif &gt; Vignette …</strong></p>
+<p>Fait passer le bord de l'image progressivement à la couleur choisie ; le centre n'est pas touché. La forme suit les proportions de l'image.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Couleur :</strong></td>
+<td>champ de couleur (#000000, noir)</td>
+<td>couleur vers laquelle le bord se fond</td>
+</tr>
+<tr>
+<td><strong>Intensité (%) :</strong></td>
+<td>0 à 100 (60)</td>
+<td>couverture de la couleur dans les coins ; 100 = coins entièrement dans la couleur</td>
+</tr>
+<tr>
+<td><strong>Zone intérieure (%) :</strong></td>
+<td>5 à 100 (50)</td>
+<td>taille du centre non touché ; plus grand = la vignette commence plus loin vers l'extérieur</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-distort">Distorsion</h2>
+<h3 id="fx-distort-pixelate">Pixéliser</h3>
+<p><strong>Bitmaps &gt; Distorsion &gt; Pixéliser …</strong></p>
+<p>Compose l'image de blocs carrés grossiers ; chaque bloc prend la couleur moyenne de ses pixels.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille des pixels :</strong></td>
+<td>1 à 200 pixels (10)</td>
+<td>longueur du côté d'un bloc</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-ripple">Ondulation</h3>
+<p><strong>Bitmaps &gt; Distorsion &gt; Ondulation …</strong></p>
+<p>Décale l'image en ondes, à la fois horizontalement et verticalement.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amplitude (pixels) :</strong></td>
+<td>0 à 200 pixels (8)</td>
+<td>ampleur du déplacement des pixels</td>
+</tr>
+<tr>
+<td><strong>Période (pixels) :</strong></td>
+<td>2 à 1000 pixels (60)</td>
+<td>longueur d'onde</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-swirl">Tourbillon</h3>
+<p><strong>Bitmaps &gt; Distorsion &gt; Tourbillon …</strong></p>
+<p>Fait tourner l'image le plus fortement au centre ; vers les coins, la rotation diminue jusqu'à zéro.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rotations complètes :</strong></td>
+<td>−10 à 10 (0)</td>
+<td>tours complets de 360 degrés chacun</td>
+</tr>
+<tr>
+<td><strong>Degrés supplémentaires :</strong></td>
+<td>−359 à 359 (120)</td>
+<td>angle qui s'y ajoute</td>
+</tr>
+</tbody>
+</table>
+<p>L'angle de rotation au centre vaut rotations × 360 + degrés ; les valeurs négatives tournent dans l'autre sens.</p>
+<h3 id="fx-distort-wind">Vent</h3>
+<p><strong>Bitmaps &gt; Distorsion &gt; Vent …</strong></p>
+<p>Étire des traînées vers la droite à partir des pixels, comme soufflées par le vent ; les pixels clairs laissent des traînées plus longues que les pixels sombres.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force :</strong></td>
+<td>1 à 200 pixels (30)</td>
+<td>longueur maximale des traînées</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-tiles">Mosaïque de carreaux</h3>
+<p><strong>Bitmaps &gt; Distorsion &gt; Mosaïque de carreaux …</strong></p>
+<p>Découpe l'image en carreaux de même taille et les décale aléatoirement les uns par rapport aux autres ; ce qui est ainsi libéré devient blanc.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Carreaux par ligne :</strong></td>
+<td>1 à 100 (8)</td>
+<td>nombre de carreaux côte à côte ; il y en a autant les uns au-dessus des autres</td>
+</tr>
+<tr>
+<td><strong>Décalage (%) :</strong></td>
+<td>0 à 100 (20)</td>
+<td>ampleur du décalage aléatoire des carreaux ; 0 = pas de décalage</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-diffuse">Diffusion</h3>
+<p><strong>Bitmaps &gt; Distorsion &gt; Diffusion …</strong></p>
+<p>Remplace chaque pixel par un pixel aléatoire de son voisinage ; les surfaces deviennent granuleuses, les bords effilochés.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distance (pixels) :</strong></td>
+<td>1 à 50 pixels (4)</td>
+<td>distance maximale du pixel de remplacement</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-noise">Bruit</h2>
+<h3 id="fx-noise-add">Ajouter du bruit</h3>
+<p><strong>Bitmaps &gt; Bruit &gt; Ajouter du bruit …</strong></p>
+<p>Pose un grain aléatoire sur l'image. Les zones transparentes restent libres.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensité (%) :</strong></td>
+<td>0 à 100 (25)</td>
+<td>écart aléatoire maximal des valeurs de couleur ; 0 = pas de bruit</td>
+</tr>
+<tr>
+<td><strong>Monochrome (1/0) :</strong></td>
+<td>0 à 1 (0)</td>
+<td>1 = même écart dans toutes les couches (grain gris), 0 = chaque couche séparément (bruit coloré)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-noise-median">Supprimer le bruit</h3>
+<p><strong>Bitmaps &gt; Bruit &gt; Supprimer le bruit …</strong></p>
+<p>Remplace chaque valeur de couleur par la valeur médiane de son voisinage. Les valeurs aberrantes isolées, comme la poussière ou les pixels parasites, disparaissent.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rayon (pixels) :</strong></td>
+<td>1 à 10 (2)</td>
+<td>taille du voisinage : 1 = 3 × 3 pixels, 2 = 5 × 5 pixels, etc. La valeur s'applique en pixels de l'image pixellisée et n'est pas convertie pour les effets dynamiques.</td>
+</tr>
+</tbody>
+</table>
+<p>Pour des pixels parasites isolés, 1 ou 2 suffisent ; des valeurs plus grandes effacent aussi les détails fins.</p>
+<h2 id="fx-group-sharpen">Netteté</h2>
+<h3 id="fx-sharpen-sharpen">Accentuer</h3>
+<p><strong>Bitmaps &gt; Netteté &gt; Accentuer …</strong></p>
+<p>Renforce les contours de l'image. L'effet correspond à <strong>Masque flou</strong> avec le double de la force comme pourcentage, un rayon de 1.5 pixel et un seuil de 0.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force :</strong></td>
+<td>1 à 100 (40)</td>
+<td>intensité du renforcement des contours ; 40 correspond à 80 % dans Masque flou</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-sharpen-unsharp">Masque flou</h3>
+<p><strong>Bitmaps &gt; Netteté &gt; Masque flou …</strong></p>
+<p>Accentue la netteté en amplifiant la différence entre l'image et une version adoucie. Les trois curseurs permettent de régler l'accentuation plus finement qu'avec <strong>Accentuer</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Plage (par défaut)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pourcentage :</strong></td>
+<td>1 à 500 (100)</td>
+<td>intensité ; à 100, la différence est ajoutée une fois</td>
+</tr>
+<tr>
+<td><strong>Rayon (pixels) :</strong></td>
+<td>1 à 50 pixels (2)</td>
+<td>rayon de l'adoucissement utilisé pour la comparaison ; petit = contours fins, grand = liserés de contraste plus larges</td>
+</tr>
+<tr>
+<td><strong>Seuil :</strong></td>
+<td>0 à 255 (0)</td>
+<td>les différences inférieures à cette valeur ne sont pas touchées ; 0 = tout est accentué</td>
+</tr>
+</tbody>
+</table>
+<p>Si du bruit apparaît dans les surfaces lisses lors de l'accentuation, augmentez le <strong>Seuil</strong>.</p>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="brand" href="../../fr/index.html"><img src="../../img/tangenta.svg" alt="" width="28" height="28"><span>TANGENTA</span></a>
+      <p>Dessin vectoriel libre pour Windows, macOS et Linux.</p>
+    </div>
+    <div><h4>Programme</h4><a href="../../fr/features.html">Fonctions</a><a href="../../fr/tutorials.html">Tutoriels</a><a href="../../fr/ai.html">Assistant IA</a><a href="../../fr/help/00-index.html">Aide</a><a href="../../fr/download.html">Téléchargement</a></div>
+    <div><h4>Projet</h4><a href="https://github.com/roli8200/tangenta">GitHub</a><a href="https://www.youtube.com/channel/UCaCO4A6aae508OXRuN7OF1g">YouTube</a><a href="https://github.com/roli8200/tangenta/blob/main/BUILD.md">Compiler soi-même</a><a href="https://github.com/roli8200/tangenta/issues">Signaler un bug</a><a href="../../fr/feedback.html">Envoyer un feedback</a></div>
+    <div><h4>Éditeur</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="https://github.com/roli8200/tangenta/blob/main/LICENSE">Licence GPLv3</a><a href="../../fr/privacy.html">Confidentialité</a></div>
+  </div>
+  <p class="fine">© 2026 Roland Käser (InterSoft Networks) · TANGENTA est un logiciel libre sous licence GPLv3. Photos de la recherche d’images : Wikimedia Commons, licences indiquées sur chaque vignette.</p>
+</footer>
+
+</body>
+</html>

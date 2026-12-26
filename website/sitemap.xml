@@ -366,6 +366,31 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tangenta.ch/hilfe/17-ci-projekte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/hilfe/18-ablaeufe.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/hilfe/19-bitmap-effekte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/hilfe/20-optionen.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/hilfe/21-einfach.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tangenta.ch/en/help/00-index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -447,6 +472,31 @@
   </url>
   <url>
     <loc>https://tangenta.ch/en/help/16-fragen.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/en/help/17-ci-projekte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/en/help/18-ablaeufe.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/en/help/19-bitmap-effekte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/en/help/20-optionen.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/en/help/21-einfach.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -536,6 +586,31 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tangenta.ch/fr/help/17-ci-projekte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/fr/help/18-ablaeufe.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/fr/help/19-bitmap-effekte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/fr/help/20-optionen.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/fr/help/21-einfach.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://tangenta.ch/it/help/00-index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -617,6 +692,31 @@
   </url>
   <url>
     <loc>https://tangenta.ch/it/help/16-fragen.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/it/help/17-ci-projekte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/it/help/18-ablaeufe.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/it/help/19-bitmap-effekte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/it/help/20-optionen.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tangenta.ch/it/help/21-einfach.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

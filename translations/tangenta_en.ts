@@ -45207,6 +45207,13 @@ Create your own with File › Save as template …</translation>
         <source>ihre eigene Einstellung</source>
         <translation>their own setting</translation>
     </message>
+    <message numerus="yes">
+        <source>%n Etiketten behalten %1</source>
+        <translation>
+            <numerusform>%n label keeps %1</numerusform>
+            <numerusform>%n labels keep %1</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Etikett %1 behält %2</source>
         <translation>Label %1 keeps %2</translation>
