@@ -5,7 +5,7 @@
 <h1 align="center">TANGENTA</h1>
 
 <p align="center">
-  <b>Vector graphics the way you know it – free, for Windows, macOS and Linux, with a built-in AI assistant.</b>
+  <b>Vector graphics the way you know it – or design in minutes with the new Simple perspective. Free, for Windows, macOS and Linux, with a built-in AI assistant.</b>
 </p>
 
 <p align="center">
@@ -20,6 +20,31 @@
 </p>
 
 ---
+
+## New in 0.95: Simple – a free Canva alternative on your own computer
+
+If you know **Canva**, you will feel at home in TANGENTA's new perspective **Simple**: start with what you want to
+make, pick a template or a layout, restyle the whole document with one click, and download a PDF for the print shop
+that has been checked first. It runs **on your own computer**, without an account or a subscription, and your files
+stay with you. The full drawing program is one click away as **Advanced**; both edit the same document, and you
+switch at any time.
+
+<p align="center">
+  <img src="docs/screenshots/10-einfach-marke-mockup-095.png" alt="Simple: the Brand register next to a mockup of a flyer" width="900">
+</p>
+
+- **Start page**: "What would you like to design?" with a search over formats and templates, ready formats (poster,
+  flyer, business card, invitation, Instagram post, presentation, labels), a blank page in any paper format, your
+  recent files and **306 templates** with a filter by category and color.
+- **One sidebar for everything you place on the page**: templates, **325 layouts**, about **100 brandings** (colors
+  and fonts together, applied to the whole document in one step), shapes, stickers, photo frames, backgrounds,
+  **tables by purpose**, a **chart gallery** with 3D charts, photos, image search, AI images, labels and layers.
+- **Mockups** put your design on 87 photos with perspective, shadows and highlights, and follow every change.
+- **Top bar and context bar**: undo, the tools **Select** and **Edit Path**, **Resize**, a **command search**
+  (`/` or `Ctrl+F`), and a bar that always offers what fits the selected object (text, lines, images, tables, charts).
+- **File > Download …** asks for the purpose (PDF for the print shop, PDF to send, PNG, JPG, SVG), and **Check before
+  printing** finds the usual mistakes first: text too close to the edge, missing bleed, images below 300 dpi, empty
+  photo frames, sample text, weak contrast. Most of them can be fixed with one click.
 
 ## Feedback welcome
 
@@ -59,18 +84,6 @@ Your files stay with you.
 - **Open**: your document is a plain file. Opens CDR, CMX, PDF, AI, SVG, EPS and DXF. Exports PDF, SVG,
   EPS, DXF and all common image formats. Scripting in JavaScript.
 
-## Design in minutes: the Simple perspective
-
-New in 0.95: **Simple** is a second way of working next to the full interface (**Advanced**). Both edit the same
-document, and you switch at any time. In Simple, a sidebar holds everything you place on the page: **templates**,
-**325 layouts**, about **100 brandings** (colors and fonts together, applied to the whole document in one step),
-shapes, stickers, photo frames, backgrounds, **tables by purpose**, a **chart gallery** with 3D charts, and **mockups**
-that put your design on 87 photos. A start page, a context bar that shows what fits the selected object and a
-**command search** (`/` or `Ctrl+F`) keep it short. **File > Download …** asks for the purpose (PDF for the print shop,
-PDF to send, PNG, JPG, SVG), and **Check before printing** finds the usual mistakes first: text too close to the
-edge, missing bleed, images below 300 dpi, empty photo frames, sample text, weak contrast. Most of them can be fixed
-with one click.
-
 ## Labels
 
 **File > New Labels …** starts with the purpose (return address, addresses, jars, folder spines, name tags,
@@ -83,6 +96,8 @@ own, too long texts shrink, and the sheet prints with the real data from the sta
 - **Charts as real objects** with a data dialog, **links and alternative text** that arrive in PDF, SVG and HTML,
   **Insert > Place Page …** (a page of another document as a linked object), Swiss QR-bill with the payee in the
   options, 3D objects in print and export, CI packages for customers, projects and publications.
+- An **Insert** menu, layouts and mockups also in "Advanced", and two more perspectives for people who switch from
+  other drawing and layout programs.
 - A **dark color scheme** (*Tools > Options > Workspace > General*) and a **new print dialog** with live preview.
 - **Increase resolution with AI** on your own computer, on the graphics card when there is one (DirectML, WebGPU or
   CUDA).
@@ -387,5 +402,5 @@ For EPS/PS import TANGENTA uses [Ghostscript](https://www.ghostscript.com/) (AGP
 The photos in the image search above come from Wikimedia Commons; license and author are shown on
 each tile.
 
-*CorelDRAW, PowerClip and PowerTRACE are trademarks of Corel Corporation. TANGENTA is an independent project and is
-not affiliated with or endorsed by Corel Corporation.*
+*CorelDRAW, PowerClip and PowerTRACE are trademarks of Corel Corporation. Canva is a trademark of Canva Pty Ltd.
+TANGENTA is an independent project and is not affiliated with or endorsed by Corel Corporation or Canva Pty Ltd.*
