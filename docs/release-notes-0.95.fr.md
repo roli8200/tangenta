@@ -25,7 +25,7 @@ par IA sur votre propre ordinateur**. Les paquets Windows sont **signés** pour 
   filtre par catégorie et par couleur.
 - **Barre latérale à dix onglets** : Modèles, Marque, Mises en page, Éléments, Texte, Photos, Recherche d’images, IA,
   Étiquettes et Calques. Un clic insère, le glisser-déposer place ; chaque insertion est une seule étape d’annulation.
-- **Barre supérieure et barre contextuelle** : annuler, taille de page, **Redimensionner**, recherche, et une barre qui
+- **Barre supérieure et barre contextuelle** : annuler, les outils **Sélectionner** et **Modifier le trajet** (points et courbes), taille de page, **Redimensionner**, recherche, et une barre qui
   propose toujours ce qui convient à l’objet sélectionné (texte, lignes, images, tableaux, graphiques).
 - **Bande des pages** à droite (ou en bas), redimensionnable, avec un bouton plus pour les nouvelles pages.
 - **Astuces à la première utilisation**, et **Fichier > Télécharger …** demande le but plutôt que le format : PDF pour

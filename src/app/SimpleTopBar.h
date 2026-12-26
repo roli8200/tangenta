@@ -33,6 +33,11 @@ public:
     QToolButton* startButton() const { return m_start; }
     QToolButton* undoButton() const { return m_undo; }
     QToolButton* redoButton() const { return m_redo; }
+    // Werkzeuge (ROKA 26.12.2026): «Auswählen» (markieren, verschieben, Grösse, drehen, dehnen) und «Pfad bearbeiten»
+    // (Punkte und Kurven, das Formwerkzeug F10); lösen die Werkzeug-Befehle des Hauptfensters aus und zeigen das aktive
+    void setToolActions(QAction* pick, QAction* shape);
+    QToolButton* pickToolButton() const { return m_pickTool; }
+    QToolButton* shapeToolButton() const { return m_shapeTool; }
     QToolButton* resizeButton() const { return m_resize; }
     // «Etikettenbogen …»: nur in einem Etikettendokument sichtbar
     QToolButton* labelSheetButton() const { return m_labelSheet; }
@@ -61,6 +66,8 @@ private:
     QToolButton* m_start = nullptr;
     QToolButton* m_undo = nullptr;
     QToolButton* m_redo = nullptr;
+    QToolButton* m_pickTool = nullptr;
+    QToolButton* m_shapeTool = nullptr;
     QToolButton* m_resize = nullptr;
     QToolButton* m_labelSheet = nullptr;
     QToolButton* m_fieldsButton = nullptr;

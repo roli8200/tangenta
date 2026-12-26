@@ -42108,6 +42108,22 @@ probieren!</source>
         <translation>首页：新建文档、模板或最近打开的文件</translation>
     </message>
     <message>
+        <source>Auswählen: markieren, verschieben, Grösse ändern, drehen und dehnen (Leertaste)</source>
+        <translation>选择：选取、移动、调整大小、旋转和拉伸（空格键）</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten: Punkte und Kurven einer Form oder Linie ändern (F10)</source>
+        <translation>编辑路径：更改形状或线条的节点和曲线（F10）</translation>
+    </message>
+    <message>
+        <source>Auswählen</source>
+        <translation>选择</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten</source>
+        <translation>编辑路径</translation>
+    </message>
+    <message>
         <source>Grösse ändern …</source>
         <translation>调整尺寸…</translation>
     </message>

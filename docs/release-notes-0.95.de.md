@@ -24,7 +24,7 @@ Rechner**. Die Windows-Pakete sind zum ersten Mal **signiert**.
   und Farbe.
 - **Seitenleiste mit zehn Registern**: Vorlagen, Marke, Layouts, Elemente, Text, Fotos, Bildersuche, KI, Etiketten und
   Ebenen. Anklicken fügt ein, Ziehen setzt an die Stelle; jedes Einfügen ist ein Rückgängig-Schritt.
-- **Obere Leiste und Kontextleiste**: Rückgängig, Seitengrösse, **Grösse ändern**, Suche und eine Leiste, die zum
+- **Obere Leiste und Kontextleiste**: Rückgängig, die Werkzeuge **Auswählen** und **Pfad bearbeiten** (Punkte und Kurven), Seitengrösse, **Grösse ändern**, Suche und eine Leiste, die zum
   gewählten Objekt (Text, Linien, Bilder, Tabellen, Diagramme) anbietet, was passt.
 - **Seitenstreifen** rechts (oder unten), in der Grösse änderbar, mit einem Plus für neue Seiten.
 - **Hinweise beim ersten Mal**, und **Datei > Herunterladen …** fragt nach dem Zweck statt nach dem Dateiformat: PDF

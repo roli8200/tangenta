@@ -25,7 +25,7 @@ no seu próprio computador**. Os pacotes do Windows são **assinados** pela prim
   categoria e cor.
 - **Barra lateral com dez abas**: Modelos, Marca, Layouts, Elementos, Texto, Fotos, Pesquisa de imagens, IA, Etiquetas
   e Camadas. Um clique insere, arrastar posiciona; cada inserção é um único passo de desfazer.
-- **Barra superior e barra de contexto**: desfazer, tamanho da página, **Redimensionar**, pesquisa e uma barra que
+- **Barra superior e barra de contexto**: desfazer, as ferramentas **Selecionar** e **Editar caminho** (pontos e curvas), tamanho da página, **Redimensionar**, pesquisa e uma barra que
   sempre oferece o que combina com o objeto selecionado (texto, linhas, imagens, tabelas, gráficos).
 - **Faixa de páginas** à direita (ou embaixo), com tamanho ajustável e um botão de mais para novas páginas.
 - **Dicas no primeiro uso**, e **Arquivo > Baixar …** pergunta pela finalidade em vez do formato: PDF para a gráfica,

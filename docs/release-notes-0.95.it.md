@@ -26,7 +26,7 @@ computer**. I pacchetti per Windows sono **firmati** per la prima volta.
 - **Barra laterale con dieci schede**: Modelli, Marchio, Layout, Elementi, Testo, Foto, Ricerca immagini, IA,
   Etichette e Livelli. Un clic inserisce, trascinando si posiziona; ogni inserimento è un unico passo di
   annullamento.
-- **Barra superiore e barra contestuale**: annulla, dimensione della pagina, **Ridimensiona**, ricerca e una barra che
+- **Barra superiore e barra contestuale**: annulla, gli strumenti **Seleziona** e **Modifica tracciato** (punti e curve), dimensione della pagina, **Ridimensiona**, ricerca e una barra che
   offre sempre ciò che serve per l'oggetto selezionato (testo, linee, immagini, tabelle, grafici).
 - **Striscia delle pagine** a destra (o in basso), ridimensionabile, con un pulsante più per le nuove pagine.
 - **Suggerimenti al primo utilizzo**, e **File > Scarica …** chiede lo scopo invece del formato: PDF per la

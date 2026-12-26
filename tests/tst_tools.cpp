@@ -10996,6 +10996,71 @@ private slots:
         ed.document().setClean();
     }
 
+    // Buchansicht: Ein Bild, das über den Seitenrand hinausragt (aussen, unten, über den Bund), lässt sich an seinem
+    // sichtbaren Teil anklicken und verschieben (ROKA 26.12.2026: liess sich nicht mehr markieren)
+    void bookViewSelectsImageOverEdge()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1600, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        ed.insertPages(1, 3); // 4 Seiten: Titel, 2|3, Rückseite
+        QImage photo(QSize(400, 300), QImage::Format_RGB32);
+        photo.fill(QColor(40, 120, 200));
+        ed.setCurrentPageIndex(2); // rechte Seite der Doppelseite 2|3
+        canvas->setBookView(true);
+        QCOMPARE(canvas->facingPartner().first, 1);
+        struct Case {
+            const char* name;
+            int page;
+            QPointF center; // Mitte des 80 × 60 mm grossen Bildes auf seiner Seite
+            QPointF click;  // sichtbarer Teil, in mm der Seite des Bildes
+        };
+        const QList<Case> cases{
+            {"rechts aussen", 2, QPointF(200, 150), QPointF(180, 150)},
+            {"unten", 2, QPointF(105, 290), QPointF(105, 280)},
+            {"links aussen", 1, QPointF(10, 150), QPointF(30, 150)},
+            {"über den Bund, Teil auf der eigenen Seite", 1, QPointF(190, 100), QPointF(180, 100)},
+            {"über den Bund, Teil auf der Nachbarseite", 1, QPointF(190, 100), QPointF(220, 100)},
+        };
+        for (int round = 0; round < 2; ++round) // aktuelle Seite: die des Bildes, dann die andere der Doppelseite
+        for (const Case& c : cases) {
+            ed.setCurrentPageIndex(c.page);
+            QCOMPARE(canvas->facingPartner().first, c.page == 2 ? 1 : 2);
+            const NodeId id = ed.importImage(photo, c.center);
+            QVERIFY(id != InvalidNodeId);
+            const int undoBefore = ed.document().undoCount() - 1; // vor dem Einfügen
+            auto bounds = [&ed, id] { return ed.document().findAs<DrawObject>(id)->boundingRect(); };
+            ed.setSelection({id});
+            ed.transformSelection(QTransform::fromScale(80.0 / bounds().width(), 60.0 / bounds().height()), QStringLiteral("Grösse"));
+            ed.transformSelection(QTransform::fromTranslate(c.center.x() - bounds().center().x(), c.center.y() - bounds().center().y()),
+                                  QStringLiteral("Lage"));
+            ed.clearSelection();
+            canvas->setTool(ToolId::Pick);
+            if (round == 1) { // die andere Seite der Doppelseite per Klick auf eine leere Stelle zur aktuellen machen
+                const int other = c.page == 2 ? 1 : 2;
+                QCOMPARE(canvas->facingPartner().first, other);
+                const QPointF empty = QPointF(105, 20) + QPointF(canvas->facingPartner().second, 0);
+                QTest::mouseClick(canvas, Qt::LeftButton, {}, canvas->toScreen(empty).toPoint(), 1000);
+                QCOMPARE(ed.currentPageIndex(), other);
+                QVERIFY(ed.selection().isEmpty());
+            }
+            // Bildschirmpunkt: die Seite des Bildes liegt in der Doppelseite links (Seite 2) oder rechts (Seite 3)
+            const QPointF base = ed.currentPageIndex() == c.page ? QPointF() : QPointF(canvas->facingPartner().second, 0);
+            const QPoint at = canvas->toScreen(c.click + base).toPoint();
+            QTest::mouseClick(canvas, Qt::LeftButton, {}, at, 1000);
+            QVERIFY2(ed.selection() == QList<NodeId>{id}, qPrintable(QStringLiteral("%1, Runde %2").arg(QString::fromUtf8(c.name)).arg(round)));
+            QCOMPARE(ed.currentPageIndex(), c.page);
+            QCOMPARE(ed.document().pageOf(id), &ed.document().page(c.page));
+            while (ed.document().undoCount() > undoBefore)
+                ed.document().undo(); // Bild wieder weg
+        }
+        ed.document().setClean();
+    }
+
     // Zellen aus Excel/Calc einfügen (ROKA 29.11.): als Tabelle erkennen (Excel legt auch ein Bild ab), neue Tabelle,
     // nur Werte in eine formatierte Tabelle, Strg+V in der bearbeiteten Tabelle, eine Zelle und reiner TSV-Text als Text
     void pasteCellsFromSpreadsheet()
@@ -39212,6 +39277,93 @@ private slots:
         canvaDrag(canvas, QPointF(box.center().x(), box.bottom()), QPointF(box.center().x(), box.bottom() + 60));
         QVERIFY(!text(body)->autoHeight());
         QVERIFY(text(body)->frameSize().height() > h + 5);
+        cleanDocuments(window);
+    }
+
+    // «Einfach» hat kein Werkzeugfach: Nach dem Schreiben führt ein Klick neben den Text (oder Escape) zurück zum
+    // Auswahlwerkzeug, und der Klick wirkt dort (ROKA 26.12.2026: man blieb im Textmodus, jeder Klick zog einen
+    // Textrahmen auf). In «Fortgeschritten» bleibt das Textwerkzeug wie gewohnt aktiv.
+    void simpleTextEditReturnsToPick()
+    {
+        PerspectiveScope scope;
+        MainWindow window;
+        SimpleSidebar* bar = openSimple(window);
+        QVERIFY(bar);
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        ed.setPageSize(QSizeF(210, 297), true);
+        canvas->fitPage();
+        QVERIFY(canvas->beginnerHandles());
+        const NodeId body = bar->insertText(QStringLiteral("body"), QPointF(105, 60));
+        auto rect = std::make_unique<RectangleObject>(QSizeF(40, 30));
+        rect->setTransform(QTransform::fromTranslate(30, 180));
+        const NodeId rc = ed.addObject(std::move(rect), QStringLiteral("R"));
+        auto center = [&ed, body] { return ed.document().findAs<TextObject>(body)->boundingRect().center(); };
+        QVERIFY(ed.document().findAs<TextObject>(body));
+        auto screen = [canvas](const QPointF& doc) { return canvas->toScreen(doc).toPoint(); };
+        auto edit = [&] {
+            canvas->setTool(ToolId::Pick);
+            ed.setSelection({body});
+            QTest::mouseDClick(canvas, Qt::LeftButton, {}, screen(center()), 1000);
+            QTRY_VERIFY(canvas->textTool().editing());
+            QCOMPARE(canvas->toolId(), ToolId::Text);
+        };
+
+        // Klick auf ein anderes Objekt: Auswahlwerkzeug, das Objekt ist ausgewählt, kein neuer Textrahmen
+        edit();
+        int undo = ed.document().undoCount();
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, screen(QPointF(50, 195)), 1000);
+        QCOMPARE(canvas->toolId(), ToolId::Pick);
+        QVERIFY(!canvas->textTool().editing());
+        QCOMPARE(ed.selection(), QList<NodeId>{rc});
+        QCOMPARE(ed.document().undoCount(), undo);
+
+        // Ziehen über eine leere Stelle: Auswahlrahmen statt Textrahmen
+        edit();
+        undo = ed.document().undoCount();
+        canvaDrag(canvas, screen(QPointF(20, 170)), screen(QPointF(90, 230)));
+        QCOMPARE(canvas->toolId(), ToolId::Pick);
+        QCOMPARE(ed.document().undoCount(), undo);
+        QCOMPARE(ed.selection(), QList<NodeId>{rc});
+
+        // Escape: zurück zum Auswahlwerkzeug, der Text bleibt ausgewählt
+        edit();
+        QTest::keyClick(canvas, Qt::Key_Escape);
+        QCOMPARE(canvas->toolId(), ToolId::Pick);
+        QCOMPARE(ed.selection(), QList<NodeId>{body});
+
+        // Klick in den Text selbst schreibt weiter (bleibt im Textwerkzeug)
+        edit();
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, screen(center()), 1000);
+        QCOMPARE(canvas->toolId(), ToolId::Text);
+        QVERIFY(canvas->textTool().editing());
+        QTest::keyClick(canvas, Qt::Key_Escape);
+
+        // Werkzeugknöpfe der oberen Leiste (ROKA 26.12.2026): «Auswählen» beendet auch das Schreiben, «Pfad bearbeiten»
+        // ist das Formwerkzeug; der gedrückte Knopf folgt dem aktiven Werkzeug
+        SimpleTopBar* top = window.simpleTopBar();
+        QVERIFY(top->pickToolButton()->isEnabled() && top->shapeToolButton()->isEnabled());
+        QVERIFY(top->pickToolButton()->isChecked());
+        edit();
+        QVERIFY(!top->pickToolButton()->isChecked());
+        top->pickToolButton()->click();
+        QCOMPARE(canvas->toolId(), ToolId::Pick);
+        QVERIFY(!canvas->textTool().editing());
+        QVERIFY(top->pickToolButton()->isChecked());
+        ed.setSelection({rc});
+        top->shapeToolButton()->click();
+        QCOMPARE(canvas->toolId(), ToolId::Shape);
+        QVERIFY(top->shapeToolButton()->isChecked() && !top->pickToolButton()->isChecked());
+        top->pickToolButton()->click();
+        QCOMPARE(canvas->toolId(), ToolId::Pick);
+        QVERIFY(!top->shapeToolButton()->isChecked());
+
+        // «Fortgeschritten»: ein Klick neben den Text bleibt im Textwerkzeug (neuer Text an dieser Stelle)
+        window.perspectives()->setCurrent(Perspective::Advanced);
+        QVERIFY(!canvas->beginnerHandles());
+        edit();
+        QTest::mouseClick(canvas, Qt::LeftButton, {}, screen(QPointF(150, 250)), 1000);
+        QCOMPARE(canvas->toolId(), ToolId::Text);
         cleanDocuments(window);
     }
 

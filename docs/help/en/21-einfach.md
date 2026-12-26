@@ -235,6 +235,7 @@ The top bar exists only in "Simple". From left to right:
 |---|---|
 | **Home** | shows the [start page](#simple-start) over the document; a second click takes you back |
 | Undo, Redo | like `Ctrl+Z` and `Ctrl+Shift+Z` |
+| **Select**, **Edit Path** | the two tools: **Select** (arrow) marks, moves, resizes, rotates and stretches; **Edit Path** changes the points and curves of a shape or line (like the Shape tool `F10` in "Advanced"). After writing, a click beside the text or `Esc` takes you back to Select |
 | Name and format | name of the document and format of the current page, for example "A3 Portrait · 297 × 420 mm" |
 | **Resize …** | the same document in a different format, see [Resize](#simple-resize) |
 | **Resize …** | in a [label document](#simple-labels) also the size of all labels; you change the sheet in the **Labels** tab under **1  Sheet** (**Change Sheet …**), **Insert Field** is under **3  Design** |

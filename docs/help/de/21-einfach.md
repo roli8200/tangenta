@@ -235,6 +235,7 @@ Die obere Leiste gibt es nur in «Einfach». Von links nach rechts:
 |---|---|
 | **Startseite** | zeigt die [Startseite](#simple-start) über dem Dokument; ein zweiter Klick führt zurück |
 | Rückgängig, Wiederholen | wie `Strg+Z` und `Strg+Umschalt+Z` |
+| **Auswählen**, **Pfad bearbeiten** | die zwei Werkzeuge: **Auswählen** (Pfeil) markiert, verschiebt, ändert die Grösse, dreht und dehnt; **Pfad bearbeiten** ändert Punkte und Kurven einer Form oder Linie (wie das Formwerkzeug `F10` in «Fortgeschritten»). Nach dem Schreiben führt ein Klick neben den Text oder `Esc` von selbst zurück zum Auswählen |
 | Name und Format | Name des Dokuments und Format der aktuellen Seite, zum Beispiel «A3 Hochformat · 297 × 420 mm» |
 | **Grösse ändern …** | dasselbe Dokument in einem anderen Format, siehe [Grösse ändern](#simple-resize) |
 | **Grösse ändern …** | in einem [Etikettendokument](#simple-labels) zugleich die Grösse aller Etiketten; den Bogen wechseln Sie im Register **Etiketten** unter **1 Bogen** (**Bogen wechseln …**), **Feld einfügen** steht unter **3 Gestalten** |

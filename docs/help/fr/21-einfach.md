@@ -235,6 +235,7 @@ La barre supérieure n'existe qu'en « Simple ». De gauche à droite :
 |---|---|
 | **Accueil** | affiche la [page d'accueil](#simple-start) par-dessus le document ; un second clic ramène au document |
 | Annuler, Rétablir | comme `Ctrl+Z` et `Ctrl+Shift+Z` |
+| **Sélectionner**, **Modifier le trajet** | les deux outils : **Sélectionner** (flèche) marque, déplace, redimensionne, fait pivoter et étire ; **Modifier le trajet** modifie les points et les courbes d'une forme ou d'une ligne (comme l'outil Forme `F10` en « Avancé »). Après l'écriture, un clic à côté du texte ou `Échap` ramène à Sélectionner |
 | Nom et format | nom du document et format de la page actuelle, par exemple « A3 Portrait · 297 × 420 mm » |
 | **Redimensionner …** | le même document dans un autre format, voir [Redimensionner](#simple-resize) |
 | **Redimensionner …** | dans un [document d'étiquettes](#simple-labels), en même temps la taille de toutes les étiquettes ; vous changez de planche dans l'onglet **Étiquettes** sous **1  Planche** (**Changer de planche …**), **Insérer un champ** se trouve sous **3  Conception** |

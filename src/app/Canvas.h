@@ -480,6 +480,9 @@ private:
     void paintPageLabels(QPainter& p, const QList<QRectF>& layout) const;
     // Klick soll auf der aktuellen Seite bleiben (Auswahl oder eines ihrer Objekte unter dem Zeiger)
     bool keepsCurrentPage(const QPointF& screen) const;
+    // Ein anklickbares Objekt der Seite «page» (ohne Masterseite) an «point» in deren Koordinaten, auch ausserhalb
+    // ihres Seitenrands (Doppelseiten: Objekte über den Bund)
+    bool pageHasObjectAt(int page, const QPointF& point, double tolerance) const;
     // Nach dem Verschieben: liegt die Mitte der Auswahl auf einer anderen Seite, kommt sie dorthin
     void moveSelectionToPageUnderIt(std::size_t undoMark);
     QRectF draggedPageRect(const QPointF& doc, Qt::KeyboardModifiers mods) const;

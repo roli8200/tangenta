@@ -3498,20 +3498,34 @@ void Canvas::mousePressEvent(QMouseEvent* e)
                 }
         }
     }
-    // Doppelseiten: Klick auf die Partnerseite macht sie zur aktuellen, ohne dass sich die Ansicht verschiebt
+    // Doppelseiten: Klick auf die Partnerseite macht sie zur aktuellen, ohne dass sich die Ansicht verschiebt. Ragt ein
+    // Objekt über den Bund, gilt der Klick der Seite, zu der das getroffene Objekt gehört; zuerst die Seite unter dem
+    // Mauszeiger, dann die andere (ROKA 26.12.2026: ein über den Rand geschobenes Bild liess sich nicht mehr markieren)
     if (e->button() == Qt::LeftButton) {
         const auto [partner, offset] = facingPartner();
         if (partner >= 0) {
+            const QPointF pos = e->position();
             const QRectF partnerRect = viewTransform().mapRect(QRectF(QPointF(offset, 0), m_editor.currentPage().size()));
-            if (partnerRect.contains(e->position())) {
+            const QPointF doc = toDoc(pos);
+            const double tolerance = pixelsToDoc(3);
+            const bool onSelection = !m_editor.selection().isEmpty()
+                && viewTransform().mapRect(m_editor.selectionBounds()).adjusted(-12, -12, 12, 12).contains(pos);
+            bool toPartner = false, partnerHit = false;
+            if (!onSelection) {
+                const bool currentHit = m_editor.objectAt(doc, tolerance) != nullptr;
+                partnerHit = pageHasObjectAt(partner, doc - QPointF(offset, 0), tolerance);
+                toPartner = partnerRect.contains(pos) ? partnerHit || !currentHit : !currentHit && partnerHit;
+            }
+            if (toPartner) {
                 m_origin.rx() += offset * m_zoom;
                 m_editor.shiftDesktop(-offset); // Ablage bleibt neben der Doppelseite liegen
                 m_lastBookPage = partner;
                 m_editor.setCurrentPageIndex(partner);
                 update();
                 emit viewChanged();
-                // Buch: die ganze Doppelseite ist bearbeitbar, der Klick wirkt gleich auf der anderen Seite
-                if (bookView())
+                // Buch: die ganze Doppelseite ist bearbeitbar, der Klick wirkt gleich auf der anderen Seite; ebenso ein
+                // Klick auf ein Objekt der anderen Seite
+                if (bookView() || partnerHit)
                     tool()->mousePress(e, toDoc(e->position()));
                 return;
             }
@@ -4821,6 +4835,23 @@ bool Canvas::keepsCurrentPage(const QPointF& screen) const
     }
     const DrawObject* o = m_editor.objectAt(toDoc(screen), pixelsToDoc(3));
     return o && m_editor.document().pageOf(o->id()) == &m_editor.currentPage();
+}
+
+bool Canvas::pageHasObjectAt(int page, const QPointF& point, double tolerance) const
+{
+    const Document& doc = m_editor.document();
+    if (page < 0 || page >= doc.pageCount())
+        return false;
+    const Page& p = doc.page(page);
+    for (int l = 0; l < p.childCount(); ++l) {
+        const auto* layer = node_cast<Layer>(p.child(l));
+        if (!layer || !layer->visible() || layer->locked())
+            continue;
+        for (int i = 0; i < layer->childCount(); ++i)
+            if (const auto* o = node_cast<DrawObject>(layer->child(i)); o && !o->hidden() && o->hitTest(point, tolerance, false))
+                return true;
+    }
+    return false;
 }
 
 void Canvas::moveSelectionToPageUnderIt(std::size_t undoMark)

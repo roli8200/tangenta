@@ -27,7 +27,7 @@ as real objects**, a **command search** and **AI upscaling that runs on your own
   format (portrait or landscape), your recent files and the templates with filter by category and color.
 - **Sidebar with ten registers**: Templates, Brand, Layouts, Elements, Text, Photos, Image Search, AI, Labels and
   Layers. Click to insert, drag to place; every insertion is one undo step.
-- **Top bar and context bar**: undo, page size, **Resize**, search, and a bar that always offers what fits the
+- **Top bar and context bar**: undo, the tools **Select** and **Edit Path** (points and curves), page size, **Resize**, search, and a bar that always offers what fits the
   selected object (text, lines, images, tables, charts).
 - **Page strip** on the right (or at the bottom), resizable, with a plus button for new pages.
 - **Hints at first use**, and **File > Download …** asks for the purpose instead of the file format: PDF for the print

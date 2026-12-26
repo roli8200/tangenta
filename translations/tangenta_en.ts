@@ -42169,6 +42169,22 @@ now!</translation>
         <translation>Home: new document, template or recently opened file</translation>
     </message>
     <message>
+        <source>Auswählen: markieren, verschieben, Grösse ändern, drehen und dehnen (Leertaste)</source>
+        <translation>Select: mark, move, resize, rotate and stretch (Space)</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten: Punkte und Kurven einer Form oder Linie ändern (F10)</source>
+        <translation>Edit path: change the points and curves of a shape or line (F10)</translation>
+    </message>
+    <message>
+        <source>Auswählen</source>
+        <translation>Select</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten</source>
+        <translation>Edit Path</translation>
+    </message>
+    <message>
         <source>Grösse ändern …</source>
         <translation>Resize …</translation>
     </message>

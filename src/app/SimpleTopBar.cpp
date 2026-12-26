@@ -84,6 +84,18 @@ SimpleTopBar::SimpleTopBar(Editor& editor, QAction* undo, QAction* redo, QWidget
         layout->addWidget(button);
     }
     separator();
+    // Werkzeuge: ohne Werkzeugfach käme man in «Einfach» sonst nicht zurück zum Auswählen und nie an die Punkte einer Form
+    m_pickTool = textButton(QStringLiteral("tool-pick"), QString(),
+                            tr("Auswählen: markieren, verschieben, Grösse ändern, drehen und dehnen (Leertaste)"), QStringLiteral("simplePickTool"));
+    m_shapeTool = textButton(QStringLiteral("tool-shape"), QString(),
+                             tr("Pfad bearbeiten: Punkte und Kurven einer Form oder Linie ändern (F10)"), QStringLiteral("simpleShapeTool"));
+    for (QToolButton* b : {m_pickTool, m_shapeTool}) {
+        b->setCheckable(true);
+        b->setEnabled(false); // bis setToolActions
+    }
+    m_pickTool->setAccessibleName(tr("Auswählen"));
+    m_shapeTool->setAccessibleName(tr("Pfad bearbeiten"));
+    separator();
     m_name = new QLabel(row);
     m_name->setObjectName(QStringLiteral("simpleDocName"));
     m_format = new QLabel(row);
@@ -202,6 +214,21 @@ void SimpleTopBar::setStartPageShown(bool shown)
     m_start->setChecked(shown);
     // Auf der Startseite gibt es nichts herunterzuladen oder umzuformatieren
     m_resize->setEnabled(!shown);
+}
+
+void SimpleTopBar::setToolActions(QAction* pick, QAction* shape)
+{
+    for (auto [button, action] : {std::pair{m_pickTool, pick}, std::pair{m_shapeTool, shape}}) {
+        if (!action)
+            continue;
+        button->setEnabled(true);
+        button->setChecked(action->isChecked());
+        connect(button, &QToolButton::clicked, action, [button, action] {
+            action->trigger();
+            button->setChecked(action->isChecked());
+        });
+        connect(action, &QAction::toggled, button, &QToolButton::setChecked);
+    }
 }
 
 } // namespace vek

@@ -235,6 +235,7 @@ La barra superiore esiste solo in «Semplice». Da sinistra a destra:
 |---|---|
 | **Home** | mostra la [pagina iniziale](#simple-start) sopra il documento; un secondo clic riporta indietro |
 | Annulla, Ripeti | come `Ctrl+Z` e `Ctrl+Shift+Z` |
+| **Seleziona**, **Modifica tracciato** | i due strumenti: **Seleziona** (freccia) seleziona, sposta, ridimensiona, ruota e allunga; **Modifica tracciato** modifica i punti e le curve di una forma o di una linea (come lo strumento Forma `F10` in «Avanzato»). Dopo aver scritto, un clic accanto al testo o `Esc` riporta a Seleziona |
 | Nome e formato | nome del documento e formato della pagina corrente, ad esempio «A3 Verticale · 297 × 420 mm» |
 | **Ridimensiona …** | lo stesso documento in un altro formato, vedere [Ridimensiona](#simple-resize) |
 | **Ridimensiona …** | in un [documento di etichette](#simple-labels) anche la dimensione di tutte le etichette; il foglio si cambia nella scheda **Etichette** sotto **1 Foglio** (**Cambia foglio …**), **Inserisci campo** è sotto **3 Progettazione** |

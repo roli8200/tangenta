@@ -25,7 +25,7 @@ su propio ordenador**. Los paquetes de Windows están **firmados** por primera v
   con filtro por categoría y color.
 - **Barra lateral con diez pestañas**: Plantillas, Marca, Diseños, Elementos, Texto, Fotos, Búsqueda de imágenes, IA,
   Etiquetas y Capas. Un clic inserta, arrastrar coloca; cada inserción es un único paso de deshacer.
-- **Barra superior y barra contextual**: deshacer, tamaño de página, **Cambiar tamaño**, búsqueda y una barra que
+- **Barra superior y barra contextual**: deshacer, las herramientas **Seleccionar** y **Editar trayecto** (puntos y curvas), tamaño de página, **Cambiar tamaño**, búsqueda y una barra que
   ofrece siempre lo que encaja con el objeto seleccionado (texto, líneas, imágenes, tablas, gráficos).
 - **Tira de páginas** a la derecha (o abajo), con tamaño ajustable y un botón más para páginas nuevas.
 - **Consejos en el primer uso**, y **Archivo > Descargar …** pregunta por el fin en lugar del formato: PDF para la

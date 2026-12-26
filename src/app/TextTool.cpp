@@ -1,6 +1,7 @@
 #include "TextTool.h"
 #include "StyleSheet.h"
 #include "Canvas.h"
+#include "PickTool.h"
 #include "TableTool.h"
 
 #include "Hyperlink.h"
@@ -620,6 +621,16 @@ void TextTool::mousePress(QMouseEvent* event, const QPointF& doc)
         }
         return;
     }
+    // «Einfach» hat kein Werkzeugfach, aus dem man zurück zum Auswahlwerkzeug käme: Ein Klick neben den bearbeiteten
+    // Text beendet das Schreiben, schaltet zum Auswahlwerkzeug und wirkt dort (auswählen, Rahmen aufziehen,
+    // Kontextmenü). Neue Textrahmen aufziehen gibt es nur in «Fortgeschritten» (ROKA 26.12.2026: man blieb sonst im
+    // Textmodus gefangen, jeder Klick zog einen Textrahmen auf)
+    if (m_canvas.beginnerHandles() && !(editing() && frameAt(doc) >= 0)) {
+        finishEditing();
+        m_canvas.setTool(ToolId::Pick);
+        m_canvas.pickTool().mousePress(event, doc);
+        return;
+    }
     if (event->button() == Qt::RightButton && editing() && frameAt(doc) >= 0) {
         // Rechtschreibvorschläge, darunter «Einfügen» (Fussnote, Querverweis, Felder)
         QMenu menu;
@@ -651,8 +662,8 @@ void TextTool::mousePress(QMouseEvent* event, const QPointF& doc)
             }
         }
     }
-    if (editing() && m_proto->kind() == TextObject::Kind::Paragraph) {
-        // Untere Lasche eines Rahmens: verknüpfen
+    if (editing() && m_proto->kind() == TextObject::Kind::Paragraph && !m_canvas.beginnerHandles()) {
+        // Untere Lasche eines Rahmens: verknüpfen («Einfach» zeigt keine Laschen, dort schreibt der Klick in den Text)
         const int tab = m_canvas.textLinkTabAt(event->position(), m_frames);
         if (tab >= 0) {
             NodeId from = m_frames[tab].id;
@@ -830,6 +841,8 @@ bool TextTool::keyPress(QKeyEvent* e)
     switch (e->key()) {
     case Qt::Key_Escape:
         finishEditing();
+        if (m_canvas.beginnerHandles()) // «Einfach»: zurück zum Auswahlwerkzeug, der Text bleibt ausgewählt
+            m_canvas.setTool(ToolId::Pick);
         return true;
     case Qt::Key_Return:
     case Qt::Key_Enter: {

@@ -161,6 +161,7 @@ void MainWindow::setupSimpleBars()
     // Obere Leiste: eigene Zeile unter der Menüleiste, über der Eigenschaftsleiste (die Standardleiste ist in «Einfach» aus)
     m_simpleTopBar = new SimpleTopBar(m_editor, m_undo, m_redo, this);
     m_simpleTopBar->setNameProvider([this] { return documentBaseName(); });
+    m_simpleTopBar->setToolActions(m_toolActions.value(static_cast<int>(ToolId::Pick)), m_toolActions.value(static_cast<int>(ToolId::Shape)));
     insertToolBar(m_propertyBar, m_simpleTopBar);
     insertToolBarBreak(m_propertyBar);
     connect(m_simpleTopBar, &SimpleTopBar::startPageRequested, this, &MainWindow::showStartPage);

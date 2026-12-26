@@ -235,6 +235,7 @@ A barra superior existe somente na perspectiva "Simples". Da esquerda para a dir
 |---|---|
 | **Início** | mostra a [página inicial](#simple-start) sobre o documento; um segundo clique volta |
 | Desfazer, Repetir | como `Ctrl+Z` e `Ctrl+Shift+Z` |
+| **Selecionar**, **Editar caminho** | as duas ferramentas: **Selecionar** (seta) marca, move, redimensiona, gira e estica; **Editar caminho** altera os pontos e as curvas de uma forma ou linha (como a ferramenta Forma `F10` em "Avançado"). Depois de escrever, um clique ao lado do texto ou `Esc` volta para Selecionar |
 | Nome e formato | nome do documento e formato da página atual, por exemplo "A3 Retrato · 297 × 420 mm" |
 | **Redimensionar …** | o mesmo documento em outro formato, veja [Redimensionar](#simple-resize) |
 | **Redimensionar …** | em um [documento de etiquetas](#simple-labels), também o tamanho de todas as etiquetas; a folha você troca na aba **Etiquetas** em **1 Folha** (**Trocar folha …**), **Inserir campo** fica em **3 Design** |

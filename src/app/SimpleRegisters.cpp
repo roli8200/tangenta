@@ -1304,6 +1304,9 @@ public:
             f.setBold(bold);
             b->setFont(f);
             b->setMinimumHeight(int(QFontMetrics(f).height() * 1.9));
+            // Breite folgt der Seitenleiste: die Textbreite der grossen Schrift machte den Inhalt sonst breiter als die
+            // Leiste, die Knöpfe liefen unter den Scrollbalken (Fehler F2 der Probe vom 26.12.2026)
+            b->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
             b->setStyleSheet(theme::css(QStringLiteral("QPushButton { text-align: left; padding: 6px 12px; border: 1px solid @fieldBorder;"
                                                        " border-radius: 8px; background: @field; }"
                                                        "QPushButton:hover { background: @hover; border-color: @hoverBorder; }")));
@@ -1978,7 +1981,17 @@ QIcon objectIcon(const DrawObject& o)
         f.setBold(true);
         p.setFont(f);
         const std::optional<Color> c = o.style().fill.representativeColor();
-        p.setPen(c ? c->toQColor() : theme::pick(QColor(40, 40, 40), QColor(220, 220, 220)));
+        const QColor ink = c ? c->toQColor() : theme::pick(QColor(40, 40, 40), QColor(220, 220, 220));
+        // Weisser Text auf dem weissen Feld (bzw. dunkler im dunklen Schema) wäre unsichtbar: dann ein Grund in der
+        // Gegenfarbe, die Textfarbe bleibt als Hinweis (Fehler F1 der Probe vom 26.12.2026)
+        auto luminance = [](const QColor& q) { return 0.2126 * q.redF() + 0.7152 * q.greenF() + 0.0722 * q.blueF(); };
+        const QColor paper = theme::pick(QColor(255, 255, 255), QColor(0x30, 0x34, 0x3a));
+        if (std::abs(luminance(ink) - luminance(paper)) < 0.35) {
+            p.setPen(Qt::NoPen);
+            p.setBrush(luminance(ink) > 0.5 ? QColor(0x3a, 0x3f, 0x46) : QColor(0xf2, 0xf3, 0xf5));
+            p.drawRoundedRect(box.adjusted(1.5, 1.5, -1.5, -1.5), 2.5, 2.5);
+        }
+        p.setPen(ink);
         p.drawText(box, Qt::AlignCenter, QStringLiteral("T"));
         return QIcon(pm);
     }

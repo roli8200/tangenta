@@ -42169,6 +42169,22 @@ ya!</translation>
         <translation>Inicio: documento nuevo, plantilla o archivo abierto recientemente</translation>
     </message>
     <message>
+        <source>Auswählen: markieren, verschieben, Grösse ändern, drehen und dehnen (Leertaste)</source>
+        <translation>Seleccionar: marcar, mover, cambiar el tamaño, girar y estirar (Espacio)</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten: Punkte und Kurven einer Form oder Linie ändern (F10)</source>
+        <translation>Editar trayecto: cambiar los puntos y las curvas de una forma o una línea (F10)</translation>
+    </message>
+    <message>
+        <source>Auswählen</source>
+        <translation>Seleccionar</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten</source>
+        <translation>Editar trayecto</translation>
+    </message>
+    <message>
         <source>Grösse ändern …</source>
         <translation>Cambiar tamaño …</translation>
     </message>

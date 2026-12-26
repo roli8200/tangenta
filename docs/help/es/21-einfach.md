@@ -235,6 +235,7 @@ La barra superior solo existe en «Sencillo». De izquierda a derecha:
 |---|---|
 | **Inicio** | muestra la [página de inicio](#simple-start) sobre el documento; un segundo clic vuelve al documento |
 | Deshacer, Rehacer | como `Ctrl+Z` y `Ctrl+Shift+Z` |
+| **Seleccionar**, **Editar trayecto** | las dos herramientas: **Seleccionar** (flecha) marca, mueve, cambia el tamaño, gira y estira; **Editar trayecto** cambia los puntos y las curvas de una forma o línea (como la herramienta Forma `F10` en «Avanzado»). Después de escribir, un clic junto al texto o `Esc` vuelve a Seleccionar |
 | Nombre y formato | nombre del documento y formato de la página actual, por ejemplo «A3 vertical · 297 × 420 mm» |
 | **Cambiar tamaño …** | el mismo documento en otro formato; véase [Cambiar tamaño](#simple-resize) |
 | **Cambiar tamaño …** | en un [documento de etiquetas](#simple-labels), a la vez el tamaño de todas las etiquetas; la hoja se cambia en la pestaña **Etiquetas**, en **1 Hoja** (**Cambiar hoja …**), y **Insertar campo** está en **3 Diseñar** |

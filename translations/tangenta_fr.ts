@@ -42169,6 +42169,22 @@ vite !</translation>
         <translation>Accueil : nouveau document, modèle ou fichier récent</translation>
     </message>
     <message>
+        <source>Auswählen: markieren, verschieben, Grösse ändern, drehen und dehnen (Leertaste)</source>
+        <translation>Sélectionner : marquer, déplacer, redimensionner, faire pivoter et étirer (Espace)</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten: Punkte und Kurven einer Form oder Linie ändern (F10)</source>
+        <translation>Modifier le trajet : modifier les points et les courbes d’une forme ou d’une ligne (F10)</translation>
+    </message>
+    <message>
+        <source>Auswählen</source>
+        <translation>Sélectionner</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten</source>
+        <translation>Modifier le trajet</translation>
+    </message>
+    <message>
         <source>Grösse ändern …</source>
         <translation>Redimensionner …</translation>
     </message>

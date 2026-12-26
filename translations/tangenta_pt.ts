@@ -42169,6 +42169,22 @@ já!</translation>
         <translation>Início: novo documento, modelo ou arquivo aberto recentemente</translation>
     </message>
     <message>
+        <source>Auswählen: markieren, verschieben, Grösse ändern, drehen und dehnen (Leertaste)</source>
+        <translation>Selecionar: marcar, mover, redimensionar, girar e esticar (Espaço)</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten: Punkte und Kurven einer Form oder Linie ändern (F10)</source>
+        <translation>Editar caminho: alterar os pontos e as curvas de uma forma ou linha (F10)</translation>
+    </message>
+    <message>
+        <source>Auswählen</source>
+        <translation>Selecionar</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten</source>
+        <translation>Editar caminho</translation>
+    </message>
+    <message>
         <source>Grösse ändern …</source>
         <translation>Redimensionar …</translation>
     </message>

@@ -42169,6 +42169,22 @@ ora!</translation>
         <translation>Home: nuovo documento, modello o file aperto di recente</translation>
     </message>
     <message>
+        <source>Auswählen: markieren, verschieben, Grösse ändern, drehen und dehnen (Leertaste)</source>
+        <translation>Seleziona: selezionare, spostare, ridimensionare, ruotare e allungare (Barra spaziatrice)</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten: Punkte und Kurven einer Form oder Linie ändern (F10)</source>
+        <translation>Modifica tracciato: modificare i punti e le curve di una forma o di una linea (F10)</translation>
+    </message>
+    <message>
+        <source>Auswählen</source>
+        <translation>Seleziona</translation>
+    </message>
+    <message>
+        <source>Pfad bearbeiten</source>
+        <translation>Modifica tracciato</translation>
+    </message>
+    <message>
         <source>Grösse ändern …</source>
         <translation>Ridimensiona …</translation>
     </message>
