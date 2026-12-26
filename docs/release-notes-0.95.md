@@ -1,7 +1,7 @@
 ## TANGENTA 0.95
 
 **The biggest change in 0.95 is a second user interface: "Simple".** It works the way you know it from online design
-tools: start with what you want to make, pick one of **306 templates** or **325 layouts**, restyle the whole document
+tools such as Canva: start with what you want to make, pick one of **306 templates** or **325 layouts**, restyle the whole document
 in one click with one of **100 brandings**, add photos, stickers, charts, tables and mockups from one sidebar, and get
 a PDF for the print shop that has been **checked before it goes to print**. TANGENTA runs on your own computer,
 without an account or a subscription. The full drawing program stays one click away as "Advanced".
@@ -167,3 +167,5 @@ and click *Open Anyway*, or run `xattr -dr com.apple.quarantine /Applications/TA
 Windows still shows "Windows protected your PC", click *More info* → *Run anyway*.
 
 Checksums: `SHA256SUMS-0.95.txt` (`sha256sum --ignore-missing -c SHA256SUMS-0.95.txt`).
+
+*Canva is a trademark of Canva Pty Ltd. TANGENTA is an independent project and is not affiliated with or endorsed by Canva Pty Ltd.*

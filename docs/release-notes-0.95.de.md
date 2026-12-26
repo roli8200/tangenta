@@ -1,7 +1,7 @@
 ## TANGENTA 0.95
 
 **Die grösste Neuerung in 0.95 ist eine zweite Oberfläche: «Einfach».** Sie funktioniert, wie man es von
-Online-Gestaltungsdiensten kennt: Sie beginnen mit dem, was Sie gestalten möchten, wählen eine von **306 Vorlagen**
+Online-Gestaltungsdiensten wie Canva kennt: Sie beginnen mit dem, was Sie gestalten möchten, wählen eine von **306 Vorlagen**
 oder eines von **325 Layouts**, geben dem ganzen Dokument mit einem Klick eines von **100 Brandings**, fügen Fotos,
 Sticker, Diagramme, Tabellen und Mockups aus einer Seitenleiste ein und erhalten ein PDF für die Druckerei, das **vor
 dem Druck geprüft** ist. TANGENTA läuft auf Ihrem eigenen Rechner, ohne Konto und ohne Abo. Das volle
@@ -165,3 +165,5 @@ Developer Roland Käser» als Herausgeber. Ein neues Zertifikat hat bei SmartScr
 «Der Computer wurde durch Windows geschützt», klicken Sie *Weitere Informationen* → *Trotzdem ausführen*.
 
 Prüfsummen: `SHA256SUMS-0.95.txt` (`sha256sum --ignore-missing -c SHA256SUMS-0.95.txt`).
+
+*Canva ist eine Marke der Canva Pty Ltd. TANGENTA ist ein unabhängiges Projekt und steht in keiner Verbindung zur Canva Pty Ltd.*

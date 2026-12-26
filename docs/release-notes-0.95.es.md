@@ -1,7 +1,7 @@
 ## TANGENTA 0.95
 
 **La mayor novedad de la 0.95 es una segunda interfaz: «Sencillo».** Funciona como las herramientas de diseño en
-línea que ya conoce: empieza por lo que quiere crear, elige una de las **306 plantillas** o uno de los **325
+línea que ya conoce, por ejemplo Canva: empieza por lo que quiere crear, elige una de las **306 plantillas** o uno de los **325
 diseños**, aplica con un clic uno de los **100 brandings** a todo el documento, añade fotos, pegatinas, gráficos,
 tablas y mockups desde una sola barra lateral y obtiene un PDF para la imprenta **revisado antes de imprimir**.
 TANGENTA funciona en su propio ordenador, sin cuenta ni suscripción. El programa de dibujo completo sigue a un clic,
@@ -170,3 +170,5 @@ en SmartScreen. Si Windows aun así muestra «Windows protegió su PC», haga cl
 todas formas*.
 
 Sumas de verificación: `SHA256SUMS-0.95.txt` (`sha256sum --ignore-missing -c SHA256SUMS-0.95.txt`).
+
+*Canva es una marca de Canva Pty Ltd. TANGENTA es un proyecto independiente y no está vinculado a Canva Pty Ltd.*

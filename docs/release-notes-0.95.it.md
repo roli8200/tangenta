@@ -1,7 +1,7 @@
 ## TANGENTA 0.95
 
 **La novità più grande della 0.95 è una seconda interfaccia: «Semplice».** Funziona come i noti strumenti di grafica
-online: si parte da ciò che si vuole creare, si sceglie uno dei **306 modelli** o dei **325 layout**, con un clic si
+online, per esempio Canva: si parte da ciò che si vuole creare, si sceglie uno dei **306 modelli** o dei **325 layout**, con un clic si
 applica a tutto il documento uno dei **100 branding**, si aggiungono foto, adesivi, grafici, tabelle e mockup da
 un'unica barra laterale e si ottiene un PDF per la tipografia **controllato prima della stampa**. TANGENTA funziona
 sul proprio computer, senza account e senza abbonamento. Il programma di disegno completo resta a un clic di
@@ -170,3 +170,5 @@ SmartScreen. Se Windows mostra comunque «PC protetto da Windows», fare clic su
 comunque*.
 
 Somme di controllo: `SHA256SUMS-0.95.txt` (`sha256sum --ignore-missing -c SHA256SUMS-0.95.txt`).
+
+*Canva è un marchio di Canva Pty Ltd. TANGENTA è un progetto indipendente e non è affiliato a Canva Pty Ltd.*
